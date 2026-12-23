@@ -1,0 +1,3 @@
+{"city": "杭州", "station": "西湖东岸", "rainMm": 3.5}
+{"city": "苏州", "station": "河道北侧", "rainMm": 0.8}
+{"city": "南京", "station": "公园入口", "rainMm": 1.2}

@@ -1,0 +1,4 @@
+[render] frame 8201 draw=3.41ms upload=0.72ms triangles=18320
+[render] frame 8202 draw=3.39ms upload=0.68ms triangles=18320
+[render] frame 8203 draw=7.84ms upload=4.22ms triangles=19418
+[render] texture cache miss asset=garden-wall lod=1

@@ -1,0 +1,6 @@
+netBalance :: [Transaction] -> Integer
+netBalance = foldl' addPosted 0
+  where
+    addPosted total entry
+      | posted entry = total + cents entry
+      | otherwise = total

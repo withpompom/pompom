@@ -1,0 +1,4 @@
+export async function loadConfig(path: string): Promise<Config> {
+  const text: string = await readFile(path, 'utf8');
+  return configSchema.parse(JSON.parse(text));
+}

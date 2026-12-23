@@ -1,0 +1,5 @@
+git fetch origin --prune
+for branch in $(git branch --format='%(refname:short)' --merged main); do
+  [[ "$branch" == main ]] && continue
+  printf 'merged: %s\n' "$branch"
+done

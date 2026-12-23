@@ -1,0 +1,8 @@
+local total, count = 0, 0
+for _, reading in ipairs(readings) do
+    if reading.valid then
+        total = total + reading.voltage
+        count = count + 1
+    end
+end
+return total / math.max(1, count)

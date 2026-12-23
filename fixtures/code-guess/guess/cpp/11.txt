@@ -1,0 +1,7 @@
+struct Position { double x; double y; };
+Position operator+(const Position& a, const Position& b) {
+    return Position{a.x + b.x, a.y + b.y};
+}
+std::ostream& operator<<(std::ostream& out, const Position& p) {
+    return out << '(' << p.x << ", " << p.y << ')';
+}

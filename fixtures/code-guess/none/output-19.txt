@@ -1,0 +1,4 @@
+Paths: 142 total, 138 readable, 4 skipped
+Images: 87 originals, 63 previews already present
+Elapsed: 0.842 seconds
+No files were changed during inspection.

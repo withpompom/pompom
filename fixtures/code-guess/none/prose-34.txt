@@ -1,0 +1,3 @@
+The prototype felt calm until three notifications arrived together.
+提示同时出现时，用户不知道应该先处理哪一个，也看不清原来的内容。
+Try showing one clear status near the affected item before adding a global banner.

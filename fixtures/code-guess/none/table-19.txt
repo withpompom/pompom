@@ -1,0 +1,4 @@
+Asset                 Width    Height    Compressed size
+bay-at-dawn.webp       1600     1067      184 KB
+old-mill.webp          1200     800       142 KB
+reed-detail.webp       900      1200      128 KB

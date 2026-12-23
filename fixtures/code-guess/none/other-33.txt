@@ -1,0 +1,10 @@
+sealed trait UploadState
+case object Waiting extends UploadState
+final case class Sending(bytes: Long) extends UploadState
+final case class Failed(reason: String) extends UploadState
+
+def label(state: UploadState): String = state match {
+  case Waiting => "Queued"
+  case Sending(bytes) => s"Sent $bytes bytes"
+  case Failed(reason) => s"Stopped: $reason"
+}

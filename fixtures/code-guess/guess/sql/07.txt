@@ -1,0 +1,5 @@
+BEGIN;
+UPDATE accounts SET balance_cents = balance_cents - 2500 WHERE id = 17;
+UPDATE accounts SET balance_cents = balance_cents + 2500 WHERE id = 23;
+INSERT INTO transfers (sender_id, receiver_id, cents) VALUES (17, 23, 2500);
+COMMIT;

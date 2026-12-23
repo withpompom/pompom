@@ -1,0 +1,5 @@
+| Stage | Median ms | p95 ms |
+| --- | ---: | ---: |
+| Read files | 18.4 | 27.1 |
+| Parse notes | 42.8 | 64.3 |
+| Update index | 11.2 | 19.8 |

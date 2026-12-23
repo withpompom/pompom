@@ -1,0 +1,5 @@
+enum ExportError: Error {
+    case missingFolder(URL)
+    case unsupportedFormat(String)
+    case writeFailed(underlying: Error)
+}

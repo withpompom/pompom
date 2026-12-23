@@ -1,0 +1,4 @@
+[stage 2/5] Reading survey inputs from the working directory
+[stage 2/5] Found 18 accepted files and 2 quarantined files
+[stage 3/5] Building summary charts for 6 stations
+[stage 3/5] Finished chart generation after 4.8 seconds

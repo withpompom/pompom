@@ -1,0 +1,5 @@
+module Slug
+  def self.from(title)
+    title.downcase.gsub(/[^a-z0-9]+/, '-').sub(/\A-/, '').sub(/-\z/, '')
+  end
+end

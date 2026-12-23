@@ -1,0 +1,34 @@
+{
+  "Pompom_colour_v1_0.3mf": {
+    "sha256": "de15a6d71f06e8f5612d3dc4c8ac9dce17a15202071b6d1ce687133879882f43",
+    "size": 5004992
+  },
+  "Pompom_print_kit_v1_0_1.zip": {
+    "sha256": "6773a98aca64ff56cae8146db7ab36426102e4913683bb6ea07cad5dc863acc3",
+    "size": 19930656
+  },
+  "Pompom_v1_0.stl": {
+    "sha256": "d548fd049158795a4edc713c86fb0100d8dd81975b797c9a37f6b27161cd10e9",
+    "size": 10338984
+  },
+  "pompom_animations_v1_1.zip": {
+    "sha256": "8ea54df9fcbe94efa6cfc1f50231566ca5cea12c9d88500845baaf9c6df592cb",
+    "size": 5728571
+  },
+  "pompom_avatars_v1_0.zip": {
+    "sha256": "be27e69760e694afb90354a7e065216d84e5ad91463baea3bf7b43a92f965819",
+    "size": 2451831
+  },
+  "pompom_emoji_v1_0.zip": {
+    "sha256": "07d8a4c83bbfe642a33bd64e5921220e11bfeba6ab9f6ce615ec92145d9106c3",
+    "size": 198023
+  },
+  "pompom_logo_v1_2.zip": {
+    "sha256": "ee853a8203d96f2bc35024075b7554da6413daa3deddf4fc890db1bcf8dfc193",
+    "size": 463530
+  },
+  "pompom_stickers_v1_0.zip": {
+    "sha256": "cfc6914b256a42a007e37c101565d1f784533b08b59d6498455b2a1ce55dfbca",
+    "size": 463463
+  }
+}

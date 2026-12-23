@@ -1,0 +1,5 @@
+Map<String, Long> visitsByPath = requests.stream()
+    .collect(Collectors.groupingBy(Request::path, Collectors.counting()));
+visitsByPath.forEach((path, count) -> {
+    System.out.printf("%s -> %d%n", path, count);
+});

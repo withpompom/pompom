@@ -1,0 +1,4 @@
+@container sidebar (width < 18rem) {
+  .account-label { display: none; }
+  .account-button { justify-content: center; padding-inline: .75rem; }
+}

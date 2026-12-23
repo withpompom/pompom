@@ -1,0 +1,6 @@
+sort.SliceStable(orders, func(i, j int) bool {
+    if orders[i].Price == orders[j].Price {
+        return orders[i].Received.Before(orders[j].Received)
+    }
+    return orders[i].Price > orders[j].Price
+})

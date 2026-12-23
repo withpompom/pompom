@@ -1,0 +1,1119 @@
+[
+  {
+    "id": "S1144",
+    "labels": ["Projects/Gripper/Sam 问 soft robotics 是什么.md"],
+    "why": "The note plans to try the robot-hand metaphor on Sam, and this reports that it worked."
+  },
+  {
+    "id": "S0554",
+    "labels": ["Cycling/Chain wear.md"],
+    "why": "The wear measurement belongs to the chain wear note; the schedule already gives the 2,000 km interval and gains nothing new."
+  },
+  {
+    "id": "S0528",
+    "labels": ["Running/跑完吃什么.md"],
+    "why": "The writer files it in the linked post-run food note; the cooking note already says eggs and rice after a long run."
+  },
+  {
+    "id": "S1025",
+    "labels": ["Ideas/Questions for Dr Okafor (Ideas and writing).md"],
+    "why": "The co-authorship question and its next step belong to the linked questions note; the prep note is the agenda for a meeting that has now happened."
+  },
+  {
+    "id": "S0617",
+    "labels": ["Projects/Gripper/又失败了.md", "Projects/Gripper/浇注失败记录.md"],
+    "why": "A fourth failed pour adds to the failure log, and the low mood after repeated failures is the subject of the note its tag names."
+  },
+  {
+    "id": "S0966",
+    "labels": ["Chinese/声调 mistakes.md"],
+    "why": "A funny tone slip in real life belongs with the tone mistakes note, not the practice-session log."
+  },
+  {
+    "id": "S0089",
+    "labels": ["Projects/Gripper/Marta 订货.md"],
+    "why": "Marta's date for the silicone order is a fact about the order the Marta ordering note tracks."
+  },
+  {
+    "id": "S1215",
+    "labels": ["Cycling/Winter commute kit.md"],
+    "why": "Checking the bike lights before dark November commutes is a next step for the winter commute kit, which has a lights section and to-dos; the bills have no public home."
+  },
+  {
+    "id": "S0587",
+    "labels": [],
+    "why": "A tired cleaning day and a postponed call add nothing the Sunday routine or the checklist (already ticked for those items) lacks."
+  },
+  {
+    "id": "S0880",
+    "labels": ["Home/晒被子 duvet.md"],
+    "why": "There is a note for exactly this, airing the duvet in the sun, and the passage adds another instance."
+  },
+  {
+    "id": "S0565",
+    "labels": ["Tea/Shui Xian vs Rou Gui.md", "Tea/Yancha cheat sheet.md"],
+    "why": "The preference settles the Shui Xian versus Rou Gui comparison and adds to the linked cheat sheet's variety notes."
+  },
+  {
+    "id": "S1075",
+    "labels": ["Music/和弦转换 drill.md"],
+    "why": "G to C and anchor-finger work belong to the drill note; with no count, nothing goes to the per-minute tracker."
+  },
+  {
+    "id": "S1425",
+    "labels": ["Cooking/Mum 的比例 vs mine.md", "Cooking/Pixian doubanjiang.md"],
+    "why": "Mum's tip corrects how long to fry doubanjiang, which changes both the linked ratios note and the Pixian note's frying instruction."
+  },
+  {
+    "id": "S1208",
+    "labels": ["Films/Friday film night rules.md", "Films/Sam 的中文电影入门.md"],
+    "why": "A new rule for film night, and how Sam copes with Chinese films even with subtitles, which is the subject of his Chinese films note."
+  },
+  {
+    "id": "S0580",
+    "labels": ["Travel/成都想吃的.md"],
+    "why": "The writer links the travel list of Chengdu food; the cooking list is a near-duplicate they did not name."
+  },
+  {
+    "id": "S1409",
+    "labels": ["Ideas/诗和 loss function.md"],
+    "why": "The blog idea of tonal rules as constraint optimisation is exactly the poetry and loss function note; it adds nothing to learning the tonal rules."
+  },
+  {
+    "id": "S0215",
+    "labels": ["Cooking/Hotpot night 火锅.md"],
+    "why": "The outcome of the hotpot night belongs to its note; the vague tallow remark does not change the base recipe note."
+  },
+  {
+    "id": "S0934",
+    "labels": ["Go/和Tom的一盘棋复盘.md", "Go/布局想法.md"],
+    "why": "Another handicap game with Tom, and being led around in the opening is the problem the opening ideas note is about."
+  },
+  {
+    "id": "S0695",
+    "labels": ["Chinese/古诗背诵进度.md", "Chinese/登鹳雀楼.md"],
+    "why": "A fact about the poem itself, and a correction to the memorisation progress note, which lists it as already learned."
+  },
+  {
+    "id": "S0775",
+    "labels": ["Home/洗衣机异响.md"],
+    "why": "The washing machine noise note lists a coin as a possible cause, and this adds the latest observation."
+  },
+  {
+    "id": "S1152",
+    "labels": ["Tea/卢仝七碗茶歌.md", "Tea/第七泡.md"],
+    "why": "The seventh infusion and the poem's line add to both the poem note and the note about the seventh infusion."
+  },
+  {
+    "id": "S0874",
+    "labels": ["Go/Books to buy.md"],
+    "why": "The writer updates the linked Go books to buy list; the reading list note is a near-duplicate."
+  },
+  {
+    "id": "S0395",
+    "labels": ["Work/Lab/报销流程.md"],
+    "why": "Scanning invoices and the three-week wait are steps in the linked expenses process."
+  },
+  {
+    "id": "S1228",
+    "labels": ["Maths/Gradient descent step size.md"],
+    "why": "The 2/L experiment belongs with the step-size note the writer keeps for it; the Hessian note already derives the bound and gains no new fact."
+  },
+  {
+    "id": "S0845",
+    "labels": ["People/问爸爸 list.md"],
+    "why": "Both questions are already on the list of things to ask Dad, which is where the writer would look."
+  },
+  {
+    "id": "S1087",
+    "labels": ["Tea/和 Sam 喝茶.md"],
+    "why": "Sam wanting to learn gongfu tea and the notes for next time belong to the tea-with-Sam note; the poem and the seventh infusion are only mentioned."
+  },
+  {
+    "id": "S1113",
+    "labels": ["Tea/Tieguanyin 2023 spring tasting.md"],
+    "why": "The dose change corrects the Tieguanyin tasting note; the brewing parameters already give 5g for Tieguanyin."
+  },
+  {
+    "id": "S0989",
+    "labels": ["Films/想和爸妈一起看的片子.md"],
+    "why": "Putting the film first in line is a change to the watchlist for the parents, which already lists it."
+  },
+  {
+    "id": "S1332",
+    "labels": ["Maths/Positive definite matrices.md"],
+    "why": "Negative eigenvalues for a covariance are a positive (semi)definiteness question, the subject of that note."
+  },
+  {
+    "id": "S1001",
+    "labels": ["People/给爸妈带的东西.md"],
+    "why": "The writer updates the linked People gift list; the travel list is a near-duplicate."
+  },
+  {
+    "id": "S1185",
+    "labels": [
+      "Research/Robot learning/Control loop latency.md",
+      "Research/World models/Camera latency.md"
+    ],
+    "why": "The measured camera latency belongs to its note and also changes the breakdown in the control loop latency note, as the writer says."
+  },
+  {
+    "id": "S1122",
+    "labels": ["Work/Meetings/2026-09-25 Wei 送别.md"],
+    "why": "Archiving Wei's work and the Tsinghua contact are the to-dos of the linked farewell note."
+  },
+  {
+    "id": "S1031",
+    "labels": ["Books/The Information.md", "Maths/Information gain vs KL.md"],
+    "why": "A reading note on the book's Shannon chapter, and a link the writer wants in the information gain note."
+  },
+  {
+    "id": "S0025",
+    "labels": ["Chinese/Handwriting practice log.md", "Chinese/练字计划.md"],
+    "why": "Day 12 is an entry for the practice log the plan names, and progress on the linked plan."
+  },
+  {
+    "id": "S1384",
+    "labels": ["Films/让子弹飞.md"],
+    "why": "Dad's reaction to a line in the Sichuan version is about the film itself; the watchlist already has it ticked."
+  },
+  {
+    "id": "S1405",
+    "labels": ["Home/Boiler pressure.md", "Home/Fix before spring.md"],
+    "why": "The radiator item is done in the linked list, and the pressure back at 1.2 bar is news for the boiler pressure note."
+  },
+  {
+    "id": "S0193",
+    "labels": ["Photography/Ektar 100 notes.md"],
+    "why": "Ektar on skin tones belongs in the Ektar notes; it adds nothing to the side-by-side comparison."
+  },
+  {
+    "id": "S1269",
+    "labels": ["Ideas/Half marathon as research metaphor.md"],
+    "why": "The note is about pacing across running and research, and this adds the reflection that it now reaches meetings too."
+  },
+  {
+    "id": "S1318",
+    "labels": ["Travel/ICRA visa and hotel.md"],
+    "why": "Only the ESTA deadline adds to a note's subject; the other lines point to notes without adding to them, and there is no packing item."
+  },
+  {
+    "id": "S0728",
+    "labels": [],
+    "why": "A fox on the ride is a passing moment, not about commuting by bike."
+  },
+  {
+    "id": "S0246",
+    "labels": [],
+    "why": "Skimming an unnamed paper adds no fact about the Diffusion Policy note, which is already a full reading."
+  },
+  {
+    "id": "S0832",
+    "labels": ["Films/周日和爸妈聊电影.md"],
+    "why": "The writer files it in the linked call note; the film note already says Dad wants to rewatch it for the lines."
+  },
+  {
+    "id": "S0288",
+    "labels": ["Papers/Genie.md"],
+    "why": "The relevance to contact tasks belongs to the Genie paper note; the broader reading note gains nothing new."
+  },
+  {
+    "id": "S0757",
+    "labels": ["Photography/下雨天 street shots.md"],
+    "why": "A roll of rain reflections adds to the note on rainy-day street shots."
+  },
+  {
+    "id": "S0736",
+    "labels": ["Chinese/守株待兔.md"],
+    "why": "Using the idiom belongs to its own note; the collection's entry is a near-duplicate."
+  },
+  {
+    "id": "S0430",
+    "labels": ["Projects/Gripper/传感器标定.md"],
+    "why": "The Wika gauge check and 1.5% match the linked gripper calibration note; the code note describes a different rig."
+  },
+  {
+    "id": "S0278",
+    "labels": ["Home/Leaking kitchen tap.md"],
+    "why": "Calling the plumber is the next step the leaking tap note plans; the rest is chores."
+  },
+  {
+    "id": "S0190",
+    "labels": ["People/Tom thesis worries.md"],
+    "why": "Tom's worry and the advice belong to the worries note; the chapter plan is not changed."
+  },
+  {
+    "id": "S0382",
+    "labels": ["Ideas/火锅底料配方改良.md"],
+    "why": "The ratio tweak is about the hotpot base recipe; committing it is just how the repo is used."
+  },
+  {
+    "id": "S0740",
+    "labels": ["Music/给爸妈弹一首.md"],
+    "why": "Choosing a simple song to play for the parents is the subject of that note."
+  },
+  {
+    "id": "S0753",
+    "labels": ["Projects/Gripper/浇注失败记录.md"],
+    "why": "The per-finger result adds to the pour failure log; the mood note already says the same about the third finger."
+  },
+  {
+    "id": "S1345",
+    "labels": ["Music/Barre chords hurting.md", "Music/指尖疼.md"],
+    "why": "Fingertips no longer hurting closes the fingertip pain note, and starting barre chords adds to the barre note."
+  },
+  {
+    "id": "S1221",
+    "labels": [],
+    "why": "A mugging on the street shares only a place with the cycling near miss and the commute route."
+  },
+  {
+    "id": "S0057",
+    "labels": ["Code/conda is dead.md"],
+    "why": "Moving the repo to uv belongs to the conda is dead note; the cheatsheet is only pointed to."
+  },
+  {
+    "id": "S0348",
+    "labels": ["Projects/Gripper/抓鸡蛋测试.md"],
+    "why": "The ten-egg protocol belongs to the egg grasp test note; the general eval protocol is about learned policies."
+  },
+  {
+    "id": "S0856",
+    "labels": ["Code/训练不收敛排查.md"],
+    "why": "Data first is the first step of the non-convergence checklist; the world-model debug checklist already says it and gains nothing."
+  },
+  {
+    "id": "S0368",
+    "labels": ["Papers/LoRA.md"],
+    "why": "The single-GPU rank-8 plan is the subject of the LoRA note; it adds nothing to the OpenVLA paper summary."
+  },
+  {
+    "id": "S0428",
+    "labels": [
+      "Work/Lab/Fire drill.md",
+      "Work/Lab/Lab meeting rota.md",
+      "Work/Lab/Office hours.md",
+      "Work/Lab/Teaching workload.md"
+    ],
+    "why": "Each item gives a status or next step for its own lab note: the drill date, drop-in office hours, a rota refresh and the workload."
+  },
+  {
+    "id": "S1104",
+    "labels": ["Maths/Gradient descent step size.md"],
+    "why": "The 2/L question extends the step-size note; the Hessian note already derives the 2/lambda bound."
+  },
+  {
+    "id": "S1413",
+    "labels": ["Running/Half marathon plan.md", "Running/Should I do a 10k first.md"],
+    "why": "The decision answers the 10k question and changes the next step of the half marathon plan."
+  },
+  {
+    "id": "S1187",
+    "labels": ["Ideas/Failure log.md", "Ideas/Gripper failure taxonomy.md"],
+    "why": "The failed grasps belong in the failure log and the new no-slip, no-lift pattern is a new mode for the taxonomy."
+  },
+  {
+    "id": "S0220",
+    "labels": ["Cooking/Chengdu 想吃的 list.md", "Travel/成都想吃的.md"],
+    "why": "Both Chengdu food lists are wish lists for the next trip home and each gains new dishes."
+  },
+  {
+    "id": "S1159",
+    "labels": [],
+    "why": "A mood and a craving for one dish, not an item for any note."
+  },
+  {
+    "id": "S0792",
+    "labels": ["Projects/Gripper/周会 with Dr Okafor.md"],
+    "why": "Okafor's support and worry about sensing is the weekly meeting's own feedback."
+  },
+  {
+    "id": "S0188",
+    "labels": ["Music/Recording myself.md"],
+    "why": "A first observation from recording practice belongs in the recording note."
+  },
+  {
+    "id": "S0474",
+    "labels": ["Home/Spring balcony 计划.md"],
+    "why": "Sowing tomatoes indoors is a step in the spring balcony plan."
+  },
+  {
+    "id": "S1232",
+    "labels": ["Projects/Gripper/Mould release.md"],
+    "why": "The fracture shows the release agent is needed, which is the mould release note's subject."
+  },
+  {
+    "id": "S1169",
+    "labels": ["Cooking/Tea snacks 茶点.md"],
+    "why": "A 桂花糕 pairing idea belongs with the tea snacks note, which already lists 桂花糕; the Rou Gui note is about the tea itself."
+  },
+  {
+    "id": "S1364",
+    "labels": ["Music/Metronome settings.md", "Music/Ruth 说 slow down.md"],
+    "why": "Slow practice at 56 bpm adds to both the metronome settings and Ruth's slow-down advice."
+  },
+  {
+    "id": "S0048",
+    "labels": ["Films/想和爸妈一起看的片子.md", "Films/霸王别姬.md"],
+    "why": "A plan to watch the film with the parents in June adds to the film's own note and to the watch-with-parents list that already holds it."
+  },
+  {
+    "id": "S1337",
+    "labels": ["Running/Tempo Tuesday.md"],
+    "why": "A Tempo Tuesday session result belongs in the Tempo Tuesday note."
+  },
+  {
+    "id": "S1378",
+    "labels": ["Photography/Film stock shortlist.md"],
+    "why": "Natural skin tones and shadow grain are observations on Portra 400 as a stock, kept in the shortlist."
+  },
+  {
+    "id": "S0402",
+    "labels": ["Maths/Jensen inequality.md"],
+    "why": "The concavity step is Jensen's own subject; the ELBO note already derives it this way."
+  },
+  {
+    "id": "S1062",
+    "labels": ["Photography/Framing ideas.md", "Photography/Zine idea.md"],
+    "why": "The passage advances the zine and says the third framing rule will be relaxed."
+  },
+  {
+    "id": "S0593",
+    "labels": ["Go/手筋.md"],
+    "why": "A tesuji lesson about the hane and cutting points belongs in the tesuji note; the joseki note is about a different sequence."
+  },
+  {
+    "id": "S0214",
+    "labels": ["Chinese/Pinyin 输入法 vs 手写.md"],
+    "why": "Typing making handwriting worse is exactly the Pinyin versus handwriting note's subject."
+  },
+  {
+    "id": "S0165",
+    "labels": ["Cooking/Hotpot night 火锅.md"],
+    "why": "Pot plan, numbers and tallow are hotpot night planning; the guests note gains nothing specific."
+  },
+  {
+    "id": "S0373",
+    "labels": ["Ideas/Go joseki trainer.md"],
+    "why": "It proposes the joseki trainer as the home for the Go and planning thread, a next step for that note."
+  },
+  {
+    "id": "S1371",
+    "labels": ["Research/Robot learning/Diffusion vs flow matching.md"],
+    "why": "The latency comparison is the diffusion versus flow matching note's subject."
+  },
+  {
+    "id": "S0219",
+    "labels": ["Chinese/Sam 的 tone 练习.md"],
+    "why": "Sam's third-tone progress belongs in the log of Sam's tone practice."
+  },
+  {
+    "id": "S0253",
+    "labels": ["Research/Robot learning/Camera placement.md"],
+    "why": "Saving camera poses each session is the next step the camera placement note already asks for."
+  },
+  {
+    "id": "S1015",
+    "labels": ["Chinese/Sam 的 tone 练习.md", "Chinese/Tone pair drills.md"],
+    "why": "The session result goes in Sam's tone practice log and the 3+3 and real-words points in the tone pair drills."
+  },
+  {
+    "id": "S0462",
+    "labels": ["Home/Descaling the kettle.md"],
+    "why": "The wrong-size filter is a next step in looking after the kettle, which the descaling note covers."
+  },
+  {
+    "id": "S1090",
+    "labels": [],
+    "why": "A one-off packing to-do, not a change to the airport rituals."
+  },
+  {
+    "id": "S0218",
+    "labels": ["Code/Wei 的 code review.md"],
+    "why": "Replying within a day is the next step on Wei's code review."
+  },
+  {
+    "id": "S1167",
+    "labels": ["Cooking/Mum's 腊肉 package.md", "Cooking/Sunday call 记下来的.md"],
+    "why": "Mum's cutting and steaming advice adds to the 腊肉 note and the call notes, which ask the sugar and peppercorn question."
+  },
+  {
+    "id": "S0888",
+    "labels": ["Cooking/四川泡菜.md", "Cooking/腌菜盐度计算.md"],
+    "why": "3% proved too salty for the pickle batch and 2.5% is confirmed for the salinity note."
+  },
+  {
+    "id": "S0670",
+    "labels": ["Projects/Gripper/气压不够.md"],
+    "why": "Low pressure and a suspected leak is the low-pressure note's subject; the leak note gains only a guess."
+  },
+  {
+    "id": "S1030",
+    "labels": ["Cooking/Cooking after long run.md"],
+    "why": "Food after the Sunday long run is the cooking-after-long-run note's subject, tagged cooking."
+  },
+  {
+    "id": "S0717",
+    "labels": [],
+    "why": "A one-off meeting move and a word aside; the rota is who presents, not the day."
+  },
+  {
+    "id": "S0534",
+    "labels": ["Tea/泡茶水温.md"],
+    "why": "The passage updates the linked water temperature note."
+  },
+  {
+    "id": "S0810",
+    "labels": ["Music/成都 chords.md"],
+    "why": "Capo on 2 for the song belongs in the song note; the capo note already says fret 2."
+  },
+  {
+    "id": "S0955",
+    "labels": ["Ideas/读杜甫的一点想法.md"],
+    "why": "Seeing the line as a picture is the reading reflection already started in the Du Fu note."
+  },
+  {
+    "id": "S0749",
+    "labels": ["Tea/泡茶水温.md"],
+    "why": "Resting boiled water is a water temperature tip for the short temperature note."
+  },
+  {
+    "id": "S0721",
+    "labels": ["Travel/Train vs plane to Edinburgh.md"],
+    "why": "The cheaper early train is a cost fact for the Edinburgh train versus plane note."
+  },
+  {
+    "id": "S1374",
+    "labels": ["Tea/Water for tea.md"],
+    "why": "The saying is about water for tea; the Wuyishan trip note gains nothing about the trip itself."
+  },
+  {
+    "id": "S0019",
+    "labels": ["Cooking/Mapo tofu.md", "Cooking/Pixian doubanjiang.md"],
+    "why": "The batch result belongs in the mapo recipe and the longer fry to deep red adds to the paste's frying note."
+  },
+  {
+    "id": "S0114",
+    "labels": ["Music/和弦转换 drill.md"],
+    "why": "A chord change result belongs in the chord change drill; the metronome tag alone is not enough."
+  },
+  {
+    "id": "S0809",
+    "labels": ["Code/slurm 报错合集.md"],
+    "why": "The per-user GPU limit error and its fix belong in the slurm errors note, not the lab quota note."
+  },
+  {
+    "id": "S1198",
+    "labels": ["Music/Recording myself.md", "Music/Songs to learn.md"],
+    "why": "Chorus timing on Let Her Go adds to the song list and the plan to record again to the recording note, which tracks that drift."
+  },
+  {
+    "id": "S0942",
+    "labels": ["Music/Guitar goals this year.md"],
+    "why": "The linked goals note is where the June barre goal is tracked; the F chord note already states the same status."
+  },
+  {
+    "id": "S0260",
+    "labels": ["Research/Robot learning/ACT action chunking.md"],
+    "why": "A chunk length for our gripper belongs in the research note on action chunking, not the paper summary."
+  },
+  {
+    "id": "S0080",
+    "labels": ["Cooking/Mapo tofu.md"],
+    "why": "The third attempt is mapo tofu progress; the paste note already says to fry it slowly."
+  },
+  {
+    "id": "S1146",
+    "labels": [
+      "Research/World models/Tactile in the world model.md",
+      "Research/World models/Why does rollout drift.md"
+    ],
+    "why": "The 16 versus 32 step collapse adds to rollout drift and the touch suggestion to the tactile note."
+  },
+  {
+    "id": "S0875",
+    "labels": ["Travel/爸妈家的早饭.md"],
+    "why": "The first breakfast at home is the subject of the parents' breakfast note."
+  },
+  {
+    "id": "S0517",
+    "labels": ["Projects/Gripper/又失败了.md", "Projects/Gripper/浇注失败记录.md"],
+    "why": "Another failed pour adds to the linked note and the failure record; the release agent is only a passing guess."
+  },
+  {
+    "id": "S0769",
+    "labels": ["Ideas/读杜甫的一点想法.md"],
+    "why": "The passage says to add it to the Du Fu reflection note."
+  },
+  {
+    "id": "S1478",
+    "labels": ["Running/Taper.md"],
+    "why": "Race-week mileage is the taper note's subject."
+  },
+  {
+    "id": "S1389",
+    "labels": ["Chinese/Characters I forgot how to write.md", "Chinese/Pinyin 输入法 vs 手写.md"],
+    "why": "The growing list and the question of stopping typing add to both the list and the typing versus handwriting note."
+  },
+  {
+    "id": "S0293",
+    "labels": [],
+    "why": "Every sleep note is in Health, so nothing public receives it."
+  },
+  {
+    "id": "S1189",
+    "labels": ["Research/World models/Latent dynamics reading list.md"],
+    "why": "The weekly reading plan belongs in the reading list; the Friday group note is about one Genie talk and gains nothing."
+  },
+  {
+    "id": "S1476",
+    "labels": ["Maths/ELBO.md", "Maths/變分推斷 notes.md"],
+    "why": "It names a missing step in the variational inference notes and asks a question about the ELBO derivation itself."
+  },
+  {
+    "id": "S0088",
+    "labels": ["Research/World models/Priya 的建议.md"],
+    "why": "Priya's suggestion to log force belongs with her other suggestions; the person note alone would be a shared name."
+  },
+  {
+    "id": "S0043",
+    "labels": ["Cooking/花椒.md", "Home/花椒盆栽.md"],
+    "why": "It asks for red and green pepper to be told apart in the peppercorn note and reports the potted plant nearly dying."
+  },
+  {
+    "id": "S1442",
+    "labels": ["Papers/pi0.md", "Research/Robot learning/Pi0 skim.md"],
+    "why": "Both pi0 notes say no code is public and the skim asks to look for a repo, so a clone repo adds to each."
+  },
+  {
+    "id": "S0908",
+    "labels": [],
+    "why": "A list of dish links with a passing remark about good pepper adds nothing specific to any note."
+  },
+  {
+    "id": "S0990",
+    "labels": ["Research/Robot learning/今天的实验失败了.md"],
+    "why": "The note of the same name holds this failed session and the latency next step; the failure log records failure types, which the passage lacks."
+  },
+  {
+    "id": "S0161",
+    "labels": ["Cooking/Sourdough failures.md"],
+    "why": "Another dense loaf belongs in the failures log; the cold-kitchen guess is about the loaf, not the feeding schedule."
+  },
+  {
+    "id": "S0674",
+    "labels": ["Chinese/提笔忘字.md"],
+    "why": "A general complaint about forgetting characters belongs in the forgetting-characters note, not the input method experiment."
+  },
+  {
+    "id": "S1473",
+    "labels": ["Work/Meetings/2026-10-05 Lab meeting 小结.md"],
+    "why": "The 5 October lab meeting note records the pump failure and asks for the lesson to be written down; the cause adds to it."
+  },
+  {
+    "id": "S0847",
+    "labels": ["Music/和弦转换 drill.md"],
+    "why": "The difficulty is a chord change, the subject of the drill note; the capo position adds nothing the capo note lacks."
+  },
+  {
+    "id": "S1118",
+    "labels": ["Research/World models/跑步时想到的.md"],
+    "why": "The running-idea note holds exactly this failure-only training idea and the question for Priya."
+  },
+  {
+    "id": "S1197",
+    "labels": ["Tea/Tieguanyin 2023 spring tasting.md"],
+    "why": "It is the last of the spring Tieguanyin with its brewing settings, which belongs with that tea's tasting note."
+  },
+  {
+    "id": "S1396",
+    "labels": ["Books/浮生六记.md"],
+    "why": "The lotus-scented tea passage is missing from the book note; brewing ratios and temperatures are not its subject."
+  },
+  {
+    "id": "S0756",
+    "labels": ["Research/Robot learning/模仿学习为什么难.md"],
+    "why": "The note of the same name asks this question; the compounding error note already says it and gains nothing."
+  },
+  {
+    "id": "S1190",
+    "labels": ["Cooking/口水鸡.md", "Ideas/Recipe repo.md"],
+    "why": "It records a commit in the recipe repo and that the planned 口水鸡 changes (less vinegar, fresh pepper) were made."
+  },
+  {
+    "id": "S1357",
+    "labels": ["Ideas/Notes to self about burnout.md"],
+    "why": "Sunday email pressure is the very thing the burnout note's no-Sunday-email rule is about."
+  },
+  {
+    "id": "S0386",
+    "labels": ["Research/World models/Replay buffer composition.md"],
+    "why": "The 20% teleop mix and its overfitting are the replay buffer note's own finding; the overfitting note gains nothing new."
+  },
+  {
+    "id": "S0972",
+    "labels": ["Maths/凸集与凸函数.md"],
+    "why": "The second-order condition lives in the Chinese convex functions note, to which the longer note defers."
+  },
+  {
+    "id": "S1191",
+    "labels": [
+      "Research/Robot learning/Spacemouse vs VR teleop.md",
+      "Research/Robot learning/teleop 手感.md"
+    ],
+    "why": "The 'limit session length' line it hardens into a rule is in the teleop feel note, and it links the Spacemouse vs VR note on fatigue."
+  },
+  {
+    "id": "S1462",
+    "labels": ["Films/霸王别姬.md"],
+    "why": "The 霸王别姬 note records the restored BFI rewatch and first seeing it on TV as a child; nothing new about the venue."
+  },
+  {
+    "id": "S1363",
+    "labels": ["Research/Robot learning/Eval protocol.md", "Work/Meetings/2026-04-02 组会.md"],
+    "why": "It settles the metric definition the 2 April meeting left open, and that definition belongs in the eval protocol."
+  },
+  {
+    "id": "S0575",
+    "labels": ["Cooking/Cooking after long run.md"],
+    "why": "The linked note is about this exact quick post-long-run meal; the other note only points to it."
+  },
+  {
+    "id": "S0257",
+    "labels": ["Research/Robot learning/Normalisation bug.md"],
+    "why": "Action stats over the whole dataset is the action normalisation bug; the observation note is about observations."
+  },
+  {
+    "id": "S0930",
+    "labels": ["Maths/旋转矩阵 vs 欧拉角.md"],
+    "why": "Gimbal lock and choosing matrices are the Euler angle note's subject; the quaternion note defers to it."
+  },
+  {
+    "id": "S0659",
+    "labels": ["Home/打扫清单.md"],
+    "why": "The cleaning checklist has the bathroom still unticked; the passage updates its status."
+  },
+  {
+    "id": "S0715",
+    "labels": ["Home/Fix before spring.md"],
+    "why": "A leaking dishwasher hose is a new item for the flat repairs checklist; the cleaning list mention is only a reminder."
+  },
+  {
+    "id": "S0581",
+    "labels": ["Chinese/为什么记不住.md", "Chinese/提笔忘字.md"],
+    "why": "It weighs the explanation in each note and reaches a conclusion that adds to both."
+  },
+  {
+    "id": "S1333",
+    "labels": ["Research/Robot learning/Rebuttal draft 思路.md"],
+    "why": "The rebuttal draft has a Reviewer 2 section and seed ablations; the anticipated-objections note is for a different paper's guesses."
+  },
+  {
+    "id": "S0340",
+    "labels": ["Projects/Gripper/传感器标定.md"],
+    "why": "0.495 V zero point matches the MPX5100 calibration note it links; the code note uses a different sensor."
+  },
+  {
+    "id": "S1277",
+    "labels": ["Films/Watchlist 2025.md"],
+    "why": "An unseen film to catch belongs on the watchlist; nothing new about the cinema."
+  },
+  {
+    "id": "S1007",
+    "labels": ["Research/World models/Frozen encoder or end to end.md"],
+    "why": "It is an observation about the frozen encoder; tactile is only the input it was seen on."
+  },
+  {
+    "id": "S1492",
+    "labels": ["Cycling/Bike service schedule.md"],
+    "why": "A squeaky chain and a service quote belong with the service schedule; it says nothing about wear."
+  },
+  {
+    "id": "S0758",
+    "labels": ["Maths/ELBO.md", "Maths/變分推斷 notes.md"],
+    "why": "The question about the form of the variational lower bound belongs in both the ELBO note and the variational inference notes it names."
+  },
+  {
+    "id": "S1101",
+    "labels": ["Running/Shoes.md"],
+    "why": "The shoes note gains the Pegasus feel; the knee recovery note is tagged health and cannot receive it."
+  },
+  {
+    "id": "S0475",
+    "labels": ["People/妈妈生日.md"],
+    "why": "It links Mum's birthday note, which holds the call and time difference; the general birthdays note would be a duplicate."
+  },
+  {
+    "id": "S1044",
+    "labels": ["Films/Friday film night rules.md"],
+    "why": "Sam's pick and the phones rule apply the film night rules; Sam has already seen 饮食男女, so the intro list gains nothing."
+  },
+  {
+    "id": "S0364",
+    "labels": ["Papers/Dreamer v1.md"],
+    "why": "The comparison is the Dreamer note's own point; the short PlaNet note is not where it would be looked for."
+  },
+  {
+    "id": "S0499",
+    "labels": ["Research/Robot learning/Seeds.md"],
+    "why": "The five-seed rule and reporting the spread are the Seeds note's subject; the variance note only cites it."
+  },
+  {
+    "id": "S0067",
+    "labels": ["Work/Lab/Cluster down again.md"],
+    "why": "Another outage of the cluster adds to the note that tracks it going down."
+  },
+  {
+    "id": "S0434",
+    "labels": ["Work/Lab/Expenses receipts.md"],
+    "why": "The itemised PDF receipt rule is the receipts note's subject; the process note only mentions it."
+  },
+  {
+    "id": "S0355",
+    "labels": ["Work/Lab/Expenses receipts.md"],
+    "why": "Itemised trip receipts belong with the receipts note; the travel form is the pre-trip approval."
+  },
+  {
+    "id": "S1260",
+    "labels": ["Projects/Gripper/Sam 问 soft robotics 是什么.md"],
+    "why": "Another of Sam's questions about soft robots belongs with the note on Sam asking what soft robotics is."
+  },
+  {
+    "id": "S1061",
+    "labels": ["Research/World models/周末补实验.md"],
+    "why": "Starting the seed reruns updates the weekend experiments to-do; the variance note is about the finding, not this status."
+  },
+  {
+    "id": "S0342",
+    "labels": ["Maths/Jensen inequality.md"],
+    "why": "The reminder to stop rederiving Jensen belongs in the Jensen note, which already explains its ELBO role."
+  },
+  {
+    "id": "S0638",
+    "labels": ["Go/每日死活题.md"],
+    "why": "Tagged for the tsumego weekly note, whose plan is to check the opponent's sente first; the routine note gains nothing."
+  },
+  {
+    "id": "S0795",
+    "labels": ["Home/Landlord emails.md", "Home/房东又涨租了.md"],
+    "why": "Sending the repair list crosses off the first next step in the rent rise note and is a new email for the landlord email log."
+  },
+  {
+    "id": "S0198",
+    "labels": ["Running/Shoe rotation mileage.md"],
+    "why": "Mileage and retiring the Pegasus are the mileage note's subject."
+  },
+  {
+    "id": "S1081",
+    "labels": ["Cooking/Hotpot night 火锅.md"],
+    "why": "Planning another hotpot and its shopping belongs with the hotpot night note; the guest note is a different Saturday's list."
+  },
+  {
+    "id": "S0555",
+    "labels": ["Home/Landlord emails.md"],
+    "why": "The writer logs this reply in the landlord email note it links; the reply note already says the same."
+  },
+  {
+    "id": "S1117",
+    "labels": [
+      "Research/World models/Object permanence test.md",
+      "Research/World models/世界模型和物理直觉.md"
+    ],
+    "why": "It adds to the physics intuition question and gives a next step for the object permanence test note."
+  },
+  {
+    "id": "S0345",
+    "labels": [
+      "Research/World models/Results table v3.md",
+      "Research/World models/Seed variance.md"
+    ],
+    "why": "The outlier belongs in the seed variance note and quantifies the seed 3 outlier the results table notes discuss."
+  },
+  {
+    "id": "S0623",
+    "labels": [
+      "Chinese/Characters I forgot how to write.md",
+      "Chinese/忘了怎么写的字.md",
+      "Chinese/提笔忘字.md"
+    ],
+    "why": "Another forgotten character fits the tagged note and both running lists of forgotten characters."
+  },
+  {
+    "id": "S0529",
+    "labels": ["Running/跑步日志 五月.md"],
+    "why": "The May log gains the week-three entry; the knee note is tagged health and cannot receive it."
+  },
+  {
+    "id": "S0020",
+    "labels": ["Books/Ishiguro ranked.md"],
+    "why": "It is a ranking question; the line on the ending serves the ranking."
+  },
+  {
+    "id": "S0480",
+    "labels": ["Papers/GelSight.md", "Projects/Gripper/Wei tactile idea.md"],
+    "why": "The lighting limit belongs both to the GelSight note's section on fitting soft fingers and to Wei's in-finger tactile idea."
+  },
+  {
+    "id": "S0087",
+    "labels": ["People/Daniel Go games.md", "People/Daniel.md"],
+    "why": "The agreed 13x13 rematch advances both the Daniel games note and Daniel's note, which records the rematch he owes."
+  },
+  {
+    "id": "S1037",
+    "labels": ["Work/Meetings/2026-04-08 Funding review prep.md"],
+    "why": "The worry about the gripper budget and the one-page justification are the subject of the funding review prep note."
+  },
+  {
+    "id": "S0893",
+    "labels": ["Projects/Gripper/Marta 订货.md"],
+    "why": "The valve and hose deadline is Marta's order note; the order list is tagged money and so cannot receive it."
+  },
+  {
+    "id": "S0928",
+    "labels": ["Home/Bookshelf build.md", "Home/Sam 装书架.md"],
+    "why": "The shelf finally assembled by Sam updates both the bookshelf build and the note on Sam putting it together."
+  },
+  {
+    "id": "S0979",
+    "labels": ["Home/Landlord emails.md", "Home/Leaking kitchen tap.md"],
+    "why": "The landlord's reply and repair visit belong in the landlord email timeline and the leaking tap note."
+  },
+  {
+    "id": "S0022",
+    "labels": ["Tea/Dan cong Mi Lan Xiang.md", "Tea/Gaiwan vs pot.md"],
+    "why": "The side-by-side brew adds to the gaiwan versus pot comparison and to the Dan cong note's infusion record."
+  },
+  {
+    "id": "S0841",
+    "labels": ["Home/房东又涨租了.md"],
+    "why": "The rise and the plan to list repairs first are the subject of the rent rise note, which already holds this plan."
+  },
+  {
+    "id": "S0530",
+    "labels": ["Chinese/四川话和普通话.md"],
+    "why": "The passage asks for 巴适 to be added to the linked dialect note; Dad's accent list is only a shared person."
+  },
+  {
+    "id": "S1205",
+    "labels": ["Projects/Gripper/Demo prep.md", "Work/Meetings/2026-09-16 Demo 前 prep.md"],
+    "why": "Packing spare fingers and the pump for the demo belongs in the demo prep meeting's checklist and the gripper demo prep to-do."
+  },
+  {
+    "id": "S0682",
+    "labels": ["Travel/福建行程 (Travel).md"],
+    "why": "Booking a room near Xiamen airport on day one adds to the named 福建行程 itinerary."
+  },
+  {
+    "id": "S0822",
+    "labels": ["Tea/Wuyishan day 2.md"],
+    "why": "The solo Tianyou Peak climb belongs in the linked Wuyishan day 2 note; the trip note's day two is a different walk."
+  },
+  {
+    "id": "S1132",
+    "labels": ["Projects/Gripper/Demo prep.md", "Work/Meetings/2026-09-16 Demo 前 prep.md"],
+    "why": "The leak test as critical path and the spares are the demo prep meeting's subject and the gripper demo prep's to-do."
+  },
+  {
+    "id": "S1227",
+    "labels": ["Running/Sunday long run 然后打电话.md"],
+    "why": "Long run then the call with Mum is exactly the long run and call note; the other is a single 14 km run."
+  },
+  {
+    "id": "S1414",
+    "labels": ["Papers/GelSight.md", "Projects/Gripper/Wei tactile idea.md"],
+    "why": "The two-week gel life adds to Wei's tactile idea and to the GelSight note's warning about gel wear."
+  },
+  {
+    "id": "S0850",
+    "labels": ["Projects/Gripper/手指材料选择.md"],
+    "why": "Choosing between the silicones on tear strength is the material decision note's subject."
+  },
+  {
+    "id": "S1348",
+    "labels": ["Code/Wei 的 code review.md"],
+    "why": "How the PR feedback is split adds to the Wei code review note; the mentoring part carries no content for Wei's note."
+  },
+  {
+    "id": "S1433",
+    "labels": ["Papers/TD-MPC2.md"],
+    "why": "The three-step planning horizon is a fact about the TD-MPC2 paper, recorded in its paper note."
+  },
+  {
+    "id": "S0299",
+    "labels": [],
+    "why": "Bird seed for pigeons does not add to the balcony plants note, which is about the plants."
+  },
+  {
+    "id": "S1394",
+    "labels": ["Cooking/水煮鱼.md"],
+    "why": "The prep list is for the 水煮鱼; the guest count is already in the menu and adds nothing there."
+  },
+  {
+    "id": "S1095",
+    "labels": ["Tea/Anxi Tieguanyin farm.md", "Tea/铁观音 清香还是浓香.md"],
+    "why": "The heavy roast of the Anxi batch and Mr Chen's remark add to both the roast note and the Anxi farm note."
+  },
+  {
+    "id": "S1226",
+    "labels": ["Work/Meetings/2026-06-02 世界模型研讨会.md"],
+    "why": "The latent versus pixel claim and the contact-rich question are the workshop note's open question, with a next step."
+  },
+  {
+    "id": "S0920",
+    "labels": ["Home/家里的茶桌.md", "Tea/茶席.md"],
+    "why": "Sam's spill soaking the mat adds to the tea table's spill problems and the tea setting's mat and saucer to-dos."
+  },
+  {
+    "id": "S0635",
+    "labels": ["Music/F chord.md", "Music/练琴记录 五月.md"],
+    "why": "Four practice days belong in the May practice log and the F chord no longer muffled belongs in the F chord note."
+  },
+  {
+    "id": "S1346",
+    "labels": ["Home/Bedroom ceiling damp patch.md", "Home/Fix before spring.md"],
+    "why": "Progress on the spring checklist and calling the landlord about the damp patch add to both notes."
+  },
+  {
+    "id": "S0978",
+    "labels": ["Maths/雅可比矩阵直觉.md"],
+    "why": "The Jacobian as best linear approximation is exactly the Chinese Jacobian intuition note."
+  },
+  {
+    "id": "S0256",
+    "labels": ["People/Gift ideas bank.md", "People/小雨.md"],
+    "why": "The portfolio idea for 小雨's birthday adds to her note and to the gift ideas bank, which has her entry."
+  },
+  {
+    "id": "S1110",
+    "labels": ["People/外婆.md", "Tea/爸妈寄的茶.md"],
+    "why": "外婆 wanting 蒙顶甘露 adds to her note, and checking what is left adds a next step to the parcel tea note."
+  },
+  {
+    "id": "S1245",
+    "labels": [
+      "Research/World models/Tactile in the world model.md",
+      "Work/Meetings/2026-06-02 世界模型研讨会.md"
+    ],
+    "why": "Tom's tactile VAE suggestion answers the workshop's open question and adds to the tactile world model note."
+  },
+  {
+    "id": "S1288",
+    "labels": ["Tea/和 Sam 喝茶.md", "Tea/福鼎白茶.md"],
+    "why": "Sam's description of the aged white tea adds to the 寿眉 tasting note and to the note on tea with Sam."
+  },
+  {
+    "id": "S1452",
+    "labels": ["Books/Reading list 2025.md", "Books/The Soul of a New Machine.md"],
+    "why": "Priya's recommendation adds to the book's note and the plan to read it to the reading list."
+  },
+  {
+    "id": "S1055",
+    "labels": ["Books/Dark Forest 黑暗森林 and lab politics.md"],
+    "why": "The lab politics joke with Sam is the Dark Forest note's subject; the reread note is only linked."
+  },
+  {
+    "id": "S0060",
+    "labels": ["Tea/Gaiwan vs pot.md", "Tea/Yixing pot seasoning.md"],
+    "why": "Seasoning the new pot adds to the seasoning note and the preference for a pot with roasted tea to the comparison."
+  },
+  {
+    "id": "S1165",
+    "labels": ["Chinese/成语 in lab meeting.md"],
+    "why": "Idioms used at lab meeting belong in that note; 半途而废 is already in the marathon idioms note."
+  },
+  {
+    "id": "S0478",
+    "labels": ["Research/World models/Seed variance.md"],
+    "why": "The five-seed spread is the seed variance note's subject; the other note only states the rule."
+  },
+  {
+    "id": "S1352",
+    "labels": ["Cycling/Brighton ride debrief.md", "Cycling/Brighton 之后.md"],
+    "why": "Heavy legs, mood and Daniel's audax idea add to both the Brighton debrief and the Brighton 之后 recovery note."
+  },
+  {
+    "id": "S1072",
+    "labels": ["Research/Robot learning/teleop 手感.md"],
+    "why": "VR fatigue and the armrest test are the teleop feel note's subject; the comparison only shares the theme."
+  },
+  {
+    "id": "S0606",
+    "labels": ["Home/打扫清单.md"],
+    "why": "This week's cleaning items are the cleaning list's subject."
+  },
+  {
+    "id": "S0341",
+    "labels": ["Projects/Gripper/Pump noise.md", "Projects/Gripper/气泵选型.md"],
+    "why": "The pump's measured noise confirms the shortlist and adds to the pump noise note."
+  },
+  {
+    "id": "S0090",
+    "labels": ["Running/Shoe rotation mileage.md", "Running/Shoes.md"],
+    "why": "Wear at 600 km belongs in the mileage note, and the need for a new pair in the shoe rotation note."
+  },
+  {
+    "id": "S1086",
+    "labels": ["Photography/Ektar vs Portra 色彩.md"],
+    "why": "An indoor yellow cast on Portra and trying Ektar adds to the comparison; the Marshes note is one outdoor roll."
+  },
+  {
+    "id": "S1367",
+    "labels": ["Running/Fuelling.md"],
+    "why": "Eating earlier on long runs adds to the fuelling note; 周日长跑 is a single run entry."
+  },
+  {
+    "id": "S1154",
+    "labels": ["Research/Robot learning/强化学习名词表.md"],
+    "why": "The RL glossary with state versus observation is the 强化学习名词表 note."
+  },
+  {
+    "id": "S0084",
+    "labels": ["Cooking/Pantry.md", "Cooking/Shopping list Saturday.md"],
+    "why": "Running out of black beans adds to the pantry stock and is an item for the Saturday shopping list."
+  },
+  {
+    "id": "S1265",
+    "labels": ["People/舅舅一家.md", "Travel/回成都清单.md"],
+    "why": "Green tea for 舅舅 adds to his family's gift list and, with the medicine, to the Chengdu packing list."
+  },
+  {
+    "id": "S1182",
+    "labels": ["Chinese/Lookalike characters.md"],
+    "why": "Swapping 蠢 and 春 is a lookalike pair, not a character forgotten."
+  },
+  {
+    "id": "S1447",
+    "labels": ["Music/Twenty minute routine.md"],
+    "why": "The week's result is about the twenty minute routine; it adds no rate to the changes per minute log."
+  },
+  {
+    "id": "S1080",
+    "labels": ["Go/Tournament day notes.md"],
+    "why": "The tournament preparation and lunch lesson belong in the tournament notes; the club is only the venue."
+  },
+  {
+    "id": "S1225",
+    "labels": ["Work/Meetings/2026-08-07 组会后记.md"],
+    "why": "Okafor's answer on the dataset adds to the group meeting note that records Priya's question."
+  },
+  {
+    "id": "S1454",
+    "labels": ["Books/Finished this year.md", "Books/Ishiguro ranked.md"],
+    "why": "The finished Ishiguro and its 3.5 rating add to both the year's table and the Ishiguro ranking."
+  },
+  {
+    "id": "S0431",
+    "labels": ["Research/World models/Sam asked what a world model is.md"],
+    "why": "Explaining world models to Sam with the cup example is the Sam note's subject."
+  },
+  {
+    "id": "S0189",
+    "labels": ["People/Birthdays.md"],
+    "why": "Mum's March birthday and the time difference belong in the birthdays note; the short note adds nothing new."
+  },
+  {
+    "id": "S0358",
+    "labels": ["Projects/Gripper/Reading list soft grippers.md"],
+    "why": "The reading order is the soft gripper reading list's subject."
+  }
+]

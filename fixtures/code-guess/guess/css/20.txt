@@ -1,0 +1,7 @@
+.empty-results::after {
+  content: "没有找到匹配的笔记";
+  display: block;
+  padding-block: 2rem;
+  color: #626e78;
+  text-align: center;
+}

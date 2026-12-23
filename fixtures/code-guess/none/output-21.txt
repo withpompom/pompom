@@ -1,0 +1,5 @@
+  collecting survey records ... done
+  checking date formats ....... done
+  comparing station names ..... 2 unresolved
+  writing review report ....... done
+Inspection completed with 2 items requiring attention.

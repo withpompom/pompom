@@ -1,0 +1,3 @@
+Normal   ScalingReplicaSet   deployment/chart-worker   Scaled up replica set chart-worker-6b2 to 3
+Normal   SuccessfulCreate   replicaset/chart-worker-6b2   Created pod chart-worker-6b2-vm84r
+Warning  BackOff            pod/chart-worker-6b2-vm84r   Back-off restarting failed container

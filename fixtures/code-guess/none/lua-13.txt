@@ -1,0 +1,5 @@
+table.sort(invoices, function(left, right)
+    if left.due == right.due then return left.cents > right.cents end
+    return left.due < right.due
+end)
+print(string.format("pending invoices: %d", #invoices))

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Find and replace</title>
+<!-- The find bar with Replace shown (docs/find-replace-plan.md, 4.1; build step 3): the first line
+     keeps its field, count, Previous, Next and Close, the three toggles inside the field's right
+     edge (each named on hover and to screen readers), and a chevron before the field that shows
+     and hides Replace (16 November 2026: no second "Replace" on the first line); the second line lines up under it with the replacement field,
+     Replace and Replace all. At 390 px the buttons wrap under their field. Colours are the app's
+     tokens (apps/web/src/styles.css). Pictured by `pnpm exec tsx scripts/mockup-shots.ts
+     find-replace`: ?theme=light|dark, &state=replace|pattern|done. -->
+<style>
+  .light {
+    --ground: #f2f3f5; --card: #ffffff; --line: #d9dce3; --ink: #16181d; --muted: #3a4050;
+    --muted-2: #4a5060; --agent: #2f4fd0; --highlight: #fff1c2; --on: #e2e7fb;
+    --shadow: rgb(22 24 29 / 0.14);
+  }
+  .dark {
+    --ground: #101216; --card: #181b21; --line: #2d323c; --ink: #e8e6e1; --muted: #b6bac4;
+    --muted-2: #9ca2ae; --agent: #8fa4ff; --highlight: #4d4018; --on: #252c45;
+    --shadow: rgb(0 0 0 / 0.5);
+  }
+  :root {
+    --serif: "Newsreader", "Songti SC", Georgia, serif;
+    --sans: "IBM Plex Sans", "PingFang SC", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--sans); }
+  .top {
+    height: 56px; border-bottom: 1px solid var(--line); display: flex; align-items: center;
+    padding: 0 24px; gap: 16px; font-size: 14px; color: var(--muted);
+  }
+  .top b { color: var(--ink); font-weight: 600; }
+  .column { max-width: 720px; margin: 0 auto; padding: 0 24px; position: relative; }
+  .paper { padding: 150px 0 40px; font-family: var(--serif); font-size: 18px; line-height: 1.65; }
+  .paper h1 { font-size: 32px; font-weight: 600; margin: 0 0 18px; line-height: 1.2; }
+  .paper p { margin: 0 0 16px; }
+  .paper .meta { font-family: var(--sans); font-size: 13px; color: var(--muted-2); margin: -8px 0 22px; }
+  mark { background: var(--highlight); color: inherit; border-radius: 2px; }
+  mark.cur { text-decoration: underline 2px; text-underline-offset: 3px; }
+
+  /* The bar: as styles.css has it, with the second line. */
+  .find-bar {
+    position: absolute; top: 30px; left: 24px; right: 24px; z-index: 5;
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    box-shadow: 0 6px 18px var(--shadow); padding: 6px 8px; font: 400 14px var(--sans);
+    display: grid; grid-template-columns: 1fr auto; column-gap: 8px; row-gap: 6px;
+  }
+  .line { display: contents; }
+  .field {
+    position: relative; display: flex; align-items: center; min-width: 0;
+    border: 1px solid var(--line); border-radius: 8px; background: var(--card);
+  }
+  .field.focus {
+    border-color: color-mix(in srgb, var(--agent) 55%, var(--line));
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--agent) 22%, transparent);
+  }
+  .field .text { flex: 1; padding: 6px 10px; white-space: nowrap; overflow: hidden; color: var(--ink); }
+  .field .text.ph { color: var(--muted-2); }
+  .caret { display: inline-block; width: 1.5px; height: 17px; background: var(--ink); vertical-align: -3px; margin-left: 1px; }
+  .toggles { display: flex; gap: 2px; padding-right: 4px; }
+  .tog {
+    font: 500 12.5px var(--sans); color: var(--muted-2); border-radius: 5px; padding: 2px 5px;
+    min-width: 24px; text-align: center; border: 1px solid transparent;
+  }
+  .tog.on { color: var(--ink); background: var(--on); border-color: color-mix(in srgb, var(--agent) 35%, transparent); }
+  .tog.ww { text-decoration: underline 1px; text-underline-offset: 3px; }
+  .pair { display: flex; align-items: center; gap: 4px; min-width: 0; }
+  .pair .field { flex: 1; }
+  .disc, .disc-gap { flex: none; width: 22px; height: 30px; display: grid; place-items: center; }
+  .disc { color: var(--ink); border-radius: 6px; background: var(--ground); }
+  .tip {
+    position: absolute; top: 34px; right: 2px; z-index: 6; white-space: nowrap; font-size: 12px;
+    background: var(--ink); color: var(--card); padding: 3px 7px; border-radius: 5px;
+  }
+  .acts { display: flex; align-items: center; gap: 2px; white-space: nowrap; }
+  .count { color: var(--muted); min-width: 6em; padding: 0 4px; }
+  .btn {
+    color: var(--muted); padding: 4px 6px; border-radius: 6px; display: inline-flex;
+    align-items: center; gap: 3px;
+  }
+  .btn.open { color: var(--ink); background: var(--ground); }
+  .btn.do { color: var(--ink); border: 1px solid var(--line); padding: 3px 9px; }
+  .btn.dim { opacity: 0.45; }
+  .preview {
+    grid-column: 1; font-size: 12.5px; color: var(--muted-2); padding: 0 11px 0 37px; margin-top: -3px;
+  }
+  .preview .to { color: var(--ink); }
+  .said { color: var(--muted); padding: 0 4px; }
+
+  /* Phone width: the buttons wrap under their field. */
+  .narrow .column { padding: 0 16px; }
+  .narrow .find-bar { left: 12px; right: 12px; grid-template-columns: 1fr; }
+  .narrow .acts { justify-content: flex-end; flex-wrap: wrap; }
+  .narrow .count { min-width: 0; margin-right: auto; }
+  .narrow .paper { padding-top: 236px; font-size: 17px; }
+  .narrow .paper h1 { font-size: 26px; }
+  .narrow .top { padding: 0 16px; }
+  .narrow .hide-narrow { display: none; }
+  /* The pattern's preview stays under its field, before the buttons. */
+  .narrow .line:nth-child(2) .acts { order: 2; }
+  .narrow .preview { order: 1; }
+</style>
+</head>
+<body>
+<script>
+  const q = new URLSearchParams(location.search);
+  document.documentElement.className = q.get("theme") === "dark" ? "dark" : "light";
+  if (innerWidth < 600) document.documentElement.classList.add("narrow");
+  const state = q.get("state") ?? "replace";
+  const svgUp = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 8.5 7 5l3.5 3.5"/></svg>';
+  const svgDown = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 5.5 7 9l3.5-3.5"/></svg>';
+  const svgX = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4l6 6M10 4l-6 6"/></svg>';
+  const chev = '<svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 4.5 6 7.5l3-3"/></svg>';
+  const pattern = state === "pattern";
+  const done = state === "done";
+  const find = pattern ? "(\\w+) (\\w+)" : "colour";
+  const repl = pattern ? "$2, $1" : "color";
+  const toggles = `<span class="toggles">
+      <span class="tog" role="switch" aria-checked="false" aria-label="Match case" title="Match case">Aa</span>
+      <span class="tog ww" role="switch" aria-checked="false" aria-label="Whole words" title="Match whole words only (not for Chinese)">ab</span>${state === "replace" ? '<span class="tip">Match whole words only (not for Chinese)</span>' : ""}
+      <span class="tog${pattern ? " on" : ""}" role="switch" aria-checked="${pattern}" aria-label="Pattern" title="Pattern">.*</span></span>`;
+  const count = done ? '<span class="said">Replaced 12</span>' : `<span class="count">${pattern ? "1 of 4" : "3 of 12"}</span>`;
+  const bar = `
+  <div class="find-bar" role="search">
+    <div class="line">
+      <div class="pair"><span class="disc" role="button" aria-expanded="true" aria-label="Hide Replace" title="Hide Replace">${chev}</span><div class="field${done ? " focus" : ""}"><span class="text">${find}${done ? '<span class="caret"></span>' : ""}</span>${toggles}</div></div>
+      <div class="acts">${count}
+        <span class="btn" title="Previous">${svgUp}</span><span class="btn" title="Next">${svgDown}</span>
+        <span class="btn" title="Close">${svgX}</span></div>
+    </div>
+    <div class="line">
+      <div class="pair"><span class="disc-gap"></span><div class="field${done ? "" : " focus"}"><span class="text">${repl}${done ? "" : '<span class="caret"></span>'}</span></div></div>
+      <div class="acts">${done
+        ? '<span class="btn do">Undo</span><span class="btn do dim">Replace</span><span class="btn do dim">Replace all</span>'
+        : '<span class="btn do">Replace</span><span class="btn do">Replace all</span>'}</div>
+    </div>
+    ${pattern ? '<div class="preview">Ada Lovelace <span class="to">→ Lovelace, Ada</span></div>' : ""}
+  </div>`;
+  const m = (w, cur) => (done ? "color" : `<mark${cur ? ' class="cur"' : ""}>${w}</mark>`);
+  const note = pattern
+    ? `<h1>Reading list</h1><p class="meta">Note · 4 names</p>
+       <p><mark class="cur">Ada Lovelace</mark>, on the engine's notes.</p>
+       <p><mark>Grace Hopper</mark>, on compilers and nanoseconds.</p>
+       <p><mark>Alan Turing</mark>, computable numbers; then <mark>Claude Shannon</mark> on information.</p>`
+    : `<h1>Paint for the hallway</h1><p class="meta">Note · edited today</p>
+       <p>The ${m("colour")} card from the shop has three greys. The warmest ${m("colour")} reads best at night; the ${m("colour", true)} by the door is too cold.</p>
+       <p>Ask about a ${m("colour")} match for the skirting, and whether the ${m("colour")} holds in a north light. 走廊的颜色要暖一点。</p>
+       <p>Keep the old tin: its ${m("colour")} name is on the lid.</p>`;
+  document.body.innerHTML = `
+    <div class="top"><b>Pompom</b><span class="hide-narrow">Today</span><span class="hide-narrow">Graph</span></div>
+    <div class="column">${bar}<div class="paper">${note}</div></div>`;
+</script>
+</body>
+</html>

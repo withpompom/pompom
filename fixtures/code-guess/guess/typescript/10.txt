@@ -1,0 +1,4 @@
+type FrameEvent = { kind: 'frame'; timestamp: number; pixels: Uint8Array };
+type StopEvent = { kind: 'stop'; reason?: string };
+type CameraEvent = FrameEvent | StopEvent;
+const listeners = new Set<(event: CameraEvent) => void>();

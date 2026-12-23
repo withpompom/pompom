@@ -1,0 +1,1824 @@
+[
+ {
+  "id": "B031",
+  "labels": [
+   "Films/Ozu notes.md"
+  ],
+  "why": "Tokyo Story, parents, unsaid"
+ },
+ {
+  "id": "B086",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A034",
+  "labels": [
+   "Home/Tenancy renewal.md"
+  ],
+  "why": "lease renewal, haggle rent"
+ },
+ {
+  "id": "C044",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A097",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A016",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C031",
+  "labels": [
+   "Health/Jet lag after Chengdu.md",
+   "Travel/Jet lag.md"
+  ],
+  "why": "jet lag routine"
+ },
+ {
+  "id": "B025",
+  "labels": [
+   "Music/Metronome settings.md"
+  ],
+  "why": "metronome 60 +5 rule"
+ },
+ {
+  "id": "C052",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C030",
+  "labels": [
+   "Chinese/Stroke order rules.md"
+  ],
+  "why": "stroke order"
+ },
+ {
+  "id": "C002",
+  "labels": [
+   "Home/Chilli seedlings.md"
+  ],
+  "why": "Mum seeds seedlings pricked out"
+ },
+ {
+  "id": "C054",
+  "labels": [
+   "Travel/Gifts for parents.md"
+  ],
+  "why": "gift for Mum"
+ },
+ {
+  "id": "C039",
+  "labels": [
+   "People/Priya.md"
+  ],
+  "why": "Priya postdoc"
+ },
+ {
+  "id": "C050",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A096",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C021",
+  "labels": [
+   "Chinese/静夜思.md"
+  ],
+  "why": "copying the poem"
+ },
+ {
+  "id": "C015",
+  "labels": [
+   "Home/洗衣机异响.md"
+  ],
+  "why": "washer spin noise"
+ },
+ {
+  "id": "B095",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C081",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A049",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C001",
+  "labels": [
+   "Home/Boiler pressure.md"
+  ],
+  "why": "boiler pressure top up"
+ },
+ {
+  "id": "B022",
+  "labels": [
+   "Tea/养壶.md",
+   "Tea/Yixing pot seasoning.md"
+  ],
+  "why": "seasoning zisha pot"
+ },
+ {
+  "id": "A084",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C035",
+  "labels": [
+   "Home/Winter heating costs.md"
+  ],
+  "why": "energy bills"
+ },
+ {
+  "id": "C053",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B047",
+  "labels": [
+   "Health/Sleep hygiene rules.md"
+  ],
+  "why": "sleep window noise"
+ },
+ {
+  "id": "C064",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A032",
+  "labels": [
+   "Code/rsync flags.md"
+  ],
+  "why": "rsync dry run excludes"
+ },
+ {
+  "id": "A066",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A082",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A099",
+  "labels": [
+   "Ideas/Tea timer.md"
+  ],
+  "why": "ESP32 tea timer"
+ },
+ {
+  "id": "B073",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C068",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B021",
+  "labels": [
+   "Tea/Water for tea.md"
+  ],
+  "why": "hard water tea"
+ },
+ {
+  "id": "C093",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A035",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B090",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B064",
+  "labels": [
+   "Tea/成都茶馆.md"
+  ],
+  "why": "Chengdu teahouse"
+ },
+ {
+  "id": "A004",
+  "labels": [
+   "Maths/Cholesky and sampling.md"
+  ],
+  "why": "sampling gaussian"
+ },
+ {
+  "id": "A074",
+  "labels": [
+   "Research/World models/Action repeat.md"
+  ],
+  "why": "action repeat 2"
+ },
+ {
+  "id": "B014",
+  "labels": [
+   "Music/Tuning.md"
+  ],
+  "why": "harmonic tuning"
+ },
+ {
+  "id": "B079",
+  "labels": [
+   "Home/洗衣机异响.md"
+  ],
+  "why": "washer noise"
+ },
+ {
+  "id": "C100",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B006",
+  "labels": [
+   "Cooking/Knife sharpening.md"
+  ],
+  "why": "sharpening blade"
+ },
+ {
+  "id": "C083",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B050",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A024",
+  "labels": [
+   "Projects/Gripper/抓鸡蛋测试.md"
+  ],
+  "why": "egg grasp test v3"
+ },
+ {
+  "id": "B100",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C036",
+  "labels": [
+   "Papers/Soft grippers review 软体抓手.md"
+  ],
+  "why": "tendon driven fingers paper"
+ },
+ {
+  "id": "B016",
+  "labels": [
+   "Go/Ladder reading.md"
+  ],
+  "why": "ladder reading"
+ },
+ {
+  "id": "C077",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B027",
+  "labels": [
+   "Cycling/Chain wear.md",
+   "Cycling/Bike service schedule.md"
+  ],
+  "why": "chain wear 0.75"
+ },
+ {
+  "id": "C037",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B032",
+  "labels": [
+   "Films/Arrival.md"
+  ],
+  "why": "Arrival logograms vs hanzi"
+ },
+ {
+  "id": "C082",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A029",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B087",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A068",
+  "labels": [
+   "Papers/Fin Ray gripper.md",
+   "Projects/Gripper/Bellows vs fin ray.md"
+  ],
+  "why": "Festo fin ray"
+ },
+ {
+  "id": "B058",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A071",
+  "labels": [
+   "Code/git bisect.md"
+  ],
+  "why": "git bisect"
+ },
+ {
+  "id": "C051",
+  "labels": [
+   "Cooking/回锅肉.md"
+  ],
+  "why": "learn huiguorou"
+ },
+ {
+  "id": "B093",
+  "labels": [
+   "Home/Leaking kitchen tap.md",
+   "Home/Landlord emails.md"
+  ],
+  "why": "plumber landlord"
+ },
+ {
+  "id": "C003",
+  "labels": [
+   "Home/Sofa decision.md"
+  ],
+  "why": "sofa choice"
+ },
+ {
+  "id": "A041",
+  "labels": [
+   "Work/Lab/Robotics course plan 2025.md"
+  ],
+  "why": "lecture planning"
+ },
+ {
+  "id": "B046",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A015",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A076",
+  "labels": [
+   "Projects/Gripper/Pump noise.md"
+  ],
+  "why": "pump rhythm"
+ },
+ {
+  "id": "B018",
+  "labels": [
+   "Running/Fuelling.md"
+  ],
+  "why": "oats gels fuelling"
+ },
+ {
+  "id": "A005",
+  "labels": [
+   "Research/Robot learning/Success rate is not enough.md"
+  ],
+  "why": "score by damage"
+ },
+ {
+  "id": "A053",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B082",
+  "labels": [
+   "People/周日电话.md"
+  ],
+  "why": "Sunday call with parents"
+ },
+ {
+  "id": "B029",
+  "labels": [
+   "Health/Vitamin D.md"
+  ],
+  "why": "vitamin D"
+ },
+ {
+  "id": "A037",
+  "labels": [
+   "Books/Braiding Sweetgrass.md"
+  ],
+  "why": "one chapter a week"
+ },
+ {
+  "id": "C089",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C009",
+  "labels": [
+   "Money/Council tax.md"
+  ],
+  "why": "council tax instalments"
+ },
+ {
+  "id": "C075",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A085",
+  "labels": [
+   "Papers/RT-2.md"
+  ],
+  "why": "action tokenisation"
+ },
+ {
+  "id": "C017",
+  "labels": [
+   "Home/花椒盆栽.md"
+  ],
+  "why": "Sichuan pepper sapling"
+ },
+ {
+  "id": "C016",
+  "labels": [
+   "Home/绿萝黄叶.md"
+  ],
+  "why": "yellow leaves overwatering"
+ },
+ {
+  "id": "B037",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C095",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A039",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C097",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B063",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B075",
+  "labels": [
+   "Health/Health admin.md"
+  ],
+  "why": "dentist appointment"
+ },
+ {
+  "id": "B019",
+  "labels": [
+   "Cooking/Rice cooker ratio.md"
+  ],
+  "why": "rice water ratio"
+ },
+ {
+  "id": "A086",
+  "labels": [
+   "Research/Robot learning/teleop 手感.md",
+   "Research/Robot learning/Spacemouse vs VR teleop.md"
+  ],
+  "why": "haptic teleop"
+ },
+ {
+  "id": "B012",
+  "labels": [
+   "Films/Friday film night rules.md"
+  ],
+  "why": "film night rules"
+ },
+ {
+  "id": "A044",
+  "labels": [
+   "Projects/Gripper/Bend angle model.md"
+  ],
+  "why": "fibre bend sensing"
+ },
+ {
+  "id": "B088",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B096",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A006",
+  "labels": [
+   "Code/jq recipes.md"
+  ],
+  "why": "filter exported JSON"
+ },
+ {
+  "id": "A003",
+  "labels": [
+   "Ideas/Film scan archive.md"
+  ],
+  "why": "negatives naming"
+ },
+ {
+  "id": "A064",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B067",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B071",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B065",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A026",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A014",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C060",
+  "labels": [
+   "Projects/Gripper/Slip detection idea.md"
+  ],
+  "why": "slip from vibration"
+ },
+ {
+  "id": "B020",
+  "labels": [
+   "Cooking/Pixian doubanjiang.md",
+   "Cooking/Mapo tofu.md"
+  ],
+  "why": "fry doubanjiang"
+ },
+ {
+  "id": "B034",
+  "labels": [
+   "Cycling/Brake pads.md"
+  ],
+  "why": "rear pads worn"
+ },
+ {
+  "id": "C007",
+  "labels": [
+   "Home/Monstera repotting.md"
+  ],
+  "why": "repotting big plant"
+ },
+ {
+  "id": "B076",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A033",
+  "labels": [
+   "Books/Foyles 逛书店.md"
+  ],
+  "why": "Foyles"
+ },
+ {
+  "id": "C011",
+  "labels": [
+   "Money/New bike decision.md"
+  ],
+  "why": "old bike vs new"
+ },
+ {
+  "id": "A065",
+  "labels": [
+   "Projects/Gripper/Delamination.md"
+  ],
+  "why": "layer peels after 200 cycles"
+ },
+ {
+  "id": "B051",
+  "labels": [
+   "Tea/成都茶馆.md"
+  ],
+  "why": "grandfather tea Chengdu"
+ },
+ {
+  "id": "A025",
+  "labels": [
+   "Home/洗衣机异响.md"
+  ],
+  "why": "washer broke"
+ },
+ {
+  "id": "C041",
+  "labels": [
+   "Ideas/Failure log.md"
+  ],
+  "why": "log what went wrong"
+ },
+ {
+  "id": "C048",
+  "labels": [
+   "Money/Big purchases 2025.md"
+  ],
+  "why": "new laptop"
+ },
+ {
+  "id": "C006",
+  "labels": [
+   "Home/Leaking kitchen tap.md"
+  ],
+  "why": "dripping tap"
+ },
+ {
+  "id": "B059",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A002",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B098",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B060",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C049",
+  "labels": [
+   "Papers/Soft grippers review 软体抓手.md"
+  ],
+  "why": "soft robotics survey"
+ },
+ {
+  "id": "C071",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A027",
+  "labels": [
+   "Projects/Gripper/Pump noise.md"
+  ],
+  "why": "pump noise reservoir"
+ },
+ {
+  "id": "A012",
+  "labels": [
+   "Code/pressure sensor calibration.md",
+   "Projects/Gripper/传感器标定.md"
+  ],
+  "why": "pressure sensor calibration"
+ },
+ {
+  "id": "B074",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C088",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A020",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A094",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C066",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A055",
+  "labels": [
+   "Papers/Pneunets.md"
+  ],
+  "why": "moulded air chamber fingers"
+ },
+ {
+  "id": "C090",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B015",
+  "labels": [
+   "Music/Fingertip calluses.md"
+  ],
+  "why": "calluses"
+ },
+ {
+  "id": "A007",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A077",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B056",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C057",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C070",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C047",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C014",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A011",
+  "labels": [
+   "Maths/Jensen inequality.md"
+  ],
+  "why": "log concave"
+ },
+ {
+  "id": "B035",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A063",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B030",
+  "labels": [
+   "Health/Magnesium trial.md"
+  ],
+  "why": "magnesium"
+ },
+ {
+  "id": "C059",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A067",
+  "labels": [
+   "Projects/Gripper/Cure time vs temperature.md"
+  ],
+  "why": "oven cure"
+ },
+ {
+  "id": "A087",
+  "labels": [
+   "Projects/Gripper/硅胶气味和通风.md"
+  ],
+  "why": "fumes fume hood"
+ },
+ {
+  "id": "C062",
+  "labels": [
+   "Cooking/番茄炒蛋.md"
+  ],
+  "why": "tomato egg"
+ },
+ {
+  "id": "C022",
+  "labels": [
+   "Chinese/守株待兔.md"
+  ],
+  "why": "stump and hare"
+ },
+ {
+  "id": "B023",
+  "labels": [
+   "Go/Tsumego routine.md",
+   "Go/每日死活题.md"
+  ],
+  "why": "daily tsumego"
+ },
+ {
+  "id": "C087",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B002",
+  "labels": [
+   "Running/Cadence.md"
+  ],
+  "why": "cadence"
+ },
+ {
+  "id": "A047",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A050",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C080",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C079",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B004",
+  "labels": [
+   "Tea/Gaiwan vs pot.md"
+  ],
+  "why": "gaiwan vs pot"
+ },
+ {
+  "id": "B061",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C005",
+  "labels": [
+   "Home/Bookshelf build.md"
+  ],
+  "why": "bookcase brackets"
+ },
+ {
+  "id": "C055",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B001",
+  "labels": [
+   "Running/Taper.md"
+  ],
+  "why": "taper week"
+ },
+ {
+  "id": "A095",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A030",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A046",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C025",
+  "labels": [
+   "Money/Tea spending.md",
+   "Tea/Tea budget.md"
+  ],
+  "why": "tea overspend"
+ },
+ {
+  "id": "A038",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B033",
+  "labels": [
+   "Photography/ND filter.md"
+  ],
+  "why": "built-in ND"
+ },
+ {
+  "id": "B008",
+  "labels": [
+   "Cooking/Starter feeding log.md"
+  ],
+  "why": "starter feeding"
+ },
+ {
+  "id": "A023",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C085",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C027",
+  "labels": [
+   "People/Priya baby gift.md"
+  ],
+  "why": "baby gift"
+ },
+ {
+  "id": "B085",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A031",
+  "labels": [
+   "Projects/Gripper/Mould release.md"
+  ],
+  "why": "demould spray"
+ },
+ {
+  "id": "B048",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B053",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B028",
+  "labels": [
+   "Cycling/Tyre pressure.md"
+  ],
+  "why": "tyre pressures"
+ },
+ {
+  "id": "A059",
+  "labels": [
+   "Cooking/Mum's 腊肉 package.md",
+   "Tea/爸妈寄的茶.md"
+  ],
+  "why": "parcel from Mum"
+ },
+ {
+  "id": "A080",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B055",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B003",
+  "labels": [
+   "Cooking/Chili oil.md"
+  ],
+  "why": "red oil"
+ },
+ {
+  "id": "A069",
+  "labels": [
+   "Code/bf16 vs fp16.md"
+  ],
+  "why": "bf16 fixes NaN"
+ },
+ {
+  "id": "C098",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C063",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C043",
+  "labels": [
+   "Photography/Gear list.md"
+  ],
+  "why": "camera gear"
+ },
+ {
+  "id": "B089",
+  "labels": [
+   "Private/Chengdu 的雨.md"
+  ],
+  "why": "Chengdu rain"
+ },
+ {
+  "id": "B084",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C045",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A073",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C058",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A042",
+  "labels": [
+   "Work/Lab/Fire drill.md"
+  ],
+  "why": "fire drill"
+ },
+ {
+  "id": "C033",
+  "labels": [
+   "Travel/Fushimi Inari at dawn.md"
+  ],
+  "why": "Fushimi Inari"
+ },
+ {
+  "id": "B083",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C073",
+  "labels": [
+   "Cycling/Winter commute kit.md"
+  ],
+  "why": "cold commute"
+ },
+ {
+  "id": "B070",
+  "labels": [
+   "Money/Council tax.md"
+  ],
+  "why": "council tax"
+ },
+ {
+  "id": "B013",
+  "labels": [
+   "Music/String change.md"
+  ],
+  "why": "string change"
+ },
+ {
+  "id": "B011",
+  "labels": [
+   "Photography/Lost the X100V lens cap.md"
+  ],
+  "why": "lens cap"
+ },
+ {
+  "id": "C012",
+  "labels": [
+   "People/Wei visiting student.md",
+   "Work/Lab/Wei project check-in.md"
+  ],
+  "why": "Wei check-in"
+ },
+ {
+  "id": "B092",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C092",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A083",
+  "labels": [
+   "Research/Robot learning/Camera placement.md"
+  ],
+  "why": "camera calibration"
+ },
+ {
+  "id": "C067",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A072",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B054",
+  "labels": [
+   "Ideas/Half marathon as research metaphor.md"
+  ],
+  "why": "running and papers"
+ },
+ {
+  "id": "A091",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A045",
+  "labels": [
+   "Research/Robot learning/EMA weights.md"
+  ],
+  "why": "EMA weights"
+ },
+ {
+  "id": "C042",
+  "labels": [
+   "Research/World models/Workshop or wait.md"
+  ],
+  "why": "publish now or wait"
+ },
+ {
+  "id": "B068",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A036",
+  "labels": [
+   "Maths/Wasserstein vs KL.md"
+  ],
+  "why": "KL vs OT"
+ },
+ {
+  "id": "A092",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B041",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C034",
+  "labels": [
+   "Private/ILR countdown.md"
+  ],
+  "why": "days abroad settlement"
+ },
+ {
+  "id": "A013",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B024",
+  "labels": [
+   "Health/Foam rolling.md"
+  ],
+  "why": "foam rolling"
+ },
+ {
+  "id": "A060",
+  "labels": [
+   "Books/audiobooks for long runs.md"
+  ],
+  "why": "books on long runs"
+ },
+ {
+  "id": "B078",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C018",
+  "labels": [
+   "Money/寄钱给爸妈.md",
+   "Money/Wise 汇率 tracker.md"
+  ],
+  "why": "remit to parents"
+ },
+ {
+  "id": "A054",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C026",
+  "labels": [
+   "Money/Emergency fund.md"
+  ],
+  "why": "rainy day pot"
+ },
+ {
+  "id": "A079",
+  "labels": [
+   "Books/Piranesi.md"
+  ],
+  "why": "Piranesi"
+ },
+ {
+  "id": "A093",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B066",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B069",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A062",
+  "labels": [
+   "Ideas/Negative results.md"
+  ],
+  "why": "failures hidden"
+ },
+ {
+  "id": "A001",
+  "labels": [
+   "Projects/Gripper/Slip detection idea.md"
+  ],
+  "why": "slip sound"
+ },
+ {
+  "id": "B036",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A043",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A052",
+  "labels": [
+   "Papers/颗粒阻塞抓手.md"
+  ],
+  "why": "jamming gripper"
+ },
+ {
+  "id": "B052",
+  "labels": [
+   "Photography/Scanner workflow.md"
+  ],
+  "why": "film scanner"
+ },
+ {
+  "id": "C029",
+  "labels": [
+   "Chinese/Tone pair drills.md",
+   "Chinese/Teaching Sam tones.md"
+  ],
+  "why": "tone pairs Sam"
+ },
+ {
+  "id": "A089",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C038",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C076",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C013",
+  "labels": [
+   "People/Tom thesis worries.md",
+   "Work/Lab/Supervising Tom.md"
+  ],
+  "why": "Tom stuck on report"
+ },
+ {
+  "id": "C040",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B039",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C065",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A028",
+  "labels": [
+   "Research/World models/KL balancing.md"
+  ],
+  "why": "KL weighting"
+ },
+ {
+  "id": "A048",
+  "labels": [
+   "Projects/Gripper/Finger geometry sketch.md"
+  ],
+  "why": "finger geometry search"
+ },
+ {
+  "id": "B081",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C074",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B007",
+  "labels": [
+   "Running/Shoe rotation mileage.md",
+   "Running/Shoes.md"
+  ],
+  "why": "shoe mileage"
+ },
+ {
+  "id": "A070",
+  "labels": [
+   "Running/Shoes.md"
+  ],
+  "why": "new trainers"
+ },
+ {
+  "id": "B009",
+  "labels": [
+   "Tea/Sheng puer storage.md"
+  ],
+  "why": "puer humidity"
+ },
+ {
+  "id": "B026",
+  "labels": [
+   "Music/Capo notes.md"
+  ],
+  "why": "capo fret 2"
+ },
+ {
+  "id": "B042",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C084",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A058",
+  "labels": [
+   "Research/Robot learning/Spacemouse vs VR teleop.md"
+  ],
+  "why": "spacemouse"
+ },
+ {
+  "id": "B040",
+  "labels": [
+   "Photography/Strap and bag.md"
+  ],
+  "why": "camera strap"
+ },
+ {
+  "id": "A098",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B044",
+  "labels": [
+   "Running/Heart rate zones.md",
+   "Running/Garmin or phone.md"
+  ],
+  "why": "HR strap"
+ },
+ {
+  "id": "B077",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A088",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B049",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C010",
+  "labels": [
+   "Money/Half marathon costs.md"
+  ],
+  "why": "race costs"
+ },
+ {
+  "id": "A075",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B005",
+  "labels": [
+   "Photography/HP5 pushed to 1600.md"
+  ],
+  "why": "developing times"
+ },
+ {
+  "id": "B045",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B017",
+  "labels": [
+   "Go/打劫.md"
+  ],
+  "why": "ko threats"
+ },
+ {
+  "id": "A051",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B043",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C024",
+  "labels": [
+   "Money/Guitar 吉他 budget.md"
+  ],
+  "why": "guitar lessons budget"
+ },
+ {
+  "id": "A081",
+  "labels": [
+   "Research/Robot learning/Domain randomisation.md"
+  ],
+  "why": "randomise order"
+ },
+ {
+  "id": "C004",
+  "labels": [
+   "Home/Upstairs neighbours.md"
+  ],
+  "why": "noise from upstairs"
+ },
+ {
+  "id": "A078",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A100",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C078",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C072",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C099",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A010",
+  "labels": [
+   "Projects/Gripper/Degassing without a chamber.md"
+  ],
+  "why": "degassing"
+ },
+ {
+  "id": "B097",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C023",
+  "labels": [
+   "Health/Why do I wake at 4am.md",
+   "Private/3am again.md"
+  ],
+  "why": "4am waking"
+ },
+ {
+  "id": "C019",
+  "labels": [
+   "People/爸爸的膝盖.md"
+  ],
+  "why": "Dad's knee"
+ },
+ {
+  "id": "C032",
+  "labels": [
+   "Travel/Poster tube on planes.md"
+  ],
+  "why": "poster tube"
+ },
+ {
+  "id": "C096",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B094",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A008",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A040",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C020",
+  "labels": [
+   "People/外婆.md",
+   "Cooking/红糖糍粑.md"
+  ],
+  "why": "grandma, sticky cake"
+ },
+ {
+  "id": "A019",
+  "labels": [
+   "Papers/Segment Anything.md"
+  ],
+  "why": "SAM masks"
+ },
+ {
+  "id": "C046",
+  "labels": [
+   "Cooking/Mapo tofu.md"
+  ],
+  "why": "try mapo tofu"
+ },
+ {
+  "id": "A057",
+  "labels": [
+   "Maths/Rodrigues formula.md"
+  ],
+  "why": "Rodrigues"
+ },
+ {
+  "id": "B038",
+  "labels": [
+   "Chinese/Teaching Sam tones.md",
+   "Chinese/Sam 的 tone 练习.md"
+  ],
+  "why": "tones with Sam"
+ },
+ {
+  "id": "B072",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A018",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C008",
+  "labels": [
+   "Money/ISA.md",
+   "Money/Index fund reasoning.md"
+  ],
+  "why": "index fund ISA"
+ },
+ {
+  "id": "C028",
+  "labels": [
+   "Chinese/Tone sandhi 不 and 一.md"
+  ],
+  "why": "tone sandhi"
+ },
+ {
+  "id": "C061",
+  "labels": [
+   "Home/Desk setup.md",
+   "Health/Lab chair 腰疼.md"
+  ],
+  "why": "back pain desk"
+ },
+ {
+  "id": "B091",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A021",
+  "labels": [
+   "Papers/AdamW.md"
+  ],
+  "why": "decoupled weight decay"
+ },
+ {
+  "id": "A009",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B010",
+  "labels": [
+   "Photography/Scanner workflow.md"
+  ],
+  "why": "scanning negatives"
+ },
+ {
+  "id": "A017",
+  "labels": [
+   "Work/Lab/Plagiarism case.md"
+  ],
+  "why": "plagiarism"
+ },
+ {
+  "id": "C086",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A056",
+  "labels": [
+   "Code/slurm preemption.md"
+  ],
+  "why": "preempt signal"
+ },
+ {
+  "id": "A061",
+  "labels": [
+   "Papers/Chinchilla.md"
+  ],
+  "why": "tokens per parameter"
+ },
+ {
+  "id": "C091",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "A022",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C069",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "C056",
+  "labels": [
+   "Private/Visa options if the grant ends.md"
+  ],
+  "why": "postdoc vs industry"
+ },
+ {
+  "id": "B057",
+  "labels": [
+   "Travel/Gifts for parents.md"
+  ],
+  "why": "tea set for Mum"
+ },
+ {
+  "id": "B099",
+  "labels": [
+   "Health/Why do I wake at 4am.md"
+  ],
+  "why": "night waking"
+ },
+ {
+  "id": "C094",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B062",
+  "labels": [
+   "Photography/成都老照片.md"
+  ],
+  "why": "scan old photos"
+ },
+ {
+  "id": "A090",
+  "labels": [],
+  "why": "no clear home"
+ },
+ {
+  "id": "B080",
+  "labels": [],
+  "why": "no clear home"
+ }
+]

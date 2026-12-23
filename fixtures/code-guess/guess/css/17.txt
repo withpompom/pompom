@@ -1,0 +1,5 @@
+.progress-meter {
+    height: .375rem;
+    border-radius: 999px;
+    background: linear-gradient(to right, #467e72 var(--progress), #e0e6e4 0);
+}

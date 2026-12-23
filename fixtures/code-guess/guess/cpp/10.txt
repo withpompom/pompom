@@ -1,0 +1,4 @@
+auto visible = entities | std::views::filter([](const auto& entity) {
+    return entity.enabled && entity.opacity > 0.0;
+});
+for (const auto& entity : visible) renderer.draw(entity);

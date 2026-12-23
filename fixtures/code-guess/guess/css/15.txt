@@ -1,0 +1,5 @@
+.card:has(input:checked) {
+    border-color: #397b6c;
+    background-color: #edf8f2;
+}
+.card > label { cursor: pointer; display: block; padding: 1rem; }

@@ -1,0 +1,5 @@
+withAnimation(.easeOut(duration: 0.18)) {
+    expandedSections.insert(section.id)
+    selectedItem = section.items.first?.id
+}
+UIAccessibility.post(notification: .layoutChanged, argument: headingView)

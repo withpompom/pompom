@@ -1,0 +1,6 @@
+$statusText = match ($shipment->status) {
+    'queued' => 'Awaiting collection',
+    'moving' => 'On the road',
+    'delivered' => 'At the destination',
+    default => 'Status unavailable',
+};

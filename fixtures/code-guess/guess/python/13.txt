@@ -1,0 +1,6 @@
+with sqlite3.connect(cache_path) as connection:
+    connection.execute('BEGIN IMMEDIATE')
+    connection.executemany(
+        'INSERT INTO readings (probe, value) VALUES (?, ?)',
+        [(r.probe, r.value) for r in batch],
+    )

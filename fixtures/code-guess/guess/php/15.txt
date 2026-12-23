@@ -1,0 +1,6 @@
+$files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root));
+foreach ($files as $file) {
+    if ($file->isFile() && $file->getExtension() === 'csv') {
+        $sizes[$file->getPathname()] = $file->getSize();
+    }
+}

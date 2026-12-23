@@ -1,0 +1,3 @@
+Apr 18 13:34:17 kiosk displayd[317]: external display connected, 2560x1440
+Apr 18 13:34:18 kiosk displayd[317]: restored saved brightness 42 percent
+Apr 18 13:34:18 kiosk displayd[317]: presentation surface moved to external display

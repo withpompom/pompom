@@ -1,0 +1,6 @@
+#include <signal.h>
+static volatile sig_atomic_t stop_requested;
+static void on_interrupt(int signal_number) {
+    (void)signal_number;
+    stop_requested = 1;
+}

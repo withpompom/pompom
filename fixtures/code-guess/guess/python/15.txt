@@ -1,0 +1,5 @@
+mask = np.isfinite(signal) & (signal > noise_floor)
+selected = signal[mask]
+centred = selected - selected.mean()
+variance = np.dot(centred, centred) / max(1, len(selected) - 1)
+print(f'accepted={mask.sum()} variance={variance:.6g}')

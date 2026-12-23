@@ -1,0 +1,6 @@
+function love.draw()
+    love.graphics.setColor(0.8, 0.9, 0.7)
+    for _, plant in ipairs(garden.plants) do
+        love.graphics.circle("fill", plant.x, plant.y, plant.radius)
+    end
+end

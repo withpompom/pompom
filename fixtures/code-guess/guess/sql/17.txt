@@ -1,0 +1,5 @@
+SELECT date_trunc('week', paid_at) AS week,
+       currency, SUM(total_cents) / 100.0 AS revenue
+FROM invoices
+WHERE paid_at >= DATE '2026-01-01'
+GROUP BY date_trunc('week', paid_at), currency;

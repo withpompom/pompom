@@ -1,0 +1,9 @@
+resource "local_file" "station_manifest" {
+  filename = "${path.module}/generated/stations.txt"
+  content  = join("\n", var.station_names)
+  file_permission = "0640"
+}
+variable "station_names" {
+  type    = list(string)
+  default = ["east-bank", "garden-gate"]
+}

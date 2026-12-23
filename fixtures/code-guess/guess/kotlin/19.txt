@@ -1,0 +1,5 @@
+// 按月份统计有效样本
+val monthly = samples.filter { it.accepted }
+    .groupingBy { it.recordedAt.month }
+    .eachCount()
+println("月份数量：${monthly.size}")

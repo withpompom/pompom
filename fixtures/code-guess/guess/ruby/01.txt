@@ -1,0 +1,6 @@
+require 'csv'
+totals = Hash.new(0)
+CSV.foreach('ledger.csv', headers: true) do |row|
+  totals[row['account']] += Integer(row['cents'])
+end
+puts totals.sort_by { |_, cents| -cents }.inspect

@@ -1,0 +1,9 @@
+subroutine centre_readings(values, count)
+  implicit none
+  integer, intent(in) :: count
+  real, intent(inout) :: values(count)
+  real :: average
+  if (count <= 0) return
+  average = sum(values) / real(count)
+  values = values - average
+end subroutine centre_readings

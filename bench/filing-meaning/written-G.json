@@ -1,0 +1,1227 @@
+[
+ {
+  "id": "G001",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "New coffee shop on the corner plays music made for people who don't want to be noticed, 我比自己愿意承认的更喜欢. Sat by the window with the laptop closed for a while, 等一种感觉来, which never arrived.",
+  "intended": null
+ },
+ {
+  "id": "G002",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Neighbours are away for two weeks and left their parcels with us, 现在客厅角落堆了五个盒子. One of them rattles, 我很想知道里面是什么. Promised to carry everything up when they return, and not to shake anything again.",
+  "intended": null
+ },
+ {
+  "id": "G003",
+  "lang": "en",
+  "kind": "none",
+  "text": "Rain all morning, then a thin gold light at four that made the wet roofs across the street look like they were made of metal. I put down the laptop and stood at the window for ten minutes without any reason. By the time I picked it up again the light had gone and the street was just grey.",
+  "intended": null
+ },
+ {
+  "id": "G004",
+  "lang": "en",
+  "kind": "none",
+  "text": "I found a ten-pound note in an old coat pocket and spent the whole walk home deciding how to use the windfall. Chose to buy a plant. The woman at the stall told me it needs very little light, which was exactly the sales pitch I needed. It is now on the shelf and already leaning towards the window.",
+  "intended": null
+ },
+ {
+  "id": "G005",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Bought a nice annotated edition of the Tang anthology but it's all printed in the old complex forms, 看得我头疼. Realised if I really want to read the poems properly I can't avoid them. Plan: learn the twenty commonest, like 爱 and 学 and 国, not everything at once. My worry is my brain converting back and forth mid-line and killing the rhythm.",
+  "intended": "Chinese/繁体 vs 简体.md"
+ },
+ {
+  "id": "G006",
+  "lang": "en",
+  "kind": "near",
+  "text": "Read that some airlines are now charging by the kilo on certain routes rather than allowing a fixed bag. If that spreads, my habit of travelling with a heavy backpack stuffed with camera lenses will get expensive. I weighed it on the bathroom scales and it came to nearly twelve kilograms before I put anything in it.",
+  "intended": null
+ },
+ {
+  "id": "G007",
+  "lang": "zh",
+  "kind": "none",
+  "text": "午夜时分有只狐狸蹲在楼外的马路中间，一点也不在乎，让一辆出租车等着它。司机熄了火，我们隔着玻璃一起看。过了一分钟它走开了，表情里带着一点点失望。",
+  "intended": null
+ },
+ {
+  "id": "G008",
+  "lang": "en",
+  "kind": "home",
+  "text": "Mum says Dad has been limping around for weeks and hiding it. Next Sunday I will push him to see a bone specialist, because left to himself he never will. And I need to find out if he is still hiking the hills at weekends, which with that joint would be a terrible idea. He will say it's nothing, and I won't believe him.",
+  "intended": "People/爸爸的膝盖.md"
+ },
+ {
+  "id": "G009",
+  "lang": "en",
+  "kind": "none",
+  "text": "Took a long way home through the park just because the light was good. A small child on a scooter shouted hello at me, then looked horrified that I replied. I walked past the pond, past the shuttered ice cream van, past a man asleep on a bench with a newspaper over his face like a cartoon.",
+  "intended": null
+ },
+ {
+  "id": "G010",
+  "lang": "en",
+  "kind": "home",
+  "text": "After trying three different money apps and quitting each one within a month, I'm back to a plain online spreadsheet. Ten minutes every Sunday evening: open the bank app, copy the week's transactions by hand, drop each into one of four buckets (groceries and leaves, camera gear, training, everything else). It's not accurate to the penny and it doesn't need to be. All I want is to know where it went.",
+  "intended": "Money/记账方法.md"
+ },
+ {
+  "id": "G011",
+  "lang": "zh",
+  "kind": "home",
+  "text": "他问我椅子前面该放哪个小字，我顺口说了一个，他一脸茫然。决定先只教最万能的那一种，让他先敢说，过一个月再按形状分：细长的东西用一种，平的纸张用另一种，动物又是另一种。别每次都纠正，不然他又不敢开口了。还得抽时间把这些写成一张纸，免得每次都临时乱编解释。",
+  "intended": "Chinese/Measure words cheat sheet.md"
+ },
+ {
+  "id": "G012",
+  "lang": "en",
+  "kind": "near",
+  "text": "Signed the card for a colleague who is leaving the department after fourteen years. Struggled with what to write, ended up with something about always knowing where the good stationery was kept. We are collecting twenty pounds each for a voucher. I'm not sure it is enough for fourteen years but that is the number the organiser decided.",
+  "intended": null
+ },
+ {
+  "id": "G013",
+  "lang": "zh",
+  "kind": "none",
+  "text": "吐司烤糊了，我没有刮，反而涂了太多黄油照样吃掉。烟雾报警器一声没响，还有点失落。端着盘子站在窗边，看楼下有人想把一辆货车倒进一个明显塞不下的车位，来来回回试了七八次。",
+  "intended": null
+ },
+ {
+  "id": "G014",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "The card for a colleague who is leaving after fourteen years: 我想了半天，最后写了她永远知道好文具放在哪里. Twenty pounds each for a voucher, 不知道够不够, but the organiser already decided. At least the handwriting on the card looks decent.",
+  "intended": null
+ },
+ {
+  "id": "G015",
+  "lang": "zh",
+  "kind": "near",
+  "text": "从美国回来之后，还是不习惯饭后要在账单上再加一笔小费的做法。第一顿给少了，服务员脸都沉下来了。现在又矫枉过正，给多了又觉得自己傻。还是国内好，吃完付钱走人，用不着在脑子里算那个百分比。",
+  "intended": null
+ },
+ {
+  "id": "G016",
+  "lang": "zh",
+  "kind": "home",
+  "text": "跟Sam聊到他同事天天盯着股票看，我又把自己的想法理了一遍：我没有任何信息优势，挑单只股票等于赌自己比整个市场聪明，而手续费和税的损耗就先把大多数人拖垮了。所以还是每个月定投一只覆盖全球几千家公司的低费率产品，无聊，但无聊正是目的。三十年下来，每年差零点几个百分点的费用，到头来能差出好几万镑。",
+  "intended": "Money/Index fund reasoning.md"
+ },
+ {
+  "id": "G017",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Looking at the loan statement, 欠款居然比四年前还多一点 because of interest. Everyone says it's basically a graduate tax so ignore it, 可每个月看着钱被扣掉, the figure going up is still a weird feeling.",
+  "intended": null
+ },
+ {
+  "id": "G018",
+  "lang": "zh",
+  "kind": "home",
+  "text": "凌晨六点一刻就到了，那条红色门廊的山路上几乎没人，雾挂在门与门之间，光从树缝斜着打进来。用数码相机拍了大半卷，对比度调得高一点。六点半到七点光最好，七点半第一批旅游团就来了，之后每一张里都是人。爬到山顶那一圈其实没必要，门越来越稀，光也已经过了最好的时候。",
+  "intended": "Travel/Fushimi Inari at dawn.md"
+ },
+ {
+  "id": "G019",
+  "lang": "en",
+  "kind": "near",
+  "text": "Energy supplier sent a notice that the fixed deal ends in April and the standard rate afterwards is nearly a fifth higher. Sam says we should switch the moment a cheaper tariff opens, but the comparison sites all want the same twelve details typed in again. Put aside half an hour on Sunday to finally do it.",
+  "intended": null
+ },
+ {
+  "id": "G020",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Passport photos got rejected again, 说是耳朵后面有阴影, a new one on me. 重新拍还要再付一次钱. The form wants a countersignature from someone who has known me two years, 我在想系主任算不算.",
+  "intended": null
+ },
+ {
+  "id": "G021",
+  "lang": "zh",
+  "kind": "near",
+  "text": "老同事要离开系里了，在这里待了十四年。大家凑钱买购物卡，每人二十镑，卡片上要写几句话。我想了半天，最后写了她永远知道好文具放在哪里。这个数字对十四年来说好像少了点，但组织的人说就这样定了。",
+  "intended": null
+ },
+ {
+  "id": "G022",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Calendar says only nine days of leave for him, and adding a layover city in the middle would buy maybe thirty-six usable hours plus one more airport grind. 真的受够机场了，I just want to get home, sleep in my own bed, see the lab plants. 下次有真正的时间再说吧. Honestly isn't worth it this time.",
+  "intended": "Travel/Tokyo stopover or not.md"
+ },
+ {
+  "id": "G023",
+  "lang": "en",
+  "kind": "near",
+  "text": "A former flatmate asked whether I would act as guarantor on her new rental, which means signing a form that makes me liable if she stops paying. I like her enormously and trust her completely, but I felt my stomach drop at the phrase liable. Told her I would think about it overnight and read the small print, and now I'm half hoping the agency says a deposit would do instead.",
+  "intended": null
+ },
+ {
+  "id": "G024",
+  "lang": "zh",
+  "kind": "home",
+  "text": "周末把每个月自动扣款的东西过了一遍：三个视频平台里我真正常看的只有一个，另外两个已经几个月没打开了，直接退掉，一个月省下将近二十四镑，一年差不多三百。音乐、云存储、修图软件这些每天都用的留着。新闻网站虽然贵，但调查报道值得，所以不动。",
+  "intended": "Money/Subscriptions audit.md"
+ },
+ {
+  "id": "G025",
+  "lang": "en",
+  "kind": "none",
+  "text": "The new coffee shop on the corner plays a playlist that is clearly made for people who do not want to be noticed. I liked it more than I wanted to. Sat by the window with my laptop closed for a while, not reading, not writing, just waiting for a feeling to arrive that never did.",
+  "intended": null
+ },
+ {
+  "id": "G026",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Spent ten minutes at lunch on the roof terrace, 风很硬, the pigeons completely ruthless about my sandwich. Someone had folded a deckchair against the wall as if they had given up on summer. 我待到手指发麻才下去.",
+  "intended": null
+ },
+ {
+  "id": "G027",
+  "lang": "zh",
+  "kind": "near",
+  "text": "查了去格拉斯哥的夜班大巴，比火车便宜将近一半，但半夜出发，早上六点到。我二十多岁时坐过一次，记得凌晨三点在黑漆漆的服务区里僵着坐着没法睡。这次大概还是多花点钱坐火车。",
+  "intended": null
+ },
+ {
+  "id": "G028",
+  "lang": "en",
+  "kind": "near",
+  "text": "Sam's old flatmate from university is passing through London for two nights and has asked if he can sleep on our sofa. I said of course, then looked at the sofa and wondered whether anyone over five foot six can actually sleep on it. Need to find the spare duvet and hide the pile of washing.",
+  "intended": null
+ },
+ {
+  "id": "G029",
+  "lang": "en",
+  "kind": "near",
+  "text": "Ran into a former labmate at the station who now works at a warehouse robotics start-up. We compared salaries in whispers, which felt faintly criminal. His is considerably higher than mine, though he works weekends. I walked home weighing whether the freedom to choose my own questions is worth the gap, and decided it was, just about.",
+  "intended": null
+ },
+ {
+  "id": "G030",
+  "lang": "zh",
+  "kind": "home",
+  "text": "最后一晚带他去了大阪那条挂满霓虹灯的美食街，人挤人，声音又吵，满眼都是招牌。他第一口章鱼烧就烫到了舌头，很有他的风格。我用胶卷拍了半卷，那么多颜色混在一起，不知道冲出来是什么样，应该有几张还不错的。得赶紧去冲洗。",
+  "intended": "Travel/Dotonbori night.md"
+ },
+ {
+  "id": "G031",
+  "lang": "en",
+  "kind": "home",
+  "text": "The talk went well, people asked sensible questions about the latent predictions and my supervisor called it solid. I walked out feeling hollow, like three months of building had led to a fifteen-minute chat that was already over. Spent the evening scrolling on the hotel bed and didn't call Sam back until late. Took Monday off, told everyone I was exhausted, stayed under the duvet until ten. I still haven't written down my own thoughts about it.",
+  "intended": "Private/Post-conference crash.md"
+ },
+ {
+  "id": "G032",
+  "lang": "zh",
+  "kind": "home",
+  "text": "这个月又往那个单独的储蓄户头里转了四百镑，利息每个月大概二十七镑，几乎可以忽略。我给自己立了规矩：只有丢了工作、大病，或者电脑相机这类吃饭的家伙坏了才能动它，想换新镜头、碰上什么好的投资机会都不算。目标是够撑半年的房租和水电，现在离那个数还差四千多。看着数字慢慢长，心里踏实多了。",
+  "intended": "Money/Emergency fund.md"
+ },
+ {
+  "id": "G033",
+  "lang": "en",
+  "kind": "home",
+  "text": "Ten minutes a day with the fountain pen is working, and the grid notebook doesn't care what paper I use. But thick and thin lines only come from tilting the nib, so I can't feel where a line begins and where it lifts off. The brush asks for a proper weekend: lay out the paper, grind the ink, wash the tip afterwards. The resistance and the feedback are entirely different. I'll keep the pen for daily habit and the brush for when I want to slow down.",
+  "intended": "Chinese/钢笔和毛笔.md"
+ },
+ {
+  "id": "G034",
+  "lang": "en",
+  "kind": "none",
+  "text": "Watched a spider build a web across the corner of the bathroom window over the course of the morning. It started and abandoned three lines before finding the right one. There was something instructive in that, and I wish I could say I applied it to my day, but I just watched and then left for the bus.",
+  "intended": null
+ },
+ {
+  "id": "G035",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Twelve hours in the air is brutal, so my carry-on pouch has 话梅糖 for the dry mouth, a few bags of dried mango, oat bars, and a herbal teabag to ask the crew for hot water. 绝对不吃飞机上的泡面，never again after last time. Next trip I should also pack some nuts for the middle of the night when the cabin lights go off.",
+  "intended": "Travel/Long haul snacks.md"
+ },
+ {
+  "id": "G036",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "The airline lost my suitcase after the workshop, 柜台前填了四十分钟的表, one question was about the colour of the zip. Tracker says it is in Frankfurt, 说两天内送到家. 幸亏电脑在背包里, but the warm jumper was in the missing bag.",
+  "intended": null
+ },
+ {
+  "id": "G037",
+  "lang": "zh",
+  "kind": "home",
+  "text": "周二那根手指又没抓住布料，已经是第三版了。给导师看，他说这种事需要时间，可我脑子里全是别的实验室早就做出来了。前几天Tom问我世界模型里的表征空间，我当场卡壳，Priya替我解释得比我自己好太多。明明是这个项目的负责人，却连基础结构都说不清楚。晚上十一点还在刷论文，越刷越觉得自己是混进来的。",
+  "intended": "Private/Imposter notes.md"
+ },
+ {
+  "id": "G038",
+  "lang": "zh",
+  "kind": "near",
+  "text": "看了学生贷款的账单，因为利息的缘故，欠款居然比四年前还多一点。大家都说这更像一种毕业税，不用想它。可每个月看着钱被扣掉，数字却在涨，心里总有点怪怪的。也许应该学会不去想，但我偏偏是会去想的那种人。",
+  "intended": null
+ },
+ {
+  "id": "G039",
+  "lang": "en",
+  "kind": "near",
+  "text": "Got an email from the bank warning that a standing order to a charity I support is about to be duplicated. I called to check and the adviser spent ten minutes explaining that it was just a notice about a new reference number. Fine, but I would have preferred the notice to say that in the first line rather than the last.",
+  "intended": null
+ },
+ {
+  "id": "G040",
+  "lang": "en",
+  "kind": "none",
+  "text": "Laundry day: the machine ate one sock from each pair again. I am starting to believe in a small sock dimension where all of them are happily mismatched. Folded everything into piles on the bed, then moved the piles to the chair so I could go to sleep.",
+  "intended": null
+ },
+ {
+  "id": "G041",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Lift broken again, 我抱着一箱有霉味的线缆爬了五层. Met the cleaner on the stairs and we compared how many flights each of us does daily. 她轻松赢了. Small things like this somehow fix the rest of the afternoon.",
+  "intended": null
+ },
+ {
+  "id": "G042",
+  "lang": "en",
+  "kind": "none",
+  "text": "The washing-up liquid ran out and I'd been using the same sponge for two weeks. Finally bought a new one and a bottle with a lemon on it. It's a very small domestic renewal, but standing in the kitchen with clean plates stacked in the rack, I felt unreasonably in control of my life.",
+  "intended": null
+ },
+ {
+  "id": "G043",
+  "lang": "en",
+  "kind": "none",
+  "text": "The bus came eleven minutes late and then three more pulled up right behind it, as always. I stood at the stop watching a pigeon walk in circles around a dropped chip. The woman beside me was reading a paperback with a cracked spine and laughing quietly at something on every page. Got in at nine fifteen with a damp coat and no real excuse.",
+  "intended": null
+ },
+ {
+  "id": "G044",
+  "lang": "zh",
+  "kind": "none",
+  "text": "在楼梯下的柜子里整理了一个小时，里面放着吸尘器、一堆旧充电器、三把雨伞，还有一个不知道从哪辈子留下来的灯罩。翻出一包没拆的挂画钩，现在得找个理由挂点什么。数了数充电器，没有一根能接上我现有的东西。",
+  "intended": null
+ },
+ {
+  "id": "G045",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Noticed Sam says bu hao with the flat falling pitch every time, 而本地人会把前面那个音抬起来读成 bu 的第二种样子. The numeral yi works the same way: before a falling syllable it rises, before the others it falls. 他听得出区别但自己还是会忘, so I'm turning it into a little game after dinner instead of fixing him mid-sentence.",
+  "intended": "Chinese/Tone sandhi 不 and 一.md"
+ },
+ {
+  "id": "G046",
+  "lang": "en",
+  "kind": "none",
+  "text": "A stranger on the platform asked me if the train was going to Stratford, and I said yes with such confidence that I had to check afterwards. It was. We nodded at each other on the carriage like conspirators. Small acts of mutual trust make up a surprising amount of a day.",
+  "intended": null
+ },
+ {
+  "id": "G047",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Bus came eleven minutes late and then three arrived together, 一如既往. A pigeon was walking in circles round a dropped chip, 我就站在站台上看它. The woman next to me kept laughing quietly at her paperback. Reached the office damp and without any excuse.",
+  "intended": null
+ },
+ {
+  "id": "G048",
+  "lang": "zh",
+  "kind": "home",
+  "text": "昨晚把王家卫那部老片子重看了一遍，这次只开中文字幕，不留英文。大概听懂了七成，对白和情绪都接得住，真正的难点是眼睛跟不上字幕的速度，常常在读两秒前的话，错过现在的。可能是看了太多年英文字幕留下的习惯。顺手记了几句觉得好的台词，比如那句你想得太多。",
+  "intended": "Chinese/Watching films without subtitles.md"
+ },
+ {
+  "id": "G049",
+  "lang": "zh",
+  "kind": "near",
+  "text": "妈妈又往家人的群里转了一篇讲维生素的长文，后面跟了六个感叹号。我学会了不在群里争。发一个点赞，周日再单独打电话跟她解释，那个研究样本很小，说法被夸大了。她听得很认真，然后转发下一篇。",
+  "intended": null
+ },
+ {
+  "id": "G050",
+  "lang": "en",
+  "kind": "home",
+  "text": "I can recite the general logic for building a character on paper, top before bottom, left before right, but it is the awkward ones that keep tripping me. The boxed shapes where you close the bottom last, or the one with the sweeping curve where the downward line has to come after it. I keep doing the central bit in the wrong sequence and then the whole shape looks cramped. Maybe write the exceptions out on a card and tape it to the desk.",
+  "intended": "Chinese/Stroke order rules.md"
+ },
+ {
+  "id": "G051",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Sam 说我们应该写遗嘱，because of the flat idea and because of his parents. 我笑了，然后发现自己名下的东西分在两个国家, no clue who would deal with it all. Need a solicitor who does cross-border work, 不想想得太沉重.",
+  "intended": null
+ },
+ {
+  "id": "G052",
+  "lang": "zh",
+  "kind": "near",
+  "text": "以前的室友问我能不能给她新租的房子做担保人，意思是她要是不交租，法律上要我来补。我很喜欢她，也很信任她，可看到责任两个字，心还是往下沉了一下。我说让我想一晚上，把条款读完再答复，现在暗暗希望中介说交押金也可以。",
+  "intended": null
+ },
+ {
+  "id": "G053",
+  "lang": "zh",
+  "kind": "near",
+  "text": "今天才发现自己一直在给一个三月以后就没去过的健身房付钱，绑的还是一张我早忘了的卡。取消居然要寄一封签名的纸质信到总部，简直就是在劝人放弃。现在正写那封信，准备用挂号寄出去。",
+  "intended": null
+ },
+ {
+  "id": "G054",
+  "lang": "en",
+  "kind": "none",
+  "text": "The supermarket self-checkout told me twice that there was an unexpected item in the bagging area, and the only thing there was my own bag. An assistant came over, tapped something, and left without a word. I carried my shopping home feeling vaguely accused by a machine.",
+  "intended": null
+ },
+ {
+  "id": "G055",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Birthday coming up for my partner. 想买一个可以控温的细口手冲壶，the current kettle is fiddly and he moans about it weekly. Or a graded Mandarin reader at a level where reading finally catches up with listening. Definitely not another textbook, he already has a pile he hasn't opened. Maybe lighter trail shoes, but I must check his size, the trainers in the hallway are a mess of different numbers.",
+  "intended": "People/Sam gift ideas.md"
+ },
+ {
+  "id": "G056",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Looked up the cover for my camera gear on the annual trip policy, 结果没有一家把相机的保额写清楚. Single-trip cover each time might be cheaper, 但我肯定会忘记续. Set aside the weekend to read through three sets of terms properly instead of trusting the comparison site.",
+  "intended": null
+ },
+ {
+  "id": "G057",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Woke at half six to the sound of Mum already boiling noodles. 小碗，细面，汤很少，葱花、花生碎、榨菜、红油. First bite and my whole body finally relaxed. Two years without it. Dad just sat there with his tea watching me eat. Later the stall downstairs was buzzing, the same woman making soy milk, fried dough sticks so crisp that oil sprayed everywhere, 妈妈 said I ate too fast.",
+  "intended": "Travel/爸妈家的早饭.md"
+ },
+ {
+  "id": "G058",
+  "lang": "en",
+  "kind": "near",
+  "text": "Sam suggested we finally write wills, because of the flat idea and because of his parents. I laughed, then realised I have no idea who would be responsible for my things in two countries. Looking for a solicitor that does cross-border work and trying not to feel morbid about it.",
+  "intended": null
+ },
+ {
+  "id": "G059",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Found a tenner in an old coat, 一路都在想怎么花这笔意外之财. Ended up buying a plant, the woman at the stall said it barely needs light, 正好中我下怀. It is already leaning towards the window on the shelf.",
+  "intended": null
+ },
+ {
+  "id": "G060",
+  "lang": "en",
+  "kind": "near",
+  "text": "Setting up a regular monthly donation to the children's charity that came to the lab to talk about prosthetics. Only a small amount, but I read that regular small gifts are more useful to them than one-offs. The form asks whether I want to claim the tax relief, which I will, although I still don't understand how it interacts with my other forms.",
+  "intended": null
+ },
+ {
+  "id": "G061",
+  "lang": "en",
+  "kind": "home",
+  "text": "Coffee in Hackney with my friend who is leaving for Bristol in the spring. She finally landed a permanent job and is hunting for an old terraced house, though I still can't tell how serious she is. Her cat needs a plan too, apparently moving one is a nightmare. Five years of monthly flat whites and soon it will be train tickets. I promised myself I won't vanish on her before the farewell dinner, and that I'll ask what the new role is really like.",
+  "intended": "People/Jess.md"
+ },
+ {
+  "id": "G062",
+  "lang": "en",
+  "kind": "home",
+  "text": "Checked where the lab's money for this year's fingers stands. The casting resin and the two bespoke moulds have eaten almost the whole materials line, while the valve orders for the air-driven parts have barely started and there's still six hundred sitting untouched as a safety margin. The part-time helper is on until March, so that line is fine. Need to ask Marta whether the actuators should be charged to consumables or to the shared equipment pot, because that decides whether I'm overspent.",
+  "intended": "Money/Soft gripper project budget.md"
+ },
+ {
+  "id": "G063",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Energy supplier says the fixed deal ends in April, 之后的标准价格贵了将近五分之一. Sam wants to switch the moment a cheaper tariff appears, 可每个比价网站都要重新填十二项信息. Putting half an hour on Sunday, 我保证认真做完.",
+  "intended": null
+ },
+ {
+  "id": "G064",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Self-checkout told me twice there was an unexpected item in the bagging area, 可那里只有我自己的袋子. An assistant tapped the screen and left without a word. 提着东西回家, feeling vaguely accused by a machine.",
+  "intended": null
+ },
+ {
+  "id": "G065",
+  "lang": "en",
+  "kind": "none",
+  "text": "A fox sat in the middle of the road outside the flat at midnight, completely unbothered, and let a taxi wait for it. The driver turned the engine off and we both watched from our different sides of the glass. After a minute it walked away with an expression of mild disappointment.",
+  "intended": null
+ },
+ {
+  "id": "G066",
+  "lang": "en",
+  "kind": "home",
+  "text": "Four hours between flights was too tight to leave the terminal, but I found a noodle counter inside with a thick peanut-sauce broth and dried tofu that tasted a bit like what Mum makes. Next time with a longer wait I want to actually walk around that southern coastal city. I hear its coffee scene is worth a look.",
+  "intended": "Travel/厦门转机.md"
+ },
+ {
+  "id": "G067",
+  "lang": "en",
+  "kind": "none",
+  "text": "Burnt the toast and then, rather than scrape it, ate it anyway with too much butter. The smoke alarm stayed quiet, which almost felt like a lack of ceremony. Stood at the window with the plate and watched a man below trying to parallel park a van into a space that was clearly not big enough.",
+  "intended": null
+ },
+ {
+  "id": "G068",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Got the annual letter from the university retirement scheme again and I still can't parse it. 他们说我到六十七岁大概每年能拿一万八到两万镑，听起来很少，but 我也没指望靠这个养老。比较烦的是上一份博后合同里攒的那笔钱一直没转进来，散在外面。Need to ring the helpline on a calm day, and finally read the booklet properly instead of skimming the first page.",
+  "intended": "Money/Pension.md"
+ },
+ {
+  "id": "G069",
+  "lang": "zh",
+  "kind": "near",
+  "text": "出国旅行的保险快到期了，续保报价比去年贵了将近四成，说是我的年龄档变了。比较了好几家，没有一家明确写了相机器材的保额。也许每次出门单买一次性的更划算，只是我肯定会忘。想着周末好好把几份条款对一遍。",
+  "intended": null
+ },
+ {
+  "id": "G070",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Carry-on only, always. 分类用收纳袋，one cube for socks, one for layers, one for toiletries，所有东西塞进四十升的小背包. One pair of shoes per trip, chosen by destination: walking trainers for cities, trail runners for hills. The washbag has a checklist taped inside the lid now so I never forget the refillable sunscreen again.",
+  "intended": "Travel/Packing system.md"
+ },
+ {
+  "id": "G071",
+  "lang": "zh",
+  "kind": "near",
+  "text": "申请去德国开会的签证表格里有一栏要写之前十年所有去过的国家和日期，我翻了半个小时的旧护照和邮件才凑齐。英国这边的人好像从来没问过这些。下次出门得养成习惯，回来就在手机备忘里记一笔，免得再被这种表格折磨。",
+  "intended": null
+ },
+ {
+  "id": "G072",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Neighbour across the landing borrowed our ladder, 我们在楼梯口聊了二十分钟. She teaches piano, 在这里住了十一年, and she says the people in our flat before us left a cat behind. 两年了才第一次说话, strange how that works.",
+  "intended": null
+ },
+ {
+  "id": "G073",
+  "lang": "zh",
+  "kind": "home",
+  "text": "去爱丁堡还是坐火车划算：早上七点半出门，中午前就到，不用提前两小时到机场，不用等行李，路上还能看书、开电脑。飞机光是去希思罗就要两小时，算上滑行和取行李，怎么也要六个小时。价格上，提前买的非高峰车票三四十镑，周末和临时买的就贵得离谱。",
+  "intended": "Travel/Train vs plane to Edinburgh.md"
+ },
+ {
+  "id": "G074",
+  "lang": "en",
+  "kind": "home",
+  "text": "Spent the evening comparing wooden playing surfaces online. The cheap ones are thin and sound hollow when a stone lands, while the mid-range slab is thick enough to feel solid and make that proper clack. Reviews say the jump from entry level to the next tier is where you really notice. Sam and I mostly play casually, so maybe the starter model is fine, but I've learnt many times that buying the cheap thing only makes me buy twice. Going to a shop on Saturday to touch both before deciding.",
+  "intended": "Money/买围棋棋盘.md"
+ },
+ {
+  "id": "G075",
+  "lang": "en",
+  "kind": "none",
+  "text": "It was one of those days where I opened my diary three times and each time found nothing to put in it. Not bad, not good, just very ordinary. A parcel arrived with the wrong name on it, a cloud looked like a hat, and my phone ran out of storage. I'm calling it a draw.",
+  "intended": null
+ },
+ {
+  "id": "G076",
+  "lang": "en",
+  "kind": "near",
+  "text": "The airline lost my suitcase on the way back from the workshop and I spent forty minutes at the desk filling in a form that asked about the colour of the zip. The tracker says it is in Frankfurt. They promise delivery within two days. Luckily the laptop was in my backpack, but my only warm jumper was in that bag.",
+  "intended": null
+ },
+ {
+  "id": "G077",
+  "lang": "zh",
+  "kind": "none",
+  "text": "在旧外套口袋里摸到一张十镑的纸币，一路都在琢磨这笔意外之财怎么花。最后买了一盆植物，摊位上的阿姨说它几乎不需要光，正好中了我的下怀。现在它放在架子上，已经朝着窗户的方向歪了一点。",
+  "intended": null
+ },
+ {
+  "id": "G078",
+  "lang": "zh",
+  "kind": "none",
+  "text": "做了一个怪梦，梦见实验室的茶水间里，烧水壶慢慢变成了一头小鲸鱼，大家照常聊着谁该洗杯子。我在决定怎么处理那头鲸鱼之前就醒了。这种梦会在早上的头二十分钟里一直跟着你，赶也赶不走。",
+  "intended": null
+ },
+ {
+  "id": "G079",
+  "lang": "en",
+  "kind": "home",
+  "text": "Rang my parents' hospital to find out what share of an inpatient bill the state scheme actually returns: roughly seventy to eighty percent, nothing for outpatients. Their monthly retirement payments cover daily life, but a stroke or cancer or years of home nursing would blow straight through that. I have never looked at top-up cover for them, partly because the small print is baffling and I'm afraid of being sold something useless. Need to ask friends back home who they trust, and raise it on a Sunday call without sounding like I think they are a cost.",
+  "intended": "Money/爸妈的医保和养老.md"
+ },
+ {
+  "id": "G080",
+  "lang": "en",
+  "kind": "none",
+  "text": "Dreamt I was standing in the lab kitchen and the kettle kept turning into a small whale. Everyone else carried on with their normal conversations about the washing-up rota. I woke before I could decide what to do about the whale. It's the sort of dream that stays with you for the first twenty minutes of the morning.",
+  "intended": null
+ },
+ {
+  "id": "G081",
+  "lang": "en",
+  "kind": "none",
+  "text": "The lift was out of order again so I climbed to the fifth floor carrying a box of mouldy-smelling cables. Halfway up I met the cleaner coming down, and we compared how many stairs each of us does a day. She won easily. It's a small thing but it improved the rest of the afternoon.",
+  "intended": null
+ },
+ {
+  "id": "G082",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "周日给妈妈打电话，她说转发的那篇维生素文章你看了吗. I said it looked interesting, which is how I avoid arguing, 然后话题转到隔壁王阿姨的孙子. Maybe next time I should just say the study was tiny, kindly, and see if she laughs.",
+  "intended": null
+ },
+ {
+  "id": "G083",
+  "lang": "en",
+  "kind": "near",
+  "text": "Mum forwarded another long article about vitamin supplements to the family chat, with six exclamation marks. I'm learning not to argue in the group. I send a thumbs up and then phone her privately on Sunday to explain that the study was tiny and the claims were wildly overstated. She listens politely and then forwards the next one.",
+  "intended": null
+ },
+ {
+  "id": "G084",
+  "lang": "zh",
+  "kind": "home",
+  "text": "在山上的茶农那里喝了一圈：最有名的那款汤色深琥珀，有矿物感，还带一点李子和兰花的味道，焙火中重，据说放了两个月才拿出来，第二泡特别顺。另一款偏轻，花香更重，带一点酸。第三款就是大家说的肉桂皮一样的辛辣。对着手边的对照表，这次总算没喝错。",
+  "intended": "Travel/Wuyi rock tea notes.md"
+ },
+ {
+  "id": "G085",
+  "lang": "zh",
+  "kind": "near",
+  "text": "在车站碰到以前的师兄，他现在在一家做仓库机器人的创业公司。我们压低声音比了比工资，感觉有点像在做什么犯法的事。他拿得比我多得多，不过周末也要上班。回家一路上都在掂量能自己选问题的自由到底值不值那个差距，最后觉得，勉强值。",
+  "intended": null
+ },
+ {
+  "id": "G086",
+  "lang": "en",
+  "kind": "none",
+  "text": "Power cut for about forty minutes this evening. Sam found the candles, I found the torch, and for a while we sat on the floor like students again. Neither of us could remember where the fuse box was. When the lights came back on we both groaned, which tells you something.",
+  "intended": null
+ },
+ {
+  "id": "G087",
+  "lang": "zh",
+  "kind": "none",
+  "text": "Sam问我晚饭想吃什么，我说随便，于是又开始了那套老流程。最后吃了意面和一盘他非要加很多柠檬的沙拉，窝在沙发上争论沙发是不是太矮了，看到一半的剧集谁也叫不出名字，就这样睡着了。",
+  "intended": null
+ },
+ {
+  "id": "G088",
+  "lang": "en",
+  "kind": "near",
+  "text": "Checked the overnight coach to Glasgow for the weekend and it is nearly half the price of the train, but it leaves at midnight and arrives at six in the morning. I have done it once before in my twenties and remember sitting stiffly awake in the dark service station at three. Probably paying the extra this time.",
+  "intended": null
+ },
+ {
+  "id": "G089",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Dreamt the lab kettle turned into a small whale, 大家还在聊谁该洗杯子. I woke before deciding what to do with it. 这种梦会在早上头二十分钟里一直跟着你, no matter how much coffee you throw at it.",
+  "intended": null
+ },
+ {
+  "id": "G090",
+  "lang": "zh",
+  "kind": "near",
+  "text": "表妹问我去英国读硕士到底有多难，学费加生活费一共要多少。我凭印象列了个粗略的数，发出去才觉得好像把事情说得太遥远了。周末得认真写一封回信，把申请的几个步骤、要准备的材料，还有可以省钱的地方都说清楚。",
+  "intended": null
+ },
+ {
+  "id": "G091",
+  "lang": "en",
+  "kind": "home",
+  "text": "Trying to work out how much cash to tuck into envelopes for the cousins when we fly home for the spring festival. Working adults get two hundred, their small children fifty to a hundred depending on age, and the two uncles a hundred each if we actually meet. Mum insists nobody expects anything from us but that never stops the expectation. Sam wants to take part properly, so I need to tell him the little ones are the only ones he must give to, and that nobody will mind if he skips the adults.",
+  "intended": "Money/红包 and Chinese New Year.md"
+ },
+ {
+  "id": "G092",
+  "lang": "zh",
+  "kind": "near",
+  "text": "银行发来一封邮件，说我捐给慈善机构的那笔定期转账可能会重复。我打电话去问，客服解释了十分钟，其实只是通知参考号换了。没事就好，不过我更希望这个通知把结论写在第一行而不是最后一行。",
+  "intended": null
+ },
+ {
+  "id": "G093",
+  "lang": "en",
+  "kind": "near",
+  "text": "An old university friend is getting married in Lisbon in June and the invitation arrived with a polite note that gifts are cash towards the honeymoon. I have no idea what the going rate is for a wedding abroad when guests already pay for flights. Will ask Sam what his family usually does before I settle on a number.",
+  "intended": null
+ },
+ {
+  "id": "G094",
+  "lang": "en",
+  "kind": "home",
+  "text": "Mum's mother is eighty-six and her hearing is going, so on the phone I have to slow down and speak up or she gets irritated. She still plays tiles with the neighbours downstairs every afternoon, which Mum says is what keeps her sharp. I want to hand-copy a small collection of the verses she taught me on a little stool in her kitchen, in brush on good paper, to carry home. She remembers me being quick at reciting; I honestly don't.",
+  "intended": "People/外婆.md"
+ },
+ {
+  "id": "G095",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Sent a quick note to the cousin in Chongqing, 她问怎么在英国买保险比较划算. I know nothing about it myself, 只好说我也不太懂, will ask Sam's mum. Funny how everyone at home assumes someone abroad understands all the systems.",
+  "intended": null
+ },
+ {
+  "id": "G096",
+  "lang": "en",
+  "kind": "home",
+  "text": "My friend in Shanghai said on a video call that she might leave her job; management changed and the direction of the work keeps shifting. She didn't say she was unhappy, which for someone so steady is the worrying part. I was half-listening because I was debugging a controller, and I hate that I do this when my attention is needed most. Next call: slow down, just listen, don't rush into advice, ask what exactly changed. Her birthday is in October, which I should keep in mind in case life gets complicated.",
+  "intended": "People/小雨.md"
+ },
+ {
+  "id": "G097",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "离能递永居申请还有十四个月。My five years in the country started in February 2020, and I'm keeping a spreadsheet of every day spent outside the UK. 有一个年度上限和一个五年的总上限，I keep forgetting both figures. The Beijing conference in September 2022 was eleven days; I'm adding every trip so nothing surprises me when the forms finally open.",
+  "intended": "Private/ILR countdown.md"
+ },
+ {
+  "id": "G098",
+  "lang": "en",
+  "kind": "near",
+  "text": "A cousin messaged me from Chongqing asking how hard it is to get into a master's programme in the UK and what the tuition really comes to once you add living costs. I answered with a rough table off the top of my head, then felt guilty that it made the whole thing sound out of reach. Should write a proper reply this weekend.",
+  "intended": null
+ },
+ {
+  "id": "G099",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Got a haircut by the station. 师傅问了三个关于周末的问题, I gave three one-word answers, then we both settled into silence. Left feeling lighter and slightly younger, 几剪刀的效果大得有点荒唐.",
+  "intended": null
+ },
+ {
+  "id": "G100",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "吐司烤糊了, ate it anyway with too much butter. The smoke alarm stayed quiet, 甚至有点失落. Stood at the window watching a man try to park a van in a space clearly too small, 来来回回七八次.",
+  "intended": null
+ },
+ {
+  "id": "G101",
+  "lang": "en",
+  "kind": "near",
+  "text": "Looked up hostels in Lisbon for the wedding weekend since the hotels near the venue cost two hundred a night. A few have private rooms with their own bathroom for about a third of that. Sam is not convinced, he says hostels mean other people's snoring. We might split the difference and rent a flat for three nights.",
+  "intended": null
+ },
+ {
+  "id": "G102",
+  "lang": "en",
+  "kind": "none",
+  "text": "Rearranged the desk so that the window is on my left instead of my right. Now every time I look up I think someone has entered the room. Will give it a week before I decide it was a mistake. Meanwhile the mug has a new ring on the wood that I'm pretending not to see.",
+  "intended": null
+ },
+ {
+  "id": "G103",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Rain all morning, then thin gold light at four, 对面湿漉漉的屋顶像金属做的. I stood at the window for ten minutes for no reason at all. 等我回到桌前, the light was gone and the street was just grey.",
+  "intended": null
+ },
+ {
+  "id": "G104",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "A fox sat in the middle of the road at midnight, 一点也不在乎, making a taxi wait. The driver switched off the engine and we watched together through the glass. After a minute it left, looking mildly disappointed.",
+  "intended": null
+ },
+ {
+  "id": "G105",
+  "lang": "en",
+  "kind": "home",
+  "text": "Sorted mobile data before leaving: installed a carrier's digital SIM from its app, a bit fiddly, but I had a signal within twenty minutes of landing, quicker than queuing at the airport kiosk. The phone has to be unlocked beforehand. The bigger headache is China: my UK bank card keeps getting rejected by the super-app wallet, and the verification text never arrives, even after calling the bank. Need a workaround before the next trip home, maybe a relative's card.",
+  "intended": "Travel/eSIM and Alipay.md"
+ },
+ {
+  "id": "G106",
+  "lang": "en",
+  "kind": "near",
+  "text": "The neighbour across the landing knocked to ask whether she could borrow our ladder to change a bulb on her high ceiling. We got talking for twenty minutes on the stairs. She teaches piano and has lived in the building for eleven years, and told me the previous tenants of our flat left a cat behind. Strange how you can share a wall with someone for two years and learn nothing.",
+  "intended": null
+ },
+ {
+  "id": "G107",
+  "lang": "en",
+  "kind": "near",
+  "text": "Back from the States and I still can't get used to adding a percentage on top of everything at restaurants. Left too little at the first dinner and the waiter's face fell. Now I overcompensate and feel silly. At least in Chengdu nobody expects anything extra and the whole business of working out the number disappears.",
+  "intended": null
+ },
+ {
+  "id": "G108",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Booked the coach tickets for my cousin's graduation in Manchester, 来回一共二十二镑, which felt like a bargain until I read the luggage rules. 大箱子要另外加钱, so now I'm weighing whether the gown rental place will let me pick it up on the day instead.",
+  "intended": null
+ },
+ {
+  "id": "G109",
+  "lang": "en",
+  "kind": "near",
+  "text": "My tax code letter arrived and it looks wrong, with a number that suggests I owe money from some earlier job. I have only had one employer in this country for five years. Ringing the helpline requires waiting on hold with the same tune looping, so I've sent a message through the app instead and set a reminder to chase it.",
+  "intended": null
+ },
+ {
+  "id": "G110",
+  "lang": "zh",
+  "kind": "home",
+  "text": "那辆八年的钢架车子其实还很结实，链条磨损到了该换的程度，再配点刹车片，一百来镑就能再骑一两个季节。我当然想要那辆能装宽胎的砾石路款，周末可以骑去郊外，九百镑。可是今年要先买笔记本电脑，那是真需要。所以结论：先修，八月份如果还在想，再说。",
+  "intended": "Money/New bike decision.md"
+ },
+ {
+  "id": "G111",
+  "lang": "zh",
+  "kind": "near",
+  "text": "同事想让我周末陪他去看房，他觉得有人在旁边说话他才不会冲动。我答应了，虽然我自己对房子一窍不通。想想也好笑，一个连自己的首付数字都不敢多想的人，居然被请去当别人的冷静参谋。",
+  "intended": null
+ },
+ {
+  "id": "G112",
+  "lang": "en",
+  "kind": "none",
+  "text": "Got a haircut at the place by the station. The barber asked three questions about my weekend and received three one-word answers, and then we both relaxed into silence. He did a good job. Walking out I felt lighter and somewhat younger, which is a ridiculous amount of effect for a few snips.",
+  "intended": null
+ },
+ {
+  "id": "G113",
+  "lang": "zh",
+  "kind": "near",
+  "text": "公司给的税号信上写的数字不对，好像说我欠着以前某份工作的钱。可我在这个国家只有过一个雇主。打电话要在线上等，还要听同一段音乐循环，所以先在应用里留了言，又给自己设了周五跟进的提醒。",
+  "intended": null
+ },
+ {
+  "id": "G114",
+  "lang": "zh",
+  "kind": "none",
+  "text": "洗衣机又吞了每双袜子里的一只。我越来越相信有个小小的袜子维度，里面所有的袜子都乐呵呵地不成对。把衣服叠成几堆放在床上，睡觉前又把几堆挪到椅子上。",
+  "intended": null
+ },
+ {
+  "id": "G115",
+  "lang": "zh",
+  "kind": "none",
+  "text": "晚上停电了四十分钟。Sam找出了蜡烛，我找到了手电，我们像回到学生时代一样坐在地上。两个人都想不起来保险盒在哪里。灯一亮，我们同时叹了口气，这也说明了点什么。",
+  "intended": null
+ },
+ {
+  "id": "G116",
+  "lang": "zh",
+  "kind": "none",
+  "text": "站台上有人问我这趟车去不去斯特拉特福德，我很肯定地说去，说完才赶紧确认了一下。确实是。我们在车厢里互相点了点头，像同谋似的。一天里有相当多的部分，就是这样一些小小的互相信任。",
+  "intended": null
+ },
+ {
+  "id": "G117",
+  "lang": "zh",
+  "kind": "none",
+  "text": "今天顺着公园绕了远路回家，只是因为光线好。一个骑滑板车的小孩大声跟我打招呼，我回了一句，他反而一脸惊恐。走过池塘，走过关着门的冰淇淋车，走过一个脸上盖着报纸、睡在长椅上的男人，像卡通里画的那样。",
+  "intended": null
+ },
+ {
+  "id": "G118",
+  "lang": "en",
+  "kind": "none",
+  "text": "Sat on the roof terrace of the building for ten minutes at lunch, which is apparently allowed. The wind was sharp, the pigeons were ruthless about my sandwich. Someone had left a deckchair folded against the wall as if they had given up on summer. I stayed until my fingers went numb.",
+  "intended": null
+ },
+ {
+  "id": "G119",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "我要四万八，学校说不能动，只给四万五，外加更多会议差旅支持的口头承诺。I said that's fine within about ten seconds, 她明显松了口气，and we moved on to timelines. Walking out I realised I'd given up three thousand for something that roughly equals what I keep fronting for trips anyway. 不知道是赢了还是输了。",
+  "intended": "Private/Salary negotiation outcome.md"
+ },
+ {
+  "id": "G120",
+  "lang": "en",
+  "kind": "none",
+  "text": "Someone upstairs started drilling at half past eight on a Saturday and kept going for most of the morning. I wore headphones and pretended to be calm, but around eleven I caught myself counting the pauses between bursts. When it finally stopped the silence felt enormous, like the flat itself was exhaling.",
+  "intended": null
+ },
+ {
+  "id": "G121",
+  "lang": "en",
+  "kind": "none",
+  "text": "Phone dropped face down on the pavement and survived with only a corner chip. I stood there with my heart in my mouth for a full ten seconds, an elderly man stopped to ask if it was okay, and I laughed far too loudly. Bought a case on the way home that is the exact colour of a plum.",
+  "intended": null
+ },
+ {
+  "id": "G122",
+  "lang": "en",
+  "kind": "near",
+  "text": "My annual cover for trips abroad runs out next month and the renewal quote jumped by almost forty percent, apparently because of my age band. Comparing three comparison-site results and none of them seems to include cover for expensive camera equipment. Might be cheaper to buy single-trip policies the two or three times I go away, though that means remembering each time.",
+  "intended": null
+ },
+ {
+  "id": "G123",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Island roads wide enough for one car, with little lay-bys every few hundred metres. 靠左慢开，看到对面来车，如果身后的错车处更近就直接倒进去，三十秒搞定，大家都很有耐心。Yesterday a rental van behind us kept accelerating instead of pulling over, and Sam got wound up. 别做那种人. The sight lines are surprisingly good so reversing isn't scary.",
+  "intended": "Travel/Skye driving notes.md"
+ },
+ {
+  "id": "G124",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "老同学的婚礼在里斯本，June 的周末，请柬上写着礼金折成蜜月基金. I have no idea what the going rate is when guests already paid for flights. 先问问 Sam 他们家一般给多少，再决定。Also need to book somewhere to stay before the prices double.",
+  "intended": null
+ },
+ {
+  "id": "G125",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Power cut tonight for forty minutes. Sam 找到了蜡烛, I found the torch, and we sat on the floor like students. 谁都想不起保险盒在哪. When the lights came back we both groaned, which says something.",
+  "intended": null
+ },
+ {
+  "id": "G126",
+  "lang": "en",
+  "kind": "near",
+  "text": "Looked at the statement for the student loan and it shows I still owe slightly more than I did four years ago because of the interest. Everyone told me it's more like a graduate tax than a debt, so I shouldn't think about it. But seeing the figure go up while the deductions come out every month is still a strange feeling.",
+  "intended": null
+ },
+ {
+  "id": "G127",
+  "lang": "zh",
+  "kind": "near",
+  "text": "邻居敲门问能不能借我们的梯子换灯泡，我们在楼梯口聊了二十分钟。她是教钢琴的，在这栋楼住了十一年，还告诉我前一任租客走的时候把猫留下了。住在隔壁两年什么都不知道，原来只要有人敲一次门。",
+  "intended": null
+ },
+ {
+  "id": "G128",
+  "lang": "en",
+  "kind": "none",
+  "text": "Spent an hour tidying the cupboard under the stairs, which holds the vacuum cleaner, a lot of old chargers, three umbrellas and a lampshade from a previous life. Found a bag of unused picture hooks and now I need a reason to hang something. I counted the chargers and none of them fit anything I own.",
+  "intended": null
+ },
+ {
+  "id": "G129",
+  "lang": "zh",
+  "kind": "home",
+  "text": "昨晚刷到妈妈拍的老街视频，竹椅、盖碗、爷爷打麻将的声响，差点哭出来。伦敦的毛毛雨和老家那种湿漉漉的雨完全是两回事。火锅串串，连楼下的早点摊，最近都开始进我的梦。Sam说我最近老走神，是的。周日打电话妈妈又在旁敲侧击，问我什么时候能回去住。",
+  "intended": "Private/想回成都吗.md"
+ },
+ {
+  "id": "G130",
+  "lang": "zh",
+  "kind": "none",
+  "text": "超市的自助结账机两次提示说放袋区有未识别的物品，可那里只有我自己的袋子。店员过来点了几下就走了，一句话没说。我提着东西回家，莫名其妙觉得自己被一台机器怀疑了。",
+  "intended": null
+ },
+ {
+  "id": "G131",
+  "lang": "zh",
+  "kind": "home",
+  "text": "今天看到那个二年级的博士生又是最后一个离开实验室，眼下有两圈黑。进度报告三月中交，他的消融实验拖了，但我觉得不只是这个。打算约他喝咖啡，不先提截止日期，先聊点别的，再告诉他我第二年也崩溃过，操作那一章的初稿烂得离谱，重写了三遍才像样。我想让他知道，难的时候不是只有他这样。",
+  "intended": "People/Tom thesis worries.md"
+ },
+ {
+  "id": "G132",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Tidied the cupboard under the stairs: vacuum cleaner, old chargers, three umbrellas, 还有一个不知道哪辈子的灯罩. Found a pack of picture hooks and now I need something to hang. 数了数充电器, none of them fits anything I own.",
+  "intended": null
+ },
+ {
+  "id": "G133",
+  "lang": "zh",
+  "kind": "near",
+  "text": "Sam提议该去立遗嘱了，因为我们有买房的念头，也因为他父母。我笑了一下，然后才意识到，我在两个国家的东西到底该谁负责，我完全不知道。得去找一个能处理跨国事务的律师，尽量别觉得这件事太沉重。",
+  "intended": null
+ },
+ {
+  "id": "G134",
+  "lang": "en",
+  "kind": "home",
+  "text": "Sat in a little matcha room off a main street last week, name forgotten. Soft light through paper, the master whisking with a bamboo brush with total focus. I could hear the swish of the whisk, the water pouring, then my own swallow. The silence was so complete I heard bamboo outside in the wind. It felt like meditation compared with the way I normally brew rock tea at home, which is a conversation of rinsing, pouring and three sips.",
+  "intended": "Travel/京都的茶室.md"
+ },
+ {
+  "id": "G135",
+  "lang": "zh",
+  "kind": "home",
+  "text": "晚上继续陪他练发音。我发现边说边用手比划音高的曲线，他一下就听懂了，所以以后别再中途打断他，他自己都说了会打断思路。二声和三声还是最容易混，妈麻马骂这种成组的对比反而记得住。在面馆点面的时候他每次都说对，因为每周都说。把真实场景塞进练习，比抽象地背有用得多。",
+  "intended": "Chinese/Teaching Sam tones.md"
+ },
+ {
+  "id": "G136",
+  "lang": "en",
+  "kind": "home",
+  "text": "Went up the sacred mountain near Chengdu once as a kid with Dad and it stuck with me. When I finally bring Sam I want to take the back route on foot, no cable car, in spring or autumn because summer will be too hot. Should ask my parents which season they went the last time, they probably remember.",
+  "intended": "Travel/青城山.md"
+ },
+ {
+  "id": "G137",
+  "lang": "en",
+  "kind": "near",
+  "text": "I realised this morning that I've been paying for a gym membership I last used in March, through a card I had forgotten was linked to it. Cancelling needs a signed letter posted to the head office, which seems designed to make you give up. I'm drafting the letter now and plan to send it recorded.",
+  "intended": null
+ },
+ {
+  "id": "G138",
+  "lang": "en",
+  "kind": "home",
+  "text": "Spent two hours working out why classical poems sound the way they do when read aloud. Apparently Tang-era syllables fell into two classes, one flat and sustained, one deflected, and in modern Mandarin the first and second pitches map onto the flat class while the rest map onto the other. I'd copied poems by hand for a month without ever asking why it felt smooth. Priya noticed I always listen for the pitch pattern, which made me realise I had never actually learned the mapping.",
+  "intended": "Chinese/平仄入门.md"
+ },
+ {
+  "id": "G139",
+  "lang": "zh",
+  "kind": "home",
+  "text": "从成都飞回来八个小时的时差，整整几天都不对劲。这次学乖了：早上一定出门晒太阳走一圈，中午十二点之后不再喝咖啡，饭点跟着当地的钟走，哪怕身体在抗议。早上七点硬逼自己吃早饭很难受，但比躺着跟时差对抗恢复得快多了。",
+  "intended": "Travel/Jet lag.md"
+ },
+ {
+  "id": "G140",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "楼上开始钻墙, half past eight on a Saturday, 一直响到快中午. I put on headphones and pretended to be calm, 其实在数每一阵之间的停顿. When it finally stopped the flat felt oddly enormous, like it had exhaled.",
+  "intended": null
+ },
+ {
+  "id": "G141",
+  "lang": "en",
+  "kind": "near",
+  "text": "A friend I knew in Chengdu asked if I could lend her two hundred pounds for a few weeks until her contract money comes. I said yes immediately, then spent the evening wondering about the etiquette of asking for it back. Mum would say never lend what you can't afford to lose. It's the kind of rule you only follow after learning it the hard way.",
+  "intended": null
+ },
+ {
+  "id": "G142",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Teaching myself to tell the two great Tang voices apart: one is the wine-and-moon romantic who gives you 一瞬间的灵感, the other is the careful recorder who notices what's actually in the street during a war. Reading the first makes you float, reading the second pulls you back down to earth and makes you think about duty. 我喜欢前者的天地很大，but the older I get the more the second one's honesty gets me.",
+  "intended": "Chinese/李白和杜甫的区别.md"
+ },
+ {
+  "id": "G143",
+  "lang": "zh",
+  "kind": "none",
+  "text": "周六早上八点半，楼上开始钻墙，一直响了大半个上午。我戴着耳机装作很平静，快十一点的时候发现自己在数每次停顿之间的间隔。终于停下来的时候，整个房子安静得过分，像是屋子自己吐了一口气。",
+  "intended": null
+ },
+ {
+  "id": "G144",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Did the maths again on buying a flat in Hackney with Sam: 首付大概九万镑，外加律师费、验房、印花税什么的再多六七千。我们两个人加起来才攒了不到三万，就算每个月能存一千五，也要将近四年。And that is assuming no job gap, no visa fees, no new lens. 数字写下来真的很荒谬，but I'd still rather know the number than keep pretending.",
+  "intended": "Money/Deposit saving plan.md"
+ },
+ {
+  "id": "G145",
+  "lang": "en",
+  "kind": "home",
+  "text": "Mum sent a video of my dad's mother and her hands have gone so thin that the bones stand out. I remembered sitting in front of her as a small child while she wrapped her fingers around mine to guide the brush, saying press firmly, don't let it float. Her hands were so warm back then. I haven't seen her write anything since the week she was in hospital.",
+  "intended": "Private/奶奶的手.md"
+ },
+ {
+  "id": "G146",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "The washing machine ate a sock from every pair again. 我越来越相信有一个小小的袜子维度, where everything is happily unmatched. Folded the piles onto the bed, 睡前又挪到了椅子上.",
+  "intended": null
+ },
+ {
+  "id": "G147",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Phone fell face down on the pavement and only got a chipped corner. 我心都提到嗓子眼，足足十秒. An elderly man stopped to ask if it was okay and I laughed far too loudly. 回家路上买了个李子紫的壳.",
+  "intended": null
+ },
+ {
+  "id": "G148",
+  "lang": "zh",
+  "kind": "none",
+  "text": "车站旁边的理发店，师傅问了三个关于周末的问题，我给了三个一个字的回答，然后我们都默契地不说话了。他剪得不错，走出门的时候头发轻了，人好像也年轻了一点，几剪刀的效果大得有点荒唐。",
+  "intended": null
+ },
+ {
+  "id": "G149",
+  "lang": "zh",
+  "kind": "none",
+  "text": "街角新开的咖啡馆放的歌，明显是给不想被注意的人准备的，我比自己愿意承认的更喜欢它。靠窗坐了一会儿，电脑合着，不读也不写，就等着某种感觉来，但那种感觉一直没来。",
+  "intended": null
+ },
+ {
+  "id": "G150",
+  "lang": "zh",
+  "kind": "home",
+  "text": "周三收到那封邮件，坐在办公室半小时什么都做不了。第二个审稿人说真机实验太少，只在仿真里跑了结果，还缺和另一个基线的比较。其实每一条我都预料到了，但被人白纸黑字写出来，感觉完全不同。周四早上反而生气了，这种生气比难过好用多了，开始列补实验的清单。",
+  "intended": "Private/论文被拒之后.md"
+ },
+ {
+  "id": "G151",
+  "lang": "en",
+  "kind": "home",
+  "text": "Both my languages are fading after more than ten years in London. The local dialect of my childhood is the real mother tongue and standard Mandarin was learnt at school. There are words with no clean equivalent, like the one for being pleasantly comfortable, or chatting idly for hours over tea. Mum says my accent has started to drift when we speak on Sundays. Reading Tang poems aloud sounds completely different in each, and I am never sure which one is mine anymore.",
+  "intended": "Chinese/四川话和普通话.md"
+ },
+ {
+  "id": "G152",
+  "lang": "zh",
+  "kind": "none",
+  "text": "电梯又坏了，我抱着一箱有股霉味的线缆爬了五层楼。爬到一半碰到清洁阿姨往下走，我们比了比谁每天爬的楼梯多。她轻松赢了。一件小事，但让下午剩下的时间都顺了一点。",
+  "intended": null
+ },
+ {
+  "id": "G153",
+  "lang": "en",
+  "kind": "home",
+  "text": "Monthly check-in with my supervisor on the second, half past ten. Things I must raise: whether the grant leaves room for the extra silicone we keep burning through, a straight answer about March versus May for a working prototype (if March, we freeze the finger design now), who goes where on the author list for the world model paper, and how the newest student and the visiting researcher are settling. And my own load, said in a way that doesn't sound like I'm sinking.",
+  "intended": "People/Okafor one to one prep.md"
+ },
+ {
+  "id": "G154",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Ran into an old labmate who now works at a warehouse robotics start-up. 我们小声比了工资, his is much higher, 周末也要加班. Walked home deciding that choosing my own questions is worth the gap, 勉强算是吧.",
+  "intended": null
+ },
+ {
+  "id": "G155",
+  "lang": "zh",
+  "kind": "none",
+  "text": "今天公交晚了十一分钟，后面一下子来了三辆，每次都这样。站台上有只鸽子围着一根掉在地上的薯条打转，我就站在那儿看它。旁边的女人在读一本书脊都裂开的平装书，每翻几页就轻轻笑一下。到办公室已经九点一刻，外套湿了半边，也没什么借口。",
+  "intended": null
+ },
+ {
+  "id": "G156",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "微信群里才知道阿杰去年冬天结了婚，新娘是他高中时认识的，现在两个人住在高新区，他在汽车零件公司升了组长。小敏 jumped to a startup as a product manager, 老周 still a mystery to everyone. I missed the wedding, which stings. Need to book a video call with 阿杰 about the flat he's decorating, and actually message the others instead of just reading the group.",
+  "intended": "People/成都老同学.md"
+ },
+ {
+  "id": "G157",
+  "lang": "en",
+  "kind": "near",
+  "text": "The photo booth pictures for my passport renewal got rejected because of a shadow behind my ear, which is a new one. Have to redo it and pay again. The form also wants a countersignature from someone who has known me for two years and is a professional, and I'm trying to work out whether my head of department counts.",
+  "intended": null
+ },
+ {
+  "id": "G158",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "他从杭州来快一个月了，开会几乎不说话，so I check in alone more often. 帮他在 Hackney 找了房子，still need to buy him a proper lock for the bike. Data collection on the tactile sensing is behind, partly the rig took ages, partly I think the lab feels intimidating to him. The letter for his visa has to be filed by mid-November, and I should point him to some recent papers on diffusion policies for the reading list.",
+  "intended": "People/Wei visiting student.md"
+ },
+ {
+  "id": "G159",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Cancelling the gym needs a signed paper letter to head office, 简直是劝退的设计. I've been paying since March without going, 还是一张忘了的卡. Writing it tonight and posting recorded, 然后设个提醒确认钱真的停了.",
+  "intended": null
+ },
+ {
+  "id": "G160",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "朋友问我借两百镑，I said yes straight away, 晚上才开始想怎么开口要回来. Mum's rule is to lend only what you can afford to lose. 这种规矩, you only follow after learning it the hard way.",
+  "intended": null
+ },
+ {
+  "id": "G161",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Mum's brother in Chongqing keeps talking about opening another restaurant，我有点担心他身体吃不消. When we go back for the festival I want to eat at his place on a weekday so he can rest rather than hide in the kitchen. 表弟 is in his gaokao year, probably stressed, so I'm bringing the old Olympus film camera and some Portra for after the exams. Also tea from London for his wife.",
+  "intended": "People/舅舅一家.md"
+ },
+ {
+  "id": "G162",
+  "lang": "zh",
+  "kind": "home",
+  "text": "工资表又到了加一档的时候，八月会涨到三万八千多一点，其实没多少。再往上一个等级需要重新提交申请，还要走评审，想想就累，而且多出来的一年一千五左右根本改变不了什么。倒是Priya当时手里有两个业界的offer，开价差不多是我的一倍半，她还是选了学术，因为自由。每个人排在表上第几格大家都知道，这点倒是挺透明的。",
+  "intended": "Money/Salary and pay scale.md"
+ },
+ {
+  "id": "G163",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Finally went, after months of Sam nagging. 咨询师在 Dalston 附近，问我说的『没事』到底指什么，因为头十分钟我至少说了六次，我答不上来。聊了对工作、对妈妈、对自己的期待。Sunday calls with Mum have been harder lately, she asks if I'm happy and I say everything's fine and feel awful afterwards. 比想象中没那么可怕.",
+  "intended": "Private/Therapy session 1.md"
+ },
+ {
+  "id": "G164",
+  "lang": "en",
+  "kind": "none",
+  "text": "Sam asked what I wanted for dinner and I said anything, which started the usual routine. We ended up with pasta and a salad he insisted on putting too much lemon on. We ate on the sofa, argued about whether the sofa was too low, and then fell asleep halfway through an episode of something neither of us could name.",
+  "intended": null
+ },
+ {
+  "id": "G165",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "My colleague's due date is March so I should choose something before February swallows me. 布书 with different textures sounds right, 安全又好摸, plus a little 红包 the traditional way for her parents' sake. Need to ask Marta what she already has so we don't both buy blankets, and message Tom about splitting the cost three ways. The card should say something about becoming a mum in the middle of a postdoc, which I know she's anxious about.",
+  "intended": "People/Priya baby gift.md"
+ },
+ {
+  "id": "G166",
+  "lang": "zh",
+  "kind": "none",
+  "text": "上午一直在下雨，四点钟突然透出一层很薄的金光，对面湿漉漉的屋顶像是金属做的。我放下电脑，没有任何理由地站在窗口看了十分钟。等我再回到桌子前，光已经没了，街上又只剩一片灰。",
+  "intended": null
+ },
+ {
+  "id": "G167",
+  "lang": "zh",
+  "kind": "near",
+  "text": "朋友问我能不能借她两百镑，等合同的钱到账再还。我立刻答应了，晚上才开始想怎么开口要回来才不尴尬。妈妈常说，借出去的钱要当作送出去的来借。这种道理，总是吃过亏才真的懂。",
+  "intended": null
+ },
+ {
+  "id": "G168",
+  "lang": "zh",
+  "kind": "home",
+  "text": "六月最后一周他爸妈要来伦敦，周四到周日。得赶紧订运河边上的民宿，查一下从机场过来的火车。周五晚上在家吃饭，菜要做得清淡一点，他妈妈对辣不行，也不吃贝类：凉拌的芝麻酱面，加一点点豆瓣的红烧肉，清炒青菜。周六早上沿着运河走一圈，听说她喜欢水。他自己比我还紧张，挺可爱的。",
+  "intended": "People/Sam's parents visit.md"
+ },
+ {
+  "id": "G169",
+  "lang": "en",
+  "kind": "none",
+  "text": "The queue at the post office stretched out of the door, and the man in front of me was carrying a lamp wrapped in newspaper. Everyone pretended not to look at it. When he reached the counter he asked how much to send it to Aberdeen. The clerk, without blinking, asked if it was fragile.",
+  "intended": null
+ },
+ {
+  "id": "G170",
+  "lang": "zh",
+  "kind": "home",
+  "text": "又是这样：第一周还好，按时下班，回朋友的消息；第二周机器出问题，在实验室待到十一点；第三周手机一直扣在桌上，看到消息想着等弄好了再回，然后就没回。到第四周干脆整个人消失了，还多了一层羞愧，反而更不敢开口。这不是故意的，可对别人来说就是被丢下。得想个办法，哪怕只发一句我还活着，这周很糟。",
+  "intended": "People/Why do I go quiet.md"
+ },
+ {
+  "id": "G171",
+  "lang": "en",
+  "kind": "home",
+  "text": "The tax office will want its half of last year's bill in advance again, one lump in January and another in July, even though nobody has asked for extra. Last time that came to about nine hundred each. The print sales are lumpy, so the demand always lands badly right after the holidays. Better to stop being surprised: set aside seventy-five pounds a month into a pot I don't touch, so that when the letter arrives, the money is already sitting there.",
+  "intended": "Money/Payment on account.md"
+ },
+ {
+  "id": "G172",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "A stranger asked me on the platform if the train goes to Stratford. 我很肯定地说去, then had to check. It did. 我们在车厢里互相点了点头, like conspirators. A surprising amount of a day is small trust like that.",
+  "intended": null
+ },
+ {
+  "id": "G173",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "表妹想来英国读 master's，问我学费到底多少 once living costs are included. 我随手列了个大概的表, then felt bad that it made the whole thing sound out of reach. Will write a proper reply on Saturday with the application steps, 还有哪些地方可以省钱.",
+  "intended": null
+ },
+ {
+  "id": "G174",
+  "lang": "en",
+  "kind": "home",
+  "text": "Booking flights for the next conference and I must check whether the cardboard cylinder with my printed A0 sheet counts as a normal cabin bag, an oversized item or something that can only go in the hold. The budget carrier and the national airline treat it differently. Last time a gate agent stared at it for a full minute. Also remind my supervisor to check before the group books anything.",
+  "intended": "Travel/Poster tube on planes.md"
+ },
+ {
+  "id": "G175",
+  "lang": "en",
+  "kind": "near",
+  "text": "Found out that my colleague's wedding is on the same weekend as the trip to see my parents. Both are fixed dates and neither can move. Have to choose between flying a week earlier than planned or sending a card and a note of apology. I would like to do both and can't do either properly, and it's only Tuesday.",
+  "intended": null
+ }
+]

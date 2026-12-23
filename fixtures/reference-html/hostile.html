@@ -1,0 +1,21 @@
+<h1 id="h-script-tags">Script tags</h1>
+<p>Every item below must render harmless.</p>
+
+<span class="link broken" title="no such note or file">Missing image</span>
+<p><a>A javascript link in HTML</a></p>
+<p><a>A javascript link in markdown</a></p>
+<p><a>A data link</a></p>
+
+
+<div>A div with an onclick</div>
+<p><a class="remote-image" href="https://example.com/tracker.png" target="_blank" rel="noopener noreferrer nofollow">Image from the web, not loaded: A remote image</a></p>
+<a class="remote-image" href="https://example.com/pixel.gif" target="_blank" rel="noopener noreferrer nofollow">Image from the web, not loaded</a>
+
+<p><a href="/note/World%20models.md" class="internal" data-path="World models.md"><b>bold</b> link text with <span class="link broken" title="no such note or file">Missing image</span></a></p>
+<div class="callout" data-callout="note"><div class="callout-title">&#x3C;img src=x onerror=alert('callout')></div><div class="callout-content"><p>A callout whose title carries HTML.</p></div></div>
+<div class="mermaid-refused"><p class="note-warning">This diagram is shown as code: it loads images, links out or changes Mermaid's settings.</p><pre><code class="language-mermaid">flowchart LR
+  A["&#x3C;img src=x onerror=alert('mermaid')>"] --> B
+  click A "javascript:alert('mermaid click')"
+</code></pre></div>
+<p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathcolor="#cc0000"><mtext>\href</mtext></mstyle></mrow><annotation encoding="application/x-tex">\href{javascript:alert('katex')}{click me}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text" style="color:#cc0000;"><span class="mord" style="color:#cc0000;">\href</span></span></span></span></span></p>
+<p>The hostile SVG, embedded: <img src="/file/Attachments%2Fhostile.svg" alt="hostile.svg"></p>

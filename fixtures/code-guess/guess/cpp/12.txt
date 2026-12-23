@@ -1,0 +1,6 @@
+try {
+  auto report = parse_report(std::filesystem::path{input_name});
+  std::cout << report.summary() << '\n';
+} catch (const ParseError& error) {
+  std::cerr << "line " << error.line() << ": " << error.what() << '\n';
+}

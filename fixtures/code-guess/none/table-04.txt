@@ -1,0 +1,4 @@
+run_id	seed	accepted	mean_error
+salt-01	812	48	0.0184
+salt-02	913	47	0.0211
+salt-03	104	48	0.0198

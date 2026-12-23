@@ -1,0 +1,4 @@
+const samples = new Float32Array(rawBuffer);
+let energy = 0;
+for (const sample of samples) energy += sample * sample;
+console.log(`RMS: ${Math.sqrt(energy / samples.length).toFixed(4)}`);

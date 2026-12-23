@@ -1,0 +1,7 @@
+#!/bin/sh
+# Pompom from this development copy, with the Node it pins. Connect uses it for an app's settings
+# when Pompom runs from source rather than from an installed package.
+app=$(cd "$(dirname "$0")/.." && pwd)
+node=$(ls -d "$app"/node_modules/.pnpm/node@runtime+24.*/node_modules/node/bin/node 2>/dev/null | sort -V | tail -1)
+[ -x "$node" ] || { echo "pompom: no Node in $app (run pnpm install there)" >&2; exit 1; }
+exec "$node" "$app/node_modules/tsx/dist/cli.mjs" --conditions=source "$app/apps/cli/src/main.ts" "$@"

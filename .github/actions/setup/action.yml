@@ -1,0 +1,43 @@
+# Node, pnpm and the dependencies, for CI and the release (docs/release-workflow.md). pnpm is
+# fetched as its own program for this system and checked against the integrity pinned here, so
+# nothing is installed outside a lockfile or a pin; pnpm then installs from the lockfile, with the
+# Node it pins. Nothing is cached.
+name: Set up Pompom's tools
+description: Node 24, pnpm (pinned by integrity) and the dependencies from the lockfile.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+      with:
+        node-version: 24
+        package-manager-cache: false
+    - name: Install pnpm (checked against its pinned integrity)
+      shell: bash
+      # The only folder put on PATH is the runner's own temporary one, holding the checked pnpm.
+      env:
+        PNPM_VERSION: 12.9.1
+      run: | # zizmor: ignore[github-env]
+        case "$RUNNER_OS-$RUNNER_ARCH" in
+          macOS-ARM64) p=darwin-arm64; want='sha512-+7iiEEBgYN9szPWUnAuN6eOVMTI6Hrki5bcuC9n9xl9tTnT53Tpxpo45Hml+W4IrAU0d+Tmd0sPnVIbX59PD6w==' ;;
+          macOS-X64) p=darwin-x64; want='sha512-SK7TxJiR12GbJZGffRFHItkc+Mx+99v6xMMJ9/X//8NwWV1wo17a2bwfGI8qZpl17YwsrmPEFOOqhzE1GIlrtQ==' ;;
+          Linux-X64) p=linux-x64; want='sha512-+M5N74hM4fc87AAckxx/UIW+dUnWf2eko+HchJs/NZUxehLhekNyMI/GNaNXlvd+kWR+97XXBD51XRkkNiUtrA==' ;;
+          Linux-ARM64) p=linux-arm64; want='sha512-cx+uF6xqwEtm7B8NV+1ve0xBg9gcuzQZ5R+0WgOWvKG/h978UljS6BgWs1ipIGuGgUdeVhm3PKmBltXIcczLXA==' ;;
+          Windows-X64) p=win32-x64; want='sha512-SWoDMT0oD7NrDSIoPpkKD09D9fAQKNjwFZ3lezlCUhAfXxMv70zsfrNT2/P+GoCK2kefXF9OysUZkH1l5vvvfA==' ;;
+          *) echo "No pinned pnpm for $RUNNER_OS $RUNNER_ARCH."; exit 1 ;;
+        esac
+        archive="$RUNNER_TEMP/pnpm.tgz"
+        curl --proto '=https' --tlsv1.2 -fsSL -o "$archive" \
+          "https://registry.npmjs.org/@pnpm/exe.$p/-/exe.$p-$PNPM_VERSION.tgz"
+        got="sha512-$(openssl dgst -sha512 -binary "$archive" | openssl base64 -A)"
+        if [ "$got" != "$want" ]; then
+          echo "pnpm $PNPM_VERSION for $p is not the one pinned."
+          exit 1
+        fi
+        mkdir "$RUNNER_TEMP/pnpm"
+        # Run from the folder itself: GNU tar on Windows reads "D:\..." as a remote host.
+        exe=pnpm; [ "$RUNNER_OS" = Windows ] && exe=pnpm.exe
+        (cd "$RUNNER_TEMP/pnpm" && tar -xzf ../pnpm.tgz "package/$exe")
+        echo "$RUNNER_TEMP/pnpm/package" >> "$GITHUB_PATH"
+    - name: Install dependencies
+      shell: bash
+      run: pnpm install --frozen-lockfile

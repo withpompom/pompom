@@ -1,0 +1,5 @@
+function netAmount(array $entries): int
+{
+    return array_reduce($entries, fn(int $sum, array $entry): int =>
+        $sum + ($entry['posted'] ? $entry['cents'] : 0), 0);
+}

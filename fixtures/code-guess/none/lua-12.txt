@@ -1,0 +1,5 @@
+local function clamp_reading(value, lower, upper)
+    if value < lower then return lower end
+    if value > upper then return upper end
+    return value
+end

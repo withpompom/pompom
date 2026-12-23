@@ -1,0 +1,7 @@
+# 计算每个站点的有效样本数
+counts = {}
+for record in records:
+    if record['valid']:
+        site = record['site']
+        counts[site] = counts.get(site, 0) + 1
+print('有效站点数量：', len(counts))

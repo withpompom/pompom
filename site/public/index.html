@@ -1,0 +1,1809 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pompom - Memory, learning, and experience, in one notebook</title>
+<meta name="description" content="Memory, learning, and experience, in one notebook. Pompom remembers what matters, turns knowledge into insight, and helps you think clearly and make better decisions. Preview now on Mac, Linux and Windows.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://withpompom.com/">
+<meta property="og:site_name" content="Pompom">
+<meta property="og:title" content="Pompom - Memory, learning, and experience, in one notebook">
+<meta property="og:description" content="Memory, learning, and experience, in one notebook. Local first, AI native, open source.">
+<meta property="og:image" content="https://withpompom.com/share.jpg?v=652f6f62">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A white hamster holds a pencil beside the Pompom wordmark. Below it, “Memory, learning, and experience, in one notebook.”">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pompom - Memory, learning, and experience, in one notebook">
+<meta name="twitter:description" content="Memory, learning, and experience, in one notebook. Local first, AI native, open source.">
+<meta name="twitter:image" content="https://withpompom.com/share.jpg?v=652f6f62">
+<meta name="twitter:image:alt" content="A white hamster holds a pencil beside the Pompom wordmark. Below it, “Memory, learning, and experience, in one notebook.”">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Newsreader"; font-weight: 400; font-style: normal; font-display: swap; src: url(/fonts/newsreader-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Newsreader"; font-weight: 500; font-style: normal; font-display: swap; src: url(/fonts/newsreader-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Newsreader"; font-weight: 400; font-style: italic; font-display: swap; src: url(/fonts/newsreader-latin-400-italic.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-style: normal; font-display: swap; src: url(/fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 600; font-style: normal; font-display: swap; src: url(/fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-style: normal; font-display: swap; src: url(/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2"); }
+
+:root {
+  --ground: #F2F3F5; --card: #FFFFFF; --line: #D9DCE3; --ink: #16181D;
+  --muted: #3A4050; --soft: #5A6070; --blue: #2F4FD0; --glow: #FFF1C2;
+  --frame: #E4E6EB; --shadow: 0 1px 2px rgba(22,24,29,.06), 0 24px 60px -24px rgba(22,24,29,.28);
+  --serif: "Newsreader", Georgia, "Songti SC", serif;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "PingFang SC", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101216; --card: #181B21; --line: #2D323C; --ink: #E8E6E1;
+    --muted: #B6BAC4; --soft: #9CA2AE; --blue: #8FA4FF; --glow: #4D4018;
+    --frame: #23272F; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 30px 70px -30px rgba(0,0,0,.8);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--ground); color: var(--ink);
+  font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+.wrap { width: min(1160px, 100% - 32px); margin-inline: auto; }
+.narrow { width: min(720px, 100% - 32px); margin-inline: auto; }
+
+/* Top bar */
+/* The bar: stays at the top, solid so nothing shows through it (22 November 2026), a hairline beneath */
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--ground);
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+}
+.nav-in { display: flex; align-items: center; gap: 28px; height: 76px; }
+.nav .brand { gap: 14px; }
+.nav .brand img { width: 58px; height: 58px; object-fit: contain; }
+/* Its own face is drawn tighter than the moods, so it is scaled to look the same size */
+.nav .brand img { transform: translateY(2px) scale(1.16); }
+.nav .brand img.mood-on { transform: scale(1.25); }
+/* The same small hop as in the app when the mood changes */
+.nav .brand .face { display: flex; }
+.nav .brand .face.hop { animation: mascot-hop 320ms ease-out; }
+@keyframes mascot-hop {
+  0% { transform: translateY(0) scale(.92); }
+  45% { transform: translateY(-4px) scale(1.04); }
+  100% { transform: translateY(0) scale(1); }
+}
+.nav .brand span { font-size: 29px; }
+.nav nav { display: flex; align-items: center; gap: 4px; margin-left: auto; white-space: nowrap; }
+.nav nav a {
+  font: 14.5px/1 var(--sans); color: var(--muted); text-decoration: none;
+  padding: 9px 12px; border-radius: 999px; transition: color .15s, background-color .15s;
+}
+.nav nav a:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
+/* The one link here that opens another page: an outline, so Preview stays the only filled button. */
+.nav nav .to-mascot {
+  display: inline-flex; align-items: center; gap: 8px; box-sizing: border-box; height: 40px;
+  margin-left: 8px; padding: 0 16px 0 9px; border: 1px solid var(--line); color: var(--ink);
+}
+.nav nav .to-mascot:hover { border-color: var(--soft); }
+@media (max-width: 940px) {
+  .nav nav a { padding-inline: 10px; }
+  .nav nav .to-mascot { padding-inline: 14px; }
+  .nav nav .to-mascot img { display: none; }
+}
+.nav nav a:focus-visible, .nav .pill:focus-visible, .nav .brand:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 999px; }
+.nav .pill { text-decoration: none; transition: border-color .15s, color .15s; }
+.nav .pill:hover { border-color: var(--soft); color: var(--ink); }
+/* The way in, highlighted (23 October 2026): ink filled, larger, a small lift on hover. */
+.nav .pill.go {
+  font: 600 15px/1 var(--sans); color: var(--ground); background: var(--ink); border-color: var(--ink);
+  padding: 11px 20px; box-shadow: 0 6px 18px -8px rgba(22,24,29,.45);
+  transition: transform .15s, box-shadow .15s;
+}
+.nav .pill.go:hover { color: var(--ground); transform: translateY(-1px); box-shadow: 0 10px 22px -8px rgba(22,24,29,.5); }
+.menu { display: none; }
+@media (max-width: 860px) {
+  .nav nav, .nav .pill { display: none; }
+  .nav-in { height: 64px; }
+  .nav .brand { gap: 12px; }
+  .nav .brand img { width: 50px; height: 50px; }
+  .nav .brand span { font-size: 25px; }
+  .menu { display: block; margin-left: auto; }
+  section[id], .ending[id] { scroll-margin-top: 76px; }
+  section.night[id] { scroll-margin-top: 64px; }
+}
+/* The phone's menu: a round button with two lines that turn into a cross, and a frosted sheet */
+.menu summary {
+  list-style: none; cursor: pointer; width: 44px; height: 44px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--card);
+  display: grid; place-content: center; gap: 6px;
+}
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary span { display: block; width: 18px; height: 1.5px; background: var(--ink); border-radius: 2px; transition: transform .2s ease; }
+.menu[open] summary span:first-child { transform: translateY(3.75px) rotate(45deg); }
+.menu[open] summary span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+.menu summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.sheet {
+  position: fixed; left: 0; right: 0; top: 64px;
+  max-height: calc(100dvh - 64px); overflow-y: auto;
+  background: color-mix(in srgb, var(--ground) 97%, transparent);
+  -webkit-backdrop-filter: saturate(1.6) blur(24px); backdrop-filter: saturate(1.6) blur(24px);
+  border-bottom: 1px solid var(--line); box-shadow: 0 30px 50px -30px rgba(0,0,0,.35);
+  padding: 8px 24px 22px;
+}
+.sheet a {
+  display: flex; align-items: baseline; gap: 14px; text-decoration: none; color: var(--ink);
+  font: 500 23px/1.2 var(--serif); padding: 15px 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+}
+.sheet a i { font: italic 400 16px/1 var(--serif); color: var(--soft); width: 14px; }
+.sheet a.sheet-soon { font: 15px/1.4 var(--sans); color: var(--muted); border-bottom: 0; padding-top: 18px; align-items: center; gap: 10px; }
+.sheet a.sheet-soon .dot { flex: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .menu[open] .sheet { animation: drop .22s ease-out; }
+  @keyframes drop { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) { .menu summary span { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .nav nav a, .nav .pill, .nav .pill.go, .nav .brand .face.hop { transition: none; animation: none; } .nav .pill.go:hover { transform: none; } }
+section[id], .ending[id] { scroll-margin-top: 92px; }
+section.night[id] { scroll-margin-top: 76px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand img { width: 40px; height: 40px; }
+.brand span { font: 500 26px/1 var(--serif); letter-spacing: -.01em; }
+.pill {
+  font: 13px/1 var(--mono); color: var(--soft); border: 1px solid var(--line);
+  border-radius: 999px; padding: 8px 12px; background: var(--card);
+}
+
+/* Hero */
+.hero { text-align: center; padding: clamp(36px, 4vw, 58px) 0 clamp(0px, 26px - 2vw, 16px); }
+.hero h1 {
+  font: 500 clamp(26px, 8vw, 70px)/1.06 var(--serif); letter-spacing: -.02em;
+  margin: 0 auto; max-width: 16em; text-wrap: balance;
+}
+.hero h1 span, .hero h1 em { display: inline-block; }
+.hero h1 em { font-style: italic; font-weight: 400; }
+.hero p.lede {
+  font-size: clamp(18px, 2.2vw, 21px); color: var(--muted); max-width: 36em;
+  margin: 24px auto 0;
+}
+.os { width: 1.15em; height: 1.15em; flex: none; vertical-align: -0.2em; fill: currentColor; }
+.os { width: 1.15em; height: 1.15em; flex: none; vertical-align: -0.2em; fill: currentColor; }
+.soon {
+  margin-top: 30px; text-align: center; text-wrap: balance;
+  font: 15px/1.6 var(--sans); color: var(--muted);
+}
+/* The dot keeps with "Preview", and each icon with its name, when the line wraps on a narrow phone (22 November 2026) */
+.soon .dot { display: inline-block; margin-right: 10px; vertical-align: 1px; }
+.soon b { font-weight: 600; color: var(--ink); }
+.soon a, .ending a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.soon a:hover, .ending a:hover { text-decoration-thickness: 2px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #3FA36B; box-shadow: 0 0 0 4px rgba(63,163,107,.18); }
+
+/* Three short promises under the lede (29 October 2026): local first, AI native, open source (words of 27 November 2026) */
+.vows { list-style: none; margin: clamp(20px, 2.2vw, 32px) auto 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); align-items: start; max-width: 984px; }
+/* The three pieces of stationery share a thread at the same height. On phones
+   the drawing sits beside its text and we crop the thread, never the words. */
+.paper { display: block; width: 100%; color: var(--muted); }
+.vows .paper { margin-bottom: 12px; }
+#echoes .paper { max-width: 280px; margin-bottom: 18px; }
+.vows b, .vows span { padding-inline: 8px; }
+.vows b { display: block; text-wrap: balance; font: 500 clamp(22px, 2.4vw, 26px)/1.15 var(--serif); letter-spacing: -.01em; }
+/* Each promise's words sit close under its title (29 November 2026: "slightly closer together"). */
+.vows span { display: block; margin-top: 4px; font: 14.5px/1.4 var(--sans); color: var(--muted); }
+@media (max-width: 820px) {
+  .vows { grid-template-columns: 1fr; max-width: 388px; gap: 18px; margin-top: 30px; text-align: left; }
+  .vows li { display: grid; grid-template-columns: 28% 1fr; column-gap: 4%; }
+  .vows .paper { grid-row: span 2; align-self: center; height: auto; aspect-ratio: 1.4; margin: 0; }
+  .vows .thread { display: none; }
+  .vows b, .vows span { padding: 0; }
+  .vows b { align-self: end; }
+  .vows span { font-size: 14px; }
+}
+@media (max-width: 366px) {
+  .vows li { grid-template-columns: min(18vw, 64px) 1fr; column-gap: 8px; }
+  .vows span { font-size: 13.5px; }
+}
+
+/* A window around a screenshot */
+.window {
+  border-radius: 14px; background: var(--card); border: 1px solid var(--line);
+  box-shadow: var(--shadow); overflow: hidden;
+}
+.window .bar { display: flex; gap: 7px; padding: 11px 14px; background: var(--frame); border-bottom: 1px solid var(--line); }
+.window .bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--line); }
+.hero-shot { margin-top: clamp(48px, 6vw, 72px); position: relative; }
+.hero-shot:has(.hero-stories:not([hidden])) { margin-top: clamp(88px, 8vw, 112px); }
+.hero-stories { position: absolute; bottom: calc(100% + 14px); left: 50%; transform: translateX(-50%); }
+.hero-stories button { cursor: pointer; white-space: nowrap; }
+.hero-stories button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+@media (max-width: 390px) {
+  .hero-stories { left: 0; transform: none; }
+}
+.hero-shot .peek {
+  position: absolute; width: clamp(50px, 7vw, 86px); right: 0; bottom: calc(100% - clamp(12px, 1.8vw, 22px));
+  transform: rotate(6deg); z-index: 1; pointer-events: none;
+}
+.story-frame {
+  overflow: hidden; border-radius: 14px; border: 1px solid var(--line); box-shadow: var(--shadow);
+  --paper-shadow: rgb(22 24 29 / 13%);
+}
+.story-wide, .story-tall { width: 100%; height: auto; }
+.story-wide { display: block; }
+.story-tall { display: none; }
+@media (max-width: 900px) {
+  .hero-shot { max-width: 620px; margin-inline: auto; }
+  .story-wide { display: none; }
+  .story-tall { display: block; }
+}
+@media (prefers-color-scheme: dark) {
+  .story-frame { --paper-shadow: rgb(0 0 0 / 55%); }
+  .hero-shot .story, .cb-paper .cb-sketch { --yellow: #E5D37C; }
+}
+/* Story drawing */
+    .story, .cb-sketch { --yellow: #FFE99C; --mark-ink: #16181D; --glint: #FFF; }
+    .story { font-family: var(--serif); fill: var(--ink); }
+    .story-label { font-family: var(--mono); letter-spacing: 1.5px; fill: var(--soft); }
+    .story-title { font-weight: 500; letter-spacing: -.025em; }
+    .story-muted { fill: var(--muted); }
+    .story-query, .story-topic { font-family: var(--sans); }
+    .story-topic { fill: var(--muted); }
+    .story-note { font-family: var(--sans); font-weight: 600; }
+    .story-paper { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
+    .story-leaf { filter: drop-shadow(0 16px 21px var(--paper-shadow)); }
+    .story-rule { stroke: var(--line); stroke-width: 2; }
+    .story-ink { stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
+    .story-mark { fill: var(--yellow); }
+    .story-marked { fill: var(--mark-ink); }
+    .story-thread, .story-links, .story-dash {
+      fill: none; stroke: var(--soft); stroke-width: 2.5; stroke-linecap: round;
+    }
+    .story-thread { stroke-opacity: .68; }
+    .story-links { stroke-opacity: .55; }
+    .story-strong { stroke: var(--ink); stroke-width: 4; stroke-opacity: 1; }
+    .story-dash { stroke: var(--blue); stroke-dasharray: 8 8; stroke-width: 3; }
+    .story-answer { fill: var(--blue); }
+    .story-node { fill: var(--muted); }
+    .story-key { fill: var(--yellow); stroke: var(--muted); stroke-width: 4; }
+    .story-match { fill: var(--yellow); stroke: var(--muted); stroke-width: 2.5; }
+    .art {
+      stroke: var(--muted); fill: var(--card); stroke-width: 7;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+    .art .shadow, .art .gap { fill: color-mix(in srgb, var(--soft) 14%, var(--card)); }
+    .art .shadow { stroke: none; }
+    .art .pad { fill: var(--line); }
+    .art .gap, .art .pad, .art .seam { stroke-width: 4; }
+    .art .seam, .art .touch, .art .light { fill: none; }
+    .art .touch { stroke-width: 3; stroke-opacity: .55; }
+    .art .glass { fill: var(--yellow); }
+    .art .light { stroke: var(--glint); }
+    /* End drawing */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-shot .peek { animation: bob 5s ease-in-out infinite; }
+  @keyframes bob { 0%,100% { transform: rotate(6deg) translateY(0); } 50% { transform: rotate(3deg) translateY(-6px); } }
+}
+
+/* Sections */
+section { padding: clamp(72px, 10vw, 128px) 0 0; }
+.kicker { font: 13px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+h2 {
+  font: 500 clamp(32px, 4.6vw, 52px)/1.08 var(--serif); letter-spacing: -.015em;
+  margin: 14px 0 0;
+}
+.intro { font-size: 19px; color: var(--muted); margin: 18px 0 0; max-width: 34em; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 56px); align-items: center; }
+.split.wide { grid-template-columns: 5fr 7fr; }
+@media (max-width: 860px) { .split, .split.wide { grid-template-columns: 1fr; } }
+
+/* The map, always at night */
+.night { background: #0C0E12; color: #E8E6E1; margin-top: clamp(72px, 10vw, 128px); padding: clamp(64px, 9vw, 112px) 0; }
+.night .kicker { color: #9CA2AE; }
+.night h2 { color: #E8E6E1; }
+.night .intro { color: #B6BAC4; margin-inline: auto; }
+.night .map { margin: 44px auto 0; width: min(1240px, 100% - 32px); border-radius: 16px; overflow: hidden; border: 1px solid #23272F; box-shadow: 0 40px 90px -40px rgba(0,0,0,.9); }
+.night .head { text-align: center; }
+
+/* The graph's points */
+.points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px; }
+@media (max-width: 860px) { .points { grid-template-columns: 1fr; } }
+.point { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px 22px 20px; }
+.point h3 { font: 600 16px/1.3 var(--sans); margin: 0; }
+.point p { margin: 8px 0 0; color: var(--muted); font-size: 15.5px; line-height: 1.55; }
+.quote {
+  font: italic 400 clamp(19px, 2.2vw, 23px)/1.45 var(--serif); color: var(--muted);
+  border-left: 2px solid var(--line); padding-left: 18px; margin: 28px 0 0;
+}
+.quote span { font-style: normal; font-family: var(--mono); font-size: 13px; display: block; margin-top: 10px; color: var(--soft); }
+
+.shot-caption { font: 13px/1.5 var(--mono); color: var(--soft); margin-top: 14px; text-align: center; }
+
+/* Promises */
+.promises { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-top: 40px; }
+@media (max-width: 860px) { .promises { grid-template-columns: 1fr; } }
+.promise { background: var(--card); padding: 26px 24px; }
+.promise h3 { font: 500 22px/1.2 var(--serif); margin: 0; }
+.promise p { margin: 10px 0 0; color: var(--muted); font-size: 15.5px; line-height: 1.55; }
+.agent { color: var(--blue); border-bottom: 1.5px dashed var(--blue); }
+
+.mood { width: 84px; height: auto; }
+
+/* Ending */
+.ending { text-align: center; padding: clamp(80px, 12vw, 140px) 0 40px; }
+.ending img { width: clamp(150px, 22vw, 220px); margin: 0 auto; }
+.ending h2 { margin-top: 26px; }
+.ending p { color: var(--muted); font-size: 19px; max-width: 30em; margin: 16px auto 0; }
+footer { border-top: 1px solid var(--line); margin-top: 56px; padding: 26px 0 40px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; color: var(--soft); font-size: 14px; }
+.footer-name { font-weight: 600; }
+.footer-maker { margin-top: -8px; }
+.footer-maker a, .footer-logos { color: inherit; text-underline-offset: .2em; }
+.footer-rule { width: 64px; border: 0; border-top: 1px solid var(--soft); opacity: .45; margin: 6px 0; }
+/* Pompom elsewhere (27 November 2026: "in a prominent place, bigger, eye-catching"): X and Discord (Discord replaced YouTube, 2 December 2026), and
+   GitHub, which opens at Christmas, so it is not a link yet and says so on hover, focus or a tap.
+   Three places: labelled buttons under the hero's Preview line, round marks beside Preview in the bar
+   (in the phone's menu on a narrow screen) and in the footer. */
+.follow { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 22px; }
+.follow a, .follow .later {
+  display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 20px 0 16px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink); text-decoration: none;
+  font: 600 15.5px/1 var(--sans); box-shadow: 0 1px 2px rgba(22,24,29,.05), 0 8px 20px -12px rgba(22,24,29,.25);
+  transition: transform .18s, box-shadow .18s, border-color .18s;
+}
+.follow svg { width: 22px; height: 22px; fill: currentColor; flex: none; }
+.follow .dc { --dc: #5865F2; }
+.follow a:hover { transform: translateY(-2px); border-color: var(--soft); box-shadow: 0 2px 4px rgba(22,24,29,.06), 0 14px 28px -12px rgba(22,24,29,.35); }
+.follow a:focus-visible, .follow .later:focus-visible, .marks .mark:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.follow .later { cursor: default; color: var(--muted); }
+.follow .short { display: none; }
+/* On a phone the three stay on one line: the logo says where, the word says what */
+@media (max-width: 560px) {
+  .follow { gap: 8px; }
+  .follow a, .follow .later { height: 46px; padding: 0 15px 0 13px; gap: 8px; font-size: 15px; }
+  .follow svg { width: 20px; height: 20px; }
+  .follow .long { display: none; } .follow .short { display: inline; }
+  /* The label opens to the left, so it never reaches past a phone's edge */
+  .follow .later::after { left: auto; right: -2px; transform: translate(0, 4px); }
+  .follow .later:hover::after, .follow .later:focus::after { transform: translate(0, 0); }
+}
+.follow .later:hover, .follow .later:focus-visible { border-color: var(--soft); color: var(--ink); }
+.marks { display: flex; gap: 8px; }
+.marks .mark {
+  position: relative; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: 50%;
+  border: 1px solid var(--line); color: var(--muted); text-decoration: none;
+  transition: color .18s, border-color .18s, background-color .18s, transform .18s;
+}
+.marks svg { width: 18px; height: 18px; fill: currentColor; }
+.marks a.mark:hover { color: var(--ink); border-color: var(--soft); background: color-mix(in srgb, var(--ink) 5%, transparent); transform: translateY(-1px); }
+.marks a.mark[href*="discord"]:hover { --dc: #5865F2; }
+.marks .later { cursor: default; }
+.marks .later:hover, .marks .later:focus-visible { color: var(--ink); border-color: var(--soft); }
+.foot-marks { gap: 14px; margin: 4px 0 6px; }
+.foot-marks .mark { width: 52px; height: 52px; }
+.foot-marks svg { width: 22px; height: 22px; }
+.sheet-marks { gap: 12px; padding-top: 18px; }
+.sheet-marks .mark { width: 48px; height: 48px; }
+.sheet-marks svg { width: 21px; height: 21px; }
+.nav .nav-marks { margin-left: -12px; }
+@media (max-width: 1060px) { .nav .nav-marks { display: none; } }
+/* The label of what is not here yet: small, in ink, just above */
+.later { position: relative; }
+.later::after {
+  content: attr(data-tip); position: absolute; bottom: calc(100% + 10px); left: 50%;
+  transform: translate(-50%, 4px); white-space: nowrap; pointer-events: none; z-index: 2;
+  padding: 7px 12px; border-radius: 8px; background: var(--ink); color: var(--ground);
+  font: 500 13.5px/1.2 var(--sans); letter-spacing: .01em; opacity: 0; transition: opacity .16s, transform .16s;
+}
+.later::before {
+  content: ""; position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translate(-50%, 4px); z-index: 2;
+  border: 6px solid transparent; border-bottom: 0; border-top-color: var(--ink); opacity: 0; transition: opacity .16s, transform .16s;
+}
+.later:hover::after, .later:focus-visible::after, .later:focus::after,
+.later:hover::before, .later:focus-visible::before, .later:focus::before { opacity: 1; transform: translate(-50%, 0); }
+/* In the bar the label hangs below, so the top of the window never cuts it */
+.nav-marks .later::after { bottom: auto; top: calc(100% + 10px); transform: translate(-50%, -4px); }
+.nav-marks .later::before { bottom: auto; top: calc(100% + 4px); transform: translate(-50%, -4px); border: 6px solid transparent; border-top: 0; border-bottom-color: var(--ink); }
+.nav-marks .later:hover::after, .nav-marks .later:focus::after, .nav-marks .later:hover::before, .nav-marks .later:focus::before { transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { .follow a, .follow .later, .marks .mark, .later::after, .later::before { transition: none; } .follow a:hover, .marks a.mark:hover { transform: none; } }
+.dedication { margin: 0; font: italic 400 17.5px/1.5 var(--serif); color: var(--muted); text-wrap: pretty; }
+
+.nowrap { white-space: nowrap; }
+.helps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 40px; }
+@media (max-width: 1080px) { .helps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .helps { grid-template-columns: 1fr; } }
+.help { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 18px; text-decoration: none; display: block; transition: border-color .2s, transform .2s; }
+.help:hover { border-color: var(--soft); transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .help, .help:hover { transition: none; transform: none; } }
+.help img { width: 56px; height: auto; margin: -4px 0 6px -6px; }
+.help h3 { font: 500 21px/1.2 var(--serif); margin: 0; }
+.help p { margin: 8px 0 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+
+/* Feature sections: chapters with a hairline and a number */
+.chapter { border-top: 1px solid var(--line); margin-top: clamp(72px, 10vw, 128px); padding-top: clamp(48px, 7vw, 88px); }
+.chapter .split { gap: clamp(36px, 6vw, 88px); }
+.num { font: 400 15px/1 var(--serif); font-style: italic; color: var(--soft); margin-right: 10px; letter-spacing: 0; text-transform: none; }
+.window.mock img { background: #F2F3F5; }
+@media (prefers-color-scheme: dark) { .window.mock img { filter: brightness(.9) contrast(.96); } }
+.chapter-head { text-align: center; max-width: 720px; margin: 0 auto 40px; }
+.shot-wide { max-width: 1000px; margin: 0 auto; }
+.feature-list.two { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 56px; max-width: 1000px; margin: 48px auto 0; }
+.feature-list.two li { margin: 0; }
+@media (max-width: 860px) { .feature-list.two { grid-template-columns: 1fr; } }
+.agent-page { margin-top: clamp(56px, 8vw, 96px); grid-template-columns: 5fr 6fr; }
+.agent-page .window { max-width: 460px; }
+@media (max-width: 860px) { .agent-page { grid-template-columns: 1fr; } .agent-page .window { max-width: 360px; margin: 0 auto; } }
+h3.sub { font: 500 clamp(26px, 3vw, 34px)/1.15 var(--serif); margin: 0; letter-spacing: -.01em; }
+/* Feature sections */
+.feature-list { list-style: none; padding: 0; margin: 26px 0 0; }
+.feature-list li { padding: 0; margin: 0 0 20px; }
+.feature-list li:last-child { margin-bottom: 0; }
+.feature-list b { font-weight: 600; }
+.feature-list p { margin: 4px 0 0; color: var(--muted); font-size: 16px; line-height: 1.55; }
+.tag { font: 11.5px/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; border-radius: 999px; padding: 4px 8px; margin-left: 8px; vertical-align: 2px; white-space: nowrap; }
+.tag.now { color: #215E3D; background: rgba(63,163,107,.14); }
+.tag.coming { color: var(--blue); background: color-mix(in srgb, var(--blue) 12%, transparent); }
+@media (prefers-color-scheme: dark) { .tag.now { color: #7FD3A4; } }
+.legend { display: flex; flex-wrap: wrap; gap: 14px 22px; justify-content: center; margin-top: 22px; color: var(--soft); font-size: 14px; }
+.legend .tag { margin-left: 0; margin-right: 6px; }
+.legend > span { white-space: nowrap; }
+.design-note { font: 12.5px/1.5 var(--mono); color: var(--soft); margin-top: 12px; }
+.tall { max-height: 720px; overflow: hidden; position: relative; }
+.tall::after { content: ""; position: absolute; inset: auto 0 0 0; height: 110px; background: linear-gradient(rgba(242,243,245,0), #F2F3F5); }
+.flip .split > :first-child { order: 2; }
+@media (max-width: 860px) { .flip .split > :first-child { order: 0; } }
+
+/* A belief, as LEAP will keep it: a design sketch in HTML */
+.belief { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 26px 26px 22px; }
+.belief .k { font: 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+.belief h3 { font: 500 25px/1.25 var(--serif); margin: 12px 0 0; }
+.belief .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.belief .meta span { font: 12.5px/1 var(--mono); border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; color: var(--muted); }
+.belief .why { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 16px; }
+.belief .why p { margin: 0 0 10px; font-size: 15px; color: var(--muted); }
+.belief .why p b { color: var(--ink); font-weight: 600; }
+.belief .proposal { margin-top: 18px; border: 1.5px dashed var(--blue); border-radius: 10px; padding: 14px 16px; color: var(--blue); font-size: 15px; }
+.belief .proposal div { display: flex; gap: 10px; margin-top: 12px; }
+.belief .proposal span { font: 600 14px/1 var(--sans); border-radius: 8px; padding: 10px 14px; }
+.belief .proposal .yes { background: var(--ink); color: var(--ground); }
+.belief .proposal .no { border: 1px solid var(--line); color: var(--ink); }
+
+/* The everyday */
+.everyday { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px; }
+@media (max-width: 860px) { .everyday { grid-template-columns: 1fr; } }
+.also { max-width: 720px; margin: 24px auto 0; text-align: center; font-size: 14.5px; line-height: 1.55; color: var(--soft); text-wrap: balance; }
+.ending .moving-in { font-size: 15.5px; color: var(--muted); }
+
+/* Echoes, History, Smart tables and Pictures (29 November 2026): drawings with made-up notes, never screenshots */
+:root {
+  --del: #FBE4E2; --del-ink: #8E2A22; --add: #DDF2E4; --add-ink: #1F6B3E;
+  --amber: #A15C00; --amber-bg: #FCEFD9; --red: #B3261E; --red-bg: #FBE4E2;
+  --pic-dim: none; --tint: #EEF1F7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --del: #3A2224; --del-ink: #F1A9A2; --add: #1C3326; --add-ink: #93D9AE;
+    --amber: #F2B65E; --amber-bg: #3A2C14; --red: #F28B82; --red-bg: #3A2224;
+    --pic-dim: brightness(.86); --tint: #232935;
+  }
+}
+/* A sub-block inside a chapter */
+.feature { margin-top: clamp(64px, 9vw, 112px); }
+.feature .split { align-items: start; }
+.feature .split > * { min-width: 0; }
+.feature .intro { max-width: 30em; }
+.lead-sub { font: 500 clamp(30px, 3.8vw, 44px)/1.1 var(--serif); letter-spacing: -.015em; margin: 12px 0 0; }
+.lead-sub em { font-style: italic; font-weight: 400; }
+
+/* An illustration: drawn, never a screenshot */
+.ill { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; }
+.ill-k { font: 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--soft); }
+.ill .serif { font-family: var(--serif); }
+.b { display: inline-flex; align-items: center; font: 600 13px/1 var(--sans); padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); color: var(--ink); background: var(--card); white-space: nowrap; }
+.b.solid { background: var(--ink); color: var(--ground); border-color: var(--ink); }
+.ag { color: var(--blue); border-bottom: 1.5px dashed var(--blue); }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+/* Echoes */
+.echo-ill { display: grid; grid-template-columns: 1fr 1.08fr; gap: 0; }
+.echo-ill > div { padding: 24px 24px 26px; min-width: 0; }
+.echo-ill .day { background: color-mix(in srgb, var(--ground) 55%, var(--card)); border-right: 1px solid var(--line); }
+.echo-ill p.w { font: 400 17px/1.6 var(--serif); margin: 14px 0 0; }
+.echo-ill p.w.lit { position: relative; }
+.alsoin { display: block; font: 12.5px/1.3 var(--sans); color: var(--soft); margin-top: 4px; }
+.alsoin b { font-weight: 600; color: var(--muted); }
+.echo-card { margin-top: 20px; border: 1.5px dashed var(--blue); border-radius: 12px; padding: 14px 16px 16px; background: var(--card); }
+.echo-card .echo-title { margin: 0; font: 600 14px/1.2 var(--sans); }
+.echo-card .line { margin: 6px 0 0; font-size: 14.5px; line-height: 1.45; color: var(--ink); }
+.echo-card .item { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.echo-card .item p { margin: 0; font: 400 16px/1.5 var(--serif); }
+.echo-card .meta { font: 13px/1.4 var(--sans); color: var(--soft); margin-top: 6px; }
+.note-h { font: 500 30px/1.1 var(--serif); margin: 0; letter-spacing: -.01em; }
+.note-meta { font: 13.5px/1.3 var(--sans); color: var(--soft); margin-top: 10px; display: flex; gap: 12px; flex-wrap: wrap; }
+.note-body { font: 400 17px/1.6 var(--serif); margin: 14px 0 0; }
+.echoes { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 16px; }
+.echoes .eh { font: 600 13.5px/1.2 var(--sans); color: var(--muted); }
+.echoes .el { font: 12.5px/1.4 var(--sans); color: var(--soft); margin-top: 3px; }
+.tl { position: relative; margin-top: 10px; }
+.tl .month { font: 600 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--soft); margin: 18px 0 6px; }
+.tl .run { position: relative; padding-left: 26px; }
+.tl .run::before { content: ""; position: absolute; left: 4px; top: 6px; bottom: 6px; border-left: 1px solid var(--line); }
+.tl .e { position: relative; padding: 8px 0 6px; }
+.tl .e::before { content: ""; position: absolute; left: -26px; top: 15px; width: 9px; height: 9px; border-radius: 50%; background: var(--soft); }
+.tl .e.year::before { background: var(--card); border: 2px solid var(--soft); width: 7px; height: 7px; }
+.tl .d { font: 600 12.5px/1 var(--sans); color: var(--muted); }
+.tl .d i { font-style: normal; font-weight: 400; color: var(--soft); margin-left: 6px; }
+.tl .t { font: 400 16px/1.55 var(--serif); margin-top: 6px; }
+.tl .e.hover .t { background: color-mix(in srgb, var(--ink) 6%, transparent); border-radius: 8px; padding: 6px 10px 22px; margin-left: -10px; position: relative; }
+.tl .e.hover .t::after { content: "Edit in that day"; position: absolute; right: 10px; bottom: 5px; font: 12px/1 var(--sans); color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+.tl .gap { position: relative; margin: 2px 0; padding: 6px 0; font: 11.5px/1 var(--mono); color: var(--soft); }
+.tl .gap::before { content: ""; position: absolute; left: -22px; top: -2px; bottom: -2px; border-left: 1.5px dashed var(--card); }
+.tl .gap::after { content: ""; position: absolute; left: -22px; top: -2px; bottom: -2px; border-left: 1px dashed var(--soft); }
+.tiles { display: flex; gap: 6px; margin-top: 8px; }
+.tiles span { width: 54px; height: 40px; border-radius: 6px; overflow: hidden; display: block; filter: var(--pic-dim); }
+.tiles svg { width: 100%; height: 100%; display: block; }
+@media (max-width: 760px) { .echo-ill { grid-template-columns: 1fr; } .echo-ill .day { border-right: 0; border-bottom: 1px solid var(--line); } }
+
+/* History */
+.hist-ill { display: grid; grid-template-columns: 1.15fr 1fr; }
+.hist-ill > div { padding: 22px 22px 24px; min-width: 0; }
+.hist-ill .page { border-right: 1px solid var(--line); }
+.lookbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.lookbar .what { font: 13px/1.3 var(--sans); color: var(--muted); margin-right: auto; }
+.lookbar .what b { color: var(--ink); font-weight: 600; }
+.diff p { font: 400 16.5px/1.6 var(--serif); margin: 14px 0 0; }
+.diff .fold { font: 12px/1 var(--mono); color: var(--soft); margin: 14px 0 0; text-align: center; border-top: 1px dashed var(--line); padding-top: 10px; }
+.diff .gone { position: relative; background: var(--del); border-radius: 8px; padding: 8px 12px; margin-top: 12px; }
+.diff .gone p, .diff .gone li { margin: 0; text-decoration: line-through; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, var(--del-ink) 55%, transparent); color: var(--del-ink); font: 400 16px/1.55 var(--serif); }
+.diff .gone p + p { margin-top: 6px; }
+.diff .gone ul { margin: 6px 0 0; padding-left: 20px; }
+.diff .gone .lab { display: block; margin-bottom: 6px; font: 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--del-ink); }
+.diff ins { text-decoration: underline; text-decoration-color: var(--add-ink); text-underline-offset: 3px; background: var(--add); color: var(--add-ink); border-radius: 3px; padding: 0 2px; }
+.rail .history-title { margin: 0; font: 600 14px/1.2 var(--sans); }
+.months { display: grid; grid-template-columns: repeat(6, 1fr); margin-top: 12px; border-top: 1px solid var(--line); }
+.months span { position: relative; height: 34px; border-left: 1px solid var(--line); font: 10.5px/1 var(--mono); color: var(--soft); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 2px; }
+.months span:first-child { border-left: 0; }
+.months span::before { content: ""; position: absolute; top: 9px; left: 50%; transform: translateX(-50%); border-radius: 50%; background: var(--soft); width: var(--s, 0); height: var(--s, 0); }
+.months span.on::before { background: var(--ink); }
+.findbox { margin-top: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; font: 13.5px/1 var(--sans); color: var(--soft); background: var(--ground); }
+.rail .day { font: 600 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--soft); margin: 16px 0 6px; }
+.ch { display: grid; grid-template-columns: 14px 1fr; gap: 10px; padding: 8px 10px; margin: 0 -10px; border-radius: 8px; }
+.ch.sel { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.ch .who { width: 11px; height: 11px; border-radius: 50%; background: var(--ink); margin-top: 4px; }
+.ch .who.app { background: transparent; border: 1.5px solid var(--soft); }
+.ch .who.now { background: #3FA36B; box-shadow: 0 0 0 3px rgba(63,163,107,.18); }
+.ch .l1 { font: 13.5px/1.35 var(--sans); }
+.ch .l1 .tm { font-family: var(--mono); font-size: 12px; color: var(--soft); margin-right: 6px; }
+.ch .l2 { font: italic 400 14px/1.4 var(--serif); color: var(--soft); margin-top: 2px; }
+@media (max-width: 760px) { .hist-ill { grid-template-columns: 1fr; } .hist-ill .page { border-right: 0; border-bottom: 1px solid var(--line); } .hist-ill .rail { order: -1; } }
+
+/* Smart tables */
+.table-ill { padding: 24px 24px 22px; }
+.st { width: 100%; border-collapse: collapse; margin-top: 14px; font: 15px/1.35 var(--sans); }
+.st th { text-align: left; font: 600 13px/1.2 var(--sans); color: var(--muted); padding: 10px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.st th .arr { color: var(--ink); margin-left: 4px; font-weight: 400; }
+.st td { padding: 10px 10px; border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent); vertical-align: middle; }
+.st tr:last-child td { border-bottom: 0; }
+.st td.amt { font-variant-numeric: tabular-nums; text-align: right; font-style: normal; white-space: nowrap; }
+.st td.dt { white-space: nowrap; }
+.st th.amt { text-align: right; }
+.st td.sel { background: color-mix(in srgb, var(--blue) 10%, transparent); box-shadow: inset 2px 0 0 var(--blue); }
+.st .date { font-family: var(--mono); font-size: 13px; white-space: nowrap; }
+.st .cd { display: inline-block; margin-left: 8px; font: 12px/1 var(--sans); padding: 4px 7px; border-radius: 999px; color: var(--soft); background: color-mix(in srgb, var(--ink) 5%, transparent); }
+.st .cd.near { color: var(--amber); background: var(--amber-bg); }
+.st .cd.past { color: var(--red); background: var(--red-bg); }
+.chip { display: inline-block; font: 13px/1 var(--sans); padding: 5px 9px; border-radius: 6px; white-space: nowrap; }
+.chip.c1 { background: #E3ECFB; color: #24406E; } .chip.c2 { background: #E6F3E8; color: #24573A; }
+.chip.c3 { background: #F6E9DA; color: #6B4320; } .chip.c4 { background: #EFE6F7; color: #4D2F6B; }
+@media (prefers-color-scheme: dark) {
+  .chip.c1 { background: #22304A; color: #B9CCF2; } .chip.c2 { background: #1F3328; color: #A9D8B9; }
+  .chip.c3 { background: #3A2E20; color: #E8C79E; } .chip.c4 { background: #312840; color: #D2BDEB; }
+}
+.st-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font: 13.5px/1.3 var(--sans); color: var(--soft); }
+.st-foot b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.st-src { margin-top: 16px; font: 12px/1.5 var(--mono); color: var(--soft); background: var(--ground); border-radius: 8px; padding: 10px 12px; white-space: pre; overflow-x: auto; }
+@media (max-width: 560px) { .table-ill { padding: 18px 14px; } .st { font-size: 14px; } .st th, .st td { padding: 9px 6px; } .st .cd { display: block; margin: 5px 0 0; width: max-content; } .st .hide-s { display: none; } .st-src { display: none; } }
+
+/* Pictures */
+.pic-ill { padding: 26px 26px 28px; position: relative; }
+.pics-row { display: flex; gap: 8px; margin-top: 16px; }
+.pics-row figure { margin: 0; flex: var(--r) 1 0; aspect-ratio: var(--r); border-radius: 6px; overflow: hidden; filter: var(--pic-dim); }
+.pics-row svg, .pic-one svg { display: block; width: 100%; height: 100%; }
+.pic-one { margin: 18px auto 0; width: 62%; position: relative; }
+.pic-one .frame { aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; filter: var(--pic-dim); }
+.pic-one .handle { position: absolute; right: -6px; bottom: 34px; width: 14px; height: 14px; border-radius: 4px; background: var(--card); border: 1.5px solid var(--ink); }
+.pic-one figcaption { font: 13.5px/1.4 var(--sans); color: var(--soft); text-align: center; margin-top: 8px; }
+@media (prefers-color-scheme: dark) { .pics-row figure, .pic-one .frame { box-shadow: 0 0 0 1px #2D323C; } }
+.found { position: relative; z-index: 1; margin: -30px 20px 0 auto; width: min(320px, 78%); background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 12px 14px; font: 13.5px/1.4 var(--sans); }
+.found .q { font-family: var(--mono); font-size: 12.5px; color: var(--soft); }
+.found .r { margin-top: 8px; font-weight: 600; }
+.found .r span { font-weight: 400; color: var(--soft); }
+.found mark { background: var(--glow); color: inherit; border-radius: 3px; padding: 0 2px; }
+@media (max-width: 860px) { .pic-one { width: 80%; } }
+@media (max-width: 560px) { .found { width: auto; margin: -24px 12px 0; } }
+
+/* Every day: three, not six */
+.everyday.four { grid-template-columns: repeat(2, 1fr); max-width: 900px; margin-inline: auto; }
+@media (max-width: 860px) { .everyday.four { grid-template-columns: 1fr; } }
+
+/* The Command Bar */
+#command-bar { scroll-margin-top: 110px; }
+#command-bar .lead-sub { text-wrap: balance; }
+#command-bar .tag { vertical-align: 1px; }
+#command-bar kbd {
+  font: 15px/1 var(--mono); white-space: nowrap; color: var(--ink);
+  background: var(--card); padding: 2px 6px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px;
+}
+#command-bar button:enabled { cursor: pointer; }
+#command-bar button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+:is(.hero-stories, .cb-stories):not([hidden]) {
+  display: inline-flex; gap: 3px; padding: 3px; margin-top: 20px;
+  background: var(--tint); border: 1px solid var(--line); border-radius: 24px;
+}
+:is(.hero-stories, .cb-stories) button {
+  font: 600 15px/1.4 var(--sans); color: var(--muted); background: none;
+  border: 1px solid transparent; padding: 8px 18px; border-radius: 22px;
+}
+:is(.hero-stories, .cb-stories) button:hover { color: var(--blue); }
+:is(.hero-stories, .cb-stories) button[aria-pressed="true"] {
+  background: var(--card); border-color: var(--line); color: var(--ink);
+  box-shadow: 0 1px 3px rgb(22 24 29 / 8%);
+}
+#research { scroll-margin-top: 110px; }
+@media (scripting: none) {
+  #command-bar:has(#research:target) #cb-trip { display: none; }
+  #command-bar:has(#research:target) #cb-lab[hidden] { display: block !important; }
+  .cb-steps { display: none; }
+}
+.cb-steps { display: grid; margin: 24px 0 0; gap: 5px; }
+.cb-steps button {
+  position: relative; font: 16px/1.5 var(--sans); text-align: left; color: var(--muted);
+  border: none; background: none; padding: 8px 18px; border-left: 2px solid var(--line);
+}
+.cb-steps b { display: block; color: var(--ink); font-size: 17px; font-weight: 600; margin-bottom: 3px; }
+.cb-steps button:enabled:hover { border-color: var(--soft); }
+.cb-steps button[aria-pressed="true"], .cb-steps button[aria-pressed="true"]:hover { border-color: var(--blue); }
+.cb-steps button[aria-pressed="true"] b, .cb-steps button:enabled:hover b { color: var(--blue); }
+.cb-steps button:enabled b::after {
+  content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 0 2px 9px;
+  transform: rotate(45deg); border: solid var(--soft); border-width: 1.5px 1.5px 0 0;
+}
+.cb-steps button[aria-pressed="true"] b::after { border-color: currentColor; }
+.cb-page {
+  padding: clamp(18px, 2.6vw, 36px);
+  background: linear-gradient(130deg, var(--card), var(--tint));
+}
+.cb-paper { position: relative; padding: 6px 6px 26px; }
+.cb-paper h4 { max-width: 57%; font: 500 32px/1.15 var(--serif); margin: 12px 0 5px; scroll-margin-top: 90px; }
+.cb-paper p { font: 400 17px/1.4 var(--serif); color: var(--muted); margin: 0; max-width: min(57%, 14em); }
+.cb-sketch { position: absolute; width: min(43%, 222px); height: 100%; right: 0; top: -6px; }
+.cb-bar {
+  position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: 0 5px 12px -6px rgb(22 24 29 / 18%), 0 14px 28px -12px rgb(22 24 29 / 16%);
+}
+.cb-input { display: grid; grid-template-columns: 20px 1fr; align-items: center; gap: 12px; padding: 16px 21px; border-bottom: 1px solid var(--line); }
+.cb-input svg { flex: none; color: var(--soft); }
+.cb-query { font: 18px/1.4 var(--sans); position: relative; }
+.cb-query::after { content: ""; border-right: 1.5px solid var(--blue); margin-left: 1px; }
+.cb-example:has(.cb-saved:not([hidden])) .cb-query::after { display: none; }
+.cb-results { display: grid; padding: 10px; }
+.cb-results [data-scene] { grid-area: 1/1; }
+.cb-results [aria-hidden="true"] { visibility: hidden; }
+.cb-results p { font: 400 18px/1.45 var(--serif); margin: 5px 0 0; }
+.cb-hit { padding: 12px 14px; border-left: 3px solid transparent; }
+.cb-hit.cb-selected { border-color: var(--ink); background: var(--tint); border-radius: 2px 8px 8px 2px; }
+.cb-title { display: flex; justify-content: space-between; align-items: center; font: 600 15px/1.4 var(--sans); }
+.cb-hit small { font: 13px/1.4 var(--sans); color: var(--soft); }
+.cb-results .cb-none { margin: 6px 14px 14px; font: 15px/1.4 var(--sans); color: var(--muted); }
+.cb-close { margin: 0 14px 6px; }
+.cb-answer, .cb-proposal { margin: 10px; padding: 16px 18px; border: 1.5px dashed var(--blue); border-radius: 10px; }
+.cb-answer p { margin: 0; color: var(--blue); }
+.cb-answer sup { font: 13px/1 var(--mono); color: var(--blue); }
+.cb-sources { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 2px 14px; font-size: 15px; }
+[data-source] {
+  color: inherit; background: none; border: 0; font: inherit; padding: 5px 0;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+[data-source]:hover { color: var(--blue); }
+.cb-results :is([data-scene="act"], [data-scene="ask"]) { align-self: center; }
+.cb-proposal .ill-k { margin-bottom: 16px; }
+.cb-proposal .cb-task::before { border-style: dashed; }
+.cb-confirm span { font: 14px/1.4 var(--sans); color: var(--soft); }
+.cb-hit:focus-visible, .cb-saved:focus-visible { outline: 2px solid var(--blue); border-radius: 6px; }
+.cb-proposal { color: var(--blue); }
+.cb-task { display: flex; align-items: baseline; gap: 10px; font: 400 20px/1.4 var(--serif); }
+.cb-task::before { content: ""; width: 14px; height: 14px; border: 1.5px solid; border-radius: 4px; flex: none; align-self: start; margin-top: 5px; }
+.cb-task time { font: 16px/1 var(--mono); }
+.cb-confirm { display: flex; gap: 10px; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-top: 18px; font: 14px/1.4 var(--mono); }
+.cb-confirm button { padding: 12px 16px; }
+.cb-confirm button:hover, .cb-confirm button.pressing { background: var(--blue); border-color: var(--blue); color: var(--card); }
+.cb-saved { margin: 10px; padding: 18px; }
+.cb-saved .cb-task { margin: 20px 0 0; }
+.cb-excerpt { margin: 10px; padding: 14px; background: var(--tint); border-radius: 8px; }
+.cb-caption { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 6px; min-height: 36px; }
+.cb-caption .design-note { margin: 0; text-wrap: balance; }
+.cb-play { font: 600 14px/1 var(--sans); color: var(--muted); background: none; border: none; padding: 12px 5px; min-width: 78px; }
+.cb-play:hover { color: var(--blue); }
+.cb-play::before { content: ""; display: inline-block; width: 3px; height: 10px; margin-right: 8px; border-inline: solid 3px; }
+.cb-play[data-paused]::before { width: 0; height: 0; border: 5px solid transparent; border-right: none; border-left: 8px solid; }
+@media (max-width: 860px) {
+  #command-bar .split { gap: 18px; }
+  .cb-steps:has(button:enabled) { display: flex; gap: 0; }
+  .cb-steps button:enabled { flex: 1; text-align: center; padding: 10px 0; border: none; border-bottom: 2px solid var(--line); }
+  .cb-steps button[aria-pressed="true"] { border-color: var(--blue); }
+  .cb-steps button:enabled span, .cb-steps button:enabled b::after { display: none; }
+}
+@media (max-width: 540px) {
+  .cb-page { padding: 14px; }
+  .cb-paper { padding: 7px 5px 18px; }
+  .cb-paper h4 { font-size: clamp(21px, 6.4vw, 26px); margin: 7px 0 0; }
+  .cb-paper p { max-width: none; margin-top: 12px; font-size: 16px; }
+  .cb-sketch { height: 64px; top: 0; }
+  .cb-input { padding: 13px 12px; gap: 8px; }
+  .cb-query { font-size: 16px; }
+  .cb-results { padding: 6px; }
+  .cb-results p, .cb-task { font-size: 16px; }
+  .cb-hit, .cb-answer, .cb-proposal, .cb-saved { padding: 10px; }
+  .cb-answer, .cb-proposal, .cb-saved { margin: 4px; }
+  .cb-task { gap: 7px; }
+  .cb-confirm span { font-size: 13px; }
+  .cb-task time { font-size: 14px; }
+  .cb-sources { font-size: 14px; padding: 6px; }
+  .cb-confirm button { padding: 11px; }
+}
+
+.cb-input::after, .cb-query { grid-area: 1/2; }
+.cb-input::after { content: "Text my friend the name tomorrow at 9am"; padding-right: 4px; font: 18px/1.4 var(--sans); visibility: hidden; }
+@media (max-width: 540px) { .cb-input::after { font-size: 16px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .cb-results [data-scene]:not([aria-hidden]), .cb-saved:not([hidden]) { animation: cb-in .24s ease-out; }
+  @keyframes cb-in { from { opacity: 0; transform: translateY(3px); } }
+}
+
+</style>
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="os-apple" viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol><symbol id="os-linux" viewBox="0 0 24 24"><path d="M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.94.601.81.2 1.91.135 2.774.6.926.466 1.866.67 2.616.47.526-.116.97-.464 1.208-.946.587-.003 1.23-.269 2.26-.334.699-.058 1.574.267 2.577.2.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071.771-.06 1.592-.536 2.257-1.306.631-.765 1.683-1.084 2.378-1.503.348-.199.629-.469.649-.853.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.357.357 0 00-.19-.064c.431-1.278.264-2.55-.173-3.694-.533-1.41-1.465-2.638-2.175-3.483-.796-1.005-1.576-1.957-1.56-3.368.026-2.152.236-6.133-3.544-6.139zm.529 3.405h.013c.213 0 .396.062.584.198.19.135.33.332.438.533.105.259.158.459.166.724 0-.02.006-.04.006-.06v.105a.086.086 0 01-.004-.021l-.004-.024a1.807 1.807 0 01-.15.706.953.953 0 01-.213.335.71.71 0 00-.088-.042c-.104-.045-.198-.064-.284-.133a1.312 1.312 0 00-.22-.066c.05-.06.146-.133.183-.198.053-.128.082-.264.088-.402v-.02a1.21 1.21 0 00-.061-.4c-.045-.134-.101-.2-.183-.333-.084-.066-.167-.132-.267-.132h-.016c-.093 0-.176.03-.262.132a.8.8 0 00-.205.334 1.18 1.18 0 00-.09.4v.019c.002.089.008.179.02.267-.193-.067-.438-.135-.607-.202a1.635 1.635 0 01-.018-.2v-.02a1.772 1.772 0 01.15-.768c.082-.22.232-.406.43-.533a.985.985 0 01.594-.2zm-2.962.059h.036c.142 0 .27.048.399.135.146.129.264.288.344.465.09.199.14.4.153.667v.004c.007.134.006.2-.002.266v.08c-.03.007-.056.018-.083.024-.152.055-.274.135-.393.2.012-.09.013-.18.003-.267v-.015c-.012-.133-.04-.2-.082-.333a.613.613 0 00-.166-.267.248.248 0 00-.183-.064h-.021c-.071.006-.13.04-.186.132a.552.552 0 00-.12.27.944.944 0 00-.023.33v.015c.012.135.037.2.08.334.046.134.098.2.166.268.01.009.02.018.034.024-.07.057-.117.07-.176.136a.304.304 0 01-.131.068 2.62 2.62 0 01-.275-.402 1.772 1.772 0 01-.155-.667 1.759 1.759 0 01.08-.668 1.43 1.43 0 01.283-.535c.128-.133.26-.2.418-.2zm1.37 1.706c.332 0 .733.065 1.216.399.293.2.523.269 1.052.468h.003c.255.136.405.266.478.399v-.131a.571.571 0 01.016.47c-.123.31-.516.643-1.063.842v.002c-.268.135-.501.333-.775.465-.276.135-.588.292-1.012.267a1.139 1.139 0 01-.448-.067 3.566 3.566 0 01-.322-.198c-.195-.135-.363-.332-.612-.465v-.005h-.005c-.4-.246-.616-.512-.686-.71-.07-.268-.005-.47.193-.6.224-.135.38-.271.483-.336.104-.074.143-.102.176-.131h.002v-.003c.169-.202.436-.47.839-.601.139-.036.294-.065.466-.065zm2.8 2.142c.358 1.417 1.196 3.475 1.735 4.473.286.534.855 1.659 1.102 3.024.156-.005.33.018.513.064.646-1.671-.546-3.467-1.089-3.966-.22-.2-.232-.335-.123-.335.59.534 1.365 1.572 1.646 2.757.13.535.16 1.104.021 1.67.067.028.135.06.205.067 1.032.534 1.413.938 1.23 1.537v-.043c-.06-.003-.12 0-.18 0h-.016c.151-.467-.182-.825-1.065-1.224-.915-.4-1.646-.336-1.77.465-.008.043-.013.066-.018.135-.068.023-.139.053-.209.064-.43.268-.662.669-.793 1.187-.13.533-.17 1.156-.205 1.869v.003c-.02.334-.17.838-.319 1.35-1.5 1.072-3.58 1.538-5.348.334a2.645 2.645 0 00-.402-.533 1.45 1.45 0 00-.275-.333c.182 0 .338-.03.465-.067a.615.615 0 00.314-.334c.108-.267 0-.697-.345-1.163-.345-.467-.931-.995-1.788-1.521-.63-.4-.986-.87-1.15-1.396-.165-.534-.143-1.085-.015-1.645.245-1.07.873-2.11 1.274-2.763.107-.065.037.135-.408.974-.396.751-1.14 2.497-.122 3.854a8.123 8.123 0 01.647-2.876c.564-1.278 1.743-3.504 1.836-5.268.048.036.217.135.289.202.218.133.38.333.59.465.21.201.477.335.876.335.039.003.075.006.11.006.412 0 .73-.134.997-.268.29-.134.52-.334.74-.4h.005c.467-.135.835-.402 1.044-.7zm2.185 8.958c.037.6.343 1.245.882 1.377.588.134 1.434-.333 1.791-.765l.211-.01c.315-.007.577.01.847.268l.003.003c.208.199.305.53.391.876.085.4.154.78.409 1.066.486.527.645.906.636 1.14l.003-.007v.018l-.003-.012c-.015.262-.185.396-.498.595-.63.401-1.746.712-2.457 1.57-.618.737-1.37 1.14-2.036 1.191-.664.053-1.237-.2-1.574-.898l-.005-.003c-.21-.4-.12-1.025.056-1.69.176-.668.428-1.344.463-1.897.037-.714.076-1.335.195-1.814.12-.465.308-.797.641-.984l.045-.022zm-10.814.049h.01c.053 0 .105.005.157.014.376.055.706.333 1.023.752l.91 1.664.003.003c.243.533.754 1.064 1.189 1.637.434.598.77 1.131.729 1.57v.006c-.057.744-.48 1.148-1.125 1.294-.645.135-1.52.002-2.395-.464-.968-.536-2.118-.469-2.857-.602-.369-.066-.61-.2-.723-.4-.11-.2-.113-.602.123-1.23v-.004l.002-.003c.117-.334.03-.752-.027-1.118-.055-.401-.083-.71.043-.94.16-.334.396-.4.69-.533.294-.135.64-.202.915-.47h.002v-.002c.256-.268.445-.601.668-.838.19-.201.38-.336.663-.336zm7.159-9.074c-.435.201-.945.535-1.488.535-.542 0-.97-.267-1.28-.466-.154-.134-.28-.268-.373-.335-.164-.134-.144-.333-.074-.333.109.016.129.134.199.2.096.066.215.2.36.333.292.2.68.467 1.167.467.485 0 1.053-.267 1.398-.466.195-.135.445-.334.648-.467.156-.136.149-.267.279-.267.128.016.034.134-.147.332a8.097 8.097 0 01-.69.468zm-1.082-1.583V5.64c-.006-.02.013-.042.029-.05.074-.043.18-.027.26.004.063 0 .16.067.15.135-.006.049-.085.066-.135.066-.055 0-.092-.043-.141-.068-.052-.018-.146-.008-.163-.065zm-.551 0c-.02.058-.113.049-.166.066-.047.025-.086.068-.14.068-.05 0-.13-.02-.136-.068-.01-.066.088-.133.15-.133.08-.031.184-.047.259-.005.019.009.036.03.03.05v.02h.003z"/></symbol><symbol id="os-windows" viewBox="0 0 24 24"><path d="M2 3.6l8.4-1.15v8.2H2zM11.6 2.3L22 .8v9.85H11.6zM2 11.85h8.4v8.2L2 18.9zM11.6 11.85H22V21.7l-10.4-1.45z"/></symbol><symbol id="s-x" viewBox="0 0 24 24"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></symbol><symbol id="s-dc" viewBox="0 0 24 24"><path style="fill: var(--dc, currentColor)" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></symbol><symbol id="s-gh" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol></defs></svg>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Pompom, back to the top"><span class="face"><img src="/favicon.svg" alt="" width="40" height="40"></span><span>Pompom</span></a>
+    <nav aria-label="On this page">
+      <a href="#memory">Memory</a>
+      <a href="#learn">Learning</a>
+      <a href="#connect">Connections</a>
+      <a href="#think">Thinking</a>
+      <a href="#ai">With AI</a>
+      <a class="to-mascot" href="/mascot/"><img src="/mascot/svg/pompom_celebrating_v1_0.svg" alt="" width="28" height="30">Mascot</a>
+    </nav>
+    <div class="marks nav-marks" role="group" aria-label="Pompom elsewhere"><a class="mark" href="https://x.com/withpompom_com" rel="me noopener" aria-label="Pompom on X" target="_blank"><svg aria-hidden="true"><use href="#s-x"/></svg></a><a class="mark" href="https://discord.gg/GYVYFKv8v" rel="noopener" aria-label="Pompom on Discord" target="_blank"><svg aria-hidden="true"><use href="#s-dc"/></svg></a><span class="mark later" role="img" tabindex="0" aria-label="Pompom on GitHub, coming this Christmas" data-tip="Coming this Christmas"><svg aria-hidden="true"><use href="#s-gh"/></svg></span></div>
+    <a class="pill go" href="/preview/">Install</a>
+    <details class="menu">
+      <summary aria-label="The chapters of this page"><span></span><span></span></summary>
+      <div class="sheet">
+        <a href="#memory"><i>1</i>Build a living memory</a>
+        <a href="#learn"><i>2</i>Learn from experience</a>
+        <a href="#connect"><i>3</i>Connect the dots</a>
+        <a href="#think"><i>4</i>Think and decide better</a>
+        <a href="#ai"><i>5</i>Grow together with AI</a>
+        <a href="/mascot/"><i aria-hidden="true">✦</i>Mascot</a>
+        <a class="sheet-soon" href="/preview/"><span class="dot" aria-hidden="true"></span><span>Preview for <span class="nowrap"><svg class="os" aria-hidden="true"><use href="#os-apple"/></svg> Mac</span>, <span class="nowrap"><svg class="os" aria-hidden="true"><use href="#os-linux"/></svg> Linux</span> and <span class="nowrap"><svg class="os" aria-hidden="true"><use href="#os-windows"/></svg> Windows</span></span></a>
+        <div class="marks sheet-marks" role="group" aria-label="Pompom elsewhere"><a class="mark" href="https://x.com/withpompom_com" rel="me noopener" aria-label="Pompom on X" target="_blank"><svg aria-hidden="true"><use href="#s-x"/></svg></a><a class="mark" href="https://discord.gg/GYVYFKv8v" rel="noopener" aria-label="Pompom on Discord" target="_blank"><svg aria-hidden="true"><use href="#s-dc"/></svg></a><span class="mark later" role="img" tabindex="0" aria-label="Pompom on GitHub, coming this Christmas" data-tip="Coming this Christmas"><svg aria-hidden="true"><use href="#s-gh"/></svg></span></div>
+      </div>
+    </details>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <h1><span>Memory, learning, and experience,</span> <em>in one notebook.</em></h1>
+      <ul class="vows">
+        <li>
+          <svg class="paper" viewBox="0 0 300 94" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+            <defs>
+              <pattern id="local-dot" width="3.6" height="3.6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#88451d" opacity=".36"/></pattern>
+              <pattern id="local-hatch" width="5" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><path d="M1 0V4" stroke="#88451d" stroke-width=".72" opacity=".38"/></pattern>
+            </defs>
+            <g stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+              <path class="thread" d="M23 60C55 59 65 19 84 34C104 50 50 66 66 39C77 20 106 23 132 46M175 59C218 59 217 12 244 21C264 28 227 55 232 29C236 8 271 48 301 48"/>
+              <circle cx="21" cy="60" r="3" fill="#ffb25d"/>
+              <g transform="translate(116 15) rotate(-12 29 32)" stroke="#88451d">
+                <path d="M0 64V4Q0 0 5 0H54Q58 0 58 4V65Q58 69 54 69H5Q0 69 0 64" fill="#ed8131"/>
+                <rect x="1" y="55" width="54" height="11" rx="4" fill="#fff3cd"/>
+                <rect width="57" height="59" rx="4" fill="#ffad61"/><rect width="57" height="59" rx="4" fill="url(#local-dot)"/>
+                <path d="M9 1V58M17 11H45M17 17H34M4 62H46"/>
+                <path d="M14 61V74L19 70L24 74V61" fill="#ffd67b"/>
+              </g>
+              <g transform="translate(151 40) rotate(10 15 15)" stroke="#88451d">
+                <path d="M1 14L15 3L29 14V31Q29 33 27 33H3Q1 33 1 31Z" fill="#ffda79"/>
+                <path d="M1 14L15 3L29 14V31Q29 33 27 33H3Q1 33 1 31Z" fill="url(#local-hatch)"/>
+                <path d="M-2 15L15 1L32 15" stroke-width="2.8"/>
+                <path d="M11 33V21H19V33" fill="#fff3cd"/>
+              </g>
+              <path d="M187 17v12m-6-6h12M98 59v7m-3.5-3.5h7"/>
+            </g>
+          </svg>
+          <b>Local first</b><span>Zero data collection.<br>Plain Markdown, on your machine.</span></li>
+        <li>
+          <svg class="paper" viewBox="0 0 300 94" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+            <defs>
+              <pattern id="model-dot" width="3.6" height="3.6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#573582" opacity=".36"/></pattern>
+              <pattern id="model-hatch" width="5" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><path d="M1 0V4" stroke="#573582" stroke-width=".72" opacity=".38"/></pattern>
+            </defs>
+            <g stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+              <path class="thread" d="M-1 48C29 48 48 76 74 61C98 47 64 30 63 50C62 66 91 56 118 46M183 48C226 37 220 9 239 22C259 37 213 57 225 31C235 10 263 48 301 48"/>
+              <g transform="translate(107 19) rotate(-12 31 25)" stroke="#573582">
+                <defs><path id="model-page" d="M6 0H56Q62 0 62 6V40Q62 46 56 46H23L10 56L11 46H6Q0 46 0 40V6Q0 0 6 0Z"/></defs><use href="#model-page" fill="#d9c6fc"/>
+                <use href="#model-page" fill="url(#model-hatch)"/>
+                <path d="M11 13h35m-35 7h20m-20 7h15" stroke-width="2"/>
+              </g>
+              <g transform="translate(141 33) rotate(10 28 21)" stroke="#573582">
+                <defs><path id="model-reply" d="M5 0H50Q56 0 56 6V35Q56 41 50 41H45L46 51L33 41H5Q0 41 0 35V6Q0 0 5 0Z"/></defs><use href="#model-reply" fill="#b797f2"/>
+                <use href="#model-reply" fill="url(#model-dot)"/>
+                <path d="M27 6Q29 19 41 20Q29 22 27 35Q25 23 13 20Q25 18 27 6Z" fill="#fff0b6"/>
+                <path d="M41 6v8m-4-4h8"/>
+              </g>
+              <path d="M188 11v12m-6-6h12M93 25v7m-3.5-3.5h7M211 66v7m-3.5-3.5h7"/>
+            </g>
+          </svg>
+          <b>AI native</b><span>Built-in search models.<br>Your own LLM, cloud or local.</span></li>
+        <li>
+          <svg class="paper" viewBox="0 0 300 94" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+            <defs>
+              <pattern id="source-dot" width="3.6" height="3.6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#155746" opacity=".36"/></pattern>
+              <pattern id="source-hatch" width="5" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><path d="M1 0V4" stroke="#155746" stroke-width=".72" opacity=".38"/></pattern>
+            </defs>
+            <g stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+              <path class="thread" d="M-1 48C36 48 37 20 66 30C93 39 52 66 51 42C51 19 103 55 129 55M177 30C206 15 239 18 237 42C235 66 201 36 221 30C240 24 245 64 279 62"/>
+              <circle cx="279" cy="62" r="3" fill="#9ddcc5"/>
+              <g transform="translate(117 17) rotate(-10 25 31)" stroke="#155746">
+                <rect width="52" height="63" rx="4" fill="#a5e2ce"/><rect width="52" height="63" rx="4" fill="url(#source-hatch)"/>
+                <path d="M8 11h29m-29 7h24M8 25h30M8 32h20M8 39h28M8 46h24M8 53h29"/>
+              </g>
+              <g transform="translate(133 12) rotate(11 25 31)" stroke="#155746">
+                <defs><path id="source-file" d="M0 4Q0 0 4 0H37L53 16V60Q53 64 49 64H4Q0 64 0 60Z"/></defs><use href="#source-file" fill="#75cfb6"/><use href="#source-file" fill="url(#source-dot)"/>
+                <path d="M37 0V13Q37 16 40 16H53Z" fill="#e1fff0"/>
+                <path d="M18 29L10 36L18 43M35 29L43 36L35 43M30 25L23 47" stroke-width="3"/>
+                <path d="M9 54h30"/>
+              </g>
+              <path d="M98 16v12m-6-6h12M203 55v8m-4-4h8"/>
+            </g>
+          </svg>
+          <b>Open source</b><span>Free to use.<br>Everything to verify.</span></li>
+      </ul>
+      <div class="soon"><span><span class="nowrap"><span class="dot" aria-hidden="true"></span><a href="/preview/"><b>Preview</b></a></span> for <svg class="os" aria-hidden="true"><use href="#os-apple"/></svg> Mac, <svg class="os" aria-hidden="true"><use href="#os-linux"/></svg> Linux and <svg class="os" aria-hidden="true"><use href="#os-windows"/></svg> Windows.</span></div>
+      <div class="follow" role="group" aria-label="Pompom elsewhere">
+        <a class="x" href="https://x.com/withpompom_com" rel="me noopener" target="_blank"><svg aria-hidden="true"><use href="#s-x"/></svg><span class="long">Follow on X</span><span class="short">Follow</span></a>
+        <a class="dc" href="https://discord.gg/GYVYFKv8v" rel="noopener" target="_blank"><svg aria-hidden="true"><use href="#s-dc"/></svg><span class="long">Join on Discord</span><span class="short">Join</span></a>
+        <span class="gh later" role="img" tabindex="0" aria-label="GitHub, coming this Christmas" data-tip="Coming this Christmas"><svg aria-hidden="true"><use href="#s-gh"/></svg>GitHub</span>
+      </div>
+
+      <div class="hero-shot">
+        <div class="hero-stories" role="group" aria-label="Choose a notebook illustration" hidden>
+          <button type="button" aria-controls="hero-illustration" aria-pressed="true">Daily life</button>
+          <button type="button" aria-controls="hero-illustration" aria-pressed="false">Research</button>
+        </div>
+        <img class="peek" src="/moods/exploring.svg" alt="" width="184" height="200">
+        <!-- The unnamed layouts from site/intro/intro.html. -->
+        <div class="story-frame" id="hero-illustration" role="img" data-research-label="The Dexterous hand note echoes today’s result. After fine-tuning, the hand lifts a glass marble 8 times in 10, up from 3. Search finds both languages. Ask cites both trials. Tomorrow’s note has a 09:00 task to try a smaller marble." aria-label="A friend wants to revisit a Lisbon bakery. Link Lisbon in Today and accept the suggestion to echo the paragraph in your Lisbon note. Searching for “my friend’s favourite pastry shop” finds notes in English and Chinese. Ask identifies Casa Rosa from two notes. The graph links Today, Lisbon and your 2023 diary. Tomorrow’s note has a 09:00 task to text your friend.">
+          <svg class="story" width="0" height="0" style="position:absolute" aria-hidden="true">
+            <defs id="story-defs">
+              <text id="write" class="story-label">WRITE IT ONCE</text>
+              <text id="read" class="story-label">ECHOES WHERE <tspan x="0" dy="1.24em">IT BELONGS</tspan></text>
+              <text id="find" class="story-label">SEARCH BY MEANING, <tspan x="0" dy="1.24em">ACROSS LANGUAGES</tspan></text>
+              <text id="ask" class="story-label">ASK YOUR OWN NOTES</text>
+              <text id="see" class="story-label">SEE THE GRAPH</text>
+              <text id="today">Today</text>
+              <text id="trip">Lisbon</text>
+              <text id="journal" lang="zh-Hans">里斯本 2023</text>
+              <text id="running">Running</text>
+              <text id="birds">Birds</text>
+              <text id="heron" class="story-muted">Saw a heron on my run.</text>
+
+              <text id="door">yellow door</text>
+              <g id="highlight">
+                <rect class="story-mark" x="-.08em" y="-.77em" width="5.05em" height="1.08em" transform="rotate(-.8)"/>
+                <use class="story-marked" href="#door"/>
+              </g>
+              <g id="paragraph">
+                <text>My friend wants to go</text>
+                <text y="1.36em">back to the little bakery</text>
+                <text y="2.72em">with the</text>
+                <use href="#highlight" x="3.75em" y="2.72em"/>
+                <text y="4.08em">in <tspan text-decoration="underline">Lisbon</tspan> for custard tarts.</text>
+              </g>
+              <text id="query" class="story-query" font-size=".78em">my friend’s favourite pastry shop</text>
+              <g id="result">
+                <text>…the little bakery with</text>
+                <text y="1.25em">the yellow door in Lisbon</text>
+                <text y="2.5em">for custard tarts.</text>
+              </g>
+              <g id="chinese" class="story-query" lang="zh-Hans">
+                <text>黄门那家叫 Casa Rosa。</text>
+                <text y="1.36em">朋友最爱的蛋挞店。</text>
+              </g>
+              <text id="question" class="story-title">What was that bakery called?</text>
+              <g id="reply" class="story-answer">
+                <text>Casa Rosa. [2]</text>
+                <text y="1.32em">The one with the</text>
+                <text y="2.64em">yellow door. [1]</text>
+              </g>
+              <g id="source" class="story-note">
+                <text>[1] Sun 29 Nov</text>
+                <text y="1.37em" lang="zh-Hans">[2] 里斯本 2023</text>
+              </g>
+              <text id="task" x="161" y="97" font-size="36">Text my friend the name</text>
+              <g id="reminder">
+                <path class="story-rule" d="M0 0H628"/>
+                <text class="story-topic" y="44" font-size="29">Tomorrow · Mon 30 Nov</text>
+                <rect class="story-ink" y="68" width="31" height="31" rx="6" fill="none" style="stroke-width:3"/>
+                <text x="49" y="96" font-size="29" style="font-family:var(--mono);letter-spacing:1.5px">09:00</text>
+                <use href="#task"/>
+              </g>
+
+              <g id="bakery" class="art">
+                <!-- The shopfront, cornice and tiled skirting. -->
+                <path class="shadow" d="M66 605Q453 580 851 607Q843 632 476 632T66 605"/>
+                <path d="M143 105L757 101L760 589L141 592Z"/>
+                <path class="gap" d="M757 101L795 125V576L760 589Z"/>
+                <path class="shadow" d="M146 207H756V300L720 286Q670 323 621 285Q575 315 524 286Q474 319 424 286Q372 311 322 284Q271 316 222 284Q183 311 146 293Z"/>
+                <path class="seam" d="M142 514H756M142 551H756M143 586H759"/>
+                <path class="touch" d="M176 514V586M213 514V586M250 514V586M287 514V586M324 514V586M361 514V586M398 514V586M435 514V586M472 514V586M732 514V586"/>
+                <path d="M127 121L126 60Q126 48 137 48L764 43Q777 43 777 55V115Z"/>
+                <path class="seam" d="M154 86L353 84M548 82L748 80"/>
+                <!-- A small croissant above the awning. -->
+                <g transform="translate(449 87) rotate(-4)" stroke-width="5">
+                  <path d="M-65 9Q-53 -21 -23 -17L24 -16Q54 -18 66 8Q69 17 58 16L26 9L-26 10L-56 17Q-70 20 -65 9Z"/>
+                  <path d="M-52 -5Q-48 -26 -20 -24H21Q48 -25 52 -6L37 15L20 9H-19L-38 15Z"/>
+                  <path d="M-29 -22Q-26 -34 0 -33Q28 -34 30 -22L18 10Q13 17 -13 16Q-19 15 -21 10Z"/>
+                </g>
+                <!-- Display window, loaves and a tray of custard tarts. -->
+                <path class="gap" d="M186 294H470V491H186Z"/>
+                <path class="seam" d="M184 391H470M329 295V388"/>
+                <path class="light" d="M204 350L242 311M227 354L258 322M347 347L379 315"/>
+                <g stroke-width="5">
+                  <path d="M205 385Q204 358 251 358Q300 357 301 385ZM349 385Q350 352 401 353Q445 353 448 385Z"/>
+                  <path class="seam" d="M232 361L242 374M253 359L263 372M370 360L383 373M395 354L408 368M417 355L428 368"/>
+                  <defs><g id="tart">
+                    <path d="M0 0L9 22Q32 31 56 21L65 0Z"/>
+                    <ellipse cx="32" cy="0" rx="33" ry="11"/>
+                    <path class="touch" d="M18 0L26 -2M38 2L42 1"/>
+                  </g></defs>
+                  <use href="#tart" x="211" y="451"/>
+                  <use href="#tart" x="295" y="451"/>
+                  <use href="#tart" x="378" y="451"/>
+                </g>
+                <path d="M170 485H483L477 505H176Z"/>
+                <!-- The yellow door and its fanlight. -->
+                <path d="M507 589V380C507 239 716 240 716 380V589Z"/>
+                <path class="glass" d="M527 589V381C527 268 696 268 696 381V589Z"/>
+                <path class="seam" d="M528 381H695M612 381L555 323M612 381V299M612 381L668 323M546 404H676V555H546Z" style="stroke:var(--mark-ink)" opacity=".74"/>
+                <path class="light" d="M542 364Q550 331 580 319"/>
+                <circle cx="665" cy="481" r="11" style="stroke:var(--mark-ink)" stroke-width="5"/>
+                <path d="M488 587H733L746 609H475Z"/>
+                <!-- A pot of leaves on the pavement. -->
+                <g transform="translate(130 526)">
+                  <path d="M-5 -3Q-69 -20 -71 -79Q-23 -78 -5 -3ZM-1 -5Q-51 -72 -2 -116Q30 -68 -1 -5ZM2 -3Q5 -74 61 -80Q69 -25 2 -3Z"/>
+                  <path class="touch" d="M-39 -50L-4 -1M-5 -75L-2 -2M36 -48L3 -4"/>
+                  <path class="gap" d="M-49 5L-34 75Q-4 86 33 75L48 5Z"/>
+                  <rect x="-58" y="-10" width="115" height="23" rx="5"/>
+                </g>
+                <!-- Striped canvas and a scalloped edge. -->
+                <path d="M128 121L777 115L821 215L88 221Z"/>
+                <path class="shadow" d="M220 121L313 120L297 220H192ZM406 119L499 118L506 218H400ZM592 117L685 116L716 216H611Z"/>
+                <path class="seam" d="M220 121L192 220M313 120L297 220M406 119L400 218M499 118L506 218M592 117L611 217M685 116L716 216"/>
+                <path d="M88 221L821 215V236C821 285 716 285 716 237C716 286 611 286 611 238C611 287 506 287 506 239C506 288 401 288 401 240C401 289 297 289 297 241C297 290 192 290 192 242C192 291 88 291 88 242Z"/>
+                <path class="seam" d="M192 220V242M297 220V241M401 219V240M506 218V239M611 217V238M716 216V237"/>
+              </g>
+            </defs>
+            <!-- The research view reuses the same layouts, labels and task row. -->
+            <defs id="research-defs">
+              <text id="project" data-replaces="trip">Dexterous hand</text>
+              <text id="models" data-replaces="journal">Foundation models</text>
+              <g id="trial" data-replaces="paragraph">
+                <text letter-spacing=".014em">Fine-tuned the foundation</text>
+                <text y="1.36em" letter-spacing="-.024em">model on 50 demos. <tspan text-decoration="underline">The hand</tspan></text>
+                <text y="2.72em" letter-spacing=".022em">now lifts the</text>
+                <rect class="story-mark" x="5.77em" y="1.95em" width="5.68em" height="1.08em"/>
+                <text class="story-marked" x="5.87em" y="2.72em" letter-spacing=".022em">glass marble</text>
+                <text y="4.08em" letter-spacing=".024em">8 times in 10, up from 3.</text>
+              </g>
+              <text id="trial-query" data-replaces="query" class="story-query" font-size=".83em">dexterity after more practice</text>
+              <g id="trial-result" data-replaces="result">
+                <text>The hand now lifts</text>
+                <text y="1.25em">the glass marble 8 times</text>
+                <text y="2.5em">in 10, up from 3.</text>
+              </g>
+              <g id="trial-chinese" data-replaces="chinese" class="story-query" lang="zh-Hans">
+                <text>灵巧手每 10 次能拿起</text>
+                <text y="1.36em">玻璃弹珠 8 次，之前是 3 次。</text>
+              </g>
+              <text id="trial-question" data-replaces="question" class="story-title">What made the grasp better?</text>
+              <g id="trial-reply" data-replaces="reply" class="story-answer">
+                <text>After fine-tuning, the</text>
+                <text y="1.32em">hand managed 8 in 10 [1],</text>
+                <text y="2.64em">up from 3 in 10. [2]</text>
+              </g>
+              <g id="trial-source" data-replaces="source" class="story-note">
+                <text>[1] Sun 29 Nov</text>
+                <text y="1.37em">[2] Dexterous hand</text>
+              </g>
+              <text id="trial-task" data-replaces="task" x="161" y="97" font-size="36">Try a smaller marble</text>
+              <path id="trial-echo" data-replaces="wide-today-echo" d="M616 550C540 550 575 445 499 445"/>
+              <path id="trial-search" data-replaces="wide-today-search" d="M1224 672C1396 672 1280 358 1417 358"/>
+              <path id="trial-answer" data-replaces="wide-answer-today" d="M526 809C562 809 550 730 616 730"/>
+              <g id="hand" data-replaces="bakery" class="art">
+                <g id="little" transform="translate(6 -47)">
+                  <path d="M259 267L369 308Q387 316 394 351L365 393C350 420 385 449 410 425Q438 398 457 370Q465 358 459 338L432 270Q426 255 406 248L308 212Z"/>
+                  <path class="pad" d="M395 355L365 393C354 412 368 434 389 433Q404 420 411 390Q416 373 395 355Z"/>
+                  <path class="touch" d="M383 395l8 6m-2-15 8 6"/>
+                  <path class="gap" d="M369 308Q376 267 417 253L423 257Q388 275 376 312ZM395 355Q428 345 458 365L461 357Q428 337 393 348Z"/>
+                </g>
+                <g id="ring" transform="translate(-7 -14) rotate(-5 320 181)">
+                  <path d="M308 219L463 268Q475 272 480 289L497 329L464 382C446 416 486 444 512 416Q540 386 562 354Q576 336 567 314L533 225Q525 202 505 195L354 152Z"/>
+                  <path class="shadow" d="M323 203L452 246Q487 257 496 284L512 328L481 388L465 391L501 329L476 270L323 220Z"/>
+                  <path class="pad" d="M497 329L464 382C452 405 467 428 490 427Q508 405 516 371Q520 350 497 329Z"/>
+                  <path class="gap" d="M457 266Q470 221 515 201L521 207Q482 229 465 269ZM497 337Q532 324 566 349L570 345Q535 314 497 329Z"/>
+                  <path class="touch" d="M481 386l9 6m-4-16 9 6m-4-16 9 6"/>
+                </g>
+                <g id="middle" transform="rotate(-2 365 154)">
+                  <path d="M365 195L541 224Q551 225 558 236L600 292L583 357C575 392 618 406 637 376Q661 337 674 308Q685 288 674 267L609 166Q598 149 575 146L367 110Z"/>
+                  <path class="shadow" d="M393 182L533 204Q562 210 578 232L619 291L598 357L588 351L604 291L551 223L393 197Z"/>
+                  <path class="gap" d="M539 224Q536 177 594 152L601 159Q550 180 548 227ZM597 300Q639 278 675 307L678 299Q638 268 595 291Z"/>
+                  <path class="pad" d="M599 299L583 357C578 381 597 396 616 392Q631 367 631 332Q630 312 600 299Z"/>
+                  <path class="touch" d="M599 355l12 4m-9-15 12 4m-9-15 12 4"/>
+                </g>
+                <g id="palm">
+                  <path d="M76 382C137 335 163 283 212 214Q246 166 293 147L382 107Q420 92 440 131L455 184Q420 209 396 242C371 276 363 334 340 367Q324 401 309 455L185 553Z"/>
+                  <path class="shadow" d="M170 507Q285 406 302 336Q312 296 378 235L442 180Q407 218 392 242C367 276 359 334 336 367Q320 401 305 451L185 549Z"/>
+                  <path class="seam" d="M144 314L238 293Q266 285 285 257L317 211"/>
+                </g>
+                <g id="index">
+                  <path d="M341 125Q360 104 391 96C452 82 565 65 619 61Q643 59 661 70L760 135Q777 145 786 163Q809 203 820 235C831 268 803 286 775 265Q763 256 711 204Q706 197 695 192L631 154Q620 147 604 150L425 189C404 194 383 196 362 207"/>
+                  <path class="shadow" d="M360 204C415 160 500 159 585 132Q617 122 639 134L707 174L780 256L764 252L709 198L630 149L604 146L425 185Q387 191 360 204Z"/>
+                  <path class="gap" d="M600 150C576 114 598 73 618 61L628 61C603 82 599 111 610 149ZM699 194Q699 155 755 132L762 137Q712 159 708 201Z"/>
+                  <path class="pad" d="M728 221Q747 204 771 217Q807 239 810 271Q795 280 775 265Q765 257 728 221Z"/>
+                  <path class="touch" d="M757 233l8-8m1 16 8-8m1 16 9-9m0 16 9-9"/>
+                  <ellipse class="gap" cx="642" cy="107" rx="8" ry="10" transform="rotate(21 642 107)"/>
+                  <path class="seam" d="M368 205C416 185 430 129 403 94"/>
+                </g>
+                <g id="thumb">
+                  <path class="gap" d="M211 457C210 387 254 339 299 356C342 371 359 397 365 438L339 510Z"/>
+                  <path d="M227 440C231 390 279 373 326 393L494 468Q507 474 519 472L625 452Q646 448 655 441Q716 406 736 399C774 387 795 428 766 463Q738 497 698 528Q685 538 665 542L520 578Q488 586 458 576L279 513Q223 493 227 440Z"/>
+                  <path class="shadow" d="M230 435Q254 472 322 494L467 547Q497 558 524 552L648 524Q684 515 716 492L768 451Q746 485 694 526Q681 536 665 538L518 574Q488 582 458 572L279 509Q225 490 230 435Z"/>
+                  <path class="gap" d="M490 581C514 554 519 505 495 469L507 473C536 507 536 546 501 581ZM668 541Q680 486 639 449L649 445Q697 483 678 538Z"/>
+                  <path class="pad" d="M676 430Q716 406 736 399Q759 391 774 411Q747 447 712 458Q685 467 676 430Z"/>
+                  <path class="touch" d="M699 430l6 12m4-18 7 13m4-19 7 13m4-18 7 12"/>
+                  <path class="seam" d="M287 384C358 396 373 486 315 526"/>
+                  <ellipse class="gap" cx="303" cy="453" rx="12" ry="15" transform="rotate(21 303 453)"/>
+                  <ellipse class="gap" cx="475" cy="519" rx="8" ry="10"/>
+                </g>
+                <g id="cuff">
+                  <path class="gap" d="M87 353L123 319Q136 307 149 321Q230 406 264 525L218 565Z" style="stroke-width:7"/>
+                  <path d="M51 404Q34 380 52 364L93 331Q105 321 118 334C169 382 223 468 244 543Q248 555 237 566L194 603Q176 617 160 598Z"/>
+                  <path class="shadow" d="M111 505Q175 531 222 496L241 548L235 564L191 601Q177 611 164 596Z"/>
+                  <path class="seam" d="M47 372Q126 439 188 603"/>
+                </g>
+                <g id="marble" transform="translate(778 338)">
+                  <circle class="glass" r="66"/>
+                  <path class="light" stroke-width="12" d="M-44 -13Q-38 -32 -20 -40"/>
+                  <path class="seam" opacity=".55" d="M45 12Q39 38 12 44"/>
+                </g>
+              </g>
+            </defs>
+          </svg>
+          <svg class="story story-wide" viewBox="0 0 1920 1080" aria-hidden="true">
+            <g id="wide-story">
+              <g class="story-leaf">
+                <rect class="story-paper" x="594" y="88" width="732" height="914" rx="18" transform="rotate(-2 960 543)"/>
+                <rect class="story-paper" x="580" y="74" width="760" height="912" rx="18"/>
+              </g>
+              <g transform="translate(646 74)">
+                <use href="#write" y="101" font-size="30"/>
+                <use href="#today" class="story-title" y="224" font-size="108"/>
+                <use href="#bakery" transform="translate(324 28) scale(.36)"/>
+                <path class="story-rule" d="M0 278H628"/>
+                <use href="#heron" y="366" font-size="43"/>
+                <path class="story-ink" d="M-30 440V700"/>
+                <use href="#paragraph" y="480" font-size="49"/>
+                <use href="#reminder" y="714"/>
+              </g>
+
+              <g class="story-thread">
+                <path id="wide-today-echo" d="M616 550C540 550 575 445 474 445H405"/>
+                <path id="wide-today-search" d="M1094 672C1396 672 1280 358 1417 358"/>
+                <path id="wide-today-graph" d="M1238 742C1312 742 1318 871 1454 871"/>
+              </g>
+              <path class="story-dash" id="wide-answer-today" d="M410 809C544 809 550 730 616 730"/>
+
+              <g transform="translate(76 0)">
+                <use href="#read" y="145" font-size="30"/>
+                <use href="#trip" class="story-title" y="275" font-size="60"/>
+                <path class="story-ink" d="M1 333V521"/>
+                <use href="#paragraph" x="26" y="360" font-size="34"/>
+                <use href="#ask" y="623" font-size="30"/>
+                <use href="#question" y="699" font-size="36"/>
+                <path class="story-dash" id="wide-answer-rule" d="M1 740V867"/>
+                <use href="#reply" x="26" y="766" font-size="37"/>
+                <use href="#source" x="26" y="917" font-size="28"/>
+              </g>
+              <g transform="translate(1406 0)">
+                <use href="#find" y="145" font-size="30"/>
+                <use href="#query" y="264" font-size="33"/>
+                <path class="story-ink" d="M0 301H440" stroke-width="2.5"/>
+                <circle class="story-match" cx="11" cy="358" r="10"/>
+                <circle class="story-match" cx="11" cy="510" r="10"/>
+                <use href="#chinese" x="35" y="520" font-size="31"/>
+                <use href="#result" x="35" y="365" font-size="35"/>
+                <use href="#see" y="623" font-size="30"/>
+              </g>
+              <g text-anchor="middle">
+                <g class="story-links">
+                  <path id="wide-today-trip" class="story-strong" d="M1454 871L1714 799"/>
+                  <path id="wide-today-running" d="M1454 871L1454 724"/>
+                  <path id="wide-today-birds" d="M1454 871L1756 907"/>
+                  <path id="wide-trip-journal" d="M1714 799L1818 699"/>
+                </g>
+                <g class="story-node">
+                  <circle cx="1454" cy="724" r="10"/>
+                  <circle cx="1756" cy="907" r="10"/>
+                  <circle cx="1818" cy="699" r="10"/>
+                </g>
+                <circle class="story-key" cx="1454" cy="871" r="16"/>
+                <circle class="story-key" cx="1714" cy="799" r="16"/>
+                <g class="story-note" font-size="31">
+                  <use href="#today" x="1454" y="925"/>
+                  <use href="#trip" x="1602" y="752"/>
+                </g>
+                <g class="story-topic" font-size="29">
+                  <use href="#running" x="1454" y="694"/>
+                  <use href="#birds" x="1756" y="950"/>
+                  <use href="#journal" x="1846" y="665" text-anchor="end"/>
+                </g>
+              </g>
+            </g>
+          </svg>
+          <svg class="story story-tall" viewBox="0 0 1080 1920" aria-hidden="true">
+            <g id="tall-story" transform="translate(0 37)">
+              <g class="story-leaf">
+                <rect class="story-paper" x="76" y="43" width="928" height="907" rx="22" transform="rotate(-1.6 540 428)"/>
+                <rect class="story-paper" x="62" y="25" width="956" height="915" rx="22"/>
+              </g>
+              <g transform="translate(132 25)">
+                <use href="#write" y="100" font-size="36"/>
+                <use href="#today" class="story-title" y="236" font-size="132"/>
+                <use href="#bakery" transform="translate(450 12) scale(.43)"/>
+                <path class="story-rule" d="M0 300H816"/>
+                <use href="#heron" y="381" font-size="50"/>
+                <path class="story-ink" d="M-34 452V738"/>
+                <use href="#paragraph" y="496" font-size="56"/>
+                <use href="#reminder" transform="translate(0 750)"/>
+              </g>
+              <g transform="translate(0 109)">
+                <g class="story-thread">
+                  <path id="tall-today-echo" d="M98 629C7 629 10 1058 66 1058"/>
+                  <path id="tall-today-search" d="M829 634C1070 634 1041 860 777 860C552 860 534 860 540 1017Q540 1089 586 1089"/>
+                  <path id="tall-search-graph" d="M586 1241C525 1241 539 1386 539 1460S548 1595 635 1595"/>
+                </g>
+                <path id="tall-echo-answer" class="story-dash" d="M66 1225C12 1225 12 1504 66 1504"/>
+                <g transform="translate(66 0)">
+                  <use href="#read" y="899" font-size="34"/>
+                  <use href="#trip" class="story-title" y="1020" font-size="60"/>
+                  <path class="story-ink" d="M0 1048V1244"/>
+                  <use href="#paragraph" x="22" y="1081" font-size="34"/>
+                  <use href="#ask" y="1346" font-size="34"/>
+                  <use href="#question" y="1431" font-size="35"/>
+                  <path id="tall-answer-rule" class="story-dash" d="M0 1483V1630"/>
+                  <use href="#reply" x="22" y="1518" font-size="37"/>
+                  <use href="#source" x="22" y="1688" font-size="32"/>
+                </g>
+                <g transform="translate(574 0)">
+                  <use href="#find" y="899" font-size="34"/>
+                  <use href="#query" y="1015" font-size="34"/>
+                  <path class="story-ink" d="M0 1042H444"/>
+                  <circle class="story-match" cx="12" cy="1089" r="12"/>
+                  <circle class="story-match" cx="12" cy="1241" r="12"/>
+                  <use href="#chinese" x="42" y="1251" font-size="32"/>
+                  <use href="#result" x="42" y="1098" font-size="35"/>
+                  <use href="#see" y="1346" font-size="34"/>
+                </g>
+                <g text-anchor="middle">
+                  <g class="story-links">
+                    <path id="tall-today-trip" class="story-strong" d="M635 1595L880 1545"/>
+                    <path id="tall-today-running" d="M635 1595L617 1460"/>
+                    <path id="tall-today-birds" d="M635 1595L930 1647"/>
+                    <path id="tall-trip-journal" d="M880 1545L992 1446"/>
+                  </g>
+                  <g class="story-node">
+                    <circle cx="617" cy="1460" r="11"/>
+                    <circle cx="930" cy="1647" r="11"/>
+                    <circle cx="992" cy="1446" r="11"/>
+                  </g>
+                  <circle class="story-key" cx="635" cy="1595" r="18"/>
+                  <circle class="story-key" cx="880" cy="1545" r="18"/>
+                  <g class="story-note" font-size="35">
+                    <use href="#today" x="635" y="1657"/>
+                    <use href="#trip" x="784" y="1480"/>
+                  </g>
+                  <g class="story-topic" font-size="34">
+                    <use href="#running" x="630" y="1424"/>
+                    <use href="#birds" x="930" y="1696"/>
+                    <use href="#journal" x="1018" y="1408" text-anchor="end"/>
+                  </g>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <section aria-labelledby="helps-h" style="padding-top: clamp(32px, 7vw, 88px)">
+      <div class="narrow" style="text-align:center">
+        <p class="kicker">What Pompom helps you do</p>
+        <h2 id="helps-h">A notebook that grows with you</h2>
+      </div>
+      <div class="helps">
+        <a class="help" href="#memory"><img src="/moods/writing.svg" alt="" width="184" height="200"><h3>Build a living memory</h3><p>Capture your ideas, experiences, and meaningful moments in a notebook that remembers what matters, connects what you know, and grows with you.</p></a>
+        <a class="help" href="#learn"><img src="/moods/studying.svg" alt="" width="184" height="200"><h3>Learn from experience</h3><p>Turn everyday activities, successes, and mistakes into lasting knowledge.</p></a>
+        <a class="help" href="#connect"><img src="/moods/exploring.svg" alt="" width="184" height="200"><h3>Connect the dots</h3><p>Discover relationships between ideas, experiences, and information you might otherwise miss.</p></a>
+        <a class="help" href="#think"><img src="/moods/curious.svg" alt="" width="184" height="200"><h3>Think and decide better</h3><p>Draw on what you've learned to gain insights, solve problems, and make informed decisions.</p></a>
+        <a class="help" href="#ai"><img src="/moods/tinkering.svg" alt="" width="184" height="200"><h3>Grow together with AI</h3><p>Give AI agents the ability to remember, learn from experience, and continuously improve, so you and your AI can build on what you've learned together.</p></a>
+      </div>
+      <div class="legend"><span><span class="tag now">Now</span>in Pompom today</span><span><span class="tag coming">Coming</span>designed, on the way</span></div>
+    </section>
+
+    <section id="memory" class="chapter" aria-labelledby="memory-h">
+      <div class="chapter-head">
+        <p class="kicker"><span class="num">1</span>Build a living memory</p>
+        <h2 id="memory-h">Write today, find it forever</h2>
+      </div>
+      <div class="window shot-wide">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <picture>
+          <source media="(prefers-color-scheme: dark)"
+                  srcset="/shots/today-dark-1440.webp 1440w, /shots/today-dark.webp 2880w"
+                  sizes="(min-width: 1032px) 998px, calc(100vw - 34px)">
+          <img src="/shots/today-light.webp"
+               srcset="/shots/today-light-1440.webp 1440w, /shots/today-light.webp 2880w"
+               sizes="(min-width: 1032px) 998px, calc(100vw - 34px)"
+               width="2880" height="3306" loading="lazy" alt="Today in Pompom at full length: Wednesday's daily note, with a morning run, a reading group, a line in Chinese, links to other notes, a quotation, timed tasks with reminder bells, notes from a reading group with a callout of what to try, and an evening with a friend, tea and poems. Beside it, Do with the day's schedule and two overdue tasks, the backlinks with the passage that links here, a small map of the notes around this day, an unlinked mention in the half-marathon plan, and the note's history.">
+        </picture>
+      </div>
+      <p class="shot-caption">Today: the day's note, its tasks, what links here, what mentions it, the notes around it and its history.</p>
+      <ul class="feature-list two">
+        <li><b>Today is where you write</b><span class="tag now">Now</span><p>Each day has its note. Write without deciding where anything belongs. Links, tags, quotes, English and Chinese, and tasks with a time that remind you, all live right in your words.</p></li>
+        <li><b>Plain files you can open anywhere</b><span class="tag now">Now</span><p>Every note is a Markdown file in a folder you choose, readable by any app, today and in twenty years.</p></li>
+        <li><b>Capture from anywhere</b><span class="tag now">Now</span><p>Clip a web page, capture the screen on a Mac, drop a PDF or a photo. Each waits in Captures for your yes.</p></li>
+        <li><b>Move in from Obsidian or Notion</b><span class="tag now">Now</span><p>Your vault or export is copied in with its links rewritten and private notes kept private. The originals are left exactly as they are.</p></li>
+      </ul>
+
+      <div class="feature" id="command-bar" role="region" aria-labelledby="command-heading">
+        <div class="split wide">
+          <div>
+            <div class="kicker" id="research">Command Bar<span class="tag now">Now</span></div>
+            <h3 class="lead-sub" id="command-heading">One bar for <em>almost everything.</em></h3>
+            <p class="intro">Find a note, ask a question or add a task from anywhere in Pompom. Press <kbd>⌘ K</kbd> on Mac or <kbd>Ctrl K</kbd> on Windows and Linux.</p>
+            <noscript><p><a href="#command-bar">Daily life</a> · <a href="#research">Research</a></p></noscript>
+            <div class="cb-stories" role="group" aria-label="Choose a notebook example" hidden>
+              <button type="button" aria-controls="cb-trip" aria-pressed="true">Daily life</button>
+              <button type="button" aria-controls="cb-lab" aria-pressed="false">Research</button>
+            </div>
+            <div class="cb-steps" role="group" aria-label="Choose a Command Bar action">
+              <button type="button" disabled aria-controls="cb-find">
+                <b>Find</b><span>Search by meaning, not just exact words. Works across languages.</span>
+              </button>
+              <button type="button" disabled aria-controls="cb-ask">
+                <b>Ask</b><span>Ask a question in your own words. The answer cites the notes it draws on.</span>
+              </button>
+              <button type="button" disabled aria-controls="cb-act">
+                <b>Act</b><span>Add a task to tomorrow’s daily note without leaving Today.</span>
+              </button>
+            </div>
+          </div>
+          <div>
+            <div class="ill cb-page" id="cb-demo">
+              <div class="cb-example" id="cb-trip">
+                <div class="cb-paper">
+                  <div class="ill-k">Sun 29 Nov</div>
+                  <h4>Today</h4>
+                  <p>My friend wants to go back to the little bakery with the yellow door in <u>Lisbon</u> for custard tarts.</p>
+                  <svg class="cb-sketch" viewBox="0 0 900 660" role="img" aria-label="A Lisbon bakery with a yellow door, a striped awning and custard tarts in the window.">
+                    <use href="#bakery"/>
+                  </svg>
+                </div>
+                <div class="cb-bar">
+                  <div class="cb-input">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+                    <div class="cb-query" aria-hidden="true">my friend’s favourite pastry shop</div>
+                  </div>
+                  <div class="cb-results">
+                    <div id="cb-find" data-scene="find" role="group" aria-label="Search for my friend’s favourite pastry shop">
+                      <!-- The diary is the second result and the second citation. -->
+                      <p class="cb-none">No note has all these words.</p>
+                      <div class="ill-k cb-close">Close in meaning</div>
+                      <div class="cb-hit" tabindex="-1">
+                        <div class="cb-title">Sun 29 Nov <small>Meaning</small></div>
+                        <p>My friend wants to go back to the little bakery with the yellow door in Lisbon for custard tarts.</p>
+                      </div>
+                      <div class="cb-hit" tabindex="-1">
+                        <div class="cb-title"><span lang="zh">里斯本 2023</span> <small>Meaning</small></div>
+                        <p lang="zh">黄门那家叫 Casa Rosa。朋友最爱的蛋挞店。</p>
+                      </div>
+                    </div>
+                    <div id="cb-ask" data-scene="ask" role="group" aria-label="What was that bakery called?" aria-hidden="true">
+                      <div class="cb-answer">
+                        <p>It was Casa Rosa, where your friend loved the custard tarts. <sup>[2]</sup> You remembered the yellow door. <sup>[1]</sup></p>
+                      </div>
+                      <div class="cb-sources"><button type="button" data-source="0">[1] Sun 29 Nov</button><button type="button" data-source="1" lang="zh">[2] 里斯本 2023</button></div>
+                    </div>
+                    <div id="cb-act" data-scene="act" role="group" aria-label="Text my friend the name tomorrow at 9am" aria-hidden="true">
+                      <div class="cb-proposal">
+                        <div class="ill-k">New task</div>
+                        <div class="cb-task"><time>09:00</time> Text my friend the name</div>
+                        <div class="cb-confirm"><span>Tomorrow</span><button type="button" class="b solid" aria-label="Add task in the example">Add task</button></div>
+                      </div>
+                      <div class="cb-saved" role="group" aria-label="Task added" tabindex="-1" hidden>
+                        <div class="ill-k">Added to Mon 30 Nov</div>
+                        <div class="cb-task"><time>09:00</time> Text my friend the name</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="cb-example" id="cb-lab" hidden>
+                <div class="cb-paper">
+                  <div class="ill-k">Sun 29 Nov</div>
+                  <h4>Today</h4>
+                  <p>Fine-tuned the foundation model on 50 demos. <u>The hand</u> now lifts the glass marble 8 times in 10, up from 3.</p>
+                  <svg class="cb-sketch" viewBox="0 0 900 660" role="img" aria-label="A dexterous hand holding a yellow glass marble between its thumb and index finger.">
+                    <use href="#hand"/>
+                  </svg>
+                </div>
+                <div class="cb-bar">
+                  <div class="cb-input">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+                    <div class="cb-query" aria-hidden="true">dexterity after more practice</div>
+                  </div>
+                  <div class="cb-results">
+                    <div id="lab-find" data-scene="find" role="group" aria-label="Search for dexterity after more practice">
+                      <!-- The sample has a heading in 灵巧手. The daily entry ranks first. -->
+                      <p class="cb-none">No note has all these words.</p>
+                      <div class="ill-k cb-close">Close in meaning</div>
+                      <div class="cb-hit" tabindex="-1">
+                        <div class="cb-title">Sun 29 Nov <small>Meaning</small></div>
+                        <p>Fine-tuned the foundation model on 50 demos. The hand now lifts the glass marble 8 times in 10, up from 3.</p>
+                      </div>
+                      <div class="cb-hit" tabindex="-1">
+                        <div class="cb-title"><span lang="zh">灵巧手</span> <small>Meaning</small></div>
+                        <p lang="zh">用 50 次示范微调了基础模型。现在灵巧手每 10 次能拿起玻璃弹珠 8 次，之前是 3 次。</p>
+                      </div>
+                    </div>
+                    <div id="lab-ask" data-scene="ask" role="group" aria-label="What made the grasp better?" aria-hidden="true">
+                      <div class="cb-answer">
+                        <p>After fine-tuning on 50 demos, the hand lifted the marble 8 times in 10. <sup>[1]</sup> Before that, it managed 3 in 10. <sup>[2]</sup></p>
+                      </div>
+                      <div class="cb-sources"><button type="button" data-source="0">[1] Sun 29 Nov</button><button type="button" data-source="project" aria-controls="lab-project" aria-expanded="false">[2] Dexterous hand</button></div>
+                      <div class="cb-excerpt" id="lab-project" tabindex="-1" hidden>
+                        <div class="cb-title">Dexterous hand</div>
+                        <p>A five-fingered hand for a humanoid robot. Before fine-tuning, it lifted the glass marble 3 times in 10.</p>
+                      </div>
+                    </div>
+                    <div id="lab-act" data-scene="act" role="group" aria-label="Try a smaller marble tomorrow at 9am" aria-hidden="true">
+                      <div class="cb-proposal">
+                        <div class="ill-k">New task</div>
+                        <div class="cb-task"><time>09:00</time> Try a smaller marble</div>
+                        <div class="cb-confirm"><span>Tomorrow</span><button type="button" class="b solid" aria-label="Add task in the example">Add task</button></div>
+                      </div>
+                      <div class="cb-saved" role="group" aria-label="Task added" tabindex="-1" hidden>
+                        <div class="ill-k">Added to Mon 30 Nov</div>
+                        <div class="cb-task"><time>09:00</time> Try a smaller marble</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="cb-caption">
+              <span class="design-note">Sample notes. Search by meaning needs a one-time 585 MB download.<br>Ask needs your own Claude API key.</span>
+              <button type="button" class="cb-play" hidden aria-controls="cb-demo">Pause</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature" id="echoes">
+
+        <div class="split wide">
+          <div>
+            <svg class="paper" viewBox="0 0 280 86" fill="none" aria-hidden="true">
+            <defs><pattern id="echo-dot" width="3.3" height="3.3" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#84431a" opacity=".46"/></pattern>
+            <pattern id="echo-hatch" width="5" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)"><path d="M1 0V4" stroke="#925526" stroke-width=".58" opacity=".5"/></pattern></defs>
+            <g stroke-linecap="round" stroke-linejoin="round">
+            <path d="M-5 60C25 60 41 16 54 28C71 42 21 49 42 30C58 12 74 31 88 30M182 43C220 48 215 10 238 17C259 24 224 54 227 24C229 6 266 12 287 34" stroke="currentColor" stroke-width="1.25"/>
+            <g transform="translate(69 16) rotate(-10 25 27)" stroke="#885327"><rect width="52" height="56" rx="4" fill="#ffdb85"/><rect width="52" height="56" rx="4" fill="url(#echo-hatch)"/><path d="M0 13H52M11 -4v11m14-11v11m14-11v11" stroke-width="2"/><path d="M12 24h24m-24 7h15m-15 9h28" stroke-width="1.6"/><path d="M12 40h28" stroke="#d9651b" stroke-width="3"/><circle cx="45" cy="21" r="3" fill="#fff3cd"/></g>
+            <g transform="translate(157 10) rotate(12 25 32)" stroke="#934216"><rect width="50" height="63" rx="4" fill="#eb7932"/><rect x="-5" y="2" width="50" height="61" rx="3" fill="#ffab61"/><rect x="-5" y="2" width="50" height="61" rx="3" fill="url(#echo-dot)"/><path d="M4 3v59" stroke-width="1.4"/><path d="M12 15h25m-25 7h16m-16 21h22m-22 7h18" stroke-width="1.6"/><path d="M12 32h24" stroke="#ffe8a6" stroke-width="6"/><path d="M12 32h24" stroke-width="1.5"/><circle cx="4" cy="33" r="3" fill="#fff3cd"/></g>
+            <path d="M114 34C175 2 146 86 122 73C102 60 149 42 161 39" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M136 6v10m-5-5h10M216 53v7m-3-3.5h6" stroke="currentColor" stroke-width="1.5"/>
+            </g></svg>
+            <h3 class="lead-sub">Write in the day. <em>It echoes where it belongs.</em></h3>
+            <p class="intro">Write everything in today's note. When a paragraph belongs in another note, Pompom suggests echoing it there. Say yes and it shows in that note too, always up to date, while the words stay in the day you wrote them.</p>
+            <ul class="feature-list">
+              <li><b>Suggested, never moved</b><span class="tag now">Now</span><p>Each suggestion is in blue until you answer: Echo in the note, Keep it only here, or Another note. Undo stays for a week.</p></li>
+              <li><b>One source, always current</b><span class="tag now">Now</span><p>Edit in the day and every echo follows. Nothing is copied, and nothing is cut.</p></li>
+              <li><b>Found by links, names and meaning</b><span class="tag now">Now</span><p>Worked out on this computer, in English, Chinese or both.</p></li>
+              <li><b>A note's echoes, as a timeline</b><span class="tag coming">Coming</span><p>Days on a quiet line, gaps with their length, a year ago today at the top, and pictures as small tiles.</p></li>
+            </ul>
+          </div>
+          <div>
+            <div class="ill echo-ill" role="img" aria-label="The bakery paragraph in Today links to Lisbon and echoes there. A friend’s tip links to Travel tips, so Pompom suggests echoing it there.">
+              <div class="day">
+                <div class="ill-k">Today · Sun 29 Nov</div>
+                <p class="w">Morning run by the canal, 8 km, easy all the way.</p>
+                <p class="w lit"><span>My friend wants to go back to the little bakery with the yellow door in <u>Lisbon</u> for custard tarts.</span><span class="alsoin">Also in <b>Lisbon</b></span></p>
+                <p class="w"><span lang="zh">朋友说，出门前记得把离线地图下载好。</span> <u>Travel tips</u></p>
+                <div class="echo-card">
+                  <div class="echo-title">Echoes</div>
+                  <p class="line">1 paragraph from this week could echo in your notes</p>
+                  <div class="item">
+                    <p><span lang="zh">朋友说，出门前记得把离线地图下载好。</span> <u>Travel tips</u></p>
+                    <div class="meta">In <span class="ag">Travel tips</span> · from Today</div>
+                    <div class="btns"><span class="b solid">Echo in Travel tips</span><span class="b">Keep it only here</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="note">
+                <h4 class="note-h">Lisbon</h4>
+                <div class="note-meta"><span>Edited today</span><span>3 backlinks · 5 echoes</span></div>
+                <p class="note-body">Places I’ve loved since our first trip in 2023. The market by the river. The little bakery up the hill.</p>
+                <div class="echoes">
+                  <div class="eh">Echoes</div>
+                  <div class="el">From your daily notes. Edit them there.</div>
+                  <div class="tl">
+                    <div class="run">
+                      <div class="e year"><div class="d">29 Nov 2025<i>a year ago today</i></div><div class="t">Found our old Lisbon tram tickets in a coat pocket. We should go back.</div></div>
+                    </div>
+                    <div class="month">November</div>
+                    <div class="run">
+                      <div class="e hover"><div class="d">Today</div><div class="t">My friend wants to go back to the little bakery with the yellow door in Lisbon for custard tarts.</div></div>
+                      <div class="e"><div class="d">Sat 21 Nov</div><div class="t">My friend sent two photos from our last trip. I’d forgotten that sunset.</div><div class="tiles"><span><svg viewBox="0 0 200 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7C9A8"/><stop offset="1" stop-color="#FBEBD8"/></linearGradient></defs><rect width="200" height="112" fill="url(#sk2)"/><circle cx="60" cy="50" r="15" fill="#FFF1DA"/><path d="M0 70 q50 -28 100 -6 t100 -10 v58 h-200z" fill="#9DB98A"/><path d="M0 86 q60 -22 120 -2 t80 -6 v34 h-200z" fill="#6F9A6B"/><path d="M0 100 q70 -12 200 -4 v16 h-200z" fill="#4E7A55"/></svg></span><span><svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sk1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9EC3E6"/><stop offset="1" stop-color="#F6E2C4"/></linearGradient></defs><rect width="160" height="120" fill="url(#sk1)"/><circle cx="116" cy="44" r="13" fill="#FFF4D6"/><rect y="74" width="160" height="46" fill="#4F86B5"/><rect y="74" width="160" height="5" fill="#7FA8CC"/><path d="M38 72 l14 0 l-3 6 l-9 0 z" fill="#2E3A4A"/><path d="M45 52 l0 20 l10 0 z" fill="#FBFBF7"/><path d="M0 96 q40 -6 80 0 t80 0 v24 h-160z" fill="#3E7099" opacity=".6"/></svg></span></div></div>
+                      <div class="gap">2 weeks</div>
+                    </div>
+                    <div class="month">October</div>
+                    <div class="run">
+                      <div class="e"><div class="d">Thu 29 Oct</div><div class="t">翻到一张里斯本的老照片，朋友手里拿着两个蛋挞。</div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="design-note">A drawing with made-up notes. The timeline comes right after the preview.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature" id="history">
+        
+        <div class="split wide">
+          <div>
+            <h3 class="lead-sub">Every version, <em>in plain words.</em></h3>
+            <p class="intro">Pompom keeps every version of every note, in a git history inside your folder. It says what each change did, so you can find the moment and bring it back.</p>
+            <ul class="feature-list">
+              <li><b>Put back what you deleted</b><span class="tag now">Now</span><p>Three paragraphs and a list deleted in one go come back together, in their place, with one click.</p></li>
+              <li><b>A whole note, as it was</b><span class="tag now">Now</span><p>Open a recent version and put it back. The note as it is now is kept too, and older versions stay in your folder.</p></li>
+              <li><b>Find words or a day</b><span class="tag coming">Coming</span><p>Search everything a note once said, or type "3 March" to see it as it stood that day.</p></li>
+              <li><b>Compare any two versions</b><span class="tag coming">Coming</span><p>Changes marked in place, in English and Chinese alike, with a strip of months to move through the years.</p></li>
+            </ul>
+          </div>
+          <div>
+            <div class="ill hist-ill" role="img" aria-label="Drawing: a note's history. On the right, a strip of months, a box to find words or a day, and changes said in words: Editing now, Deleted 3 paragraphs and a list under Saturday, a heading renamed in another app. On the left, what the chosen change did: deleted paragraphs struck through on soft red, an added sentence on soft green, and Put back what this deleted.">
+              <div class="page">
+                <div class="lookbar"><span class="what"><b>Today, 14:02</b> · what this change did</span><span class="b solid">Put back what this deleted</span></div>
+                <div class="diff">
+                  <p>Saturday in Lisbon. <ins>Leave the afternoon free.</ins></p>
+                  <div class="gone"><span class="lab">Deleted</span>
+                    <p>Breakfast at the bakery with the yellow door.</p>
+                    <p>Take the tram up the hill.</p>
+                    <p>Walk down to the river for sunset.</p>
+                    <ul><li>Pack the camera</li><li>Buy a roll of film</li></ul>
+                  </div>
+                  <p class="fold">4 paragraphs unchanged</p>
+                  <p>Sunday morning at the market before we fly home.</p>
+                </div>
+              </div>
+              <div class="rail">
+                <div class="history-title">History</div>
+                <div class="months" aria-hidden="true"><span style="--s:5px">Jun</span><span style="--s:9px">Jul</span><span>Aug</span><span style="--s:5px">Sep</span><span style="--s:9px">Oct</span><span class="on" style="--s:13px">Nov</span></div>
+                <div class="findbox">Find words or a day</div>
+                <div class="day">Today</div>
+                <div class="ch"><span class="who now"></span><div><div class="l1">Editing now</div></div></div>
+                <div class="ch sel"><span class="who"></span><div><div class="l1"><span class="tm">14:02</span>Deleted 3 paragraphs and a list under Saturday</div><div class="l2">"Breakfast at the bakery with the…"</div></div></div>
+                <div class="day">Yesterday</div>
+                <div class="ch"><span class="who app"></span><div><div class="l1"><span class="tm">18:40</span>Another app renamed Walks to City walks</div></div></div>
+                <div class="ch"><span class="who"></span><div><div class="l1"><span class="tm">09:15</span>Added a table of train times</div></div></div>
+              </div>
+            </div>
+            <p class="design-note">A drawing with a made-up note. The single list by day, the wide view of a change, the strip of months and the find box come after the preview.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="learn" class="chapter flip" aria-labelledby="learn-h">
+      <div class="split">
+        <div>
+          <p class="kicker"><span class="num">2</span>Learn from experience</p>
+          <h2 id="learn-h">Learning you can inspect</h2>
+          <p class="intro"><a href="https://leap.robonaissance.com/" rel="noopener" target="_blank">LEAP</a> is the learning layer beneath Pompom. From what you write, decide and ask, it proposes what you might have learned. Nothing becomes knowledge until you say so.</p>
+          <ul class="feature-list">
+            <li><b>Beliefs as notes</b><span class="tag coming">Coming</span><p>What you have learned is kept as ordinary notes: the claim, how sure you are, where it applies, and the evidence behind it.</p></li>
+            <li><b>Always with the why</b><span class="tag coming">Coming</span><p>Every belief keeps the passages that support or contradict it, and the record of how and why it changed.</p></li>
+            <li><b>Your view, over time</b><span class="tag coming">Coming</span><p>Ask how your view of something has changed, and see the moments that changed it.</p></li>
+            <li><b>Forget on request</b><span class="tag coming">Coming</span><p>Stop learning from a source, or erase it everywhere, after seeing what depends on it.</p></li>
+          </ul>
+        </div>
+        <div>
+          <div class="belief" role="img" aria-label="A design sketch of a belief as LEAP keeps it: its claim, confidence and scope, two pieces of evidence, and a proposal to revise it, shown in blue with a dashed border, waiting for Accept or Not now.">
+            <div class="k">Belief · Robot learning</div>
+            <h3>Warming up the KL term keeps the latent from collapsing.</h3>
+            <div class="meta"><span>confidence: medium</span><span>scope: DreamerV3 runs</span><span>since 12 Sep</span></div>
+            <div class="why">
+              <p><b>Supports:</b> "After the 20k-step warm-up, reconstructions stayed sharp." <i>想不通 latent 为什么塌</i></p>
+              <p><b>Supports:</b> "Free bits off: collapse within 3k steps." <i>失败的 run 记录</i></p>
+            </div>
+            <div class="proposal">Pompom proposes: raise confidence to high, from two new runs on Wei's split.<div><span class="yes">Accept</span><span class="no">Not now</span></div></div>
+          </div>
+          <p class="design-note">A design sketch of a belief. LEAP's screens are still being drawn.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section id="connect" class="night" aria-labelledby="map-h">
+    <div class="narrow head">
+      <p class="kicker"><span class="num">3</span>Connect the dots</p>
+      <h2 id="map-h">Everything you know, at a glance</h2>
+      <p class="intro">A researcher's notebook: robot learning, a half-marathon plan, film photography, Sichuan cooking, Sunday calls home. Pompom found each topic and named it, with no folders or tags needed.</p>
+    </div>
+    <div class="map">
+      <img src="/shots/map-dark.webp"
+           srcset="/shots/map-dark-1298.webp 1298w, /shots/map-dark.webp 2596w"
+           sizes="(min-width: 1272px) 1238px, calc(100vw - 34px)"
+           width="2596" height="2000" loading="lazy" alt="The map alone: about twenty coloured clusters of notes, each labelled with the topic Pompom gave it, joined by fine lines where notes link across topics, with a small group of loose notes to one side.">
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section aria-labelledby="graph-h" style="padding-top: clamp(56px, 8vw, 96px)">
+      <div class="split wide">
+        <div>
+          <h2 id="graph-h">A map that answers questions</h2>
+          <p class="intro">Which notes bring two topics together? Highlight the notes that link them, then pick a line to read the words behind it.</p>
+          <blockquote class="quote">“DreamerV3 and Half marathon plan never meet: no link joins them.”<span>What this shows, beside the map</span></blockquote>
+        </div>
+        <div class="window">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <picture>
+            <source media="(prefers-color-scheme: dark)"
+                    srcset="/shots/graph-meet-dark-1440.webp 1440w, /shots/graph-meet-dark.webp 2880w"
+                    sizes="(max-width: 860px) calc(100vw - 34px), calc((min(1160px, 100vw - 32px) - min(4vw, 56px)) * 7 / 12 - 2px)">
+            <img src="/shots/graph-meet-light.webp"
+                 srcset="/shots/graph-meet-light-1440.webp 1440w, /shots/graph-meet-light.webp 2880w"
+                 sizes="(max-width: 860px) calc(100vw - 34px), calc((min(1160px, 100vw - 32px) - min(4vw, 56px)) * 7 / 12 - 2px)"
+                 width="2880" height="1800" loading="lazy" alt="The Graph with Where topics meet chosen: the notes that link one topic to another are lit in their topic's colour, the rest are faded.">
+          </picture>
+        </div>
+      </div>
+      <div class="points">
+        <div class="point"><h3>Topics, named for you <span class="tag now">Now</span></h3><p>Notes grouped by what they are about, each group named in whichever language you wrote it.</p></div>
+        <div class="point"><h3>Ways in <span class="tag now">Now</span></h3><p>Notes standing alone, ones you have not touched lately, the most connected, where topics meet, what has grown this month.</p></div>
+        <div class="point"><h3>The map through time <span class="tag now">Now</span></h3><p>Slide back through the months and watch your topics appear, grow and join.</p></div>
+      </div>
+
+      <div class="split" style="margin-top: clamp(56px, 8vw, 96px)">
+        <div class="window">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="/shots/note-dark.png">
+            <img src="/shots/note-light.png" width="2880" height="1800" loading="lazy" alt="A note mixing Chinese and English, set like a page, with its backlinks and a small map of the notes around it.">
+          </picture>
+        </div>
+        <div>
+          <h2>Every note, in its neighbourhood</h2>
+          <ul class="feature-list">
+            <li><b>Set like a well-made page</b><span class="tag now">Now</span><p>English, Chinese, or both in one sentence, maths, code and diagrams, all read beautifully.</p></li>
+            <li><b>Links both ways</b><span class="tag now">Now</span><p>Beside every note: what links here, what mentions it without a link, and a small map of what is around it.</p></li>
+            <li><b>Related notes, suggested</b><span class="tag coming">Coming</span><p>Pompom notices notes about the same thing and offers the link, in blue and dashed, until you accept it.</p></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="think" class="chapter" aria-labelledby="think-h">
+      <div class="split">
+        <div>
+          <p class="kicker"><span class="num">4</span>Think and decide better</p>
+          <h2 id="think-h">Ask your own notes</h2>
+          <ul class="feature-list">
+            <li><b>Answers that cite you</b><span class="tag now">Now</span><p>Ask in plain words. The answer is drawn from your notes and points to each passage it used.</p></li>
+            <li><b>Search as fast as you type</b><span class="tag now">Now</span><p>Results with every keystroke, in English and Chinese, forgiving of typos.</p></li>
+            <li><b>Keep what you learn</b><span class="tag now">Now</span><p>Save an answer as a note.</p></li>
+            <li><b>Contents that knows the note</b><span class="tag now">Now</span><p>Long notes get a contents column that folds, filters and picks up where you left off.</p></li>
+          </ul>
+        </div>
+        <div>
+          <div class="window mock">
+            <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <img src="/mockups/ask.png" width="1700" height="1590" loading="lazy" alt="Design for Ask: an answer about sim-to-real drawn from three notes, each cited by number, with Save as a note, Turn into a timeline page and Copy, and a line saying which notes were sent and that private notes were left out.">
+          </div>
+          <p class="design-note">Design for Ask: the answer with its sources, and what is coming next.</p>
+        </div>
+      </div>
+      <div class="feature flip" id="tables">
+        
+        <div class="split">
+          <div>
+            <h3 class="lead-sub">Tables that <em>know their columns.</em></h3>
+            <p class="intro">Write an ordinary Markdown table. Pompom reads what each column holds and draws it for what it is: dates count down, choices become soft chips, money adds up. The file stays a plain table any app can open.</p>
+            <ul class="feature-list">
+              <li><b>Nothing to set up</b><span class="tag now">Now</span><p>Dates, numbers, money, choices and ticks, read from the cells themselves. No schema, no hidden database.</p></li>
+              <li><b>Sort, find and sum while you look</b><span class="tag now">Now</span><p>Select a few cells and see their sum. Sorting for a look never rewrites your file.</p></li>
+              <li><b>New rows, filled for you</b><span class="tag now">Now</span><p>A date picker for dates, the column's own values as you type, in English or by Pinyin for Chinese.</p></li>
+              <li><b>Ask about your rows</b><span class="tag now">Now</span><p>"What renews next month?" The answer reads your tables and cites each row it used.</p></li>
+            </ul>
+          </div>
+          <div>
+            <div class="ill table-ill" role="img" aria-label="Drawing: a note called Renewals with a table of four rows: property tax, renewed three weeks ago, in red; car insurance in two weeks, in amber; home broadband in three months; a passport in five months. The Type column is drawn as coloured chips, the Cost column in tabular figures, three costs selected with their sum shown below, and a New row button.">
+              <h4 class="note-h">Renewals</h4>
+              <table class="st">
+                <thead><tr><th>Name</th><th>Renews<span class="arr">↑</span></th><th class="hide-s">Type</th><th class="amt">Cost</th></tr></thead>
+                <tbody>
+                  <tr><td>Property tax</td><td class="dt"><span class="date">2026-11-05</span><span class="cd past">3 weeks ago</span></td><td class="hide-s"><span class="chip c3">Tax</span></td><td class="amt sel">€412.50</td></tr>
+                  <tr><td>Car insurance</td><td class="dt"><span class="date">2026-12-14</span><span class="cd near">in 2 weeks</span></td><td class="hide-s"><span class="chip c1">Insurance</span></td><td class="amt sel">€384.00</td></tr>
+                  <tr><td>家里宽带</td><td class="dt"><span class="date">2027-03-01</span><span class="cd">in 3 months</span></td><td class="hide-s"><span class="chip c2">Bills</span></td><td class="amt sel">€229.99</td></tr>
+                  <tr><td>Passport, Alex</td><td class="dt"><span class="date">2027-04-18</span><span class="cd">in 5 months</span></td><td class="hide-s"><span class="chip c4">ID</span></td><td class="amt">€95.00</td></tr>
+                </tbody>
+              </table>
+              <div class="st-foot"><span class="b">+ New row</span><span>Sum of 3 cells <b>€1,026.49</b></span></div>
+              <div class="st-src" aria-hidden="true">| Name          | Renews     | Type      | Cost    |
+| ------------- | ---------- | --------- | ------- |
+| Property tax  | 2026-11-05 | Tax       | €412.50 |</div>
+            </div>
+            <p class="design-note">A drawing with made-up rows. Underneath, the file is the plain table shown at the foot.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ai" class="chapter flip" aria-labelledby="ai-h">
+      <div class="split">
+        <div>
+          <p class="kicker"><span class="num">5</span>Grow together with AI</p>
+          <h2 id="ai-h">AI that works beside you, in the open</h2>
+          <ul class="feature-list">
+            <li><b>Your words stay yours</b><span class="tag now">Now</span><p>An agent you connect may add its own notes, always signed and undoable in one click. It never changes your words.</p></li>
+            <li><b>Bring your own AI</b><span class="tag now">Now</span><p>Connect Claude Desktop, Codex or Gemini CLI in a click, or any tool that speaks MCP. They can read your notes and add their own, but never change yours. Private notes stay out unless you say so.</p></li>
+            <li><b>Bring your chats</b><span class="tag coming">Coming</span><p>Your exports from ChatGPT, Claude and Gemini become private notes you can search, read with no model at all.</p></li>
+            <li><b>Your Guidelines, in a note</b><span class="tag now">Now</span><p>Tell every agent how to work in one plain note they all read before they start.</p></li>
+            <li><b>Changes for your yes</b><span class="tag coming">Coming</span><p>An agent suggests a change to your words as a diff, in a review queue, and nothing changes until you accept it.</p></li>
+            <li><b>Agents that learn and grow</b><span class="tag coming">Coming</span><p>A small team, each with a role, earning trust from your decisions and remembering what worked, through LEAP.</p></li>
+          </ul>
+        </div>
+        <div>
+          <div class="window tall mock">
+            <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <img src="/mockups/agents.png" width="2720" height="2628" loading="lazy" alt="Design for your agents: four agents, an owl librarian, a fox researcher, a hare gardener and a guest wren for Claude Code, each with a role and a level earned from your decisions, and a job board where they hand work to each other.">
+          </div>
+          <p class="design-note">Design for your agents, their roles and the work they hand each other.</p>
+        </div>
+      </div>
+      <div class="split agent-page">
+        <div>
+          <div class="window mock">
+            <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <img src="/mockups/agent.png" width="2720" height="2942" loading="lazy" alt="Design for one agent's page: Folio the owl, a librarian at level 3, Trusted. Five levels, each earned from your accept and reject decisions and each letting it do one more thing without asking; its loadout of mind, sight, hands and tools; what it spent this month on your own key; its numbers for the week; and a journal of what it did, with what is waiting for you.">
+          </div>
+          <p class="design-note">Design for one agent's page: Folio, the librarian.</p>
+        </div>
+        <div>
+          <h3 class="sub">Each agent, an open book</h3>
+          <p class="intro">Every agent has a page of its own, so you always know what it may do, what it has done, and what it costs.</p>
+          <ul class="feature-list">
+            <li><b>Trust you can see</b><span class="tag coming">Coming</span><p>Five levels, earned from your accept and reject decisions. Each lets the agent do one more thing without asking, and you can hold it at any level. Changing your words always asks.</p></li>
+            <li><b>A loadout you choose</b><span class="tag coming">Coming</span><p>Which model it thinks with, which notes it can see, what it may touch and which tools it carries. Take an item away and the ability goes with it. Private notes stay out of sight.</p></li>
+            <li><b>A cap on what it spends</b><span class="tag coming">Coming</span><p>What it has spent this month on your own key, against the limit you set. A local model runs free.</p></li>
+            <li><b>A journal of its work</b><span class="tag coming">Coming</span><p>Every job it took, every note it filed, every proposal still waiting for you, with the time and the outcome.</p></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="everyday-h">
+      <div class="narrow" style="text-align:center">
+        <img class="mood" src="/moods/reading.svg" alt="" width="184" height="200" style="margin:0 auto">
+        <p class="kicker">Every day</p>
+        <h2 id="everyday-h">A pleasure to write in for hours</h2>
+      </div>
+      <div class="feature" id="pictures" style="margin-top: clamp(40px, 6vw, 64px)">
+        
+        <div class="split">
+          <div>
+          <div class="ill pic-ill" role="img" aria-label="Drawing: a note called Lisbon, three days. Three pictures of different shapes sit in one row at a shared height: hills at sunset, a narrow street, the sea with a sail. Below, a single picture of a yellow tram, centred, with a drag handle at its corner and the caption Tram 28 on the hill, 叮当车. Beside it, search finds the words Gate 14 inside a screenshot of a boarding pass.">
+            <h3 class="note-h">Lisbon, three days</h3>
+            <p class="note-body">Up before the city, down to the river by eight. 第一天走了两万步。</p>
+            <div class="pics-row">
+              <figure style="--r:1.78"><svg viewBox="0 0 200 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7C9A8"/><stop offset="1" stop-color="#FBEBD8"/></linearGradient></defs><rect width="200" height="112" fill="url(#sk2)"/><circle cx="60" cy="50" r="15" fill="#FFF1DA"/><path d="M0 70 q50 -28 100 -6 t100 -10 v58 h-200z" fill="#9DB98A"/><path d="M0 86 q60 -22 120 -2 t80 -6 v34 h-200z" fill="#6F9A6B"/><path d="M0 100 q70 -12 200 -4 v16 h-200z" fill="#4E7A55"/></svg></figure>
+              <figure style="--r:.75"><svg viewBox="0 0 90 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="90" height="120" fill="#F2D7B8"/><rect x="0" y="22" width="30" height="98" fill="#D98C5F"/><rect x="30" y="10" width="32" height="110" fill="#E9C46A"/><rect x="62" y="30" width="28" height="90" fill="#7FA6B8"/><g fill="#FFF7E8" opacity=".85"><rect x="6" y="34" width="6" height="9"/><rect x="18" y="34" width="6" height="9"/><rect x="6" y="52" width="6" height="9"/><rect x="18" y="52" width="6" height="9"/><rect x="37" y="22" width="7" height="10"/><rect x="49" y="22" width="7" height="10"/><rect x="37" y="42" width="7" height="10"/><rect x="49" y="42" width="7" height="10"/><rect x="68" y="42" width="6" height="9"/><rect x="79" y="42" width="6" height="9"/></g><rect x="12" y="84" width="58" height="24" rx="4" fill="#F2B632"/><rect x="16" y="88" width="10" height="9" fill="#FFF3D1"/><rect x="30" y="88" width="10" height="9" fill="#FFF3D1"/><rect x="44" y="88" width="10" height="9" fill="#FFF3D1"/><rect x="58" y="88" width="8" height="9" fill="#FFF3D1"/><rect y="108" width="90" height="12" fill="#8A7F74"/><path d="M40 84 l6 -10 l6 10" stroke="#2E3A4A" stroke-width="1.5" fill="none"/></svg></figure>
+              <figure style="--r:1.33"><svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sk1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9EC3E6"/><stop offset="1" stop-color="#F6E2C4"/></linearGradient></defs><rect width="160" height="120" fill="url(#sk1)"/><circle cx="116" cy="44" r="13" fill="#FFF4D6"/><rect y="74" width="160" height="46" fill="#4F86B5"/><rect y="74" width="160" height="5" fill="#7FA8CC"/><path d="M38 72 l14 0 l-3 6 l-9 0 z" fill="#2E3A4A"/><path d="M45 52 l0 20 l10 0 z" fill="#FBFBF7"/><path d="M0 96 q40 -6 80 0 t80 0 v24 h-160z" fill="#3E7099" opacity=".6"/></svg></figure>
+            </div>
+            <figure class="pic-one"><div class="frame"><svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="120" fill="#CFE0EC"/><rect x="0" y="0" width="44" height="120" fill="#E8B48A"/><rect x="118" y="0" width="42" height="120" fill="#B9C7A2"/><g fill="#FFF7E8" opacity=".8"><rect x="8" y="14" width="10" height="14"/><rect x="26" y="14" width="10" height="14"/><rect x="8" y="40" width="10" height="14"/><rect x="26" y="40" width="10" height="14"/><rect x="126" y="14" width="10" height="14"/><rect x="144" y="14" width="10" height="14"/><rect x="126" y="40" width="10" height="14"/><rect x="144" y="40" width="10" height="14"/></g><path d="M44 120 L70 70 L90 70 L118 120 z" fill="#B7ADA3"/><rect x="58" y="54" width="44" height="42" rx="6" fill="#F2B632"/><rect x="63" y="60" width="34" height="14" rx="2" fill="#FFF3D1"/><rect x="58" y="82" width="44" height="4" fill="#C9502E"/><path d="M80 54 l-8 -14 m8 14 l8 -14" stroke="#2E3A4A" stroke-width="1.4"/><rect x="62" y="96" width="8" height="5" fill="#2E3A4A"/><rect x="90" y="96" width="8" height="5" fill="#2E3A4A"/></svg></div><span class="handle" aria-hidden="true"></span><figcaption>Tram 28 on the hill, 叮当车</figcaption></figure>
+          </div>
+            <div class="found" aria-hidden="true"><div class="q">gate 14</div><div class="r">Boarding pass.png <span>· in Lisbon, three days</span></div><div style="color:var(--muted);margin-top:4px">Words in the picture: "<mark>Gate 14</mark> · boarding 07:35"</div></div>
+          </div>
+          <div>
+            <h3 class="lead-sub">Beautiful with <em>many pictures.</em></h3>
+            <p class="intro">Drop in screenshots, phone photos and diagrams, and the note stays calm: pictures sit in tidy rows, keep their shape and never make the page jump while they load.</p>
+            <ul class="feature-list">
+              <li><b>Tidy rows, like a photo book</b><span class="tag now">Now</span><p>Pictures on one line share a height and fill the column. Drag a corner to resize; the width is written the way Obsidian reads it.</p></li>
+              <li><b>Captions from your own words</b><span class="tag now">Now</span><p>A picture's description shows quietly beneath it. Camera names like IMG_1234 never do.</p></li>
+              <li><b>Words in pictures, found</b><span class="tag now">Now</span><p>Text in screenshots and scanned pages is read without leaving your computer, so search finds it. On a Mac now, with Linux and Windows to follow. Private pictures stay private.</p></li>
+              <li><b>Calm at night, quick at any size</b><span class="tag now">Now</span><p>Gently dimmed in dark mode, iPhone photos shown as they are, and a note full of large pictures still opens at once.</p></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top: clamp(48px, 7vw, 80px)">
+      <div class="everyday four">
+        <div class="point"><h3>Writing that never waits <span class="tag now">Now</span></h3><p>Every key on screen within a frame, even in long notes. Saving never moves your place, and one Cmd-Z undoes anything Pompom did.</p></div>
+        <div class="point"><h3>English and Chinese, in one sentence <span class="tag now">Now</span></h3><p>Search, links, spelling and topics understand both, even when a note switches language mid-sentence.</p></div>
+        <div class="point"><h3>Tasks that remind you, and come back <span class="tag now">Now</span></h3><p>Write a task with a date in any note. It waits on Today, reminds you on time, and a repeating one is back once you tick it.</p></div>
+        <div class="point"><h3>Find and replace, with patterns <span class="tag coming">Coming</span></h3><p>Match case or whole words, or a pattern with its new words shown before you press. Replace all is one Undo.</p></div>
+      </div>
+      </div>
+      <p class="also">Also: spelling that learns your words, code, maths and diagrams set well, writing without the mouse, emoji, links that name themselves, a trash you can search.</p>
+    </section>
+
+    <section aria-labelledby="trust-h">
+      <div class="narrow" style="text-align:center">
+        <img class="mood" src="/moods/secret.svg" alt="" width="184" height="200" style="margin:0 auto">
+        <p class="kicker">Yours, on your computer</p>
+        <h2 id="trust-h">Nothing leaves without you</h2>
+      </div>
+      <div class="promises">
+        <div class="promise"><h3>Plain files</h3><p>Ordinary Markdown in a folder you choose, with history in git. Open them with anything, forever.</p></div>
+        <div class="promise"><h3>On this computer</h3><p>Pompom runs on your machine and is reached only from it. No account, no cloud copy, no tracking of any kind.</p></div>
+        <div class="promise"><h3>Private stays private</h3><p>Mark a folder or a tag private, and its words are never sent to any model, notification or outside service.</p></div>
+      </div>
+    </section>
+
+    <div class="ending" id="soon">
+      <img src="/moods/celebrating.svg" alt="Pompom the hamster, celebrating." width="184" height="200">
+      <h2>Preview</h2>
+      <p>Try <a href="/preview/">the preview</a> on your <svg class="os" aria-hidden="true"><use href="#os-apple"/></svg> Mac, <svg class="os" aria-hidden="true"><use href="#os-linux"/></svg> Linux or <svg class="os" aria-hidden="true"><use href="#os-windows"/></svg> Windows computer now, free and open source.</p>
+      <p class="moving-in">Coming from Obsidian or Notion? Pompom imports your notes and leaves the originals as they are.</p>
+    </div>
+  </div>
+</main>
+
+<div class="wrap">
+  <footer>
+    <p class="dedication">Dedicated to Pompom, our beloved hamster, who brought us two and a half wonderful years of joy, love, and memories that will stay with us forever.</p>
+    <hr class="footer-rule">
+    <div class="marks foot-marks" role="group" aria-label="Pompom elsewhere"><a class="mark" href="https://x.com/withpompom_com" rel="me noopener" aria-label="Pompom on X" target="_blank"><svg aria-hidden="true"><use href="#s-x"/></svg></a><a class="mark" href="https://discord.gg/GYVYFKv8v" rel="noopener" aria-label="Pompom on Discord" target="_blank"><svg aria-hidden="true"><use href="#s-dc"/></svg></a><span class="mark later" role="img" tabindex="0" aria-label="Pompom on GitHub, coming this Christmas" data-tip="Coming this Christmas"><svg aria-hidden="true"><use href="#s-gh"/></svg></span></div>
+    <span class="footer-name">Pompom™. Memory, learning, and experience, in one notebook.</span>
+    <span class="footer-maker">© 2026 <a href="https://www.robonaissance.com/" target="_blank" rel="noopener">Robonaissance</a>, the makers of Pompom.</span>
+    <a class="footer-logos" href="/mascot/#logos">Pompom logos</a>
+  </footer>
+</div>
+
+<script src="/nav.js?v=hop" defer></script>
+<script src="/command-bar.js?v=7" defer></script>
+</body>
+</html>

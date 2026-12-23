@@ -1,0 +1,9 @@
+def handle_info({:reading, station, value}, state) do
+  updated = Map.update(state.readings, station, [value], &[value | &1])
+  {:noreply, %{state | readings: updated}}
+end
+
+def handle_info(:flush, state) do
+  :ok = Archive.write(state.readings)
+  {:noreply, %{state | readings: %{}}}
+end

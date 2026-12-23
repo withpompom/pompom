@@ -1,0 +1,1738 @@
+[
+ {
+  "id": "B031",
+  "labels": [
+   "Films/Ozu notes.md"
+  ],
+  "why": "Tokyo film"
+ },
+ {
+  "id": "B086",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "A034",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "C044",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "A097",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "A016",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "C031",
+  "labels": [
+   "Health/Jet lag after Chengdu.md"
+  ],
+  "why": "jet lag"
+ },
+ {
+  "id": "B025",
+  "labels": [
+   "Music/Metronome settings.md"
+  ],
+  "why": "metronome"
+ },
+ {
+  "id": "C052",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "C030",
+  "labels": [
+   "Chinese/Stroke order rules.md"
+  ],
+  "why": "stroke order"
+ },
+ {
+  "id": "C002",
+  "labels": [
+   "Home/Chilli seedlings.md"
+  ],
+  "why": "seedlings"
+ },
+ {
+  "id": "C054",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "C039",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "C050",
+  "labels": [
+   "People/成都老同学.md"
+  ],
+  "why": "old classmate"
+ },
+ {
+  "id": "A096",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "C021",
+  "labels": [
+   "Chinese/静夜思.md"
+  ],
+  "why": "poem writing"
+ },
+ {
+  "id": "C015",
+  "labels": [
+   "Home/洗衣机异响.md"
+  ],
+  "why": "washer noise"
+ },
+ {
+  "id": "B095",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "C081",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "A049",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "C001",
+  "labels": [
+   "Home/Boiler pressure.md"
+  ],
+  "why": "gauge"
+ },
+ {
+  "id": "B022",
+  "labels": [
+   "Tea/养壶.md"
+  ],
+  "why": "pot seasoning"
+ },
+ {
+  "id": "A084",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "C035",
+  "labels": [
+   "Home/Winter heating costs.md"
+  ],
+  "why": "energy bills"
+ },
+ {
+  "id": "C053",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "B047",
+  "labels": [
+   "Health/Sleep hygiene rules.md"
+  ],
+  "why": "sleep noise"
+ },
+ {
+  "id": "C064",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "A032",
+  "labels": [
+   "Code/rsync flags.md"
+  ],
+  "why": "rsync"
+ },
+ {
+  "id": "A066",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "A082",
+  "labels": [
+   "Code/实验记录 workflow.md"
+  ],
+  "why": "experiment summaries"
+ },
+ {
+  "id": "A099",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "B073",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "C068",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "B021",
+  "labels": [
+   "Tea/Water for tea.md"
+  ],
+  "why": "water"
+ },
+ {
+  "id": "C093",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "A035",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "B090",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "B064",
+  "labels": [
+   "Tea/成都茶馆.md"
+  ],
+  "why": "teahouse"
+ },
+ {
+  "id": "A004",
+  "labels": [
+   "Maths/Cholesky and sampling.md"
+  ],
+  "why": "Cholesky"
+ },
+ {
+  "id": "A074",
+  "labels": [
+   "Research/World models/Action repeat.md"
+  ],
+  "why": "action repeat"
+ },
+ {
+  "id": "B014",
+  "labels": [
+   "Music/Tuning.md"
+  ],
+  "why": "harmonic tuning"
+ },
+ {
+  "id": "B079",
+  "labels": [
+   "Home/Landlord emails.md"
+  ],
+  "why": "landlord appliance"
+ },
+ {
+  "id": "C100",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "B006",
+  "labels": [
+   "Cooking/Knife sharpening.md"
+  ],
+  "why": "sharpening"
+ },
+ {
+  "id": "C083",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "B050",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "A024",
+  "labels": [
+   "Projects/Gripper/抓鸡蛋测试.md"
+  ],
+  "why": "egg test"
+ },
+ {
+  "id": "B100",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "C036",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "B016",
+  "labels": [
+   "Go/Ladder reading.md"
+  ],
+  "why": "ladder"
+ },
+ {
+  "id": "C077",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "B027",
+  "labels": [
+   "Cycling/Chain wear.md"
+  ],
+  "why": "chain 0.75"
+ },
+ {
+  "id": "C037",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "B032",
+  "labels": [
+   "Films/Arrival.md"
+  ],
+  "why": "Arrival"
+ },
+ {
+  "id": "C082",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "A029",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "B087",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "A068",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "B058",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "A071",
+  "labels": [
+   "Code/git bisect.md"
+  ],
+  "why": "bisect"
+ },
+ {
+  "id": "C051",
+  "labels": [
+   "Cooking/回锅肉.md"
+  ],
+  "why": "twice cooked pork"
+ },
+ {
+  "id": "B093",
+  "labels": [
+   "Home/Repair request 回复.md",
+   "Home/Leaking kitchen tap.md"
+  ],
+  "why": "plumber"
+ },
+ {
+  "id": "C003",
+  "labels": [
+   "Home/Sofa decision.md"
+  ],
+  "why": "settee"
+ },
+ {
+  "id": "A041",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "B046",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "A015",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "A076",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "B018",
+  "labels": [
+   "Running/Fuelling.md"
+  ],
+  "why": "fuelling"
+ },
+ {
+  "id": "A005",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "A053",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "B082",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "B029",
+  "labels": [
+   "Health/Vitamin D.md"
+  ],
+  "why": "vit D"
+ },
+ {
+  "id": "A037",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "C089",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "C009",
+  "labels": [
+   "Money/Council tax.md"
+  ],
+  "why": "instalments"
+ },
+ {
+  "id": "C075",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "A085",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "C017",
+  "labels": [
+   "Home/花椒盆栽.md"
+  ],
+  "why": "sichuan pepper plant"
+ },
+ {
+  "id": "C016",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "B037",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "C095",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "A039",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "C097",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "B063",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "B075",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "B019",
+  "labels": [
+   "Cooking/跟妈妈视频学做菜.md"
+  ],
+  "why": "mum rice"
+ },
+ {
+  "id": "A086",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "B012",
+  "labels": [
+   "Films/Friday film night rules.md"
+  ],
+  "why": "house rule"
+ },
+ {
+  "id": "A044",
+  "labels": [
+   "Projects/Gripper/液态金属 strain sensor.md"
+  ],
+  "why": "soft finger sensing"
+ },
+ {
+  "id": "B088",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "B096",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "A006",
+  "labels": [
+   "Code/jq recipes.md"
+  ],
+  "why": "jq filter"
+ },
+ {
+  "id": "A003",
+  "labels": [
+   "Ideas/Film scan archive.md"
+  ],
+  "why": "naming scheme"
+ },
+ {
+  "id": "A064",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "B067",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "B071",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "B065",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "A026",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "A014",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "C060",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "B020",
+  "labels": [
+   "Cooking/Mapo tofu.md",
+   "Cooking/Pixian doubanjiang.md"
+  ],
+  "why": "fry doubanjiang"
+ },
+ {
+  "id": "B034",
+  "labels": [
+   "Cycling/Bike service schedule.md"
+  ],
+  "why": "brake pads"
+ },
+ {
+  "id": "C007",
+  "labels": [
+   "Home/Monstera repotting.md"
+  ],
+  "why": "repot"
+ },
+ {
+  "id": "B076",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "A033",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "C011",
+  "labels": [
+   "Money/New bike decision.md",
+   "Cycling/Bike service schedule.md"
+  ],
+  "why": "old bike"
+ },
+ {
+  "id": "A065",
+  "labels": [
+   "Projects/Gripper/Delamination.md"
+  ],
+  "why": "fabric peeling"
+ },
+ {
+  "id": "B051",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "A025",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "C041",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "C048",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "C006",
+  "labels": [
+   "Home/Leaking kitchen tap.md"
+  ],
+  "why": "tap"
+ },
+ {
+  "id": "B059",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "A002",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "B098",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "B060",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "C049",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "C071",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "A027",
+  "labels": [
+   "Projects/Gripper/气泵选型.md"
+  ],
+  "why": "pump"
+ },
+ {
+  "id": "A012",
+  "labels": [
+   "Projects/Gripper/传感器标定.md"
+  ],
+  "why": "calibration"
+ },
+ {
+  "id": "B074",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "C088",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "A020",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "A094",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "C066",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "A055",
+  "labels": [
+   "Papers/Pneunets.md"
+  ],
+  "why": "pneunets"
+ },
+ {
+  "id": "C090",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "B015",
+  "labels": [
+   "Music/Guitar goals this year.md"
+  ],
+  "why": "calluses"
+ },
+ {
+  "id": "A007",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "A077",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "B056",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "C057",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "C070",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "C047",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "C014",
+  "labels": [
+   "Travel/Isle of Skye.md"
+  ],
+  "why": "Skye trip"
+ },
+ {
+  "id": "A011",
+  "labels": [
+   "Maths/Jensen inequality.md"
+  ],
+  "why": "log concave"
+ },
+ {
+  "id": "B035",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "A063",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "B030",
+  "labels": [
+   "Health/Magnesium trial.md"
+  ],
+  "why": "magnesium"
+ },
+ {
+  "id": "C059",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "A067",
+  "labels": [
+   "Projects/Gripper/Cure time vs temperature.md"
+  ],
+  "why": "cure temp"
+ },
+ {
+  "id": "A087",
+  "labels": [
+   "Projects/Gripper/硅胶气味和通风.md"
+  ],
+  "why": "fumes"
+ },
+ {
+  "id": "C062",
+  "labels": [
+   "Cooking/番茄炒蛋.md"
+  ],
+  "why": "tomato egg"
+ },
+ {
+  "id": "C022",
+  "labels": [
+   "Chinese/守株待兔.md"
+  ],
+  "why": "idiom"
+ },
+ {
+  "id": "B023",
+  "labels": [
+   "Go/每日死活题.md"
+  ],
+  "why": "daily tsumego"
+ },
+ {
+  "id": "C087",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "B002",
+  "labels": [
+   "Running/Cadence.md"
+  ],
+  "why": "cadence"
+ },
+ {
+  "id": "A047",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "A050",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "C080",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "C079",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "B004",
+  "labels": [
+   "Tea/Gaiwan vs pot.md"
+  ],
+  "why": "gaiwan"
+ },
+ {
+  "id": "B061",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "C005",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "C055",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "B001",
+  "labels": [
+   "Running/Taper.md"
+  ],
+  "why": "taper week"
+ },
+ {
+  "id": "A095",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "A030",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "A046",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "C025",
+  "labels": [
+   "Tea/Tea budget.md",
+   "Tea/买茶 again.md"
+  ],
+  "why": "buying rule"
+ },
+ {
+  "id": "A038",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "B033",
+  "labels": [
+   "Photography/ND filter.md"
+  ],
+  "why": "ND"
+ },
+ {
+  "id": "B008",
+  "labels": [
+   "Cooking/Starter feeding log.md"
+  ],
+  "why": "starter"
+ },
+ {
+  "id": "A023",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "C085",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "C027",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "B085",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "A031",
+  "labels": [
+   "Projects/Gripper/浇注失败记录.md"
+  ],
+  "why": "demould"
+ },
+ {
+  "id": "B048",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "B053",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "B028",
+  "labels": [
+   "Cycling/Tyre pressure.md"
+  ],
+  "why": "psi"
+ },
+ {
+  "id": "A059",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "A080",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "B055",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "B003",
+  "labels": [
+   "Cooking/Chili oil.md"
+  ],
+  "why": "red oil"
+ },
+ {
+  "id": "A069",
+  "labels": [
+   "Code/loss is NaN.md"
+  ],
+  "why": "bf16 NaN"
+ },
+ {
+  "id": "C098",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "C063",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "C043",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "B089",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "B084",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "C045",
+  "labels": [
+   "Cooking/Leftover rice rules.md"
+  ],
+  "why": "congee"
+ },
+ {
+  "id": "A073",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "C058",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "A042",
+  "labels": [
+   "Work/Lab/Fire drill.md"
+  ],
+  "why": "fire drill"
+ },
+ {
+  "id": "C033",
+  "labels": [
+   "Travel/Fushimi Inari at dawn.md"
+  ],
+  "why": "Fushimi"
+ },
+ {
+  "id": "B083",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "C073",
+  "labels": [
+   "Cycling/Winter commute kit.md"
+  ],
+  "why": "cold cycling"
+ },
+ {
+  "id": "B070",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "B013",
+  "labels": [
+   "Music/String change.md"
+  ],
+  "why": "strings"
+ },
+ {
+  "id": "B011",
+  "labels": [
+   "Photography/Lost the X100V lens cap.md"
+  ],
+  "why": "lens cap"
+ },
+ {
+  "id": "C012",
+  "labels": [
+   "Work/Lab/Wei project check-in.md"
+  ],
+  "why": "Wei"
+ },
+ {
+  "id": "B092",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "C092",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "A083",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "C067",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "A072",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "B054",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "A091",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "A045",
+  "labels": [
+   "Research/Robot learning/EMA weights.md"
+  ],
+  "why": "EMA"
+ },
+ {
+  "id": "C042",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "B068",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "A036",
+  "labels": [
+   "Maths/Wasserstein vs KL.md"
+  ],
+  "why": "support KL OT"
+ },
+ {
+  "id": "A092",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "B041",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "C034",
+  "labels": [
+   "Private/ILR countdown.md"
+  ],
+  "why": "days abroad"
+ },
+ {
+  "id": "A013",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "B024",
+  "labels": [
+   "Health/Foam rolling.md"
+  ],
+  "why": "foam roller"
+ },
+ {
+  "id": "A060",
+  "labels": [
+   "Books/audiobooks for long runs.md"
+  ],
+  "why": "audiobooks running"
+ },
+ {
+  "id": "B078",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "C018",
+  "labels": [
+   "Money/寄钱给爸妈.md"
+  ],
+  "why": "remittance"
+ },
+ {
+  "id": "A054",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "C026",
+  "labels": [
+   "Money/Emergency fund.md"
+  ],
+  "why": "rainy day fund"
+ },
+ {
+  "id": "A079",
+  "labels": [
+   "Books/Piranesi.md"
+  ],
+  "why": "novel"
+ },
+ {
+  "id": "A093",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "B066",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "B069",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "A062",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "A001",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "B036",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "A043",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "A052",
+  "labels": [
+   "Papers/颗粒阻塞抓手.md"
+  ],
+  "why": "jamming"
+ },
+ {
+  "id": "B052",
+  "labels": [
+   "Photography/Scanner workflow.md"
+  ],
+  "why": "scanner"
+ },
+ {
+  "id": "C029",
+  "labels": [
+   "Chinese/Tone pair drills.md",
+   "Chinese/Sam 的 tone 练习.md"
+  ],
+  "why": "tone pairs"
+ },
+ {
+  "id": "A089",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "C038",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "C076",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "C013",
+  "labels": [
+   "Work/Lab/Supervising Tom.md"
+  ],
+  "why": "Tom"
+ },
+ {
+  "id": "C040",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "B039",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "C065",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "A028",
+  "labels": [
+   "Research/World models/Representation collapse.md"
+  ],
+  "why": "KL balancing"
+ },
+ {
+  "id": "A048",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "B081",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "C074",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "B007",
+  "labels": [
+   "Running/Shoe rotation mileage.md"
+  ],
+  "why": "shoe km"
+ },
+ {
+  "id": "A070",
+  "labels": [
+   "Running/Shoes.md"
+  ],
+  "why": "trainers"
+ },
+ {
+  "id": "B009",
+  "labels": [
+   "Tea/Sheng puer storage.md"
+  ],
+  "why": "storage humidity"
+ },
+ {
+  "id": "B026",
+  "labels": [
+   "Music/Capo notes.md"
+  ],
+  "why": "capo fret 2"
+ },
+ {
+  "id": "B042",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "C084",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "A058",
+  "labels": [
+   "Research/Robot learning/Teleop data collection setup.md"
+  ],
+  "why": "spacemouse"
+ },
+ {
+  "id": "B040",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "A098",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "B044",
+  "labels": [
+   "Running/Heart rate zones.md"
+  ],
+  "why": "strap"
+ },
+ {
+  "id": "B077",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "A088",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "B049",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "C010",
+  "labels": [
+   "Running/Hackney Half.md"
+  ],
+  "why": "race costs"
+ },
+ {
+  "id": "A075",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "B005",
+  "labels": [
+   "Photography/HP5 pushed to 1600.md"
+  ],
+  "why": "dev times"
+ },
+ {
+  "id": "B045",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "B017",
+  "labels": [
+   "Go/打劫.md"
+  ],
+  "why": "ko threats"
+ },
+ {
+  "id": "A051",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "B043",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "C024",
+  "labels": [
+   "Money/Guitar 吉他 budget.md"
+  ],
+  "why": "lessons cost"
+ },
+ {
+  "id": "A081",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "C004",
+  "labels": [
+   "Home/Upstairs neighbours.md"
+  ],
+  "why": "noise"
+ },
+ {
+  "id": "A078",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "A100",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "C078",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "C072",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "C099",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "A010",
+  "labels": [
+   "Projects/Gripper/Silicone casting recipe.md",
+   "Projects/Gripper/浇注失败记录.md"
+  ],
+  "why": "bubbles"
+ },
+ {
+  "id": "B097",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "C023",
+  "labels": [
+   "Private/失眠记录.md",
+   "Health/半夜醒来的处理办法.md"
+  ],
+  "why": "4am waking"
+ },
+ {
+  "id": "C019",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "C032",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "C096",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "B094",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "A008",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "A040",
+  "labels": [
+   "Code/实验记录 workflow.md"
+  ],
+  "why": "experiment logs"
+ },
+ {
+  "id": "C020",
+  "labels": [
+   "People/外婆.md"
+  ],
+  "why": "grandma"
+ },
+ {
+  "id": "A019",
+  "labels": [
+   "Papers/Segment Anything.md"
+  ],
+  "why": "SAM masks"
+ },
+ {
+  "id": "C046",
+  "labels": [
+   "Cooking/Mapo tofu.md"
+  ],
+  "why": "mapo"
+ },
+ {
+  "id": "A057",
+  "labels": [
+   "Maths/Matrix exponential.md",
+   "Maths/Lie groups for rotations.md"
+  ],
+  "why": "Rodrigues"
+ },
+ {
+  "id": "B038",
+  "labels": [
+   "Chinese/Teaching Sam tones.md"
+  ],
+  "why": "tones"
+ },
+ {
+  "id": "B072",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "A018",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "C008",
+  "labels": [
+   "Money/ISA.md",
+   "Money/Index fund reasoning.md"
+  ],
+  "why": "ISA index"
+ },
+ {
+  "id": "C028",
+  "labels": [
+   "Chinese/Tone sandhi 不 and 一.md"
+  ],
+  "why": "sandhi"
+ },
+ {
+  "id": "C061",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "B091",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "A021",
+  "labels": [
+   "Papers/AdamW.md"
+  ],
+  "why": "weight decay"
+ },
+ {
+  "id": "A009",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "B010",
+  "labels": [
+   "Photography/Scanner workflow.md"
+  ],
+  "why": "scanning"
+ },
+ {
+  "id": "A017",
+  "labels": [
+   "Work/Lab/Plagiarism case.md"
+  ],
+  "why": "case"
+ },
+ {
+  "id": "C086",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "A056",
+  "labels": [
+   "Code/slurm preemption.md"
+  ],
+  "why": "preemption signal"
+ },
+ {
+  "id": "A061",
+  "labels": [
+   "Papers/Chinchilla.md"
+  ],
+  "why": "scaling"
+ },
+ {
+  "id": "C091",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "A022",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "C069",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "C056",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "B057",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "B099",
+  "labels": [
+   "Health/半夜醒来的处理办法.md",
+   "Private/失眠记录.md"
+  ],
+  "why": "3am waking"
+ },
+ {
+  "id": "C094",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "B062",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "A090",
+  "labels": [],
+  "why": "diary"
+ },
+ {
+  "id": "B080",
+  "labels": [],
+  "why": "diary"
+ }
+]

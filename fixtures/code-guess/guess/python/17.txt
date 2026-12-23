@@ -1,0 +1,10 @@
+queue = [(0.0, start_node)]
+while queue:
+    distance, node = heapq.heappop(queue)
+    if distance > best[node]:
+        continue
+    for neighbour, cost in edges[node]:
+        candidate = distance + cost
+        if candidate < best[neighbour]:
+            best[neighbour] = candidate
+            heapq.heappush(queue, (candidate, neighbour))

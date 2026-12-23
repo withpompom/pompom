@@ -1,0 +1,10 @@
+alerts:
+  - name: queue backlog
+    condition:
+      metric: pending_jobs
+      greater_than: 500
+      for: 10m
+    annotations:
+      summary: >-
+        The export queue has stayed above its normal
+        working range for ten minutes.

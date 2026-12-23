@@ -1,0 +1,10 @@
+function assertNever(value: never): never {
+  throw new Error(`Unhandled state: ${String(value)}`);
+}
+function stateLabel(state: 'idle' | 'busy'): string {
+  switch (state) {
+    case 'idle': return 'Ready';
+    case 'busy': return 'Working';
+    default: return assertNever(state);
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "type": "Feature",
+  "geometry": {"type": "Point", "coordinates": [-6.25, 53.34]},
+  "properties": {"label": "river gauge", "heightMetres": 4.2}
+}

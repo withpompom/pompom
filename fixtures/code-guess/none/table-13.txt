@@ -1,0 +1,4 @@
+Currency    Receipts     Payments     Net
+EUR         1842.50      1294.20      548.30
+GBP         621.00       318.75       302.25
+USD         412.80       207.40       205.40

@@ -1,0 +1,6 @@
+// 只计算已经入账的交易
+BigDecimal total = entries.stream()
+    .filter(Entry::isPosted)
+    .map(Entry::amount)
+    .reduce(BigDecimal.ZERO, BigDecimal::add);
+System.out.println("已入账金额：" + total);

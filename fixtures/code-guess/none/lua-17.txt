@@ -1,0 +1,5 @@
+local options = { volume = 0.7, muted = false, channel = "ambient" }
+for key, value in pairs(overrides) do
+    if options[key] ~= nil then options[key] = value end
+end
+return options

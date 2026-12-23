@@ -1,0 +1,5 @@
+case "${1:-help}" in
+  archive) tar -czf snapshots.tgz snapshots/ ;;
+  inspect) tar -tzf snapshots.tgz | head -20 ;;
+  *) printf 'usage: %s archive|inspect\n' "$0" >&2; exit 2 ;;
+esac

@@ -1,0 +1,6 @@
+by_station <- split(readings$voltage, readings$station)
+summary_rows <- lapply(by_station, function(values) {
+  c(median = median(values, na.rm = TRUE), spread = IQR(values, na.rm = TRUE))
+})
+result <- do.call(rbind, summary_rows)
+write.csv(result, "station-summary.csv", row.names = TRUE)

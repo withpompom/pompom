@@ -1,0 +1,6 @@
+scanner := bufio.NewScanner(input)
+for scanner.Scan() {
+    fields := strings.SplitN(scanner.Text(), "=", 2)
+    if len(fields) == 2 { settings[fields[0]] = fields[1] }
+}
+if err := scanner.Err(); err != nil { return err }

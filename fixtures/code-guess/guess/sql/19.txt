@@ -1,0 +1,3 @@
+INSERT INTO reminder_templates (code, title, body)
+VALUES ('return-tool', '归还设备', '请在周五之前把仪器送回实验室'),
+       ('check-battery', '检查电池', '出发前确认备用电池已经充满');

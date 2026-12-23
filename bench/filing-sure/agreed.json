@@ -1,0 +1,5136 @@
+[
+  {
+    "id": "S0518",
+    "labels": ["Projects/Gripper/硅胶气味和通风.md"]
+  },
+  {
+    "id": "S1460",
+    "labels": []
+  },
+  {
+    "id": "S0276",
+    "labels": ["Projects/Gripper/Slip detection idea.md"]
+  },
+  {
+    "id": "S0801",
+    "labels": ["Music/和弦转换 drill.md"]
+  },
+  {
+    "id": "S1234",
+    "labels": ["Chinese/半马 idioms.md"]
+  },
+  {
+    "id": "S0159",
+    "labels": ["Cooking/Cumin lamb.md"]
+  },
+  {
+    "id": "S0045",
+    "labels": ["Chinese/守株待兔.md"]
+  },
+  {
+    "id": "S0332",
+    "labels": ["Research/World models/Action repeat.md"]
+  },
+  {
+    "id": "S0400",
+    "labels": ["Running/Fuelling.md"]
+  },
+  {
+    "id": "S1362",
+    "labels": ["Films/Sam 的中文电影入门.md", "People/Sam gift ideas.md"]
+  },
+  {
+    "id": "S0839",
+    "labels": ["Go/棋经十三篇摘抄.md"]
+  },
+  {
+    "id": "S0857",
+    "labels": ["Code/slurm 报错合集.md"]
+  },
+  {
+    "id": "S0683",
+    "labels": ["Travel/旅途读的诗.md"]
+  },
+  {
+    "id": "S0251",
+    "labels": ["Projects/Gripper/浇注失败记录.md"]
+  },
+  {
+    "id": "S0621",
+    "labels": ["Research/World models/周末补实验.md"]
+  },
+  {
+    "id": "S0937",
+    "labels": ["Cooking/糖醋排骨.md"]
+  },
+  {
+    "id": "S0127",
+    "labels": ["Cooking/Chili oil.md"]
+  },
+  {
+    "id": "S0183",
+    "labels": ["Ideas/Tea timer.md"]
+  },
+  {
+    "id": "S0948",
+    "labels": ["Projects/Gripper/Grip force measurement rig.md"]
+  },
+  {
+    "id": "S1463",
+    "labels": ["Home/绿萝黄叶.md"]
+  },
+  {
+    "id": "S1051",
+    "labels": ["Home/Landlord emails.md", "Home/Repair request 回复.md"]
+  },
+  {
+    "id": "S0051",
+    "labels": ["Chinese/Poems to memorise before Chengdu.md"]
+  },
+  {
+    "id": "S0185",
+    "labels": ["Ideas/Failure log.md"]
+  },
+  {
+    "id": "S1069",
+    "labels": ["Papers/Offline RL tutorial.md"]
+  },
+  {
+    "id": "S1249",
+    "labels": ["Films/Festival plans.md"]
+  },
+  {
+    "id": "S1493",
+    "labels": ["Ideas/Half marathon as research metaphor.md"]
+  },
+  {
+    "id": "S0786",
+    "labels": ["Projects/Gripper/液态金属 strain sensor.md"]
+  },
+  {
+    "id": "S0712",
+    "labels": []
+  },
+  {
+    "id": "S1255",
+    "labels": ["Code/实验记录 workflow.md"]
+  },
+  {
+    "id": "S1302",
+    "labels": ["Code/rosbag2 to parquet.md"]
+  },
+  {
+    "id": "S1028",
+    "labels": ["Music/Sam asked me to play.md"]
+  },
+  {
+    "id": "S1407",
+    "labels": ["Travel/Places to go back to.md"]
+  },
+  {
+    "id": "S0207",
+    "labels": ["Maths/Bayes rule cheat sheet.md"]
+  },
+  {
+    "id": "S0347",
+    "labels": ["Projects/Gripper/Bellows vs fin ray.md"]
+  },
+  {
+    "id": "S0318",
+    "labels": ["People/妈妈生日.md"]
+  },
+  {
+    "id": "S0120",
+    "labels": ["Maths/Jacobians.md"]
+  },
+  {
+    "id": "S0212",
+    "labels": ["Books/Foyles 逛书店.md"]
+  },
+  {
+    "id": "S0002",
+    "labels": ["Books/Library vs buying.md"]
+  },
+  {
+    "id": "S0163",
+    "labels": ["Cooking/Rice cooker ratio.md"]
+  },
+  {
+    "id": "S0716",
+    "labels": ["Work/Lab/报销流程.md"]
+  },
+  {
+    "id": "S1138",
+    "labels": ["Photography/X100V settings cheat sheet.md"]
+  },
+  {
+    "id": "S0177",
+    "labels": ["Go/Sam learning the rules.md"]
+  },
+  {
+    "id": "S0203",
+    "labels": ["Travel/Packing system.md"]
+  },
+  {
+    "id": "S0176",
+    "labels": ["Go/Tsumego routine.md"]
+  },
+  {
+    "id": "S1328",
+    "labels": ["Cycling/骑车 thinking time.md"]
+  },
+  {
+    "id": "S0532",
+    "labels": ["Chinese/李白和杜甫的区别.md"]
+  },
+  {
+    "id": "S0560",
+    "labels": ["Projects/Gripper/Test log 2 April.md"]
+  },
+  {
+    "id": "S0685",
+    "labels": ["Books/红楼梦 读到第几回.md"]
+  },
+  {
+    "id": "S0460",
+    "labels": ["Work/Lab/SLURM basics.md"]
+  },
+  {
+    "id": "S0208",
+    "labels": ["Maths/Reparameterisation trick.md"]
+  },
+  {
+    "id": "S1149",
+    "labels": ["Papers/批归一化 为什么有用.md"]
+  },
+  {
+    "id": "S0562",
+    "labels": ["Books/The Master of Go.md"]
+  },
+  {
+    "id": "S0656",
+    "labels": ["Home/花椒盆栽.md"]
+  },
+  {
+    "id": "S0343",
+    "labels": ["Research/Robot learning/动作分块的直觉.md"]
+  },
+  {
+    "id": "S0871",
+    "labels": ["Tea/武夷山第一天.md"]
+  },
+  {
+    "id": "S1334",
+    "labels": ["Papers/BYOL 不用负样本.md"]
+  },
+  {
+    "id": "S0693",
+    "labels": ["Books/许渊冲的翻译.md"]
+  },
+  {
+    "id": "S1353",
+    "labels": ["Projects/Gripper/Sensor 接线.md"]
+  },
+  {
+    "id": "S0154",
+    "labels": ["Books/The Remains of the Day.md"]
+  },
+  {
+    "id": "S0308",
+    "labels": ["Research/Robot learning/Camera placement.md"]
+  },
+  {
+    "id": "S0986",
+    "labels": ["Books/唐诗三百首 抄写.md"]
+  },
+  {
+    "id": "S0645",
+    "labels": ["Photography/雾天的伦敦.md"]
+  },
+  {
+    "id": "S1036",
+    "labels": ["Papers/Offline RL tutorial.md"]
+  },
+  {
+    "id": "S0889",
+    "labels": ["Research/Robot learning/遥操作数据太脏.md"]
+  },
+  {
+    "id": "S0526",
+    "labels": ["Cycling/链条换了.md"]
+  },
+  {
+    "id": "S1431",
+    "labels": ["Films/霸王别姬.md"]
+  },
+  {
+    "id": "S0768",
+    "labels": ["Chinese/Sunday call vocabulary.md"]
+  },
+  {
+    "id": "S0701",
+    "labels": []
+  },
+  {
+    "id": "S1382",
+    "labels": ["Work/Meetings/2026-10-05 Lab meeting 小结.md"]
+  },
+  {
+    "id": "S0463",
+    "labels": ["Research/World models/评测指标.md"]
+  },
+  {
+    "id": "S0661",
+    "labels": ["Cooking/蛋炒饭.md"]
+  },
+  {
+    "id": "S1392",
+    "labels": ["Books/Ted Chiang 与 world models.md"]
+  },
+  {
+    "id": "S1448",
+    "labels": ["Chinese/静夜思.md"]
+  },
+  {
+    "id": "S0501",
+    "labels": ["Chinese/鹿柴.md"]
+  },
+  {
+    "id": "S1038",
+    "labels": []
+  },
+  {
+    "id": "S0650",
+    "labels": ["People/爸爸的膝盖.md"]
+  },
+  {
+    "id": "S0752",
+    "labels": []
+  },
+  {
+    "id": "S0199",
+    "labels": ["Tea/Gaiwan vs pot.md"]
+  },
+  {
+    "id": "S0537",
+    "labels": ["Travel/苏格兰的雨.md"]
+  },
+  {
+    "id": "S0086",
+    "labels": ["People/Jess.md"]
+  },
+  {
+    "id": "S0147",
+    "labels": ["Running/Hackney Half.md"]
+  },
+  {
+    "id": "S0533",
+    "labels": ["Tea/茶叶清单.md"]
+  },
+  {
+    "id": "S1116",
+    "labels": ["Books/乡土中国.md"]
+  },
+  {
+    "id": "S1125",
+    "labels": []
+  },
+  {
+    "id": "S0703",
+    "labels": []
+  },
+  {
+    "id": "S0694",
+    "labels": ["Chinese/画蛇添足.md"]
+  },
+  {
+    "id": "S1270",
+    "labels": ["Music/Pentatonic box 1.md"]
+  },
+  {
+    "id": "S1089",
+    "labels": ["Running/Regent's Canal towpath.md"]
+  },
+  {
+    "id": "S0492",
+    "labels": ["Work/Lab/SLURM basics.md"]
+  },
+  {
+    "id": "S0619",
+    "labels": ["Projects/Gripper/本周进度.md"]
+  },
+  {
+    "id": "S0269",
+    "labels": ["Research/World models/Checkpoint selection.md"]
+  },
+  {
+    "id": "S1401",
+    "labels": ["Cycling/Ride log analysis.md"]
+  },
+  {
+    "id": "S1032",
+    "labels": ["Go/打劫.md"]
+  },
+  {
+    "id": "S1243",
+    "labels": ["Running/Bad run 心情不好.md"]
+  },
+  {
+    "id": "S1059",
+    "labels": ["Running/Race week 睡不着.md"]
+  },
+  {
+    "id": "S0599",
+    "labels": ["Tea/福鼎白茶.md"]
+  },
+  {
+    "id": "S0201",
+    "labels": ["Tea/Sheng puer storage.md"]
+  },
+  {
+    "id": "S0444",
+    "labels": ["Projects/Gripper/Hysteresis in finger bend.md"]
+  },
+  {
+    "id": "S0437",
+    "labels": ["Ideas/Gripper failure taxonomy.md"]
+  },
+  {
+    "id": "S1033",
+    "labels": ["Cycling/和 Sam 骑车 Epping.md"]
+  },
+  {
+    "id": "S1349",
+    "labels": ["Maths/Positive definite matrices.md"]
+  },
+  {
+    "id": "S0613",
+    "labels": ["Photography/雾天的伦敦.md"]
+  },
+  {
+    "id": "S1176",
+    "labels": ["Music/Recording myself.md"]
+  },
+  {
+    "id": "S0611",
+    "labels": ["Cooking/红糖糍粑.md"]
+  },
+  {
+    "id": "S0187",
+    "labels": ["Music/Chord changes per minute.md"]
+  },
+  {
+    "id": "S0495",
+    "labels": ["Work/Lab/Supervising Tom.md"]
+  },
+  {
+    "id": "S1358",
+    "labels": ["Research/Robot learning/Teleop data collection setup.md"]
+  },
+  {
+    "id": "S1289",
+    "labels": []
+  },
+  {
+    "id": "S0545",
+    "labels": ["Tea/Brewing parameters.md"]
+  },
+  {
+    "id": "S0119",
+    "labels": ["Maths/ELBO.md"]
+  },
+  {
+    "id": "S0336",
+    "labels": []
+  },
+  {
+    "id": "S0829",
+    "labels": ["Projects/Gripper/Mould print settings.md"]
+  },
+  {
+    "id": "S0145",
+    "labels": ["Cycling/Brighton ride debrief.md"]
+  },
+  {
+    "id": "S0523",
+    "labels": ["Chinese/钢笔和毛笔.md"]
+  },
+  {
+    "id": "S1103",
+    "labels": []
+  },
+  {
+    "id": "S1291",
+    "labels": ["Cooking/Mum 的比例 vs mine.md"]
+  },
+  {
+    "id": "S0202",
+    "labels": ["Tea/Wei's Taiwanese oolong.md"]
+  },
+  {
+    "id": "S1310",
+    "labels": ["Code/汉字练习表 script.md"]
+  },
+  {
+    "id": "S1210",
+    "labels": ["Books/Photography books.md"]
+  },
+  {
+    "id": "S1279",
+    "labels": ["Cooking/水煮鱼.md"]
+  },
+  {
+    "id": "S0194",
+    "labels": ["Photography/HP5 pushed to 1600.md"]
+  },
+  {
+    "id": "S0061",
+    "labels": ["Cycling/Puncture repair.md"]
+  },
+  {
+    "id": "S0782",
+    "labels": ["Maths/蒙特卡洛 sampling.md"]
+  },
+  {
+    "id": "S1158",
+    "labels": ["Maths/Information gain vs KL.md"]
+  },
+  {
+    "id": "S0789",
+    "labels": ["Books/Story of Your Life.md"]
+  },
+  {
+    "id": "S0375",
+    "labels": ["Work/Lab/GPU quota.md"]
+  },
+  {
+    "id": "S0719",
+    "labels": []
+  },
+  {
+    "id": "S1474",
+    "labels": ["Tea/Brewing parameters.md"]
+  },
+  {
+    "id": "S0265",
+    "labels": ["Papers/Chinchilla.md"]
+  },
+  {
+    "id": "S0750",
+    "labels": ["Tea/茶叶罐.md"]
+  },
+  {
+    "id": "S0960",
+    "labels": ["Code/今天 debug 了一整天.md"]
+  },
+  {
+    "id": "S1449",
+    "labels": ["Ideas/Writing mornings.md"]
+  },
+  {
+    "id": "S1494",
+    "labels": []
+  },
+  {
+    "id": "S1486",
+    "labels": []
+  },
+  {
+    "id": "S0377",
+    "labels": ["Work/Lab/Soft gripper risk assessment.md"]
+  },
+  {
+    "id": "S1375",
+    "labels": []
+  },
+  {
+    "id": "S0328",
+    "labels": ["Home/Descaling the kettle.md"]
+  },
+  {
+    "id": "S0519",
+    "labels": ["Projects/Gripper/手指材料选择.md"]
+  },
+  {
+    "id": "S1115",
+    "labels": ["Running/Parkrun Hackney Marshes.md"]
+  },
+  {
+    "id": "S1359",
+    "labels": ["Tea/Tea log 2024.md"]
+  },
+  {
+    "id": "S0100",
+    "labels": ["Code/rsync flags.md"]
+  },
+  {
+    "id": "S0333",
+    "labels": ["Research/Robot learning/动作分块的直觉.md"]
+  },
+  {
+    "id": "S0602",
+    "labels": ["Tea/茶叶罐.md"]
+  },
+  {
+    "id": "S0291",
+    "labels": ["Research/World models/潜变量可视化.md"]
+  },
+  {
+    "id": "S1082",
+    "labels": ["Travel/Train vs plane to Edinburgh.md"]
+  },
+  {
+    "id": "S0734",
+    "labels": ["Tea/泡茶水温.md"]
+  },
+  {
+    "id": "S0047",
+    "labels": ["Go/打劫.md"]
+  },
+  {
+    "id": "S0044",
+    "labels": ["Chinese/静夜思.md"]
+  },
+  {
+    "id": "S0268",
+    "labels": ["Research/World models/Learning rate warmup.md"]
+  },
+  {
+    "id": "S0484",
+    "labels": ["Papers/Flow matching.md"]
+  },
+  {
+    "id": "S0817",
+    "labels": ["Home/Balcony plants.md"]
+  },
+  {
+    "id": "S0259",
+    "labels": ["Work/Lab/Office hours.md"]
+  },
+  {
+    "id": "S1070",
+    "labels": ["Work/Meetings/2026-04-08 Funding review prep.md"]
+  },
+  {
+    "id": "S0754",
+    "labels": ["Tea/Dan cong Mi Lan Xiang.md"]
+  },
+  {
+    "id": "S0564",
+    "labels": ["Films/Friday film night rules.md"]
+  },
+  {
+    "id": "S0743",
+    "labels": ["Books/万历十五年.md"]
+  },
+  {
+    "id": "S0353",
+    "labels": ["Papers/GelSight.md"]
+  },
+  {
+    "id": "S0302",
+    "labels": ["Work/Lab/Supervising Tom.md"]
+  },
+  {
+    "id": "S0616",
+    "labels": ["Photography/成都老照片.md"]
+  },
+  {
+    "id": "S0195",
+    "labels": ["Photography/Home developing or send out.md"]
+  },
+  {
+    "id": "S0384",
+    "labels": ["Projects/Gripper/Ecoflex vs Dragon Skin.md"]
+  },
+  {
+    "id": "S0018",
+    "labels": ["Maths/Kalman filter.md"]
+  },
+  {
+    "id": "S0209",
+    "labels": ["Code/git bisect.md"]
+  },
+  {
+    "id": "S1049",
+    "labels": ["Projects/Gripper/Object set for grasp tests.md"]
+  },
+  {
+    "id": "S0105",
+    "labels": ["Photography/Light in November.md"]
+  },
+  {
+    "id": "S0709",
+    "labels": []
+  },
+  {
+    "id": "S0707",
+    "labels": []
+  },
+  {
+    "id": "S0594",
+    "labels": ["Go/每日死活题.md"]
+  },
+  {
+    "id": "S0140",
+    "labels": ["Code/slurm array jobs.md"]
+  },
+  {
+    "id": "S0196",
+    "labels": ["Running/Taper.md"]
+  },
+  {
+    "id": "S1387",
+    "labels": ["Cycling/Brighton ride debrief.md"]
+  },
+  {
+    "id": "S0115",
+    "labels": ["Travel/Jet lag.md"]
+  },
+  {
+    "id": "S1163",
+    "labels": ["Research/World models/Sam asked what a world model is.md"]
+  },
+  {
+    "id": "S1341",
+    "labels": ["Ideas/诗和 loss function.md"]
+  },
+  {
+    "id": "S1470",
+    "labels": ["Papers/pi0.md"]
+  },
+  {
+    "id": "S0747",
+    "labels": ["Cooking/红糖糍粑.md"]
+  },
+  {
+    "id": "S0577",
+    "labels": ["Chinese/春望.md"]
+  },
+  {
+    "id": "S0485",
+    "labels": []
+  },
+  {
+    "id": "S0054",
+    "labels": ["Maths/最大似然估计.md"]
+  },
+  {
+    "id": "S0283",
+    "labels": ["Projects/Gripper/硅胶硬度.md"]
+  },
+  {
+    "id": "S0698",
+    "labels": ["Cooking/四川泡菜.md"]
+  },
+  {
+    "id": "S1173",
+    "labels": ["Projects/Gripper/Finger tracking camera.md"]
+  },
+  {
+    "id": "S1268",
+    "labels": ["Code/Wei 的 code review.md"]
+  },
+  {
+    "id": "S0036",
+    "labels": ["People/Birthdays.md"]
+  },
+  {
+    "id": "S1246",
+    "labels": ["Papers/Code as Policies.md"]
+  },
+  {
+    "id": "S0141",
+    "labels": ["Running/跑步时想起的诗.md"]
+  },
+  {
+    "id": "S1013",
+    "labels": ["Code/world model eval harness.md"]
+  },
+  {
+    "id": "S1267",
+    "labels": ["Chinese/Pinyin 输入法 vs 手写.md"]
+  },
+  {
+    "id": "S0787",
+    "labels": ["Cooking/跟妈妈视频学做菜.md"]
+  },
+  {
+    "id": "S0626",
+    "labels": ["Books/苏轼词摘.md"]
+  },
+  {
+    "id": "S0487",
+    "labels": ["Projects/Gripper/PETG or PLA.md"]
+  },
+  {
+    "id": "S1282",
+    "labels": ["Cooking/Mapo tofu.md", "Cooking/Mum 的比例 vs mine.md"]
+  },
+  {
+    "id": "S0281",
+    "labels": ["Code/DataLoader workers hang.md"]
+  },
+  {
+    "id": "S0064",
+    "labels": ["Cooking/Pantry.md"]
+  },
+  {
+    "id": "S0396",
+    "labels": ["Research/World models/Why I distrust PSNR.md"]
+  },
+  {
+    "id": "S0477",
+    "labels": ["People/Daniel Go games.md"]
+  },
+  {
+    "id": "S0647",
+    "labels": ["Photography/胶卷日记.md"]
+  },
+  {
+    "id": "S0998",
+    "labels": ["Films/哪吒之魔童闹海.md"]
+  },
+  {
+    "id": "S0247",
+    "labels": []
+  },
+  {
+    "id": "S0821",
+    "labels": ["Running/Race week 睡不着.md"]
+  },
+  {
+    "id": "S1356",
+    "labels": ["Chinese/Characters I forgot how to write.md"]
+  },
+  {
+    "id": "S0421",
+    "labels": ["Work/Lab/Conda env on cluster.md"]
+  },
+  {
+    "id": "S1076",
+    "labels": ["Research/Robot learning/Why does the policy hesitate.md"]
+  },
+  {
+    "id": "S1395",
+    "labels": ["Chinese/Characters I forgot how to write.md"]
+  },
+  {
+    "id": "S0597",
+    "labels": ["People/周日电话.md"]
+  },
+  {
+    "id": "S0582",
+    "labels": ["Cooking/红糖糍粑.md"]
+  },
+  {
+    "id": "S0465",
+    "labels": ["Projects/Gripper/Ecoflex vs Dragon Skin.md"]
+  },
+  {
+    "id": "S0816",
+    "labels": ["Research/World models/世界模型 综述笔记.md"]
+  },
+  {
+    "id": "S0913",
+    "labels": ["Photography/Ektar vs Portra 色彩.md"]
+  },
+  {
+    "id": "S0249",
+    "labels": []
+  },
+  {
+    "id": "S0158",
+    "labels": ["Books/Thinking in Systems.md"]
+  },
+  {
+    "id": "S0823",
+    "labels": []
+  },
+  {
+    "id": "S0938",
+    "labels": ["Cooking/夫妻肺片.md"]
+  },
+  {
+    "id": "S0035",
+    "labels": ["Tea/Postcard Teas.md"]
+  },
+  {
+    "id": "S0461",
+    "labels": ["Projects/Gripper/Hysteresis in finger bend.md"]
+  },
+  {
+    "id": "S0563",
+    "labels": ["Cooking/Sam's first dumplings.md"]
+  },
+  {
+    "id": "S1112",
+    "labels": []
+  },
+  {
+    "id": "S0166",
+    "labels": ["Cooking/Chili oil.md"]
+  },
+  {
+    "id": "S0791",
+    "labels": ["Maths/Rodrigues formula.md"]
+  },
+  {
+    "id": "S1453",
+    "labels": []
+  },
+  {
+    "id": "S1235",
+    "labels": ["Projects/Gripper/Grasp success table.md"]
+  },
+  {
+    "id": "S0303",
+    "labels": ["Papers/Diffusion Policy.md"]
+  },
+  {
+    "id": "S0258",
+    "labels": ["Research/World models/MPC replan frequency.md"]
+  },
+  {
+    "id": "S0304",
+    "labels": ["Research/World models/评测指标.md"]
+  },
+  {
+    "id": "S0963",
+    "labels": ["Music/歌词摘抄.md"]
+  },
+  {
+    "id": "S0733",
+    "labels": ["Tea/早晨的茶.md"]
+  },
+  {
+    "id": "S1164",
+    "labels": ["Code/checkpoint 读错了.md", "Code/实验记录 workflow.md"]
+  },
+  {
+    "id": "S0042",
+    "labels": ["Cooking/回锅肉.md"]
+  },
+  {
+    "id": "S0615",
+    "labels": ["Photography/外婆家的光.md"]
+  },
+  {
+    "id": "S0957",
+    "labels": ["Photography/Zine sequencing.md"]
+  },
+  {
+    "id": "S1496",
+    "labels": ["Work/Meetings/2026-04-02 组会.md"]
+  },
+  {
+    "id": "S0092",
+    "labels": ["Running/Pacing.md"]
+  },
+  {
+    "id": "S0108",
+    "labels": ["Films/Columbus.md"]
+  },
+  {
+    "id": "S0891",
+    "labels": ["Ideas/论文 intro 写不出来.md"]
+  },
+  {
+    "id": "S0542",
+    "labels": ["Books/红楼梦 读到第几回.md"]
+  },
+  {
+    "id": "S0389",
+    "labels": ["Research/Robot learning/EMA weights.md"]
+  },
+  {
+    "id": "S0470",
+    "labels": ["Projects/Gripper/传感器标定.md"]
+  },
+  {
+    "id": "S1390",
+    "labels": ["Books/Ted Chiang 与 world models.md"]
+  },
+  {
+    "id": "S0876",
+    "labels": ["Chinese/字帖选择.md"]
+  },
+  {
+    "id": "S1186",
+    "labels": ["Tea/Tea budget.md"]
+  },
+  {
+    "id": "S0814",
+    "labels": ["Ideas/论文 intro 写不出来.md"]
+  },
+  {
+    "id": "S0818",
+    "labels": ["Ideas/给爸妈讲我的工作.md"]
+  },
+  {
+    "id": "S0026",
+    "labels": ["Cooking/妈妈的红烧肉.md"]
+  },
+  {
+    "id": "S0708",
+    "labels": []
+  },
+  {
+    "id": "S0627",
+    "labels": ["Cycling/骑车去上班.md"]
+  },
+  {
+    "id": "S0439",
+    "labels": ["Projects/Gripper/指尖摩擦力.md"]
+  },
+  {
+    "id": "S1127",
+    "labels": []
+  },
+  {
+    "id": "S0053",
+    "labels": ["Music/指尖疼.md"]
+  },
+  {
+    "id": "S0550",
+    "labels": ["Photography/Film stock shortlist.md"]
+  },
+  {
+    "id": "S0689",
+    "labels": ["Books/杜甫与草堂.md"]
+  },
+  {
+    "id": "S1105",
+    "labels": ["Maths/Hessian 为什么重要.md"]
+  },
+  {
+    "id": "S0800",
+    "labels": ["Travel/回成都清单.md"]
+  },
+  {
+    "id": "S1419",
+    "labels": ["Code/hydra or dataclasses.md"]
+  },
+  {
+    "id": "S0546",
+    "labels": ["Cooking/Pixian doubanjiang.md"]
+  },
+  {
+    "id": "S0521",
+    "labels": ["Chinese/为什么记不住.md", "Chinese/忘了怎么写的字.md"]
+  },
+  {
+    "id": "S1145",
+    "labels": ["Tea/岩茶焙火.md", "Tea/肉桂.md"]
+  },
+  {
+    "id": "S0954",
+    "labels": ["Chinese/声调 mistakes.md"]
+  },
+  {
+    "id": "S0228",
+    "labels": []
+  },
+  {
+    "id": "S0586",
+    "labels": []
+  },
+  {
+    "id": "S0931",
+    "labels": ["Books/唐诗三百首 抄写.md"]
+  },
+  {
+    "id": "S0668",
+    "labels": ["Photography/成都老照片.md"]
+  },
+  {
+    "id": "S0334",
+    "labels": ["Papers/Fin Ray gripper.md"]
+  },
+  {
+    "id": "S0447",
+    "labels": ["Projects/Gripper/Slip detection idea.md"]
+  },
+  {
+    "id": "S0279",
+    "labels": []
+  },
+  {
+    "id": "S0773",
+    "labels": []
+  },
+  {
+    "id": "S0869",
+    "labels": ["Ideas/火锅底料配方改良.md"]
+  },
+  {
+    "id": "S0376",
+    "labels": ["People/Owe a message.md"]
+  },
+  {
+    "id": "S0388",
+    "labels": ["Projects/Gripper/Strain limiting layer.md"]
+  },
+  {
+    "id": "S1330",
+    "labels": ["Chinese/静夜思.md"]
+  },
+  {
+    "id": "S1129",
+    "labels": ["Go/官子.md"]
+  },
+  {
+    "id": "S0311",
+    "labels": ["Papers/UMI.md"]
+  },
+  {
+    "id": "S1301",
+    "labels": ["Chinese/给Sam的拼音表.md"]
+  },
+  {
+    "id": "S1244",
+    "labels": ["Work/Meetings/2026-08-07 组会后记.md"]
+  },
+  {
+    "id": "S1131",
+    "labels": ["Cooking/花椒.md"]
+  },
+  {
+    "id": "S1168",
+    "labels": ["Papers/批归一化 为什么有用.md"]
+  },
+  {
+    "id": "S1121",
+    "labels": ["Photography/Zine sequencing.md"]
+  },
+  {
+    "id": "S0933",
+    "labels": ["Cooking/Scallion pancakes.md"]
+  },
+  {
+    "id": "S1256",
+    "labels": ["Projects/Gripper/Reading list soft grippers.md"]
+  },
+  {
+    "id": "S0664",
+    "labels": ["Cooking/水煮鱼.md"]
+  },
+  {
+    "id": "S1351",
+    "labels": ["Music/Pentatonic box 1.md"]
+  },
+  {
+    "id": "S1372",
+    "labels": ["Ideas/Why I stopped reading papers on the tube.md"]
+  },
+  {
+    "id": "S0232",
+    "labels": []
+  },
+  {
+    "id": "S1083",
+    "labels": ["Running/Autumn race shortlist.md"]
+  },
+  {
+    "id": "S0681",
+    "labels": ["Running/跑完吃什么.md"]
+  },
+  {
+    "id": "S0174",
+    "labels": ["Films/Wong Kar-wai ranking.md"]
+  },
+  {
+    "id": "S0224",
+    "labels": []
+  },
+  {
+    "id": "S1313",
+    "labels": []
+  },
+  {
+    "id": "S0296",
+    "labels": ["People/春节回家.md"]
+  },
+  {
+    "id": "S0021",
+    "labels": ["Books/Reading in two languages.md"]
+  },
+  {
+    "id": "S0745",
+    "labels": ["Projects/Gripper/硅胶气味和通风.md"]
+  },
+  {
+    "id": "S0903",
+    "labels": ["Books/爸妈寄来的书.md"]
+  },
+  {
+    "id": "S0385",
+    "labels": ["People/Reference letter for Wei.md"]
+  },
+  {
+    "id": "S0898",
+    "labels": ["Go/周日和爸爸下棋.md"]
+  },
+  {
+    "id": "S0512",
+    "labels": ["Cooking/酸辣粉.md"]
+  },
+  {
+    "id": "S0849",
+    "labels": ["Music/Barre chords hurting.md"]
+  },
+  {
+    "id": "S0679",
+    "labels": ["Cycling/链条换了.md"]
+  },
+  {
+    "id": "S0770",
+    "labels": ["Cooking/伦敦川菜馆对比.md"]
+  },
+  {
+    "id": "S1307",
+    "labels": ["Maths/SVD for the gripper data.md"]
+  },
+  {
+    "id": "S0074",
+    "labels": ["Chinese/春晓.md"]
+  },
+  {
+    "id": "S0996",
+    "labels": ["Maths/高斯分布的性质.md"]
+  },
+  {
+    "id": "S0958",
+    "labels": ["Maths/卡尔曼增益 derivation.md"]
+  },
+  {
+    "id": "S0583",
+    "labels": ["Tea/第七泡.md"]
+  },
+  {
+    "id": "S0915",
+    "labels": ["Music/Em 和弦 notes.md"]
+  },
+  {
+    "id": "S0569",
+    "labels": ["Photography/X100V settings cheat sheet.md"]
+  },
+  {
+    "id": "S0864",
+    "labels": ["Films/刺客聂隐娘.md"]
+  },
+  {
+    "id": "S1306",
+    "labels": ["Books/Reading log 2024.md"]
+  },
+  {
+    "id": "S0101",
+    "labels": ["Code/pytest fixtures.md"]
+  },
+  {
+    "id": "S0929",
+    "labels": ["Go/周日和爸爸下棋.md"]
+  },
+  {
+    "id": "S0896",
+    "labels": ["Code/今天 debug 了一整天.md"]
+  },
+  {
+    "id": "S0835",
+    "labels": ["Tea/熟普 2015 勐海.md"]
+  },
+  {
+    "id": "S0909",
+    "labels": ["Ideas/Soft gripper naming.md"]
+  },
+  {
+    "id": "S0570",
+    "labels": ["Travel/Fujian tea trip plan.md"]
+  },
+  {
+    "id": "S1441",
+    "labels": []
+  },
+  {
+    "id": "S1004",
+    "labels": ["Chinese/春晓.md"]
+  },
+  {
+    "id": "S1096",
+    "labels": ["Cooking/Pixian doubanjiang.md"]
+  },
+  {
+    "id": "S0471",
+    "labels": ["Research/World models/Why I distrust PSNR.md"]
+  },
+  {
+    "id": "S1458",
+    "labels": ["Code/hydra or dataclasses.md", "Code/实验记录 workflow.md"]
+  },
+  {
+    "id": "S0675",
+    "labels": ["Chinese/成语整理.md"]
+  },
+  {
+    "id": "S0135",
+    "labels": ["Cycling/Bike lock.md"]
+  },
+  {
+    "id": "S1257",
+    "labels": []
+  },
+  {
+    "id": "S1303",
+    "labels": ["Ideas/翻译 robot terms.md"]
+  },
+  {
+    "id": "S0227",
+    "labels": []
+  },
+  {
+    "id": "S1285",
+    "labels": ["Tea/周日 tea with 爸妈.md"]
+  },
+  {
+    "id": "S1488",
+    "labels": ["Tea/成都茶馆.md"]
+  },
+  {
+    "id": "S1041",
+    "labels": []
+  },
+  {
+    "id": "S1315",
+    "labels": ["Films/Robot films rant.md"]
+  },
+  {
+    "id": "S0803",
+    "labels": ["Maths/高斯分布的性质.md"]
+  },
+  {
+    "id": "S0732",
+    "labels": []
+  },
+  {
+    "id": "S1497",
+    "labels": ["Go/黑白之间.md"]
+  },
+  {
+    "id": "S0357",
+    "labels": ["Projects/Gripper/Cure time vs temperature.md"]
+  },
+  {
+    "id": "S0027",
+    "labels": ["Code/ssh config.md"]
+  },
+  {
+    "id": "S1369",
+    "labels": ["Maths/SO(3) vs quaternions.md", "Maths/旋转矩阵 vs 欧拉角.md"]
+  },
+  {
+    "id": "S0592",
+    "labels": ["Tea/第七泡.md"]
+  },
+  {
+    "id": "S0331",
+    "labels": ["Work/Lab/Expenses receipts.md"]
+  },
+  {
+    "id": "S0231",
+    "labels": []
+  },
+  {
+    "id": "S0482",
+    "labels": ["Projects/Gripper/Serial protocol.md"]
+  },
+  {
+    "id": "S0953",
+    "labels": ["Research/Robot learning/遥操作数据太脏.md"]
+  },
+  {
+    "id": "S0451",
+    "labels": []
+  },
+  {
+    "id": "S1464",
+    "labels": ["Photography/Classic Neg recipe v3.md"]
+  },
+  {
+    "id": "S0175",
+    "labels": ["Films/Anatomy of a Fall.md"]
+  },
+  {
+    "id": "S1078",
+    "labels": ["Photography/Sunday call 拍爸妈.md"]
+  },
+  {
+    "id": "S0399",
+    "labels": ["Research/World models/潜变量可视化.md"]
+  },
+  {
+    "id": "S0982",
+    "labels": []
+  },
+  {
+    "id": "S0104",
+    "labels": ["Photography/Zine idea.md"]
+  },
+  {
+    "id": "S1410",
+    "labels": ["Code/实验记录 workflow.md"]
+  },
+  {
+    "id": "S0731",
+    "labels": []
+  },
+  {
+    "id": "S1147",
+    "labels": ["Chinese/平仄入门.md"]
+  },
+  {
+    "id": "S1183",
+    "labels": []
+  },
+  {
+    "id": "S1383",
+    "labels": ["Tea/成都茶馆.md"]
+  },
+  {
+    "id": "S0776",
+    "labels": ["Chinese/听写 dictation.md"]
+  },
+  {
+    "id": "S1133",
+    "labels": []
+  },
+  {
+    "id": "S0076",
+    "labels": ["Books/Pachinko.md"]
+  },
+  {
+    "id": "S0263",
+    "labels": ["Projects/Gripper/Strain limiting layer.md"]
+  },
+  {
+    "id": "S0706",
+    "labels": []
+  },
+  {
+    "id": "S0813",
+    "labels": ["Photography/Film stock shortlist.md"]
+  },
+  {
+    "id": "S0655",
+    "labels": ["Tea/蒙顶甘露.md"]
+  },
+  {
+    "id": "S1005",
+    "labels": ["Running/Shoes.md"]
+  },
+  {
+    "id": "S0005",
+    "labels": ["Running/Negative splits.md"]
+  },
+  {
+    "id": "S0011",
+    "labels": ["Home/Leaking kitchen tap.md"]
+  },
+  {
+    "id": "S0425",
+    "labels": ["Work/Lab/TA hiring.md"]
+  },
+  {
+    "id": "S0868",
+    "labels": ["Research/Robot learning/强化学习名词表.md"]
+  },
+  {
+    "id": "S0144",
+    "labels": ["Books/Foyles 逛书店.md"]
+  },
+  {
+    "id": "S0825",
+    "labels": ["Photography/拍照的理由.md"]
+  },
+  {
+    "id": "S0467",
+    "labels": ["Ideas/Reviewer 2 post.md"]
+  },
+  {
+    "id": "S0651",
+    "labels": ["People/周日电话.md"]
+  },
+  {
+    "id": "S0029",
+    "labels": ["Music/Tuning.md"]
+  },
+  {
+    "id": "S0834",
+    "labels": ["Ideas/诗和 loss function.md"]
+  },
+  {
+    "id": "S0129",
+    "labels": ["Cooking/Knife sharpening.md"]
+  },
+  {
+    "id": "S0527",
+    "labels": ["Cycling/周末骑行.md"]
+  },
+  {
+    "id": "S1253",
+    "labels": ["Films/Robot films rant.md"]
+  },
+  {
+    "id": "S1335",
+    "labels": ["Chinese/给Sam的拼音表.md"]
+  },
+  {
+    "id": "S0200",
+    "labels": ["Tea/Anxi Tieguanyin farm.md"]
+  },
+  {
+    "id": "S0024",
+    "labels": ["Maths/特征值与特征向量.md"]
+  },
+  {
+    "id": "S0069",
+    "labels": ["Tea/岩茶焙火.md"]
+  },
+  {
+    "id": "S0452",
+    "labels": []
+  },
+  {
+    "id": "S1018",
+    "labels": ["Ideas/Soft gripper naming.md"]
+  },
+  {
+    "id": "S0287",
+    "labels": ["Projects/Gripper/Strain limiting layer.md"]
+  },
+  {
+    "id": "S1296",
+    "labels": ["Papers/BYOL 不用负样本.md"]
+  },
+  {
+    "id": "S0372",
+    "labels": []
+  },
+  {
+    "id": "S1010",
+    "labels": ["Music/Metronome settings.md"]
+  },
+  {
+    "id": "S0725",
+    "labels": []
+  },
+  {
+    "id": "S0566",
+    "labels": ["Tea/Tea and running.md"]
+  },
+  {
+    "id": "S1411",
+    "labels": []
+  },
+  {
+    "id": "S0448",
+    "labels": ["Ideas/Go joseki trainer.md"]
+  },
+  {
+    "id": "S0046",
+    "labels": ["Go/官子.md"]
+  },
+  {
+    "id": "S0065",
+    "labels": []
+  },
+  {
+    "id": "S1058",
+    "labels": ["Films/Chinese films with parents 清单.md"]
+  },
+  {
+    "id": "S0853",
+    "labels": ["Running/早起跑步还是下班跑.md"]
+  },
+  {
+    "id": "S0241",
+    "labels": []
+  },
+  {
+    "id": "S0504",
+    "labels": ["Tea/福鼎白茶.md"]
+  },
+  {
+    "id": "S0110",
+    "labels": ["Go/Ladder reading.md"]
+  },
+  {
+    "id": "S0970",
+    "labels": ["Research/World models/失败的 run 记录.md"]
+  },
+  {
+    "id": "S1230",
+    "labels": ["Chinese/偏旁部首.md"]
+  },
+  {
+    "id": "S0629",
+    "labels": ["Cycling/周末骑行.md"]
+  },
+  {
+    "id": "S0784",
+    "labels": ["Tea/养壶.md", "Tea/茶具清洗.md"]
+  },
+  {
+    "id": "S0777",
+    "labels": ["Tea/爸妈寄的茶.md"]
+  },
+  {
+    "id": "S0991",
+    "labels": []
+  },
+  {
+    "id": "S0230",
+    "labels": []
+  },
+  {
+    "id": "S1457",
+    "labels": ["Work/Meetings/2026-08-31 Tom viva mock.md"]
+  },
+  {
+    "id": "S0702",
+    "labels": []
+  },
+  {
+    "id": "S0361",
+    "labels": ["Travel/Airport rituals.md"]
+  },
+  {
+    "id": "S1266",
+    "labels": ["Papers/GPT-3 few-shot.md"]
+  },
+  {
+    "id": "S0410",
+    "labels": ["Work/Lab/Teaching workload.md"]
+  },
+  {
+    "id": "S0191",
+    "labels": ["People/Okafor one to one prep.md"]
+  },
+  {
+    "id": "S0516",
+    "labels": ["Photography/成都街拍计划.md"]
+  },
+  {
+    "id": "S0678",
+    "labels": ["Cycling/骑车去上班.md"]
+  },
+  {
+    "id": "S1106",
+    "labels": ["Cooking/口水鸡.md"]
+  },
+  {
+    "id": "S1162",
+    "labels": ["Research/Robot learning/世界模型 vs policy.md"]
+  },
+  {
+    "id": "S1436",
+    "labels": ["Chinese/words I forgot 这周.md"]
+  },
+  {
+    "id": "S0997",
+    "labels": ["Go/Game review vs Daniel.md"]
+  },
+  {
+    "id": "S0571",
+    "labels": ["Projects/Gripper/Safety checklist.md"]
+  },
+  {
+    "id": "S1489",
+    "labels": ["Running/周日长跑.md"]
+  },
+  {
+    "id": "S1380",
+    "labels": []
+  },
+  {
+    "id": "S1231",
+    "labels": ["Films/Festival plans.md"]
+  },
+  {
+    "id": "S0886",
+    "labels": ["Tea/卢仝七碗茶歌.md"]
+  },
+  {
+    "id": "S0644",
+    "labels": ["People/成都老同学.md"]
+  },
+  {
+    "id": "S1034",
+    "labels": ["Maths/Hessian 为什么重要.md"]
+  },
+  {
+    "id": "S0680",
+    "labels": ["Cycling/周末骑行.md"]
+  },
+  {
+    "id": "S0911",
+    "labels": ["Tea/Tea budget.md", "Tea/买茶 again.md"]
+  },
+  {
+    "id": "S1237",
+    "labels": ["Cycling/Cycling and running load.md"]
+  },
+  {
+    "id": "S1475",
+    "labels": []
+  },
+  {
+    "id": "S0639",
+    "labels": ["Tea/茶席.md"]
+  },
+  {
+    "id": "S1347",
+    "labels": ["Running/成都跑步 vs London.md"]
+  },
+  {
+    "id": "S0028",
+    "labels": ["Maths/Mutual information.md"]
+  },
+  {
+    "id": "S0210",
+    "labels": ["Code/shell one-liners.md"]
+  },
+  {
+    "id": "S0323",
+    "labels": ["Papers/Fin Ray gripper.md", "Projects/Gripper/Bellows vs fin ray.md"]
+  },
+  {
+    "id": "S0860",
+    "labels": ["Cooking/干煸四季豆.md"]
+  },
+  {
+    "id": "S1223",
+    "labels": ["Cooking/麻辣 balance.md"]
+  },
+  {
+    "id": "S0879",
+    "labels": ["Running/Why I run.md"]
+  },
+  {
+    "id": "S1128",
+    "labels": ["Cooking/Tea snacks 茶点.md"]
+  },
+  {
+    "id": "S0436",
+    "labels": ["Papers/LoRA.md"]
+  },
+  {
+    "id": "S1100",
+    "labels": ["Work/Meetings/2026-06-24 1-1 authorship.md"]
+  },
+  {
+    "id": "S0660",
+    "labels": ["Cooking/番茄炒蛋.md"]
+  },
+  {
+    "id": "S1236",
+    "labels": ["Ideas/Film scan archive.md"]
+  },
+  {
+    "id": "S0156",
+    "labels": ["Books/Station Eleven.md"]
+  },
+  {
+    "id": "S0764",
+    "labels": ["Maths/蒙特卡洛 sampling.md"]
+  },
+  {
+    "id": "S0136",
+    "labels": ["Running/Hackney Half.md"]
+  },
+  {
+    "id": "S0123",
+    "labels": ["Books/Sapiens.md"]
+  },
+  {
+    "id": "S0636",
+    "labels": ["Running/跑步日志 五月.md"]
+  },
+  {
+    "id": "S0142",
+    "labels": ["Tea/Shui Xian vs Rou Gui.md"]
+  },
+  {
+    "id": "S0924",
+    "labels": []
+  },
+  {
+    "id": "S0170",
+    "labels": ["Cycling/Brake pads.md"]
+  },
+  {
+    "id": "S1229",
+    "labels": ["Papers/Code as Policies.md"]
+  },
+  {
+    "id": "S0867",
+    "labels": ["Films/哪吒之魔童闹海.md"]
+  },
+  {
+    "id": "S0927",
+    "labels": ["People/给爸妈带的东西.md", "Travel/带给爸妈的东西.md"]
+  },
+  {
+    "id": "S0001",
+    "labels": ["Books/Pachinko.md"]
+  },
+  {
+    "id": "S0739",
+    "labels": ["Chinese/四川话和普通话.md", "Chinese/电话里爸爸的口音.md"]
+  },
+  {
+    "id": "S0112",
+    "labels": ["Music/F chord.md"]
+  },
+  {
+    "id": "S0023",
+    "labels": ["Films/饮食男女 Eat Drink Man Woman.md"]
+  },
+  {
+    "id": "S1021",
+    "labels": ["Running/Regent's Canal towpath.md"]
+  },
+  {
+    "id": "S0271",
+    "labels": ["Papers/CLIP.md"]
+  },
+  {
+    "id": "S1002",
+    "labels": ["Home/Boiler pressure.md"]
+  },
+  {
+    "id": "S0872",
+    "labels": ["Tea/熟普 2015 勐海.md"]
+  },
+  {
+    "id": "S0093",
+    "labels": ["Tea/Water for tea.md"]
+  },
+  {
+    "id": "S0173",
+    "labels": ["Films/Severance season 2.md"]
+  },
+  {
+    "id": "S0604",
+    "labels": ["Home/阳台种菜.md"]
+  },
+  {
+    "id": "S0895",
+    "labels": ["Chinese/Tone pair drills.md"]
+  },
+  {
+    "id": "S0111",
+    "labels": ["Go/Rank tracker.md"]
+  },
+  {
+    "id": "S1211",
+    "labels": ["Research/Robot learning/Action space choice.md"]
+  },
+  {
+    "id": "S0762",
+    "labels": ["Maths/Hessian 为什么重要.md"]
+  },
+  {
+    "id": "S1304",
+    "labels": ["Chinese/words I forgot 这周.md"]
+  },
+  {
+    "id": "S1012",
+    "labels": []
+  },
+  {
+    "id": "S1120",
+    "labels": ["Research/Robot learning/Sim2real 焦虑.md"]
+  },
+  {
+    "id": "S0572",
+    "labels": ["Projects/Gripper/Paper deadline timeline.md"]
+  },
+  {
+    "id": "S0995",
+    "labels": ["Music/歌词摘抄.md"]
+  },
+  {
+    "id": "S1379",
+    "labels": ["Projects/Gripper/Bench layout.md"]
+  },
+  {
+    "id": "S0435",
+    "labels": ["Work/Lab/Lab meeting rota.md"]
+  },
+  {
+    "id": "S0370",
+    "labels": ["Research/World models/Run 14 diverged.md"]
+  },
+  {
+    "id": "S0579",
+    "labels": ["Go/手筋.md"]
+  },
+  {
+    "id": "S0815",
+    "labels": []
+  },
+  {
+    "id": "S0192",
+    "labels": ["People/Sam's parents visit.md"]
+  },
+  {
+    "id": "S1074",
+    "labels": ["Travel/CoRL talk prep.md"]
+  },
+  {
+    "id": "S0405",
+    "labels": ["People/Priya baby gift.md"]
+  },
+  {
+    "id": "S1398",
+    "labels": ["Cooking/Mum's 腊肉 package.md"]
+  },
+  {
+    "id": "S0240",
+    "labels": []
+  },
+  {
+    "id": "S1274",
+    "labels": ["Maths/ELBO.md"]
+  },
+  {
+    "id": "S0669",
+    "labels": ["Projects/Gripper/又失败了.md", "Projects/Gripper/浇注失败记录.md"]
+  },
+  {
+    "id": "S1020",
+    "labels": ["Cooking/Pixian doubanjiang.md"]
+  },
+  {
+    "id": "S1193",
+    "labels": ["Photography/OM-1 light seals.md"]
+  },
+  {
+    "id": "S0312",
+    "labels": ["Work/Lab/TA hiring.md"]
+  },
+  {
+    "id": "S0932",
+    "labels": ["Code/清华源 mirror.md"]
+  },
+  {
+    "id": "S1428",
+    "labels": ["Papers/pi0.md", "Research/Robot learning/Pi0 skim.md"]
+  },
+  {
+    "id": "S1455",
+    "labels": ["Travel/京都的茶室.md"]
+  },
+  {
+    "id": "S0556",
+    "labels": ["Home/Bookshelf build.md"]
+  },
+  {
+    "id": "S0310",
+    "labels": ["Travel/Airport rituals.md"]
+  },
+  {
+    "id": "S0524",
+    "labels": ["Music/给爸妈弹一首.md"]
+  },
+  {
+    "id": "S0548",
+    "labels": ["Chinese/Stroke order rules.md"]
+  },
+  {
+    "id": "S0411",
+    "labels": ["People/春节回家.md"]
+  },
+  {
+    "id": "S1139",
+    "labels": ["Code/profiling a training step.md"]
+  },
+  {
+    "id": "S0014",
+    "labels": ["Code/slurm array jobs.md"]
+  },
+  {
+    "id": "S0008",
+    "labels": ["Photography/OM-1 first roll disaster.md"]
+  },
+  {
+    "id": "S0797",
+    "labels": ["Travel/都江堰一日.md"]
+  },
+  {
+    "id": "S0416",
+    "labels": ["Research/World models/MPC replan frequency.md"]
+  },
+  {
+    "id": "S0083",
+    "labels": ["Cycling/Strava.md"]
+  },
+  {
+    "id": "S1342",
+    "labels": ["Maths/ELBO.md"]
+  },
+  {
+    "id": "S0862",
+    "labels": ["Chinese/电话里爸爸的口音.md"]
+  },
+  {
+    "id": "S0737",
+    "labels": ["Chinese/妈妈说的话.md"]
+  },
+  {
+    "id": "S1213",
+    "labels": ["Tea/Tea budget.md"]
+  },
+  {
+    "id": "S0710",
+    "labels": []
+  },
+  {
+    "id": "S0779",
+    "labels": ["Books/Klara and the Sun.md"]
+  },
+  {
+    "id": "S0138",
+    "labels": ["Running/Winter kit.md"]
+  },
+  {
+    "id": "S1434",
+    "labels": []
+  },
+  {
+    "id": "S0149",
+    "labels": ["Cycling/Winter commute kit.md"]
+  },
+  {
+    "id": "S0457",
+    "labels": ["Research/World models/世界模型是什么.md"]
+  },
+  {
+    "id": "S1073",
+    "labels": ["Travel/CoRL 琐事.md"]
+  },
+  {
+    "id": "S1218",
+    "labels": []
+  },
+  {
+    "id": "S0096",
+    "labels": ["Home/Sofa decision.md"]
+  },
+  {
+    "id": "S1500",
+    "labels": ["Home/Cleaning rota.md"]
+  },
+  {
+    "id": "S0274",
+    "labels": ["Projects/Gripper/Noise in pressure readings.md"]
+  },
+  {
+    "id": "S1322",
+    "labels": ["Travel/ICRA visa and hotel.md"]
+  },
+  {
+    "id": "S0346",
+    "labels": ["Code/CUDA OOM checklist.md"]
+  },
+  {
+    "id": "S1238",
+    "labels": ["Films/Colour on the X100V.md"]
+  },
+  {
+    "id": "S0178",
+    "labels": ["Go/Rank tracker.md"]
+  },
+  {
+    "id": "S1029",
+    "labels": ["Photography/Contact sheet review.md"]
+  },
+  {
+    "id": "S0902",
+    "labels": ["Photography/中秋 lantern photos.md"]
+  },
+  {
+    "id": "S1393",
+    "labels": ["Cycling/爸妈问我骑车安全吗.md"]
+  },
+  {
+    "id": "S0094",
+    "labels": ["Tea/Tea budget.md"]
+  },
+  {
+    "id": "S1483",
+    "labels": ["Cycling/Brighton ride plan.md"]
+  },
+  {
+    "id": "S1092",
+    "labels": ["Cooking/Cooking after long run.md"]
+  },
+  {
+    "id": "S1140",
+    "labels": ["Travel/茶叶 luggage.md"]
+  },
+  {
+    "id": "S0037",
+    "labels": ["Tea/大红袍.md"]
+  },
+  {
+    "id": "S0455",
+    "labels": ["Research/Robot learning/Success rate is not enough.md"]
+  },
+  {
+    "id": "S0077",
+    "labels": ["Books/Piranesi.md"]
+  },
+  {
+    "id": "S0113",
+    "labels": ["Music/Fingertip calluses.md"]
+  },
+  {
+    "id": "S0505",
+    "labels": ["Books/围棋书单.md"]
+  },
+  {
+    "id": "S1361",
+    "labels": []
+  },
+  {
+    "id": "S0687",
+    "labels": ["Books/三体 重读.md"]
+  },
+  {
+    "id": "S0918",
+    "labels": ["Books/Pachinko.md"]
+  },
+  {
+    "id": "S1327",
+    "labels": ["Travel/Japan film rolls.md", "Travel/Kyoto trip retro.md"]
+  },
+  {
+    "id": "S1484",
+    "labels": ["Projects/Gripper/Sensor 接线.md"]
+  },
+  {
+    "id": "S0802",
+    "labels": ["Code/ROS 2 QoS mismatch.md"]
+  },
+  {
+    "id": "S0946",
+    "labels": ["Go/布局想法.md"]
+  },
+  {
+    "id": "S0676",
+    "labels": ["Chinese/古诗背诵进度.md"]
+  },
+  {
+    "id": "S0574",
+    "labels": ["Cooking/Leftover rice rules.md"]
+  },
+  {
+    "id": "S0489",
+    "labels": ["Papers/苦涩的教训.md"]
+  },
+  {
+    "id": "S0771",
+    "labels": ["Research/World models/世界模型 综述笔记.md"]
+  },
+  {
+    "id": "S0015",
+    "labels": ["Cycling/Epping Forest loop.md"]
+  },
+  {
+    "id": "S1350",
+    "labels": ["Running/Pacing.md"]
+  },
+  {
+    "id": "S1400",
+    "labels": ["Projects/Gripper/Reading list soft grippers.md"]
+  },
+  {
+    "id": "S1091",
+    "labels": ["Photography/OM-1 light seals.md"]
+  },
+  {
+    "id": "S0964",
+    "labels": []
+  },
+  {
+    "id": "S1323",
+    "labels": ["Cycling/Brighton ride debrief.md"]
+  },
+  {
+    "id": "S0458",
+    "labels": ["Projects/Gripper/Mould release.md"]
+  },
+  {
+    "id": "S0551",
+    "labels": ["Music/Capo notes.md"]
+  },
+  {
+    "id": "S0567",
+    "labels": ["Music/Ruth lesson 4.md"]
+  },
+  {
+    "id": "S1339",
+    "labels": ["People/Hotpot 火锅 guests.md"]
+  },
+  {
+    "id": "S0324",
+    "labels": ["Ideas/想家.md"]
+  },
+  {
+    "id": "S1148",
+    "labels": ["Chinese/半马 idioms.md"]
+  },
+  {
+    "id": "S1160",
+    "labels": ["Projects/Gripper/v3 的想法.md"]
+  },
+  {
+    "id": "S1207",
+    "labels": ["Photography/Sunday call 拍爸妈.md"]
+  },
+  {
+    "id": "S1272",
+    "labels": ["Photography/Fuji 色彩模拟 recipes.md"]
+  },
+  {
+    "id": "S0137",
+    "labels": ["Running/Intervals 6x800.md"]
+  },
+  {
+    "id": "S0657",
+    "labels": ["Home/阳台种菜.md"]
+  },
+  {
+    "id": "S0498",
+    "labels": ["Papers/PPO.md", "Research/Robot learning/PPO reminder.md"]
+  },
+  {
+    "id": "S0427",
+    "labels": ["Work/Lab/Lab meeting rota.md"]
+  },
+  {
+    "id": "S0378",
+    "labels": ["Papers/DQN.md"]
+  },
+  {
+    "id": "S0969",
+    "labels": ["Maths/Why KL is asymmetric.md"]
+  },
+  {
+    "id": "S0408",
+    "labels": []
+  },
+  {
+    "id": "S0483",
+    "labels": ["Work/Lab/TA hiring.md"]
+  },
+  {
+    "id": "S0836",
+    "labels": []
+  },
+  {
+    "id": "S1477",
+    "labels": ["Photography/Fuji 色彩模拟 recipes.md"]
+  },
+  {
+    "id": "S1275",
+    "labels": ["Projects/Gripper/Sam 问 soft robotics 是什么.md"]
+  },
+  {
+    "id": "S0935",
+    "labels": ["Cooking/红油抄手.md"]
+  },
+  {
+    "id": "S0778",
+    "labels": ["Cooking/Miso aubergine.md"]
+  },
+  {
+    "id": "S1124",
+    "labels": ["Books/活着.md"]
+  },
+  {
+    "id": "S1203",
+    "labels": ["Research/Robot learning/世界模型 vs policy.md"]
+  },
+  {
+    "id": "S0143",
+    "labels": ["Go/Sente 先手.md"]
+  },
+  {
+    "id": "S1397",
+    "labels": ["People/Hotpot 火锅 guests.md"]
+  },
+  {
+    "id": "S0993",
+    "labels": []
+  },
+  {
+    "id": "S0805",
+    "labels": ["Maths/Gaussian conditioning.md"]
+  },
+  {
+    "id": "S1495",
+    "labels": ["Ideas/Why I stopped reading papers on the tube.md"]
+  },
+  {
+    "id": "S0327",
+    "labels": ["Projects/Gripper/Slip detection idea.md"]
+  },
+  {
+    "id": "S0438",
+    "labels": ["Research/World models/Checkpoint selection.md"]
+  },
+  {
+    "id": "S0004",
+    "labels": ["Tea/Water for tea.md"]
+  },
+  {
+    "id": "S0252",
+    "labels": []
+  },
+  {
+    "id": "S0699",
+    "labels": ["Cooking/担担面芝麻酱.md"]
+  },
+  {
+    "id": "S0812",
+    "labels": ["Books/我与地坛.md"]
+  },
+  {
+    "id": "S0511",
+    "labels": ["Cooking/番茄炒蛋.md"]
+  },
+  {
+    "id": "S0132",
+    "labels": ["Home/Watering schedule.md"]
+  },
+  {
+    "id": "S0106",
+    "labels": ["Films/Past Lives.md"]
+  },
+  {
+    "id": "S0322",
+    "labels": ["Work/Lab/Wei project check-in.md"]
+  },
+  {
+    "id": "S0844",
+    "labels": ["Tea/武夷山第一天.md"]
+  },
+  {
+    "id": "S1281",
+    "labels": []
+  },
+  {
+    "id": "S0443",
+    "labels": ["People/Wei visiting student.md"]
+  },
+  {
+    "id": "S0772",
+    "labels": ["Projects/Gripper/Sensor 接线.md"]
+  },
+  {
+    "id": "S1192",
+    "labels": ["Photography/X100V settings cheat sheet.md"]
+  },
+  {
+    "id": "S1027",
+    "labels": ["Books/活着.md"]
+  },
+  {
+    "id": "S1003",
+    "labels": ["Cycling/Epping Forest loop.md"]
+  },
+  {
+    "id": "S0326",
+    "labels": ["Research/World models/Seed variance.md"]
+  },
+  {
+    "id": "S0992",
+    "labels": ["Ideas/给爸妈讲我的工作.md"]
+  },
+  {
+    "id": "S0172",
+    "labels": ["Films/Drive My Car.md"]
+  },
+  {
+    "id": "S0914",
+    "labels": ["Cooking/红油抄手.md"]
+  },
+  {
+    "id": "S1222",
+    "labels": ["Chinese/偏旁部首.md"]
+  },
+  {
+    "id": "S0944",
+    "labels": []
+  },
+  {
+    "id": "S1466",
+    "labels": ["Books/The Soul of a New Machine.md"]
+  },
+  {
+    "id": "S0407",
+    "labels": ["Projects/Gripper/Hysteresis in finger bend.md"]
+  },
+  {
+    "id": "S1042",
+    "labels": ["Go/官子.md"]
+  },
+  {
+    "id": "S1443",
+    "labels": ["Running/Pacing.md"]
+  },
+  {
+    "id": "S0842",
+    "labels": ["Research/World models/潜空间规划的想法.md"]
+  },
+  {
+    "id": "S1344",
+    "labels": ["Chinese/Why 的 is hard to teach.md"]
+  },
+  {
+    "id": "S1026",
+    "labels": []
+  },
+  {
+    "id": "S1199",
+    "labels": []
+  },
+  {
+    "id": "S0292",
+    "labels": ["Papers/苦涩的教训.md"]
+  },
+  {
+    "id": "S0282",
+    "labels": ["Research/Robot learning/DAgger.md"]
+  },
+  {
+    "id": "S1046",
+    "labels": ["Tea/Tea budget.md"]
+  },
+  {
+    "id": "S1000",
+    "labels": ["Photography/摄影 and 诗.md"]
+  },
+  {
+    "id": "S1098",
+    "labels": ["Ideas/Film scan archive.md"]
+  },
+  {
+    "id": "S0058",
+    "labels": ["Home/Desk setup.md"]
+  },
+  {
+    "id": "S0298",
+    "labels": ["Papers/Pneunets.md"]
+  },
+  {
+    "id": "S1468",
+    "labels": ["Research/Robot learning/Rebuttal draft 思路.md"]
+  },
+  {
+    "id": "S0912",
+    "labels": ["Photography/摄影书单.md"]
+  },
+  {
+    "id": "S1340",
+    "labels": ["Photography/Photo walk Broadway Market.md"]
+  },
+  {
+    "id": "S1298",
+    "labels": ["Ideas/Half marathon as research metaphor.md", "Running/Pacing.md"]
+  },
+  {
+    "id": "S1435",
+    "labels": ["Papers/UniPi.md"]
+  },
+  {
+    "id": "S1071",
+    "labels": ["Chinese/钢笔和毛笔.md"]
+  },
+  {
+    "id": "S1200",
+    "labels": []
+  },
+  {
+    "id": "S0321",
+    "labels": [
+      "Research/World models/Overfitting to teleop demos.md",
+      "Research/World models/Replay buffer composition.md"
+    ]
+  },
+  {
+    "id": "S0824",
+    "labels": ["Films/想和爸妈一起看的片子.md"]
+  },
+  {
+    "id": "S1099",
+    "labels": ["Ideas/Sam Mandarin flashcards.md"]
+  },
+  {
+    "id": "S1386",
+    "labels": []
+  },
+  {
+    "id": "S0904",
+    "labels": ["Travel/都江堰一日.md"]
+  },
+  {
+    "id": "S1370",
+    "labels": ["Cooking/Mum's 腊肉 package.md"]
+  },
+  {
+    "id": "S0440",
+    "labels": ["Projects/Gripper/Pump noise.md"]
+  },
+  {
+    "id": "S0264",
+    "labels": ["Papers/MuZero.md"]
+  },
+  {
+    "id": "S0851",
+    "labels": ["Films/Shogun.md"]
+  },
+  {
+    "id": "S0280",
+    "labels": ["Projects/Gripper/抓鸡蛋测试.md"]
+  },
+  {
+    "id": "S0354",
+    "labels": ["Research/World models/Action repeat.md"]
+  },
+  {
+    "id": "S1180",
+    "labels": ["Travel/Chengdu flight options.md"]
+  },
+  {
+    "id": "S1316",
+    "labels": ["Films/让子弹飞.md"]
+  },
+  {
+    "id": "S0316",
+    "labels": ["Projects/Gripper/Noise in pressure readings.md"]
+  },
+  {
+    "id": "S1321",
+    "labels": ["Running/Run log April.md"]
+  },
+  {
+    "id": "S1188",
+    "labels": ["Go/打劫.md"]
+  },
+  {
+    "id": "S0071",
+    "labels": ["Home/绿萝黄叶.md"]
+  },
+  {
+    "id": "S0270",
+    "labels": ["Papers/MuZero.md"]
+  },
+  {
+    "id": "S0017",
+    "labels": ["Maths/KL divergence.md", "Maths/Why KL is asymmetric.md"]
+  },
+  {
+    "id": "S0798",
+    "labels": ["People/给爸妈带的东西.md", "Travel/带给爸妈的东西.md"]
+  },
+  {
+    "id": "S0882",
+    "labels": ["Photography/中秋 lantern photos.md"]
+  },
+  {
+    "id": "S0515",
+    "labels": ["Home/厨房收纳.md"]
+  },
+  {
+    "id": "S0973",
+    "labels": ["Chinese/Handwriting practice log.md"]
+  },
+  {
+    "id": "S0243",
+    "labels": []
+  },
+  {
+    "id": "S0349",
+    "labels": ["Projects/Gripper/Mould release.md"]
+  },
+  {
+    "id": "S0266",
+    "labels": ["Work/Lab/Fire drill.md"]
+  },
+  {
+    "id": "S0238",
+    "labels": []
+  },
+  {
+    "id": "S0091",
+    "labels": ["Running/Cadence.md"]
+  },
+  {
+    "id": "S1427",
+    "labels": ["Go/围棋与书法.md"]
+  },
+  {
+    "id": "S1381",
+    "labels": ["Books/浮生六记.md"]
+  },
+  {
+    "id": "S0625",
+    "labels": ["Chinese/古诗背诵进度.md"]
+  },
+  {
+    "id": "S0538",
+    "labels": ["Films/三体剧集.md"]
+  },
+  {
+    "id": "S0379",
+    "labels": ["Ideas/围棋与规划.md"]
+  },
+  {
+    "id": "S0070",
+    "labels": ["Go/Rank tracker.md", "Go/棋力进步计划.md"]
+  },
+  {
+    "id": "S0558",
+    "labels": ["Travel/Sam in Chengdu.md"]
+  },
+  {
+    "id": "S0314",
+    "labels": ["Papers/KataGo.md"]
+  },
+  {
+    "id": "S1194",
+    "labels": ["Research/Robot learning/Data quality over quantity.md"]
+  },
+  {
+    "id": "S0887",
+    "labels": ["Tea/岩茶 vs 单丛 我的偏好.md"]
+  },
+  {
+    "id": "S1016",
+    "labels": ["Papers/MAE.md"]
+  },
+  {
+    "id": "S0441",
+    "labels": ["Home/Balcony plants.md"]
+  },
+  {
+    "id": "S0673",
+    "labels": ["Ideas/汉字手写打卡.md"]
+  },
+  {
+    "id": "S0075",
+    "labels": ["Books/乡土中国.md"]
+  },
+  {
+    "id": "S1017",
+    "labels": ["Papers/Offline RL tutorial.md"]
+  },
+  {
+    "id": "S0381",
+    "labels": []
+  },
+  {
+    "id": "S0793",
+    "labels": ["Travel/Chengdu flight options.md"]
+  },
+  {
+    "id": "S0366",
+    "labels": []
+  },
+  {
+    "id": "S0313",
+    "labels": ["Research/World models/FVD is not enough.md"]
+  },
+  {
+    "id": "S0164",
+    "labels": ["Cooking/Pantry.md"]
+  },
+  {
+    "id": "S0907",
+    "labels": ["Cooking/蒜泥白肉.md"]
+  },
+  {
+    "id": "S0221",
+    "labels": []
+  },
+  {
+    "id": "S1314",
+    "labels": ["Photography/成都街拍计划.md"]
+  },
+  {
+    "id": "S1329",
+    "labels": ["Books/呐喊.md"]
+  },
+  {
+    "id": "S1479",
+    "labels": ["Papers/CLIP.md"]
+  },
+  {
+    "id": "S0892",
+    "labels": ["Home/Frost plan.md"]
+  },
+  {
+    "id": "S1292",
+    "labels": ["Maths/SVD for the gripper data.md"]
+  },
+  {
+    "id": "S1385",
+    "labels": ["Cycling/Brighton ride plan.md"]
+  },
+  {
+    "id": "S0765",
+    "labels": ["Photography/拍照的理由.md"]
+  },
+  {
+    "id": "S0640",
+    "labels": ["People/爸爸的膝盖.md"]
+  },
+  {
+    "id": "S1311",
+    "labels": []
+  },
+  {
+    "id": "S0248",
+    "labels": []
+  },
+  {
+    "id": "S0510",
+    "labels": ["Cooking/冬瓜排骨汤.md"]
+  },
+  {
+    "id": "S1137",
+    "labels": []
+  },
+  {
+    "id": "S1181",
+    "labels": []
+  },
+  {
+    "id": "S0181",
+    "labels": ["Home/Winter heating costs.md"]
+  },
+  {
+    "id": "S0493",
+    "labels": ["Running/Fuelling.md"]
+  },
+  {
+    "id": "S0335",
+    "labels": ["Research/World models/Categorical latents 32x32.md"]
+  },
+  {
+    "id": "S0012",
+    "labels": ["Home/Tenancy renewal.md"]
+  },
+  {
+    "id": "S0295",
+    "labels": []
+  },
+  {
+    "id": "S0540",
+    "labels": ["Books/人间词话 王国维.md"]
+  },
+  {
+    "id": "S0050",
+    "labels": ["Home/洗衣机异响.md"]
+  },
+  {
+    "id": "S1408",
+    "labels": ["Books/Reading log 2024.md"]
+  },
+  {
+    "id": "S0744",
+    "labels": ["Ideas/为什么做软体手爪.md"]
+  },
+  {
+    "id": "S0590",
+    "labels": ["Chinese/鹿柴.md"]
+  },
+  {
+    "id": "S1143",
+    "labels": ["Books/Book club with Jess.md"]
+  },
+  {
+    "id": "S0507",
+    "labels": ["People/舅舅一家.md"]
+  },
+  {
+    "id": "S0859",
+    "labels": ["Ideas/Sam Mandarin flashcards.md"]
+  },
+  {
+    "id": "S0700",
+    "labels": ["Cooking/冬瓜排骨汤.md"]
+  },
+  {
+    "id": "S1178",
+    "labels": []
+  },
+  {
+    "id": "S0479",
+    "labels": ["Projects/Gripper/Delamination.md"]
+  },
+  {
+    "id": "S0846",
+    "labels": ["Go/和Tom的一盘棋复盘.md"]
+  },
+  {
+    "id": "S1325",
+    "labels": ["Papers/pi0.md", "Research/Robot learning/Diffusion vs flow matching.md"]
+  },
+  {
+    "id": "S0713",
+    "labels": []
+  },
+  {
+    "id": "S0225",
+    "labels": []
+  },
+  {
+    "id": "S0894",
+    "labels": ["Travel/厦门转机.md"]
+  },
+  {
+    "id": "S1045",
+    "labels": ["Travel/Poster tube on planes.md"]
+  },
+  {
+    "id": "S0561",
+    "labels": ["Go/Enclosure joseki cheat sheet.md"]
+  },
+  {
+    "id": "S0774",
+    "labels": ["Research/Robot learning/模仿学习为什么难.md"]
+  },
+  {
+    "id": "S0217",
+    "labels": ["Books/Chinese sci-fi in translation.md"]
+  },
+  {
+    "id": "S1043",
+    "labels": ["Music/Metronome settings.md"]
+  },
+  {
+    "id": "S0622",
+    "labels": ["Ideas/汉字手写打卡.md"]
+  },
+  {
+    "id": "S0126",
+    "labels": ["Cooking/Sourdough failures.md"]
+  },
+  {
+    "id": "S0605",
+    "labels": ["Home/厨房收纳.md"]
+  },
+  {
+    "id": "S0072",
+    "labels": ["Chinese/山居秋暝.md"]
+  },
+  {
+    "id": "S1254",
+    "labels": ["Home/Watering schedule.md"]
+  },
+  {
+    "id": "S0696",
+    "labels": ["Chinese/江雪.md"]
+  },
+  {
+    "id": "S1295",
+    "labels": ["Home/洗衣机异响.md"]
+  },
+  {
+    "id": "S0585",
+    "labels": ["Tea/福建行程.md", "Travel/福建行程 (Travel).md"]
+  },
+  {
+    "id": "S1299",
+    "labels": []
+  },
+  {
+    "id": "S1280",
+    "labels": []
+  },
+  {
+    "id": "S0184",
+    "labels": ["Ideas/Writing mornings.md"]
+  },
+  {
+    "id": "S0223",
+    "labels": []
+  },
+  {
+    "id": "S0858",
+    "labels": ["Tea/岩茶 vs 单丛 我的偏好.md"]
+  },
+  {
+    "id": "S1241",
+    "labels": ["Research/Robot learning/给 Dr Okafor 讲 world model.md"]
+  },
+  {
+    "id": "S0409",
+    "labels": ["Research/Robot learning/DAgger.md"]
+  },
+  {
+    "id": "S0984",
+    "labels": ["Cooking/川北凉粉.md"]
+  },
+  {
+    "id": "S0633",
+    "labels": ["Tea/福建行程.md", "Travel/福建行程 (Travel).md"]
+  },
+  {
+    "id": "S0971",
+    "labels": ["Maths/卡尔曼增益 derivation.md"]
+  },
+  {
+    "id": "S0830",
+    "labels": ["Go/中盘 notes.md"]
+  },
+  {
+    "id": "S1355",
+    "labels": ["Ideas/Half marathon as research metaphor.md"]
+  },
+  {
+    "id": "S0367",
+    "labels": ["Projects/Gripper/Regulator comparison.md"]
+  },
+  {
+    "id": "S0363",
+    "labels": []
+  },
+  {
+    "id": "S0922",
+    "labels": ["Projects/Gripper/周会 with Dr Okafor.md"]
+  },
+  {
+    "id": "S0952",
+    "labels": ["Ideas/火锅底料配方改良.md"]
+  },
+  {
+    "id": "S0977",
+    "labels": ["Books/平凡的世界.md"]
+  },
+  {
+    "id": "S1161",
+    "labels": ["Papers/Learning latent plans from play.md"]
+  },
+  {
+    "id": "S0406",
+    "labels": ["Research/World models/Weights and biases naming.md"]
+  },
+  {
+    "id": "S0319",
+    "labels": ["People/Christmas cards.md"]
+  },
+  {
+    "id": "S0652",
+    "labels": ["People/舅舅一家.md"]
+  },
+  {
+    "id": "S1019",
+    "labels": ["Running/Parkrun Hackney Marshes.md"]
+  },
+  {
+    "id": "S1170",
+    "labels": ["Projects/Gripper/指尖摩擦力.md", "Work/Meetings/2026-07-08 Wei 实验结果.md"]
+  },
+  {
+    "id": "S0618",
+    "labels": ["Projects/Gripper/气压不够.md"]
+  },
+  {
+    "id": "S0390",
+    "labels": []
+  },
+  {
+    "id": "S0781",
+    "labels": ["Ideas/为什么机器人要想象.md"]
+  },
+  {
+    "id": "S0275",
+    "labels": ["Work/Lab/GPU quota.md"]
+  },
+  {
+    "id": "S1406",
+    "labels": ["People/Sam gift ideas.md"]
+  },
+  {
+    "id": "S0965",
+    "labels": ["Home/晒被子 duvet.md"]
+  },
+  {
+    "id": "S0711",
+    "labels": []
+  },
+  {
+    "id": "S1439",
+    "labels": ["Work/Meetings/2026-04-02 组会.md"]
+  },
+  {
+    "id": "S0394",
+    "labels": []
+  },
+  {
+    "id": "S0098",
+    "labels": ["Code/tmux basics.md", "Code/tmux 快捷键.md"]
+  },
+  {
+    "id": "S1338",
+    "labels": ["Work/Meetings/2026-08-31 Tom viva mock.md"]
+  },
+  {
+    "id": "S0233",
+    "labels": []
+  },
+  {
+    "id": "S1202",
+    "labels": ["Ideas/Negative results.md"]
+  },
+  {
+    "id": "S1319",
+    "labels": ["Cooking/Mum's 腊肉 package.md"]
+  },
+  {
+    "id": "S1206",
+    "labels": ["Travel/CoRL 琐事.md"]
+  },
+  {
+    "id": "S0541",
+    "labels": ["Books/三体 重读.md"]
+  },
+  {
+    "id": "S1111",
+    "labels": ["People/外婆.md"]
+  },
+  {
+    "id": "S1084",
+    "labels": ["Books/Reading for work.md"]
+  },
+  {
+    "id": "S0632",
+    "labels": ["Travel/旅途读的诗.md"]
+  },
+  {
+    "id": "S0255",
+    "labels": ["Work/Lab/GPU quota.md"]
+  },
+  {
+    "id": "S1060",
+    "labels": ["Work/Meetings/2026-09-25 Wei 送别.md"]
+  },
+  {
+    "id": "S0419",
+    "labels": []
+  },
+  {
+    "id": "S0186",
+    "labels": ["Music/Strumming patterns.md"]
+  },
+  {
+    "id": "S1490",
+    "labels": ["Books/Ted Chiang 与 world models.md"]
+  },
+  {
+    "id": "S0831",
+    "labels": ["Home/Bedroom ceiling damp patch.md"]
+  },
+  {
+    "id": "S0453",
+    "labels": ["Projects/Gripper/Regulator comparison.md"]
+  },
+  {
+    "id": "S0547",
+    "labels": ["Chinese/Teaching Sam tones.md"]
+  },
+  {
+    "id": "S0899",
+    "labels": ["Photography/暗房 workshop signup.md"]
+  },
+  {
+    "id": "S1365",
+    "labels": ["Running/早起跑步还是下班跑.md"]
+  },
+  {
+    "id": "S0039",
+    "labels": ["Tea/Shui Xian vs Rou Gui.md", "Tea/肉桂.md"]
+  },
+  {
+    "id": "S0653",
+    "labels": ["People/成都老同学.md", "People/春节回家.md"]
+  },
+  {
+    "id": "S0180",
+    "labels": ["Home/Upstairs neighbours.md"]
+  },
+  {
+    "id": "S0873",
+    "labels": ["Books/流浪地球.md"]
+  },
+  {
+    "id": "S1166",
+    "labels": ["Research/Robot learning/强化学习名词表.md"]
+  },
+  {
+    "id": "S1157",
+    "labels": ["Projects/Gripper/指尖摩擦力.md", "Work/Meetings/2026-07-08 Wei 实验结果.md"]
+  },
+  {
+    "id": "S0059",
+    "labels": ["Running/Weekly mileage.md"]
+  },
+  {
+    "id": "S0352",
+    "labels": ["Projects/Gripper/抓鸡蛋测试.md"]
+  },
+  {
+    "id": "S0905",
+    "labels": ["Code/git worktree.md"]
+  },
+  {
+    "id": "S0855",
+    "labels": ["Cooking/Pixian doubanjiang.md", "Cooking/Where to buy in London.md"]
+  },
+  {
+    "id": "S0921",
+    "labels": ["Cooking/干煸四季豆.md"]
+  },
+  {
+    "id": "S0423",
+    "labels": []
+  },
+  {
+    "id": "S0727",
+    "labels": []
+  },
+  {
+    "id": "S1446",
+    "labels": []
+  },
+  {
+    "id": "S0315",
+    "labels": ["Papers/Fin Ray gripper.md", "Projects/Gripper/Bellows vs fin ray.md"]
+  },
+  {
+    "id": "S0339",
+    "labels": ["Work/Lab/Grant milestones.md"]
+  },
+  {
+    "id": "S0910",
+    "labels": ["Cooking/年夜饭菜单计划.md"]
+  },
+  {
+    "id": "S1048",
+    "labels": []
+  },
+  {
+    "id": "S1297",
+    "labels": []
+  },
+  {
+    "id": "S0761",
+    "labels": ["Cooking/年夜饭菜单计划.md"]
+  },
+  {
+    "id": "S0432",
+    "labels": ["Projects/Gripper/Delamination.md"]
+  },
+  {
+    "id": "S0729",
+    "labels": []
+  },
+  {
+    "id": "S0325",
+    "labels": []
+  },
+  {
+    "id": "S0828",
+    "labels": ["Cooking/宫保鸡丁 tweaks.md"]
+  },
+  {
+    "id": "S0369",
+    "labels": ["Papers/Attention Is All You Need.md"]
+  },
+  {
+    "id": "S0398",
+    "labels": ["Ideas/Negative results.md"]
+  },
+  {
+    "id": "S0666",
+    "labels": ["Photography/胶卷日记.md"]
+  },
+  {
+    "id": "S1251",
+    "labels": ["Music/Twenty minute routine.md"]
+  },
+  {
+    "id": "S1220",
+    "labels": []
+  },
+  {
+    "id": "S0748",
+    "labels": ["Tea/成都茶馆.md"]
+  },
+  {
+    "id": "S0671",
+    "labels": ["Projects/Gripper/本周进度.md"]
+  },
+  {
+    "id": "S0751",
+    "labels": []
+  },
+  {
+    "id": "S0150",
+    "labels": []
+  },
+  {
+    "id": "S0031",
+    "labels": ["Cycling/Chain wear.md"]
+  },
+  {
+    "id": "S0204",
+    "labels": ["Travel/Conference hotel checklist.md"]
+  },
+  {
+    "id": "S1317",
+    "labels": ["Chinese/Why 的 is hard to teach.md"]
+  },
+  {
+    "id": "S0916",
+    "labels": ["Go/围棋与书法.md"]
+  },
+  {
+    "id": "S0985",
+    "labels": ["Cooking/鱼香茄子.md"]
+  },
+  {
+    "id": "S0755",
+    "labels": ["Travel/厦门转机.md"]
+  },
+  {
+    "id": "S0469",
+    "labels": ["Work/Lab/Lab meeting rota.md"]
+  },
+  {
+    "id": "S0085",
+    "labels": ["Music/Tuning.md"]
+  },
+  {
+    "id": "S0081",
+    "labels": ["Maths/KL divergence.md", "Maths/Why KL is asymmetric.md"]
+  },
+  {
+    "id": "S0878",
+    "labels": ["Films/活着 (Films and TV).md"]
+  },
+  {
+    "id": "S0300",
+    "labels": ["People/Christmas cards.md"]
+  },
+  {
+    "id": "S0584",
+    "labels": ["Travel/回成都清单.md"]
+  },
+  {
+    "id": "S1023",
+    "labels": ["Cooking/花椒.md"]
+  },
+  {
+    "id": "S1209",
+    "labels": ["Travel/Long haul snacks.md"]
+  },
+  {
+    "id": "S0309",
+    "labels": ["Research/Robot learning/EMA weights.md"]
+  },
+  {
+    "id": "S0121",
+    "labels": ["Maths/Lagrange multipliers.md"]
+  },
+  {
+    "id": "S0285",
+    "labels": []
+  },
+  {
+    "id": "S1077",
+    "labels": ["Research/Robot learning/Why does the policy hesitate.md"]
+  },
+  {
+    "id": "S0588",
+    "labels": ["Cooking/冬瓜排骨汤.md"]
+  },
+  {
+    "id": "S1052",
+    "labels": ["Research/World models/Frozen encoder or end to end.md"]
+  },
+  {
+    "id": "S0468",
+    "labels": []
+  },
+  {
+    "id": "S0365",
+    "labels": ["Research/World models/潜变量可视化.md"]
+  },
+  {
+    "id": "S0284",
+    "labels": []
+  },
+  {
+    "id": "S1377",
+    "labels": []
+  },
+  {
+    "id": "S0658",
+    "labels": ["Home/厨房收纳.md"]
+  },
+  {
+    "id": "S0374",
+    "labels": []
+  },
+  {
+    "id": "S0289",
+    "labels": ["Projects/Gripper/Burst pressure test.md"]
+  },
+  {
+    "id": "S1156",
+    "labels": ["Chinese/钢笔和毛笔.md"]
+  },
+  {
+    "id": "S1300",
+    "labels": ["Films/Sam 的中文电影入门.md"]
+  },
+  {
+    "id": "S1403",
+    "labels": ["Books/The Soul of a New Machine.md"]
+  },
+  {
+    "id": "S1376",
+    "labels": ["People/Jess.md"]
+  },
+  {
+    "id": "S1068",
+    "labels": ["Tea/Tea budget.md"]
+  },
+  {
+    "id": "S0854",
+    "labels": ["Running/Hampstead Heath hills.md"]
+  },
+  {
+    "id": "S0151",
+    "labels": ["Books/Piranesi.md"]
+  },
+  {
+    "id": "S0139",
+    "labels": ["Running/Heart rate zones.md"]
+  },
+  {
+    "id": "S0179",
+    "labels": ["Home/Monstera repotting.md"]
+  },
+  {
+    "id": "S1308",
+    "labels": ["Films/Rewatch comfort films.md"]
+  },
+  {
+    "id": "S0667",
+    "labels": ["Photography/外婆家的光.md"]
+  },
+  {
+    "id": "S1179",
+    "labels": []
+  },
+  {
+    "id": "S0783",
+    "labels": []
+  },
+  {
+    "id": "S0267",
+    "labels": ["Research/World models/Action repeat.md"]
+  },
+  {
+    "id": "S1184",
+    "labels": ["Books/三体 重读.md"]
+  },
+  {
+    "id": "S1258",
+    "labels": ["Work/Meetings/2026-08-25 实验室安全.md"]
+  },
+  {
+    "id": "S1416",
+    "labels": []
+  },
+  {
+    "id": "S1273",
+    "labels": ["Ideas/想家.md"]
+  },
+  {
+    "id": "S0122",
+    "labels": ["Books/GEB.md"]
+  },
+  {
+    "id": "S0906",
+    "labels": ["Films/刺客聂隐娘.md"]
+  },
+  {
+    "id": "S0116",
+    "labels": ["Travel/Packing system.md"]
+  },
+  {
+    "id": "S0391",
+    "labels": ["Projects/Gripper/Pump noise.md"]
+  },
+  {
+    "id": "S0010",
+    "labels": ["Music/Ruth lesson 1.md"]
+  },
+  {
+    "id": "S1088",
+    "labels": ["Research/Robot learning/Eval day checklist.md"]
+  },
+  {
+    "id": "S1153",
+    "labels": ["Code/checkpoint 读错了.md"]
+  },
+  {
+    "id": "S0413",
+    "labels": ["Research/World models/Learning rate warmup.md"]
+  },
+  {
+    "id": "S0254",
+    "labels": []
+  },
+  {
+    "id": "S0404",
+    "labels": ["Projects/Gripper/Mould release.md", "Projects/Gripper/PETG or PLA.md"]
+  },
+  {
+    "id": "S0578",
+    "labels": ["Tea/茶席.md"]
+  },
+  {
+    "id": "S0648",
+    "labels": ["Chinese/鹿柴.md"]
+  },
+  {
+    "id": "S0901",
+    "labels": ["Cooking/在家做冷锅串串.md"]
+  },
+  {
+    "id": "S0320",
+    "labels": ["Projects/Gripper/PETG or PLA.md"]
+  },
+  {
+    "id": "S1039",
+    "labels": ["Photography/Ektar 100 notes.md"]
+  },
+  {
+    "id": "S0722",
+    "labels": []
+  },
+  {
+    "id": "S1444",
+    "labels": ["Projects/Gripper/Wei tactile idea.md"]
+  },
+  {
+    "id": "S0917",
+    "labels": []
+  },
+  {
+    "id": "S0724",
+    "labels": []
+  },
+  {
+    "id": "S0330",
+    "labels": ["Work/Lab/Marking rubric.md"]
+  },
+  {
+    "id": "S1480",
+    "labels": ["Tea/龙井.md"]
+  },
+  {
+    "id": "S0380",
+    "labels": ["Research/World models/Checkpoint selection.md"]
+  },
+  {
+    "id": "S1142",
+    "labels": ["Cooking/Miso aubergine.md"]
+  },
+  {
+    "id": "S0103",
+    "labels": ["Photography/Scanner workflow.md"]
+  },
+  {
+    "id": "S0301",
+    "labels": ["Projects/Gripper/Noise in pressure readings.md"]
+  },
+  {
+    "id": "S0863",
+    "labels": []
+  },
+  {
+    "id": "S0414",
+    "labels": ["Papers/DDIM.md"]
+  },
+  {
+    "id": "S0056",
+    "labels": ["Books/Library vs buying.md"]
+  },
+  {
+    "id": "S0861",
+    "labels": ["Cooking/腌菜盐度计算.md"]
+  },
+  {
+    "id": "S0697",
+    "labels": ["Chinese/月亮的诗.md"]
+  },
+  {
+    "id": "S1290",
+    "labels": ["Code/matplotlib for papers.md"]
+  },
+  {
+    "id": "S0833",
+    "labels": ["Home/家里的茶桌.md"]
+  },
+  {
+    "id": "S1286",
+    "labels": ["Films/Sam 的中文电影入门.md"]
+  },
+  {
+    "id": "S1417",
+    "labels": []
+  },
+  {
+    "id": "S0509",
+    "labels": ["Travel/武夷山茶山.md"]
+  },
+  {
+    "id": "S0245",
+    "labels": []
+  },
+  {
+    "id": "S0306",
+    "labels": ["Research/World models/Wrist vs overhead camera.md"]
+  },
+  {
+    "id": "S0229",
+    "labels": []
+  },
+  {
+    "id": "S0962",
+    "labels": ["Photography/摄影书单.md"]
+  },
+  {
+    "id": "S0403",
+    "labels": ["Home/Descaling the kettle.md"]
+  },
+  {
+    "id": "S0079",
+    "labels": ["Cooking/Wok hei.md"]
+  },
+  {
+    "id": "S1151",
+    "labels": ["Books/乡土中国.md"]
+  },
+  {
+    "id": "S1420",
+    "labels": ["Go/黑白之间.md"]
+  },
+  {
+    "id": "S0055",
+    "labels": ["People/外婆.md"]
+  },
+  {
+    "id": "S0877",
+    "labels": ["Cooking/鱼香茄子.md"]
+  },
+  {
+    "id": "S0820",
+    "labels": ["Chinese/本周成语.md"]
+  },
+  {
+    "id": "S0819",
+    "labels": ["Music/Sunday call 之后.md"]
+  },
+  {
+    "id": "S0520",
+    "labels": ["Ideas/为什么做软体手爪.md"]
+  },
+  {
+    "id": "S0852",
+    "labels": ["Cooking/蒜泥白肉.md"]
+  },
+  {
+    "id": "S0392",
+    "labels": ["Research/World models/MPC replan frequency.md"]
+  },
+  {
+    "id": "S1461",
+    "labels": ["Running/Victoria Park loop.md"]
+  },
+  {
+    "id": "S0261",
+    "labels": ["Research/Robot learning/Seeds.md"]
+  },
+  {
+    "id": "S1360",
+    "labels": ["Home/Spring balcony 计划.md"]
+  },
+  {
+    "id": "S0433",
+    "labels": ["Maths/KKT conditions.md"]
+  },
+  {
+    "id": "S0601",
+    "labels": ["Tea/茶荷坏了.md"]
+  },
+  {
+    "id": "S0125",
+    "labels": ["Tea/Postcard Teas.md"]
+  },
+  {
+    "id": "S1404",
+    "labels": ["Cycling/爸妈问我骑车安全吗.md"]
+  },
+  {
+    "id": "S1472",
+    "labels": ["Projects/Gripper/手指内腔 design.md"]
+  },
+  {
+    "id": "S1456",
+    "labels": ["Cycling/Brighton ride plan.md"]
+  },
+  {
+    "id": "S0677",
+    "labels": ["Books/苏轼词摘.md"]
+  },
+  {
+    "id": "S1130",
+    "labels": ["Running/Tempo Tuesday.md"]
+  },
+  {
+    "id": "S0450",
+    "labels": ["Home/Descaling the kettle.md"]
+  },
+  {
+    "id": "S1239",
+    "labels": ["Code/reproducibility seeds.md", "Code/world model eval harness.md"]
+  },
+  {
+    "id": "S0690",
+    "labels": ["Books/杜甫与草堂.md", "Chinese/杜甫草堂.md"]
+  },
+  {
+    "id": "S0943",
+    "labels": []
+  },
+  {
+    "id": "S0840",
+    "labels": ["Books/余华 vs Ishiguro.md"]
+  },
+  {
+    "id": "S0610",
+    "labels": ["Cooking/东坡肉.md"]
+  },
+  {
+    "id": "S1212",
+    "labels": ["Photography/Light in November.md"]
+  },
+  {
+    "id": "S0418",
+    "labels": ["Maths/KKT conditions.md"]
+  },
+  {
+    "id": "S1155",
+    "labels": ["Chinese/春晓.md"]
+  },
+  {
+    "id": "S1066",
+    "labels": ["Books/Sam's book recs.md"]
+  },
+  {
+    "id": "S1011",
+    "labels": ["Tea/肉桂.md"]
+  },
+  {
+    "id": "S1259",
+    "labels": ["Chinese/Why 的 is hard to teach.md"]
+  },
+  {
+    "id": "S1057",
+    "labels": ["Films/饮食男女 Eat Drink Man Woman.md"]
+  },
+  {
+    "id": "S0494",
+    "labels": ["Running/Fuelling.md"]
+  },
+  {
+    "id": "S1469",
+    "labels": ["Research/World models/Paper 2 outline.md"]
+  },
+  {
+    "id": "S0508",
+    "labels": ["Travel/福建行程 (Travel).md"]
+  },
+  {
+    "id": "S1471",
+    "labels": ["People/Why do I go quiet.md"]
+  },
+  {
+    "id": "S1366",
+    "labels": ["Maths/Kalman filter.md", "Maths/卡尔曼增益 derivation.md"]
+  },
+  {
+    "id": "S1422",
+    "labels": ["Research/World models/为什么要预测而不是重建.md"]
+  },
+  {
+    "id": "S0040",
+    "labels": ["Tea/养壶.md"]
+  },
+  {
+    "id": "S0925",
+    "labels": ["Research/World models/实验清单 for the submission.md"]
+  },
+  {
+    "id": "S0557",
+    "labels": ["Travel/Gifts for parents.md"]
+  },
+  {
+    "id": "S0549",
+    "labels": ["Chinese/Measure words cheat sheet.md"]
+  },
+  {
+    "id": "S0883",
+    "labels": ["Films/电影里的古诗.md"]
+  },
+  {
+    "id": "S1437",
+    "labels": ["Home/Flat inventory.md"]
+  },
+  {
+    "id": "S0317",
+    "labels": ["Work/Lab/报销流程.md"]
+  },
+  {
+    "id": "S0456",
+    "labels": ["Projects/Gripper/Cure time vs temperature.md"]
+  },
+  {
+    "id": "S1126",
+    "labels": ["Books/围城 摘抄.md"]
+  },
+  {
+    "id": "S0994",
+    "labels": ["Projects/Gripper/Leak at finger base.md"]
+  },
+  {
+    "id": "S1429",
+    "labels": ["Tea/Tea log 2024.md"]
+  },
+  {
+    "id": "S0603",
+    "labels": ["Home/花椒盆栽.md"]
+  },
+  {
+    "id": "S0236",
+    "labels": []
+  },
+  {
+    "id": "S0130",
+    "labels": ["Home/Cleaning rota.md"]
+  },
+  {
+    "id": "S0923",
+    "labels": ["Code/训练不收敛排查.md"]
+  },
+  {
+    "id": "S1214",
+    "labels": ["Projects/Gripper/Paper deadline timeline.md"]
+  },
+  {
+    "id": "S1006",
+    "labels": ["Papers/I-JEPA.md"]
+  },
+  {
+    "id": "S0146",
+    "labels": ["Code/tmux basics.md", "Code/tmux 快捷键.md"]
+  },
+  {
+    "id": "S0472",
+    "labels": ["Papers/颗粒阻塞抓手.md"]
+  },
+  {
+    "id": "S0949",
+    "labels": ["Films/电影里的古诗.md"]
+  },
+  {
+    "id": "S1150",
+    "labels": ["Books/杜甫与草堂.md", "Chinese/杜甫草堂.md"]
+  },
+  {
+    "id": "S0171",
+    "labels": ["Cycling/Near miss on Mare Street.md"]
+  },
+  {
+    "id": "S0967",
+    "labels": ["Running/Heart rate zones.md"]
+  },
+  {
+    "id": "S0497",
+    "labels": ["Papers/Chinchilla.md"]
+  },
+  {
+    "id": "S0062",
+    "labels": ["Maths/ELBO.md", "Maths/KL divergence.md"]
+  },
+  {
+    "id": "S0826",
+    "labels": ["Tea/晚上喝茶睡不着.md"]
+  },
+  {
+    "id": "S0738",
+    "labels": ["Go/神之一手.md"]
+  },
+  {
+    "id": "S0344",
+    "labels": ["Projects/Gripper/浇注失败记录.md"]
+  },
+  {
+    "id": "S0003",
+    "labels": ["Cooking/Wok hei.md"]
+  },
+  {
+    "id": "S1438",
+    "labels": ["Cycling/小时候在成都骑车.md"]
+  },
+  {
+    "id": "S0464",
+    "labels": ["Projects/Gripper/Bellows vs fin ray.md"]
+  },
+  {
+    "id": "S0799",
+    "labels": ["Go/棋经十三篇摘抄.md"]
+  },
+  {
+    "id": "S1174",
+    "labels": ["Code/git rebase panic.md"]
+  },
+  {
+    "id": "S1294",
+    "labels": ["Papers/四足机器人 sim2real 读后.md"]
+  },
+  {
+    "id": "S0078",
+    "labels": ["Running/Taper.md"]
+  },
+  {
+    "id": "S1312",
+    "labels": ["Cycling/骑车 thinking time.md"]
+  },
+  {
+    "id": "S0032",
+    "labels": ["Photography/Scanner workflow.md"]
+  },
+  {
+    "id": "S1177",
+    "labels": []
+  },
+  {
+    "id": "S1135",
+    "labels": ["Running/Podcasts for long runs.md"]
+  },
+  {
+    "id": "S0837",
+    "labels": ["Go/围棋和研究.md"]
+  },
+  {
+    "id": "S0294",
+    "labels": ["Projects/Gripper/Demo prep.md"]
+  },
+  {
+    "id": "S0665",
+    "labels": ["Photography/雾天的伦敦.md"]
+  },
+  {
+    "id": "S0422",
+    "labels": []
+  },
+  {
+    "id": "S0634",
+    "labels": ["Travel/京都红叶.md"]
+  },
+  {
+    "id": "S1250",
+    "labels": ["Chinese/成语 in lab meeting.md"]
+  },
+  {
+    "id": "S0097",
+    "labels": ["Home/Boiler pressure.md"]
+  },
+  {
+    "id": "S1134",
+    "labels": ["Chinese/Tone pair drills.md"]
+  },
+  {
+    "id": "S0273",
+    "labels": ["Projects/Gripper/Pump noise.md"]
+  },
+  {
+    "id": "S1418",
+    "labels": ["Travel/出差太累了.md"]
+  },
+  {
+    "id": "S1050",
+    "labels": ["Research/World models/Frozen encoder or end to end.md"]
+  },
+  {
+    "id": "S0614",
+    "labels": ["Photography/胶卷日记.md"]
+  },
+  {
+    "id": "S0947",
+    "labels": ["Cooking/糖醋排骨.md"]
+  },
+  {
+    "id": "S0684",
+    "labels": ["Travel/京都红叶.md"]
+  },
+  {
+    "id": "S0182",
+    "labels": ["Home/Bathroom mould.md"]
+  },
+  {
+    "id": "S0244",
+    "labels": []
+  },
+  {
+    "id": "S1107",
+    "labels": []
+  },
+  {
+    "id": "S1336",
+    "labels": []
+  },
+  {
+    "id": "S1485",
+    "labels": []
+  },
+  {
+    "id": "S1430",
+    "labels": ["Running/Tempo Tuesday.md"]
+  },
+  {
+    "id": "S0222",
+    "labels": []
+  },
+  {
+    "id": "S0827",
+    "labels": []
+  },
+  {
+    "id": "S0082",
+    "labels": ["Cycling/Chain wear.md"]
+  },
+  {
+    "id": "S0351",
+    "labels": ["Ideas/Photo captions.md"]
+  },
+  {
+    "id": "S0513",
+    "labels": ["Home/阳台种菜.md"]
+  },
+  {
+    "id": "S0033",
+    "labels": ["Running/Taper.md"]
+  },
+  {
+    "id": "S0117",
+    "labels": ["Travel/Isle of Skye.md"]
+  },
+  {
+    "id": "S0068",
+    "labels": ["Running/周日长跑.md"]
+  },
+  {
+    "id": "S0981",
+    "labels": ["Research/World models/想不通 latent 为什么塌.md"]
+  },
+  {
+    "id": "S1047",
+    "labels": ["Running/Intervals 6x800.md"]
+  },
+  {
+    "id": "S1402",
+    "labels": ["Tea/Brewing parameters.md"]
+  },
+  {
+    "id": "S0897",
+    "labels": ["Books/爸妈寄来的书.md"]
+  },
+  {
+    "id": "S0646",
+    "labels": ["Go/每日死活题.md"]
+  },
+  {
+    "id": "S1261",
+    "labels": []
+  },
+  {
+    "id": "S0843",
+    "labels": ["Cooking/川北凉粉.md"]
+  },
+  {
+    "id": "S0790",
+    "labels": ["Code/清华源 mirror.md"]
+  },
+  {
+    "id": "S0486",
+    "labels": []
+  },
+  {
+    "id": "S1247",
+    "labels": ["Cycling/Cycling and running load.md"]
+  },
+  {
+    "id": "S1283",
+    "labels": ["Tea/Fujian trip 茶山 notes.md"]
+  },
+  {
+    "id": "S0573",
+    "labels": ["Home/Chilli seedlings.md"]
+  },
+  {
+    "id": "S0134",
+    "labels": ["Cycling/Gear ratios.md"]
+  },
+  {
+    "id": "S0491",
+    "labels": ["Research/Robot learning/Spacemouse vs VR teleop.md"]
+  },
+  {
+    "id": "S0735",
+    "labels": ["Tea/茶叶清单.md"]
+  },
+  {
+    "id": "S0691",
+    "labels": ["Books/万历十五年.md"]
+  },
+  {
+    "id": "S1324",
+    "labels": ["Home/Sunday reset.md"]
+  },
+  {
+    "id": "S0360",
+    "labels": ["Research/Robot learning/Spacemouse vs VR teleop.md"]
+  },
+  {
+    "id": "S0641",
+    "labels": ["Go/手筋.md"]
+  },
+  {
+    "id": "S0099",
+    "labels": ["Code/loss is NaN.md"]
+  },
+  {
+    "id": "S1412",
+    "labels": []
+  },
+  {
+    "id": "S0205",
+    "labels": ["Travel/Kyoto and Osaka itinerary.md"]
+  },
+  {
+    "id": "S0290",
+    "labels": ["Papers/Flow matching.md"]
+  },
+  {
+    "id": "S0940",
+    "labels": []
+  },
+  {
+    "id": "S1216",
+    "labels": []
+  },
+  {
+    "id": "S0424",
+    "labels": ["People/Wei visiting student.md"]
+  },
+  {
+    "id": "S0926",
+    "labels": ["Cooking/豆花蘸水.md"]
+  },
+  {
+    "id": "S0133",
+    "labels": ["Cycling/Tyre pressure.md"]
+  },
+  {
+    "id": "S0794",
+    "labels": ["Books/平凡的世界.md"]
+  },
+  {
+    "id": "S0589",
+    "labels": ["Chinese/春望.md"]
+  },
+  {
+    "id": "S1108",
+    "labels": []
+  },
+  {
+    "id": "S0522",
+    "labels": ["Chinese/提笔忘字.md"]
+  },
+  {
+    "id": "S1459",
+    "labels": ["Running/成都跑步 vs London.md"]
+  },
+  {
+    "id": "S1426",
+    "labels": ["Home/绿萝黄叶.md"]
+  },
+  {
+    "id": "S0939",
+    "labels": ["Books/The Left Hand of Darkness.md"]
+  },
+  {
+    "id": "S0038",
+    "labels": ["Tea/龙井.md"]
+  },
+  {
+    "id": "S1423",
+    "labels": ["Papers/GPT-3 few-shot.md"]
+  },
+  {
+    "id": "S0307",
+    "labels": ["Projects/Gripper/指尖摩擦力.md"]
+  },
+  {
+    "id": "S0007",
+    "labels": ["Go/London Go club.md"]
+  },
+  {
+    "id": "S0688",
+    "labels": ["Books/浮生六记.md"]
+  },
+  {
+    "id": "S1093",
+    "labels": []
+  },
+  {
+    "id": "S0595",
+    "labels": ["Go/输棋之后.md"]
+  },
+  {
+    "id": "S0417",
+    "labels": ["Papers/Pneunets.md"]
+  },
+  {
+    "id": "S0426",
+    "labels": ["Projects/Gripper/Regulator comparison.md"]
+  },
+  {
+    "id": "S0612",
+    "labels": ["Cooking/口水鸡.md"]
+  },
+  {
+    "id": "S0686",
+    "labels": ["Books/人间词话 王国维.md"]
+  },
+  {
+    "id": "S0383",
+    "labels": []
+  },
+  {
+    "id": "S0900",
+    "labels": ["Books/我与地坛.md"]
+  },
+  {
+    "id": "S1465",
+    "labels": ["Work/Meetings/2026-09-18 读书会.md"]
+  },
+  {
+    "id": "S0987",
+    "labels": []
+  },
+  {
+    "id": "S1293",
+    "labels": ["Projects/Gripper/手指内腔 design.md"]
+  },
+  {
+    "id": "S1240",
+    "labels": ["Papers/SimCLR.md"]
+  },
+  {
+    "id": "S0596",
+    "labels": ["People/爸爸的膝盖.md"]
+  },
+  {
+    "id": "S0806",
+    "labels": ["Research/Robot learning/Sim2real 焦虑.md"]
+  },
+  {
+    "id": "S0723",
+    "labels": []
+  },
+  {
+    "id": "S0397",
+    "labels": []
+  },
+  {
+    "id": "S1123",
+    "labels": ["Ideas/Soft gripper naming.md"]
+  },
+  {
+    "id": "S0496",
+    "labels": ["Papers/Genie.md"]
+  },
+  {
+    "id": "S1022",
+    "labels": ["Work/Lab/Cluster down again.md"]
+  },
+  {
+    "id": "S0600",
+    "labels": ["Tea/蒙顶甘露.md"]
+  },
+  {
+    "id": "S0535",
+    "labels": ["Travel/京都红叶.md"]
+  },
+  {
+    "id": "S0013",
+    "labels": ["Code/uv cheatsheet.md"]
+  },
+  {
+    "id": "S1119",
+    "labels": ["Research/Robot learning/今天的实验失败了.md"]
+  },
+  {
+    "id": "S0730",
+    "labels": []
+  },
+  {
+    "id": "S0109",
+    "labels": ["Go/Move 37.md"]
+  },
+  {
+    "id": "S0598",
+    "labels": ["People/成都老同学.md"]
+  },
+  {
+    "id": "S1424",
+    "labels": []
+  },
+  {
+    "id": "S0226",
+    "labels": []
+  },
+  {
+    "id": "S0662",
+    "labels": ["Cooking/东坡肉.md"]
+  },
+  {
+    "id": "S0211",
+    "labels": []
+  },
+  {
+    "id": "S0591",
+    "labels": ["Home/家里的茶桌.md", "Tea/茶席.md"]
+  },
+  {
+    "id": "S0865",
+    "labels": ["Projects/Gripper/液态金属 strain sensor.md"]
+  },
+  {
+    "id": "S0213",
+    "labels": ["Cycling/Brighton ride debrief.md", "Cycling/Brighton 之后.md"]
+  },
+  {
+    "id": "S1065",
+    "labels": ["Research/Robot learning/Offline RL vs BC.md"]
+  },
+  {
+    "id": "S1035",
+    "labels": ["Running/Race week 睡不着.md"]
+  },
+  {
+    "id": "S0488",
+    "labels": ["Ideas/Gripper failure taxonomy.md"]
+  },
+  {
+    "id": "S1467",
+    "labels": ["Tea/龙井.md"]
+  },
+  {
+    "id": "S0999",
+    "labels": ["Go/死活 problem of the week.md"]
+  },
+  {
+    "id": "S0034",
+    "labels": ["Books/GEB.md"]
+  },
+  {
+    "id": "S0297",
+    "labels": ["Projects/Gripper/Serial protocol.md"]
+  },
+  {
+    "id": "S0936",
+    "labels": ["Cooking/夫妻肺片.md"]
+  },
+  {
+    "id": "S1262",
+    "labels": ["Travel/回家前 to-do.md"]
+  },
+  {
+    "id": "S1085",
+    "labels": ["Research/World models/Latent dynamics reading list.md"]
+  },
+  {
+    "id": "S1499",
+    "labels": ["Maths/特征值与特征向量.md"]
+  },
+  {
+    "id": "S0763",
+    "labels": ["Chinese/繁体 vs 简体.md"]
+  },
+  {
+    "id": "S0153",
+    "labels": []
+  },
+  {
+    "id": "S0250",
+    "labels": []
+  },
+  {
+    "id": "S0870",
+    "labels": []
+  },
+  {
+    "id": "S0654",
+    "labels": ["Tea/福鼎白茶.md"]
+  },
+  {
+    "id": "S1224",
+    "labels": ["Running/Bad run 心情不好.md"]
+  },
+  {
+    "id": "S0950",
+    "labels": ["Chinese/平仄入门.md"]
+  },
+  {
+    "id": "S0552",
+    "labels": ["Running/Half marathon plan.md"]
+  },
+  {
+    "id": "S0066",
+    "labels": ["Running/Tempo Tuesday.md"]
+  },
+  {
+    "id": "S0956",
+    "labels": ["Research/World models/世界模型和物理直觉.md"]
+  },
+  {
+    "id": "S1445",
+    "labels": ["Travel/Places to go back to.md"]
+  },
+  {
+    "id": "S0168",
+    "labels": ["Cycling/Puncture repair.md"]
+  },
+  {
+    "id": "S0102",
+    "labels": ["Photography/ND filter.md"]
+  },
+  {
+    "id": "S0608",
+    "labels": ["Cooking/番茄炒蛋.md"]
+  },
+  {
+    "id": "S0525",
+    "labels": ["Cycling/骑车去上班.md"]
+  },
+  {
+    "id": "S0649",
+    "labels": ["Go/输棋之后.md"]
+  },
+  {
+    "id": "S1309",
+    "labels": ["Work/Meetings/2026-08-27 Safety follow-up.md"]
+  },
+  {
+    "id": "S0726",
+    "labels": []
+  },
+  {
+    "id": "S1136",
+    "labels": ["Cooking/Chili oil.md"]
+  },
+  {
+    "id": "S0148",
+    "labels": ["Books/Pachinko.md"]
+  },
+  {
+    "id": "S1450",
+    "labels": ["Running/早起跑步还是下班跑.md"]
+  },
+  {
+    "id": "S1498",
+    "labels": []
+  },
+  {
+    "id": "S1284",
+    "labels": ["Go/Sente 先手.md"]
+  },
+  {
+    "id": "S1201",
+    "labels": ["Papers/批归一化 为什么有用.md"]
+  },
+  {
+    "id": "S0881",
+    "labels": ["Maths/凸集与凸函数.md"]
+  },
+  {
+    "id": "S0490",
+    "labels": ["People/Gift ideas bank.md"]
+  },
+  {
+    "id": "S1054",
+    "labels": ["Projects/Gripper/Grasp success table.md"]
+  },
+  {
+    "id": "S0286",
+    "labels": ["Research/World models/Imagination rollout length.md"]
+  },
+  {
+    "id": "S0118",
+    "labels": ["Travel/Quiraing again.md"]
+  },
+  {
+    "id": "S1451",
+    "labels": []
+  },
+  {
+    "id": "S0785",
+    "labels": []
+  },
+  {
+    "id": "S1373",
+    "labels": ["Go/Sente 先手.md"]
+  },
+  {
+    "id": "S0420",
+    "labels": ["Projects/Gripper/Serial protocol.md"]
+  },
+  {
+    "id": "S0568",
+    "labels": ["Cycling/Lea Valley towpath.md"]
+  },
+  {
+    "id": "S0663",
+    "labels": ["Cooking/酸辣粉.md"]
+  },
+  {
+    "id": "S0459",
+    "labels": ["Ideas/Newsletter for lab.md"]
+  },
+  {
+    "id": "S0607",
+    "labels": ["Home/搬进来的第一年.md"]
+  },
+  {
+    "id": "S0503",
+    "labels": ["Books/苏轼词摘.md"]
+  },
+  {
+    "id": "S0362",
+    "labels": ["Code/JAX random keys.md"]
+  },
+  {
+    "id": "S1171",
+    "labels": ["Papers/SayCan.md"]
+  },
+  {
+    "id": "S0030",
+    "labels": ["Films/Ozu notes.md"]
+  },
+  {
+    "id": "S0476",
+    "labels": ["Papers/DDIM.md"]
+  },
+  {
+    "id": "S1264",
+    "labels": ["Papers/四足机器人 sim2real 读后.md"]
+  },
+  {
+    "id": "S0216",
+    "labels": ["Books/Dark Forest 黑暗森林 and lab politics.md"]
+  },
+  {
+    "id": "S0866",
+    "labels": ["Music/Songs to learn.md"]
+  },
+  {
+    "id": "S0531",
+    "labels": ["Chinese/妈妈说的话.md"]
+  },
+  {
+    "id": "S0387",
+    "labels": ["Papers/颗粒阻塞抓手.md"]
+  },
+  {
+    "id": "S0919",
+    "labels": ["Photography/下雨天 street shots.md"]
+  },
+  {
+    "id": "S1102",
+    "labels": ["Cycling/Epping Forest loop.md"]
+  },
+  {
+    "id": "S0429",
+    "labels": ["Work/Lab/Marking rubric.md"]
+  },
+  {
+    "id": "S0642",
+    "labels": ["Chinese/春望.md"]
+  },
+  {
+    "id": "S0553",
+    "labels": ["Running/Pace maths.md"]
+  },
+  {
+    "id": "S0976",
+    "labels": ["Tea/铁观音 清香还是浓香.md"]
+  },
+  {
+    "id": "S1278",
+    "labels": ["Code/matplotlib for papers.md"]
+  },
+  {
+    "id": "S1175",
+    "labels": ["Maths/trace trick.md"]
+  },
+  {
+    "id": "S1399",
+    "labels": ["Maths/旋转矩阵 vs 欧拉角.md"]
+  },
+  {
+    "id": "S0235",
+    "labels": []
+  },
+  {
+    "id": "S1056",
+    "labels": ["Photography/摄影 and 诗.md"]
+  },
+  {
+    "id": "S0167",
+    "labels": ["Cycling/Strava.md"]
+  },
+  {
+    "id": "S0356",
+    "labels": ["Work/Lab/Office hours.md"]
+  },
+  {
+    "id": "S0559",
+    "labels": ["Projects/Gripper/Silicone casting recipe.md"]
+  },
+  {
+    "id": "S0609",
+    "labels": ["Cooking/蛋炒饭.md"]
+  },
+  {
+    "id": "S0338",
+    "labels": ["Projects/Gripper/Degassing without a chamber.md"]
+  },
+  {
+    "id": "S1114",
+    "labels": ["Cooking/Sunday call 记下来的.md"]
+  },
+  {
+    "id": "S1040",
+    "labels": []
+  },
+  {
+    "id": "S1326",
+    "labels": ["Music/指尖疼.md"]
+  },
+  {
+    "id": "S0445",
+    "labels": ["Work/Lab/Conda env on cluster.md"]
+  },
+  {
+    "id": "S0466",
+    "labels": ["Work/Lab/SLURM basics.md"]
+  },
+  {
+    "id": "S0796",
+    "labels": ["Go/小目一间高挂.md"]
+  },
+  {
+    "id": "S0412",
+    "labels": ["People/春节回家.md"]
+  },
+  {
+    "id": "S0073",
+    "labels": ["Cooking/糖色.md"]
+  },
+  {
+    "id": "S0442",
+    "labels": ["Code/CUDA OOM checklist.md"]
+  },
+  {
+    "id": "S1252",
+    "labels": []
+  },
+  {
+    "id": "S0107",
+    "labels": ["Films/Arrival.md"]
+  },
+  {
+    "id": "S0415",
+    "labels": ["Ideas/Cycling route generator.md"]
+  },
+  {
+    "id": "S0124",
+    "labels": ["Books/Exhalation.md"]
+  },
+  {
+    "id": "S1305",
+    "labels": ["Photography/HP5 pushed to 1600.md"]
+  },
+  {
+    "id": "S1094",
+    "labels": ["Maths/Extended Kalman filter linearisation.md"]
+  },
+  {
+    "id": "S0095",
+    "labels": ["Home/Desk setup.md"]
+  },
+  {
+    "id": "S0157",
+    "labels": ["Books/Braiding Sweetgrass.md"]
+  },
+  {
+    "id": "S1014",
+    "labels": ["Research/World models/世界模型和物理直觉.md"]
+  },
+  {
+    "id": "S0536",
+    "labels": ["Travel/京都的茶室.md"]
+  },
+  {
+    "id": "S1343",
+    "labels": ["Papers/CLIPort.md"]
+  },
+  {
+    "id": "S0128",
+    "labels": ["Cooking/Rice cooker ratio.md"]
+  },
+  {
+    "id": "S0620",
+    "labels": ["Research/World models/今天的实验.md"]
+  },
+  {
+    "id": "S0628",
+    "labels": ["Cycling/链条换了.md"]
+  },
+  {
+    "id": "S1242",
+    "labels": ["Work/Meetings/2026-10-06 和 Okafor 收尾.md"]
+  },
+  {
+    "id": "S1009",
+    "labels": ["Work/Meetings/2026-09-25 Wei 送别.md"]
+  },
+  {
+    "id": "S0983",
+    "labels": ["Projects/Gripper/手指内腔 design.md"]
+  },
+  {
+    "id": "S0234",
+    "labels": []
+  },
+  {
+    "id": "S1217",
+    "labels": []
+  },
+  {
+    "id": "S0951",
+    "labels": ["Maths/雅可比矩阵直觉.md"]
+  },
+  {
+    "id": "S1276",
+    "labels": ["Home/Spring balcony 计划.md"]
+  },
+  {
+    "id": "S1287",
+    "labels": ["Research/Robot learning/Rebuttal draft 思路.md"]
+  },
+  {
+    "id": "S1487",
+    "labels": ["Home/Sunday reset.md"]
+  },
+  {
+    "id": "S0481",
+    "labels": ["Projects/Gripper/Delamination.md"]
+  },
+  {
+    "id": "S1440",
+    "labels": ["Tea/蒙顶甘露.md"]
+  },
+  {
+    "id": "S0049",
+    "labels": ["Films/让子弹飞.md"]
+  },
+  {
+    "id": "S1331",
+    "labels": ["Research/Robot learning/遥操作数据太脏.md"]
+  },
+  {
+    "id": "S0514",
+    "labels": ["Home/搬进来的第一年.md"]
+  },
+  {
+    "id": "S1196",
+    "labels": ["Research/World models/Latent size ablation.md"]
+  },
+  {
+    "id": "S0506",
+    "labels": ["People/周日电话.md"]
+  },
+  {
+    "id": "S0624",
+    "labels": ["Chinese/成语整理.md"]
+  },
+  {
+    "id": "S0780",
+    "labels": ["Cooking/在家做冷锅串串.md"]
+  },
+  {
+    "id": "S0131",
+    "labels": ["Home/Leaking kitchen tap.md"]
+  },
+  {
+    "id": "S1481",
+    "labels": ["Work/Meetings/2026-10-05 Lab meeting 小结.md"]
+  },
+  {
+    "id": "S0206",
+    "labels": ["Travel/Skye driving notes.md"]
+  },
+  {
+    "id": "S1008",
+    "labels": ["Tea/Anxi Tieguanyin farm.md"]
+  },
+  {
+    "id": "S0454",
+    "labels": ["Research/World models/Run 14 diverged.md"]
+  },
+  {
+    "id": "S0974",
+    "labels": ["Running/Shoes.md"]
+  },
+  {
+    "id": "S1053",
+    "labels": ["Cooking/口水鸡.md"]
+  },
+  {
+    "id": "S1097",
+    "labels": ["Ideas/Negative results.md"]
+  },
+  {
+    "id": "S1368",
+    "labels": ["Research/World models/为什么要预测而不是重建.md"]
+  },
+  {
+    "id": "S1063",
+    "labels": ["Running/跑步时想起的诗.md"]
+  },
+  {
+    "id": "S0262",
+    "labels": ["Papers/Dreamer v1.md"]
+  },
+  {
+    "id": "S1141",
+    "labels": ["Books/杜甫与草堂.md"]
+  },
+  {
+    "id": "S1172",
+    "labels": ["Work/Lab/Cluster down again.md"]
+  },
+  {
+    "id": "S0848",
+    "labels": ["Go/棋力进步计划.md"]
+  },
+  {
+    "id": "S0277",
+    "labels": ["Research/Robot learning/扩散策略笔记.md"]
+  },
+  {
+    "id": "S1109",
+    "labels": ["Papers/DQN.md"]
+  },
+  {
+    "id": "S1388",
+    "labels": ["Music/Ruth 说 slow down.md"]
+  },
+  {
+    "id": "S0975",
+    "labels": ["Books/呐喊.md"]
+  },
+  {
+    "id": "S0063",
+    "labels": ["Photography/Gear list.md"]
+  },
+  {
+    "id": "S0643",
+    "labels": ["Tea/第七泡.md"]
+  },
+  {
+    "id": "S0631",
+    "labels": ["Cooking/Chengdu 想吃的 list.md", "Travel/成都想吃的.md"]
+  },
+  {
+    "id": "S0980",
+    "labels": ["Projects/Gripper/爸爸问我在做什么.md"]
+  },
+  {
+    "id": "S0767",
+    "labels": ["Running/Half marathon 目标.md"]
+  },
+  {
+    "id": "S0808",
+    "labels": ["Films/想和爸妈一起看的片子.md"]
+  },
+  {
+    "id": "S0016",
+    "labels": ["Photography/Exposure maths.md"]
+  },
+  {
+    "id": "S0543",
+    "labels": ["Books/许渊冲的翻译.md"]
+  },
+  {
+    "id": "S0393",
+    "labels": ["People/小雨.md"]
+  },
+  {
+    "id": "S0630",
+    "labels": ["Running/跑完吃什么.md"]
+  },
+  {
+    "id": "S1491",
+    "labels": ["Go/围棋与书法.md"]
+  },
+  {
+    "id": "S0197",
+    "labels": ["Running/Race day checklist.md"]
+  },
+  {
+    "id": "S0637",
+    "labels": ["Music/练琴记录 五月.md"]
+  },
+  {
+    "id": "S0704",
+    "labels": []
+  },
+  {
+    "id": "S1432",
+    "labels": ["Code/汉字练习表 script.md"]
+  },
+  {
+    "id": "S0242",
+    "labels": []
+  },
+  {
+    "id": "S0804",
+    "labels": ["Travel/Fushimi Inari at dawn.md"]
+  },
+  {
+    "id": "S0155",
+    "labels": ["Books/Never Let Me Go.md"]
+  },
+  {
+    "id": "S1421",
+    "labels": ["Travel/京都的茶室.md"]
+  },
+  {
+    "id": "S0742",
+    "labels": ["Go/黑白之间.md"]
+  },
+  {
+    "id": "S1204",
+    "labels": ["Home/Bathroom mould.md", "Home/Landlord emails.md"]
+  },
+  {
+    "id": "S1024",
+    "labels": ["Maths/Gradient descent step size.md"]
+  },
+  {
+    "id": "S0239",
+    "labels": []
+  },
+  {
+    "id": "S0945",
+    "labels": ["Films/活着 (Films and TV).md"]
+  },
+  {
+    "id": "S0988",
+    "labels": ["Travel/回成都清单.md"]
+  },
+  {
+    "id": "S0811",
+    "labels": ["Running/成都跑步 vs London.md"]
+  },
+  {
+    "id": "S0968",
+    "labels": ["Photography/Portraits of Sam.md"]
+  },
+  {
+    "id": "S0959",
+    "labels": ["Research/World models/为什么要预测而不是重建.md"]
+  },
+  {
+    "id": "S0500",
+    "labels": ["Work/Lab/Marking rubric.md"]
+  },
+  {
+    "id": "S1415",
+    "labels": [
+      "Research/World models/TD-MPC2 comparison.md",
+      "Research/World models/为什么要预测而不是重建.md"
+    ]
+  },
+  {
+    "id": "S0449",
+    "labels": ["Projects/Gripper/硅胶硬度.md"]
+  },
+  {
+    "id": "S0041",
+    "labels": ["Books/活着.md"]
+  },
+  {
+    "id": "S1064",
+    "labels": []
+  },
+  {
+    "id": "S0544",
+    "labels": ["Tea/早晨的茶.md"]
+  },
+  {
+    "id": "S0885",
+    "labels": ["Chinese/繁体 vs 简体.md"]
+  },
+  {
+    "id": "S0941",
+    "labels": ["Cooking/跟妈妈视频学做菜.md"]
+  },
+  {
+    "id": "S1354",
+    "labels": ["Papers/Flow matching.md"]
+  },
+  {
+    "id": "S1195",
+    "labels": ["Go/AlphaGo and world models.md"]
+  },
+  {
+    "id": "S0890",
+    "labels": ["Films/Perfect Days.md"]
+  },
+  {
+    "id": "S0788",
+    "labels": []
+  },
+  {
+    "id": "S0766",
+    "labels": ["Cooking/Banana bread disaster.md"]
+  },
+  {
+    "id": "S0760",
+    "labels": ["Cycling/Epping cafe stops.md"]
+  },
+  {
+    "id": "S1271",
+    "labels": ["Books/呐喊.md"]
+  },
+  {
+    "id": "S0539",
+    "labels": ["Books/万历十五年.md"]
+  },
+  {
+    "id": "S0272",
+    "labels": ["Projects/Gripper/气泵选型.md"]
+  },
+  {
+    "id": "S0359",
+    "labels": ["Projects/Gripper/Cure time vs temperature.md"]
+  },
+  {
+    "id": "S1263",
+    "labels": ["Papers/GPT-3 few-shot.md"]
+  },
+  {
+    "id": "S0401",
+    "labels": ["Papers/LoRA.md", "Papers/OpenVLA.md"]
+  },
+  {
+    "id": "S0446",
+    "labels": ["Work/Lab/Office hours.md"]
+  },
+  {
+    "id": "S0052",
+    "labels": ["Travel/青城山.md"]
+  },
+  {
+    "id": "S0884",
+    "labels": []
+  },
+  {
+    "id": "S1320",
+    "labels": ["Ideas/想家.md"]
+  },
+  {
+    "id": "S1067",
+    "labels": ["Tea/大红袍.md"]
+  },
+  {
+    "id": "S1482",
+    "labels": ["Home/洗衣机异响.md"]
+  },
+  {
+    "id": "S0006",
+    "labels": ["Running/Hackney Half.md"]
+  },
+  {
+    "id": "S0759",
+    "labels": ["Tea/Fujian packing list.md"]
+  },
+  {
+    "id": "S1391",
+    "labels": []
+  },
+  {
+    "id": "S0473",
+    "labels": ["Research/Robot learning/Why does DDIM work.md"]
+  },
+  {
+    "id": "S0305",
+    "labels": ["Work/Lab/Fire drill.md"]
+  },
+  {
+    "id": "S0672",
+    "labels": []
+  },
+  {
+    "id": "S0162",
+    "labels": ["Cooking/Knife sharpening.md"]
+  },
+  {
+    "id": "S0961",
+    "labels": ["Cooking/凉拌黄瓜.md"]
+  },
+  {
+    "id": "S0160",
+    "labels": ["Cooking/Dan dan noodles attempt 3.md"]
+  },
+  {
+    "id": "S0838",
+    "labels": ["Chinese/听写 dictation.md"]
+  },
+  {
+    "id": "S0502",
+    "labels": ["Chinese/水调歌头.md"]
+  },
+  {
+    "id": "S0237",
+    "labels": []
+  },
+  {
+    "id": "S1233",
+    "labels": ["Work/Meetings/2026-09-01 Okafor next year.md"]
+  },
+  {
+    "id": "S0705",
+    "labels": ["Home/洗衣机异响.md"]
+  },
+  {
+    "id": "S0720",
+    "labels": []
+  },
+  {
+    "id": "S0807",
+    "labels": ["Books/流浪地球.md"]
+  },
+  {
+    "id": "S0746",
+    "labels": ["Chinese/古诗背诵进度.md"]
+  },
+  {
+    "id": "S1219",
+    "labels": []
+  },
+  {
+    "id": "S0337",
+    "labels": ["Research/Robot learning/扩散策略笔记.md"]
+  },
+  {
+    "id": "S0350",
+    "labels": ["Research/World models/CEM planner settings.md"]
+  },
+  {
+    "id": "S0718",
+    "labels": []
+  },
+  {
+    "id": "S0741",
+    "labels": ["Travel/苏格兰的雨.md"]
+  },
+  {
+    "id": "S0329",
+    "labels": ["Papers/KataGo.md"]
+  },
+  {
+    "id": "S0371",
+    "labels": ["People/Gift ideas bank.md"]
+  },
+  {
+    "id": "S0009",
+    "labels": ["Running/Heart rate zones.md"]
+  },
+  {
+    "id": "S0152",
+    "labels": ["Books/Klara and the Sun.md"]
+  },
+  {
+    "id": "S0692",
+    "labels": ["Books/围城 摘抄.md"]
+  },
+  {
+    "id": "S0169",
+    "labels": ["Cycling/Bike fit.md"]
+  },
+  {
+    "id": "S1248",
+    "labels": ["Running/Sunday long run 然后打电话.md"]
+  },
+  {
+    "id": "S0714",
+    "labels": []
+  },
+  {
+    "id": "S0576",
+    "labels": ["Running/Tempo Tuesday.md"]
+  },
+  {
+    "id": "S1079",
+    "labels": ["Code/pytest fixtures.md"]
+  }
+]

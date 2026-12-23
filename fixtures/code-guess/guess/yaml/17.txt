@@ -1,0 +1,10 @@
+openapi: 3.1.0
+info:
+  title: Instrument booking API
+  version: 0.2.0
+paths:
+  /instruments:
+    get:
+      responses:
+        '200':
+          description: Available instruments

@@ -1,0 +1,98 @@
+# Lint and typecheck on every pull request and every push to main (docs/release-workflow.md). The unit
+# suites run by hand, on any one system; nothing runs on a timer. Every merge passes the whole suite
+# on a Mac before it lands.
+#
+# Read-only, with no secrets: a pull request from anyone runs here safely. Every action is pinned
+# to a full commit, and nothing is cached, so no run can leave anything for the next.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      os:
+        description: The system to run the unit suites on
+        type: choice
+        options: [macos-15, ubuntu-24.04, windows-2025]
+        default: macos-15
+      files:
+        description: Only these test files or folders, separated by spaces (empty for every unit suite)
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Lint and typecheck
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Node, pnpm and the dependencies
+        uses: ./.github/actions/setup
+      - name: Lint
+        run: pnpm -s lint
+      - name: Typecheck
+        run: pnpm -s typecheck
+
+  unit:
+    name: Unit suites (${{ inputs.os || 'by hand' }})
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ${{ inputs.os }}
+    # Advisory on Linux until the preview, and on Windows until it has been seen passing.
+    continue-on-error: ${{ inputs.os != 'macos-15' }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Node, pnpm and the dependencies
+        uses: ./.github/actions/setup
+      # Pompom uses Apple's own git on a Mac (xcrun), never Homebrew's; the image's default Xcode
+      # may carry a git older than the 2.41 history needs, which turns history off and fails its
+      # tests. Choose the newest Xcode the image has, and show its git.
+      - name: The newest Xcode, for Apple's git
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          newest=$(find /Applications -maxdepth 1 -name "Xcode_*.app" | sort -V | tail -1)
+          sudo xcode-select -s "$newest"
+          xcrun git --version
+      # Windows' own temporary folder is in %USERPROFILE%\AppData, where an opened file's grant
+      # never reaches (step 4 plan, part 1), and is named by an 8.3 short name (RUNNER~1). The
+      # runner's D:\ lets other users change it, which Pompom's own folders refuse (private.ts). So
+      # the tests' temporary folder is one in the account's own profile, named in full.
+      - name: A temporary folder of the account's own, on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $t = Join-Path $env:USERPROFILE "pompom-tmp"
+          New-Item -ItemType Directory -Force $t | Out-Null
+          "TEMP=$t" >> $env:GITHUB_ENV
+          "TMP=$t" >> $env:GITHUB_ENV
+      # A run by hand may name its files (a stream checking its own suites on one system: the whole
+      # Windows suite outlasts the job's time). Passed through the environment, never into the script.
+      - name: Unit suites
+        env:
+          FILES: ${{ inputs.files }}
+        shell: bash
+        run: |
+          if [ -n "$FILES" ]; then
+            read -ra files <<< "$FILES"
+            for f in "${files[@]}"; do
+              case "$f" in -*) echo "Not a file: $f" >&2; exit 2 ;; esac
+            done
+            pnpm -s exec vitest run "${files[@]}"
+          else
+            pnpm -s test:unit
+          fi

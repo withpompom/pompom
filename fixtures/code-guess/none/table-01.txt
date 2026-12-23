@@ -1,0 +1,5 @@
+| Station | Accepted | Rejected |
+| --- | ---: | ---: |
+| East bank | 84 | 2 |
+| Garden gate | 71 | 5 |
+| Old bridge | 92 | 0 |

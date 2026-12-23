@@ -1,0 +1,4 @@
+<picture>
+  <source media="(min-width: 800px)" srcset="/maps/valley-wide.webp">
+  <img src="/maps/valley-narrow.webp" alt="Route through the valley" width="640" height="480">
+</picture>

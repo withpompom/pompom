@@ -1,0 +1,7 @@
+#include <stdio.h>
+#include <errno.h>
+int close_report(FILE *stream) {
+    if (fflush(stream) == EOF) return errno;
+    if (fclose(stream) == EOF) return errno;
+    return 0;
+}

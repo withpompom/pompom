@@ -1,0 +1,5 @@
+protocol FrameSource: Sendable {
+    associatedtype Frame: Sendable
+    func nextFrame() async throws -> Frame?
+    func stop() async
+}

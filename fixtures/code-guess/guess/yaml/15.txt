@@ -1,0 +1,10 @@
+backup:
+  sources:
+    - path: ./notebooks
+      exclude: ['*.tmp', '.cache/']
+    - path: ./photographs
+      exclude: ['previews/']
+  retention:
+    daily: 7
+    weekly: 4
+    monthly: 6

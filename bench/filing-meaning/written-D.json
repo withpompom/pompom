@@ -1,0 +1,1227 @@
+[
+ {
+  "id": "D001",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "The heating clicked on for the first time this season, 管道发出一连串叮叮当当的声音。Reminded me of my old university dorm，冬天暖气片总是那样响。突然很想念那种吵闹又安心的感觉。",
+  "intended": null
+ },
+ {
+  "id": "D002",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Simulator 里的接触总是穿模，我把求解器的迭代次数调高、时间步长调小，穿透少了很多，but the whole thing runs three times slower。折中了一下，只在抓取阶段用高精度的设置，其余时间保持默认。",
+  "intended": null
+ },
+ {
+  "id": "D003",
+  "lang": "en",
+  "kind": "none",
+  "text": "The train was cancelled, then the replacement was cancelled, then a bus appeared with a driver who clearly did not know the route. We got there eventually, forty minutes late and slightly delirious. Everyone on board shared biscuits, which was the best part of the morning.",
+  "intended": null
+ },
+ {
+  "id": "D004",
+  "lang": "en",
+  "kind": "none",
+  "text": "Next door's drilling started at seven this morning and went on, with brief tragic pauses, until lunch. I put my headphones on and worked through the noise, but I could feel it in my teeth. Left a polite note under their door, then immediately felt bad about it.",
+  "intended": null
+ },
+ {
+  "id": "D005",
+  "lang": "zh",
+  "kind": "home",
+  "text": "又想起那篇用对抗对手打败顶级围棋程序的论文。对手本身很弱，却专门去找评估网络的盲区，摆出自然对局里根本不会出现的局面，强大的系统就崩了。这提醒我：在训练分布里表现好，不等于稳健。我们的世界模型也是学出来的，没有现成规则兜底，碰到数据里没见过的接触情形，可能同样会无声无息地出错。",
+  "intended": "Papers/Go AIs can be beaten.md"
+ },
+ {
+  "id": "D006",
+  "lang": "en",
+  "kind": "near",
+  "text": "Checked the arm's rated payload against the heaviest test object plus the fixture clamps, and we are closer to the limit than I thought. The manual also says the figure drops when the wrist is extended, which is exactly how we hold things out over the table. Might swap the steel clamp for a printed one and drop the water bottle from the object set.",
+  "intended": null
+ },
+ {
+  "id": "D007",
+  "lang": "zh",
+  "kind": "none",
+  "text": "早上醒得比闹钟早，躺在床上什么也不想，听着窗外的鸟叫。这样的清晨一个月也没有几次。我告诉自己今天不急，慢慢刷牙，慢慢煮咖啡，结果还是在八点五十分冲出了家门。",
+  "intended": null
+ },
+ {
+  "id": "D008",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "晚上花了一小时写了个小程序，自动排版可以打印的描红纸，每页放多少个字、字号多大、格子间距都能调，比我手工在 Word 里拉线快太多。Next idea: 让它随机抽字，或者按偏旁分组出题，这样周末的练字不会总是重复同一批。边框还有点粗糙，A4 页边距也没算对。",
+  "intended": "Code/汉字练习表 script.md"
+ },
+ {
+  "id": "D009",
+  "lang": "en",
+  "kind": "none",
+  "text": "Cleaned the oven properly, something I had been avoiding since spring. Two hours, a lot of baking soda, and a surprising amount of burnt cheese from an incident I had completely forgotten. It looks almost new, and I intend to make it last.",
+  "intended": null
+ },
+ {
+  "id": "D010",
+  "lang": "en",
+  "kind": "home",
+  "text": "Finally understood why the encoder can be trained at all when a random draw sits in the middle of the network. Write the latent as the predicted mean plus the predicted spread times a unit-normal noise term, and the randomness becomes an input rather than an operation, so gradients pass straight through to the encoder's outputs. The older likelihood-ratio route is unbiased but so noisy that you need an absurd number of draws. I should add this to the slides for the reading group.",
+  "intended": "Maths/Reparameterisation trick.md"
+ },
+ {
+  "id": "D011",
+  "lang": "zh",
+  "kind": "home",
+  "text": "终于想通了：在自适应优化器里直接给损失加上权重平方惩罚，和真正的权重衰减并不是一回事，因为惩罚项也被自适应的步长缩放了。正确做法是把衰减单独拿出来，每步按固定比例缩小参数，和梯度更新分开。大模型的训练脚本基本都这么做。明天看看 Tom 的脚本有没有用对。",
+  "intended": "Papers/AdamW.md"
+ },
+ {
+  "id": "D012",
+  "lang": "en",
+  "kind": "near",
+  "text": "Set up a nonlinear finite-element simulation of one finger chamber with a hyperelastic material model. The mesh converges slowly and the first inflated shape looks nothing like the photograph, so I suspect the stiffness figure I took from the supplier sheet is off by a lot. I need real tensile measurements before any of this is useful, and a bigger machine.",
+  "intended": null
+ },
+ {
+  "id": "D013",
+  "lang": "zh",
+  "kind": "none",
+  "text": "晚上做了一个很长的梦，梦到自己回到了高中教室，黑板上写满看不懂的题，同桌递给我一张字条，上面是一个我从没见过的名字。醒来之后躺了好一会儿，才分清哪里是现实。",
+  "intended": null
+ },
+ {
+  "id": "D014",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Priya 在论文草稿的共享文档里留了二十几条评论，大部分是 fair 的，but 有三条我实在不同意。先把同意的全部改掉，剩下的写一小段回复，解释为什么我保留原来的写法。明天早上再重读一遍，免得带着情绪回。",
+  "intended": null
+ },
+ {
+  "id": "D015",
+  "lang": "zh",
+  "kind": "near",
+  "text": "下个月学术会议的海报版式还没定。导师说不要放太多字，让路过的人三十秒内看懂我们做了什么。我打算左边放抓取的照片，中间一张系统示意图，右边只留三条结果，配色用学校的深蓝，字号比上次大一号。",
+  "intended": null
+ },
+ {
+  "id": "D016",
+  "lang": "en",
+  "kind": "home",
+  "text": "Simulating the wrist today. Stepping the orientation forward by multiplying with a small skew-symmetric generator is fine for tiny time steps, but I kept drifting off the rotation manifold until I used the proper closed-form update instead of truncating the power series. Worth remembering that two generators only combine by simple addition when they commute, which turns about different axes never do. That is why the order of the small turns matters so much in the integrator.",
+  "intended": "Maths/Matrix exponential.md"
+ },
+ {
+  "id": "D017",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "读了一篇关于触觉皮肤的综述，分成电阻式、电容式、光学式三大类。The optical ones win on resolution but lose on size，电容式在薄度上最好。没有哪个全能，选哪个完全取决于手指里还剩多少空间。",
+  "intended": null
+ },
+ {
+  "id": "D018",
+  "lang": "en",
+  "kind": "home",
+  "text": "Rain on a Chengdu street, the smell of damp stone and frying oil, came back out of nowhere on the way to the station. I would love two weeks at home with my parents but there is too much on, and the training schedule cannot stop either. I should at least write down what to bring, change some money and find a nice set of cups to carry for my mother.",
+  "intended": "Ideas/想家.md"
+ },
+ {
+  "id": "D019",
+  "lang": "en",
+  "kind": "near",
+  "text": "The calibration between the camera and the robot base drifted again after somebody knocked the mount. Redid it by holding a chequerboard in about twenty different poses and the reprojection error came back under one pixel. I should tape a note beside the camera telling whoever bumps it that the routine needs repeating.",
+  "intended": null
+ },
+ {
+  "id": "D020",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "The overhead camera washes out the fingertip markers whenever the window blinds are open，下午三点之后尤其严重。I tried a diffuser sheet and a lower exposure, 勉强可用。也许应该给整个工作台罩一块遮光布，不再依赖天气。",
+  "intended": null
+ },
+ {
+  "id": "D021",
+  "lang": "zh",
+  "kind": "near",
+  "text": "放在窗台边的几个旧试件，三个月后变黄变脆，一拉就掉渣。以前只知道紫外线会让橡胶老化，没想到这么快。以后做耐久实验的样品要避光保存，顺便在登记表里写上每一块的制作日期和存放位置。",
+  "intended": null
+ },
+ {
+  "id": "D022",
+  "lang": "en",
+  "kind": "home",
+  "text": "Marked two reports from the vision module that share almost everything in the control section: identical variable names, the same odd comments, even the paragraphs of explanation line up. One student's version control shows several days of gradual work, the other's shows one big commit three days before the deadline. I do not enjoy this part. Next step is to write it all up factually and give it to Dr Okafor before anyone is told, and then the students get to respond.",
+  "intended": "Work/Lab/Plagiarism case.md"
+ },
+ {
+  "id": "D023",
+  "lang": "en",
+  "kind": "near",
+  "text": "Thought about replacing the single Gaussian output with a mixture of a few components, since the demonstrations clearly show two different ways of approaching the cup. The loss is fiddly because one component tends to take over and the rest die. Might try a handful of separate heads with a penalty that keeps them apart.",
+  "intended": null
+ },
+ {
+  "id": "D024",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Re-deriving the update for the learned noise model today. 把二次型 x 转置 A x 改写成 A 乘以 x x 转置 的对角线之和，整个推导就能一直待在矩阵形式里，不用把每个分量展开写出来。Honestly this one rewrite saves me about half a page every time a Gaussian log-likelihood needs differentiating, 而且出错的地方少很多。",
+  "intended": "Maths/trace trick.md"
+ },
+ {
+  "id": "D025",
+  "lang": "en",
+  "kind": "none",
+  "text": "Passport photo booth ate four pounds and produced a picture in which I look like I have just heard terrible news. The woman at the counter said it was perfectly acceptable and the rules forbid smiling anyway. I will be carrying this face for the next ten years.",
+  "intended": null
+ },
+ {
+  "id": "D026",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "凌晨被一阵很响的雷惊醒，lay awake counting the seconds between the flashes and the thunder，数到两三秒就觉得很近。雨落下来之后反而安静了，不知不觉又睡着，first dream was about a green door that wouldn't open。",
+  "intended": null
+ },
+ {
+  "id": "D027",
+  "lang": "zh",
+  "kind": "near",
+  "text": "要在集群的计算节点上看训练曲线，每次都很麻烦。今天学会了用端口转发把远程的笔记本服务映射到本地浏览器，输一行命令就能打开。写进了启动脚本里，下次直接复制，不用再从头查。",
+  "intended": null
+ },
+ {
+  "id": "D028",
+  "lang": "en",
+  "kind": "near",
+  "text": "Looked at how much motion information is in a plain pairwise flow field computed from fingertip video. It picks up sideways slip nicely when the object has some pattern on it and says nothing at all on a clean white surface. Could be a cheap cue for slip, if the objects we choose for the demo are printed or textured.",
+  "intended": null
+ },
+ {
+  "id": "D029",
+  "lang": "en",
+  "kind": "near",
+  "text": "Worked out how many grasp trials I need to tell an eighty percent success rate from a ninety percent one with reasonable confidence. The answer is depressing: well over a hundred per condition. Either the effect I care about has to be bigger, or I need an experiment that runs overnight without anyone watching it.",
+  "intended": null
+ },
+ {
+  "id": "D030",
+  "lang": "en",
+  "kind": "home",
+  "text": "Pouring the two-part rubber today made my head hurt. The smell is sharp even with the lid off for only a few minutes. Next time I will do it next to the extraction cabinet, open the window and wear gloves, and I should ask Marta whether a small bench can be set up beside it so I am not carrying mixed cups across the room.",
+  "intended": "Projects/Gripper/硅胶气味和通风.md"
+ },
+ {
+  "id": "D031",
+  "lang": "en",
+  "kind": "home",
+  "text": "Swapped the raw parameters for a slowly smoothed copy when running the denoising policy on the arm, and the motion is visibly less twitchy. It makes sense for something that refines its output over many small iterations, since a noisy snapshot gets averaged out. Decay of 0.999 for now. If the response feels sluggish on the fast tasks I will loosen it a little and compare with Tom's recordings.",
+  "intended": "Research/Robot learning/EMA weights.md"
+ },
+ {
+  "id": "D032",
+  "lang": "zh",
+  "kind": "home",
+  "text": "今天推学出来的协方差的更新公式，卡在一个老问题上：对一个矩阵的体积缩放量取对数再求导，答案居然干净得吓人，就是把这个矩阵求逆再沿对角线翻过来。以前每次都要翻书，这回我在草稿纸上用一个小的二乘二例子验证了，顺手记下来。高斯熵和各种散度的优化里到处都会冒出这一项，以后见到就不慌了。",
+  "intended": "Maths/Gradient of log det.md"
+ },
+ {
+  "id": "D033",
+  "lang": "en",
+  "kind": "home",
+  "text": "Back to the air-chamber fingers cast in silicone. A few kilopascals bends them nicely and they lift a couple of hundred grams, but push much higher and they swell unevenly or split. The thing nobody mentions is cycle time: filling and emptying takes a couple of seconds, and without some damping the finger wobbles at the end of each motion. For precision work it still beats grain-filled bags, as long as we accept being tied to a compressed air supply.",
+  "intended": "Papers/Pneunets.md"
+ },
+ {
+  "id": "D034",
+  "lang": "en",
+  "kind": "none",
+  "text": "I keep walking into the same glass door at the end of the corridor. Today a visitor watched me do it, and we both pretended it had not happened. I am considering sticking a small paper bird on it, if only to save my forehead.",
+  "intended": null
+ },
+ {
+  "id": "D035",
+  "lang": "en",
+  "kind": "home",
+  "text": "Put a finger in the warm oven to save a morning and it did harden in barely an hour and a half, but the surface came out pitted with trapped air and the whole thing felt softer than the ones left on the bench. So the shortcut is not worth it. Better to pour several batches in parallel and wait the full four hours at room warmth than to rush one and redo it.",
+  "intended": "Projects/Gripper/Cure time vs temperature.md"
+ },
+ {
+  "id": "D036",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "整理了一下文献管理软件，给每篇论文加了三类标签：主题、有没有代码、读到哪一步。Before this I had four hundred PDFs in a folder named misc, 现在至少能按类型过滤了。还剩一批没有元数据的老文件，周末再慢慢补。",
+  "intended": null
+ },
+ {
+  "id": "D037",
+  "lang": "zh",
+  "kind": "home",
+  "text": "上周长跑又在开头跑得太快，感觉很好就提了速，七公里之后整个人垮掉，最后三公里是走完的。写论文也是一样：修改的第一个月精力充沛，又加一张图又重排讨论，到了第八周已经耗尽，截止日期却还在两周以后。节奏比努力程度更重要，没有人在入学第一年告诉过我。",
+  "intended": "Ideas/Half marathon as research metaphor.md"
+ },
+ {
+  "id": "D038",
+  "lang": "zh",
+  "kind": "near",
+  "text": "试着把摄像头从三十帧改成六十帧，编码器输入的文件大小翻了接近一倍，硬盘很快就满了。后来换了压缩更狠的编码格式，体积降下来，但某些帧里的手指边缘出现了块状的瑕疵。到底要不要这么高的帧率，还得先看动作本身快不快。",
+  "intended": null
+ },
+ {
+  "id": "D039",
+  "lang": "en",
+  "kind": "near",
+  "text": "Wondering about chopping continuous arm commands into a few hundred bins and treating them like words, the way the large vision-language-action models do. Binning loses precision for fine contact work, which is where we need it most. Maybe a coarse bin plus a small continuous correction on top would do.",
+  "intended": null
+ },
+ {
+  "id": "D040",
+  "lang": "en",
+  "kind": "none",
+  "text": "Lost my keys somewhere between the shop and the flat and spent an hour retracing every step. They were in the pocket of the coat I was wearing, the one I had checked twice. Sam laughed so hard that he had to sit down on the stairs.",
+  "intended": null
+ },
+ {
+  "id": "D041",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Left my umbrella on the bus again。我这辈子大概已经丢了二十把伞，每一把都是在下雨快停的时候忘掉的。This time I bought a cheap one at the station，打算坚持用到它自己坏掉为止。",
+  "intended": null
+ },
+ {
+  "id": "D042",
+  "lang": "en",
+  "kind": "none",
+  "text": "Need a birthday gift for my father and, as every year, no ideas at all. He says he wants nothing, which is the most reliable way to guarantee that I will fret for a month. Perhaps a good thermos, or a book of old maps of Sichuan.",
+  "intended": null
+ },
+ {
+  "id": "D043",
+  "lang": "en",
+  "kind": "none",
+  "text": "Finally got my hair cut after putting it off for two months. The barber asked what I did and I said robots and he nodded the way people do when they have decided not to ask. It rained on the walk home and I had no umbrella, so the new haircut lasted about eleven minutes.",
+  "intended": null
+ },
+ {
+  "id": "D044",
+  "lang": "zh",
+  "kind": "none",
+  "text": "今天花了整个下午大扫除，擦了窗户、拖了地，还把冰箱里过期的酱料都清理掉。扔出去整整一大袋，有的瓶子上面的日期已经是两年前。收拾完坐在地板上喝水，觉得整个房子都在呼吸。",
+  "intended": null
+ },
+ {
+  "id": "D045",
+  "lang": "en",
+  "kind": "home",
+  "text": "A flexible bag of fine grains that flows around whatever it touches, then locks solid once the air is pumped out. Lovely idea for lifting odd shapes with almost no mechanism. But the force is hard to control precisely, a small change in suction makes a big difference, and the grains can scratch or crush anything fragile. I have decided it is not the route for our fingers, though a hybrid might be worth a thought.",
+  "intended": "Papers/颗粒阻塞抓手.md"
+ },
+ {
+  "id": "D046",
+  "lang": "en",
+  "kind": "none",
+  "text": "An invitation arrived for a wedding in September, a friend from my undergraduate days. I am genuinely happy for them and also already worried about what to wear, how to get there, and whether I can bear the dancing. Replied yes, which at least settles one of the three.",
+  "intended": null
+ },
+ {
+  "id": "D047",
+  "lang": "zh",
+  "kind": "none",
+  "text": "今天在路边看到一只橘猫趴在自行车座上睡觉，人来人往它连眼睛都不睁。我蹲下去拍了张照，它抬眼看了我一秒，又继续睡。想到自己周一早上也想这样，什么都不管，只管被太阳晒着。",
+  "intended": null
+ },
+ {
+  "id": "D048",
+  "lang": "en",
+  "kind": "home",
+  "text": "Could we thread a hair-thin channel of a conductive alloy that stays runny at room temperature through the finger? As the finger bends the channel stretches and its resistance rises, and a simple bridge circuit would read it with no exotic electronics. Better than the camera idea because it adds almost no volume. The open question is filling the channel without trapping air, since the stuff is thick and clings to the walls. Maybe pre-fill and seal both ends, then leave it a day.",
+  "intended": "Projects/Gripper/液态金属 strain sensor.md"
+ },
+ {
+  "id": "D049",
+  "lang": "zh",
+  "kind": "near",
+  "text": "最近在想手掌的结构，不只是手指。如果掌心也能微微凹陷，抓圆形物体时接触面会更大，也许比单纯加长手指有效。先用泡沫板剪一个粗糙的模型，找几个不同大小的球试一试，再决定要不要开模。",
+  "intended": null
+ },
+ {
+  "id": "D050",
+  "lang": "en",
+  "kind": "home",
+  "text": "Cannot stop thinking about the argument that decades of hand-crafted knowledge keep losing to general methods that simply get more compute. I agree when I look at self-play engines and large language models. What bothers me is that I spent three months tuning link lengths by hand, and I cannot run a hundred thousand games on a soft finger. Maybe the argument assumes cheap experiments, which our hardware does not offer.",
+  "intended": "Papers/苦涩的教训.md"
+ },
+ {
+  "id": "D051",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "和 Priya 聊到到底投会议还是期刊。Conference is faster and the community is here，期刊则篇幅长，可以把软体手的细节都讲清楚。我倾向先投会议，再把完整版扩成期刊论文，至少不用现在就决定全部。",
+  "intended": null
+ },
+ {
+  "id": "D052",
+  "lang": "zh",
+  "kind": "near",
+  "text": "解线性方程组时结果忽大忽小，最后发现是矩阵的条件数大到离谱，几乎是奇异的。输入里有两列几乎成比例，舍入误差被无限放大了。去掉一列之后立刻稳定，这种数值上的小坑，每过几个月就要再踩一次。",
+  "intended": null
+ },
+ {
+  "id": "D053",
+  "lang": "zh",
+  "kind": "near",
+  "text": "做了个最简单的随机森林当对照，用几个手工提取的接触特征预测抓取是否成功，准确率居然只比我的神经网络低三个点。这提醒我，在宣称复杂方法有效之前，一定要先放一个朴素的基线在论文里，免得审稿人帮我放。",
+  "intended": null
+ },
+ {
+  "id": "D054",
+  "lang": "en",
+  "kind": "none",
+  "text": "My phone screen cracked on the pavement outside the station, just a diagonal line from corner to corner. The repair shop says forty pounds and an hour. I will do it on Saturday, and meanwhile I am pretending that the line is a feature, a sort of modernist design decision.",
+  "intended": null
+ },
+ {
+  "id": "D055",
+  "lang": "en",
+  "kind": "home",
+  "text": "Mock-up for the tactile idea: a soft skin with a camera looking up from beneath, so every touch becomes a picture of how a pattern of printed dots has shifted. The appeal is resolution, you get something close to a relief map of what the finger is pressing. The worry is bulk, since the optics have to fit inside a finger two centimetres wide, and the dots rub off with use, so I would need a plan for resurfacing.",
+  "intended": "Papers/GelSight.md"
+ },
+ {
+  "id": "D056",
+  "lang": "zh",
+  "kind": "near",
+  "text": "接触力和位移的关系不是直线，但在很小的范围内用二阶泰勒展开去近似已经够好。今天用这个想法写了个简单的预测，误差在百分之五以内，比我预期的好。当然超出那个范围就完全不行了，得在文档里写清楚适用区间。",
+  "intended": null
+ },
+ {
+  "id": "D057",
+  "lang": "en",
+  "kind": "home",
+  "text": "Settled the scoring split for the first coursework: forty for whether it actually works, twenty-five for how clearly the report explains it, twenty for code structure, fifteen for going beyond the brief. The last bit is generous on purpose, ablations and plots count as much as better dynamics. Correctness stays strict though. Also need to sit with Priya and Tom before they start and grade two sample scripts together so we agree on what clear means.",
+  "intended": "Work/Lab/Marking rubric.md"
+ },
+ {
+  "id": "D058",
+  "lang": "en",
+  "kind": "near",
+  "text": "Plotted gripping force against grasp stability for every finger design so far, and only three sit on the frontier; the rest are strictly worse on both axes. It is much easier to argue for a design when it is clear what it gives up. Added the plot to the draft and circled the one I would pick.",
+  "intended": null
+ },
+ {
+  "id": "D059",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "周日早上去菜市场逛了一圈，买了一把新鲜的小葱和一块豆腐。Everything was cheaper than the supermarket, 而且摊主还多送了两个番茄。Carrying the bags home felt weirdly satisfying, 像完成了一件很古老的小任务。",
+  "intended": null
+ },
+ {
+  "id": "D060",
+  "lang": "en",
+  "kind": "near",
+  "text": "Success rates from twenty trials are very noisy, so I resampled the outcomes a few thousand times to get an interval around each method. The two intervals overlap almost completely, which is not the story I wanted to tell in the paper. Either we run more trials or I write a more honest sentence.",
+  "intended": null
+ },
+ {
+  "id": "D061",
+  "lang": "zh",
+  "kind": "home",
+  "text": "相机驱动明明在发图像，抓手控制节点却一张也收不到，命令行里监听也是一片空白，查了两个小时，CPU、连线和重启都没用。最后发现是双方对送达保证的约定不一样：一边是尽力而为，一边要求必须可靠，系统就干脆不让它们连上。这和网络协议很像，一方说我保证送到，另一方说我只管尽量发，当然谈不拢。以后新节点上线先看一眼两端的订阅策略。",
+  "intended": "Code/ROS 2 QoS mismatch.md"
+ },
+ {
+  "id": "D062",
+  "lang": "en",
+  "kind": "home",
+  "text": "Thinking about why my predicted next-state distribution never improves early on. If the model is confidently wrong, the two bumps do not overlap at all, and the usual information-theoretic loss is infinite or flat, so nothing tells the mean which way to move. A distance that measures how far the probability mass has to travel stays finite and has a clear slope even then. For one-dimensional Gaussians it is just the gap between means plus the gap between spreads, which is almost embarrassingly easy to compute.",
+  "intended": "Maths/Wasserstein vs KL.md"
+ },
+ {
+  "id": "D063",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "给实验室的代码仓库建了几个标签：bug、想法、数据、文档。It seems small but 以前所有事情都堆在一个清单里，找起来很痛苦。Wei 说他会开始用，希望大家真的会用，而不是只在我面前装一下。",
+  "intended": null
+ },
+ {
+  "id": "D064",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Took the long way home through the park today，空气里有一股刚割过草的味道。A man was flying a kite near the pond, 一个很大的红色风筝，在灰色的天空里特别显眼。我站了一会儿看着，才继续走。",
+  "intended": null
+ },
+ {
+  "id": "D065",
+  "lang": "en",
+  "kind": "none",
+  "text": "Laundry mountain finally conquered. I now own a full set of matching socks for the first time since moving here, and the drawer is shut without any force at all. It is the small victories that hold a week together.",
+  "intended": null
+ },
+ {
+  "id": "D066",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Decided the two demonstrators for the practical sessions. 三个博士生报名，Wei 和 Tom 都带过课，经验这一条很关键，尤其第七周的内容已经排得很满。I will tell Dr Okafor tomorrow and ask Marta to send the contract paperwork. 剩下那位同学下次再考虑，我会写封邮件解释一下。",
+  "intended": "Work/Lab/TA hiring.md"
+ },
+ {
+  "id": "D067",
+  "lang": "en",
+  "kind": "none",
+  "text": "Bin day again and I forgot, so there is a week of recycling piled up on the balcony. Resolved, not for the first time, to put a reminder on the phone. Sam pointed out that I have resolved this before. He is right, but I will not tell him that.",
+  "intended": null
+ },
+ {
+  "id": "D068",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "想给 planner 生成一批相关的 noise，不是独立的那种。做法其实很简单：先抽标准正态，再左乘 covariance 的 lower-triangular factor，加上 mean 就行。今天卡住是因为有两个维度完全线性相关，factorisation 直接报错，说这个矩阵分解不了。临时在对角线上加了 1e-6，能跑，但心里不踏实，也许应该改用特征分解。",
+  "intended": "Maths/Cholesky and sampling.md"
+ },
+ {
+  "id": "D069",
+  "lang": "zh",
+  "kind": "near",
+  "text": "硅胶这类材料几乎不可压缩，泊松比接近零点五，所以手指里的腔体鼓起来的时候，体积基本不变，壁只会变薄。这解释了为什么仿真里把它当成普通弹性体总是算得不对。我想找一份像样的材料参数，不再用供应商给的那张含糊的表格。",
+  "intended": null
+ },
+ {
+  "id": "D070",
+  "lang": "zh",
+  "kind": "home",
+  "text": "想做一个泡茶用的小计时器：带个小屏幕的单片机，设定第一泡的秒数，之后每一泡自动加五秒，不用再盯着手机数。不同茶类的参数可以预先存几个，或者干脆保持极简。小屏幕加板子估计不到二十英镑。Sam 以后大概也会用，省得每次都来问我这泡要几秒。",
+  "intended": "Ideas/Tea timer.md"
+ },
+ {
+  "id": "D071",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "阀门驱动板偶尔复位，查了一圈，最后怀疑是二十四伏电源的地线和信号地接在了一起，电机一启动就把噪声带进来。I moved the ground return to a single point and the resets stopped, 至少今天没有再出现。还要多观察几天。",
+  "intended": null
+ },
+ {
+  "id": "D072",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Group talk 的幻灯片到底用哪个工具，我又纠结了。LaTeX 的好处是公式不会乱，but every layout tweak takes ten minutes。最后决定用普通的演示软件，公式贴成图片，反正听众只看两秒。",
+  "intended": null
+ },
+ {
+  "id": "D073",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Inflated three thin-walled fingers in five-kilopascal steps, 每一级停三十秒看有没有漏气，直到破裂。结果很一致，都在一百一十千帕上下，而且三个都是在进气管接口上方一圈裂开。That is where the wall is thinnest and the geometry changes suddenly, 应该给接口做一个加厚的套环。日常工作气压远低于这个数，安全余量够用。",
+  "intended": "Projects/Gripper/Burst pressure test.md"
+ },
+ {
+  "id": "D074",
+  "lang": "zh",
+  "kind": "home",
+  "text": "把最近三次实验的触觉读数排成一个两千四百行、十六列的表，减掉每列的平均值之后做低秩分解。前三个主成分就占了差不多九成的能量，说明接触状态基本住在一个三维的小空间里。尾巴那几项下降得不干净，我还分不清是真实的接触细节还是传感器自己的抖动。下一步先把读数投影到前三个方向上，画出一次抓取的轨迹看看。",
+  "intended": "Maths/SVD for the gripper data.md"
+ },
+ {
+  "id": "D075",
+  "lang": "en",
+  "kind": "none",
+  "text": "Lunch was a sad sandwich eaten standing up in the corridor because the kitchen was full. It was fine, just forgettable, and I could not tell you now what was in it. Tomorrow I am bringing proper leftovers and sitting down like a person.",
+  "intended": null
+ },
+ {
+  "id": "D076",
+  "lang": "en",
+  "kind": "near",
+  "text": "Tried feeding sines and cosines of the joint angles at several frequencies into the encoder instead of the raw numbers. The model picks up the fast wiggles in the finger response a little better, but it starts to invent high-frequency noise when the readings are sparse. Not sure it earns its keep; the validation curve is only marginally lower and the input is now four times wider.",
+  "intended": null
+ },
+ {
+  "id": "D077",
+  "lang": "zh",
+  "kind": "none",
+  "text": "午饭只吃了一个冷掉的三明治，站在走廊里匆匆吃完，连味道都没记住。明天一定要带点热的饭菜，找个有椅子的地方坐着吃。感觉最近总是在应付自己的身体，该改改了。",
+  "intended": null
+ },
+ {
+  "id": "D078",
+  "lang": "zh",
+  "kind": "none",
+  "text": "银行的手机软件今天一直闪退，重装、重启都没用，最后只好中午跑去网点排队。号码牌是六十七号，前面还有二十几个人。坐在椅子上翻了一本杂志，居然全是十年前的新闻，看得津津有味。",
+  "intended": null
+ },
+ {
+  "id": "D079",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Quick reminder to self about estimating an expectation by averaging random draws：误差只按 1/√N 往下掉，所以想把误差缩小十倍，得多抽一百倍的样本。好消息是这个速度不依赖维度，高维也照样用。Tom 问我为什么不直接多跑几千条 rollout，I told him the cost per draw is the real issue，不是 N 本身。",
+  "intended": "Maths/蒙特卡洛 sampling.md"
+ },
+ {
+  "id": "D080",
+  "lang": "en",
+  "kind": "none",
+  "text": "Dentist at half past eight. Nothing wrong, apparently, though she told me gently that I clench my jaw in my sleep and should think about a guard. I said I would think about it, which we both understood meant I would not. Bought a very good coffee on the way out as compensation.",
+  "intended": null
+ },
+ {
+  "id": "D081",
+  "lang": "en",
+  "kind": "none",
+  "text": "The bank app logged me out three times while I was trying to set up a standing order for the rent. Each time it asked me to photograph my face, and each time the lighting in the kitchen was wrong. In the end I rang them, waited twenty minutes listening to a saxophone, and it took thirty seconds.",
+  "intended": null
+ },
+ {
+  "id": "D082",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "想让几个同学帮忙给两种抓取录像打分，每次只看两段、选哪个更稳。Pairwise comparison is easier than asking for a score from one to ten, 大家的口径也更一致。要先做个简单的网页，随机排序，再把结果汇总成一个排名。",
+  "intended": null
+ },
+ {
+  "id": "D083",
+  "lang": "en",
+  "kind": "near",
+  "text": "Capping the largest scaling factor of each layer seems to stop the critic blowing up on the odd batch with a huge force reading. It slows learning slightly but the curves are much calmer. I should check whether the planner still gets enough useful signal through the constrained layers before I commit to it.",
+  "intended": null
+ },
+ {
+  "id": "D084",
+  "lang": "zh",
+  "kind": "home",
+  "text": "周四下午的答疑时间只来了两个人，问的全是作业交哪天、怎么提交，没有一个问到真正的研究或课程内容。在办公室干坐两小时等人，感觉很浪费。也许该改成午饭后在咖啡角随到随答，或者干脆让大家发邮件，我集中回复。先试一周看看有没有人出现。",
+  "intended": "Work/Lab/Office hours.md"
+ },
+ {
+  "id": "D085",
+  "lang": "zh",
+  "kind": "near",
+  "text": "和北京那边的合作者约视频会议总是很别扭，我这边下午三点，他们已经是晚上十一点。今天索性把时间改成我的早上八点，他们是下午四点，大家都清醒得多。以后固定每两周一次，写进日历，不再每次来回问。",
+  "intended": null
+ },
+ {
+  "id": "D086",
+  "lang": "en",
+  "kind": "none",
+  "text": "The supermarket moved everything around, so I walked the whole shop three times looking for oats. Eventually found them next to the cat food, which is not where anyone would look. Came home with a pineapple I did not plan to buy and no idea what to do with it.",
+  "intended": null
+ },
+ {
+  "id": "D087",
+  "lang": "zh",
+  "kind": "none",
+  "text": "电梯里碰到一位不认识的邻居，我们很客气地聊了五分钟的天气，谁也没说名字。出电梯各走各的路，我心里竟然有一点点温暖。城市里这种淡淡的善意，反而让人觉得舒服。",
+  "intended": null
+ },
+ {
+  "id": "D088",
+  "lang": "en",
+  "kind": "near",
+  "text": "Wondering whether ordering the training objects from easy to hard would help the grasp model, starting with rigid blocks and only later adding sponges and soft fruit. Priya thinks it might just delay the interesting failures. I could try a cheap version where the mixture shifts gradually over the first few epochs and see what the curves say.",
+  "intended": null
+ },
+ {
+  "id": "D089",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "今天第一次试了楼下新开的那家面包店，the croissant was flaky 而且黄油味很足。排队的人很多，老板娘一边包面包一边和每个熟客聊天。我决定以后周六早上都来，当作一点小奢侈。",
+  "intended": null
+ },
+ {
+  "id": "D090",
+  "lang": "zh",
+  "kind": "near",
+  "text": "阴雨天做的那批手指，表面总有一层发黏的膜，晾了一整天都不干，天气好的时候做的就完全没问题。怀疑是空气里的湿度影响了固化，但没有任何实验证据。打算买个便宜的温湿度计放在工作台旁边，每次浇注都记一笔。",
+  "intended": null
+ },
+ {
+  "id": "D091",
+  "lang": "zh",
+  "kind": "home",
+  "text": "复习约束优化，终于把乘子的符号想明白了。如果约束没有真正卡住解，它就没有任何价格，乘子等于零；一旦解贴着边界，乘子就必须是非负的，表示放松约束能带来多少好处。拿目标 (x-3) 的平方、限制 x 不超过 2 当玩具例子，解停在 2，乘子正好是 2。以前总记不住的那一条，现在靠这个小例子就能自己推出来。",
+  "intended": "Maths/KKT conditions.md"
+ },
+ {
+  "id": "D092",
+  "lang": "zh",
+  "kind": "near",
+  "text": "把实验脚本里满屏的打印语句换成了正规的日志，分成调试、信息和警告几个级别，同时写到文件里。这样集群上跑崩了回头查，不用再从几万行输出里翻。花了一下午，但感觉以后会省下很多个下午。",
+  "intended": null
+ },
+ {
+  "id": "D093",
+  "lang": "en",
+  "kind": "near",
+  "text": "Email from the university's innovation office asking whether the fingertip design might be worth a patent filing. I do not think a moulded chamber is novel enough, but I said I would send the drawings and a one-page description anyway. Need to check what a filing would do to our freedom to publish the geometry first.",
+  "intended": null
+ },
+ {
+  "id": "D094",
+  "lang": "en",
+  "kind": "home",
+  "text": "At my parents' place in Chengdu the broadband crawls, so installing even one Python package takes ages, like downloading a film. I switched to the copy hosted by a university in Beijing and the speed became normal at once. Before going home I should try it from my own machine here, in case that service is down as well.",
+  "intended": "Code/清华源 mirror.md"
+ },
+ {
+  "id": "D095",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Force readings are way too jumpy to use directly. 加了一个低通滤波器，截止频率设在二十赫兹，曲线一下子顺了。But the filter adds a bit of delay, 对闭环控制是个代价，要不要换成因果的版本还得和 Tom 商量。",
+  "intended": null
+ },
+ {
+  "id": "D096",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "今天又在对齐时间上栽了跟头。摄像头和关节消息的时钟会慢慢漂开，我最后决定拿频率最高的关节读数当基准，每一条去找前后十毫秒内最近的一帧图像。If nothing is close enough I drop that step and write it into a side table so I can audit the misses later. Sam 说应该把原始的时间戳也留一列，以后想重新对齐还来得及，他是对的。",
+  "intended": "Code/rosbag2 to parquet.md"
+ },
+ {
+  "id": "D097",
+  "lang": "zh",
+  "kind": "home",
+  "text": "昨晚他把妈妈的音读成了另一个声调，听起来像在喊一匹马，全桌笑翻。想把晚饭时真实出现的错误做成小卡片：四声、量词之类，背面贴一张他随手指的东西的照片。他进步其实挺快，只是需要反复练，先从食物词汇开始，因为他总在问这个叫什么。",
+  "intended": "Ideas/Sam Mandarin flashcards.md"
+ },
+ {
+  "id": "D098",
+  "lang": "en",
+  "kind": "near",
+  "text": "Borrowed a thermal camera to see whether the pump heats up its housing during long runs. The motor end gains about twelve degrees over twenty minutes while the tubing stays cool. Probably nothing to worry about for the rubber, but I want a small probe stuck on the base before we do a full day of trials.",
+  "intended": null
+ },
+ {
+  "id": "D099",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "下班后去买了一盆小小的绿植，放在窗台上。The shop assistant said it needs almost no water，我心想那正适合我。不过它的名字叫什么我又忘了，只记得叶子是软软的，摸起来像小动物的耳朵。",
+  "intended": null
+ },
+ {
+  "id": "D100",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "新邻居搬进来了，是一对年轻夫妇，they were carrying a huge plant up the stairs。我帮忙扶了一下门，对方连说了三遍谢谢。晚上听到楼上传来音乐声，不吵，反而有点好听。",
+  "intended": null
+ },
+ {
+  "id": "D101",
+  "lang": "en",
+  "kind": "near",
+  "text": "Our toy simulator uses the simplest forward integration scheme for the finger's bending dynamics, and it gains energy over a long rollout, which is exactly the kind of drift I keep blaming on the learned model. Swapping in a fourth-order scheme removed most of it. Embarrassing, but good to know before the next argument.",
+  "intended": null
+ },
+ {
+  "id": "D102",
+  "lang": "en",
+  "kind": "none",
+  "text": "Woke before the alarm, lay in the grey light for a while and did nothing at all, which I rarely allow myself. The house was very quiet. It felt like a small gift, and I tried not to ruin it by checking email.",
+  "intended": null
+ },
+ {
+  "id": "D103",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "今天遇到一件小尴尬：I waved at somebody across the street, 结果对方根本不是在跟我打招呼，而是在叫我身后的人。I pretended to be stretching, 但那个拉伸动作大概看起来更奇怪。",
+  "intended": null
+ },
+ {
+  "id": "D104",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Bought a new notebook today，封面是很浅的绿色，纸张又厚又滑。I stood in the shop for ten minutes deciding between lined and plain, 最后选了方格的。现在不敢下笔，怕把第一页写坏。",
+  "intended": null
+ },
+ {
+  "id": "D105",
+  "lang": "en",
+  "kind": "home",
+  "text": "Supervising the mid-term paper next Wednesday morning in the big hall in the Engineering Building. Print the papers on Tuesday afternoon, not at the last moment, and arrive a quarter of an hour early to lay out the answer booklets. Someone always turns up late so I will bring a wristwatch in case the wall clock is wrong, and ask Marta whether there are enough chairs and spare desks.",
+  "intended": "Work/Lab/期中监考.md"
+ },
+ {
+  "id": "D106",
+  "lang": "en",
+  "kind": "near",
+  "text": "Reflowed three joints on the flex cable that kept dropping out whenever the finger bent. The new ones look glossy and the readings stopped flickering. Tom lent me a finer iron tip and told me, kindly, that I had been using far too much solder. I will label the cable so nobody pulls on it by the connector.",
+  "intended": null
+ },
+ {
+  "id": "D107",
+  "lang": "en",
+  "kind": "near",
+  "text": "Instead of another overnight grid, I let a small probabilistic surrogate pick the next hyperparameters. After fifteen evaluations it found a setting better than anything in my hand-made sweep, which is slightly humbling. The catch is each evaluation still takes an hour, so I can only afford a few dozen of them before the deadline.",
+  "intended": null
+ },
+ {
+  "id": "D108",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "策略梯度的方差大得离谱，加了一个基线之后好了很多。The idea is simple: 减去一个和动作无关的量，期望不变，but variance drops。我想知道用价值网络当基线和直接用平均回报相比差多少，下周做个小实验。",
+  "intended": null
+ },
+ {
+  "id": "D109",
+  "lang": "en",
+  "kind": "near",
+  "text": "Wrote a regular expression to rename several hundred recordings so the date and the operator's initials come first. Got it right on the second try, then discovered a handful with the date in a different order that need fixing by hand. A throwaway one-liner turned into forty minutes, which is about par.",
+  "intended": null
+ },
+ {
+  "id": "D110",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Checking whether the fingertip force-budget problem is well behaved. A bowl-shaped objective has one valley, so any local minimum is the global one, and for twice-differentiable curves the second derivative just has to be non-negative everywhere. 限制总力不超过某个上限的欧氏范数约束没问题，可行区域还是一个圆球。但是一旦把接触模型换成非线性的，这个好性质就没了，得改用别的方法来保证找到的是最优解。",
+  "intended": "Maths/凸集与凸函数.md"
+ },
+ {
+  "id": "D111",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "又被单位坑了：同事给的数字是 psi，我当成了 bar，差点把气路设到十倍的值。Lucky I checked the gauge first. 以后所有笔记里压力都写成千帕，旁边注明原始单位，别再在脑子里换算。",
+  "intended": null
+ },
+ {
+  "id": "D112",
+  "lang": "en",
+  "kind": "none",
+  "text": "Returned the library book that was three weeks overdue and the fine was less than the price of a sandwich. Felt strangely relieved, almost cleansed. Borrowed two more straight away, which is clearly how I got into this position in the first place.",
+  "intended": null
+ },
+ {
+  "id": "D113",
+  "lang": "zh",
+  "kind": "near",
+  "text": "想把训练好的小网络放到板载的嵌入式计算机上跑，先量了一下延迟，一次推理要八十多毫秒，控制周期根本来不及。试了量化到八位整数，快了一倍，但精度掉了几个点。还得再想想，要不要把网络再砍小一点。",
+  "intended": null
+ },
+ {
+  "id": "D114",
+  "lang": "zh",
+  "kind": "none",
+  "text": "眼镜的一条腿今天突然掉了，手里拿着半副眼镜站在街上，一时不知所措。后来在便利店买了一小盒螺丝刀，蹲在路边把它拧了回去，成功之后觉得自己特别厉害，一路都在哼歌。",
+  "intended": null
+ },
+ {
+  "id": "D115",
+  "lang": "zh",
+  "kind": "none",
+  "text": "地铁里有个小孩一直盯着我手里的咖啡看，妈妈不好意思地把他拉走。我突然很想把杯子递给他，当然没有。有时候很想对陌生人更友善一点，但总是慢半拍，下一站他们已经下车了。",
+  "intended": null
+ },
+ {
+  "id": "D116",
+  "lang": "zh",
+  "kind": "none",
+  "text": "把堆了一周的衣服终于洗完晾好了，阳台上挂满了，看起来像一面彩色的旗。风一吹，袖子都在招手。忽然觉得生活有时候就是这样，把小事做完，心里就踏实了一点。",
+  "intended": null
+ },
+ {
+  "id": "D117",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "The bus driver said good morning to every single passenger today，而且每一个人都笑着回他。I thought that was oddly moving, 一天的开始就这样被轻轻地调高了一点。下车的时候我也对他说了谢谢。",
+  "intended": null
+ },
+ {
+  "id": "D118",
+  "lang": "en",
+  "kind": "none",
+  "text": "Bumped into someone from the third floor in the lift and we had the most elaborate conversation about the weather without either of us knowing the other's name. We nodded goodbye like old friends. I find these tiny exchanges oddly comforting.",
+  "intended": null
+ },
+ {
+  "id": "D119",
+  "lang": "en",
+  "kind": "home",
+  "text": "Tom's soft hand learns nothing and I think I know why: the open-or-closed bit sits next to six continuous joint targets, and a squared-error loss simply averages it away because the arm terms dominate. Either give that one dimension its own weight, treat it as a yes-or-no classification, or predict it separately. I should write this up as a short note for the whole group because he keeps forgetting.",
+  "intended": "Research/Robot learning/Gripper state in action vector.md"
+ },
+ {
+  "id": "D120",
+  "lang": "en",
+  "kind": "none",
+  "text": "A parcel was meant to arrive between nine and one and came at ten to six, left with the neighbour downstairs. She was lovely about it, but I felt guilty carrying a box of mystery cables up the stairs while she watched. Note to self: send things to the office next time.",
+  "intended": null
+ },
+ {
+  "id": "D121",
+  "lang": "zh",
+  "kind": "none",
+  "text": "今天下班路上突然下起大雨，没带伞，在车站躲了二十分钟，旁边一位老先生一直在讲他年轻时候的雨天，我听得很认真。回到家全身湿透，煮了一碗热面。雨声一直没停，很适合早点睡觉。",
+  "intended": null
+ },
+ {
+  "id": "D122",
+  "lang": "en",
+  "kind": "near",
+  "text": "Reading about how the curvature of a loss relates to how sensitive the model's predictions are to its parameters, and why that makes natural-gradient updates indifferent to how you choose to write the parameters down. I do not need it yet, but I keep wondering whether it would explain why my learned-covariance updates are so fussy. Putting it on the pile for the weekend after the deadline.",
+  "intended": null
+ },
+ {
+  "id": "D123",
+  "lang": "en",
+  "kind": "home",
+  "text": "The silicone on the fingertips is too slick. Eggs and cups slide while sponges and oranges are fine, and one egg went because the finger slipped and then clamped suddenly. Quickest experiment is a strip of surgical tape on each tip this weekend. If that helps I will measure the grip coefficient properly, then look at mixing a filler such as carbon black or silica into the rubber, or etching a pattern into the mould for the next version.",
+  "intended": "Projects/Gripper/指尖摩擦力.md"
+ },
+ {
+  "id": "D124",
+  "lang": "zh",
+  "kind": "near",
+  "text": "做回归的时候，平均误差看起来很好，但抓取力的极端值总是预测不准，而那恰恰是最危险的情况。想试试分位数回归，直接预测高分位的力，这样至少能给出一个保守的上限。需要先把现有的数据按物体种类分开看一看。",
+  "intended": null
+ },
+ {
+  "id": "D125",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "The washing machine made a very strange noise this morning, 像一只猫在里面打架。Stopped it halfway and took everything out, 发现一只袜子卡在了出水口。Fixed in two minutes，but I had braced myself for an expensive call-out.",
+  "intended": null
+ },
+ {
+  "id": "D126",
+  "lang": "en",
+  "kind": "near",
+  "text": "Aligning two teleoperated demonstrations of the same task is harder than it looks because the operator speeds up and slows down at random. Stretching the time axis lines up the main moments reasonably well, though it sometimes turns a short pause into a long flat stretch. I wonder whether I should align on contact events instead.",
+  "intended": null
+ },
+ {
+  "id": "D127",
+  "lang": "zh",
+  "kind": "near",
+  "text": "训练曲线后半段一直在抖，查了半天，原来学习率到后面还是太大。换成余弦退火之后平滑了很多，最终验证误差也低了一点点。这么简单的改动，竟然拖了我两周才想到，以后新项目先把调度策略放进默认配置里。",
+  "intended": null
+ },
+ {
+  "id": "D128",
+  "lang": "en",
+  "kind": "none",
+  "text": "Borrowed a colleague's charger and then promptly left it on the bus. Spent the rest of the afternoon composing an apology in my head and trying to find the exact same model online. They said it did not matter, but I have ordered a better one anyway.",
+  "intended": null
+ },
+ {
+  "id": "D129",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Marta 想做一份每月一页的内部小报，我其实不太相信有人会读。But one corner called what broke this month could turn silicone mishaps and sensor mysteries into something regular and almost boring, 把出错这件事公开化。比我现在写的私人笔记轻松，也更及时。先问问她第一期想让谁来写。",
+  "intended": "Ideas/Newsletter for lab.md"
+ },
+ {
+  "id": "D130",
+  "lang": "zh",
+  "kind": "none",
+  "text": "楼上的邻居半夜还在挪桌子，一下一下，像在我头顶搬家。我戴上耳塞也没用，翻来覆去到两点。早上遇到他，一脸歉意地说在装书架，我只好笑着说没关系，心里默默打了个哈欠。",
+  "intended": null
+ },
+ {
+  "id": "D131",
+  "lang": "zh",
+  "kind": "home",
+  "text": "换了十六位浮点格式里数值范围更宽的那一种之后，编码器分支再也没有出现 NaN。之前窄一点的那种在激活值很小的地方直接下溢，我白白查了两天数据和梯度裁剪。代价是在老显卡上稍微慢一点，但精度没有明显损失。力传感器的预处理动态范围太大，还是得留在完整的三十二位里算，进模型之前再转换。",
+  "intended": "Code/bf16 vs fp16.md"
+ },
+ {
+  "id": "D132",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Sam asked what I wanted for dinner and I said anything，然后在他提的每一个建议上都说不想吃。We ended up with plain noodles and a fried egg, 其实正是我心里想要的那个。有时候人真是很难沟通，尤其是对自己。",
+  "intended": null
+ },
+ {
+  "id": "D133",
+  "lang": "zh",
+  "kind": "near",
+  "text": "重读自己写的引言，发现几乎每一句都以因此或者然而开头，逻辑词多到让人喘不过气。删掉一半之后，段落反而更清楚。英文写作里的这个毛病很难改掉，大概是因为我总想显得论证严密。",
+  "intended": null
+ },
+ {
+  "id": "D134",
+  "lang": "en",
+  "kind": "home",
+  "text": "Weekend side project idea: a little program that draws random forty-kilometre circuits out of east London for recovery rides, using open map data and throwing away anything that touches big main roads. Show a handful of options on a map so I can pick one over breakfast. Sam rides a lot more than I do and would probably use it too.",
+  "intended": "Ideas/Cycling route generator.md"
+ },
+ {
+  "id": "D135",
+  "lang": "zh",
+  "kind": "home",
+  "text": "读到一种处理奖励很稀疏的办法：任务失败了也不浪费，把这条轨迹里实际到达的位置当作事后的目标，重新标一遍，这样每次尝试都能学到东西。放到我们的软体手抓取上也许可行，尤其是推变形物体那种几乎永远拿不到成功信号的任务。可以配合离线的演员评论家方法一起试，用真机录下来的数据。",
+  "intended": "Papers/Hindsight replay.md"
+ },
+ {
+  "id": "D136",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "算了一下这学期的总账：授课加研讨大约六十小时，批改四十小时，指导三个学生二十五小时，加上杂事差不多一百四十。That leaves ten, maybe fifteen hours a week for my own research, 远远不够，论文三月的截止期怕是又要拖。I need to ask Dr Okafor whether one of the two undergraduate modules can be handed to someone else next term.",
+  "intended": "Work/Lab/Teaching workload.md"
+ },
+ {
+  "id": "D137",
+  "lang": "en",
+  "kind": "near",
+  "text": "Playing with the smallest eigenvalues of a graph Laplacian built from nearest-neighbour links between camera frames, to see how many natural clusters there are. The gap after the fourth one is pretty clear. Not sure it helps the project but it was a pleasant way to spend an evening.",
+  "intended": null
+ },
+ {
+  "id": "D138",
+  "lang": "en",
+  "kind": "home",
+  "text": "Our batches on the real robot are four to eight samples at best, and the statistics computed over so few examples are close to noise, so the network behaves differently in training and at test time. I read a paper arguing the real benefit was never about shifting input distributions but about making the loss surface smoother. Whatever the reason, I should try per-sample normalisation across channels instead and compare.",
+  "intended": "Papers/批归一化 为什么有用.md"
+ },
+ {
+  "id": "D139",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Still choosing what goes on the flat side of the finger so it bends instead of ballooning. 纸便宜，但充了几十次气就软塌了；woven cloth is strong, 可是边缘一直起毛，装配时老被勾住；a thin polyester sheet has clean edges but slips under load. 我现在倾向布，边缘用薄薄一层底胶封住，先让它静置十五分钟再粘。",
+  "intended": "Projects/Gripper/Strain limiting layer.md"
+ },
+ {
+  "id": "D140",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Woke up late today，窗外全是雾，看不见对面的楼。Made toast and sat by the window for a long while，什么也没想。感觉整个城市都慢了一拍，连楼下的狗都没有叫。",
+  "intended": null
+ },
+ {
+  "id": "D141",
+  "lang": "en",
+  "kind": "near",
+  "text": "The little stepper that rotates the test objects keeps skipping when the turntable carries the heavier cylinder. Lowering the acceleration helped, and a tighter belt helped more. A proper driver with finer microstepping is probably worth the few pounds, and I should stop pretending the cheap board is fine.",
+  "intended": null
+ },
+ {
+  "id": "D142",
+  "lang": "zh",
+  "kind": "home",
+  "text": "终于要定下控制气压的那个阀了。需求很具体：零到一巴，分辨率要到百分之五巴左右，指令发出后一两百毫秒内就得响应，到了设定值不能漂也不能振荡。手动旋钮的便宜货完全没法闭环，几十英镑的开关式电磁阀又太粗糙，看来只能上带电子反馈的比例阀，贵一点但省心。Okafor 想月中就把第三版装起来。",
+  "intended": "Projects/Gripper/Regulator comparison.md"
+ },
+ {
+  "id": "D143",
+  "lang": "zh",
+  "kind": "none",
+  "text": "快递又被放到了邻居那里。敲门拿的时候她正在做饭，满屋子都是蒜香，害得我肚子咕咕叫。她硬塞给我两个刚出锅的包子，说年轻人不要饿着。拿着包裹和包子上楼，心里暖暖的。",
+  "intended": null
+ },
+ {
+  "id": "D144",
+  "lang": "en",
+  "kind": "home",
+  "text": "Spent the afternoon on a training run that froze silently at the start of epoch three. No traceback, the loader processes just sat there and the main loop waited for a batch that never arrived. Dropping to zero or two processes made it vanish, which should have been the clue. In the end it was my own constructor opening the trajectory file before the processes were spawned, so they all inherited a handle that was never safe to share. Now I open it lazily inside each reader.",
+  "intended": "Code/DataLoader workers hang.md"
+ },
+ {
+  "id": "D145",
+  "lang": "zh",
+  "kind": "home",
+  "text": "想了一个检查潜在世界模型的小实验：让机械臂把目标挡住八到十六帧，再移开，看模型预测的位置是不是还对。重点不是画面好不好看，而是它有没有在内部一直记着那个东西。如果只是死记像素的样子，被挡住时就会糊成一团或者漂走。软体手的遮挡本来就含糊，所以这能区分是在跟踪还是真的有持续的表示。",
+  "intended": "Research/World models/Object permanence test.md"
+ },
+ {
+  "id": "D146",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "My phone buzzed forty times during dinner because of a group chat about nothing，大家在争论一个笑话到底好不好笑。I muted it and ate in peace。后来看了一眼，已经有三百条消息，其中二百八十条是表情包。",
+  "intended": null
+ },
+ {
+  "id": "D147",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Had a strange craving for sweet potatoes this afternoon，于是绕路去买了两个烤红薯，热乎乎地揣在手里走回家。The skin was a bit burnt and the inside was golden and sticky, 吃的时候烫到了舌头，一点也不后悔。",
+  "intended": null
+ },
+ {
+  "id": "D148",
+  "lang": "zh",
+  "kind": "none",
+  "text": "感冒了，鼻子堵得说不出话，躺在沙发上盖着两层毯子，喝了一壶姜汤。电视里放着一部很老的黑白电影，我没怎么看懂剧情，只记得最后男主角站在码头上，很久很久没有动。",
+  "intended": null
+ },
+ {
+  "id": "D149",
+  "lang": "zh",
+  "kind": "none",
+  "text": "想给爸爸挑一份生日礼物，逛了半天网上商店，也没有拿定主意。他总说什么都不缺，什么都不要。也许寄一盒这边买的饼干和一张写满字的卡片，比任何东西都更像样。",
+  "intended": null
+ },
+ {
+  "id": "D150",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Idea for the last few centimetres：把模仿学习训好的网络冻住，在它上面再叠一个很小的纠错网络，用强化学习只学哪里要微调。About fifteen percent of grasps fail right at the end because depth noise makes the hand jitter, 而基础网络只会照演示一股脑往前冲。Risk is obvious: 如果底座本身就很脆弱，纠错层也救不了它。",
+  "intended": "Research/Robot learning/Residual policy.md"
+ },
+ {
+  "id": "D151",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "The trick is almost cheeky：训练的时候随机把条件丢掉一部分，让同一个网络既会有条件也会无条件地去噪。采样时把两种预测按一个权重混合起来，权重越大，输出越听话，但多样性也掉得越快。No separate network needed，对 action trajectory 这种场景特别划算。我想在 reading group 上讲，还要找个简单的例子。",
+  "intended": "Papers/Classifier-free guidance.md"
+ },
+ {
+  "id": "D152",
+  "lang": "zh",
+  "kind": "none",
+  "text": "周末超市里人特别多，推着购物车转了一圈，什么也没买到想买的，倒是拿了一堆折扣的零食。结账的时候才发现手机没电，只好把东西放回去一半。出来的时候天都黑了，有点沮丧。",
+  "intended": null
+ },
+ {
+  "id": "D153",
+  "lang": "en",
+  "kind": "home",
+  "text": "Lost a night of finger experiments again because the cluster evicted my job when someone with higher priority arrived. The scheduler can warn the process a couple of minutes ahead, so the training loop now watches for that warning, writes a checkpoint to a temporary name and renames it into place so a half-written file never survives. Then the job goes back in the queue and resumes from the saved step. Each sweep member needs its own recovery file or they will trample each other.",
+  "intended": "Code/slurm preemption.md"
+ },
+ {
+  "id": "D154",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "会议截稿时间写的是 anywhere on earth，也就是说英国这边第二天中午前都还算数。Still, 我不打算压线，因为上次最后一小时系统卡到打不开。计划在前一天晚上提交，留出缓冲。",
+  "intended": null
+ },
+ {
+  "id": "D155",
+  "lang": "zh",
+  "kind": "none",
+  "text": "理发店的师傅问我头发要剪多短，我说随便，结果他认真地剪了四十分钟，最后很满意地说像换了个人。我照镜子，其实还是我。付钱的时候忍不住笑了，出门被风一吹，凉凉的。",
+  "intended": null
+ },
+ {
+  "id": "D156",
+  "lang": "zh",
+  "kind": "home",
+  "text": "用性能分析器把一次迭代拆开看了，结果有点意外：从共享盘上读轨迹文件加搬运到显卡占了将近四成，注意力层的前向和反向反而只比它多一点。原来瓶颈不在模型，而是我把数据放在了网络挂载的目录上。先把文件拷到本地固态盘再测一次，应该能省下一大截。预热几轮再开始计时，否则测到的全是冷启动。",
+  "intended": "Code/profiling a training step.md"
+ },
+ {
+  "id": "D157",
+  "lang": "en",
+  "kind": "near",
+  "text": "The conference template fights me every year. Spent the morning chasing a bibliography entry that kept rendering as question marks, only to find a stray brace in one author's name. The final version is due Friday and I would very much like to stop touching the preamble. Priya suggested copying her old setup, which is probably the sane thing.",
+  "intended": null
+ },
+ {
+  "id": "D158",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Tracked down the commit that broke the hand-controller unit tests。我是一个一个 checkout 过去的，花了快半小时。下次应该写个退出码为 0 或非 0 的小脚本，然后让工具自己对提交历史做二分查找，几步就出结果。Note for next time: mark one known-good commit and one known-bad, then just let it run unattended while I make tea.",
+  "intended": "Code/git bisect.md"
+ },
+ {
+  "id": "D159",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "新来的硕士生问了我一堆实验室的小事：哪里领门禁卡、谁管打印机、集群账号怎么申请。Honestly I should write all this down once, 做成一页入门手册放在共享盘，而不是每次都口头重复。他还问了午饭一般去哪。",
+  "intended": null
+ },
+ {
+  "id": "D160",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "想把手指的 CAD 文件放到网上公开，但要先选一个许可证。Some are very permissive, 另一些要求别人也公开改动。需要先问一下学校的知识产权办公室，免得以后牵扯到经费方的要求。",
+  "intended": null
+ },
+ {
+  "id": "D161",
+  "lang": "en",
+  "kind": "home",
+  "text": "Rewrote the loader tests so one function runs three times, once each for the comma-separated, nested-text and columnar versions of the same dataset, driven by a single list of formats. Much tidier than three near-identical tests. Each test also gets its own throwaway folder from the framework instead of my hardcoded paths, though I have to remember it hands back a path object and the old reader wants a plain string.",
+  "intended": "Code/pytest fixtures.md"
+ },
+ {
+  "id": "D162",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Fitting a Gaussian to the grip-force readings and the variance came out a bit small again. 分母用 n 的版本是有偏的，因为样本均值本身已经借走了一个自由度，换成 n 减一才无偏。With two thousand points it hardly matters，但我手里那组只有十二次试验，差别就很明显了。",
+  "intended": "Maths/最大似然估计.md"
+ },
+ {
+  "id": "D163",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Pushing benchmark：每个指令保持两帧再换下一个最顺，轨迹平滑，接触动力学也学得住。保持一帧太抖，模型在接触瞬间一团糟；保持四帧又会错过抓取接触的细微时机，一冲就过头。So I am sticking with two frames for now, 以后如果更看重速度再回头改。",
+  "intended": "Research/World models/Action repeat.md"
+ },
+ {
+  "id": "D164",
+  "lang": "en",
+  "kind": "none",
+  "text": "Woke up with a cold that I have decided is not a cold. Drank an alarming amount of honey and ginger and watched the rain from the window. By teatime my nose was running like a tap and I conceded that it was, after all, a cold, and went to bed early.",
+  "intended": null
+ },
+ {
+  "id": "D165",
+  "lang": "zh",
+  "kind": "home",
+  "text": "把集群上的 checkpoint 拉回本地之前，一定要先加上空跑选项看一遍会传哪些东西，确认没有把缓存目录和版本库的隐藏文件夹一起拖下来，那些又大又没用。通过 ssh 传的时候最好别手输密码，配置好登录别名就行。真正开始传再去掉空跑开关，带上压缩和进度显示，中断了也能接着传。",
+  "intended": "Code/rsync flags.md"
+ },
+ {
+  "id": "D166",
+  "lang": "zh",
+  "kind": "none",
+  "text": "出门才发现钥匙不在口袋里，翻了包、翻了外套，最后在昨天的裤子里找到了。还好没有真的锁在外面。以后进门第一件事把钥匙挂在门边的挂钩上，我已经下了很多次这样的决心。",
+  "intended": null
+ },
+ {
+  "id": "D167",
+  "lang": "zh",
+  "kind": "near",
+  "text": "暑假想找一个本科实习生帮忙整理录像和标注，每周十几个小时就够了。今天把岗位说明写了一半，要求只写会基本的 Python 和愿意细心，不想吓跑人。还要问一下行政那边能不能给他开实验室的门禁。",
+  "intended": null
+ },
+ {
+  "id": "D168",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Reading group question today: given a fixed compute budget, 到底该把钱花在更大的模型上，还是更多的训练数据上？The paper I re-read says the two should grow together, so a smaller network trained for much longer beats an oversized one starved of text. 机器人这边没有对应的东西，我们的算力到底是什么，GPU 小时、遥操作的小时数，还是真机上的成功次数？还没想清楚。",
+  "intended": "Papers/Chinchilla.md"
+ },
+ {
+  "id": "D169",
+  "lang": "en",
+  "kind": "none",
+  "text": "One of the lenses of my glasses popped out on the bus. A kind stranger found it under a seat and handed it over with great ceremony. The little screw is nowhere, so for now I am wearing a bit of sticky tape on the frame and trying to look dignified.",
+  "intended": null
+ },
+ {
+  "id": "D170",
+  "lang": "en",
+  "kind": "home",
+  "text": "Exported the sweep results as one big JSON file and spent far too long clicking through the web dashboard before remembering the command line can do this. Keep only runs whose final loss is under the threshold, average the loss per learning rate, and pull the single best run for each seed. Three short filters, saved in a scratch file this time so I stop reinventing them every fortnight.",
+  "intended": "Code/jq recipes.md"
+ },
+ {
+  "id": "D171",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Why do all 64 noisy rollouts look exactly the same?? 找了二十分钟才发现，我给整批数据用的是同一个 seed，当然每条轨迹拿到一模一样的噪声。Fix 很简单：先在外面按批大小派生出一组互相独立的新 seed，再一起映射进去，而不是在映射里面现派生。Tom 好像用另一种按序号折叠的写法，据说更快，明天问他。",
+  "intended": "Code/JAX random keys.md"
+ },
+ {
+  "id": "D172",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "The queue at the post office went all the way out of the door，我拿着一个要退回的包裹等了快半小时。前面的阿姨一直在跟柜台说她孙子的事，so nobody dared to hurry her。最后轮到我，三十秒就办完了。",
+  "intended": null
+ },
+ {
+  "id": "D173",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Downloaded a pretrained checkpoint today and the model card says nothing about what data it saw，这种情况我最不放心。Sent an email to the authors，也翻了他们的 GitHub issues，有人问过同样的问题，没有回答。先当作未知来源处理，不放进主实验。",
+  "intended": null
+ },
+ {
+  "id": "D174",
+  "lang": "zh",
+  "kind": "home",
+  "text": "新模具的底座太大，打印到第二天边角全部翘起来，而且每个角翘的程度还不一样，气死人。Tom 建议第一层放慢到每秒十五到二十毫米，再加一圈外延的裙边，让热床多干点活，同时稍微调低喷头温度减少拉丝。另一种材料脱模容易很多，硅胶一下就掉下来，所以还是想救这一种，下个版本先试这两招。",
+  "intended": "Projects/Gripper/PETG or PLA.md"
+ },
+ {
+  "id": "D175",
+  "lang": "zh",
+  "kind": "near",
+  "text": "树脂打印机洗模具的流程还没摸熟：打印完先用酒精泡几分钟，刷掉表面没固化的残液，再放到紫外灯下二次照射。上次忘了洗干净，模具表面发黏，倒硅胶时全粘在上面。这周准备给每一步写个计时清单，贴在洗件台旁边。",
+  "intended": null
+ }
+]

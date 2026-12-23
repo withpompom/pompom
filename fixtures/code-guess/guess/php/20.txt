@@ -1,0 +1,4 @@
+<?php
+// 保存本轮采样的摘要
+$summary = ['样本数' => count($samples), '状态' => '已完成'];
+file_put_contents($reportPath, json_encode($summary, JSON_UNESCAPED_UNICODE));

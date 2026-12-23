@@ -1,0 +1,3 @@
+{"sequence": 801, "probe": "north", "value": 18.4}
+{"sequence": 802, "probe": "north", "value": 18.6}
+{"sequence": 803, "probe": "south", "value": 19.1}

@@ -1,0 +1,7 @@
+fn describe_error(error: &LoadError) -> &'static str {
+    match error {
+        LoadError::Missing => "文件不存在",
+        LoadError::Permission => "没有访问权限",
+        LoadError::Corrupt => "文件内容无法读取",
+    }
+}

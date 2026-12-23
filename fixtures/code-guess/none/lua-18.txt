@@ -1,0 +1,6 @@
+-- 跳过空白标题，保留原来的顺序
+local titles = {}
+for _, item in ipairs(items) do
+    if item.title ~= "" then table.insert(titles, item.title) end
+end
+print("有效标题数量", #titles)

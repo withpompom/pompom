@@ -1,0 +1,7 @@
+<dialog id="confirm-archive">
+  <form method="dialog">
+    <h2>Archive this collection?</h2>
+    <button value="cancel">Keep it here</button>
+    <button value="archive">Archive</button>
+  </form>
+</dialog>

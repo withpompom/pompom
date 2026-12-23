@@ -1,0 +1,7 @@
+{
+  "experiment": "salt-diffusion",
+  "seed": 918,
+  "temperatures": [18.5, 21.0, 24.5],
+  "replicates": 6,
+  "normalise": false
+}

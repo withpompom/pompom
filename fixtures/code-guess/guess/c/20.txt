@@ -1,0 +1,5 @@
+#include <stdio.h>
+void report_balance(long cents) {
+    if (cents < 0) fputs("余额不足\n", stderr);
+    else printf("可用余额：%ld 分\n", cents);
+}

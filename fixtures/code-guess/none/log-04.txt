@@ -1,0 +1,3 @@
+[Sat Apr 18 09:24:10.183104 2026] [proxy:warn] [pid 284:tid 19] upstream tile-worker did not respond within 5 seconds
+[Sat Apr 18 09:24:10.183291 2026] [proxy:notice] [pid 284:tid 19] scheduling retry for request 81f2
+[Sat Apr 18 09:24:10.721883 2026] [proxy:info] [pid 284:tid 19] request 81f2 completed after retry

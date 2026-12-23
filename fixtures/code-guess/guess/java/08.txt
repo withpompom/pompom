@@ -1,0 +1,6 @@
+public enum Compass {
+    NORTH(0), EAST(90), SOUTH(180), WEST(270);
+    private final int degrees;
+    Compass(int degrees) { this.degrees = degrees; }
+    public int bearing() { return degrees; }
+}

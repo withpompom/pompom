@@ -1,0 +1,9 @@
+; Scanner profile used by the archive desk
+[Scanner]
+Resolution=600
+ColourMode=Greyscale
+OutputFolder=C:\Archive Scans\Incoming
+
+[Paper]
+Size=A4
+Duplex=No

@@ -1,0 +1,5 @@
+constexpr std::array<int, 4> lane_offsets{0, 16, 32, 48};
+static_assert(lane_offsets.back() < 64);
+for (auto offset : lane_offsets) {
+    renderer.draw_lane(origin + offset);
+}

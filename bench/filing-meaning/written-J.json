@@ -1,0 +1,1752 @@
+[
+ {
+  "id": "J001",
+  "lang": "en",
+  "kind": "none",
+  "text": "After a full year of using a lid that almost fits, I found the right one for the big saucepan at the back of the cupboard, behind the biscuit tins. It sits perfectly flat with a small satisfying click. I put the old lid in the charity bag and felt a surprising pang of loyalty before closing the cupboard.",
+  "intended": null
+ },
+ {
+  "id": "J002",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "在楼下听到两个小孩认真地争论 dinosaurs 到底有没有生日，一个说有，因为它们也是被生出来的，另一个说没有，因为那时候还没有日历。我站在邮箱旁边假装拿信，其实一直在偷听。最后他们决定恐龙每天都过生日，这个结论实在太好了，我回家还在笑。",
+  "intended": null
+ },
+ {
+  "id": "J003",
+  "lang": "zh",
+  "kind": "home",
+  "text": "用颜色测弯曲角：每根手指上贴两个红点，一个在根部一个在末端，把图像按颜色筛出来，找出两个圆点的中心，算连线的倾斜角，三十帧每秒写进表格，正好够用。已知问题是弯过六十多度之后两个点叠在一起，检测器会把它们当成一个模糊的圆，现在只好把那几组标成坏数据，以后可能换成二维码之类的标签。",
+  "intended": "Projects/Gripper/Marker tracking script.md"
+ },
+ {
+  "id": "J004",
+  "lang": "en",
+  "kind": "none",
+  "text": "The neighbour from number twelve knocked to hand back a parcel that had been left outside her door by mistake, with a very formal apology and a small tin of shortbread. We stood in the corridor chatting about nothing for ten minutes, and I realised it was the first proper conversation we had had in a year.",
+  "intended": null
+ },
+ {
+  "id": "J005",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "想给本科 lab practical 设计一个小项目：用便宜的小机械臂，让学生标定它的运动学参数，再做简单的轨迹。担心的是设备数量，十二个人只有四台，要分组轮换。还要写一份 safety sheet，提醒别把手放在关节附近，这点跟我们实验室一样重要。",
+  "intended": null
+ },
+ {
+  "id": "J006",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "突然发现自己多年来一直把 epitome 读成 epi-tome，今天一个朋友轻描淡写地更正了我。我脸红了一下，但又觉得好笑，因为这个词我至少在不同场合说过二十次。现在想想，没有人当面指出，也许是因为大家都比较善良。",
+  "intended": null
+ },
+ {
+  "id": "J007",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "又抓到自己在做同一件事：坐到我的 second-year 旁边说看一眼，半小时后已经替他 rewrite 了 loop，还把 fix 发给他。他说谢谢，然后什么都没变。他缺的是对着坏掉的东西坐一会儿、说清楚为什么坏的耐心，所以下次我先让他讲试过什么、觉得慢在哪里，手别碰键盘。",
+  "intended": "Work/Lab/Supervising Tom.md"
+ },
+ {
+  "id": "J008",
+  "lang": "zh",
+  "kind": "home",
+  "text": "先把整根圆柱当成一段弧，每一处卷得一样紧，没碰到东西的时候这样算已经够准。五根试样硬度不同，各拟合出一个修正系数，越软的系数越大，加压到零点五巴以内吻合得很好。再往上，硅胶被拉得变硬，转角也挤到根部去了，匀弧的假设就不成立。一旦碰到物体，反作用力会改变力矩分布，光靠气压就预测不出来了。",
+  "intended": "Projects/Gripper/Bend angle model.md"
+ },
+ {
+  "id": "J009",
+  "lang": "en",
+  "kind": "none",
+  "text": "The self-checkout insisted there was an unexpected item in the bagging area for the fourth time, when all I had put down was a bag of lemons, and an assistant had to come over and tap something. She was kind about it. I left with the lemons, a loaf, and a mild sense of having failed a small exam.",
+  "intended": null
+ },
+ {
+  "id": "J010",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "系里发了新的 slide 模板，要求所有 talk 用，但我觉得字号太小、logo 太大。试着套了一次，一页上只放得下四行字。决定在 title slide 保留 logo，其余页面稍微改一下版式，反正没人会真的检查。主要是别让 audience 在后排看不清。",
+  "intended": null
+ },
+ {
+  "id": "J011",
+  "lang": "zh",
+  "kind": "none",
+  "text": "洗衣服的时候发现滤网里有一枚一英镑的硬币，不知道是什么时候掉进去的，上面已经变得有点发黑。用牙刷刷干净之后放在桌上，觉得自己捡到了一个小宝物。Sam说这是洗衣机给我的奖励，我决定把它放进储蓄罐。",
+  "intended": null
+ },
+ {
+  "id": "J012",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "伦敦那边讲 gel 加普通 camera 读接触形状的 talk 很有启发：凝胶既是接触面又是光路，4 到 5 mm 厚最合适。背光比 ring light 好，但亮的环境里噪声大；接触之后凝胶大约要 200 ms 才 relax，对合手的节奏有影响。也许能在指尖里塞一个很小的。",
+  "intended": "Work/Meetings/2026-06-19 Seminar tactile sensing.md"
+ },
+ {
+  "id": "J013",
+  "lang": "zh",
+  "kind": "none",
+  "text": "把手机壁纸换成了上个月拍的一张照片，一只猫趴在窗台上晒太阳，眼睛眯成一条缝。每次解锁都会看到它，心情莫名地好。我知道这是很小的事情，但一天里看到几十次的东西，其实对心情的影响比想象的大。",
+  "intended": null
+ },
+ {
+  "id": "J014",
+  "lang": "en",
+  "kind": "near",
+  "text": "The visiting speaker next month needs a train ticket booked and a dinner afterwards, and the department only reimburses a modest amount per head. I would like to find somewhere with good vegetarian food within walking distance, since he mentioned he does not eat meat, and make sure the receipt is itemised this time.",
+  "intended": null
+ },
+ {
+  "id": "J015",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "今天做了一个来回的 ramp，0 到 80 kPa 再回来，两条曲线就是不重合：加压的时候关节比放气的时候超前三四度，40 到 60 kPa 那一段最明显。放完气也回不到真正的零位，我怀疑是 silicone 自己的记忆加上腔里的 trapped air。下周想试试把排气口开小一点，让空气慢慢出来。",
+  "intended": "Projects/Gripper/Hysteresis in finger bend.md"
+ },
+ {
+  "id": "J016",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "今天第一次给自己做了一个 sourdough 的 starter，把面粉和水搅成一个糊，放在一个玻璃罐里，贴了一张便签写上今天的日期。接下来要每天喂它，听起来像养一只宠物。Sam 问它有名字吗，我想了想说，叫 Gertrude。",
+  "intended": null
+ },
+ {
+  "id": "J017",
+  "lang": "en",
+  "kind": "none",
+  "text": "A pigeon had wandered into the stairwell of our block and was walking calmly up and down the steps as though it lived there. We stood on either side of it for several minutes, flapping a tea towel and saying please, until it flew out in a huff through the open door at the bottom.",
+  "intended": null
+ },
+ {
+  "id": "J018",
+  "lang": "zh",
+  "kind": "home",
+  "text": "又发现自己在重复同一个毛病：坐到学生旁边说看一眼，半小时后已经替他把循环改了一遍，再把正确版本发给他。他道谢然后什么都没变。他缺的不是能力，而是对着坏掉的东西耐心坐一会儿、说清楚为什么坏的习惯。以后我该让他把试过什么、觉得慢在哪里讲给我听，手别碰键盘。",
+  "intended": "Work/Lab/Supervising Tom.md"
+ },
+ {
+  "id": "J019",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "超市里常买的那种燕麦饼干卖完了，货架空空的，我犹豫了一下，拿了旁边那种 ginger 味的。回家一尝，辣辣的，意外地好吃，配着一杯牛奶一口气吃了四块。突然觉得，被迫做出的小小改变，有时候是一种礼物，只要不太在意原本的计划。",
+  "intended": null
+ },
+ {
+  "id": "J020",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "给爸爸打了个电话，他一直在讲阳台上种的 tomatoes，说今年长得特别好，第一批已经红了。我在这头听着，说我这边只有一盆还没发芽的 basil。他说那你要有耐心，西红柿也是这样的。电话挂了之后，我盯着花盆看了半天，什么也没有，但我还是愿意等。",
+  "intended": null
+ },
+ {
+  "id": "J021",
+  "lang": "zh",
+  "kind": "near",
+  "text": "暑假有个本科生想来做实习，发来了一份简历，写着会用Python和一点点三维建模。我在想给他安排什么题目才不会变成打杂：整理已有的试验视频、做一个自动裁剪的小程序，听上去无聊但很有用。还要先问问Okafor有没有经费，不然只能是志愿者。",
+  "intended": null
+ },
+ {
+  "id": "J022",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "答应帮 Marta 筹备 away day 之前脑子还没转过来。七月在 Cambridge 附近，三个候选：conference centre £900、带花园的小场地 £650、村礼堂 £500 但要自己 cater。选花园那个，下午在户外也许大家不会犯困；每人 £25 封顶，扣掉场地还剩 £270 左右买吃的。我还被分到 poster session。",
+  "intended": "Work/Meetings/2026-05-28 Offsite planning.md"
+ },
+ {
+  "id": "J023",
+  "lang": "en",
+  "kind": "home",
+  "text": "Five tiny load cells on order so each digit of the hand can push on its own scale at the same time; right now we only guess how hard they squeeze and the learned controller needs real numbers. A vertical aluminium rod slides through a printed guide above an acrylic plate on the optical table, and only the quick-swap tips are printed, since a fully plastic holder would flex and spoil the readings. Soldering the first one took three attempts because the pads kept bridging.",
+  "intended": "Projects/Gripper/Grip force measurement rig.md"
+ },
+ {
+  "id": "J024",
+  "lang": "en",
+  "kind": "home",
+  "text": "Said yes to organising the away day before my brain caught up. Three candidates near Cambridge: a conference centre at nine hundred pounds, a small venue with a garden at six fifty, and a village hall at five hundred that we would have to cater ourselves. The garden one wins since people might stay awake in the afternoon outdoors, and at twenty-five a head it leaves about two hundred seventy for food. I got volunteered for the poster session.",
+  "intended": "Work/Meetings/2026-05-28 Offsite planning.md"
+ },
+ {
+  "id": "J025",
+  "lang": "zh",
+  "kind": "home",
+  "text": "和来访的学生聊了压力探头的校准，现在没问题，日志也已经按一百赫兹记下来，可是五周了，他的实验次数落后于预期。一部分怪我没把方案讲清楚，另一部分是他卡住的时候宁可等着也不开口。开会时他很安静，担心自己英语，我应该先陪他排练一遍，别让他当场被点名。",
+  "intended": "Work/Lab/Wei project check-in.md"
+ },
+ {
+  "id": "J026",
+  "lang": "zh",
+  "kind": "home",
+  "text": "同样的形状分别浇了软的和硬一点的两种硅胶，软的摸起来像湿肥皂，稍微不小心就划出口子；硬一些的像正经橡胶，撕裂强度大概高两倍半，只是可操作的时间更短、每公斤更贵。想做成软芯加硬壳的叠层，接触的时候还是柔的，外面又耐磨。",
+  "intended": "Projects/Gripper/Ecoflex vs Dragon Skin.md"
+ },
+ {
+  "id": "J027",
+  "lang": "en",
+  "kind": "near",
+  "text": "Next Saturday the department opens its doors to school visitors and I have been asked to show the hand picking up fruit. Sixth-formers will want to try it themselves, so I need a version that is safe to touch, a short explanation with no equations, and a bin for the squashed grapes. Might borrow Wei's old demo script.",
+  "intended": null
+ },
+ {
+  "id": "J028",
+  "lang": "zh",
+  "kind": "none",
+  "text": "整理抽屉的时候翻出一大把旧的数据线，有的我根本不知道是哪个设备的。一根一根试过去，最后只留下了三根还能用的，其余的全都扔进了回收箱。看着空出来的抽屉，感觉自己又拥有了一点点秩序，虽然明天它又会被塞满。",
+  "intended": null
+ },
+ {
+  "id": "J029",
+  "lang": "en",
+  "kind": "home",
+  "text": "Treating the digit as one smooth arc, the same sweep all the way along, gets me surprisingly far while nothing is touching it. Five test pieces of different softness each gave one fudge factor, softer rubber needing a bigger correction, and the fit holds to about half a bar. Beyond that the rubber stiffens as it stretches and the turning concentrates near the root, so the tidy arc stops being true.",
+  "intended": "Projects/Gripper/Bend angle model.md"
+ },
+ {
+  "id": "J030",
+  "lang": "zh",
+  "kind": "home",
+  "text": "纠结了好几周的结构问题：褶皱腔体能弯到接近九十度，什么奇形怪状的东西都能包住，但浇注麻烦，上次还出了气孔；打印的柔性斜肋结构Tom喜欢，几天就能出样品，可是弯到四十五度左右就到头了，达不到载荷目标。最后决定走褶皱腔体，Tom可以顺便把另一条路线探一探，将来做小号的手也许用得上。",
+  "intended": "Projects/Gripper/Bellows vs fin ray.md"
+ },
+ {
+  "id": "J031",
+  "lang": "zh",
+  "kind": "none",
+  "text": "今天跟着视频学会了折纸鹤，折到第七只终于像样了。第一只翅膀歪成了一团，第二只脖子断了。Sam在旁边看着，说我折得像一只受伤的鸽子。我把最好的那只放在窗台上，看起来好像要飞走，可是风一吹就倒了，笑死我了。",
+  "intended": null
+ },
+ {
+  "id": "J032",
+  "lang": "en",
+  "kind": "none",
+  "text": "Could not remember the PIN for an old phone I wanted to sell, and after five wrong guesses it locked me out for an hour. Nothing important, but I sat and tried to reconstruct it from the dates of birthdays and flats I have lived in. It turned out to be the number of the first flat.",
+  "intended": null
+ },
+ {
+  "id": "J033",
+  "lang": "en",
+  "kind": "near",
+  "text": "Wondering about stirring a few drops of pigment into the rubber so that trapped bubbles show up against the colour instead of hiding in clear material. A deep red or a blue would make the pores obvious by eye, and I could count them across batches without cutting anything open. The risk is that dye changes the stiffness a little, so every colour needs its own small test strip.",
+  "intended": null
+ },
+ {
+  "id": "J034",
+  "lang": "zh",
+  "kind": "near",
+  "text": "想给气路加一个消声器，把排气口那种嘶的一声压下去。实验室里有人在做别的实验，每次放气都像漏了气，大家都皱眉头。试了一小块海绵塞在出口，声音小了一半，可是放气变慢，动作也跟着拖。也许买一个现成的烧结铜消音头，价钱不贵，放气速度几乎不受影响。",
+  "intended": null
+ },
+ {
+  "id": "J035",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "共享盘的论文文件夹已经乱成一团，一个 draft 有七个版本，名字都是 final_v2_最后。想建一个简单的结构：每篇论文一个文件夹，里面分 text、figures、data、reviews，文件名统一加日期。花一个下午整理，然后写一页 README，免得三个月后连自己都找不到。",
+  "intended": null
+ },
+ {
+  "id": "J036",
+  "lang": "en",
+  "kind": "none",
+  "text": "Sent an email to the whole department about a missing parcel and, when I read it back, noticed I had typed best wishes as best wasps in the sign-off. Several people replied kindly without mentioning it, and one replied just with a picture of a wasp. I laughed for longer than the joke deserved.",
+  "intended": null
+ },
+ {
+  "id": "J037",
+  "lang": "zh",
+  "kind": "none",
+  "text": "今天吃到一颗特别甜的橘子，掰开的瞬间满屋子都是清香，一瓣一瓣连筋络都很细。我一口气吃了三个，手指都染黄了。突然想起小时候在老家，外婆总是在冬天买一整箱橘子放在床下，那种味道和今天一模一样。",
+  "intended": null
+ },
+ {
+  "id": "J038",
+  "lang": "en",
+  "kind": "near",
+  "text": "The compressor line still delivers a faint mist of oil and water into the valves, and I can see a ring of dampness on the inside of the tubing after a long run. A small desiccant filter near the regulator would probably cost less than replacing a single solenoid. Added to the list of things to ask the technician about, along with a drain valve.",
+  "intended": null
+ },
+ {
+  "id": "J039",
+  "lang": "en",
+  "kind": "none",
+  "text": "In the park a small child was learning to ride a scooter, pushing off with one foot and wobbling dramatically, while her father jogged alongside with both arms out like someone guarding a doorway. On the fourth try she went the whole length of the path without touching the ground, shrieking.",
+  "intended": null
+ },
+ {
+  "id": "J040",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "一位同事请我看她的 fellowship 申请书草稿。技术部分写得很扎实，可是第一页像是在向同行证明自己，没有讲清楚为什么这件事 matters。我建议把第一段改成一个具体的问题，再说她独特的 angle。她说读完觉得有点被刺痛，但第二天又来问我能不能再看一版，说明还是听进去了。",
+  "intended": null
+ },
+ {
+  "id": "J041",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Wei 第一次 present，有点 nervous 但讲得稳。思路是不预测下一帧的 pixels，而是预测它的 representation，躲开像素预测糊成一片的毛病；target encoder 用 moving average，还要 stop gradient，不然 predictor 会把一切压成零。Tom 问这些 embeddings 到底抓住了 control 需要的结构，还是随便一个压缩视角，问得好。",
+  "intended": "Work/Meetings/2026-04-22 Reading group JEPA.md"
+ },
+ {
+  "id": "J042",
+  "lang": "zh",
+  "kind": "near",
+  "text": "文献管理软件里堆了几百篇没分类的论文，同一篇有三个版本，作者名字拼写也乱。决定花一个下午清理：合并重复的，补全缺失的出处，再分成几个文件夹。做到一半才发现，其实有一半我根本没读过，那些只是下载了，心里就以为读了。",
+  "intended": null
+ },
+ {
+  "id": "J043",
+  "lang": "en",
+  "kind": "near",
+  "text": "Spent the afternoon photographing the hand for the paper figure against a plain white sheet with two lamps, trying to keep it free of fingerprints and glare. The soft material shines more than I expected, so I sprayed a light dusting of matt powder on it. The best frame had the fingertip just beginning to wrap around the egg.",
+  "intended": null
+ },
+ {
+  "id": "J044",
+  "lang": "en",
+  "kind": "none",
+  "text": "Burnt the toast again while reading the back of the jam jar, and the smoke alarm went off just long enough for the upstairs neighbour to bang on the ceiling. I opened the window, waved a tea towel, and ate the toast anyway, scraped over the sink. Sam said it tasted of adventure, which I took as an insult.",
+  "intended": null
+ },
+ {
+  "id": "J045",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "同样的形状用两种 rubber 浇了，软的像 wet soap，稍微碰一下就划出 nick；硬一点的像真正的橡胶，tear strength 差不多是两倍半，只是 pot life 更短、每公斤更贵。想做 soft core 外面包 tough shell 的叠层，接触柔，耐磨也够。",
+  "intended": "Projects/Gripper/Ecoflex vs Dragon Skin.md"
+ },
+ {
+  "id": "J046",
+  "lang": "en",
+  "kind": "none",
+  "text": "A wedding invitation arrived for a friend from university, thick cream card with a handwritten line at the bottom, and I have been staring at the reply slip for two days. The date is fine, the place is lovely, but I cannot decide whether to bring Sam or go alone and dance badly with everyone else.",
+  "intended": null
+ },
+ {
+  "id": "J047",
+  "lang": "en",
+  "kind": "near",
+  "text": "The licence for the engineering maths software expires at the end of the month, and the department has not yet said whether it will be renewed this year. Several students still have old scripts that depend on it. I have started quietly translating my own helpers into Python just in case, which has turned out to be easier than expected.",
+  "intended": null
+ },
+ {
+  "id": "J048",
+  "lang": "zh",
+  "kind": "home",
+  "text": "整只手现在三百四十克，目标是两百八，超了六十克，罪魁祸首大概是气路分配块，要么把壁削薄要么改铝合金。电磁阀本身也很重，想问问Priya，新的探头能不能让流量需求小一点，那样就能选更小的阀。Sam说干脆整个打印得更轻，听着蠢，其实也不算全错。",
+  "intended": "Projects/Gripper/Gripper weight budget.md"
+ },
+ {
+  "id": "J049",
+  "lang": "en",
+  "kind": "near",
+  "text": "After demoulding, every piece has a thin fin of rubber along the seam where the two halves met. I have been snipping it with scissors, which leaves a ragged edge that later becomes a tear starting point. A sharp scalpel and a steady cutting mat give a much cleaner line, and trimming while the piece is still slightly warm seems to make it easier.",
+  "intended": null
+ },
+ {
+  "id": "J050",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "终于把烤箱彻底刷了一遍，里面的黑色积炭花了我整整一个小时。戴着 gloves 趴在那里，用小刀一点点地刮，感觉像在考古。完成之后烤箱里闪闪发光，我拍了一张照片发给 Sam，他回复了一个大拇指，我觉得这个反应远远不够。",
+  "intended": null
+ },
+ {
+  "id": "J051",
+  "lang": "zh",
+  "kind": "none",
+  "text": "把一条断了拉链的裙子拿去修，老板娘三分钟就换好了，只收我五镑，还顺手帮我缝紧了一颗松掉的扣子。我很意外，也很感激，站在店里连声说谢谢。她摆摆手说小事，这条街上的人她都认识，反而让我觉得这个城市没那么大了。",
+  "intended": null
+ },
+ {
+  "id": "J052",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "晚上用视频给朋友的小孩念了一本 picture book，讲一只想去月球的兔子。她三岁，一直打断我，问兔子的妈妈在哪儿。我编了一段，说妈妈在家里煮汤。她点头，说好吧。念完以后我想，原来给孩子讲故事最重要的是回答那些书里没写的问题。",
+  "intended": null
+ },
+ {
+  "id": "J053",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "在五十段 validation pushing episodes 上，单步预测都很准，MSE 才 0.008，可是往后推十几步就崩。训练时只给下一步打分，所以模型从来不必学怎么 correct 自己前面的错，误差像 snowball。Okafor 建议改成 multi-step 训练，我还怀疑验证用的 pushing episodes 太温和，不像长时间 open-loop 会走进的乱状态。",
+  "intended": "Work/Meetings/2026-06-08 Tom rollout drift.md"
+ },
+ {
+  "id": "J054",
+  "lang": "en",
+  "kind": "none",
+  "text": "Had a dream that I was giving a lecture in an enormous empty hall and the microphone kept getting longer as I spoke. I woke up before anyone arrived. Not a particularly meaningful dream, I suspect, but the feeling of talking to rows of seats lingered through breakfast.",
+  "intended": null
+ },
+ {
+  "id": "J055",
+  "lang": "zh",
+  "kind": "none",
+  "text": "下载了一个背单词的软件，第一天就给我推送了二十个新词，其中有一半我完全没见过。做了十分钟的小测验，正确率只有百分之四十。不过它设计得很可爱，答对了会有小动画，我居然想继续刷下去。希望这种热情能持续超过一个星期。",
+  "intended": null
+ },
+ {
+  "id": "J056",
+  "lang": "en",
+  "kind": "home",
+  "text": "Wired both transducers to the analogue inputs today, red to supply, black to ground, yellow into the converter. The catch is that they swing up to five volts and the board only tolerates three and a bit, so I built a pair of resistors into a ladder that scales the output down to about two volts, and soldered it right at the connector so the long leads carry the gentler signal. Next I should re-run the gain check, since the two units will not agree exactly.",
+  "intended": "Projects/Gripper/Sensor 接线.md"
+ },
+ {
+  "id": "J057",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "下周有个 lightning talk，只有三分钟，我练了五遍，每遍都超时。把 slides 从八页砍到四页，只留一张图、一句话的结论。最后一句是 we need a softer touch，台下可能会笑。计时器要放在手机上，别看墙上的钟，免得走神。",
+  "intended": null
+ },
+ {
+  "id": "J058",
+  "lang": "en",
+  "kind": "near",
+  "text": "Someone put an unlabelled bottle in the shared fridge next to the silicone samples, and nobody will own up to it. Suggested we add a simple rule: every container gets a date, a name and the contents on tape, and anything unmarked after a week goes in the waste. Marta liked it and said she would put it on the door.",
+  "intended": null
+ },
+ {
+  "id": "J059",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "进气口那里漏气，压力从 70 kPa 一路掉。Silicone 一直从倒刺上爬回来，接头明显 too small，要换大一号的倒刺或者把 tube 箍紧一点。这个位置本来受力最大，如果重新设计的话可能要做 plasma 处理，不然迟早会开始 peel。",
+  "intended": "Projects/Gripper/Leak at finger base.md"
+ },
+ {
+  "id": "J060",
+  "lang": "en",
+  "kind": "near",
+  "text": "The air tubes kept folding sharply every time the last joint of the arm rotated a half turn, and pressure collapsed for a second each time. I have looped them into a gentle coil with a bit of slack and tied them to the forearm at two points, which fixed it on the bench. Whether it still behaves after a thousand movements is a question for next week.",
+  "intended": null
+ },
+ {
+  "id": "J061",
+  "lang": "en",
+  "kind": "home",
+  "text": "Third print in a row curled up at the corners of the base plate. Talked it over with my student and we will raise the bed temperature to sixty before trying again; if that does not cure it, a new printer is the only option and that is an expense nobody wants. The soft hand itself is going fine, so a warping plastic base is currently the bottleneck.",
+  "intended": "Work/Meetings/2026-06-17 打印失败.md"
+ },
+ {
+  "id": "J062",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "拍 grip trials 的支架晃得厉害，机械臂一动 dots 就在画面里漂，前后两次试验没法 overlay。要换成夹在测试架上的 aluminium rail，再加一块 diffuse 的 LED 灯板，因为天花板灯 50 Hz 闪，视频里有 banding。Frame rate 至少 60，不然 timestamp 乱掉，角度曲线会抖。",
+  "intended": "Projects/Gripper/Finger tracking camera.md"
+ },
+ {
+  "id": "J063",
+  "lang": "en",
+  "kind": "home",
+  "text": "The air gauge on the supply line twitches by a couple of kilopascals every time the pump's membrane fires, which makes the grip strength loop useless as it stands. A tiny ceramic across the supply pins helped a little, but averaging the last five samples did the real work, at the cost of about fifty milliseconds of delay that I can feel when the hand closes. If the lag starts to matter I would rather put a small buffer volume on the line than buy a gentler pump.",
+  "intended": "Projects/Gripper/Noise in pressure readings.md"
+ },
+ {
+  "id": "J064",
+  "lang": "en",
+  "kind": "none",
+  "text": "Started a language app on the sofa to relearn a little Spanish before the holiday, and the first lesson taught me how to say the cat drinks milk. I do not own a cat and do not expect to meet a Spanish one, but there is something pleasingly stubborn about getting the sentence right.",
+  "intended": null
+ },
+ {
+  "id": "J065",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "想知道手抓湿的或者沾了油的东西会怎样，比如刚洗过的苹果、一块抹了橄榄油的小瓶盖。干燥的时候表面摩擦很大，一湿就像换了个材料，说不定抓取 policy 在这里会完全失灵。打算先拿五个 objects 做一个小的 pilot，用纸巾控制湿度，看 success rate 掉多少，再决定要不要认真做。",
+  "intended": null
+ },
+ {
+  "id": "J066",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "在文具店买了一个梨子形状的 pencil sharpener，只要一镑五十。回到家才想起我已经几年没用铅笔了。还是把它放在桌上，每次看到它都觉得被什么小小的东西安慰了一下。有些东西买来不是为了用，是为了让桌面看起来有点人味。",
+  "intended": null
+ },
+ {
+  "id": "J067",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Sam 的表妹用视频通话告诉我们她订婚了，镜头里她一直把手伸到前面给我们看戒指，但画面总是糊的。我们假装看得很清楚，连声说 gorgeous。挂了电话以后 Sam 说，我其实什么都没看见，我们俩都笑了，决定下次寄张卡片补偿。",
+  "intended": null
+ },
+ {
+  "id": "J068",
+  "lang": "en",
+  "kind": "home",
+  "text": "Immigration wants evidence that the lab is properly supporting our visiting researcher, so the invitation needs the exact arrival and departure dates, the monthly stipend and a sentence saying we cover accommodation and living costs. Okafor has to sign it, and a separate supporting statement should describe his background and what he adds to the tactile work, formal but not gushing. Still need to double-check the return flight date.",
+  "intended": "Work/Lab/Visa letter for Wei.md"
+ },
+ {
+  "id": "J069",
+  "lang": "en",
+  "kind": "near",
+  "text": "The second marker and I disagreed by eight points on one script, and her argument is that the answer shows understanding even though the notation is a mess. I think the notation is part of the skill. We agreed to read it again separately and meet with the rubric open, which is a fair way to settle things without anyone pulling rank.",
+  "intended": null
+ },
+ {
+  "id": "J070",
+  "lang": "en",
+  "kind": "none",
+  "text": "Pulled the winter coats out of the back of the wardrobe to see which still fit and found a pair of gloves I thought I had lost two winters ago, one with a tiny hole in the thumb. Put them straight into my bag. It is the sort of small recovery that makes the whole week feel a bit lighter.",
+  "intended": null
+ },
+ {
+  "id": "J071",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "买了一个新的小闹钟，上面的铃声是那种很老式的 bell，响起来像是在敲碗。我试了一下就被自己吓到了。放在床头柜上，Sam 说它听起来像一个很生气的修女。我们商量了一下，决定把音量调到最低，其实也就是让它变成一个很客气的修女。",
+  "intended": null
+ },
+ {
+  "id": "J072",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Group coursework 想加一个 peer assessment，让每个人给队友打分，防止搭便车。但学生之间互相打分容易变成人情分，也可能互相报复。看了几个例子，发现最好是用文字描述贡献，而不是数字，由我综合看一下再决定分数，这样至少多一层缓冲。",
+  "intended": null
+ },
+ {
+  "id": "J073",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "纠结了好几周：折叠腔体能弯到快 90°，奇形怪状的物体也能包住，可是 casting 麻烦，上次还有 porosity；打印的柔性斜肋结构 Tom 喜欢，几天就能出 prototype，但到 45° 左右就到头，达不到 payload 目标。决定走折叠腔体，Tom 可以顺便把另一条路探一探。",
+  "intended": "Projects/Gripper/Bellows vs fin ray.md"
+ },
+ {
+  "id": "J074",
+  "lang": "zh",
+  "kind": "home",
+  "text": "Tom汇报了消融实验：把辅助损失拿掉之后效果掉得比预期大得多，说明它其实干了很重的活。Priya问，完整模型带辅助项而基线没有，这样比公平吗？这个问题问得对。决定把两个基线重新跑，做认真的超参搜索，再多花两周，但总比以后被人说比较不公平强。",
+  "intended": "Work/Lab/组会 notes.md"
+ },
+ {
+  "id": "J075",
+  "lang": "en",
+  "kind": "home",
+  "text": "The rig for filming the grip trials wobbles whenever the arm moves, so the painted dots drift across the frame between runs and I cannot line one attempt up against the next. I want a stiff aluminium rail clamped to the test frame instead of the table, plus a cheap diffuse light panel because the ceiling tubes flicker and band the footage. Sixty frames a second is the floor; below that the timestamps go ragged and the angle trace jitters.",
+  "intended": "Projects/Gripper/Finger tracking camera.md"
+ },
+ {
+  "id": "J076",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "泵一震，air line 上的值就跳 2 kPa 左右，做 grip control 根本没法看。并一颗 ceramic 电容只好一点点，后来用软件取最近 5 个点的 mean，抖动降到半个 kPa，代价是大约 50 ms 的 lag，手合上的时候能感觉到。嫌慢的话再加个小 reservoir 或者换更安静的 pump。",
+  "intended": "Projects/Gripper/Noise in pressure readings.md"
+ },
+ {
+  "id": "J077",
+  "lang": "zh",
+  "kind": "near",
+  "text": "给各条气路的管子贴上不同颜色的小胶带，红的进气、蓝的排气、黄的备用，现在终于不用每次都顺着管子一路摸过去确认了。Marta路过说这样很像医院里的做法，笑着说科学家的乐趣就在这里。还想做一张小卡片贴在支架上，写清每种颜色对应哪一路。",
+  "intended": null
+ },
+ {
+  "id": "J078",
+  "lang": "zh",
+  "kind": "home",
+  "text": "订了五个量程五百克的小称重元件，想让每个指头同时压在各自的秤上，因为现在到底捏得多用力全靠猜，而学出来的控制器需要真实数值。支架用亚克力底板加一根竖着穿过打印导向块的铝杆，只有快换的接头和接触面才打印，全塑料的话会变形把读数搞坏。第一个焊了三次才成，焊盘总是连锡。",
+  "intended": "Projects/Gripper/Grip force measurement rig.md"
+ },
+ {
+  "id": "J079",
+  "lang": "zh",
+  "kind": "near",
+  "text": "会议要求交可复现性清单，十几项，从随机种子到硬件型号都要勾。认真填一遍才发现自己有好几项其实没记录，比如具体的气压设置和室温。已经开始补做一份实验日志模板，下一轮试验就要每天填，而不是事后凭记忆写，那样不诚实也不靠谱。",
+  "intended": null
+ },
+ {
+  "id": "J080",
+  "lang": "zh",
+  "kind": "none",
+  "text": "晚上把手机相册翻了一遍，删掉了四百多张几乎一样的书架照片和一堆截图。删的时候总忍不住停下来看，竟然翻到去年夏天在海边的几张，海水的颜色特别漂亮。最后只清出了一点点空间，但是心情意外地轻松，像把一个杂物间收拾了一遍。",
+  "intended": null
+ },
+ {
+  "id": "J081",
+  "lang": "zh",
+  "kind": "home",
+  "text": "报账表要在月底前交学校系统：机票报价、注册收据、经费号，三道签字，先Okafor，再Marta，最后财务。注册费五百八，已经晚了两周但被接受；机票大概四百二，得等签证才敢订；酒店三晚每晚九十，实验室只出两晚。算下来实验室这边一千镑左右，我自己大概掏二三百。",
+  "intended": "Work/Lab/ICRA travel form.md"
+ },
+ {
+  "id": "J082",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "整只手 340 g，目标 280 g，超了 60 g。最重的应该是 manifold，要么壁削薄，要么改铝。Solenoid 也很重，想问 Priya 新探头能不能降低流量需求，那样就能选小一号的阀。Sam 开玩笑说干脆整个打印轻一点，听着很蠢，其实也不算全错。",
+  "intended": "Projects/Gripper/Gripper weight budget.md"
+ },
+ {
+  "id": "J083",
+  "lang": "en",
+  "kind": "near",
+  "text": "Someone from outside asked how to get on the lab's mailing list and I realised there is no list at all, just a pile of forwarded emails from the last three years. I would like a plain visitors page on the department site with the weekly seminar time, a room map, and one address, rather than another group chat that nobody can search.",
+  "intended": null
+ },
+ {
+  "id": "J084",
+  "lang": "zh",
+  "kind": "none",
+  "text": "拿着鞋去鞋店换跟，师傅看了一眼就说不用换整个，补一小块橡胶就行。他边干活边跟我讲年轻时在厂里的故事，手上的动作又快又稳。二十分钟后拿到鞋，试了试，几乎看不出修补过。我给了他一点小费，他不肯收，最后还是塞在了柜台上。",
+  "intended": null
+ },
+ {
+  "id": "J085",
+  "lang": "en",
+  "kind": "home",
+  "text": "Ran the same ramp up to eighty kilopascals and then back down, and the two traces refuse to lie on top of each other. Going up, the joint swings ahead of where it sits on the way back, by a few degrees, and it never quite returns to flat even once the line is open to the room. Trapped air and the rubber's own memory are my two suspects; a slower exhaust might close some of the gap.",
+  "intended": "Projects/Gripper/Hysteresis in finger bend.md"
+ },
+ {
+  "id": "J086",
+  "lang": "zh",
+  "kind": "near",
+  "text": "模具上下两半总是对不齐，浇出来的零件边上有一道台阶。准备在模具上多加四个定位销和对应的孔，位置不对称一点，这样就不会装反。打印的时候孔要稍微大零点一毫米，不然塞不进去。想法很简单，但上次没做，浪费了一整个下午。",
+  "intended": null
+ },
+ {
+  "id": "J087",
+  "lang": "zh",
+  "kind": "home",
+  "text": "两个压力探头的输出最高五伏，而板子的模数口只能吃三点三伏，所以要用两颗电阻搭一个分压。我把电阻直接焊在探头的插头上，让长导线里走的是已经降下来的信号，抗干扰好很多。焊完之后记得重新校一次增益，两个探头的灵敏度不会完全一样。",
+  "intended": "Projects/Gripper/Sensor 接线.md"
+ },
+ {
+  "id": "J088",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "想用手机把电磁阀的 click 声录下来，再用 spectrogram 看看有没有异常。如果某个阀的响应声音变得更拖沓，可能是线圈快要出问题了，提前换掉就不会在试验中间坏。听起来有点玄，不过录一段只要一分钟，试试没有坏处，万一有用呢。",
+  "intended": null
+ },
+ {
+  "id": "J089",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "用颜色筛出手指上的两个红 dots，一个在根部一个在末端，找到 circles 的中心，算连线的 tilt，30 fps 记到 CSV 里，对我们够用。已知的坑：弯过 60 多度，两个 dots 会叠在一起，detector 当成一个 blurry circle，现在只能把这些组 mark 成 bad data，以后可能换二维码类的 tag。",
+  "intended": "Projects/Gripper/Marker tracking script.md"
+ },
+ {
+  "id": "J090",
+  "lang": "en",
+  "kind": "none",
+  "text": "Dropped my phone face down on the pavement outside the shop, and the screen now has a crack running diagonally from corner to corner like a river on a map. It still works perfectly, which somehow makes it more annoying. I am putting off the repair until I have a better excuse and a quieter afternoon.",
+  "intended": null
+ },
+ {
+  "id": "J091",
+  "lang": "en",
+  "kind": "home",
+  "text": "Thinking about whether the grasp itself can tell me when an object starts to creep, without covering the palm in a skin of sensors. A held thing that begins to slide probably shimmers a little in the air line behind it, a fast ripple we currently average away. If that ripple is real, we would only need to sample the line much faster, and perhaps watch a painted dot on the digit for drift as a second opinion.",
+  "intended": "Projects/Gripper/Slip detection idea.md"
+ },
+ {
+  "id": "J092",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Sam 昨晚说梦话，清清楚楚地说了一句 we need more rope，然后又睡着了。我睁着眼睛躺了很久，想知道他梦里在爬什么山。早上我问他，他说完全不记得。我说你梦里很缺绳子，他严肃地点头，说那可能是一个很重要的梦。",
+  "intended": null
+ },
+ {
+  "id": "J093",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "今天下午帮我带的博士生排练了答辩。技术内容是稳的，可是他说不清为什么选硅胶而不是 thermoplastic，被问 limitations 就直接跳到 fix。Examiners 要的是承认错误，不是方案。还需要一句话能讲完的 contribution，以及一张有真实数字的材料对比表：density、hardness、elongation。",
+  "intended": "Work/Meetings/2026-08-31 Tom viva mock.md"
+ },
+ {
+  "id": "J094",
+  "lang": "zh",
+  "kind": "near",
+  "text": "有人问能不能做一个带电池的版本，装到小车上走来走去。我算了一下，小气泵加锂电池再加驱动板，整套大概要四百克，比现在的手还重，而且电池放电会让气压越来越低。短期内还是接壁挂式的气源比较靠谱，移动版要等泵再小一圈才有意思。",
+  "intended": null
+ },
+ {
+  "id": "J095",
+  "lang": "en",
+  "kind": "near",
+  "text": "Had an idea about gluing a tiny magnet into the tip of the digit and putting a small field-sensing chip underneath, so that squashing the tip would shift the magnet and change the reading. It is cheap, has no wires in the moving part, and might give contact direction. Worry: any steel tool or nearby motor would swamp it, so I need to check the stray field on the bench.",
+  "intended": null
+ },
+ {
+  "id": "J096",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "晚上有人在附近放了一场 fireworks，一朵朵绿色和金色的花在楼与楼之间的缝里炸开，窗户嗡嗡地响。我和 Sam 把灯关了，站在窗边看。他说这是他今年看到的最好的一场，我说那是因为没有人群。我们都没有拍照，只是看着。",
+  "intended": null
+ },
+ {
+  "id": "J097",
+  "lang": "en",
+  "kind": "none",
+  "text": "Spent an embarrassing amount of time working out which of the three kinds of bin the takeaway tub belongs in, because the council leaflet contradicts itself. In the end I washed it, put it in the one with the green lid, and decided that if I am wrong then at least I was sincere.",
+  "intended": null
+ },
+ {
+  "id": "J098",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "刚脱模的手上沾了一层灰，那种有点 tacky 的表面特别吸尘，擦也擦不干净。同事建议撒一点 talc 然后拍掉，但这会影响后面的粘接。我改成在带盖的盒子里放着直到完全固化，再用胶带粘掉表面的灰，效果还可以，只是要多等一天。",
+  "intended": null
+ },
+ {
+  "id": "J099",
+  "lang": "zh",
+  "kind": "near",
+  "text": "给气路接口留孔的时候，用普通打孔器钻出来的边缘不整齐，容易从孔那里裂开。同组的人推荐用医疗用的取样打孔器，圆圆的一圈刃口，一压就是干净的洞。我订了三个不同直径的，等到了试试，顺便看看是不是比用烧红的针烫更不容易撕裂。",
+  "intended": null
+ },
+ {
+  "id": "J100",
+  "lang": "en",
+  "kind": "none",
+  "text": "There is a single sock in the drawer that has no partner, a thick grey one with a cream heel, and I have been quietly keeping it for over a year in case its twin turns up. Today I finally admitted it will not, and cut it into a little cloth for polishing shoes.",
+  "intended": null
+ },
+ {
+  "id": "J101",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "想弄一个共享的 calendar 来预约设备：printer、烘箱、plasma cleaner 都放进去，每个人只要点一个格子。现在大家靠聊天群喊，一半时间在撞车。试用了一周，唯一的问题是有人订了不取消，所以加了一条规矩，开始后十五分钟没人来就自动释放。",
+  "intended": null
+ },
+ {
+  "id": "J102",
+  "lang": "zh",
+  "kind": "home",
+  "text": "基准数据集比计划晚了两个月，原因是硬件到货损坏了两次，加上访问学生的签证延期卡住了进度。年度报告三月中交，二月二十号还有一次和资助方的小结，要写得客观，别显得在辩解。数据集公开发布的时间可能要推到第一季度末，匿名化很快，主要是许可协议要和Priya谈。",
+  "intended": "Work/Lab/Grant milestones.md"
+ },
+ {
+  "id": "J103",
+  "lang": "zh",
+  "kind": "home",
+  "text": "今天读书会过了二零二三年那篇用去噪生成动作序列的论文，在桌面基准和真实机械臂上都有结果。用CLIP做语言条件很聪明，不过我们暂时用不上。我喜欢它躲开了几种做法都行时被取平均的毛病。缺点是一次决策要去噪一百步，太慢，而且没有认真分析接触多的任务怎么失败。Priya指出它和潜在空间里去噪的做法不一样。",
+  "intended": "Work/Meetings/2026-07-22 Reading group diffusion policy.md"
+ },
+ {
+  "id": "J104",
+  "lang": "zh",
+  "kind": "near",
+  "text": "浇注完的桌面一片狼藉，滴落的硅胶凝固后粘在台面上，刮都刮不干净。从现在开始，先铺一层旧的牛皮纸，再放模具，结束后整张卷起来扔掉。洗手池边也放一瓶洗手液，别用抹布去擦黏手的地方，那样只会把东西抹得到处都是。",
+  "intended": null
+ },
+ {
+  "id": "J105",
+  "lang": "en",
+  "kind": "none",
+  "text": "A man was playing a battered cello outside the station, a slow piece I half recognised, and people just went past him as if there was no music. I stood for the whole thing and dropped a few coins in the case. He nodded without stopping, which felt like the correct kind of thank you.",
+  "intended": null
+ },
+ {
+  "id": "J106",
+  "lang": "en",
+  "kind": "near",
+  "text": "Writing the related-work paragraph and trying to be generous to the groups we compete with, instead of listing their results as if they were obvious. Describing what each did well before saying what is different about our approach reads far better and removes the defensive tone. Still need to double-check two of the dates I quoted from memory.",
+  "intended": null
+ },
+ {
+  "id": "J107",
+  "lang": "zh",
+  "kind": "home",
+  "text": "仿真里抓取成功率八成二，换到实物上只剩五成一，掉了三十一个百分点。Priya猜世界模型是在又硬又滑的仿真手上学的接触，到了摩擦大、有形变的硅胶上，预测出的力全是错的。Tom跑的两百次里大约四成是抓住后滑掉，三成五是力太弱就松手，其余是碰撞。光滑的瓶子和李子最糟。",
+  "intended": "Work/Meetings/2026-07-16 Sim-to-real sync.md"
+ },
+ {
+  "id": "J108",
+  "lang": "en",
+  "kind": "near",
+  "text": "Tried a three-question quiz at the start of the lecture today, answered on phones with the answers hidden until everyone had voted. About a third got the first one wrong, which was sobering, and the room woke up when they saw the split. I will keep it, but only when I can afford the five minutes it takes.",
+  "intended": null
+ },
+ {
+  "id": "J109",
+  "lang": "zh",
+  "kind": "none",
+  "text": "楼下新开了一家面包店，傍晚去的时候门口排着十几个人，空气里全是黄油的香味。我也排了二十分钟，买了两个肉桂卷和一块芝士蛋糕，店员笑着多送了一个小饼干。回家路上我就忍不住吃掉了一个，剩下的留给Sam。",
+  "intended": null
+ },
+ {
+  "id": "J110",
+  "lang": "zh",
+  "kind": "home",
+  "text": "进气管的倒刺那里漏气，压力从七十千帕一路往下掉。硅胶会慢慢从倒刺上爬回来，接头明显偏小，要么换口径大一点的倒刺，要么想办法把管子箍得更紧。另外这个位置本来就受力最大，如果重新设计，可能要做等离子处理，不然迟早也会开始分层。",
+  "intended": "Projects/Gripper/Leak at finger base.md"
+ },
+ {
+  "id": "J111",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "订了五个 load cell，每根手指同时压在自己的秤上，因为现在到底捏多紧全靠猜，学出来的 controller 需要真实数值。支架是 acrylic 底板加一根竖着穿过打印导向块的铝杆，只有快换接头和接触面打印，全塑料会 flex 把读数搞坏。第一个焊了三次才成，焊盘一直 bridge。",
+  "intended": "Projects/Gripper/Grip force measurement rig.md"
+ },
+ {
+  "id": "J112",
+  "lang": "zh",
+  "kind": "home",
+  "text": "期末卷子先拟了几道小题：可达性矩阵降秩意味着什么，以及用有误差的学习式预测器做规划为什么容易失灵。大题想出一个三连杆的臂，只在乎末端位置、不管朝向，顺便联系到我们那只软手；评分标准要奖励解释清楚退化姿态，而不只是认出来。",
+  "intended": "Work/Lab/Exam question ideas.md"
+ },
+ {
+  "id": "J113",
+  "lang": "zh",
+  "kind": "none",
+  "text": "同事发来请柬，周六要去参加她的婚礼，我在想红包应该包多少。问了几个朋友，答案都不同，有人说两百，有人说五百。最后决定按照关系的亲疏取一个中间数，再附一张手写的卡片。我总觉得，卡片上的话比钱更重要，虽然钱更容易被记住。",
+  "intended": null
+ },
+ {
+  "id": "J114",
+  "lang": "en",
+  "kind": "home",
+  "text": "Went through the 2023 paper on generating action sequences by denoising, with results on a tabletop benchmark and a real arm. Language conditioning through CLIP is clever but not what we need yet. I liked that it sidesteps the averaging problem when several moves are all fine. Against that, a hundred denoising steps per decision is slow, and there is no real look at failures in contact-heavy tasks like ours; Priya pointed out it differs from latent-space denoising.",
+  "intended": "Work/Meetings/2026-07-22 Reading group diffusion policy.md"
+ },
+ {
+  "id": "J115",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "四根浇出来的指头，用 kitchen scale 一称，重量差了快两克。看起来一模一样，但内部的 wall thickness 肯定不均匀。我打算每根都称重、编号，写进 spreadsheet，之后做 grip trial 的时候，把重量也作为一个 covariate，看是否和 bend 的差异有关。",
+  "intended": null
+ },
+ {
+  "id": "J116",
+  "lang": "en",
+  "kind": "none",
+  "text": "Watched a documentary about octopuses last night and have been thinking about it all day. One of them kept taking apart the equipment in its tank and putting it back in a different place, apparently just for fun. I told Sam about it twice at dinner and he politely pretended not to have heard the first time.",
+  "intended": null
+ },
+ {
+  "id": "J117",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "有个游客站在我们的门口拍了三分钟照片，我从窗帘后面看他，好像我家门是一个景点。后来才想起来，这栋楼的外墙有一幅 mural，大概是他想拍的对象。我却一直把它当成背景，从来没有认真抬头看过，明天出门的时候要仔细看看。",
+  "intended": null
+ },
+ {
+  "id": "J118",
+  "lang": "en",
+  "kind": "near",
+  "text": "The pump gets noticeably warm after an hour of continuous running, and I wondered whether that warmth is creeping into the regulator beside it. Borrowed an infrared thermometer from the electronics bench and measured eleven degrees above the room at the regulator body. Not alarming, but I will move the regulator to the other end of the panel, away from the exhaust.",
+  "intended": null
+ },
+ {
+  "id": "J119",
+  "lang": "en",
+  "kind": "none",
+  "text": "Sam has taught himself to juggle three tennis balls over the past fortnight and demonstrated it in the kitchen this evening, dropping the third ball every fifth throw with a look of tremendous concentration. I applauded loudly. He has now announced that the next goal is four, which seems wildly optimistic.",
+  "intended": null
+ },
+ {
+  "id": "J120",
+  "lang": "zh",
+  "kind": "home",
+  "text": "和我带的博士生定了论文的大致顺序：动机、背景，两章讲潜在动力学，一章讲真机实验，最后是局限和展望。背景十月底出初稿，方法章十二月，这是最难的一块，因为要等消融实验的结果。如果十一月还拖着，后面全跟着滑，而他已经很焦虑，我不能只顾着催日期，要认真问一问他的状态。",
+  "intended": "Work/Lab/Tom thesis chapter plan.md"
+ },
+ {
+  "id": "J121",
+  "lang": "zh",
+  "kind": "none",
+  "text": "楼上最近有人在学萨克斯，每晚八点准时开始，音阶一遍一遍地上去又下来，偶尔破音。一开始觉得有点吵，今天却发现自己在等那个破音。他今天第一次把一整首简单的曲子吹了下来，我隔着地板几乎要鼓掌了。",
+  "intended": null
+ },
+ {
+  "id": "J122",
+  "lang": "en",
+  "kind": "near",
+  "text": "Read about thin nickel-titanium wire that shortens when you run current through it, and wondered whether a few strands laid along the inside wall could tighten a curl without any air at all. Probably too slow and too hot against silicone, and the wiring would be fiddly, but as a way to tune one stiff region it is a fun sketch to try on paper.",
+  "intended": null
+ },
+ {
+  "id": "J123",
+  "lang": "zh",
+  "kind": "near",
+  "text": "模块评价的问卷回收率只有百分之二十，这样的数据其实说明不了什么。能不能在最后一节课留十分钟让大家当场填？以前同事试过，回收率到了八成。担心的是匿名性，当着我的面写，有人可能不敢说真话，所以我会提前离开教室。",
+  "intended": null
+ },
+ {
+  "id": "J124",
+  "lang": "zh",
+  "kind": "none",
+  "text": "超市里有人在做试吃，一小块香肠插着牙签，我吃了一块，觉得味道不错，又不好意思再拿第二块，只好买了一包。回家煮了才发现一点也不像试吃的时候那么好吃，油腻得很。以后绝对不会因为试吃而买东西了，但我知道我还会这样。",
+  "intended": null
+ },
+ {
+  "id": "J125",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "实验室的工具总是借了不还，上周找不到 4 mm 的内六角扳手，在三个抽屉里翻来翻去。决定做一个 borrowing log：旁边挂一张表，写名字、日期、工具。听起来像小学，可是总比每次花十分钟找东西强。Marta 说她会买一块小白板挂墙上。",
+  "intended": null
+ },
+ {
+  "id": "J126",
+  "lang": "en",
+  "kind": "home",
+  "text": "My visiting researcher has the calibration working and is logging at a hundred hertz, but his run count is behind where it should be after five weeks. Part of that is me not pinning down the protocol; part is that he waits rather than asks when stuck. He also goes quiet in discussion and worries about his English, so I should rehearse his slot with him beforehand and make room for questions without putting him on the spot.",
+  "intended": "Work/Lab/Wei project check-in.md"
+ },
+ {
+  "id": "J127",
+  "lang": "en",
+  "kind": "home",
+  "text": "Picked what to try the hand on: a raw egg, a tomato, a sponge, a ceramic mug, a house key, a lump of ginger. The idea is to span weight, slipperiness and squishiness so we learn where the air control copes and where it falls over. I expect the key to be dropped every time because there is almost nothing to hold, and the sponge is the sneaky one: if it survives without being flattened, the controller is not over-squeezing everything.",
+  "intended": "Projects/Gripper/Object set for grasp tests.md"
+ },
+ {
+  "id": "J128",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "抽屉里翻出一张有点褪色的 train ticket，是几年前去 Brighton 的，背面写着一个陌生的电话号码，不知道是谁的。我盯着看了好一阵，最后放回抽屉。不管那是谁，也许下一次整理的时候我会知道，也许不会，但留着总比扔掉要有趣。",
+  "intended": null
+ },
+ {
+  "id": "J129",
+  "lang": "en",
+  "kind": "home",
+  "text": "Our visiting student left today. In the last week he tidied every notebook and script into something better organised than most staff manage, and we all went for dim sum in Hackney on Friday lunchtime. He asked sharp questions from the first day. Still to do: write him a good reference, and follow up on the contact he gave us in Beijing. He starts a job in Shanghai next month.",
+  "intended": "Work/Meetings/2026-09-25 Wei 送别.md"
+ },
+ {
+  "id": "J130",
+  "lang": "zh",
+  "kind": "home",
+  "text": "上电重启之后气路嘶嘶漏气，原因是单片机在定时器输出脚之前是高电平的话，复位后寄存器不会清零，两个电磁线圈一上电就半开着。解决办法很笨：启动时先把两个门极脚强制拉低，等一百毫秒让晶体管放完电，每次动作命令前再把两路占空比清零。这个坑花了我半个下午，下次给Marta装新板子要写进说明里。",
+  "intended": "Projects/Gripper/Valve driver code.md"
+ },
+ {
+  "id": "J131",
+  "lang": "en",
+  "kind": "near",
+  "text": "Opened a tub of silicone that has been sitting unopened on the shelf since the spring, and the part that is meant to be runny had gone thick and a little cloudy at the bottom. Stirred it for ages, mixed a test cup anyway, and it cured but stayed tacky for two days. I should write the delivery date on each kit and stop trusting the label on the side.",
+  "intended": null
+ },
+ {
+  "id": "J132",
+  "lang": "en",
+  "kind": "near",
+  "text": "Floated the idea of a half-day session where everyone shows their favourite failed experiment, with a strict rule that nobody explains why it was a good idea. Priya thought it would be funny and Tom looked horrified, which probably means it is worthwhile. We need a room and some cake, and someone to keep the clock honest so it does not turn into a lecture.",
+  "intended": null
+ },
+ {
+  "id": "J133",
+  "lang": "en",
+  "kind": "home",
+  "text": "Poured the same digit shape in two rubbers, one of them soft as wet soap and the other properly springy, and handed both to Sam without saying which was which. He picked the springier one instantly as the real thing. It tears about two and a half times harder, though it gives you less time before it starts to set, and costs a bit more per kilo. I am leaning toward a soft core wrapped in the tougher outside, so contact stays gentle but a nick will not spread.",
+  "intended": "Projects/Gripper/Ecoflex vs Dragon Skin.md"
+ },
+ {
+  "id": "J134",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Priya 讲了那一族在压缩空间里想象然后规划的 agent，大家吵的重点是 KL 项的权重：她说太高 latent 会很随机，动力学没用；太低就变成在编码 pixels。Tom 用一个很 naive 的 1 也能在抓取任务上学出像样的行为。没人有具体数字，Okafor 一直在问数字。",
+  "intended": "Work/Meetings/2026-03-11 Reading group Dreamer.md"
+ },
+ {
+  "id": "J135",
+  "lang": "en",
+  "kind": "near",
+  "text": "Started weighing the two parts on a scale instead of trusting the measuring cups, because two batches this week set at different speeds even though I swore I mixed them the same. The balance showed one cup was nearly ten percent off. From now on I write the grams on the lid, and I will keep a little notebook of ratios that worked.",
+  "intended": null
+ },
+ {
+  "id": "J136",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "RS 什么都有、next-day，但加价太狠；Farnell 便宜一点，而且那种 solenoid 现在有货。硅胶要找 Colchester 那家，lead time 至少两周，赶时间就只能买贵一倍的品牌货。AliExpress 的电容探头三四镑一个，看着诱人，可 Tom 上次买的读数全是噪声，没时间 test 就别碰。",
+  "intended": "Projects/Gripper/Supplier notes.md"
+ },
+ {
+  "id": "J137",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "共享的 Overleaf 文档里，Tom 和 Priya 同时改了同一段，最后合并出来一个半英文半乱码的句子。我们约好以后每人只编辑自己负责的 section，改别人的部分用 comment。这个做法很老土，但在 deadline 前的一周，比任何 clever 的 tool 都有用。",
+  "intended": null
+ },
+ {
+  "id": "J138",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "移民局要看到我们真的在 support 这位来访的研究者，所以邀请 document 里要写清楚 arrival 和 departure 的日期、monthly stipend，还有一句 lab 承担 accommodation 和生活费。Okafor 要签字，另外还要一封 supporting statement 讲他的背景和 project scope，formal 但不要吹。回程机票的日期还要再 double-check 一次。",
+  "intended": "Work/Lab/Visa letter for Wei.md"
+ },
+ {
+  "id": "J139",
+  "lang": "en",
+  "kind": "none",
+  "text": "Needed a plug adapter for a trip next month and spent twenty minutes in the shop reading the tiny labels on the packets, none of which explained which of the countries on my list actually shared a socket shape. Bought two different ones to be safe, and then wondered if that was just my anxiety shopping.",
+  "intended": null
+ },
+ {
+  "id": "J140",
+  "lang": "en",
+  "kind": "none",
+  "text": "A single red glove had been placed carefully on the railing outside the flats, fingers pointing upward, as if someone wanted its owner to spot it from far away. I walked past it three times today. Tonight it was gone, and I hope it found its way home to its other half.",
+  "intended": null
+ },
+ {
+  "id": "J141",
+  "lang": "zh",
+  "kind": "near",
+  "text": "今天发现不同批次的硅胶，即使配比一模一样，做出来的软硬也不完全一致。同一天浇的两根拿手一捏就能感觉到差别。我打算每买一桶新的就先浇一块小样板，量一下压下去多深，写在盒子上，免得后面比较数据的时候把批次的差别当成设计的差别。",
+  "intended": null
+ },
+ {
+  "id": "J142",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "决定让手试这些东西：生鸡蛋、番茄、海绵、陶瓷马克杯、一把 key、一块生姜。重量、滑度和软硬都拉开，看压力控制在哪里 OK，在哪里崩。Key 肯定每次都掉，因为接触面积几乎没有；sponge 才是狡猾的，如果它没被压扁，说明控制器没有一直 over-squeeze。",
+  "intended": "Projects/Gripper/Object set for grasp tests.md"
+ },
+ {
+  "id": "J143",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "今天晚上不知道哪根筋不对，把厨房的 spice jars 全按字母顺序重排了一遍，从 allspice 到 turmeric，贴了新的标签。Sam 进来看到以后沉默了几秒，说你是不是有点焦虑。我说没有，只是想让一件事情有秩序。他点点头，去拿了一罐没有标签的东西问我这是什么。",
+  "intended": null
+ },
+ {
+  "id": "J144",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "楼里的 lift 今天卡在三楼，我和一位提着一大袋橙子的老先生一起被困了十分钟。我们聊了他的孙女、他的膝盖，还有他年轻时在码头工作的事。门打开的时候他递给我一个橙子，说这是 compensation，我觉得这比任何道歉都更好。",
+  "intended": null
+ },
+ {
+  "id": "J145",
+  "lang": "en",
+  "kind": "none",
+  "text": "My phone has been warning me for weeks that storage is almost full, so tonight I finally went through the photos and deleted around four hundred near-duplicates of the same bookshelf. There is something calming about it, like sweeping a floor, although I kept stopping to look at old pictures from the summer.",
+  "intended": null
+ },
+ {
+  "id": "J146",
+  "lang": "en",
+  "kind": "none",
+  "text": "We have settled on a name for our team at the pub quiz on Thursday: Quizzy Rascals, which Sam thinks is witty and I think is dreadful. We came fifth out of nine last time and lost the tie-break on a question about the capital of Kazakhstan. This time I am revising the capitals of the world.",
+  "intended": null
+ },
+ {
+  "id": "J147",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Marta 刚宣布九月起楼里施工，我们会少掉一半的 bench。要决定哪些东西进 storage，soft hand 的 rig 肯定要留在外面。还要问 Priya 哪些实验必须一直开着，旧的原型机大部分可以扔，再向 Marta 要标签和箱子。",
+  "intended": "Work/Meetings/2026-07-20 Lab move.md"
+ },
+ {
+  "id": "J148",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "烘箱预约表上周六全被占了，想用 40°C 加速固化只能等到下周。之前觉得烘箱没那么重要，现在觉得需要一个小的、专用的 cure box，放在桌边，用灯泡加温控器就能做。已经在草稿本上画了一下，内部尺寸三十厘米，应该不贵。",
+  "intended": null
+ },
+ {
+  "id": "J149",
+  "lang": "en",
+  "kind": "none",
+  "text": "Wrote a postcard to my mum with a picture of a lighthouse that I had been carrying around in my bag for a month. It took ten minutes to fit everything in tiny handwriting, and I am not at all sure she will be able to read the last line. Posted it at the box on the corner before I could change my mind.",
+  "intended": null
+ },
+ {
+  "id": "J150",
+  "lang": "en",
+  "kind": "none",
+  "text": "Helped the neighbour from downstairs carry an enormous sofa up two flights of stairs, which involved a lot of shouting left a bit, right a bit, and one memorable moment where it got stuck against the bannister at an impossible angle. We eventually got it in. She gave me a bottle of wine.",
+  "intended": null
+ },
+ {
+  "id": "J151",
+  "lang": "zh",
+  "kind": "none",
+  "text": "晚上看了一部关于鲸鱼的纪录片，里面讲它们会在海里互相唱歌，不同海域的歌调完全不同。想到几万公里外有一个陌生的声音在水下传了很久，心里忽然很安静。看完以后和Sam聊了半天，他说下辈子想做一头鲸鱼，我说那你得先学会唱歌。",
+  "intended": null
+ },
+ {
+  "id": "J152",
+  "lang": "en",
+  "kind": "home",
+  "text": "The Londoners' talk on gel pads read by an ordinary camera was surprisingly persuasive: the gel is both the surface that touches things and the optics, and four to five millimetres seems to be the sweet spot between sensitivity and detail. Back-lighting beat ring lights but suffers in bright rooms, and the gel needs roughly two hundred milliseconds to relax after contact, which matters for closing a hand. Might fit a tiny one inside a fingertip.",
+  "intended": "Work/Meetings/2026-06-19 Seminar tactile sensing.md"
+ },
+ {
+  "id": "J153",
+  "lang": "en",
+  "kind": "home",
+  "text": "Lost half an afternoon to a board that came up with its solenoids hissing after a power cycle, because the chip kept the old state on the timer output pin when it had been left high. The cure was dull: force both gate pins low at the very start, wait a tenth of a second so the transistors can drain, and zero both channels before any motion command is allowed through. Worth writing in the setup notes for whoever builds the next board.",
+  "intended": "Projects/Gripper/Valve driver code.md"
+ },
+ {
+  "id": "J154",
+  "lang": "en",
+  "kind": "none",
+  "text": "The mango that I had been saving for the weekend went past ripe and into something closer to jam, so I scooped it out into a bowl with a spoon and ate it standing at the counter while the kettle boiled. It was perfect, in a slightly collapsing way, and I cannot say I felt sorry.",
+  "intended": null
+ },
+ {
+  "id": "J155",
+  "lang": "zh",
+  "kind": "near",
+  "text": "想弄清楚尺寸放大一倍的话手的性能会怎么变。壁厚按比例放大，需要的气压其实会降低，因为力臂变长了，但是重量涨到八倍，指尖自己的重量会把整个东西压弯。看来做大号的手必须换更硬的材料，而不能简单地等比放大，画了几条草图算了一下，不太乐观。",
+  "intended": null
+ },
+ {
+  "id": "J156",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "楼下有人在练习 trumpet，吹得很慢，每个音都拖得很长，好像在跟什么东西告别。我坐在窗边读书，读不进去，就听他吹完了整首。最后一个音落下的时候，我才发现外面已经黑了，灯都没开。我坐了一会儿，才站起来去按开关。",
+  "intended": null
+ },
+ {
+  "id": "J157",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "会议要求 supplementary video 不超过 50 MB，我们原始的录像有几 GB。用工具压了一遍，抓取细节被压成了马赛克。最后剪成三十秒的亮点，分辨率不变，把比特率压低，勉强到 48 MB。以后拍的时候就要想着剪辑，不要等到最后一天才发现。",
+  "intended": null
+ },
+ {
+  "id": "J158",
+  "lang": "zh",
+  "kind": "home",
+  "text": "RS什么都有、第二天就到，但是加价太狠；Farnell便宜一点，而且那种电磁阀现在有现货。硅胶要找科尔切斯特那家，起码两周的交期，赶时间就只能去买贵一倍的品牌货。速卖通上的电容探头三四镑一个，看着诱人，可Tom上次买的噪声一塌糊涂，没时间测试就别碰。关键路径是等硅胶固化，所以订单一定要提前交给Marta。",
+  "intended": "Projects/Gripper/Supplier notes.md"
+ },
+ {
+  "id": "J159",
+  "lang": "zh",
+  "kind": "none",
+  "text": "隔壁的小孩每天下午都在弹钢琴，今天终于弹完了一整首曲子，没有中间停下来重来。我坐在沙发上听完了，竟然有点感动。最后一个音落下的时候，我差点想敲墙壁鼓掌。不知道她自己有没有发现，今天比昨天又进步了很多。",
+  "intended": null
+ },
+ {
+  "id": "J160",
+  "lang": "zh",
+  "kind": "near",
+  "text": "下个月要给校友会的人讲三分钟，介绍这个研究。三分钟里不能提任何公式，也不能说世界模型，我想先拿一只软手捏鸡蛋做开场，再讲为什么机器人也该学着轻一点。写了一版稿子读出来用了四分半，得砍掉三分之一，最先砍掉的是我最喜欢的那一段。",
+  "intended": null
+ },
+ {
+  "id": "J161",
+  "lang": "zh",
+  "kind": "none",
+  "text": "昨晚做了一个很奇怪的梦，梦见自己回到高中考场，卷子上全是看不懂的符号，我急得满头大汗。醒来以后发现枕头都湿了，心跳半天都没有平复。躺在黑暗里想了一会儿，竟然有点想念那个坐在最后一排、永远考不完的自己。",
+  "intended": null
+ },
+ {
+  "id": "J162",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "去修眼镜的小店拧螺丝，老板用一把比针还细的螺丝刀十秒钟就弄好了，不收钱。我坚持要买一盒 lens cloth，他说不用，我还是放了两镑在台面上。出了门才发现，我的眼镜腿比刚才牢固得多，像是换了一副新的。",
+  "intended": null
+ },
+ {
+  "id": "J163",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "想用有限元软件算 finger 的变形，可是它要的是 hyperelastic 的材料参数，我们手上只有 Shore 硬度。查了一下，有人给过硬度到参数的经验转换表，但误差很大。也许需要做一次最简单的拉伸测试，拿到真实曲线，不然仿真只是漂亮的假象。",
+  "intended": null
+ },
+ {
+  "id": "J164",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "断电再上电，solenoids 会一直嘶嘶漏气，因为 chip 在 timer 输出脚之前是 high 的话，reset 后寄存器不会清零。解决办法很笨：启动时先把两个 gate 脚强制拉低，等 100 ms 让晶体管放完电，每次动作命令前再把两路 PWM 清零。花了我半个下午，下次给 Marta 装新板要写下来。",
+  "intended": "Projects/Gripper/Valve driver code.md"
+ },
+ {
+  "id": "J165",
+  "lang": "en",
+  "kind": "near",
+  "text": "The cure times drift from day to day and I finally worked out why: the heating in the building switches off on a timer at weekends, so the room is several degrees cooler on Monday mornings than the rest of the week. I am going to put a cheap logger beside the mould shelf so the numbers in my casting notes mean something.",
+  "intended": null
+ },
+ {
+  "id": "J166",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Tom 汇报了 ablation：去掉 auxiliary loss 之后 performance 掉得比预期大很多，说明它其实在干重活。Priya 问，完整模型带辅助项而 baseline 没有，这样比 fair 吗？问得对。决定把两个 baselines 重跑，做认真的 hyperparameter search，再多两周，但总比以后被人说比较不公平强。",
+  "intended": "Work/Lab/组会 notes.md"
+ },
+ {
+  "id": "J167",
+  "lang": "zh",
+  "kind": "near",
+  "text": "看了一篇讲紫外光固化树脂的文章，说那种材料几十秒就能硬，可以直接打印软的零件。我们现在浇一次硅胶要等四个小时，如果能换成光固化的东西，迭代速度快十倍。可是它的断裂伸长率差很多，拉两下就裂，完全不是同一回事，先收藏着以后再看。",
+  "intended": null
+ },
+ {
+  "id": "J168",
+  "lang": "zh",
+  "kind": "near",
+  "text": "投稿系统要求写数据可用性声明，我犹豫了很久到底该怎么写。我们的数据有一部分涉及访问学生的试验，需要先确认他们是否同意公开。最稳的写法大概是说在合理请求下提供，并同时放出处理后的数据和代码，原始视频不放，免得惹出新的麻烦。",
+  "intended": null
+ },
+ {
+  "id": "J169",
+  "lang": "en",
+  "kind": "none",
+  "text": "Sam collected his new glasses today, round and tortoiseshell, and I keep thinking he looks like someone from an old film. He is delighted with how sharp the street signs are and read me every one of them aloud on the way home. I will tease him about it for exactly one more day.",
+  "intended": null
+ },
+ {
+  "id": "J170",
+  "lang": "zh",
+  "kind": "none",
+  "text": "买回来的青菜有一把已经发黄了，卖菜的明明说很新鲜。我拿着它站在水池边犹豫了一会儿，最后还是认命，一片一片摘掉烂叶，剩下的炒了一盘，味道也不错。有时候生活就是这样，不太完美，却也没有真的坏掉。",
+  "intended": null
+ },
+ {
+  "id": "J171",
+  "lang": "en",
+  "kind": "home",
+  "text": "Ran a practice run of the oral defence this afternoon with my advisee. The technical content is sound but he could not say why we picked silicone over a thermoplastic, and when asked about limitations he jumped straight to fixes. The examiners want a confession, not a solution. He also needs a contribution statement that fits in one sentence, and a materials table with real numbers for density, hardness and elongation.",
+  "intended": "Work/Meetings/2026-08-31 Tom viva mock.md"
+ },
+ {
+  "id": "J172",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "两个 transducer 输出最高 5V，但板子的 ADC 只吃 3.3V，所以用两颗电阻做了个 ladder 把信号降到差不多 2V。电阻直接焊在探头的 plug 上，这样长导线里跑的已经是降下来的 signal，干扰小很多。接完以后要重新跑一次 gain 的 check，两个 unit 的灵敏度肯定不完全一样。",
+  "intended": "Projects/Gripper/Sensor 接线.md"
+ },
+ {
+  "id": "J173",
+  "lang": "en",
+  "kind": "none",
+  "text": "Two magpies were walking along the roof opposite my window this morning, stopping every few steps to inspect something in the gutter. I counted them out loud, as the rhyme says, and then felt faintly silly. Sam came in and asked who I was talking to; I said the neighbours, which was close enough.",
+  "intended": null
+ },
+ {
+  "id": "J174",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "手指底部那一层拉不长的东西，试了 kraft paper、fibreglass 布和 PET 薄膜。纸压五十次就软了，布结实但 edges 一碰就 fray，PET 干净可是跟硅胶 bond 得不够牢，受力会打滑。现在先用布，只在贴着外壁的一圈刷一窄条 epoxy，既不脱丝也不会太硬。",
+  "intended": "Projects/Gripper/Strain limiting layer.md"
+ },
+ {
+  "id": "J175",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Benchmark 数据集比计划晚了差不多两个月，原因是 actuators 到货坏了两次，再加上访问学生的 visa 延期。Annual report 三月中交，二月二十号还有一次 funder 的 quarterly check-in，要写得 factual，别显得在 defend。Dataset 公开发布可能推到 Q1 末，匿名化很快，主要是 licensing 要和 Priya 谈。",
+  "intended": "Work/Lab/Grant milestones.md"
+ },
+ {
+  "id": "J176",
+  "lang": "en",
+  "kind": "near",
+  "text": "Spent an hour on why a batch stayed gummy at the surface while the middle was fine, and the culprit was the pair of disposable gloves I wore while smoothing the mould. Something in the rubber of the gloves stops the cure wherever it touches. Switching to a different kind of glove and wiping everything with solvent first, then I will redo the same pour as a proper comparison.",
+  "intended": null
+ },
+ {
+  "id": "J177",
+  "lang": "en",
+  "kind": "near",
+  "text": "A small company wrote to ask whether our soft hand is available to buy, or whether we would license the design. I do not own the design alone, so I forwarded the message to Okafor and the university's enterprise office. It felt strange to be asked, honestly, given that two of the fingers still leak.",
+  "intended": null
+ },
+ {
+  "id": "J178",
+  "lang": "zh",
+  "kind": "none",
+  "text": "下午接到一个推销电话，说我的宽带套餐有优惠。我礼貌地说不需要，对方仍然很热情，讲了足足三分钟，我找不到插话的空隙。最后他自己停下来问还有什么问题吗，我说没有，他说那祝你有愉快的一天。挂电话后我竟然有点同情他。",
+  "intended": null
+ },
+ {
+  "id": "J179",
+  "lang": "en",
+  "kind": "near",
+  "text": "Asked the department technician about a proper vice and a brighter lamp for my end of the workbench, since I keep squinting at tiny fasteners under the ceiling tubes. He said there is probably an old swing-arm light in the store room that nobody has claimed, and that the vice would need an approved purchase code. Promised to chase the code this week.",
+  "intended": null
+ },
+ {
+  "id": "J180",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "上周五的匿名 forms 回来了，最明显的是 pace 太快、想看更多 worked solutions。他们概念听得懂，可一到自己做题就卡住。所以我准备把机械臂运动那讲拆成两节，每周录几道题的 screen walkthrough，再发 ungraded 的练习单，这样 coursework 之前不会第一次见到题型。",
+  "intended": "Work/Lab/Student feedback midterm.md"
+ },
+ {
+  "id": "J181",
+  "lang": "en",
+  "kind": "near",
+  "text": "Redrawing the results figure with a palette that survives colour-blindness and greyscale printing, because a reviewer last time complained they could not tell two lines apart. Using different line styles as well as hues helps a lot. It cost an afternoon, but the plot is now clearer for everyone, including me on a bad monitor.",
+  "intended": null
+ },
+ {
+  "id": "J182",
+  "lang": "zh",
+  "kind": "near",
+  "text": "在家连学校机器，隧道一断就全部白干。今天研究了怎么把需要长时间跑的东西放到后台，断线后还能接上，终于不再因为wifi抽风而重来一遍。还把常用的几条命令写成简短的别名，下次不用再翻笔记找了，省下的时间虽然不多，但是心情好很多。",
+  "intended": null
+ },
+ {
+  "id": "J183",
+  "lang": "en",
+  "kind": "none",
+  "text": "Tried to fold a fitted sheet the way the video promised and ended up with a lumpy parcel the shape of a small pillow. Sam looked at it with great seriousness and said it is a feature. We stuffed it in the cupboard under the stairs and agreed never to speak of the technique again.",
+  "intended": null
+ },
+ {
+  "id": "J184",
+  "lang": "zh",
+  "kind": "near",
+  "text": "想买一把数显卡尺来量壁厚，现在的塑料尺只能看到毫米，而我们关心的是零点一的差别。上次浇出来的手指一边厚一边薄，用肉眼根本看不出，是切开才发现的。卡尺不贵，二十几镑，但要记得在软的东西上量，不能夹太紧，否则读数会被压扁。",
+  "intended": null
+ },
+ {
+  "id": "J185",
+  "lang": "zh",
+  "kind": "home",
+  "text": "伦敦那边讲的凝胶触觉很有启发：凝胶既是接触面又是光路，普通摄像头就能读出很细的接触形状，四到五毫米厚最合适，太厚就糊了。背光比环形灯好，但亮的环境下噪声大；接触之后凝胶大约要两百毫秒才完全松弛，对合手的节奏有影响。也许能在指尖里放一个很小的。",
+  "intended": "Work/Meetings/2026-06-19 Seminar tactile sensing.md"
+ },
+ {
+  "id": "J186",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "课程组决定调整 coursework 的迟交扣分规则，每天扣 5%，最多五天。我觉得对有特殊情况的学生不太公平，所以提议保留一个申请 extension 的渠道，由 module leader 一个人看，不要让每个老师各自判断。会议上大家倾向同意，等邮件落实。",
+  "intended": null
+ },
+ {
+  "id": "J187",
+  "lang": "zh",
+  "kind": "none",
+  "text": "在公园里看到几位老人下象棋，围了一圈看的人比下棋的还要多。我站在后面看了十几分钟，一个人一步棋悔了三次，被所有人笑话。他也不生气，嘿嘿地笑，说下次一定认真。那种热闹和松弛，让我觉得，原来这就是公园的意义。",
+  "intended": null
+ },
+ {
+  "id": "J188",
+  "lang": "zh",
+  "kind": "none",
+  "text": "在书架上翻到一本十年前的日记本，里面的字迹比现在圆很多。读到其中一页，写的是为了一个小小的考试焦虑得睡不着，现在回头看，那些担心几乎全都没有发生。合上本子的时候，我觉得自己对以后的某些担心，也许也可以稍微放轻一点。",
+  "intended": null
+ },
+ {
+  "id": "J189",
+  "lang": "en",
+  "kind": "home",
+  "text": "Agreed a rough order for the dissertation with my advisee: motivation first, then background, two sections on the latent dynamics work, one on the real-robot experiments, then limitations. The background draft is due at the end of October and the methods section in December, the hard one, since it hangs on the slow ablation runs. If those slip past November everything after them slides, and he is already anxious, so I should check in properly rather than just push dates.",
+  "intended": "Work/Lab/Tom thesis chapter plan.md"
+ },
+ {
+  "id": "J190",
+  "lang": "en",
+  "kind": "none",
+  "text": "Tried to learn a simple card trick from a video, where the chosen card ends up in your pocket, and it has taken all evening to get one clean attempt. The secret is mostly about looking confident while doing something dull with your thumb. Sam guessed how it worked straight away and I have not forgiven him.",
+  "intended": null
+ },
+ {
+  "id": "J191",
+  "lang": "zh",
+  "kind": "near",
+  "text": "想订一块亚克力板激光切割，给电路板做一个小外壳，现在的板子裸露在桌上，每次搬动都有人担心碰到线。设计图画好了，一共五片，用小螺丝拼起来，侧面留出接线口。工作室说一周内能切好，价钱比自己用手锯割便宜得多，也整齐得多。",
+  "intended": null
+ },
+ {
+  "id": "J192",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "边叠衣服边听了一个 radio play，讲一个小镇上的邮差，每天送信，却从来没有一封信是给他的。结尾的时候有人给他寄了一张空白的明信片，他笑着收下了。我手里的衬衫叠到一半停住了，听完才继续。有时候没有什么大事，也能让一个晚上变得很完整。",
+  "intended": null
+ },
+ {
+  "id": "J193",
+  "lang": "en",
+  "kind": "near",
+  "text": "Drew the adapter plate that bolts our hand to the wrist of the arm today. Four holes on the standard circle, a shallow lip to centre it, and a slot for the tubing to pass through so nothing is pinched when the last joint turns. I made it chunky because it will be printed, then realised the tubes will want a strain clip on the outside as well.",
+  "intended": null
+ },
+ {
+  "id": "J194",
+  "lang": "zh",
+  "kind": "home",
+  "text": "移民局要看到实验室真的在支持这位来访的研究者，所以邀请信里要写清楚到达和离开的日期、每月的津贴，还有一句我们承担食宿。Okafor得签字，另外还要一封说明他的背景、项目范围和预期成果的支持信，正式但不要吹捧。回程机票的日期还得再核对一次。",
+  "intended": "Work/Lab/Visa letter for Wei.md"
+ },
+ {
+  "id": "J195",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "在想 paper 该投 journal 还是 conference。Journal 能写长一点，评审慢一点；conference 有截止日期的压力，不过反馈快，还能见到人。我们的数据其实不够写一篇完整的 journal，所以倾向先投 workshop，再扩展。晚点和 Priya 商量，听听她的看法。",
+  "intended": null
+ },
+ {
+  "id": "J196",
+  "lang": "zh",
+  "kind": "none",
+  "text": "高中同学突然在微信上找我，说她下个月来伦敦出差，问我有没有时间吃饭。我们差不多十年没见了，聊了半个小时，把当年班里每个人的近况都说了一遍。约好周五晚上见，我提前订了一家四川馆子，免得到时候她吃不惯。",
+  "intended": null
+ },
+ {
+  "id": "J197",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "发现自己总是一上来就开 CAD 画，结果画到一半才发现比例不对。今天改成先在纸上用铅笔画三个角度的草图，标好尺寸，再进电脑。多花十分钟，但后面少改很多次。Sam 看到那张皱巴巴的纸说像建筑师，我说不是，只是不想再重打印第四次。",
+  "intended": null
+ },
+ {
+  "id": "J198",
+  "lang": "en",
+  "kind": "home",
+  "text": "Tom's ablation: with the extra training objective removed, performance collapsed more than anyone predicted, which says the auxiliary term is doing heavy lifting. Priya asked whether it is fair to train the full model with it and the baseline without. Fair. We decided to rerun two baselines with a proper hyperparameter search, another two weeks, but I would rather that than have someone later call the comparison rigged.",
+  "intended": "Work/Lab/组会 notes.md"
+ },
+ {
+  "id": "J199",
+  "lang": "zh",
+  "kind": "home",
+  "text": "Wei第一次主讲，有点紧张但讲得稳。思路是不去预测下一帧的像素，而是预测它的表征，避开像素预测那种糊成一片的毛病；目标编码器用滑动平均，还要停止梯度，免得预测器把一切压成零。Tom问这些表征到底是不是抓住了控制需要的结构，还是随便一个压缩视角，这问题问得好。",
+  "intended": "Work/Meetings/2026-04-22 Reading group JEPA.md"
+ },
+ {
+  "id": "J200",
+  "lang": "en",
+  "kind": "none",
+  "text": "Found a small enamel jug in the charity shop on the high street for three pounds, white with a blue rim, chipped just enough to look loved. I have no idea what it is for, but it is now on the windowsill with a few stems of mint in it, and the whole room feels slightly more generous.",
+  "intended": null
+ },
+ {
+  "id": "J201",
+  "lang": "zh",
+  "kind": "near",
+  "text": "用手机把硅胶固化的过程每隔十秒拍一张，做成延时视频。看到表面从光亮到哑光的那一刻很有意思，大概就是凝胶点，之前一直靠手去戳来判断，不太准。以后也许可以靠画面的反光变化自动判断什么时候能脱模，不过目前只是个有趣的小发现。",
+  "intended": null
+ },
+ {
+  "id": "J202",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "报账 paperwork 要在月底前交学校系统：flight quote、registration receipt、经费号，三道签字，先 Okafor，再 Marta，最后 finance。注册费 £580 已经晚了两周但被接受；机票大概 £420，得等 visa 才敢订；酒店三晚每晚 £90，lab 只出两晚。",
+  "intended": "Work/Lab/ICRA travel form.md"
+ },
+ {
+  "id": "J203",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "在纠结 CAD 用 FreeCAD 还是 Fusion。Fusion 顺手，可是学校的 licence 每年续，万一哪天不让用了，所有 sketch 都被锁住；FreeCAD 界面丑一点，不过文件是开放的，也能 script。决定新的零件先用 FreeCAD 试一个月，旧的不动，看看到底会不会被 constraints 搞疯。",
+  "intended": null
+ },
+ {
+  "id": "J204",
+  "lang": "zh",
+  "kind": "home",
+  "text": "同一个气压，升上去的时候和放下来的时候，关节停的位置总差三四度，中间那一段气压差得最明显。放完气也回不到最开始的零位，我怀疑是硅胶自己的记忆加上腔里残留的空气。想法是控制程序先判断现在是在加压还是减压，再各查一张表；另外把排气口开小一点，让空气慢慢出来。",
+  "intended": "Projects/Gripper/Hysteresis in finger bend.md"
+ },
+ {
+  "id": "J205",
+  "lang": "zh",
+  "kind": "near",
+  "text": "外部考官下个月来学校，要提前把几份试卷和评分样本整理好。我担心他挑出打分不一致的地方，于是先挑了十份交叉检查。大部分都对得上，只有两份我自己也有点犹豫。把这两份单独标出来，准备主动提出来讨论，比被他发现之后再解释要好得多。",
+  "intended": null
+ },
+ {
+  "id": "J206",
+  "lang": "zh",
+  "kind": "home",
+  "text": "泵一震，气路上的数值就跟着跳两千帕左右，做力控制根本没法看。并联一颗小电容只好了一点，后来在软件里取最近五个点的平均，抖动降到半千帕上下，代价是大概五十毫秒的延迟，手合上的时候能感觉到。以后如果嫌慢，就在气路上加一个小储气罐或者换更安静的泵，不用改别的。",
+  "intended": "Projects/Gripper/Noise in pressure readings.md"
+ },
+ {
+  "id": "J207",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "在旧大衣口袋里摸到一张电影票根，日期是去年十一月，片名我已经想不起来了，只记得散场的时候下着小雨。我把它夹在书里当书签。想起来的时候不是电影的内容，而是那天的 scarf 和手心里的一点点暖意。",
+  "intended": null
+ },
+ {
+  "id": "J208",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "比了三种小芯片来读气室里的气：一个测海拔的 barometer、一个便宜的 resistive、还有 Freescale 那颗刚好 0 到 1 bar 的。Barometer 量程不对而且随温度漂，便宜那个要 conditioning 又吵；Freescale 输出跟供电成比例、很干净，所以选它。向 RS 下两个，再留时间拿 reference gauge 做十点标定。",
+  "intended": "Projects/Gripper/Pressure sensor choice.md"
+ },
+ {
+  "id": "J209",
+  "lang": "zh",
+  "kind": "home",
+  "text": "手指底面要一层拉不长的东西，防止往外鼓又不妨碍弯。试了牛皮纸、玻璃纤维布和薄塑料膜三种。纸压几十次就软塌了；布结实但切口一碰就脱丝，装配时老勾东西；薄膜干净但跟硅胶粘得不牢，受力就打滑。现在先用布，只在贴着外壁的那一圈刷一条窄窄的环氧，既不脱丝也不至于太硬。",
+  "intended": "Projects/Gripper/Strain limiting layer.md"
+ },
+ {
+  "id": "J210",
+  "lang": "zh",
+  "kind": "near",
+  "text": "有个海外的实验室来信问能不能合作，他们想用我们的软手做一个联合项目。第一反应是高兴，但仔细想想，有些技术是不是涉及出口管制，要先问学校的合规部门。回信时我只写了很高兴看到兴趣，会先确认一些行政事项，然后再约时间视频聊。",
+  "intended": null
+ },
+ {
+  "id": "J211",
+  "lang": "en",
+  "kind": "home",
+  "text": "Compared three little chips for watching the air in the chambers: a barometer meant for altitude, a cheap resistive one, and a Freescale part spanning exactly zero to one bar. The barometer's range is wrong and it drifts with temperature; the cheap one needs conditioning and is noisy. The Freescale one gives a clean output proportional to its supply, so it wins, and I will order two from RS and allow time for a ten-point check against a reference gauge.",
+  "intended": "Projects/Gripper/Pressure sensor choice.md"
+ },
+ {
+  "id": "J212",
+  "lang": "zh",
+  "kind": "home",
+  "text": "Okafor直截了当地说，世界模型那篇论文的第一作者是Priya，因为实验、消融和方法写作都是她做的；我排第二，因为我从头塑造了这个项目，又同时在管夹爪那边。我没有争。让我不舒服的是我居然觉得自己应该去争，好像想要署名就是太强势。我当面对他说了，他没有回避。",
+  "intended": "Work/Meetings/2026-06-24 1-1 authorship.md"
+ },
+ {
+  "id": "J213",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "邻居家的小狗今天第一次学会在楼梯口等我，听到我的脚步声就摇尾巴。我从来没跟它说过话，它却把我当成了一个熟人。我蹲下摸了它的头，它舔了舔我的手。这样一个很短的 moment，比那一天任何别的事情都要真。",
+  "intended": null
+ },
+ {
+  "id": "J214",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "晚饭后发现桌上多出一个陌生的钥匙，不是我们的，也不像是邻居的。我把它挂在门口的挂钩上，想着谁会来找它。Sam 说可能是上个月来的修水管的师傅落下的。我们决定先放一个星期，没人来就扔掉，虽然我知道我们永远不会扔。",
+  "intended": null
+ },
+ {
+  "id": "J215",
+  "lang": "zh",
+  "kind": "none",
+  "text": "傍晚发现窗台上爬着一只很小的蜗牛，背着一个透明的壳，慢吞吞地沿着花盆边走。我蹲着看了好久，它走了不到十厘米。后来天黑了，我怕它被人踩到，用一片叶子把它移到了楼下的灌木丛里，不知道算不算多管闲事。",
+  "intended": null
+ },
+ {
+  "id": "J216",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "买的 push-in 接头装不进旧的调压阀，因为一个是 BSP 一个是 NPT 的螺纹，看着差不多，拧进去就漏。我在抽屉里翻出两个 adapter，勉强对上了，但每次都要多缠几圈 PTFE 带。以后订东西必须先看清螺纹标准，不然只是在浪费 shipping 的时间。",
+  "intended": null
+ },
+ {
+  "id": "J217",
+  "lang": "zh",
+  "kind": "none",
+  "text": "帮隔壁的邻居把一个很沉的纸箱抬上了三楼，里面据说是一些旧书。到了门口她要给我倒茶，我说还有事，她却硬塞给我一小袋自己做的桂花糕。回到家打开尝了一块，软软的，带着淡淡的甜味，没想到这么好吃，下次要问她做法。",
+  "intended": null
+ },
+ {
+  "id": "J218",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "路灯杆上贴着一张 lost cat 的海报，一只橘色的猫，名字叫 Biscuit，旁边有手写的电话号码。我每次路过都会多看一眼附近的矮墙，说不定能看到它。今天海报被雨打湿，字迹有点模糊，我拿出手机拍了下来，万一哪天看到了呢。",
+  "intended": null
+ },
+ {
+  "id": "J219",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "TA 培训那天要讲怎么给反馈，我准备了三个真实的例子，匿名处理。重点是别让 TA 一上来就纠错，要先看学生想表达什么。有个新来的 TA 问怎么处理中文和英文混着写的作业，我说先按内容打分，语言问题单独提示，别互相混在一起。",
+  "intended": null
+ },
+ {
+  "id": "J220",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "想给非专业的读者写一篇短的 blog，讲为什么软手抓鸡蛋比硬夹爪更难控制。草稿写了三段都在讲术语，读起来很干。后来改成先讲鸡蛋，再讲为什么压力不是越小越好，最后才提 silicone。Sam 读完说第二段才有意思，所以把第二段挪到前面。",
+  "intended": null
+ },
+ {
+  "id": "J221",
+  "lang": "zh",
+  "kind": "home",
+  "text": "答应帮Marta筹备团建之前脑子还没转过来。七月在剑桥附近，三个候选：会议中心九百镑、带花园的小场地六百五、村礼堂五百但要自己解决餐饮。选花园那个，下午户外也许大家不会犯困；每人二十五镑封顶，场地之后剩两百七十左右买吃的。我还被分到了海报环节。",
+  "intended": "Work/Meetings/2026-05-28 Offsite planning.md"
+ },
+ {
+  "id": "J222",
+  "lang": "zh",
+  "kind": "home",
+  "text": "不想给整个手掌贴一层触觉皮肤，所以在想能不能直接从气路里听出东西什么时候开始往下溜。物体滑动的时候气室里应该有一点高频的细小抖动，现在被我们平均掉了，等于把信号当垃圾扔了。先把采样提到几百赫兹试试，再用指头上小圆点的漂移做第二重验证，两个一起看误报会少一些。",
+  "intended": "Projects/Gripper/Slip detection idea.md"
+ },
+ {
+  "id": "J223",
+  "lang": "zh",
+  "kind": "near",
+  "text": "有个同学想换课题，从机器人转到纯机器学习，来找我聊了很久。我没有直接劝他，而是让他讲讲为什么，听完觉得他其实是对手工活失去了耐心，而不是真对新方向有热情。建议他先留下来做完一章，再决定，至少不要在最累的时候做出决定。",
+  "intended": null
+ },
+ {
+  "id": "J224",
+  "lang": "zh",
+  "kind": "none",
+  "text": "和Sam为了该不该买一个新的沙发套吵了十五分钟，其实吵的是颜色。他想要深绿色，我想要米色，我们彼此都觉得对方的品味很奇怪。最后折中选了灰色，两个人都不太满意，却都说好看。这种让步，应该就是同居的日常吧。",
+  "intended": null
+ },
+ {
+  "id": "J225",
+  "lang": "en",
+  "kind": "home",
+  "text": "Caught myself again sitting beside my second-year just to take a look and leaving half an hour later having rewritten his loop and emailed him the fix. He thanks me and nothing changes. What he needs is to stay with a broken thing until he can say why it broke, so next time I should ask him to talk me through what he tried and where he thinks the slowness lives, and then keep my hands off the keyboard.",
+  "intended": "Work/Lab/Supervising Tom.md"
+ },
+ {
+  "id": "J226",
+  "lang": "en",
+  "kind": "near",
+  "text": "A student I rarely see has missed three sessions in a row and did not reply to my first email. I do not want to nag, but I am a little worried, since it is out of character. Decided to send a short, warm note offering a chat in office hours, and to let the welfare tutor know quietly in case something is going on.",
+  "intended": null
+ },
+ {
+  "id": "J227",
+  "lang": "zh",
+  "kind": "near",
+  "text": "压力探头的引线一直是从焊点处断的，因为每次搬动手都会把线拉扯。给每根线加了一圈热缩管和一个小小的固定夹，让拉力落在夹子上而不是焊点上。测试了一周没断，终于放心。以后新的接线都应该一开始就加上，不要等断了再补救。",
+  "intended": null
+ },
+ {
+  "id": "J228",
+  "lang": "en",
+  "kind": "home",
+  "text": "Grasp success is eighty-two percent in the simulator and fifty-one on the physical hand. Priya thinks the model learned contact on a hard smooth gripper, so silicone with more friction and give makes its force predictions wrong. Tom's two hundred trials split about forty percent slipping, thirty-five percent gripping too weakly, and the rest collisions. Smooth bottles and plums are the worst; squashy things are fine.",
+  "intended": "Work/Meetings/2026-07-16 Sim-to-real sync.md"
+ },
+ {
+  "id": "J229",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "想试试不加触觉皮肤也能知道东西什么时候开始往下溜。气室里的 air 在接触时应该会有 50 到 200 Hz 的小抖动，现在被我们 average 掉了，等于把 signal 当 junk 扔了。先把采样率提高，再看指尖上的 dots 有没有 drift，两个一起看会比较稳。",
+  "intended": "Projects/Gripper/Slip detection idea.md"
+ },
+ {
+  "id": "J230",
+  "lang": "en",
+  "kind": "home",
+  "text": "Drafting the paper for the end of term. Short items first: what goes wrong with controllability when the rank of the reachability matrix drops, and why planning on a learned dynamics predictor gets brittle when its predictions are slightly off. For the long ones I want a three-link arm where position matters but orientation does not, tying it back to our soft hand, plus a marks scheme that rewards explaining degenerate poses rather than just spotting them.",
+  "intended": "Work/Lab/Exam question ideas.md"
+ },
+ {
+  "id": "J231",
+  "lang": "en",
+  "kind": "near",
+  "text": "The lecture recording system dropped the second half of the session again, and a student emailed to say the audio cut off just when I explained the example. I have recorded a short repair video on my laptop, but this is the third time this term and I think the room's equipment needs a proper fix rather than workarounds.",
+  "intended": null
+ },
+ {
+  "id": "J232",
+  "lang": "en",
+  "kind": "near",
+  "text": "An invitation arrived to join the programme committee for a small workshop on soft manipulation next spring. It would mean around eight papers to review over three weeks, in a busy period. The topic is right on my doorstep and it would look good for the next grant, so I am leaning toward saying yes and giving up a conference trip.",
+  "intended": null
+ },
+ {
+  "id": "J233",
+  "lang": "en",
+  "kind": "home",
+  "text": "On the fifty validation pushing episodes, the imagined futures fall apart after a dozen steps even though each single-step guess is good. Because the network is only ever scored on one step ahead, it never has to recover from its own earlier mistakes, so errors snowball when fed back in. Okafor suggested training on multi-step predictions, and I also suspect our pushing episodes are too gentle and do not reflect the messy states a long open-loop run wanders into.",
+  "intended": "Work/Meetings/2026-06-08 Tom rollout drift.md"
+ },
+ {
+  "id": "J234",
+  "lang": "en",
+  "kind": "home",
+  "text": "Spent the evening arguing both sides of the actuator shape for the next build. The corrugated chamber design curls nearly ninety degrees, so it can wrap lumpy objects, but casting it is fussy and we have had pores before. The printed flexible-lattice one that Tom likes is quick and simple, yet it runs out of sweep at around forty-five degrees, which is not enough for the payload target. I will commit to the corrugated one and let Tom explore the other on the side.",
+  "intended": "Projects/Gripper/Bellows vs fin ray.md"
+ },
+ {
+  "id": "J235",
+  "lang": "zh",
+  "kind": "home",
+  "text": "在那五十段验证用的推物体录像上，模型一步一步的预测都很准，可是往后推十来步就开始崩，到十五二十步完全不能看。因为训练时只对下一步打分，它从来不必学怎么纠正自己前面的错，误差一滚就像雪球。Okafor建议改成多步预测来训练，我还怀疑验证用的推物体过程太温和，不像真实长时间开环会走进的乱状态。",
+  "intended": "Work/Meetings/2026-06-08 Tom rollout drift.md"
+ },
+ {
+  "id": "J236",
+  "lang": "zh",
+  "kind": "near",
+  "text": "想比较一下热熔胶和硅胶胶水在粘接接头的时候哪个更牢。热熔胶快，但是粘性差，一加压就脱。硅胶胶水要等一晚上，但是粘住之后跟本体几乎是一体的。结论很明显，除了应急，不要用热熔胶，下次直接涂硅胶胶水然后绑上橡皮筋放一晚。",
+  "intended": null
+ },
+ {
+  "id": "J237",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "街角咖啡店的 raffle 我居然中了一块 tea towel，上面印着一只猫头鹰，质地很不错。店员把它折得整整齐齐地递给我，好像是什么了不起的奖品。我拎着它走回家，觉得这一天的运气已经全部花完了，不需要再要求更多。",
+  "intended": null
+ },
+ {
+  "id": "J238",
+  "lang": "en",
+  "kind": "home",
+  "text": "The anonymous forms from week five all say the same thing: slow down and show more worked solutions. People understand the ideas when I explain them but freeze when asked to do a problem alone. So I will split the lecture on arm motion over two sessions, record short screen walkthroughs of a few problems each week, and hand out ungraded practice sheets so nobody meets a question for the first time inside coursework.",
+  "intended": "Work/Lab/Student feedback midterm.md"
+ },
+ {
+  "id": "J239",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "给 demo 视频选背景色：白色看起来干净，但是软材料反光，会 blow out；深灰能让硅胶的颜色更突出，却容易显得沉重。拍了三个版本放在一起比，最后选了中灰加侧光。字幕也要考虑，别让字压在手上，不然 viewer 的眼睛在字和物体之间来回跳。",
+  "intended": null
+ },
+ {
+  "id": "J240",
+  "lang": "en",
+  "kind": "near",
+  "text": "Idle thought during lunch: for lifting a flat plastic sheet or a tray, a plain rubber suction cup would probably beat anything our soft hand can do, since there is nothing to wrap around. It might still be worth a little holder on the arm that offers both, so the policy can choose between pinching and sticking depending on what the camera sees.",
+  "intended": null
+ },
+ {
+  "id": "J241",
+  "lang": "en",
+  "kind": "home",
+  "text": "Okafor was blunt that the first name on the world-model paper goes to Priya because she did the experiments, ablations and methods write-up, and he put me second since I shaped the project and ran it alongside the gripper work. I did not argue. What bothers me is the reflex to feel I should push back on my own credit, as if wanting it were grabby. Said that out loud to him and he did not flinch.",
+  "intended": "Work/Meetings/2026-06-24 1-1 authorship.md"
+ },
+ {
+  "id": "J242",
+  "lang": "zh",
+  "kind": "near",
+  "text": "试验录像的文件名现在乱得没法找，全是相机自动生成的一串数字。想了个办法：日期加手指编号再加第几次，用脚本批量改名，再把它们放到按周分的文件夹里。以后任何人拿到这个文件夹，不看笔记也能知道每一段视频是哪一次试验的。",
+  "intended": null
+ },
+ {
+  "id": "J243",
+  "lang": "zh",
+  "kind": "none",
+  "text": "路上有一位老太太拿着一张手写的地址条，问我怎么走到一条小巷。我陪她走了五分钟，她一路在跟我讲她孙子的事。到门口之后她硬要塞给我一个苹果，我推不掉，只好收下。那个苹果特别脆，我一边走一边吃，觉得自己做了一件很划算的事。",
+  "intended": null
+ },
+ {
+  "id": "J244",
+  "lang": "en",
+  "kind": "home",
+  "text": "Priya talked us through the family of agents that imagine in a compressed space and then plan there. Everyone ended up arguing about how heavily to weight the KL term: she says too high makes the latent noisy and useless, too low and you are just encoding pixels, while Tom gets sensible behaviour with a naive weight of one on the gripper tasks. Nobody had actual numbers, and Okafor kept asking for them.",
+  "intended": "Work/Meetings/2026-03-11 Reading group Dreamer.md"
+ },
+ {
+  "id": "J245",
+  "lang": "en",
+  "kind": "home",
+  "text": "Reminder to future me: when a script keeps dying on the compute node, ask the scheduler for an interactive shell with a pseudo-terminal on a GPU node and debug by hand before queueing a long run. Batch jobs only die at the time limit with no warning, so I always request memory and cores explicitly, and I write the log path with the job number in it so I can find the output later.",
+  "intended": "Work/Lab/SLURM basics.md"
+ },
+ {
+  "id": "J246",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "在服务器上写了一个小脚本，每次 job 跑完或失败就给我手机发一条消息，不用再每隔半小时去看 queue。刚装好，测试了一下，通知秒到，笑着看了半天。唯一要注意的是别在半夜触发，所以加了个时间段过滤，晚上十一点以后只记录，不提醒。",
+  "intended": null
+ },
+ {
+  "id": "J247",
+  "lang": "en",
+  "kind": "near",
+  "text": "The annual progress review for my second-year is next month and I have to write the supervisor's section: what has been delivered, what slipped, and whether the plan for the final two years is believable. I am inclined to be honest about the slow start, because the panel will see it anyway and it reads better when I name the cause myself.",
+  "intended": null
+ },
+ {
+  "id": "J248",
+  "lang": "zh",
+  "kind": "home",
+  "text": "拍抓取过程的支架晃得厉害，机械臂一动，画面里的标记点就漂，前后两次试验根本没法叠在一起比。要换成夹在测试架上的铝型材横梁，再加一块漫射灯板，因为天花板的灯有五十赫兹闪烁，会在视频里拉出横纹。帧率至少要六十，低了时间戳就乱，角度曲线会抖。",
+  "intended": "Projects/Gripper/Finger tracking camera.md"
+ },
+ {
+  "id": "J249",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "在二手书店用一镑买了一本 1970 年代的烹饪书，书页发黄，边上有前主人的铅笔批注，比如 too salty、use less butter。我一边翻一边觉得，在跟一个陌生人一起做饭。回家把它放在书架上，决定挑一道菜，照着他的批注做一次。",
+  "intended": null
+ },
+ {
+  "id": "J250",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "和我带的博士生定了论文的顺序：motivation、background，两章 latent dynamics，一章 real-robot 实验，最后是 limitations。Background 十月底出初稿，method 部分十二月，这是最难的，因为要等 ablation 跑完。如果十一月还拖着，后面全滑；他已经很焦虑，我得认真 check in，不能只催 dates。",
+  "intended": "Work/Lab/Tom thesis chapter plan.md"
+ }
+]

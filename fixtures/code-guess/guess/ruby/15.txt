@@ -1,0 +1,3 @@
+headers = %w[station temperature humidity]
+body = samples.map { |sample| headers.map { |key| sample.fetch(key) } }
+File.write('weather.tsv', ([headers] + body).map { |row| row.join("\t") }.join("\n") + "\n")

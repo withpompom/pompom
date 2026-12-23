@@ -1,0 +1,7 @@
+[Fact]
+public void EmptyBasketHasNoDeliveryCharge()
+{
+    var basket = new Basket(Array.Empty<Product>());
+    Assert.Equal(0m, basket.DeliveryCharge);
+    Assert.False(basket.CanCheckout);
+}

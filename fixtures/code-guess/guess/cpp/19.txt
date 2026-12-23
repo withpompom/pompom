@@ -1,0 +1,5 @@
+// 找出仍在运行的任务
+auto found = std::find_if(jobs.begin(), jobs.end(), [](const Job& job) {
+    return job.state == JobState::running;
+});
+if (found != jobs.end()) std::cout << "任务：" << found->name << '\n';

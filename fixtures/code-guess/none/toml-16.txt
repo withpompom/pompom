@@ -1,0 +1,5 @@
+[reader.shortcuts]
+"next-note" = "Alt+ArrowDown"
+"previous-note" = "Alt+ArrowUp"
+"toggle-outline" = "Ctrl+Shift+O"
+"focus-search" = "Ctrl+K"

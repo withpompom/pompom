@@ -1,0 +1,311 @@
+{
+  "status": "checked on 8 October 2026",
+  "about": "Gate 1b, check 3 (docs/phase-1-plan.md, Gates): 20 questions about fixtures/sample-vault, 10 in English and 10 in Chinese, each with the passages that answer it. Every quote is a sentence copied verbatim from its note, markup included; ask-questions.test.ts checks that each one is there. An answer passes when it cites at least one of its expected passages. A question's context passages give background but do not answer it alone: citing one is allowed, but does not pass (8 October 2026). Private/ and Hostile/ notes are left out on purpose: Ask must not draw on Private notes for a cloud model, and Hostile notes are for the sanitiser.",
+  "vault": "fixtures/sample-vault",
+  "questions": [
+    {
+      "id": "en-01",
+      "lang": "en",
+      "question": "What is a world model?",
+      "expected": [
+        {
+          "path": "World models.md",
+          "quote": "A world model is a learned simulator: given the current state and an action, it predicts what happens next."
+        },
+        {
+          "path": "Diffusion policies.md",
+          "quote": "A world model learns *what will happen* and leaves the choosing to a planner."
+        }
+      ]
+    },
+    {
+      "id": "en-02",
+      "lang": "en",
+      "question": "Why does attention divide by the square root of d_k?",
+      "expected": [
+        {
+          "path": "Attention.md",
+          "quote": "Dividing by $\\sqrt{d_k}$ keeps the softmax from saturating when the vectors are long."
+        }
+      ]
+    },
+    {
+      "id": "en-03",
+      "lang": "en",
+      "question": "What stopped the robot arm slipping when it grasped things?",
+      "expected": [
+        {
+          "path": "Sim-to-real transfer.md",
+          "quote": "On the arm in [[Projects/Robot arm build]], the thumb slipped on every grasp until we halved the fingertip friction in simulation."
+        }
+      ],
+      "context": [
+        {
+          "path": "Projects/Robot arm build.md",
+          "quote": "Grasping fails about one time in three."
+        }
+      ]
+    },
+    {
+      "id": "en-04",
+      "lang": "en",
+      "question": "What is the main open problem with world models?",
+      "expected": [
+        {
+          "path": "World models.md",
+          "quote": "Compounding error over long horizons is the main one."
+        },
+        {
+          "path": "World models.md",
+          "quote": "Small mistakes in each predicted step add up until the imagined future has nothing to do with the real one."
+        }
+      ]
+    },
+    {
+      "id": "en-05",
+      "lang": "en",
+      "question": "Which step of the training pipeline is most likely to go wrong, and why?",
+      "expected": [
+        {
+          "path": "Training pipeline.md",
+          "quote": "The step most likely to go wrong is segmentation: an episode cut in the wrong place teaches the model that objects teleport."
+        },
+        {
+          "path": "Daily/2026-10-05.md",
+          "quote": "Segmentation is still the weak step."
+        }
+      ]
+    },
+    {
+      "id": "en-06",
+      "lang": "en",
+      "question": "How many actions should a policy predict at once, according to the article I clipped?",
+      "expected": [
+        {
+          "path": "Inbox/Clip - Denoising action chunks.md",
+          "quote": "Predicting eight actions at a time halved the failure rate against predicting one."
+        },
+        {
+          "path": "Inbox/Clip - Denoising action chunks.md",
+          "quote": "Chunks of eight steps were the sweet spot between smoothness and reaction time."
+        }
+      ]
+    },
+    {
+      "id": "en-07",
+      "lang": "en",
+      "question": "What tricks help a policy trained in simulation work on a real robot?",
+      "expected": [
+        {
+          "path": "Sim-to-real transfer.md",
+          "quote": "Vary masses, friction and textures so widely in simulation that the real world looks like one more sample."
+        },
+        {
+          "path": "Sim-to-real transfer.md",
+          "quote": "Measure the real robot and tune the simulator to match."
+        }
+      ]
+    },
+    {
+      "id": "en-08",
+      "lang": "en",
+      "question": "How do diffusion policies and world models work together?",
+      "expected": [
+        {
+          "path": "Diffusion policies.md",
+          "quote": "They combine well: a world model can score the action chunks a diffusion policy proposes."
+        }
+      ],
+      "context": [
+        {
+          "path": "Daily/2026-10-01.md",
+          "quote": "Quick thought in English: diffusion policies and world models are not rivals, see [[Diffusion policies#Compared with world models]]."
+        }
+      ]
+    },
+    {
+      "id": "en-09",
+      "lang": "en",
+      "question": "What should I set the office kettle to for green tea?",
+      "expected": [
+        {
+          "path": "茶.md",
+          "quote": "A note to self in English too: the kettle in the office has a temperature dial, so set it to 80 for green tea."
+        },
+        {
+          "path": "茶.md",
+          "quote": "泡绿茶的水温不要太高，八十度左右就好。"
+        }
+      ]
+    },
+    {
+      "id": "en-10",
+      "lang": "en",
+      "question": "What is my rule for ordering at a new café?",
+      "expected": [
+        {
+          "path": "Café notes.md",
+          "quote": "A naïve rule that works: order the house filter coffee first, then decide."
+        }
+      ]
+    },
+    {
+      "id": "zh-01",
+      "lang": "zh",
+      "question": "模型预测控制为什么每次只执行第一个动作？",
+      "expected": [
+        {
+          "path": "模型预测控制.md",
+          "quote": "只执行第一步再重新观察，误差就不会一直累积。"
+        }
+      ],
+      "context": [
+        {
+          "path": "模型预测控制.md",
+          "quote": "模型预测控制（MPC）的思路很简单：每一步都用模型向前预测一小段未来，求出最优的动作序列，但只执行第一个动作，然后重新规划。"
+        }
+      ]
+    },
+    {
+      "id": "zh-02",
+      "lang": "zh",
+      "question": "泡绿茶的水温应该是多少？",
+      "expected": [
+        {
+          "path": "茶.md",
+          "quote": "泡绿茶的水温不要太高，八十度左右就好。"
+        },
+        {
+          "path": "茶.md",
+          "quote": "A note to self in English too: the kettle in the office has a temperature dial, so set it to 80 for green tea."
+        }
+      ]
+    },
+    {
+      "id": "zh-03",
+      "lang": "zh",
+      "question": "世界模型有哪几种做法？",
+      "expected": [
+        {
+          "path": "世界模型综述.md",
+          "quote": "像素空间预测：直接预测下一帧图像，画面清楚但计算量大。"
+        },
+        {
+          "path": "世界模型综述.md",
+          "quote": "潜空间预测：先把观测压缩成向量，再在向量空间里预测，速度快很多。"
+        },
+        {
+          "path": "世界模型综述.md",
+          "quote": "结合语言模型：用大模型提供常识，例如“杯子掉下去会碎”。"
+        }
+      ]
+    },
+    {
+      "id": "zh-04",
+      "lang": "zh",
+      "question": "为什么说潜空间预测最适合机器人？",
+      "expected": [
+        {
+          "path": "世界模型综述.md",
+          "quote": "潜空间预测最适合机器人，因为规划需要很快。"
+        },
+        {
+          "path": "世界模型综述.md",
+          "quote": "机器人在真实环境里每秒要做几十次决定，没有时间生成完整的图像。"
+        }
+      ]
+    },
+    {
+      "id": "zh-05",
+      "lang": "zh",
+      "question": "机械臂抓取最难的地方是什么？",
+      "expected": [
+        {
+          "path": "机器人.md",
+          "quote": "机械臂抓取最难的是摩擦力，见 [[Sim-to-real transfer#Notes from the robot arm]]。"
+        }
+      ],
+      "context": [
+        {
+          "path": "Sim-to-real transfer.md",
+          "quote": "On the arm in [[Projects/Robot arm build]], the thumb slipped on every grasp until we halved the fingertip friction in simulation."
+        }
+      ]
+    },
+    {
+      "id": "zh-06",
+      "lang": "zh",
+      "question": "那个小 world model 训练的时候出了什么问题？",
+      "expected": [
+        {
+          "path": "Mixed 中英 notes.md",
+          "quote": "今天用PyTorch训练了一个小的world model，loss在第3个epoch就不降了。"
+        }
+      ],
+      "context": [
+        {
+          "path": "Mixed 中英 notes.md",
+          "quote": "可能是learning rate太大。"
+        }
+      ]
+    },
+    {
+      "id": "zh-07",
+      "lang": "zh",
+      "question": "模型预测控制和强化学习是什么关系？",
+      "expected": [
+        {
+          "path": "模型预测控制.md",
+          "quote": "两者可以结合：用学到的模型做 MPC。"
+        }
+      ],
+      "context": [
+        {
+          "path": "Reinforcement learning.md",
+          "quote": "The horizon trade-off is the same one [[模型预测控制]] makes: look far and compound errors, look near and miss the goal."
+        }
+      ]
+    },
+    {
+      "id": "zh-08",
+      "lang": "zh",
+      "question": "我是不是想过做一个会泡茶的机器人？",
+      "expected": [
+        {
+          "path": "Inbox/随手记.md",
+          "quote": "地铁上想到：如果把[[茶]]的泡法也写成步骤，机器人能不能学会泡茶？"
+        },
+        {
+          "path": "Projects/Ideas.md",
+          "quote": "A tea-making robot, from [[Inbox/随手记]]."
+        }
+      ]
+    },
+    {
+      "id": "zh-09",
+      "lang": "zh",
+      "question": "国庆节那天我做了什么？",
+      "expected": [
+        {
+          "path": "Daily/2026-10-01.md",
+          "quote": "国庆节，休息一天。"
+        },
+        {
+          "path": "Daily/2026-10-01.md",
+          "quote": "读了一点[[世界模型综述]]，又泡了一壶[[茶]]。"
+        }
+      ]
+    },
+    {
+      "id": "zh-10",
+      "lang": "zh",
+      "question": "Transformer 为什么不再需要循环结构？",
+      "expected": [
+        {
+          "path": "Transformer.md",
+          "quote": "Transformers replaced recurrence with [[Attention]], so every token can look at every other token in one step."
+        }
+      ]
+    }
+  ]
+}

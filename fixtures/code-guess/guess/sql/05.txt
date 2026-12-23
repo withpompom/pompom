@@ -1,0 +1,5 @@
+SELECT s.name, COUNT(o.id) AS observations
+FROM stations AS s
+LEFT JOIN observations AS o ON o.station_id = s.id AND o.valid = TRUE
+GROUP BY s.id, s.name
+ORDER BY observations DESC, s.name;

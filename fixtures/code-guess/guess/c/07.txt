@@ -1,0 +1,4 @@
+struct point { float x, y; };
+struct point sprite_anchor(void) {
+    return (struct point){ .x = 16.0f, .y = 24.0f };
+}

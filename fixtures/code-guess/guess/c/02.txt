@@ -1,0 +1,7 @@
+#include <stdlib.h>
+struct sample *allocate_samples(size_t count) {
+    struct sample *items = calloc(count, sizeof *items);
+    if (items == NULL) return NULL;
+    items[0].valid = 0;
+    return items;
+}

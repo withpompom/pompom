@@ -1,0 +1,7 @@
+func describe(_ state: TransferState) -> String {
+    switch state {
+    case .waiting: return "Waiting for a connection"
+    case .sending(let bytes): return "Sent \(bytes) bytes"
+    case .complete(let url): return url.lastPathComponent
+    }
+}

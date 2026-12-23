@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pompom: Search</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#16181D}a:hover{color:#2F4FD0}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #DDE0E6; color: #16181D; font-family: 'IBM Plex Sans', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif; font-size: 15px; line-height: 1.5">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 10px 24px; background: #F2F3F5; border-bottom: 1px solid #C9CDD6">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 8px; font: 600 24px 'Newsreader', Georgia, serif; color: #16181D; text-decoration: none; letter-spacing: -0.01em"><img src="/_blob/d0c74d94d0e81c566af5b4e49e5067f5" alt="" style="display: block; width: 32px; height: 36px"><span>Pompom</span></a>
+<nav aria-label="Screens" style="display: flex; gap: 4px">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; color: #3A4050; font-weight: 500; text-decoration: none">Today</a>
+<a href="Graph.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; color: #3A4050; font-weight: 500; text-decoration: none">Graph</a>
+</nav>
+<span style="flex: 1 1 200px; color: #3A4050">The bar opens over whatever screen you are on.</span>
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; color: #3A4050">3 model calls today</span>
+</header>
+
+<main style="max-width: 1120px; margin: 0 auto; padding: 40px 24px 72px">
+<section style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #C9CDD6; border-radius: 16px; box-shadow: 0 18px 48px rgba(22, 24, 29, 0.16); overflow: hidden">
+
+<div style="display: flex; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid #D9DCE3">
+<label for="search" style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: #4A5060">Search</label>
+<input id="search" type="text" value="tactle grasp since september" style="flex: 1; min-width: 0; min-height: 44px; padding: 0; border: 0; outline: none; background: transparent; color: #16181D; font: 400 21px 'IBM Plex Sans', system-ui, sans-serif">
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; padding: 3px 8px; border: 1px solid #8A90A0; border-radius: 6px; color: #4A5060">esc</span>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 20px; border-bottom: 1px solid #D9DCE3">
+<button type="button" aria-pressed="true" style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #16181D; background: #16181D; color: #FFFFFF; font: 500 14px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer">All, 9</button>
+<button type="button" aria-pressed="false" style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #8A90A0; background: #FFFFFF; color: #16181D; font: 500 14px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer">Notes, 5</button>
+<button type="button" aria-pressed="false" style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #8A90A0; background: #FFFFFF; color: #16181D; font: 500 14px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer">Clips, 2</button>
+<button type="button" aria-pressed="false" style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #8A90A0; background: #FFFFFF; color: #16181D; font: 500 14px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer">PDFs, 1</button>
+<button type="button" aria-pressed="false" style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #8A90A0; background: #FFFFFF; color: #16181D; font: 500 14px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer">Images, 1</button>
+<span style="width: 1px; height: 28px; background: #D9DCE3"></span>
+<button type="button" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid #8A90A0; background: #F2F3F5; color: #16181D; font: 500 14px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer"><span>Since 1 September</span><span aria-hidden="true" style="font: 500 13px 'IBM Plex Mono', ui-monospace, monospace; color: #4A5060">remove</span></button>
+<span style="color: #3A4050">Read "tactle" as <strong>tactile</strong></span>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: stretch">
+
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column">
+
+<a href="Note.dc.html" style="display: flex; flex-direction: column; gap: 6px; padding: 16px 20px; background: #F2F3F5; box-shadow: inset 3px 0 0 #16181D; text-decoration: none; color: #16181D">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px">
+<span style="font: 600 21px/1.25 'Newsreader', Georgia, serif"><span style="background: #FFF1C2; padding: 0 2px; border-radius: 3px">Tactile</span> sensing</span>
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; color: #3A4050">Title · 7 matches</span>
+</div>
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; color: #4A5060">Note · Robotics / Manipulation · edited 22 September</span>
+<span style="font: 400 16px/1.5 'Newsreader', Georgia, serif">A fingertip sensor feels slip before a camera can see it, which is why <span style="background: #FFF1C2; padding: 0 2px; border-radius: 3px">tactile</span> feedback helps most during a <span style="background: #FFF1C2; padding: 0 2px; border-radius: 3px">grasp</span>.</span>
+</a>
+
+<a href="Note.dc.html" style="display: flex; flex-direction: column; gap: 6px; padding: 16px 20px; border-top: 1px solid #D9DCE3; text-decoration: none; color: #16181D">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px">
+<span style="font: 600 21px/1.25 'Newsreader', Georgia, serif"><span style="background: #FFF1C2; padding: 0 2px; border-radius: 3px">Grasp</span> planning</span>
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; color: #3A4050">Title and heading · 3 matches</span>
+</div>
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; color: #4A5060">Note · Closing the loop with touch · edited 9 September</span>
+<span style="font: 400 16px/1.5 'Newsreader', Georgia, serif">Re-plan the <span style="background: #FFF1C2; padding: 0 2px; border-radius: 3px">grasp</span> whenever the <span style="background: #FFF1C2; padding: 0 2px; border-radius: 3px">tactile</span> reading disagrees with the contact the planner expected.</span>
+</a>
+
+<a href="Main.dc.html" style="display: flex; flex-direction: column; gap: 6px; padding: 16px 20px; border-top: 1px solid #D9DCE3; text-decoration: none; color: #16181D">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px">
+<span style="font: 600 21px/1.25 'Newsreader', Georgia, serif">Daily, 18 September</span>
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; color: #3A4050">Text · 1 match</span>
+</div>
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; color: #4A5060">Daily note · your words</span>
+<span style="font: 400 16px/1.5 'Newsreader', Georgia, serif">Run the <span style="background: #FFF1C2; padding: 0 2px; border-radius: 3px">grasp</span> test again with the <span style="background: #FFF1C2; padding: 0 2px; border-radius: 3px">tactile</span> pad switched off.</span>
+</a>
+
+<a href="Note.dc.html" style="display: flex; flex-direction: column; gap: 6px; padding: 16px 20px; border-top: 1px solid #D9DCE3; text-decoration: none; color: #16181D">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px">
+<span style="font: 600 21px/1.25 'Newsreader', Georgia, serif">Why robots still struggle outside the lab</span>
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; color: #3A4050">Similar meaning · 2 matches</span>
+</div>
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; color: #4A5060">Clip · Robotics / Sim-to-real · clipped today</span>
+<span style="font: 400 16px/1.5 'Newsreader', Georgia, serif">Most failures came at the moment of <span style="background: #FFF1C2; padding: 0 2px; border-radius: 3px">grasp</span>, where the camera is blocked and <span style="border-bottom: 2px solid #E3B93C">touch</span> is the only signal left.</span>
+</a>
+
+<a href="Note.dc.html" style="display: flex; flex-direction: column; gap: 6px; padding: 16px 20px; border-top: 1px solid #D9DCE3; text-decoration: none; color: #16181D">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px">
+<span style="font: 600 21px/1.25 'Newsreader', Georgia, serif">Gripper sensor datasheet</span>
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; color: #3A4050">Text in a PDF · page 4</span>
+</div>
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; color: #4A5060">PDF · embedded in Tactile sensing</span>
+<span style="font: 400 16px/1.5 'Newsreader', Georgia, serif">The <span style="background: #FFF1C2; padding: 0 2px; border-radius: 3px">tactile</span> array reports the force at each cell for the length of a <span style="background: #FFF1C2; padding: 0 2px; border-radius: 3px">grasp</span>.</span>
+</a>
+
+<a href="Main.dc.html" style="display: flex; flex-direction: column; gap: 6px; padding: 16px 20px; border-top: 1px solid #D9DCE3; text-decoration: none; color: #16181D">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px">
+<span style="font: 600 21px/1.25 'Newsreader', Georgia, serif">Screenshot, 22 September</span>
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; color: #3A4050">Text in an image</span>
+</div>
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; color: #4A5060">Image · embedded in Daily, 22 September</span>
+<span style="font: 400 16px/1.5 'Newsreader', Georgia, serif"><span style="background: #FFF1C2; padding: 0 2px; border-radius: 3px">Grasp</span> success with and without <span style="background: #FFF1C2; padding: 0 2px; border-radius: 3px">tactile</span> input</span>
+</a>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 12px 20px; border-top: 1px solid #D9DCE3">
+<span style="color: #3A4050">3 more results</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<a href="Ask.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #2F4FD0; color: #2F4FD0; font-weight: 600; font-size: 14px; text-decoration: none">Ask Pompom to answer from these</a>
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #8A90A0; background: #FFFFFF; color: #16181D; font: 500 14px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer">New note with this title</button>
+</div>
+</div>
+
+</div>
+
+<aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 20px; background: #FAFAFB; box-shadow: inset 1px 0 0 #D9DCE3; box-sizing: border-box">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: #4A5060">Inside this note · Tab</span>
+<span style="font: 600 24px/1.2 'Newsreader', Georgia, serif">Tactile sensing</span>
+<span style="color: #3A4050">7 matches under 3 headings</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; background: #FFFFFF; border: 1.5px solid #16181D; border-radius: 10px">
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; color: #4A5060">Why touch matters</span>
+<span style="font: 400 16px/1.5 'Newsreader', Georgia, serif">…which is why <span style="background: #FFF1C2; padding: 0 2px; border-radius: 3px">tactile</span> feedback helps most during a <span style="background: #FFF1C2; padding: 0 2px; border-radius: 3px">grasp</span>.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 10px">
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; color: #4A5060">Sensors I have tried</span>
+<span style="font: 400 16px/1.5 'Newsreader', Georgia, serif">The cheap <span style="background: #FFF1C2; padding: 0 2px; border-radius: 3px">tactile</span> pad drifts after an hour of use.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 10px">
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; color: #4A5060">Open questions</span>
+<span style="font: 400 16px/1.5 'Newsreader', Georgia, serif">Can a policy learn a stable <span style="background: #FFF1C2; padding: 0 2px; border-radius: 3px">grasp</span> from <span style="background: #FFF1C2; padding: 0 2px; border-radius: 3px">tactile</span> input alone?</span>
+</div>
+<span style="color: #3A4050">4 more in this note</span>
+</aside>
+
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px; padding: 14px 20px; background: #F2F3F5; border-top: 1px solid #D9DCE3; font: 400 13px 'IBM Plex Mono', ui-monospace, monospace; color: #3A4050">
+<span>Enter open · Shift-Enter peek · Tab inside note · Alt-Enter insert link · Cmd-Enter new note</span>
+<span>Searched on this machine. Nothing was sent anywhere.</span>
+</div>
+
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":1180}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

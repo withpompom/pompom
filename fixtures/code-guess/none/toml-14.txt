@@ -1,0 +1,5 @@
+[mail.templates]
+reminder = """Please return the borrowed equipment
+before the workshop closes on Friday.
+Leave the signed checklist inside the case."""
+sender_name = "Instrument desk"

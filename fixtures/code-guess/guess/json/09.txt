@@ -1,0 +1,5 @@
+[
+    {"path": "/maps", "hits": 348, "medianMs": 17.5},
+    {"path": "/observations", "hits": 921, "medianMs": 24.1},
+    {"path": "/export", "hits": 42, "medianMs": 116.8}
+]

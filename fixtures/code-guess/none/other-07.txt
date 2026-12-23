@@ -1,0 +1,8 @@
+const std = @import("std");
+pub fn countAccepted(values: []const f32, threshold: f32) usize {
+    var count: usize = 0;
+    for (values) |value| {
+        if (std.math.isFinite(value) and value >= threshold) count += 1;
+    }
+    return count;
+}

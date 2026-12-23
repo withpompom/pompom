@@ -1,0 +1,3 @@
+2026-04-18T08:14:03.118Z INFO index scan started root=field-notes
+2026-04-18T08:14:03.296Z INFO index scanned files=184 changed=7
+2026-04-18T08:14:03.308Z INFO index checkpoint saved elapsed_ms=190

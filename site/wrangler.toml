@@ -1,0 +1,11 @@
+# withpompom.com on Cloudflare Pages: the page from public/, and the friends' packages from R2
+# through functions/preview, and the public channel's second address through functions/public
+# (both sharing lib/signed-files.js; site/README.md). Deployed from this folder:
+#   npx wrangler@4.147.0 pages deploy
+name = "withpompom"
+pages_build_output_dir = "./public"
+compatibility_date = "2026-10-01"
+
+[[r2_buckets]]
+binding = "PACKAGES"
+bucket_name = "withpompom-packages"

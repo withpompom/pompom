@@ -1,0 +1,5 @@
+# The SHA-256 fingerprint of the SSH key that signs Pompom's release tags, as
+# `ssh-keygen -lf <key>.pub` prints it (SHA256: and 43 characters). The release workflow refuses
+# every tag signed with another key, and the key in release/tag-signers must have this fingerprint.
+# See docs/release-workflow.md, "Before the first release".
+SHA256:Xz+Ek8Wp38JCmfcgu1/MSyZuzkWasix4ZvUYGs0heJA

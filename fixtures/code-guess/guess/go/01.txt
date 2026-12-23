@@ -1,0 +1,7 @@
+func loadRates(path string) ([]Rate, error) {
+    data, err := os.ReadFile(path)
+    if err != nil { return nil, err }
+    var rates []Rate
+    err = json.Unmarshal(data, &rates)
+    return rates, err
+}

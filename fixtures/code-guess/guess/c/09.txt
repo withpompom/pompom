@@ -1,0 +1,4 @@
+#include <stdint.h>
+uint16_t read_be16(const unsigned char data[static 2]) {
+    return (uint16_t)((uint16_t)data[0] << 8) | data[1];
+}

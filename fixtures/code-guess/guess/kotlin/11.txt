@@ -1,0 +1,4 @@
+object ExportNames {
+    private val unsafe = Regex("[\\/:*?\"<>|]")
+    fun forTitle(title: String): String = title.replace(unsafe, "_").take(80)
+}

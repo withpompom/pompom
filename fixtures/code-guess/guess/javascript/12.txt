@@ -1,0 +1,5 @@
+button.addEventListener('pointerdown', event => {
+  button.setPointerCapture(event.pointerId);
+  dragOrigin = { x: event.clientX, y: event.clientY };
+  button.dataset.dragging = 'true';
+});

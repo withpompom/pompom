@@ -1,0 +1,6 @@
+#[Route('/invoice/{id}', methods: ['GET'])]
+public function show(int $id, InvoiceRepository $invoices): Response
+{
+    $invoice = $invoices->find($id) ?? throw $this->createNotFoundException();
+    return $this->render('invoice/show.html.twig', ['invoice' => $invoice]);
+}

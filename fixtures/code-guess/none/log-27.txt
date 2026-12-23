@@ -1,0 +1,3 @@
+2026-04-18T11:42:18Z NOTICE archive opened generation=31
+2026-04-18T11:42:18Z NOTICE archive verified chunks=182 corrupted=0
+2026-04-18T11:42:19Z NOTICE archive restored files=47 skipped=3

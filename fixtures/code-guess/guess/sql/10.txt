@@ -1,0 +1,4 @@
+CREATE INDEX idx_orders_open_customer
+ON orders (customer_id, created_at DESC)
+WHERE closed_at IS NULL;
+ANALYZE orders;

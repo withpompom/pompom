@@ -1,0 +1,7 @@
+class Reading
+  attr_reader :probe, :voltage
+  def initialize(probe:, voltage:)
+    @probe, @voltage = probe, voltage
+  end
+  def saturated? = voltage >= 3.3
+end

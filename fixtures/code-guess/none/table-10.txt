@@ -1,0 +1,4 @@
+Dataset          Rows       Missing dates       Duplicate IDs
+Spring survey   1,284       18                  0
+Summer survey   1,419       7                   3
+Autumn survey   982         24                  0

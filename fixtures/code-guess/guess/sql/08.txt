@@ -1,0 +1,4 @@
+SELECT player_id, score,
+       DENSE_RANK() OVER (PARTITION BY season ORDER BY score DESC) AS place
+FROM season_scores
+WHERE season = 'autumn-26';

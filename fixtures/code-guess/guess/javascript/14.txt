@@ -1,0 +1,4 @@
+import { createHash } from 'node:crypto';
+export function contentKey(buffer) {
+  return createHash('sha256').update(buffer).digest('hex').slice(0, 20);
+}

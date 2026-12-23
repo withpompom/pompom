@@ -1,0 +1,6 @@
+func describeState(ready bool) string {
+    if ready {
+        return "索引已经准备好"
+    }
+    return "正在整理笔记"
+}

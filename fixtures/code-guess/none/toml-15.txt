@@ -1,0 +1,8 @@
+[cache]
+max_bytes = 268_435_456
+entry_ttl = "30m"
+prune_interval = "5m"
+
+[cache.keys]
+namespace = "survey-preview"
+version = 3

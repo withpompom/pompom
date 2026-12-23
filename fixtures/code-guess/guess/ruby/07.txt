@@ -1,0 +1,5 @@
+require 'pathname'
+Pathname('captures').glob('**/*.png').each do |path|
+  next if path.basename.to_s.start_with?('.')
+  puts format('%8d %s', path.size, path.expand_path.relative_path_from(Pathname.pwd))
+end

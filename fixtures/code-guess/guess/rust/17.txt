@@ -1,0 +1,4 @@
+let mut packet = [0u8; 12];
+packet[..4].copy_from_slice(&sequence.to_le_bytes());
+packet[4..12].copy_from_slice(&timestamp.to_le_bytes());
+socket.send_to(&packet, destination)?;

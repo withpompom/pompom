@@ -1,0 +1,6 @@
+val summary = buildString {
+    appendLine("Sensor report")
+    readings.forEachIndexed { index, reading ->
+        appendLine("${index + 1}. ${reading.sensor}: ${reading.value}")
+    }
+}

@@ -1,0 +1,5 @@
+SELECT category,
+       SUM(CASE WHEN outcome = 'accepted' THEN 1 ELSE 0 END) AS accepted,
+       SUM(CASE WHEN outcome = 'rejected' THEN 1 ELSE 0 END) AS rejected
+FROM proposals
+GROUP BY category;

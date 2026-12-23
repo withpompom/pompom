@@ -1,0 +1,5 @@
+files=(reports/*.csv)
+if (( ${#files[@]} > 0 )); then
+  printf '%s\n' "${files[@]}" | sort -V
+  du -ch -- "${files[@]}" | tail -1
+fi

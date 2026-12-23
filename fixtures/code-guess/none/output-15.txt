@@ -1,0 +1,7 @@
+Archive:  survey-2026-04.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+     4819  2026-04-18 09:12   notes/field-notes.md
+    18304  2026-04-18 09:13   data/readings.csv
+---------                     -------
+    23123                     2 files

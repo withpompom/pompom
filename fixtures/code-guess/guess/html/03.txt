@@ -1,0 +1,4 @@
+<figure>
+  <img src="/images/bay-at-dawn.webp" alt="Low mist over the bay" width="1200" height="800" loading="lazy">
+  <figcaption>The tide turning at half past six.</figcaption>
+</figure>

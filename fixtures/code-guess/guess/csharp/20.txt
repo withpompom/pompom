@@ -1,0 +1,7 @@
+// 缺少校准值时跳过当前测量
+if (calibration is not { Offset: var offset })
+{
+    Console.Error.WriteLine("尚未校准");
+    return;
+}
+var corrected = measurements.Select(value => value - offset).ToArray();

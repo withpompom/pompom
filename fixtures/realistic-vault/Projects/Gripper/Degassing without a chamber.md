@@ -1,0 +1,1 @@
+Slow pour from height ~5cm, tap mold sides every 30s, hit surface with heat gun on low (not too close). Gets out maybe 70% of bubbles when chamber's not available. Better than nothing but see [[浇注失败记录]] - still getting failures. Need to be more systematic about this. #project/gripper #hardware/silicone

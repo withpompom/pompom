@@ -1,0 +1,3 @@
+Today's calibration looked stable until the lamp warmed up.
+The third reading drifted upwards even though the reference stayed level.
+Repeat the run with a longer warm-up before changing the correction factor.

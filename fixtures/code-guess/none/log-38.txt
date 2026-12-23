@@ -1,0 +1,4 @@
+[import 31] detected source encoding UTF-8
+[import 31] normalised 17 date fields and retained 2 uncertain dates
+[import 31] linked 42 observations to existing stations
+[import 31] committed 44 records; original files retained

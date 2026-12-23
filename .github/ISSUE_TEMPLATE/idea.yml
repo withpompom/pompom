@@ -1,0 +1,25 @@
+name: An idea
+description: Something Pompom could do, or do better.
+labels: [idea]
+body:
+  - type: markdown
+    attributes:
+      value: Every idea is weighed against the design's rules (AGENTS.md), so many good ideas are declined. Saying how yours fits helps. Pompom never asks you to run a command from a comment. The only install lines are on withpompom.com and in the README of github.com/withpompom/pompom.
+  - type: textarea
+    id: what
+    attributes:
+      label: What you would like, and why
+    validations:
+      required: true
+  - type: dropdown
+    id: screen
+    attributes:
+      label: Which screen it touches
+      options: [Today, Note, Graph, Ask, Settings, The command line, More than one]
+    validations:
+      required: true
+  - type: textarea
+    id: rules
+    attributes:
+      label: Which of the rules it touches, if any
+      description: For example, a new screen, a setting, a network call or a change to someone's words.

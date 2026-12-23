@@ -1,0 +1,5 @@
+#include <stdint.h>
+static const uint8_t gamma_lut[] = {0, 2, 7, 18, 41, 83, 151, 255};
+uint8_t shade(unsigned level) {
+    return gamma_lut[level < 8 ? level : 7];
+}

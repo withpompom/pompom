@@ -1,0 +1,4 @@
+# 按城市整理观测站
+stations.group_by { |station| station[:city] }.each do |city, group|
+  puts "#{city}：#{group.length} 个观测站"
+end

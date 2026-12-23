@@ -1,0 +1,5 @@
+@keyframes signal-pulse {
+  0%, 100% { opacity: .3; transform: scale(.9); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+.status-dot { animation: signal-pulse 2.4s ease-in-out infinite; }

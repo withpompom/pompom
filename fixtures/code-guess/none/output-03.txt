@@ -1,0 +1,5 @@
+commit 29a83b7cd52068f9f4317e6bb928d06ea1274c53
+Author: Mira Vale <mira@example.invalid>
+Date:   Sat Apr 18 09:18:22 2026 +0100
+
+    Keep station names beside the plotted readings

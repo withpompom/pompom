@@ -1,0 +1,11 @@
+export async function* readLines(stream) {
+  const reader = stream.pipeThrough(new TextDecoderStream());
+  let pending = '';
+  for await (const chunk of reader) {
+    pending += chunk;
+    const lines = pending.split('\n');
+    pending = lines.pop();
+    yield* lines;
+  }
+  if (pending) yield pending;
+}

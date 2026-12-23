@@ -1,0 +1,3 @@
+The result is consistent with a temperature effect, but the groups are small.
+Two samples came from the same tray and should not count as independent evidence.
+Keep that limitation beside the chart instead of hiding it in a footnote.

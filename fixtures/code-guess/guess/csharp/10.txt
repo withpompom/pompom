@@ -1,0 +1,6 @@
+var counts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+foreach (string route in observedRoutes)
+{
+    counts.TryGetValue(route, out int previous);
+    counts[route] = previous + 1;
+}

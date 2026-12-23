@@ -1,0 +1,1412 @@
+[
+ {
+  "id": 1,
+  "kind": "everyday",
+  "en_short": "cook rice",
+  "zh_short": "煮饭水量",
+  "en_sentence": "How much water should I use for cooking rice?",
+  "zh_passage": "今天饭煮烂了，黏糊糊的。妈妈以前说水要没过米一个指节，不用杯子量，我下次试试，米也要先淘到水不太浑。",
+  "en_passage": "Mushy again. Mum always said the water should sit one knuckle above the grains, no measuring cups needed. Rinse until it runs fairly clear first. Try that tomorrow with the old pot."
+ },
+ {
+  "id": 2,
+  "kind": "everyday",
+  "en_short": "cold remedy",
+  "zh_short": "感冒怎么办",
+  "en_sentence": "What should I do when I have a cold?",
+  "zh_passage": "嗓子痛了三天，夜里老咳醒。药房的人说先别乱吃消炎药，多喝温水，睡前冲杯蜂蜜水，拖着不好再去看医生。",
+  "en_passage": "Throat on fire for three days, coughing at night. The pharmacist said skip the strong stuff, drink lots of warm water, honey before bed, and see a doctor only if it drags past a week."
+ },
+ {
+  "id": 3,
+  "kind": "everyday",
+  "en_short": "rent deposit",
+  "zh_short": "押金退还",
+  "en_sentence": "How do I get my rental deposit back?",
+  "zh_passage": "搬出来的时候房东扣了八百块说墙面有损坏，可是入住时拍的照片里墙就是脏的。把照片发给他，让他把钱退回来。",
+  "en_passage": "Landlord kept 800 saying the walls were damaged, but my move-in photos show those marks were already there. Email him the pictures this week and ask for the full amount back."
+ },
+ {
+  "id": 4,
+  "kind": "everyday",
+  "en_short": "baby sleep",
+  "zh_short": "宝宝夜醒",
+  "en_sentence": "Why does my baby keep waking at night?",
+  "zh_passage": "小宝最近每晚三点准时醒，抱着哄半小时才睡。书上说可能在出牙或者白天睡太多，今晚试试早点关灯，别让他睡过四点。",
+  "en_passage": "Little one wakes at 3am every night now and needs half an hour of rocking. Maybe teething, maybe too much daytime napping. Tonight: lights down earlier and no nap after four."
+ },
+ {
+  "id": 5,
+  "kind": "everyday",
+  "en_short": "cheap flights",
+  "zh_short": "机票便宜",
+  "en_sentence": "How can I find cheaper plane tickets?",
+  "zh_passage": "查到周二周三出发的比周末便宜差不多三成，还有提前两个月买最划算。别用同一个浏览器反复看，价格会涨。",
+  "en_passage": "Flying midweek was nearly a third cheaper than weekends. Booking about two months ahead seemed the sweet spot. Don't keep refreshing in the same browser, the fares crept up each time."
+ },
+ {
+  "id": 6,
+  "kind": "everyday",
+  "en_short": "grocery budget",
+  "zh_short": "买菜花销",
+  "en_sentence": "How can I spend less on groceries each month?",
+  "zh_passage": "这个月买菜花了两千多，太夸张。以后列单子再去，晚上七点后去超市有打折的熟食，周末不要带小孩，不然零食塞满车。",
+  "en_passage": "Spent over two grand on food this month, ridiculous. Make a list before going, shop after seven for marked-down stuff, and never take the kids on weekends or the trolley fills with snacks."
+ },
+ {
+  "id": 7,
+  "kind": "everyday",
+  "en_short": "dog shots",
+  "zh_short": "狗打针",
+  "en_sentence": "When does my puppy need his injections?",
+  "zh_passage": "团团满两个月要打第一针，三周后第二针，狂犬那针要等三个月。医院本子别弄丢了，洗澡要等打完针一周。",
+  "en_passage": "Biscuit turns eight weeks soon so first jab then, second after three weeks, and the rabies one later at twelve weeks. Keep the little vet booklet safe. No bath until a week after."
+ },
+ {
+  "id": 8,
+  "kind": "everyday",
+  "en_short": "leaking tap",
+  "zh_short": "水龙头漏水",
+  "en_sentence": "How do I fix a dripping kitchen tap?",
+  "zh_passage": "厨房水龙头滴了一个星期，晚上特别吵。先关掉下面的角阀，拧开拆下来看看里面的胶圈是不是老化了，去五金店买个同样的。",
+  "en_passage": "The kitchen tap has dripped all week and drives me mad at night. Shut the valve underneath, take the handle apart, check the little rubber ring, then buy the same size at the hardware shop."
+ },
+ {
+  "id": 9,
+  "kind": "everyday",
+  "en_short": "gift ideas",
+  "zh_short": "送妈妈礼物",
+  "en_sentence": "What should I give my mum for her birthday?",
+  "zh_passage": "妈妈六十岁生日快到了，她嘴上说什么都不要。想给她买一条软一点的羊绒围巾，再约全家吃顿饭，哥哥负责订位。",
+  "en_passage": "Mum's sixtieth is coming and she insists she wants nothing. Thinking a soft cashmere scarf plus a family dinner out. My brother will book the table. Need to wrap it before the weekend."
+ },
+ {
+  "id": 10,
+  "kind": "everyday",
+  "en_short": "passport renewal",
+  "zh_short": "护照到期",
+  "en_sentence": "How do I renew an expiring passport?",
+  "zh_passage": "护照下个月到期，出国前要有半年有效期。得带身份证、旧护照和两张照片去出入境大厅，大概一周能拿到。",
+  "en_passage": "Passport runs out next month and most countries want six months left. Take the old one, ID and two photos to the office, appointment first. Roughly a week to get it back, they said."
+ },
+ {
+  "id": 11,
+  "kind": "everyday",
+  "en_short": "batch cooking",
+  "zh_short": "周末备菜",
+  "en_sentence": "What can I prepare on Sunday for the week?",
+  "zh_passage": "周日下午一次炖一大锅牛肉，切好葱姜蒜，分装冷冻。周一到周五回家只要炒个青菜，二十分钟吃上饭。",
+  "en_passage": "Sunday afternoon: one huge pot of beef stew, chop all the onions and garlic, portion into tubs and freeze. Then weeknights I only need a quick veg and dinner is on the table in twenty minutes."
+ },
+ {
+  "id": 12,
+  "kind": "everyday",
+  "en_short": "back pain",
+  "zh_short": "腰疼",
+  "en_sentence": "What helps with lower back pain from sitting?",
+  "zh_passage": "坐了一天腰又酸了。医生让我每隔一小时站起来走两分钟，睡硬一点的床垫，还有每天做猫牛式拉伸，别提重东西。",
+  "en_passage": "Back aching again after another desk day. Doctor said stand up every hour, firmer mattress, gentle cat-cow stretches daily, and no heavy lifting for a few weeks. Physio visit booked for Thursday."
+ },
+ {
+  "id": 13,
+  "kind": "everyday",
+  "en_short": "electricity bill",
+  "zh_short": "电费太高",
+  "en_sentence": "Why is my electricity bill so high?",
+  "zh_passage": "这个月电费比平时多了一倍，可能是空调开太久，也可能是旧冰箱耗电。晚上睡觉定时关空调，下个月再看账单。",
+  "en_passage": "Power bill doubled this month. Could be the aircon running all night or the ancient fridge. I'll set a timer so it switches off after midnight and compare next month's number."
+ },
+ {
+  "id": 14,
+  "kind": "everyday",
+  "en_short": "Kyoto trip",
+  "zh_short": "京都旅行",
+  "en_sentence": "What should I plan for a trip to Kyoto?",
+  "zh_passage": "十一月去京都，红叶最好看，但人多得要命。早上六点就去清水寺，酒店要订在车站附近，买一张地铁一日券。",
+  "en_passage": "Going in November for the autumn leaves, though everyone else will too. Get to the big hillside temple at six in the morning. Stay near the station, buy a day pass for the subway."
+ },
+ {
+  "id": 15,
+  "kind": "everyday",
+  "en_short": "kids homework",
+  "zh_short": "孩子作业",
+  "en_sentence": "How can I help my child with homework?",
+  "zh_passage": "儿子写作业总是拖到九点，还一边玩橡皮。跟老师聊过，建议先做最难的，写完再玩，我坐旁边看书不催他。",
+  "en_passage": "My son drags homework out until nine, fiddling with his eraser. Teacher suggested hardest task first, play after. I'll sit beside him with my own book and stop nagging for a week."
+ },
+ {
+  "id": 16,
+  "kind": "everyday",
+  "en_short": "moving house",
+  "zh_short": "搬家准备",
+  "en_sentence": "What do I need to do before moving house?",
+  "zh_passage": "下月十五号搬家。要提前通知宽带公司，纸箱按房间编号，贵重的东西自己带，搬家公司的报价要比三家。",
+  "en_passage": "Move is on the fifteenth. Tell the internet company early, number boxes by room, carry valuables ourselves, and get three quotes from removal firms. Also forward the post for a few months."
+ },
+ {
+  "id": 17,
+  "kind": "everyday",
+  "en_short": "pet insurance",
+  "zh_short": "宠物险续保",
+  "en_sentence": "How do I choose pet insurance?",
+  "zh_passage": "宠物险下周到期。去年出险一次，保费涨了不少。问了三家，其实贵的那家服务好，理赔快，打算多花一点。",
+  "en_passage": "Cover ends next week. One claim last year pushed the price up. Phoned three companies; the dearer one promises quick payouts and good service so I'll probably pay a bit extra."
+ },
+ {
+  "id": 18,
+  "kind": "everyday",
+  "en_short": "soup leftovers",
+  "zh_short": "剩汤",
+  "en_sentence": "What can I do with leftover soup?",
+  "zh_passage": "昨晚的鸡汤剩了半锅。可以下面条，或者加点豆腐和青菜重新煮开；冷藏最多放两天，不然就倒掉。",
+  "en_passage": "Half a pot of chicken broth left from last night. Could add noodles, or tofu and greens, and boil it again. Fridge for two days max, otherwise it goes out."
+ },
+ {
+  "id": 19,
+  "kind": "everyday",
+  "en_short": "cannot sleep",
+  "zh_short": "失眠",
+  "en_sentence": "How can I fall asleep faster at night?",
+  "zh_passage": "连着一周凌晨两点才睡着。睡前一小时不看手机，喝杯热牛奶，房间弄暗一点，早上固定七点起不赖床。",
+  "en_passage": "A whole week of lying awake until 2am. No phone in the last hour, warm milk, darker bedroom, and the same wake-up time at seven even on the weekend. Give it two weeks."
+ },
+ {
+  "id": 20,
+  "kind": "everyday",
+  "en_short": "school lunch",
+  "zh_short": "孩子午餐",
+  "en_sentence": "What should I pack for my daughter's lunch?",
+  "zh_passage": "女儿嫌学校的饭难吃。每天早上做个小饭团配水果和两块鸡肉，她爱的话周末再多做点冻起来。",
+  "en_passage": "Daughter says the canteen food is gross. Mornings I'll make her a little rice ball with some fruit and two bits of chicken. If she likes it I'll batch-make extras for the freezer."
+ },
+ {
+  "id": 21,
+  "kind": "everyday",
+  "en_short": "tax refund",
+  "zh_short": "退税",
+  "en_sentence": "How do I claim a tax refund?",
+  "zh_passage": "年底个税汇算要退一千二，手机上就能办。要准备好专项附加扣除的资料，比如房贷利息和孩子教育，三月前搞定。",
+  "en_passage": "I'm owed around twelve hundred back from the year's tax. It can be done on the phone, but I need papers for mortgage interest and the kids' schooling. Finish before March."
+ },
+ {
+  "id": 22,
+  "kind": "everyday",
+  "en_short": "stain removal",
+  "zh_short": "去污渍",
+  "en_sentence": "How do I get a stain out of a shirt?",
+  "zh_passage": "白衬衫沾了咖啡渍。先用冷水冲，别用热水，再抹点洗洁精搓一搓，晾在太阳底下，通常就淡了。",
+  "en_passage": "Spilled coffee down my white shirt. Rinse in cold, never hot, rub a drop of dish soap in, then dry it in the sun. Usually fades out. Do not tumble dry until it's gone."
+ },
+ {
+  "id": 23,
+  "kind": "everyday",
+  "en_short": "visit grandparents",
+  "zh_short": "看望外婆",
+  "en_sentence": "When should we visit grandma this year?",
+  "zh_passage": "外婆今年八十五了，耳朵不太好。国庆放假带孩子回去住三天，给她买软一点的点心，再帮她把手机字体调大。",
+  "en_passage": "Grandma is eighty-five now and hard of hearing. Take the kids for three days over the holiday, bring soft pastries, and make her phone text bigger so she can read the messages."
+ },
+ {
+  "id": 24,
+  "kind": "everyday",
+  "en_short": "walking for weight",
+  "zh_short": "走路减肥",
+  "en_sentence": "Does walking every day help lose weight?",
+  "zh_passage": "医生说每天走八千步比偶尔猛跑好。我早上出门走四十分钟，晚饭后再走一圈，两个月瘦了三公斤，裤子松了。",
+  "en_passage": "Doctor says eight thousand steps a day beats the odd hard run. Forty minutes in the morning, another loop after dinner. Down three kilos in two months and my trousers fit looser."
+ },
+ {
+  "id": 25,
+  "kind": "everyday",
+  "en_short": "train tickets",
+  "zh_short": "买火车票",
+  "en_sentence": "How do I book train tickets early?",
+  "zh_passage": "春运的票提前二十天开售，要抢。先在手机上登记乘车人信息，设好闹钟，开售那一刻刷新，候补也要提交。",
+  "en_passage": "Holiday-season seats go on sale twenty days ahead and vanish. Save the travellers' details in the app first, set an alarm, refresh the moment it opens, and join the waiting list too."
+ },
+ {
+  "id": 26,
+  "kind": "everyday",
+  "en_short": "mobile plan",
+  "zh_short": "手机套餐",
+  "en_sentence": "Which phone plan is best value?",
+  "zh_passage": "现在的套餐一个月一百二，流量根本用不完。换成六十块的，保留号码，打电话问客服可以不用换卡。",
+  "en_passage": "Paying 120 a month and never use the data. Switching to the 60 tier and keeping my number; the helpline said no new SIM card is needed. Do it before the month rolls over."
+ },
+ {
+  "id": 27,
+  "kind": "everyday",
+  "en_short": "cat vomiting",
+  "zh_short": "猫呕吐",
+  "en_sentence": "Why is my cat throwing up?",
+  "zh_passage": "猫今天吐了两次黄水，也不太爱吃。可能是毛球，先观察一天，给她干净的水；要是还吐就去医院，别拖。",
+  "en_passage": "Cat was sick twice today, yellow stuff, and barely touched her dinner. Probably a hairball. Watch her for a day, fresh water down, and go to the vet if she carries on."
+ },
+ {
+  "id": 28,
+  "kind": "everyday",
+  "en_short": "wedding costs",
+  "zh_short": "婚礼预算",
+  "en_sentence": "How much should a wedding cost?",
+  "zh_passage": "表姐的婚礼预算是十五万，酒席就占了一半。我们不想那么大办，请二十个人吃顿饭，旅行结婚，剩下的钱付首付。",
+  "en_passage": "Cousin's wedding budget is 150k and half goes on the banquet. We don't want that. Twenty guests, a nice meal, honeymoon trip, and put the rest toward a house down payment."
+ },
+ {
+  "id": 29,
+  "kind": "everyday",
+  "en_short": "broken fridge",
+  "zh_short": "冰箱坏了",
+  "en_sentence": "What should I do if the fridge stops cooling?",
+  "zh_passage": "冰箱突然不制冷，里面的肉都快化了。先把冷冻的东西搬去邻居家，拔插头等十分钟重启，不行就叫师傅上门。",
+  "en_passage": "Fridge just stopped cooling and the meat is thawing. Neighbours took the frozen stuff. Unplug, wait ten minutes, switch on again. If nothing, book a repair visit, hopefully under warranty."
+ },
+ {
+  "id": 30,
+  "kind": "everyday",
+  "en_short": "toothache",
+  "zh_short": "牙疼",
+  "en_sentence": "What to do when I have a bad toothache?",
+  "zh_passage": "右边后牙一咬就疼，冷水也刺激。约了周四的牙医，估计要补或者做根管。这几天先吃软的，别用右边咬东西。",
+  "en_passage": "Back tooth on the right hurts on biting and icy water makes it worse. Dentist on Thursday, probably a filling or worse. Soft food until then and chew on the left."
+ },
+ {
+  "id": 31,
+  "kind": "specific",
+  "en_short": "sourdough starter",
+  "zh_short": "酵头",
+  "en_sentence": "How do I keep a sourdough starter alive?",
+  "zh_passage": "面种养到第五天终于冒泡了，闻起来有点酸酸的苹果味。每天扔掉一半，加等量的面粉和水，放在暖和的窗台上。",
+  "en_passage": "Day five and it finally bubbles, smells faintly of sour apples. Each day tip out half, feed with equal flour and water, keep it on the warm windowsill. Don't screw the lid tight."
+ },
+ {
+  "id": 32,
+  "kind": "specific",
+  "en_short": "deadlock",
+  "zh_short": "死锁",
+  "en_sentence": "What causes a deadlock between threads?",
+  "zh_passage": "线上服务半夜卡住，查了半天，是两个事务各拿着一把锁互相等对方。以后统一加锁的顺序，再加个超时。",
+  "en_passage": "Production froze at midnight. After hours of digging: two transactions each held one lock and waited for the other forever. From now on always grab them in the same order and add a timeout."
+ },
+ {
+  "id": 33,
+  "kind": "specific",
+  "en_short": "atrial fibrillation",
+  "zh_short": "房颤",
+  "en_sentence": "What are the symptoms of atrial fibrillation?",
+  "zh_passage": "爸爸心跳忽快忽慢，医生说是心房颤动，容易形成血栓导致中风。要吃抗凝药，定期查凝血，别自己停药。",
+  "en_passage": "Dad's pulse jumps around and the cardiologist said the upper chambers quiver, which can throw a clot and cause a stroke. Blood thinners daily, regular clotting tests, never stop them on his own."
+ },
+ {
+  "id": 34,
+  "kind": "specific",
+  "en_short": "power of attorney",
+  "zh_short": "委托书",
+  "en_sentence": "What is a power of attorney document?",
+  "zh_passage": "奶奶住院，我要代她去银行办事，需要她签一份授权书，写明代理人姓名和权限范围，还得公证一下。",
+  "en_passage": "Gran is in hospital and I need to handle her bank matters. She must sign a paper naming me as the person allowed to act for her, saying exactly what I can do, and get it witnessed by a notary."
+ },
+ {
+  "id": 35,
+  "kind": "specific",
+  "en_short": "tomato blight",
+  "zh_short": "番茄晚疫病",
+  "en_sentence": "How do I treat blight on tomato plants?",
+  "zh_passage": "阳台的番茄叶子出现褐色的斑点，茎也发黑，下雨之后蔓延很快。剪掉病叶烧掉，别从上面浇水，下次选抗病品种。",
+  "en_passage": "Brown blotches on the balcony tomato leaves and black streaks on the stems, spreading fast after the rain. Cut the bad leaves off and bin them, water at the roots only, buy resistant seed next year."
+ },
+ {
+  "id": 36,
+  "kind": "specific",
+  "en_short": "violin vibrato",
+  "zh_short": "小提琴揉弦",
+  "en_sentence": "How do I learn vibrato on violin?",
+  "zh_passage": "老师说揉弦是手腕和手指一起前后摇，不是手指自己抖。先在空弦上贴着墙练慢速摆动，用节拍器，每天十分钟。",
+  "en_passage": "Teacher says it's a rocking of the wrist and finger together, not a shaky finger. Practise slow waves with the hand against a wall, to a metronome, ten minutes a day before real pieces."
+ },
+ {
+  "id": 37,
+  "kind": "specific",
+  "en_short": "bonsai wiring",
+  "zh_short": "盆景绑扎",
+  "en_sentence": "How do I wire a bonsai branch?",
+  "zh_passage": "松树的枝条想弄出弯度。用铝丝斜四十五度绕上去，不要太紧，不然会勒进树皮；三个月后要拆掉，看有没有留痕。",
+  "en_passage": "Want some curve in the pine's branch. Wrap soft aluminium at forty-five degrees, snug but never tight or it bites the bark. Take it off after about three months and check for scars."
+ },
+ {
+  "id": 38,
+  "kind": "specific",
+  "en_short": "closures",
+  "zh_short": "闭包",
+  "en_sentence": "What is a closure in JavaScript?",
+  "zh_passage": "今天终于搞懂了：函数里面返回的另一个函数，还能记住外面那个函数的变量，即使外面的函数已经执行完了。计数器就是这么做的。",
+  "en_passage": "Finally clicked today: an inner function handed back still remembers the variables of the outer one, even after the outer one has finished running. That's how the little counter example works."
+ },
+ {
+  "id": 39,
+  "kind": "specific",
+  "en_short": "amortization schedule",
+  "zh_short": "还款计划表",
+  "en_sentence": "How does a mortgage amortization schedule work?",
+  "zh_passage": "房贷前几年还的大部分是利息，本金很少。每月还款额固定，但本金的比例逐年增加，提前还款要在前期做效果最好。",
+  "en_passage": "Early years of the home loan are mostly interest, hardly any principal. The monthly sum stays flat but each year more of it eats the debt. Extra payments help most if made in the first years."
+ },
+ {
+  "id": 40,
+  "kind": "specific",
+  "en_short": "hypothyroidism",
+  "zh_short": "甲减",
+  "en_sentence": "What are the signs of an underactive thyroid?",
+  "zh_passage": "总是怕冷、没精神，体重涨了，头发掉得厉害。抽血发现促甲状腺激素偏高，医生开了左甲状腺素，要早晨空腹吃。",
+  "en_passage": "Always cold, flat, gaining weight, hair thinning. Blood test showed the pituitary hormone high, so the doctor prescribed a daily tablet to take on an empty stomach first thing in the morning."
+ },
+ {
+  "id": 41,
+  "kind": "specific",
+  "en_short": "hash table",
+  "zh_short": "哈希表",
+  "en_sentence": "How does a hash table handle collisions?",
+  "zh_passage": "两个键算出同一个位置怎么办？可以在每个格子后面挂一条链表，或者往后找下一个空位。负载超过七成就要扩容重新分布。",
+  "en_passage": "What if two keys land in the same slot? Hang a little list off each bucket, or probe forward to the next empty one. Once it's about seventy percent full, grow the array and spread everything again."
+ },
+ {
+  "id": 42,
+  "kind": "specific",
+  "en_short": "soldering",
+  "zh_short": "焊接电路",
+  "en_sentence": "How do I solder electronic components?",
+  "zh_passage": "第一次焊电路板，烙铁头先上锡，再同时碰焊盘和引脚两三秒，焊点像小火山才对。不亮的是虚焊，要重来。",
+  "en_passage": "First time at the circuit board. Tin the tip, touch pad and leg together for a couple of seconds, and the joint should look like a tiny volcano. A dull blobby one is a cold joint, redo it."
+ },
+ {
+  "id": 43,
+  "kind": "specific",
+  "en_short": "Treaty of Versailles",
+  "zh_short": "凡尔赛条约",
+  "en_sentence": "What did the Treaty of Versailles require of Germany?",
+  "zh_passage": "一战之后德国被迫割地、限制军队，还要巨额赔款。后来很多人说这种屈辱感为希特勒上台铺了路，不过历史学家并不都这么看。",
+  "en_passage": "After the first world war Germany lost land, had its army capped, and owed huge payments. Many say the humiliation helped Hitler rise, though historians don't all agree. Check the lecture notes."
+ },
+ {
+  "id": 44,
+  "kind": "specific",
+  "en_short": "p-value",
+  "zh_short": "显著性水平",
+  "en_sentence": "What does a p-value actually mean?",
+  "zh_passage": "这个统计量是假设没有效应时，看到这么极端数据的概率，并不是假设为真的概率。课上老师强调了三遍。小于零点零五只是惯例。",
+  "en_passage": "It's the chance of seeing data this extreme if nothing is going on, not the chance the hypothesis is true. Lecturer said it three times. Below point oh five is only a convention, not magic."
+ },
+ {
+  "id": 45,
+  "kind": "specific",
+  "en_short": "pruning roses",
+  "zh_short": "月季修剪",
+  "en_sentence": "When should I prune my roses?",
+  "zh_passage": "月季最好在早春发芽前剪。剪掉枯枝、细弱枝和交叉的，留五根粗壮的主枝，切口斜着，在芽眼上面半厘米处。",
+  "en_passage": "Best cut in early spring before the buds swell. Remove dead, thin and crossing wood, keep five strong canes, angle the cut just above an outward-facing bud, about half a centimetre over it."
+ },
+ {
+  "id": 46,
+  "kind": "specific",
+  "en_short": "honing knife",
+  "zh_short": "磨刀",
+  "en_sentence": "How do I sharpen a kitchen knife?",
+  "zh_passage": "菜刀钝了切番茄都打滑。磨刀石先泡十分钟，刀与石面保持十五度，从刀根推到刀尖，两面各二十下，最后在皮带上蹭一下。",
+  "en_passage": "Knife skids off tomatoes now. Soak the stone ten minutes, hold the blade at about fifteen degrees, push heel to tip, twenty strokes per side, then a few passes on a leather strop."
+ },
+ {
+  "id": 47,
+  "kind": "specific",
+  "en_short": "circular knitting",
+  "zh_short": "环形编织",
+  "en_sentence": "How do I cast on for knitting in the round?",
+  "zh_passage": "织帽子要用环形针，起针后别把针扭了，不然就变成麻花。先织一圈罗纹，放个记号扣标出起点，每圈数一下针数。",
+  "en_passage": "For the hat I need circular needles. Cast on and make sure the stitches don't twist or it turns into a Möbius thing. Do a ribbed band, clip a marker at the start, count stitches each round."
+ },
+ {
+  "id": 48,
+  "kind": "specific",
+  "en_short": "torque wrench",
+  "zh_short": "扭力扳手",
+  "en_sentence": "How do I use a torque wrench on wheel nuts?",
+  "zh_passage": "换轮胎后螺母要按对角顺序拧，用扭力扳手到一百一十牛米，听到咔哒一声就停，别再用力。行驶五十公里后再检查一次。",
+  "en_passage": "After a tyre change tighten nuts in a star pattern with a click wrench set to 110 newton metres. Stop at the click, don't keep pulling. Recheck after fifty kilometres on the road."
+ },
+ {
+  "id": 49,
+  "kind": "specific",
+  "en_short": "Docker container",
+  "zh_short": "容器",
+  "en_sentence": "What exactly is a Docker container and how does it work?",
+  "zh_passage": "容器和虚拟机不一样，它共用宿主机的内核，所以启动只要一秒。把构建配方写好，一条命令就能在别的机器上复现环境。",
+  "en_passage": "Not a virtual machine, it shares the host's kernel so it starts in about a second. Write a build recipe file once and the same environment can be rebuilt anywhere with a single command."
+ },
+ {
+  "id": 50,
+  "kind": "specific",
+  "en_short": "rebalancing portfolio",
+  "zh_short": "再平衡",
+  "en_sentence": "How often should I rebalance my investments?",
+  "zh_passage": "股票涨了很多，现在占到仓位七成，目标是六成。每年年底卖一部分，买债券补回去，不要因为行情好就放着不管。",
+  "en_passage": "Shares ran up and are now seventy percent of the pot against a target of sixty. Each December sell some, buy bonds to restore the split. Don't just leave it because the market feels good."
+ },
+ {
+  "id": 51,
+  "kind": "specific",
+  "en_short": "croup",
+  "zh_short": "喉炎",
+  "en_sentence": "What is croup and how is it treated in toddlers?",
+  "zh_passage": "半夜孩子咳起来像小狗叫，吸气时有喘鸣声。儿科医生说是急性喉炎，带去浴室吹蒸汽或到冷空气里，严重要打激素。",
+  "en_passage": "At midnight the toddler's cough sounded like a seal barking, with a squeaky breath in. Paediatrician says it's an inflamed windpipe; steam in the bathroom or cool night air helps, steroids if bad."
+ },
+ {
+  "id": 52,
+  "kind": "specific",
+  "en_short": "topspin serve",
+  "zh_short": "上旋发球",
+  "en_sentence": "How do I hit a topspin serve in tennis?",
+  "zh_passage": "发球时球要抛在头顶偏左后方，拍面从下往上刷球的背面。二发一定要带旋转，这样球会下坠，不容易下网出界。",
+  "en_passage": "Toss the ball a bit behind and to the left over my head, then brush up the back of it with the strings. The second one needs spin so it dips in and I stop double-faulting."
+ },
+ {
+  "id": 53,
+  "kind": "specific",
+  "en_short": "non-compete",
+  "zh_short": "竞业限制",
+  "en_sentence": "What does a non-compete clause mean?",
+  "zh_passage": "新合同里写离职后两年不能去同行公司。律师说要看补偿有没有，范围是否合理，不然可能不被承认。先别签，要求改成六个月。",
+  "en_passage": "New contract bars me joining a rival for two years after leaving. Lawyer says check whether they pay for it and whether the scope is fair, otherwise it may not stand. Ask for six months."
+ },
+ {
+  "id": 54,
+  "kind": "specific",
+  "en_short": "roux",
+  "zh_short": "油面糊",
+  "en_sentence": "How do I make a roux for sauce?",
+  "zh_passage": "黄油融化后加等量的面粉，小火不停搅，一分钟就是白色，炒到浅褐色会有坚果香。再慢慢倒牛奶，一边倒一边搅才不会结块。",
+  "en_passage": "Melt the butter, stir in the same weight of flour, keep it on a low flame and keep moving. A minute for pale, longer for nutty brown. Then pour milk in slowly, whisking, so no lumps."
+ },
+ {
+  "id": 55,
+  "kind": "specific",
+  "en_short": "git rebase",
+  "zh_short": "变基",
+  "en_sentence": "What does git rebase actually do to my history?",
+  "zh_passage": "把我的几个提交挪到最新主分支的后面，历史就成了一条直线。已经推送过的分支不要这么干，会让同事的记录对不上。",
+  "en_passage": "Takes my commits and replays them on top of the latest main so the history is one straight line. Never do it on a branch others already pulled, it makes their copies disagree with mine."
+ },
+ {
+  "id": 56,
+  "kind": "specific",
+  "en_short": "barre chord",
+  "zh_short": "横按和弦",
+  "en_sentence": "How do I play a barre chord on guitar?",
+  "zh_passage": "食指要平放压住整条琴弦，位置靠近品丝而不是中间，手腕往下沉一点，拇指在背面对着中指。每天练大横按和弦五分钟，手疼就歇一下。",
+  "en_passage": "Index finger flat across all strings, right behind the fret, not in the middle. Drop the wrist, thumb behind the neck opposite my middle finger. Five minutes of the F shape daily, rest when sore."
+ },
+ {
+  "id": 57,
+  "kind": "specific",
+  "en_short": "compost heap",
+  "zh_short": "堆肥",
+  "en_sentence": "How do I start a compost pile?",
+  "zh_passage": "厨余和枯叶按一比三的比例层层堆起来，每两周翻一次，保持像拧干的海绵那样湿。别放肉和油，会招老鼠。",
+  "en_passage": "Layer kitchen scraps with dry leaves, roughly one part to three. Turn it every fortnight, keep it as damp as a wrung-out sponge. No meat or grease or the rats will find it."
+ },
+ {
+  "id": 58,
+  "kind": "specific",
+  "en_short": "CRISPR",
+  "zh_short": "基因编辑",
+  "en_sentence": "How does CRISPR gene editing actually work, simply put?",
+  "zh_passage": "读了一篇综述：一小段向导分子带着一种蛋白酶找到特定的基因序列，把它剪开，细胞修复时就可以插入或删除一段基因。伦理问题还是没解决。",
+  "en_passage": "Read a review: a guide molecule leads a cutting enzyme to one exact stretch of DNA and snips it, then the cell's repair lets you add or remove a bit. The ethics are still a mess."
+ },
+ {
+  "id": 59,
+  "kind": "specific",
+  "en_short": "Ming porcelain",
+  "zh_short": "明代瓷器",
+  "en_sentence": "How can I recognise Ming dynasty porcelain?",
+  "zh_passage": "博物馆里看到青花瓷，导览说明代的钴料用的是进口的苏麻离青，所以蓝色浓艳带铁锈斑。底部的年款也很重要。",
+  "en_passage": "Saw blue-and-white pieces at the museum. The guide said imported cobalt gave that deep blue with dark iron-like speckles. The reign mark painted under the base matters too, but fakes copy it."
+ },
+ {
+  "id": 60,
+  "kind": "specific",
+  "en_short": "type 2 diabetes",
+  "zh_short": "二型糖尿病",
+  "en_sentence": "What causes type 2 diabetes in older adults?",
+  "zh_passage": "叔叔查出血糖偏高，医生说身体对胰岛素不敏感了。要控制主食、多运动，每个月测一次糖化血红蛋白，先不用打针。",
+  "en_passage": "Uncle's sugar came back high; doctor says his body has stopped responding to its own insulin. Cut back on starches, move more, test the three-month average monthly. No injections yet."
+ },
+ {
+  "id": 61,
+  "kind": "specific",
+  "en_short": "database index",
+  "zh_short": "数据库索引",
+  "en_sentence": "Why are database indexes useful for slow queries?",
+  "zh_passage": "查询慢是因为每次都全表扫描。给用户邮箱那一列建个索引，查找从几秒降到几毫秒；但写入会变慢，所以不要每列都建。",
+  "en_passage": "The query crawled because it read every row each time. A lookup structure on the email column took it from seconds to milliseconds. Writes slow down a bit though, so don't add one to every field."
+ },
+ {
+  "id": 62,
+  "kind": "specific",
+  "en_short": "flip turn",
+  "zh_short": "翻滚转身",
+  "en_sentence": "How do I do a flip turn in swimming?",
+  "zh_passage": "快到池边时低头做一个前滚翻，脚蹬墙，身体转成侧身再翻正。要先练憋气，鼻子呼气防止呛水，三个月才学会。",
+  "en_passage": "Near the wall tuck the chin, somersault, push off with both feet on my side then roll face down. Practise breathing out through the nose to stop water going up. Took me three months."
+ },
+ {
+  "id": 63,
+  "kind": "specific",
+  "en_short": "pottery glaze",
+  "zh_short": "陶瓷釉料",
+  "en_sentence": "How do I apply glaze to pottery?",
+  "zh_passage": "素烧后的杯子表面要擦干净，浸釉三秒，底足的釉要擦掉，不然会粘在窑板上。烧出来的颜色和生的时候完全不一样。",
+  "en_passage": "After the first firing wipe the mug clean, dip in the glaze for three seconds, and sponge the foot bare or it welds to the shelf. The colour out of the kiln looks nothing like the wet one."
+ },
+ {
+  "id": 64,
+  "kind": "specific",
+  "en_short": "gout",
+  "zh_short": "痛风",
+  "en_sentence": "What usually triggers a gout attack in the toe?",
+  "zh_passage": "昨晚大拇趾红肿，疼得不能碰被子。医生说尿酸高，少喝啤酒、少吃海鲜和动物内脏，多喝水，发作时吃消炎止痛药。",
+  "en_passage": "Big toe red and swollen last night, too sore to bear the blanket. Doctor blamed high uric acid; cut beer, shellfish and organ meat, drink plenty of water, anti-inflammatories during a flare."
+ },
+ {
+  "id": 65,
+  "kind": "specific",
+  "en_short": "heartworm",
+  "zh_short": "心丝虫",
+  "en_sentence": "How do I prevent heartworm in dogs?",
+  "zh_passage": "蚊子传播的寄生虫会住进狗的心脏。每个月喂一次预防药，夏天尤其不能漏，每年还要抽血检测一次才开药。",
+  "en_passage": "A parasite spread by mosquitoes that settles in the dog's heart. One chewable a month, never skip in summer, and a yearly blood test is required before the vet will prescribe more."
+ },
+ {
+  "id": 66,
+  "kind": "specific",
+  "en_short": "LaTeX citations",
+  "zh_short": "论文引用格式",
+  "en_sentence": "How do I manage citations in LaTeX?",
+  "zh_passage": "论文的参考文献用文献库文件管理，正文里用引用命令，编译两遍才会出现编号。样式选期刊要求的，别自己手动排。",
+  "en_passage": "Keep every reference in one bibliography file, cite by key in the text, and compile twice before numbers show up. Pick the journal's style file instead of formatting entries by hand."
+ },
+ {
+  "id": 67,
+  "kind": "specific",
+  "en_short": "quantum entanglement",
+  "zh_short": "量子纠缠",
+  "en_sentence": "What is quantum entanglement, in plain words?",
+  "zh_passage": "两个粒子纠缠后，测量其中一个，另一个的状态立刻确定，哪怕隔得很远。但并不能用它传消息，爱因斯坦称之为鬼魅般的超距作用。",
+  "en_passage": "Two particles linked so that measuring one fixes the other, however far apart. You still can't send a message that way. Einstein called it spooky action at a distance, which he hated."
+ },
+ {
+  "id": 68,
+  "kind": "specific",
+  "en_short": "tennis elbow",
+  "zh_short": "网球肘",
+  "en_sentence": "How can I treat tennis elbow?",
+  "zh_passage": "手肘外侧一提东西就酸痛，其实我从来不打网球。物理治疗师教了离心运动，用小哑铃慢慢放下，每天三组，并且少用鼠标。",
+  "en_passage": "Outer elbow aches whenever I lift something, and I've never played the sport. The therapist gave me slow lowering exercises with a light weight, three sets daily, and told me to ease off the mouse."
+ },
+ {
+  "id": 69,
+  "kind": "specific",
+  "en_short": "eviction notice",
+  "zh_short": "驱逐通知",
+  "en_sentence": "What must an eviction notice contain?",
+  "zh_passage": "房东贴了张纸在门上，让我三十天内搬走。查了一下，没有写明原因和日期的话好像不算数，明天去社区法律援助问问。",
+  "en_passage": "Landlord taped a sheet to my door saying out in thirty days. Apparently it counts for nothing unless it states the reason and the date properly. Ask the free legal clinic tomorrow morning."
+ },
+ {
+  "id": 70,
+  "kind": "specific",
+  "en_short": "wheel bearing grease",
+  "zh_short": "轴承润滑",
+  "en_sentence": "Which grease should I use on wheel bearings?",
+  "zh_passage": "自行车花鼓转起来沙沙响，拆开发现里面的油已经干了。擦干净滚珠，重新抹上锂基润滑脂，装回去拧到不松不紧。",
+  "en_passage": "The bike hub grinds when it spins; opened it up and the old stuff had dried out. Wipe the little balls clean, pack in fresh lithium grease, reassemble so it turns freely without play."
+ },
+ {
+  "id": 71,
+  "kind": "abstract",
+  "en_short": "career regret",
+  "zh_short": "后悔选专业",
+  "en_sentence": "How do I deal with regret over my career choice?",
+  "zh_passage": "有时候半夜想，要是当年没有放弃画画，去读了设计，现在会不会更开心。这种想法来了又去，也不知道该怎么对待它。",
+  "en_passage": "Some nights I wonder if I'd be happier had I stuck with drawing and gone to art school instead of this desk. The thought comes and goes and I don't know what to do with it."
+ },
+ {
+  "id": 72,
+  "kind": "abstract",
+  "en_short": "homesickness",
+  "zh_short": "想家",
+  "en_sentence": "Why do I feel homesick in a new city?",
+  "zh_passage": "来了三个月，周围的人都很友善，可是下班后回到房间还是觉得空。路过卖家乡小吃的摊子，忽然就红了眼眶。",
+  "en_passage": "Three months in, everyone here is kind, yet the flat feels hollow after work. I passed a stall selling the snacks from back where I grew up and suddenly my eyes stung."
+ },
+ {
+  "id": 73,
+  "kind": "abstract",
+  "en_short": "burnout",
+  "zh_short": "倦怠",
+  "en_sentence": "How do I recover from burnout?",
+  "zh_passage": "最近早上起床就累，什么事都不想做，连以前喜欢的项目也提不起劲。同事说我该请假了，可是我总觉得没人能顶替我。",
+  "en_passage": "Waking up exhausted lately, nothing appeals, even the project I used to love leaves me flat. A colleague said take time off, but I keep thinking no one else could cover for me."
+ },
+ {
+  "id": 74,
+  "kind": "abstract",
+  "en_short": "feeling like a fraud",
+  "zh_short": "自我怀疑",
+  "en_sentence": "Why do I feel like I don't deserve my job?",
+  "zh_passage": "开会时大家都夸我的方案，我却在想他们迟早会发现我其实什么都不懂。升职以后这种感觉更重了，不敢说出来。",
+  "en_passage": "Everyone praised my proposal at the meeting and all I thought was that they'll soon see I know nothing. Since the promotion it's worse and I can't tell anybody about it."
+ },
+ {
+  "id": 75,
+  "kind": "abstract",
+  "en_short": "forgiving someone",
+  "zh_short": "原谅",
+  "en_sentence": "How do I forgive someone who hurt me?",
+  "zh_passage": "十年前的事了，他一直没有道歉。我发现自己放不下的不是事情本身，而是想要他承认。也许不等他开口，我就可以先放过自己。",
+  "en_passage": "Ten years on, he never said sorry. What I can't drop isn't the event but wanting him to admit it. Maybe I can let myself off the hook without waiting for him to speak."
+ },
+ {
+  "id": 76,
+  "kind": "abstract",
+  "en_short": "guilt about procrastinating",
+  "zh_short": "拖延的愧疚",
+  "en_sentence": "Why do I feel so guilty about putting things off?",
+  "zh_passage": "一整个周末什么都没干，躺着刷手机，到了周日晚上特别自责。其实我也知道休息是需要的，可就是没法心安理得。",
+  "en_passage": "Whole weekend gone doing nothing, scrolling in bed, and by Sunday night I was beating myself up. I know rest is needed, but I can't seem to enjoy it without feeling bad."
+ },
+ {
+  "id": 77,
+  "kind": "abstract",
+  "en_short": "loneliness",
+  "zh_short": "孤独感",
+  "en_sentence": "What can I do about feeling lonely?",
+  "zh_passage": "朋友们都忙着带孩子，聚会越来越少。昨天一个人吃饭，突然意识到整个星期除了同事没跟任何人聊过天，有点难过。",
+  "en_passage": "Friends are all busy with their little ones and get-togethers are rare now. Ate alone yesterday and realised I'd spoken to nobody but colleagues all week. It stung a bit."
+ },
+ {
+  "id": 78,
+  "kind": "abstract",
+  "en_short": "getting older",
+  "zh_short": "变老的恐惧",
+  "en_sentence": "How do I cope with the fear of getting older?",
+  "zh_passage": "过完三十五岁生日，照镜子发现了第一根白头发。不是怕老，而是怕时间不够用，想做的事还有那么多没开始。",
+  "en_passage": "After my birthday I spotted the first grey hair in the mirror. It isn't ageing I mind, it's the sense that time is shrinking and so many things I wanted haven't even been started."
+ },
+ {
+  "id": 79,
+  "kind": "abstract",
+  "en_short": "gratitude",
+  "zh_short": "感恩",
+  "en_sentence": "How can I be more thankful for what I have?",
+  "zh_passage": "今晚洗碗的时候忽然觉得，这样平常的夜晚其实很珍贵：家人都在，窗外有雨，锅里还有热汤。想把这种感觉记下来。",
+  "en_passage": "Washing up tonight it struck me how precious an ordinary evening is: everyone home, rain on the window, something warm on the stove. Wanted to write it down before it faded."
+ },
+ {
+  "id": 80,
+  "kind": "abstract",
+  "en_short": "envy of a friend",
+  "zh_short": "嫉妒朋友",
+  "en_sentence": "Why do I feel envious of my friend's success?",
+  "zh_passage": "大学同学的公司融资了，朋友圈里都是祝贺。我也为她高兴，可是心里有一块地方酸酸的，又为这种酸感到羞愧。",
+  "en_passage": "My old classmate's company got funded and the feed is all congratulations. I'm happy for her, honestly, but a small part of me curdles and then I feel ashamed of that part."
+ },
+ {
+  "id": 81,
+  "kind": "abstract",
+  "en_short": "cannot decide",
+  "zh_short": "犹豫不决",
+  "en_sentence": "How do I stop being so indecisive?",
+  "zh_passage": "两份工作的邀请摆在面前，我列了二十条利弊，还是下不了决心。朋友说不管选哪个都会有遗憾，重点是选了之后好好走。",
+  "en_passage": "Two offers on the table, I made a list of twenty pros and cons and still can't choose. A friend said either way something gets missed, so the point is to commit and make it work."
+ },
+ {
+  "id": 82,
+  "kind": "abstract",
+  "en_short": "nostalgia",
+  "zh_short": "怀旧",
+  "en_sentence": "Why do I miss the old days so much?",
+  "zh_passage": "翻出以前的照片，那时候大家挤在小出租屋里，什么都没有却整天笑。不知道是真的那时更快乐，还是只是回头看总是更美。",
+  "en_passage": "Found old photos of us crammed in that tiny rented place, broke but laughing all day. Was it really happier then, or does everything look golden once it's behind you?"
+ },
+ {
+  "id": 83,
+  "kind": "abstract",
+  "en_short": "losing motivation",
+  "zh_short": "没动力",
+  "en_sentence": "What should I do when I lose motivation?",
+  "zh_passage": "写论文写到第三年，突然觉得没有意义。每天坐在桌前，只是为了不被人说偷懒。以前的热情不知道跑哪去了。",
+  "en_passage": "Third year of the thesis and suddenly it feels pointless. I sit at the desk daily only so nobody can call me lazy. The excitement I started with has gone somewhere."
+ },
+ {
+  "id": 84,
+  "kind": "abstract",
+  "en_short": "comparing myself",
+  "zh_short": "和别人比较",
+  "en_sentence": "How do I stop comparing myself with others?",
+  "zh_passage": "同龄人有的买了房，有的做到了总监，我还在原地。晚上睡前总忍不住刷他们的动态，越看越觉得自己落后。",
+  "en_passage": "Peers have bought flats or become directors and I'm where I was. Every night before bed I scroll through their updates and the more I look the further behind I feel."
+ },
+ {
+  "id": 85,
+  "kind": "abstract",
+  "en_short": "apologising to dad",
+  "zh_short": "对父亲的歉意",
+  "en_sentence": "How do I make peace with my father?",
+  "zh_passage": "上次吵架之后已经半年没跟爸爸说话。他其实不善表达，我也拉不下脸。想过年回去的时候，先给他倒一杯茶。",
+  "en_passage": "Half a year since the shouting match and we haven't spoken. He's never been good with words, and neither am I when it counts. When I go home I'll start by pouring him tea."
+ },
+ {
+  "id": 86,
+  "kind": "abstract",
+  "en_short": "letting go",
+  "zh_short": "放下",
+  "en_sentence": "How do I let go of things I can't change?",
+  "zh_passage": "搬家整理东西，翻到前任送的信。读完以后没有想象中难过，把它放进了回收袋。感觉心里空出了一小块地方。",
+  "en_passage": "Sorting boxes for the move I found an old letter from my ex. Reading it hurt less than expected, and I put it in the recycling. Strangely, it left a bit of room inside."
+ },
+ {
+  "id": 87,
+  "kind": "abstract",
+  "en_short": "midlife doubt",
+  "zh_short": "中年迷茫",
+  "en_sentence": "What if I feel lost in the middle of my life?",
+  "zh_passage": "四十岁了，工作稳定，家庭也还好，但总觉得少了点什么。是不是该做一件真正属于自己的事，可是又不知道是什么。",
+  "en_passage": "Forty, steady work, decent family, and still something feels missing. Perhaps I should do one thing that's truly mine, but I couldn't say what that would be."
+ },
+ {
+  "id": 88,
+  "kind": "abstract",
+  "en_short": "perfectionism",
+  "zh_short": "完美主义",
+  "en_sentence": "Why can't I stop being a perfectionist?",
+  "zh_passage": "一份简单的报告我改了十一遍，最后还是交晚了。老板说八十分的按时交付比一百分的迟到好。我知道，但手停不下来。",
+  "en_passage": "Rewrote a simple report eleven times and still handed it in late. Boss said an on-time eighty beats a late hundred. I understand that, yet my hands won't stop fiddling with it."
+ },
+ {
+  "id": 89,
+  "kind": "abstract",
+  "en_short": "patience with kids",
+  "zh_short": "对孩子的耐心",
+  "en_sentence": "How can I stay patient with my children?",
+  "zh_passage": "今天又对女儿吼了，她哭着说怕我。晚上看着她睡着的脸特别内疚。明天早上想蹲下来，慢一点，先听她说完。",
+  "en_passage": "Shouted at my daughter again and she cried that I scared her. Watching her sleep tonight I felt awful. Tomorrow morning I'll crouch down, slow down, and let her finish before I answer."
+ },
+ {
+  "id": 90,
+  "kind": "abstract",
+  "en_short": "missing grandfather",
+  "zh_short": "想念爷爷",
+  "en_sentence": "How do I cope with missing a late grandparent?",
+  "zh_passage": "爷爷走了快一年，路过他常坐的那个公园长椅，还是会停一下。他的口头禅总在我脑子里响起来，有时候觉得他还在旁边。",
+  "en_passage": "Almost a year since he passed and I still pause at the park bench he sat on. His favourite sayings keep echoing in my head and sometimes it feels like he's right beside me."
+ },
+ {
+  "id": 1001,
+  "kind": "everyday",
+  "en_short": "lost receipt",
+  "zh_short": "丢收据",
+  "en_sentence": "What did I do when I lost the receipt for the broken kettle?",
+  "zh_passage": "水壶坏了想退，收据早不知道扔哪去了。翻了半天邮箱，找到当时的订单确认邮件，店员看了说也行。下次买电器直接拍照存手机。",
+  "en_passage": "Kettle died after three weeks. No paper receipt anywhere, but the shop accepted the confirmation email from my inbox. Note to self: photograph receipts the day I buy things.",
+  "heldOut": true
+ },
+ {
+  "id": 1002,
+  "kind": "everyday",
+  "en_short": "cold flat",
+  "zh_short": "房间太冷",
+  "en_sentence": "Why is the spare bedroom always freezing in winter?",
+  "zh_passage": "小卧室一到冬天就冷得不行，墙角还有点潮。房东说暖气片就那么大，没办法。我买了条厚窗帘挂上，好像好一点点，再观察。",
+  "en_passage": "Back bedroom is freezing again. Damp patch in the corner by the window. Landlord shrugs about the radiator size. Hung a heavy curtain, maybe slightly warmer, will see by January.",
+  "heldOut": true
+ },
+ {
+  "id": 1003,
+  "kind": "everyday",
+  "en_short": "bus pass",
+  "zh_short": "公交卡",
+  "en_sentence": "Where do I renew my monthly bus pass?",
+  "zh_passage": "月票月底到期，窗口只收现金，还要带照片。周四下班前去，不然下周又得请假。记得带零钱！",
+  "en_passage": "Monthly pass runs out on the 30th. The office counter is cash only and wants a passport photo. Go Thursday after work, otherwise I lose another lunch break next week.",
+  "heldOut": true
+ },
+ {
+  "id": 1004,
+  "kind": "everyday",
+  "en_short": "neighbour noise",
+  "zh_short": "邻居吵",
+  "en_sentence": "How should I handle the upstairs neighbour stomping at night?",
+  "zh_passage": "楼上半夜老有拖椅子的声音，睡不着。先写了张客气的纸条塞门缝，没回音。再忍一周，不行就找物业。",
+  "en_passage": "Upstairs drags furniture around past midnight. Slid a polite note under the door, no reply yet. Give it one more week, then ring the building manager rather than knocking.",
+  "heldOut": true
+ },
+ {
+  "id": 1005,
+  "kind": "everyday",
+  "en_short": "birthday gift",
+  "zh_short": "生日礼物",
+  "en_sentence": "What gift idea did I have for mum's birthday?",
+  "zh_passage": "妈妈生日想送点不一样的。她总说老花镜到处乱放，不如买个带链子的，再配一条她喜欢的蓝围巾。别忘了提前一周下单。",
+  "en_passage": "Mum's birthday soon. She's forever losing her reading glasses, so a beaded chain for them plus that blue scarf she stroked in the shop. Order a week ahead so it arrives.",
+  "heldOut": true
+ },
+ {
+  "id": 1006,
+  "kind": "everyday",
+  "en_short": "bike puncture",
+  "zh_short": "自行车爆胎",
+  "en_sentence": "How did I fix the flat tyre last weekend?",
+  "zh_passage": "周末车胎又扁了，自己拆下来补，找了半天洞，泡在水盆里才看到冒泡。补胎片贴上去等五分钟，总算搞定。",
+  "en_passage": "Flat again. Dunked the inner tube in the washing-up bowl until bubbles gave away the hole. Patch, wait five minutes, pump up. Took an hour but cost nothing.",
+  "heldOut": true
+ },
+ {
+  "id": 1007,
+  "kind": "everyday",
+  "en_short": "sourdough",
+  "zh_short": "酸面包",
+  "en_sentence": "What went wrong with my last loaf?",
+  "zh_passage": "今天的面包塌了，里面又湿又密。大概是发酵过头，厨房太热。下次放冰箱慢发一夜试试，烤的时候蒸汽多一点。",
+  "en_passage": "Loaf came out flat and gummy inside. Probably proofed too long, kitchen was warm. Next try: overnight in the fridge and more steam in the oven at the start.",
+  "heldOut": true
+ },
+ {
+  "id": 1008,
+  "kind": "everyday",
+  "en_short": "library fine",
+  "zh_short": "图书馆罚款",
+  "en_sentence": "Did I ever pay the overdue library fine?",
+  "zh_passage": "图书馆来邮件说有本书逾期欠了三块二。其实我早还了，可能是机器没扫上。下周顺便去问问柜台，别让它挂着。",
+  "en_passage": "Library emailed about an overdue book, 3.20 owed. I'm fairly sure I returned it; the scanner probably missed it. Ask at the desk next time I pass instead of paying.",
+  "heldOut": true
+ },
+ {
+  "id": 1009,
+  "kind": "everyday",
+  "en_short": "parking ticket",
+  "zh_short": "违停罚单",
+  "en_sentence": "What happened with the parking ticket outside the dentist?",
+  "zh_passage": "牙医门口被贴了罚单，其实我停的是限时位，只超了十分钟。写申诉信，附上预约短信截图，看能不能减免。",
+  "en_passage": "Got a ticket outside the dentist for ten minutes over. Writing an appeal with a screenshot of the appointment text, saying the drill ran late. No idea if it works.",
+  "heldOut": true
+ },
+ {
+  "id": 1010,
+  "kind": "everyday",
+  "en_short": "houseplant",
+  "zh_short": "绿萝发黄",
+  "en_sentence": "Why are my plant's leaves turning yellow?",
+  "zh_passage": "窗台那盆绿萝叶子开始发黄，可能是浇水太勤了。土一直是湿的。换个小一点的盆，两周只浇一次看看。",
+  "en_passage": "The trailing plant on the sill has yellow leaves. Soil never dries out, so I'm probably overwatering. Repot in something smaller with a drainage hole and water every two weeks.",
+  "heldOut": true
+ },
+ {
+  "id": 1011,
+  "kind": "everyday",
+  "en_short": "flight delay",
+  "zh_short": "航班延误",
+  "en_sentence": "What did the airline say about compensation for the late flight?",
+  "zh_passage": "航班晚了四个多小时，机场发了一张餐券，吃了个难吃的三明治。回家后发邮件要求赔偿，客服说要等十四天回复。",
+  "en_passage": "Flight arrived four and a half hours late. Got a meal voucher and a sad sandwich. Emailed for compensation afterwards; they promised an answer within fourteen days, so check around the 20th.",
+  "heldOut": true
+ },
+ {
+  "id": 1012,
+  "kind": "everyday",
+  "en_short": "moving boxes",
+  "zh_short": "搬家纸箱",
+  "en_sentence": "Where can I get free boxes for the move?",
+  "zh_passage": "下个月搬家，纸箱不想买。问了楼下超市，他们每天早上有拆下来的水果箱。书要用小箱子，不然太重搬不动。",
+  "en_passage": "Moving next month and don't want to buy boxes. The grocer downstairs gives away fruit crates in the mornings. Use small ones for books or I'll never lift them.",
+  "heldOut": true
+ },
+ {
+  "id": 1013,
+  "kind": "everyday",
+  "en_short": "flu jab",
+  "zh_short": "流感疫苗",
+  "en_sentence": "When is my flu vaccine appointment?",
+  "zh_passage": "药房说周三下午可以打流感针，不用预约。带上医保卡。打完手臂有点酸，别安排搬重东西。",
+  "en_passage": "Pharmacy takes walk-ins for the flu shot on Wednesday afternoon. Bring the insurance card. Arm was sore the whole next day, so no heavy lifting plans.",
+  "heldOut": true
+ },
+ {
+  "id": 1014,
+  "kind": "everyday",
+  "en_short": "phone screen",
+  "zh_short": "手机碎屏",
+  "en_sentence": "Is it worth repairing my cracked phone screen?",
+  "zh_passage": "手机屏幕摔裂了。官方修要六百多，路边店只要两百，但怕换了非原装的屏幕不灵。再比较一下，也可以忍到换新机。",
+  "en_passage": "Dropped the phone and the glass cracked. Official repair is nearly the price of a cheap new one; the market stall wants a third of that but might use a dodgy panel. Compare more.",
+  "heldOut": true
+ },
+ {
+  "id": 1015,
+  "kind": "everyday",
+  "en_short": "dinner party",
+  "zh_short": "请客吃饭",
+  "en_sentence": "What did I plan to cook for the dinner guests?",
+  "zh_passage": "周六请朋友来吃饭，其中一个不吃肉。打算做蘑菇烩饭配沙拉，甜点买现成的。提前一天把菜洗好切好，免得手忙脚乱。",
+  "en_passage": "Dinner Saturday, one guest vegetarian. Mushroom risotto and a green salad, shop-bought tart for dessert. Prep veg the day before so I'm not chopping while people arrive.",
+  "heldOut": true
+ },
+ {
+  "id": 1016,
+  "kind": "specific",
+  "en_short": "subrogation",
+  "zh_short": "代位追偿",
+  "en_sentence": "How does the insurer recover money from the other driver's company?",
+  "zh_passage": "保险公司赔了我修车钱之后，会去向肇事方的保险追回，听说叫代位追偿。理赔员说我的免赔额也能一起要回来，要等对方认责。",
+  "en_passage": "After the insurer paid my repair bill they chase the other driver's company for it. The adjuster says my excess can be reclaimed in the same go, but only once fault is accepted.",
+  "heldOut": true
+ },
+ {
+  "id": 1017,
+  "kind": "specific",
+  "en_short": "propolis",
+  "zh_short": "蜂胶",
+  "en_sentence": "How do bees use the sticky resin in the hive?",
+  "zh_passage": "今天开箱，发现蜂箱缝隙都被一种黏黏的深棕色东西封住了，手上沾了洗不掉。师傅说是蜜蜂自己采树脂做的，拿来补洞和杀菌。",
+  "en_passage": "Opened the hive and every gap was glued with dark sticky stuff that stuck to my gloves for days. The old beekeeper said they gather it from tree buds to seal cracks and keep the colony clean.",
+  "heldOut": true
+ },
+ {
+  "id": 1018,
+  "kind": "specific",
+  "en_short": "permanent establishment",
+  "zh_short": "常设机构",
+  "en_sentence": "When does a foreign company owe tax under the treaty?",
+  "zh_passage": "跟会计聊了半天，如果我们在德国有个长期的办公室，可能就算在那边有了固定场所，要在当地交税。条约里有时间门槛，要查一下几个月。",
+  "en_passage": "Spoke with the accountant: if our contractor sits in a Berlin office long enough, the firm may be taxed there. The treaty has a time threshold. Need to find how many months exactly.",
+  "heldOut": true
+ },
+ {
+  "id": 1019,
+  "kind": "specific",
+  "en_short": "retainer",
+  "zh_short": "保持器",
+  "en_sentence": "How long must I wear the night brace after the braces come off?",
+  "zh_passage": "拆了牙套，医生给了一副透明的夜间戴的。头半年每晚都要戴，之后可以隔天。如果不戴，牙齿会慢慢跑回去。",
+  "en_passage": "Braces off at last. Orthodontist gave me a clear plastic night piece. Every night for six months, then alternate nights. Skip it and the teeth drift back, apparently within weeks.",
+  "heldOut": true
+ },
+ {
+  "id": 1020,
+  "kind": "specific",
+  "en_short": "register allocation",
+  "zh_short": "寄存器分配",
+  "en_sentence": "How does the compiler decide which variables stay in CPU registers?",
+  "zh_passage": "编译原理课看到图着色那一节。把变量冲突画成图，相邻的不能用同一个寄存器，颜色数就是寄存器数，不够就溢出到内存。",
+  "en_passage": "Compilers lecture: build a graph where variables live at the same time are joined, then colour it with as many colours as the machine has slots. When colours run out, something spills to the stack.",
+  "heldOut": true
+ },
+ {
+  "id": 1021,
+  "kind": "specific",
+  "en_short": "spinnaker",
+  "zh_short": "球帆",
+  "en_sentence": "How do we hoist the big colourful sail when running downwind?",
+  "zh_passage": "周末出海，顺风的时候升了那面彩色的大帆，真漂亮。但风一大就很难控，差点横过来。教练说要提前把绳子理顺。",
+  "en_passage": "Sailed Saturday; on the downwind leg we flew the big balloon-shaped sail. Gorgeous but twitchy once the gusts came. Skipper said sort out the lines before hoisting, not during.",
+  "heldOut": true
+ },
+ {
+  "id": 1022,
+  "kind": "specific",
+  "en_short": "withering",
+  "zh_short": "萎凋",
+  "en_sentence": "What is the first step in making black tea at the factory?",
+  "zh_passage": "去茶厂参观，鲜叶先摊在架子上放一晚，让它失水变软，才能揉捻。这步没做好，后面发酵会不均匀。闻起来像青草加一点水果。",
+  "en_passage": "Visited a tea estate. Fresh leaves lie spread on racks overnight to go limp before rolling. Skip that and the later oxidation is patchy. The room smelled of cut grass and something fruity.",
+  "heldOut": true
+ },
+ {
+  "id": 1023,
+  "kind": "specific",
+  "en_short": "viva voce",
+  "zh_short": "论文答辩",
+  "en_sentence": "What happens at the final oral examination of the doctorate?",
+  "zh_passage": "导师说答辩一般两个小时，外审专家会挑最薄弱的章节问。要准备一个十分钟的概述，别照着稿子念。穿正式一点。",
+  "en_passage": "Supervisor warned the oral exam lasts around two hours and the external examiner will poke at the weakest chapter. Prepare a ten minute overview, don't read from notes. Wear a jacket.",
+  "heldOut": true
+ },
+ {
+  "id": 1024,
+  "kind": "specific",
+  "en_short": "cable stitch",
+  "zh_short": "绞花",
+  "en_sentence": "How do I knit those twisted rope patterns on a jumper?",
+  "zh_passage": "织毛衣的麻花花样，要用一根小的辅助针，把几针先挪到前面或后面，再织后面的针。第一次织歪了，拆掉重来。",
+  "en_passage": "Learning the twisted rope pattern for the jumper. Slip a few stitches onto a little spare needle, hold it at the front, knit the next ones, then knit those. First attempt came out lopsided, ripped it out.",
+  "heldOut": true
+ },
+ {
+  "id": 1025,
+  "kind": "specific",
+  "en_short": "embalming",
+  "zh_short": "遗体防腐",
+  "en_sentence": "What are the customs for preparing the body before the funeral?",
+  "zh_passage": "看了一篇关于殡仪习俗的文章，有些地方会给逝者净身、穿寿衣，请专业人员处理遗体保持体面。祖母那边的老家则要请族里长辈守夜。",
+  "en_passage": "Read about funeral preparation: some places wash and dress the body at home, others hand it to professionals who preserve it for the viewing. My gran's village still sits up all night with the dead.",
+  "heldOut": true
+ },
+ {
+  "id": 1026,
+  "kind": "specific",
+  "en_short": "pantograph",
+  "zh_short": "受电弓",
+  "en_sentence": "What part of the tram touches the overhead wire?",
+  "zh_passage": "参观电车车库，工程师指给我看车顶上那个菱形的架子，碳条会磨损，大概每两周要检查换一次。冬天结冰的时候最麻烦。",
+  "en_passage": "Depot tour. The engineer showed the hinged frame on the roof that touches the overhead wire. Its carbon strip wears down and gets checked every fortnight. Ice in winter is the worst.",
+  "heldOut": true
+ },
+ {
+  "id": 1027,
+  "kind": "specific",
+  "en_short": "Kubernetes",
+  "zh_short": "容器编排",
+  "en_sentence": "How do I roll back a bad deployment on the cluster?",
+  "zh_passage": "昨晚发布出了问题，pod 一直重启。用 rollout undo 退回上个版本，五分钟恢复。以后先在小流量环境上线观察。",
+  "en_passage": "Last night's release crashlooped. Ran the rollout undo command and the previous version came back within five minutes. Next time send a trickle of traffic first and watch it.",
+  "heldOut": true
+ },
+ {
+  "id": 1028,
+  "kind": "specific",
+  "en_short": "mortgage offset",
+  "zh_short": "抵销账户",
+  "en_sentence": "How does keeping savings against my home loan cut the interest?",
+  "zh_passage": "银行说可以把存款放在一个关联账户里，利息只按贷款减去存款的差额算。存的钱随时能取，比定期划算。要问有没有年费。",
+  "en_passage": "Bank explained you can park savings in a linked account and only pay interest on the loan minus the balance. Money stays available. Ask about the yearly fee before switching.",
+  "heldOut": true
+ },
+ {
+  "id": 1029,
+  "kind": "specific",
+  "en_short": "mycorrhiza",
+  "zh_short": "菌根",
+  "en_sentence": "Why do trees share nutrients through fungus underground?",
+  "zh_passage": "读到林子里树木靠根上的真菌互相交换养分，老树会给幼苗送糖。有点浪漫，不过科学家也有争议，说证据还不够。",
+  "en_passage": "Read that forest trees trade sugar and minerals through fungal threads around their roots, old trees even feeding seedlings. Lovely idea, though some researchers say the evidence is thinner than the headlines.",
+  "heldOut": true
+ },
+ {
+  "id": 1030,
+  "kind": "specific",
+  "en_short": "cantilever",
+  "zh_short": "悬臂梁",
+  "en_sentence": "Why does the balcony beam need to be so thick?",
+  "zh_passage": "阳台只靠一头固定在墙里，伸出去两米多，所以根部受的力最大，梁要做得厚。结构工程师说钢筋要放在上面而不是下面。",
+  "en_passage": "The balcony is fixed only at the wall and sticks out two metres, so the root takes the biggest bending load. The structural engineer said the steel goes in the top face, not the bottom.",
+  "heldOut": true
+ },
+ {
+  "id": 1031,
+  "kind": "specific",
+  "en_short": "Gregorian chant",
+  "zh_short": "格里高利圣咏",
+  "en_sentence": "What was that unaccompanied monks' singing concert?",
+  "zh_passage": "昨晚去听了一场修士的无伴奏合唱，几十个人用拉丁文吟唱，音调很平缓，没有节拍。坐在石头教堂里，回声特别长，听着听着就静下来了。",
+  "en_passage": "Went to a concert of monks singing in Latin with no instruments, one long flowing line and no strict beat. In that stone church the echo hung for seconds. I felt weirdly calm afterwards.",
+  "heldOut": true
+ },
+ {
+  "id": 1032,
+  "kind": "specific",
+  "en_short": "stopover visa",
+  "zh_short": "过境签证",
+  "en_sentence": "Do I need a visa just to change planes in Doha?",
+  "zh_passage": "去非洲要在多哈转机十个小时，想出机场逛逛。查了一下，护照可以落地办短期的，但要预订酒店证明。别忘了。",
+  "en_passage": "Ten hour layover in Doha on the way to Nairobi. Want to leave the airport. Looks like a short visa on arrival is possible but they ask for a hotel booking. Sort before flying.",
+  "heldOut": true
+ },
+ {
+  "id": 1033,
+  "kind": "specific",
+  "en_short": "callus",
+  "zh_short": "胼胝",
+  "en_sentence": "Why do my fingertips harden after guitar practice?",
+  "zh_passage": "练吉他两个星期，左手指尖结了一层硬皮，一开始特别疼，现在按弦轻松多了。老师说别去撕，让它自然长厚。",
+  "en_passage": "Two weeks of guitar and my left fingertips have grown a hard shell. Hurt like mad at first, now pressing strings is easier. Teacher says don't peel it, let it thicken.",
+  "heldOut": true
+ },
+ {
+  "id": 1034,
+  "kind": "specific",
+  "en_short": "sundial",
+  "zh_short": "日晷",
+  "en_sentence": "How can a shadow tell the time in the garden?",
+  "zh_passage": "公园里有个石头做的计时装置，中间一根斜杆，影子落在刻度上就知道几点。夏令时的话还要加一小时。孩子看了很入迷。",
+  "en_passage": "The park has a stone dial with a slanted rod; the shadow falls on the numerals. In summer you add an hour for the clock change. The kids stood there ages trying to catch it moving.",
+  "heldOut": true
+ },
+ {
+  "id": 1035,
+  "kind": "specific",
+  "en_short": "hash collision",
+  "zh_short": "哈希冲突",
+  "en_sentence": "What happens when two keys land in the same slot?",
+  "zh_passage": "哈希表里两个键算出同样的位置，就是冲突。可以用链表挂在后面，也可以往下一个空格找。负载因子超过七成就该扩容。",
+  "en_passage": "In a hash table two keys can map to the same bucket. Either chain them in a list or probe the next empty slot. Once it's about seventy percent full, resize.",
+  "heldOut": true
+ },
+ {
+  "id": 1036,
+  "kind": "specific",
+  "en_short": "lactation consultant",
+  "zh_short": "哺乳顾问",
+  "en_sentence": "Who helped me when the baby wouldn't latch?",
+  "zh_passage": "宝宝一直吸不住，我急得哭了。医院介绍了一位哺乳顾问上门，调整了抱姿，当天就好多了。她的电话我存在冰箱贴后面。",
+  "en_passage": "Baby wouldn't latch and I was in tears. The hospital sent a specialist round who just changed how I held him, and it worked that afternoon. Her number is behind the fridge magnet.",
+  "heldOut": true
+ },
+ {
+  "id": 1037,
+  "kind": "specific",
+  "en_short": "fermata",
+  "zh_short": "延长记号",
+  "en_sentence": "What is that pause symbol over a note in the score?",
+  "zh_passage": "排练时指挥特别强调，那个小半圆加一个点的记号，意思是停留，时间由他决定。我们总是提前放掉，被说了三次。",
+  "en_passage": "At rehearsal the conductor kept stressing the little arc with a dot above the note: hold it as long as he likes. We kept letting go early and got told off three times.",
+  "heldOut": true
+ },
+ {
+  "id": 1038,
+  "kind": "specific",
+  "en_short": "chimney sweep",
+  "zh_short": "清烟囱",
+  "en_sentence": "When should the wood stove flue be cleaned?",
+  "zh_passage": "壁炉用了一整个冬天，烟道里积了黑色的焦油。师傅来了说每年秋天清一次，不然有起火的危险。收费八十，下次提前预约。",
+  "en_passage": "After a winter of burning, the flue is lined with black tar. The sweep says do it every autumn or risk a chimney fire. Cost eighty. Book earlier next year, he was full.",
+  "heldOut": true
+ },
+ {
+  "id": 1039,
+  "kind": "specific",
+  "en_short": "harbour pilot",
+  "zh_short": "引航员",
+  "en_sentence": "Who steers the big ships into the port?",
+  "zh_passage": "在码头看到一艘货轮进港，旁边小艇送了一个人爬绳梯上去。原来是当地的领航员，比船长更熟悉水道和潮汐。",
+  "en_passage": "Watching a freighter come in, a small boat dropped a man who climbed a rope ladder up its side. A local pilot, who knows the channel and tides better than the captain.",
+  "heldOut": true
+ },
+ {
+  "id": 1040,
+  "kind": "specific",
+  "en_short": "loss aversion",
+  "zh_short": "损失厌恶",
+  "en_sentence": "Why does losing money hurt more than gaining it feels good?",
+  "zh_passage": "看到一个说法，亏一百块的难受大概是赚一百块高兴的两倍。所以我总舍不得卖掉跌了的股票。要克服这个很难。",
+  "en_passage": "Read that losing a hundred stings about twice as much as winning a hundred pleases. That explains why I can't sell the shares that fell. Knowing it doesn't make it easier.",
+  "heldOut": true
+ },
+ {
+  "id": 1041,
+  "kind": "abstract",
+  "en_short": "starting over",
+  "zh_short": "重新开始",
+  "en_sentence": "Notes about feeling ready for a fresh start",
+  "zh_passage": "最近总觉得自己停在原地，像是需要把一切推倒重来。又怕那样太冲动。也许不是换环境，而是换个看事情的角度吧。",
+  "en_passage": "I keep feeling stuck, like I want to knock everything down and begin again. But maybe that's rash. Perhaps what needs changing isn't the setting, it's how I look at it.",
+  "heldOut": true
+ },
+ {
+  "id": 1042,
+  "kind": "abstract",
+  "en_short": "enough",
+  "zh_short": "够了",
+  "en_sentence": "Thoughts on knowing when I have enough",
+  "zh_passage": "朋友说他终于觉得够用了，不再追着赚更多。我听了有点羡慕，也有点不安。到底怎样才算够，我自己也说不上来。",
+  "en_passage": "A friend said he finally feels he has enough and stopped chasing more. I envied him and felt uneasy at once. I honestly can't say where my own line would be.",
+  "heldOut": true
+ },
+ {
+  "id": 1043,
+  "kind": "abstract",
+  "en_short": "homesick",
+  "zh_short": "想家",
+  "en_sentence": "The feeling of missing a place that has changed",
+  "zh_passage": "回老家之后发现街道全变了，小时候的店都没了。明明人在这里，却还是想念。想念的也许不是地方，而是那时候的自己。",
+  "en_passage": "Went back to my hometown and the shops from childhood are gone. I'm here yet still missing it. Maybe what I miss isn't the place but who I was then.",
+  "heldOut": true
+ },
+ {
+  "id": 1044,
+  "kind": "abstract",
+  "en_short": "patience",
+  "zh_short": "耐心",
+  "en_sentence": "Learning to wait without being anxious",
+  "zh_passage": "今天又在催自己。事情本来就需要时间，我却像在跟时钟赛跑。试着深呼吸，告诉自己晚一点也没关系。",
+  "en_passage": "Rushing myself again today. Some things just take their time and I behave as if I'm racing a clock. Tried breathing slowly and telling myself later is fine.",
+  "heldOut": true
+ },
+ {
+  "id": 1045,
+  "kind": "abstract",
+  "en_short": "regret",
+  "zh_short": "后悔",
+  "en_sentence": "Wishing I had said something sooner",
+  "zh_passage": "一直想着那天没说出口的话。现在说也许已经晚了，但憋着更难受。写下来吧，至少让自己知道我是认真的。",
+  "en_passage": "Still replaying the thing I didn't say that day. It may be too late now, yet holding it in is worse. Writing it down so at least I know I meant it.",
+  "heldOut": true
+ },
+ {
+  "id": 1046,
+  "kind": "abstract",
+  "en_short": "small joys",
+  "zh_short": "小确幸",
+  "en_sentence": "Little things that made the day feel good",
+  "zh_passage": "今天没什么大事，但早上的咖啡很香，路上有人给我让座，晚饭还剩了半块蛋糕。这样的日子其实就不错。",
+  "en_passage": "Nothing big today, but the morning coffee smelled wonderful, someone offered me their seat, and half a cake was left after dinner. Days like this are quietly fine.",
+  "heldOut": true
+ },
+ {
+  "id": 1047,
+  "kind": "abstract",
+  "en_short": "letting go",
+  "zh_short": "放下",
+  "en_sentence": "Releasing a grudge I've carried too long",
+  "zh_passage": "那件事过去三年了，我还在生气。对方可能早忘了。继续背着只会累自己。决定今天开始不再翻旧账。",
+  "en_passage": "It's been three years and I'm still angry. They've probably forgotten. Carrying it only wears me out. Deciding today to stop reopening the old account.",
+  "heldOut": true
+ },
+ {
+  "id": 1048,
+  "kind": "abstract",
+  "en_short": "comparison",
+  "zh_short": "比较",
+  "en_sentence": "Envy when friends seem further ahead",
+  "zh_passage": "刷到老同学升职买房，心里不是滋味。知道每个人节奏不同，但还是忍不住比。关掉手机，去散个步。",
+  "en_passage": "Scrolled past old classmates' promotions and house photos and felt sour. I know everyone moves at their own pace but I compare anyway. Put the phone down and went for a walk.",
+  "heldOut": true
+ },
+ {
+  "id": 1049,
+  "kind": "abstract",
+  "en_short": "quiet",
+  "zh_short": "安静",
+  "en_sentence": "Wanting more silence in my days",
+  "zh_passage": "最近越来越受不了噪音，连背景音乐都嫌吵。大概是脑子太满了，想要一段什么都没有的时间。",
+  "en_passage": "Lately I can't stand noise, even background music. My head is probably too full and I crave a stretch of time with nothing in it at all.",
+  "heldOut": true
+ },
+ {
+  "id": 1050,
+  "kind": "abstract",
+  "en_short": "gratitude",
+  "zh_short": "感恩",
+  "en_sentence": "Counting what went right this week",
+  "zh_passage": "这周虽然累，但回头看，有同事帮我顶了班，邻居送了菜。写下来才发现身边有这么多善意。",
+  "en_passage": "The week was tiring, but looking back a colleague covered my shift and a neighbour left vegetables. Writing it down shows how much kindness is around me.",
+  "heldOut": true
+ },
+ {
+  "id": 1051,
+  "kind": "mixed",
+  "en_short": "memory leak",
+  "zh_short": "内存泄漏",
+  "en_sentence": "How did I track down the growing memory in the service?",
+  "zh_passage": "线上服务内存一直涨，用 heap profiler 抓了快照，发现一个 event listener 没有 unsubscribe，对象永远不会被 GC。加上清理逻辑就稳了。",
+  "en_passage": "Service memory crept up all day. Took heap snapshots and found a listener never removed, so objects stayed referenced. Added cleanup on shutdown and the graph went flat.",
+  "heldOut": true
+ },
+ {
+  "id": 1052,
+  "kind": "mixed",
+  "en_short": "flaky test",
+  "zh_short": "不稳定测试",
+  "en_sentence": "Why does the CI test pass sometimes and fail other times?",
+  "zh_passage": "CI 里有个 test 时好时坏，查了两小时，原来是依赖系统时间，并且 race condition 跟 async 的顺序有关。加了 fake timer 就稳定了。",
+  "en_passage": "A CI test passed and failed at random. Two hours later: it relied on the wall clock and the order of async callbacks. A fake timer made it deterministic.",
+  "heldOut": true
+ },
+ {
+  "id": 1053,
+  "kind": "mixed",
+  "en_short": "database index",
+  "zh_short": "数据库索引",
+  "en_sentence": "What made the slow query fast?",
+  "zh_passage": "那条 SQL 跑了八秒，explain 一看是 full table scan。给 user_id 和 created_at 建了 composite index，降到 30ms。注意别建太多，写入会变慢。",
+  "en_passage": "The report query took eight seconds because it scanned the whole table. A compound index on user and date brought it to thirty milliseconds. Too many indexes slow down writes though.",
+  "heldOut": true
+ },
+ {
+  "id": 1054,
+  "kind": "mixed",
+  "en_short": "merge conflict",
+  "zh_short": "合并冲突",
+  "en_sentence": "How did I resolve the messy branch merge?",
+  "zh_passage": "今天 rebase 到 main 的时候冲突一大堆，其实是两个人都改了同一个 config 文件。最后用 git mergetool 一个个对，commit message 也写清楚。",
+  "en_passage": "Rebasing onto main produced piles of conflicts because two of us edited the same settings file. Went through them one by one in the merge tool and wrote a clear commit message.",
+  "heldOut": true
+ },
+ {
+  "id": 1055,
+  "kind": "mixed",
+  "en_short": "api rate limit",
+  "zh_short": "接口限流",
+  "en_sentence": "Why did the third-party API start returning errors?",
+  "zh_passage": "调用第三方 API 一直报 429，原来是 rate limit，每分钟只让 60 次。加了 exponential backoff，还有一个本地 cache，错误就没了。",
+  "en_passage": "The vendor service kept answering too many requests. They allow sixty a minute. Added exponential backoff and a small local cache and the errors disappeared.",
+  "heldOut": true
+ },
+ {
+  "id": 1056,
+  "kind": "mixed",
+  "en_short": "docker image",
+  "zh_short": "镜像体积",
+  "en_sentence": "How did I shrink the container build?",
+  "zh_passage": "Docker image 有 1.8GB，太大。改成 multi-stage build，最后只拷贝 binary，基础镜像换成 alpine，缩到 90MB，部署快了很多。",
+  "en_passage": "The container image was nearly two gigabytes. Switched to a build in stages, copied only the final executable into a tiny base, and it dropped to ninety megabytes. Deploys feel instant.",
+  "heldOut": true
+ },
+ {
+  "id": 1057,
+  "kind": "mixed",
+  "en_short": "code review",
+  "zh_short": "代码评审",
+  "en_sentence": "What feedback did I get on my pull request?",
+  "zh_passage": "同事 review 我的 PR，说函数太长，命名也不清楚。我把 handler 拆成三个小函数，补了单元测试。下次提交前先自己读一遍 diff。",
+  "en_passage": "A teammate said my change had one huge function and vague names. Split it into three small ones and added tests. From now on I read my own diff before asking anyone.",
+  "heldOut": true
+ },
+ {
+  "id": 1058,
+  "kind": "mixed",
+  "en_short": "latency spike",
+  "zh_short": "延迟飙升",
+  "en_sentence": "What caused the sudden slowdown on Tuesday?",
+  "zh_passage": "周二下午接口 latency 突然飙到两秒，查监控发现是 GC pause 加上数据库连接池 exhausted。把 pool size 调大一倍，延迟恢复。",
+  "en_passage": "Tuesday afternoon response times jumped to two seconds. Monitoring showed long pauses plus the database connections all in use. Doubling the pool size brought things back to normal.",
+  "heldOut": true
+ },
+ {
+  "id": 1059,
+  "kind": "mixed",
+  "en_short": "regex",
+  "zh_short": "正则表达式",
+  "en_sentence": "How did I match the dates in those messy logs?",
+  "zh_passage": "日志里的日期格式乱七八糟，写了个 regex 去 match，用 named group 取出年月日。第一版贪婪匹配把整行都吃掉了，改成 lazy 才对。",
+  "en_passage": "Log dates came in every format. Wrote a pattern with named groups to pull out year, month and day. The first version was greedy and swallowed whole lines; making it lazy fixed it.",
+  "heldOut": true
+ },
+ {
+  "id": 1060,
+  "kind": "mixed",
+  "en_short": "type error",
+  "zh_short": "类型报错",
+  "en_sentence": "How did I fix the compiler complaint about undefined?",
+  "zh_passage": "TypeScript 一直报 possibly undefined，其实是 API 返回可能为空。加了 optional chaining 和一个 type guard，不要直接用 as 强转。",
+  "en_passage": "The compiler kept warning a value could be missing, which was true since the server sometimes returns nothing. Added a guard to check first rather than forcing the type with a cast.",
+  "heldOut": true
+ }
+]

@@ -1,0 +1,6 @@
+interface ThumbnailStore
+{
+    public function load(string $key): ?string;
+    public function save(string $key, string $bytes): void;
+    public function remove(string $key): bool;
+}

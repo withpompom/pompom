@@ -1,0 +1,9 @@
+map $http_accept $preview_format {
+    default                  html;
+    "~*application/pdf"      pdf;
+}
+location /previews/ {
+    expires 10m;
+    add_header X-Preview-Format $preview_format;
+    try_files $uri =404;
+}

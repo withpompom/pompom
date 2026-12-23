@@ -1,0 +1,3 @@
+2026-04-18 12:24:10 [INFO] mail spool accepted message=msg-117 recipients=1
+2026-04-18 12:24:11 [WARN] mail delivery deferred message=msg-117 reason=temporary-upstream-failure
+2026-04-18 12:29:11 [INFO] mail delivery completed message=msg-117 attempts=2

@@ -1,0 +1,44 @@
+<h1 id="h-tables-and-code">Tables and code</h1>
+<h2 id="h-a-table-with-alignment">A table with alignment</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Model</th><th align="right">Parameters</th><th align="center">Year</th></tr></thead><tbody><tr><td align="left">Small</td><td align="right">12M</td><td align="center">2024</td></tr><tr><td align="left">Medium</td><td align="right">350M</td><td align="center">2025</td></tr><tr><td align="left">Large</td><td align="right">7B</td><td align="center">2026</td></tr></tbody></table>
+<h2 id="h-code">Code</h2>
+<pre><code class="hljs language-ts"><span class="hljs-comment">// A wikilink inside code is not a link: [[World models]]</span>
+<span class="hljs-keyword">const</span> greeting = <span class="hljs-string">"#not-a-tag"</span>;
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">rollout</span>(<span class="hljs-params"><span class="hljs-attr">steps</span>: <span class="hljs-built_in">number</span></span>): <span class="hljs-built_in">number</span>[] {
+  <span class="hljs-keyword">return</span> <span class="hljs-title class_">Array</span>.<span class="hljs-title function_">from</span>({ <span class="hljs-attr">length</span>: steps }, <span class="hljs-function">(<span class="hljs-params">_, i</span>) =></span> i * <span class="hljs-number">0.1</span>);
+}
+</code></pre>
+<pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">discount</span>(<span class="hljs-params">rewards, gamma=<span class="hljs-number">0.99</span></span>):
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">sum</span>(r * gamma**t <span class="hljs-keyword">for</span> t, r <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(rewards))
+</code></pre>
+<p>Inline code is not a link either: <code>[[Attention]]</code>, and not a tag: <code>#research</code>.</p>
+<h2 id="h-a-task-list">A task list</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Write the sample vault</li>
+<li class="task-list-item"><input type="checkbox" disabled> Check every note renders</li>
+</ul>

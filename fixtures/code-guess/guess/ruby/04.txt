@@ -1,0 +1,8 @@
+def with_lock(path)
+  File.open(path, 'w') do |file|
+    file.flock(File::LOCK_EX)
+    yield
+  ensure
+    file.flock(File::LOCK_UN)
+  end
+end

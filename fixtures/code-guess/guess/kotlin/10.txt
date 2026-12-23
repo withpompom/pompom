@@ -1,0 +1,4 @@
+fun <T : Comparable<T>> Iterable<T>.middleOrNull(): T? {
+    val sorted = sorted()
+    return sorted.getOrNull(sorted.size / 2)
+}

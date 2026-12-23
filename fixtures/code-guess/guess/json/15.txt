@@ -1,0 +1,6 @@
+{
+  "channel": "stable",
+  "release": "0.8.4",
+  "platforms": ["darwin-arm64", "linux-x64"],
+  "signatureRequired": true
+}

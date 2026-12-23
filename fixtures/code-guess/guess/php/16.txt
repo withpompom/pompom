@@ -1,0 +1,8 @@
+$lock = fopen($lockPath, 'c');
+if (!flock($lock, LOCK_EX | LOCK_NB)) return;
+try {
+    $queue->drain(limit: 25);
+} finally {
+    flock($lock, LOCK_UN);
+    fclose($lock);
+}

@@ -1,0 +1,8 @@
+program station_summary
+  implicit none
+  integer :: i
+  real :: voltage(4) = [1.82, 1.91, 1.78, 1.86]
+  do i = 1, size(voltage)
+    write(*, '(A,I2,A,F6.3)') 'probe ', i, ': ', voltage(i)
+  end do
+end program station_summary

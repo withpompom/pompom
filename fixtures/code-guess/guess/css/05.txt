@@ -1,0 +1,6 @@
+:root {
+  --paper: #f6f3eb;
+  --ink: #242b32;
+  --link: #245a86;
+  color-scheme: light;
+}

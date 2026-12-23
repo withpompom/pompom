@@ -1,0 +1,7 @@
+{
+  "manifestVersion": 3,
+  "assets": {
+    "map": {"file": "map-a31f.svg", "bytes": 8314},
+    "texture": {"file": "paper-47c2.webp", "bytes": 15902}
+  }
+}

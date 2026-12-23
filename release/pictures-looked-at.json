@@ -1,0 +1,1457 @@
+{
+  "ab87f0a3e001033a92ee35297b374a2d669944f74738cb325da5bff3917bf6fd": {
+    "where": "share/apps/web/dist/apple-touch-icon.png (the mascot on a tile)",
+    "by": "Claude (Opus), for the friends bundle; nothing personal",
+    "on": "2026-12-13"
+  },
+  "56f5ad2cf34b363f25fe0696d01744d7ead74fd885e4e70ea99eb73aff298d24": {
+    "where": "share/apps/web/dist/icon-512.png (the mascot on a tile)",
+    "by": "Claude (Opus), for the friends bundle; nothing personal",
+    "on": "2026-12-13"
+  },
+  "52739c18b11f273a0c0b6409cfd965848cd9572b1b444cb3543d4db2fbb9b62e": {
+    "where": "a data: picture in the web app's code (a grey arrow line)",
+    "by": "Claude (Opus), for the friends bundle; nothing personal",
+    "on": "2026-10-18"
+  },
+  "6b28d90ff568928742bb0ee3dfc68cf9a9e6f82811b6e86aaa64500c337cefa5": {
+    "where": "share/apps/web/dist/icon-maskable-512.png (the mascot on a full tile)",
+    "by": "Claude (Opus), for the friends bundle; nothing personal",
+    "on": "2026-12-13"
+  },
+  "b7f5c84e2f1818f97a405b3b5db0492e7d32395dac876787f9443ded958ef811": {
+    "where": "share/apps/web/dist/favicon.png (the mascot)",
+    "by": "Claude (Opus), for the friends bundle; nothing personal",
+    "on": "2026-10-18"
+  },
+  "8c3734023f2f3d78ee960e39fabed90387ea29c2eb3a57023fedfe639b56ea46": {
+    "where": "share/apps/web/dist/icon-192.png (the mascot on a tile)",
+    "by": "Claude (Opus), for the friends bundle; nothing personal",
+    "on": "2026-12-13"
+  },
+  "d2c73dacf863df213ab8c128103a206c77c4d88cc4d30cd8b5cb3a9a52c921ef": {
+    "where": "share/apps/web/dist/favicon.svg (the mascot, drawn)",
+    "by": "Claude (Opus), for the friends bundle; nothing personal",
+    "on": "2026-10-18"
+  },
+  "ef4cb30fc62ed51390df120f1184c9f3bacbb398f6d9593505f8ed320048d451": {
+    "where": "share/design/mascot/pompom.png (the mascot)",
+    "by": "Claude (Opus), for the friends bundle; nothing personal",
+    "on": "2026-10-18"
+  },
+  "9b96f3dc8264f4dbc7596842e6cc9b745b2a3bf2556bcbd3145c409974864101": {
+    "where": "lib/node_modules/@img/sharp-libvips-darwin-arm64/lib/libvips-cpp.dylib: not a picture, the words data:image/png;base64, in librsvg's own code, followed by its messages",
+    "by": "Claude (Opus), for the friends bundle; nothing personal",
+    "on": "2026-10-26"
+  },
+  "40763e230063e0fbee5f4c8fd5bec248ae7b73a227756d4fd746bbecd7d06b25": {
+    "where": "share/design/mascot/linux/pompom-48.png (the mascot on a tile, Linux's icon, 48 pixels)",
+    "by": "Claude (Opus), for the Linux desktop entry; nothing personal",
+    "on": "2026-12-13"
+  },
+  "b9b44fea6234deae2b4f1858e4287f65baecac93dc70d2815ffbc9f285b00595": {
+    "where": "share/design/mascot/linux/pompom-128.png (the mascot on a tile, Linux's icon, 128 pixels)",
+    "by": "Claude (Opus), for the Linux desktop entry; nothing personal",
+    "on": "2026-12-13"
+  },
+  "b5a24a142fe5757b9798418e1d2939a30e0bf050104d55e189912de5c2f09ed6": {
+    "where": "share/design/mascot/linux/pompom-256.png (the mascot on a tile, Linux's icon, 256 pixels)",
+    "by": "Claude (Opus), for the Linux desktop entry; nothing personal",
+    "on": "2026-12-13"
+  },
+  "d557f9e8c5e972623abb5773b5d57341f0916b66b8b2eca385267ef3c4568b6c": {
+    "where": "share/design/mascot/linux/pompom.svg (the mascot on a tile, Linux's icon)",
+    "by": "Claude (Opus), for the Linux desktop entry; nothing personal",
+    "on": "2026-12-13"
+  },
+  "c594df66070d7c2fa18b2009eaeeb8cb8748565fb2204a9e08d988d87a54f388": {
+    "where": "share/design/mascot/windows/pompom.ico (the mascot on a tile, Windows' icon for Markdown files and the Start menu, 16 to 256 pixels)",
+    "by": "Claude (Opus), for the Windows file type; nothing personal",
+    "on": "2026-12-13"
+  },
+  "8c646647c6a132aa20d730b85434d8f5924d7667ffb55e945e420e194af7ee4e": {
+    "where": "lib/node_modules/pdfjs-dist/legacy/build/pdf.mjs at 789447 (pdf.js's annotation code building an SVG clip path in a template string; not a picture)",
+    "by": "Claude (Opus), for the PDF packaging (capture step 4); not a picture, nothing personal",
+    "on": "2026-11-05"
+  },
+  "b49c1bd63e2437a629f2750e2ff14b85c3eef07382e2f74e0a8ac5fa29d37adf": {
+    "where": "lib/node_modules/pdfjs-dist/legacy/build/pdf.mjs at 266898 (a one-unit red square SVG in pdf.js's code)",
+    "by": "Claude (Opus), for the PDF packaging (capture step 4); not a picture, nothing personal",
+    "on": "2026-11-05"
+  },
+  "ba6023ebb9c824922c1656c3abe411d232b6b369a496b543484f0438e65c6b2a": {
+    "where": "lib/node_modules/@napi-rs/canvas-<system>/skia.<system>.node (15 bytes of machine code that start like a PNG; no picture)",
+    "by": "Claude (Opus), for the PDF packaging (capture step 4); not a picture, nothing personal",
+    "on": "2026-11-05"
+  },
+  "db8d91677de7474f568d845a125de73ec96065ef5fa059cf6854c631361e5ccb": {
+    "where": "lib/node_modules/@napi-rs/canvas-<system>/skia.<system>.node (85 bytes of machine code that start like a JPEG; no picture)",
+    "by": "Claude (Opus), for the PDF packaging (capture step 4); not a picture, nothing personal",
+    "on": "2026-11-05"
+  },
+  "97d7f7984f7b130e5039ddcb9ff6b4337ec8eb9b1d0380dc5de6c543a3a574a3": {
+    "where": "lib/node_modules/@napi-rs/canvas-darwin-x64/skia.*.node (162 bytes of machine code that start like a JPEG, darwin-x64; no picture)",
+    "by": "Claude (Opus), for the PDF packaging (capture step 4), looked at as bytes; not a picture, nothing personal",
+    "on": "2026-11-06"
+  },
+  "6d1f26679b703452989cb6122949c9df625eaa49b49267bc31c0548cc0d201bb": {
+    "where": "lib/node_modules/@napi-rs/canvas-darwin-x64/skia.*.node (24 bytes of machine code that start like a PNG, darwin-x64; no picture)",
+    "by": "Claude (Opus), for the PDF packaging (capture step 4), looked at as bytes; not a picture, nothing personal",
+    "on": "2026-11-06"
+  },
+  "82e4b8abd44cb6e7ac428b24aa938d0ef996b991ff75795f233c7e73d7ba25d7": {
+    "where": "lib/node_modules/@napi-rs/canvas-linux-x64-gnu/skia.*.node (72 bytes of machine code that start like a JPEG or a PNG, linux-x64-gnu and linux-arm64-gnu; no picture)",
+    "by": "Claude (Opus), for the PDF packaging (capture step 4), looked at as bytes; not a picture, nothing personal",
+    "on": "2026-11-06"
+  },
+  "18ae6e4223ca0edebbbe6a9bd0168768c7b8b6adebaa79b88eecbd4392e9f41c": {
+    "where": "lib/node_modules/@napi-rs/canvas-linux-x64-gnu/skia.*.node (87 bytes of machine code that start like a JPEG, linux-x64-gnu; no picture)",
+    "by": "Claude (Opus), for the PDF packaging (capture step 4), looked at as bytes; not a picture, nothing personal",
+    "on": "2026-11-06"
+  },
+  "fef3255c1d2d3c4a30d526212979e8b277df00fade1671262665de4495a03c8b": {
+    "where": "lib/node_modules/@napi-rs/canvas-win32-x64-msvc/skia.*.node (18 bytes of machine code that start like a JPEG, win32-x64-msvc; no picture)",
+    "by": "Claude (Opus), for the PDF packaging (capture step 4), looked at as bytes; not a picture, nothing personal",
+    "on": "2026-11-06"
+  },
+  "eb7d3cc081fa951ff5fa625e147424c5b5bc029b10ea11e33be94deeaaf5812f": {
+    "where": "lib/node_modules/@napi-rs/canvas-win32-x64-msvc/skia.*.node (4 bytes of machine code that start like a PNG, win32-x64-msvc; no picture)",
+    "by": "Claude (Opus), for the PDF packaging (capture step 4), looked at as bytes; not a picture, nothing personal",
+    "on": "2026-11-06"
+  },
+  "e6cf651d1dcbca3706dab444d5b219b903a5aca2d6d759de6885f5f92074023b": {
+    "where": "apps/web/dist/assets/index-*.css (an inline 12 by 12 SVG: a white tick, stroke #ffffff, for a checked box in light mode)",
+    "by": "Claude (Opus), for the friends bundle; nothing personal",
+    "on": "2026-12-04"
+  },
+  "0b344285b6b3538171b630148fd9fc69d55385056a7a4bb1bea89cdffc77a8dd": {
+    "where": "apps/web/dist/assets/index-*.css (an inline 12 by 12 SVG: the same tick in dark ink, #181b21, for dark mode)",
+    "by": "Claude (Opus), for the friends bundle; nothing personal",
+    "on": "2026-12-04"
+  },
+  "021a8a1543fcbe2b47f7f35f05712ff9d5f01dcacd71b4d47e4d334939e4f666": {
+    "where": "design/avatars/avatars.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "fa18116de79e68b07d385b83688639a9519501287cf73abd7b2018daa8f8434a": {
+    "where": "design/avatars/folio-gilded.svg",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "af1c8c58ff3b9b5b87cf4246e933115bc63b443d9d0bc87fb1d1177c560cf077": {
+    "where": "design/avatars/folio-woodcut.svg",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "4bd63bc4969eb97779f584b9bffde63ac32e1a35f8a327c2ee9551ef169ce282": {
+    "where": "design/avatars/folio.svg",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "cbbc194245764583dfbc8e5915209a124a6b8c506e40ee6d2096c52c418040b4": {
+    "where": "design/avatars/gloss.svg",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "d47d4fb2e3aa4784eba3a3c78143810ae24de5c0f222eae5b11adf1bb1a1c674": {
+    "where": "design/avatars/guest.svg",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "afe1a64ad6cb49f2566c1e79625bd2e318c3b8806b381e9699fbdea32bdca699": {
+    "where": "design/avatars/leaf.svg",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "56bd817d859cdec89c406cb77b6cfd61688b38434443fa306dad82bee8c98510": {
+    "where": "design/mascot/moods.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "39e230fa2a918df5dc636ea6fc816cb7e42469ec70c380764b1cb69b244ef72d": {
+    "where": "design/mascot/moods/content.svg",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "99d3ce340967c1f6794d01349860dd1cab284891bbca81c1df0006087d6ebb09": {
+    "where": "design/mascot/moods/exploring.svg",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "0a2cf9559313ae60e811307a6b3e152fb2ddf1b89ebb8b8f96efa9e9d7ccaf81": {
+    "where": "design/mascot/moods/gentle.svg",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "48aac2eda6a6d05c25f640501263435254775978f664c4ae7648e6e89ff4084e": {
+    "where": "design/mascot/moods/happy.svg",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "4958f7a1f222e1c0686768eaec087618da48d99b66455540982497ea219fa99f": {
+    "where": "design/mascot/moods/searching.svg",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "d7be4f0695e807ae30571802b79b11540241938cc0ced41b4de6afd0e85ed8df": {
+    "where": "design/mascot/moods/sleepy.svg",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "1c1f7f67ededd1874eda1978e74e9152d59bdb05ab537ef756bf7cfbd89dcaa6": {
+    "where": "design/mascot/moods/surprised.svg",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "0a474ab28a8694ec81ccebbf2f71a15fe7ab2b940d9de786339e4ad809726cf3": {
+    "where": "design/mascot/moods/tea.svg",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "90964c69fb8d226cc095fc0b55c450246c3d28ee5928055749992c9c71fbb532": {
+    "where": "design/mascot/moods/worried.svg",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "2fc5b22e65aa247a84eca3ca95458bd10305f56065f75fd6515cf4c4eb65beb8": {
+    "where": "design/mockups/1-today.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "6aa3f9ad52911a48d7f400259512a973dd0546eda7cda18b7c2b21681b3f35ee": {
+    "where": "design/mockups/2-note.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "d3ba49bf37a588734772a73332a1598012cc7e075ef865d33202738494a200be": {
+    "where": "design/mockups/3-graph.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "72c87e95947c7a39ca461fcf48af2b518cb1bad3aca18132212a5c76e9895cb3": {
+    "where": "design/mockups/4-ask.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "a0a8a1c9e44e00016ae6eaf81eb9202079dd36790029939c691c81547f5593b6": {
+    "where": "design/mockups/5-search.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "92d6a760d269230fecc576a282458db169cf9d6f84dd19972f852e2b85612aca": {
+    "where": "design/mockups/6-agents.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "58e8aaee2910247ffed702eb9d1afbbeba86c201748a50d0173c1e283f4b0c13": {
+    "where": "design/mockups/7-character-sheet.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "225c0c2ee6bed56c4f8d66808a5c39a7b74442b2221fd1c453b075fa451bda16": {
+    "where": "design/mockups/8-mascot.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "572c46e6941f009e14dabeabaf549582dcdebad1fc51f4c410b8948f9548be0d": {
+    "where": "design/mockups/emoji-picker.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "f2f9d35c10f8d7ca440165bd343388fe476b30ddd366f96a93641deed0324c1d": {
+    "where": "design/mockups/find-replace-done-dark-1280.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "687b49c0064cf6068f9bfbcd06d5e75e737489d374a042fa84e11f62b282ebb0": {
+    "where": "design/mockups/find-replace-done-light-1280.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "0edaea6fd36fec070ee36b67a085ec931d415fcc41562183248d7e05e8d19493": {
+    "where": "design/mockups/find-replace-pattern-dark-1280.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "d612c3df2a3d4d7a3a8e6c437224addd38091b359b1c77180152e2703a8a6ca1": {
+    "where": "design/mockups/find-replace-pattern-dark-390.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "a779a376a8b76475e7ebedd686d8da83f396742d6d2291126b77186d9f1fc97f": {
+    "where": "design/mockups/find-replace-pattern-light-1280.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "8eb0d7a311b0f46c7ab284f153e81418ddea808433d92a939d9092419d5d1453": {
+    "where": "design/mockups/find-replace-pattern-light-390.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "00a252480dff61395b1fb08d54961286e4cba674304766b03b08baa6b3cda9bb": {
+    "where": "design/mockups/find-replace-replace-dark-1280.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "46007a5c7aff314c4e7c67a8a50a5c8720dfbaf2d0ded25c04413443a760de91": {
+    "where": "design/mockups/find-replace-replace-dark-390.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "a92083b6bab765a8d1014ce6e96a0069e37bdcf640e4391049e32be37d3a7926": {
+    "where": "design/mockups/find-replace-replace-light-1280.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "0dfa44efc56b8eed038731213e0801195117f097c99a37f707c9b57778dc3427": {
+    "where": "design/mockups/find-replace-replace-light-390.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "b1f9d566163c7485ea8669e5c02bda81d759b0fccee3c5679ec6e6890e60ec78": {
+    "where": "design/mockups/graph-column-contents-dark-1440.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "2a160e98c803e4a83e0333a26efc6bd51467ec3580ccdf93f76bd747b3fb614b": {
+    "where": "design/mockups/graph-column-contents-light-1440.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "e037a678c62df7ffcd5e01655335e182ca74c34c77ab2260a1a8711cc8008e34": {
+    "where": "design/mockups/graph-column-files-dark-1280.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "0240432ba88bbb6af9271be08c28a3d5ca76b5155c958cf09f54cf06b60649d9": {
+    "where": "design/mockups/graph-column-files-dark-1440.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "c78179f8020057911b18dd712eb67ac47b87b9cabde8d2963bea601eabf14e10": {
+    "where": "design/mockups/graph-column-files-light-1280.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "bbca5b241cb7f3ccfa39b81900d179b29ca38ab402de00ff47e9285a1bf0d083": {
+    "where": "design/mockups/graph-column-files-light-1440.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "7f0859801c7587ccea389c2225dbb19a994a144e8aece85b6be94b2e456c5505": {
+    "where": "design/mockups/graph-column-map-dark-1280.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "6ba77bc309fe4924a9a29cf3ed6c43b1bf9ee6ff3f64bd2fb0c7e3f8ce7841f4": {
+    "where": "design/mockups/graph-column-map-dark-1440.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "564b275f1fee6d6f1a21bd7d2e2e3a0b3f35ac2fdeb8a14b8d191aaa23b7dacb": {
+    "where": "design/mockups/graph-column-map-light-1280.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "afe9d2bb75e06679005cc576f71849e27147cd9bafc511c4b704832fb27c0435": {
+    "where": "design/mockups/graph-column-map-light-1440.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "58ff9e0bd99d6b34d2e243fa540ad1fad863d18c73c739d39b7eb85672a5d974": {
+    "where": "design/mockups/smart-contents.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "07a7fde51312e569f3a3e027c0a8d4204bee6f1b689452166b7e63d47cd6269c": {
+    "where": "fixtures/migrate/apple-notes-markdown/Daily/picture.svg",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "09fe07bf936f00a7161b3ca6a141444fcdb7349ec23eb0b2ac0ee313e5da2421": {
+    "where": "fixtures/migrate/apple-notes/files/diagram.svg",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "879f4fcddec81c4401c9cfbd0f1bd5160c4c423b9291e52d0ca27aa314a283fa": {
+    "where": "fixtures/migrate/apple-notes/files/locked.svg",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "3e22badbbafe13f16a283a740f1cf7e96500eab105e792d25d643cf194497846": {
+    "where": "fixtures/migrate/documents/epub/Book/flower.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "e24ba8d4bd119aa21a469524d33c0a4910ffc2e736bea1ac6c388b0f9d6a7b39": {
+    "where": "fixtures/migrate/keep/Keep/picture.svg",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "c9b2901a5ca5edd1ba516bdc0bbf890e6fecd9d1ea7d8401b3b73e6ea6485291": {
+    "where": "fixtures/migrate/markdown/Bundle.textbundle/assets/picture.svg",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "3de3dfb863c29ed88ba666efae51e98bdda58edc4df407a5c7c9468f995095ea": {
+    "where": "fixtures/migrate/markdown/assets/wide.svg",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "68ee4598e64cd28eed508c333dfb14c745677f41e2b012e6256c9b138b304270": {
+    "where": "fixtures/migrate/obsidian/attachments/diagram.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "1921dd62a13f37e70e1173f857ae55fa5474fe42fb23a097aa097d2d85f3605e": {
+    "where": "fixtures/reader/private-dark-13px.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "a74fc2ba7a98e65e5e208558781e9674c055124f44da7d84ac4d3129d395f753": {
+    "where": "fixtures/reader/private-grey-12px.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "11ce04ec503e4928aa334f0dd641338abed6d55bba1b852aca56c4056118d22c": {
+    "where": "fixtures/reader/private-large-tiles.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "aa4deec55964a294c8baa213d7c07e0ecd7f24366654acdb958a4ad9a7bef9d0": {
+    "where": "fixtures/reader/private-mixed-13px.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "225416adf0a3520bfe9b25ac3cc38eb31007e93197080c586fe2e900a454ec41": {
+    "where": "fixtures/reader/private-zh-13px.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "921984f9f5b08ed40ed156a24f5e01a0054e609304e13fbe920e0389ec18f0f3": {
+    "where": "fixtures/realistic-vault/Attachments/balcony-plants.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "aa05accf1b76373caee275dc7c10a0ef3e23a0a2a1cffe503cac89c9a145039f": {
+    "where": "fixtures/realistic-vault/Attachments/contact-sheet-roll-12.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "7c71cc8330192c903d455e9a315c56a3b2513ecec6f98ca76f33ebe7494e1b00": {
+    "where": "fixtures/realistic-vault/Attachments/finger-mould.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "9cc6a79f5fb4cc1d8c4fe71fce8f6299c9e8bd60deedf8fb141f8aa6d78682ae": {
+    "where": "fixtures/realistic-vault/Attachments/gripper-v2-sketch.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "dfe2d57bf706cbaee3dffcb0cfbc9652806dbcc75a03d05b233c0b6733daf2b7": {
+    "where": "fixtures/realistic-vault/Attachments/kyoto-map.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "549c2316bd92ec87741b581dca7f1da85ccb60d00553b335a6b367b041a6662a": {
+    "where": "fixtures/realistic-vault/Attachments/loss-curve.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "d6199b1c6dd4a7379edc364f511f629c2cb6adecc10446da7b8f87c6d7e0d82c": {
+    "where": "fixtures/realistic-vault/Attachments/茶汤颜色.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "d874bca50663ee843a5a72678a1387045241792d5e9145a253c8b997b1bee485": {
+    "where": "fixtures/realistic-vault/Attachments/麻婆豆腐.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "3ea66f1c37c9705e10d369a5fb16e6d3bb146103ddf6b58e238b4557740048da": {
+    "where": "fixtures/rendering-vault/Attachments/Grasp success by chunk length, page 1.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "af7600e10e3ced2371f6294c6876cdfaebd88d526462605efda31ffd798f9cab": {
+    "where": "fixtures/rendering-vault/Attachments/Grasp success by chunk length.pdf",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "4cd6e8f61df28233e6fd35f6305d3c13c1b341882eaf9026455ed6d51123b20d": {
+    "where": "fixtures/rendering-vault/Attachments/rendering-small.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "d6709a0c2ffbd1153777b8b59a1d4817a3e67010b650f8ed02fa4777c6677fea": {
+    "where": "fixtures/rendering-vault/Attachments/rendering-tall.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "fb6d23bfca935925bd9864697ec027c7fcd5d888de98e46b9989e6249233bbc8": {
+    "where": "fixtures/sample-vault/Attachments/diagram.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "9e39fcbd1158a6f69512a5eedca3201c14875d66613c7751cc81fc8999582b18": {
+    "where": "fixtures/sample-vault/Attachments/hostile.svg",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "ba05c9cff3422af3854d10ea96cca613d86c4b5800b90d5a51e690f4331a0e3e": {
+    "where": "fixtures/sample-vault/Attachments/paper.pdf",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "05530d06e083f7ae6842606d44028699ec9cdf7964af44eabab790d31c680197": {
+    "where": "fixtures/sample-vault/Attachments/流程图.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "bdf8944fae8ac8ad72971f99a25ad04aa6c28863dfee4aa10cb5cb82b96d4a38": {
+    "where": "inside packages/core/src/capture/article.test.ts",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881": {
+    "where": "inside packages/core/src/capture/page-title.test.ts",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "80b99c929bcb02328514c1db5d8a4587ba1bc6c766de6f7319d8d758637dfd15": {
+    "where": "inside packages/core/src/commands/mcp-command.test.ts",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "324d3d7e12d1ee1a690bfcd3461f6ab5b9048d570f4f2b9b50c5b8b8e9a9eb1f": {
+    "where": "inside packages/core/src/migrate/documents.test.ts",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "402ab153b91566bf87b8d566fe8209329c8ff4c9c05b1fcb9a85014a640326be": {
+    "where": "inside packages/core/src/migrate/documents.test.ts",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "4c4b6a3be1314ab86138bef4314dde022e600960d8689a2c8f8631802d20dab6": {
+    "where": "inside packages/core/src/migrate/notion.test.ts",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "b2c510daebb8c2899cd998c19ecc7594828f6bf481e828588b1f03a75151cebf": {
+    "where": "inside packages/core/src/migrate/notion.test.ts",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "03617f969593b773c8d5669e1b86fe7b1488a5c2f1831faec06768afe053a6ff": {
+    "where": "inside packages/core/src/migrate/notion.ts",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855": {
+    "where": "inside release/pictures-looked-at.json",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "1de8d7483266818e02b8eda537fb1eb9acfde9ca817c0a166a93ba8e3d5580b0": {
+    "where": "inside test/friends-bundle.test.ts",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "ed6f2c2ec7c505f2ae88e5dc3b9b80760ac17870815180683d82fd526b7e0c13": {
+    "where": "inside test/friends-bundle.test.ts",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "f95bb540b1f6a4b970c34928b37e1527b511c217d939dc84271659533b7be9fd": {
+    "where": "site/public/favicon.svg",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "b28a99c1e541b6302d22da745ae19e7bbdd62dae0d594206ec6e82bcc95e296e": {
+    "where": "site/public/mascot/animations/pompom_alert_v1_1.webp",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "5ead9d5703d6e5b664c4124b5c9e31f120a06f7dff3c34bdede93d81fba059b3": {
+    "where": "site/public/mascot/animations/pompom_celebrating_v1_1.webp",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "051e6ca53f34d8db75924a51354e87fed7807604cd3d2e1fcd1632eb42d2698b": {
+    "where": "site/public/mascot/animations/pompom_content_v1_1.webp",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "52be86a275e525bb35fedc13a703f40c70874bd607c8506e9fb6b58d22f91a23": {
+    "where": "site/public/mascot/animations/pompom_curious_v1_1.webp",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "fcaed671cf7765204428c106b87f14a82154b49c60cf46a0102cbf1fb7a98090": {
+    "where": "site/public/mascot/animations/pompom_exploring_v1_1.webp",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "b3dfd52ba07472b66a57dc3fe1b8d3a848f048957d85fb5d8bf2a6f7617ff94d": {
+    "where": "site/public/mascot/animations/pompom_focusing_v1_1.webp",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "e5508286ab660f04140e17ff5f70e7602009418ce77e30b265e50495d82efa60": {
+    "where": "site/public/mascot/animations/pompom_gentle_v1_1.webp",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "7db980367243e0685962f1dc4b933aa93330d73f6ef9daf6cacfb40bbb30c0fa": {
+    "where": "site/public/mascot/animations/pompom_happy_v1_1.webp",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "7999a4b41dcc7f6f2ccd3cd576b23a83d431e253ef6bd0c9995a5f7c6f6433b8": {
+    "where": "site/public/mascot/animations/pompom_reading_v1_1.webp",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "599fdd18491c0b0de92014f07dfb5790051283598797883077ae99eb90c4fe2e": {
+    "where": "site/public/mascot/animations/pompom_searching_v1_1.webp",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "085f5e4b05529f50ff6f39f9dbbdae9cfe4794e5a43fe4dc7b438d7b668e17bc": {
+    "where": "site/public/mascot/animations/pompom_secret_v1_1.webp",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "82656a572ff123d4453f77a7536d0307b9444e22518e6fedd43c44b80cff02f0": {
+    "where": "site/public/mascot/animations/pompom_sleepy_v1_1.webp",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "f4b9ee1bf8cc268d791ceaa302ac56013dfc286e6880f7dcd3d76dfa6819d746": {
+    "where": "site/public/mascot/animations/pompom_studying_v1_1.webp",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "b8824194c9ba031350b3b64875db1bc2fe7cdfeb0d6ffc427e10b2098bb9e817": {
+    "where": "site/public/mascot/animations/pompom_surprised_v1_1.webp",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "0d41fd4df302257520159ee6d220a9a426775a324f41ecbf2054bd64efe435e8": {
+    "where": "site/public/mascot/animations/pompom_tea_v1_1.webp",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "8a4bc11be9e5a6e3ac9c89d5cbc92fb42a1074691d034e907f6a54b25bdda3cc": {
+    "where": "site/public/mascot/animations/pompom_tinkering_v1_1.webp",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "18f80f8adcdd7cbeb9e4b71278de399551b623a45596c7b9cd879e268d84d1de": {
+    "where": "site/public/mascot/animations/pompom_worried_v1_1.webp",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "6b2ab73bd8af5ccb735c50cc71824432a154dbb204f8a3f8fc59b88caf368f02": {
+    "where": "site/public/mascot/animations/pompom_writing_v1_1.webp",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "f06939456651e8b2d8d819704888592ec92a2aec3e692195ee88dc5d5a6c0235": {
+    "where": "site/public/mascot/avatars/pompom_alert_transparent_v1_0.png",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "1dc70653112522a79e3dd67c60d940184f51a867898b71850d25db64514f904b": {
+    "where": "site/public/mascot/avatars/pompom_alert_v1_0.png",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "75e72ea88b99bfb52f967d432be3c9bfb9fb8ff42c4767d896958cded7471e91": {
+    "where": "site/public/mascot/avatars/pompom_celebrating_transparent_v1_0.png",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "39cc4d8e4e6c6e38fc4f7b6e64bcd04e7598078a2cb51a860d971f9560c6aa89": {
+    "where": "site/public/mascot/avatars/pompom_celebrating_v1_0.png",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "2b6dc05ec9f3b82ebc0ed9af1d85e566947353825e44ceb23cde7d7c3e804e3c": {
+    "where": "site/public/mascot/avatars/pompom_content_transparent_v1_0.png",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "c983dd5706fd9f89c7b517e1e7adf881d04b32f1ec9d5a169f5cd0483a56c414": {
+    "where": "site/public/mascot/avatars/pompom_content_v1_0.png",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "0ef686837b8ce62d5be9b3b85eb8476ba3c76d3c630226c19846c5a9260ab18a": {
+    "where": "site/public/mascot/avatars/pompom_curious_transparent_v1_0.png",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "ead036e381a15f641e6cc760d58c5deeacbeb2ef6a145816df5cc77dc0f8dce2": {
+    "where": "site/public/mascot/avatars/pompom_curious_v1_0.png",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "ee59573a078a8902f100990b2aae429b27c8bc1b22d7379ebb16546cf8a07c82": {
+    "where": "site/public/mascot/avatars/pompom_exploring_transparent_v1_0.png",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "b874a64a4296dea3161cb3a26a7c6841134e4a7711c714f8fa620f54f9b11f91": {
+    "where": "site/public/mascot/avatars/pompom_exploring_v1_0.png",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "d8f9dd53d2c13550dabc171d48743160971acef90992406fd440daca19f8e0bc": {
+    "where": "site/public/mascot/avatars/pompom_focusing_transparent_v1_0.png",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "d9b6fdb1bd239be34d7324bcea71a9f46610aa7eb84371d0d1e925b3f3734dbe": {
+    "where": "site/public/mascot/avatars/pompom_focusing_v1_0.png",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "d306660733cb1f16890d2fddb569983ed79447a208de368447136f50be359fbf": {
+    "where": "site/public/mascot/avatars/pompom_gentle_transparent_v1_0.png",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "1f017499fa856563a51bc2b757001ad1bd601a43ed3870283e2812e763d699e5": {
+    "where": "site/public/mascot/avatars/pompom_gentle_v1_0.png",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "bfdcc98f0f4833f283e36b4bc78e13a4393a7e01d1118032ca172d36e575d431": {
+    "where": "site/public/mascot/avatars/pompom_happy_transparent_v1_0.png",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "e0752edbf75909df991021b7bc7d7d8709363c3615ef7b1cc5b550999adaaaae": {
+    "where": "site/public/mascot/avatars/pompom_happy_v1_0.png",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "ded5370af9ffcc2d7c2e9aed3504425f22232d390491a596f7889b30eb453b33": {
+    "where": "site/public/mascot/avatars/pompom_reading_transparent_v1_0.png",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "a670f2b70528ce249afc4c9fb2617307a21d4efb55890a647d93ef45a2cb06d3": {
+    "where": "site/public/mascot/avatars/pompom_reading_v1_0.png",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "809c2f61e7ec089fbdefe0d4fd3f3415a0607bad1df4b9397bd14c2f93244a5c": {
+    "where": "site/public/mascot/avatars/pompom_searching_transparent_v1_0.png",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "181d0385a7288fa1d55ee7b4398c14dbdaf13c9406907b57b7b5dadcb55bddf5": {
+    "where": "site/public/mascot/avatars/pompom_searching_v1_0.png",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "95b29477f29497a23af93106cabbaf8e3cbfc5cdec56b664a8f42014f9612d7a": {
+    "where": "site/public/mascot/avatars/pompom_secret_transparent_v1_0.png",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "72793f40721489e0f8049ec54e992b59c80db8f25cb0568b4cafec317f6c6de8": {
+    "where": "site/public/mascot/avatars/pompom_secret_v1_0.png",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "5f8e55a5e7c34666f59157a4c3e5df15fb08230f9112857e303ac397fd554129": {
+    "where": "site/public/mascot/avatars/pompom_sleepy_transparent_v1_0.png",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "79369b6bef431f94054d1315cc1523c05d5c4763b923695f58f45171f1923bae": {
+    "where": "site/public/mascot/avatars/pompom_sleepy_v1_0.png",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "255dee6fb23de967c500a69c544667f143b931cfeee55af23dfab583442f7824": {
+    "where": "site/public/mascot/avatars/pompom_studying_transparent_v1_0.png",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "e4a452653df56c3075b4df9d4ede6872d1b23165e28d4608c60604686012f5bf": {
+    "where": "site/public/mascot/avatars/pompom_studying_v1_0.png",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "d3f45fb0b7909614d5dfc1e9bdede172ba98425ae6c43f9cf3bcab84640614b8": {
+    "where": "site/public/mascot/avatars/pompom_surprised_transparent_v1_0.png",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "11a6bd818cae11fb5d552fbef7af2ee5d9bea6a91e9943a1eb578c53c063bcff": {
+    "where": "site/public/mascot/avatars/pompom_surprised_v1_0.png",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "bbfe8d8388c25e8d12ba57769616f5643f3d114f446bde99770d060ae0be39de": {
+    "where": "site/public/mascot/avatars/pompom_tea_transparent_v1_0.png",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "8dead6db508a881a0f37db21cd9f3be29f23f2d999000f364b14944cb61911af": {
+    "where": "site/public/mascot/avatars/pompom_tea_v1_0.png",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "35e94d891fcddf791e2b7467b4fe8a2a18a7522e63764b190c1cbecf60cf24c6": {
+    "where": "site/public/mascot/avatars/pompom_tinkering_transparent_v1_0.png",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "3ece9b8932353ea3e642620e77d5dea255bb50e11fe159dbbd29a0116443e390": {
+    "where": "site/public/mascot/avatars/pompom_tinkering_v1_0.png",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "11394404991c78af098ca8582f911443e38ebe89737106874daf32918fe0c6da": {
+    "where": "site/public/mascot/avatars/pompom_worried_transparent_v1_0.png",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "125aceca0cfe57330d6518aa1badb19835dc1311b030ef730db32c27a8786421": {
+    "where": "site/public/mascot/avatars/pompom_worried_v1_0.png",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "339a29c26aed4c8997f0065c44cef0c64ef5b5542730bf90b342d75456c16d94": {
+    "where": "site/public/mascot/avatars/pompom_writing_transparent_v1_0.png",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "9dddf3875033e7caae483719ef03ea3af9d4175e797408da34762ed78e709f9e": {
+    "where": "site/public/mascot/avatars/pompom_writing_v1_0.png",
+    "by": "Claude (Opus), before the site took it; nothing personal",
+    "on": "2026-12-13"
+  },
+  "08b347a29648f70349eabe5a639ba10620aa0f4926b9ed4653d819dea93234a7": {
+    "where": "site/public/mockups/agent.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "a3fbabe48c9ec21287b3f72ce7cd6f2853d8fcef54334e6ff60cfb6317585373": {
+    "where": "site/public/mockups/agents.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "8cced910cbdbbc868ef2c49aea009f5af704810db6663c91ad2d371b24e37b8d": {
+    "where": "site/public/mockups/ask.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "11c3adeb76f46edfa2540a29d1c8d1d3d29628ab04110e1a9421e319246a56a1": {
+    "where": "site/public/mockups/note.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "47cfcda00572bc72dcf95448182c534d90473d4c1f1da880cee95bdc1bc72bf6": {
+    "where": "site/public/mockups/smart-contents.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "6af05e296e669ea32488a038d3bcf7b762d75ce5e9b7b4b472c439308fd76d65": {
+    "where": "site/public/moods/celebrating.svg",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "e1f6fb517a47619057c545046e5697421cf16bddb6c6d67a56f302ff23925b12": {
+    "where": "site/public/moods/curious.svg",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "e26ec32c78334799bc72604f6b0bca94cabedc523c8a5071f1520282d37bd888": {
+    "where": "site/public/moods/exploring.svg",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "20d9a4ff0c01b21a8a41f65838a824b5b1c6f1c9c9a8d18422b71e45c721efac": {
+    "where": "site/public/moods/reading.svg",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "20de06f224ea0ecb4ce3c907d9f605d30d589b44038915c1ef486583997baf6b": {
+    "where": "site/public/moods/secret.svg",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "08202e4a59a59ca2bd5b771bee6ee7e48ddf8a1432e17002c8bb1be5b03931e7": {
+    "where": "site/public/moods/studying.svg",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "3f511ce7f29410f6c60124eedfbcd9a7b08375d6392c47595f6706e8e1f5e7fe": {
+    "where": "site/public/moods/tinkering.svg",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "f5c00dc0112abcdda56bc7e8e886b9f2d4cbb30d5781eda7666f8d4a5eea0a67": {
+    "where": "site/public/moods/writing.svg",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "3b71c00c02666b455d7a7f84b10f43be49d4924438a56f01f14f755c08fdde94": {
+    "where": "site/public/shots/graph-dark.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "920574a4b2f7d616acb69b9a7869c235092719f3ac0cc0e67d1598aa60a9a449": {
+    "where": "site/public/shots/graph-light.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "21affbd31716bd2da36e14e6df21bd8eb4bd1726444abf9fc4d219e669f277f0": {
+    "where": "site/public/shots/graph-meet-dark.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "9da7a224544bb3c59df1499a412acaa2ce674c4a4ee704ec43889c0029dcd44e": {
+    "where": "site/public/shots/graph-meet-light.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "e532f7a8c331efedb7606ca1fd6e7a180efa815690ebf44341051ead7f242826": {
+    "where": "site/public/shots/map-dark.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "dda6cf074bec8bffaa8b4dd80014f7ba6f7b8661ea2a7f66da2cf70d8b5a4160": {
+    "where": "site/public/shots/note-dark.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "ac02c723d461952171523a7eb02c486eb0301816c53ed338c046874b1c93d4f6": {
+    "where": "site/public/shots/note-light.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "220995420771514e95abca80ca14cb734c59ad049563852ade7aaed08fc02d8e": {
+    "where": "site/public/shots/today-dark.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "2da1bb33c08d0d05c9fe4ba73f5b1d89d73da3be755a5ef2cd365f96b80c4ea3": {
+    "where": "site/public/shots/today-light.png",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "2dd07a53c9b50191763ec36caa1a2176f04563134d34bdde7533a38f7382beef": {
+    "where": "site/public/video/memory-2-poster.jpg",
+    "by": "the project's owner, on a sheet of every picture in the export; nothing personal",
+    "on": "2026-12-12"
+  },
+  "656b95ad47eb8f0596dd76d9d92392181a3f3a722c5ab084875d59b2c4c0591f": {
+    "where": "packages/core/src/migrate/notion.test.ts",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: not a picture: a few bytes inside a test that look like one; nothing personal",
+    "on": "2026-12-16"
+  },
+  "22067698c357026db4ae230963663f6b78aa09a69d891b9237ec178fa01022db": {
+    "where": "site/public/apple-touch-icon.png",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "bf0bfbfe8c498c2bd8360765a2356a41811ae10ab345093aeeade0aa1739d977": {
+    "where": "site/public/icon-192.png",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "26ef5577c41d4edb0556f903f23d779369cd70fd2054b9e46bf12cc3f5964020": {
+    "where": "site/public/share.jpg",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot with the public site's words; nothing personal",
+    "on": "2026-12-16"
+  },
+  "80e14c2ecdddaccbe4cc6a13c9e787d27be6b018c1ce3a49ef5cfa7b18b7d073": {
+    "where": "site/public/mascot/figurine.webp",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "2df12d79842f112f4bc38c111fdf236b95f1909eef74ceb8a7a0f22e4b22d861": {
+    "where": "site/public/mascot/share.jpg",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot with the public site's words; nothing personal",
+    "on": "2026-12-16"
+  },
+  "428590a07cb7d4e58aff1940084581d711f1b3d9171c281bbb67e153f33802e6": {
+    "where": "site/public/mascot/stickers/pompom_alert_v1_0.png",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "7d56870b920c4a3b7d091c81bd214bf881cac3bc6ee690b0be60b02d4cecbd2a": {
+    "where": "site/public/mascot/stickers/pompom_celebrating_v1_0.png",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "1ae9d0e6bed98d22e93f69508c8fbaeb2b2804c49fbfb08620af4ed5a5b36283": {
+    "where": "site/public/mascot/stickers/pompom_content_v1_0.png",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "f27e9c602e4fd91d96ed4d8a40cd644a1667ca64b286d5297ad7681e384d8a4d": {
+    "where": "site/public/mascot/stickers/pompom_curious_v1_0.png",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "53144583c8b47312ed9c138cfd02bb44b13812d1c867a41a657b0b4f80c3e97b": {
+    "where": "site/public/mascot/stickers/pompom_exploring_v1_0.png",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "990bcac57d6a659ea5950244ac15e256479edbb25ee7ca62acb42d172f53c500": {
+    "where": "site/public/mascot/stickers/pompom_focusing_v1_0.png",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "162c4048926893187d45fad19ddbfef10aa4b534d0df7b78a4692e1b9a8552e7": {
+    "where": "site/public/mascot/stickers/pompom_gentle_v1_0.png",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "f262b4fd5e33f1a521c87a6e64df056a4e8ac08296171c31903790aba9c2bbb1": {
+    "where": "site/public/mascot/stickers/pompom_happy_v1_0.png",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "d8215a36dd5998f18c5386f05959df6f753192102e0fb95869009c9396e6ffed": {
+    "where": "site/public/mascot/stickers/pompom_reading_v1_0.png",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "501aaeacfd5f84a91e94f37f73bdac39bfbd5ef41fd7c9d7f7a7ce132c46918a": {
+    "where": "site/public/mascot/stickers/pompom_searching_v1_0.png",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "18cc123dffe991aaed3ae97eeb4a55c7732e1679a46a199cee839ba1ca343fd9": {
+    "where": "site/public/mascot/stickers/pompom_secret_v1_0.png",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "c418535bb3776541a5c293b01a4e9e87e2bb2756a860c84958c46f28b10e9fdc": {
+    "where": "site/public/mascot/stickers/pompom_sleepy_v1_0.png",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "f00bcc84823ac6eebd8f9fd6467b30c73259362ba711d4a6a3df8dacba8406b5": {
+    "where": "site/public/mascot/stickers/pompom_studying_v1_0.png",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "14475f598024aaa52baad7d4efad89d2719fa28a13aa162a04dfd0d886b830d5": {
+    "where": "site/public/mascot/stickers/pompom_surprised_v1_0.png",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "f197e1679bdb54da8a5463dbad56630aa4e29c76898deaa3088e9b63825cd928": {
+    "where": "site/public/mascot/stickers/pompom_tea_v1_0.png",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "565f255205c16dba7efb81f771c23de0a5a4d4f18868b72514b8f6dc15a6c599": {
+    "where": "site/public/mascot/stickers/pompom_tinkering_v1_0.png",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "82af54b5736531c190e594b65bcd7990b6c19dbf5bbb80c7a06ee748a14161ef": {
+    "where": "site/public/mascot/stickers/pompom_worried_v1_0.png",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "8e589807575563d16aefab211d3d3fadaa875799a71a5222afaf038bbf770f1d": {
+    "where": "site/public/mascot/stickers/pompom_writing_v1_0.png",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "1ba0697d20378b3474cbd1ee9f1db92ca85f91a1e83369ee6f14b6450d0e840a": {
+    "where": "site/public/mascot/emoji/pompom_alert_v1_0.png",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "7b98dc2309796b384af271be11fbf054ea72bdbd21cd8ec2f4726d4e30f68502": {
+    "where": "site/public/mascot/emoji/pompom_celebrating_v1_0.png",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "3a72fb367494687aaa73835f3ef719aaa2a5d5c8fa797a8d90a083d5d3febfd4": {
+    "where": "site/public/mascot/emoji/pompom_content_v1_0.png",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "dc0c66299527f731624ce4a37c138ab90f02ddb6480f1ae586716baefec9c6f9": {
+    "where": "site/public/mascot/emoji/pompom_curious_v1_0.png",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "7e7e024ce326b150dccf21fae5f4ae04873bf0bf419f2288c511d67ca052f2f3": {
+    "where": "site/public/mascot/emoji/pompom_exploring_v1_0.png",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "ed5e9fb80a5fb8906fe2ff56917d09b215b35d0a05d92ca5147441437a019bf9": {
+    "where": "site/public/mascot/emoji/pompom_focusing_v1_0.png",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "6ba62430abc9e74b924556b39fb923df74a9dd2da663038d246cb157d8a39a1b": {
+    "where": "site/public/mascot/emoji/pompom_gentle_v1_0.png",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "11cfd6486f53a1b2b6d96f8d856c3507d91933063309e718697150176273aa78": {
+    "where": "site/public/mascot/emoji/pompom_happy_v1_0.png",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "8774f1c4a5c442bd814295a27e774749ce2f5a0a6c0701c90fb04367495c1e59": {
+    "where": "site/public/mascot/emoji/pompom_reading_v1_0.png",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "7ef748ac9eafe01769154607a38d2e924a52b3d12bfa4cfdad470b6bf367dc0c": {
+    "where": "site/public/mascot/emoji/pompom_searching_v1_0.png",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "ebdb908c8f24b28d348c159abd7e3fc1235326541cd343ae591a9d8816142379": {
+    "where": "site/public/mascot/emoji/pompom_secret_v1_0.png",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "fe8361818aa198d2d0ac8e82c2ffef904839c1ba45c605839685222bc70ee7f0": {
+    "where": "site/public/mascot/emoji/pompom_sleepy_v1_0.png",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "cd499e14e556aefbf45cb57f9ec511a52f5f6582928d9ad4ef81ba100384f4c6": {
+    "where": "site/public/mascot/emoji/pompom_studying_v1_0.png",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "15829656481a0fd1ea21e70b50559d00f4bc0e31b6cb136d9406fc1090d782c9": {
+    "where": "site/public/mascot/emoji/pompom_surprised_v1_0.png",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "65ffc4844eb1a2fd0e3ebeee836ecdb50b9db6ae57e12be30ea3103440122f43": {
+    "where": "site/public/mascot/emoji/pompom_tea_v1_0.png",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "c8a6e73ac4afa1ca1427dd2fba7a3520ce378173ae0c3012cddba43c443a8f2c": {
+    "where": "site/public/mascot/emoji/pompom_tinkering_v1_0.png",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "cd0ca9ea6c427a05b2e7ac65d835b3daf1b03d970b5818602ea6c3d54659e85d": {
+    "where": "site/public/mascot/emoji/pompom_worried_v1_0.png",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "aee5803241c2a3310974f203e2fd5efbd037cd51bdd58570fc9a6264f95af24b": {
+    "where": "site/public/mascot/emoji/pompom_writing_v1_0.png",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "9d9bb61fd4726c7b4045376544d303011835e5dfb102d24d169ecf7d8e4f5b40": {
+    "where": "site/public/mascot/animations/pompom_alert_v1_1.gif",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot, every frame; nothing personal",
+    "on": "2026-12-16"
+  },
+  "dd6e9a108252349636712d55fa082295cd1c9081c83c3710b55ebb9e9e2ab854": {
+    "where": "site/public/mascot/animations/pompom_celebrating_v1_1.gif",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot, every frame; nothing personal",
+    "on": "2026-12-16"
+  },
+  "bd5144d2a70e376dd5e89e16bd68bf3007b6026320084cdf41170c920f6b7060": {
+    "where": "site/public/mascot/animations/pompom_content_v1_1.gif",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot, every frame; nothing personal",
+    "on": "2026-12-16"
+  },
+  "61b9c12297f0c63cac74a2684854b756db112e4f8ee3b8fd9918b473ff060a53": {
+    "where": "site/public/mascot/animations/pompom_curious_v1_1.gif",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot, every frame; nothing personal",
+    "on": "2026-12-16"
+  },
+  "d5f0d74cab8b071d96767fb4c1632848925422bf33ab24f572074b2576933851": {
+    "where": "site/public/mascot/animations/pompom_exploring_v1_1.gif",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot, every frame; nothing personal",
+    "on": "2026-12-16"
+  },
+  "996b2c7427cb691d5e36cf31753dfd56cd88d6927d09c1728a23e79e13804a18": {
+    "where": "site/public/mascot/animations/pompom_focusing_v1_1.gif",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot, every frame; nothing personal",
+    "on": "2026-12-16"
+  },
+  "c8193e9fea49421ea9f9f07dfa94877e8336ff3b79054075c33fccee8575e757": {
+    "where": "site/public/mascot/animations/pompom_gentle_v1_1.gif",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot, every frame; nothing personal",
+    "on": "2026-12-16"
+  },
+  "cd02d6b093a3be13bd1776e2eebddc24ffb72eab99d8d2047576c9b7bc022deb": {
+    "where": "site/public/mascot/animations/pompom_happy_v1_1.gif",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot, every frame; nothing personal",
+    "on": "2026-12-16"
+  },
+  "2aec5f59a8e6afbabbf802ce6bb3eae08d659d43d5f83377e22bfc2e17ee4b45": {
+    "where": "site/public/mascot/animations/pompom_reading_v1_1.gif",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot, every frame; nothing personal",
+    "on": "2026-12-16"
+  },
+  "cceed7c8a4cc6ae350afc15594de9677fcb1eaa47f44b716a2f1bc66a0babf74": {
+    "where": "site/public/mascot/animations/pompom_searching_v1_1.gif",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot, every frame; nothing personal",
+    "on": "2026-12-16"
+  },
+  "4e6a4ddbc1757d520b4ac78b6305946eae0dc24a2c3088dcca0e130a3a547ba1": {
+    "where": "site/public/mascot/animations/pompom_secret_v1_1.gif",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot, every frame; nothing personal",
+    "on": "2026-12-16"
+  },
+  "cfe29d2fdac6b8ec1a1259b7e9773698e9153dfffabaaabaaf5c9303f08729a9": {
+    "where": "site/public/mascot/animations/pompom_sleepy_v1_1.gif",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot, every frame; nothing personal",
+    "on": "2026-12-16"
+  },
+  "e138ff91b52d2f0cd36389a724420cb3b31fed1507990036d2cdc8266ee00d96": {
+    "where": "site/public/mascot/animations/pompom_studying_v1_1.gif",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot, every frame; nothing personal",
+    "on": "2026-12-16"
+  },
+  "bedc28a778b7a146ae9c6387892645f1e67c4be7deaaf83023231d1a6bf80051": {
+    "where": "site/public/mascot/animations/pompom_surprised_v1_1.gif",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot, every frame; nothing personal",
+    "on": "2026-12-16"
+  },
+  "dc69f743c1639eb858c2af70fbe2566ca1d5f5c24d17eb48b7d466929443cb3d": {
+    "where": "site/public/mascot/animations/pompom_tea_v1_1.gif",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot, every frame; nothing personal",
+    "on": "2026-12-16"
+  },
+  "c87b05e60e39eeec022baf78cc2ee5a6a54c09ddbc749d53e54569c5550815d8": {
+    "where": "site/public/mascot/animations/pompom_tinkering_v1_1.gif",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot, every frame; nothing personal",
+    "on": "2026-12-16"
+  },
+  "eb94ee91660913e3945fec7709604e49da4ec5ddae3d807462159d20dca0db7a": {
+    "where": "site/public/mascot/animations/pompom_worried_v1_1.gif",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot, every frame; nothing personal",
+    "on": "2026-12-16"
+  },
+  "32ff8c99f8fc9ceb4a5c04e6f1bcd10382d69f88785ed534985dc1fa8ab9b410": {
+    "where": "site/public/mascot/animations/pompom_writing_v1_1.gif",
+    "by": "Claude (Sonnet 5.5), from the export's to-look-at folder: the mascot, every frame; nothing personal",
+    "on": "2026-12-16"
+  },
+  "fc2fb1b557ce75fced55d784c30fcb8986e023c4989d26f7a8311f39310196e9": {
+    "where": "design/readme/pompom-app-light.webp",
+    "by": "Claude (Opus 5.5): the README's second picture: Today and the Graph of the sample vault, made-up notes, and the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "f1767c860613890f66a28a3017c20b634e691ec026c188f445303cc39e933437": {
+    "where": "design/readme/pompom-app-dark.webp",
+    "by": "Claude (Opus 5.5): the README's second picture, dark: Today and the Graph of the sample vault, made-up notes, and the mascot; nothing personal",
+    "on": "2026-12-16"
+  },
+  "c52b6513747d492cbea1f6c95f27fe66ff9562c5f212859d9d9e489ac4b1a3f9": {
+    "where": "site/public/shots/graph-meet-dark-1440.webp (a screen of the sample notebook, c-site-batch-1218)",
+    "by": "Claude (Sonnet), Stream D: looked at; made-up sample notes only, nothing personal",
+    "on": "2026-12-18"
+  },
+  "3eed08c19316e0740baf499ef2bc35c816af87a86664c1d0f0a74680a5a10a92": {
+    "where": "site/public/shots/graph-meet-dark.webp (a screen of the sample notebook, c-site-batch-1218)",
+    "by": "Claude (Sonnet), Stream D: looked at; made-up sample notes only, nothing personal",
+    "on": "2026-12-18"
+  },
+  "fa83b3ab24e1ea21a23a479982b175f6f35301a4ab14cb68c419742fe2f875b2": {
+    "where": "site/public/shots/graph-meet-light-1440.webp (a screen of the sample notebook, c-site-batch-1218)",
+    "by": "Claude (Sonnet), Stream D: looked at; made-up sample notes only, nothing personal",
+    "on": "2026-12-18"
+  },
+  "a9afa7c88298af058ecde5737334818c6b61451bb83aabfb987f5af29a0d1e2c": {
+    "where": "site/public/shots/graph-meet-light.webp (a screen of the sample notebook, c-site-batch-1218)",
+    "by": "Claude (Sonnet), Stream D: looked at; made-up sample notes only, nothing personal",
+    "on": "2026-12-18"
+  },
+  "184595aace989c0379d3a847e8d726b59af87ed17f6d8d2387c71715fcba2aa8": {
+    "where": "site/public/shots/map-dark-1298.webp (a screen of the sample notebook, c-site-batch-1218)",
+    "by": "Claude (Sonnet), Stream D: looked at; made-up sample notes only, nothing personal",
+    "on": "2026-12-18"
+  },
+  "2d78f7db405fdb17952d130fa714734bfc2fe8896ca61894e0c5b1d59f22249e": {
+    "where": "site/public/shots/map-dark.webp (a screen of the sample notebook, c-site-batch-1218)",
+    "by": "Claude (Sonnet), Stream D: looked at; made-up sample notes only, nothing personal",
+    "on": "2026-12-18"
+  },
+  "f76b01412531756c80dad11009aa24d4c23dfb8e8f774bddc0ae172d1be75980": {
+    "where": "site/public/shots/today-dark-1440.webp (a screen of the sample notebook, c-site-batch-1218)",
+    "by": "Claude (Sonnet), Stream D: looked at; made-up sample notes only, nothing personal",
+    "on": "2026-12-18"
+  },
+  "7d27a2693d316a2d83301e51e787559070cbcf902be268394444966732557e2a": {
+    "where": "site/public/shots/today-dark.webp (a screen of the sample notebook, c-site-batch-1218)",
+    "by": "Claude (Sonnet), Stream D: looked at; made-up sample notes only, nothing personal",
+    "on": "2026-12-18"
+  },
+  "4ead58360cd9ef30a07a40ba57d0aad1fb225316c5541803a34a57d00b191c81": {
+    "where": "site/public/shots/today-light-1440.webp (a screen of the sample notebook, c-site-batch-1218)",
+    "by": "Claude (Sonnet), Stream D: looked at; made-up sample notes only, nothing personal",
+    "on": "2026-12-18"
+  },
+  "761fe8a9323739b9cf667039b394ec7ffc53779027ddf357eae1f4c02dc3a54b": {
+    "where": "site/public/shots/today-light.webp (a screen of the sample notebook, c-site-batch-1218)",
+    "by": "Claude (Sonnet), Stream D: looked at; made-up sample notes only, nothing personal",
+    "on": "2026-12-18"
+  },
+  "134cfda8aef78dc1a75a3775273d9c075d4424e9fc4a5f26813a629554aa994b": {
+    "where": "design/readme/site-link.svg (the README's \"Visit withpompom.com\" button)",
+    "by": "Claude (Sonnet), Stream D, and Claude (Opus), Desk, who drew it: a plain button, nothing personal",
+    "on": "2026-12-18"
+  },
+  "e3eb426d0eb829df793ad38937ba37474aac3bc92eb850646e6e7fbd51fe6f09": {
+    "where": "design/readme/pompom.svg",
+    "by": "Codex, reviewed in light and dark: the writing hamster, wordmark and linked notebook drawings; nothing personal. Also Claude (Opus 5.5), Desk, as drawn in light and dark: nothing personal",
+    "on": "2026-12-18"
+  },
+  "6539cdd0898cefe0b9ed124a14fd61a9e1b3637b42943a1f19423ad07a2d870d": {
+    "where": "design/readme/install.svg",
+    "by": "Codex, reviewed in light and dark: the Install button and down arrow; nothing personal. Also Claude (Opus 5.5), Desk, as drawn in light and dark: nothing personal",
+    "on": "2026-12-18"
+  },
+  "dc25c34d06b62a2624c3fae96096f8952bb5f4985de361a033e340ab35d30f0d": {
+    "where": "site/public/mascot/logos/pompom_logo_horizontal_v1_1.png (the Pompom logo: mascot and name)",
+    "by": "Claude (Sonnet 5.5), Stream D: looked at the picture (SVGs as rendered); no personal details, metadata or outside links",
+    "on": "2026-12-20"
+  },
+  "8d2affea82d9ea768aec57403a66cdc7b66bb253d4b8f2e949548dd67ceee0be": {
+    "where": "site/public/mascot/logos/pompom_logo_horizontal_v1_1.svg (the Pompom logo: mascot and name)",
+    "by": "Claude (Sonnet 5.5), Stream D: looked at the picture (SVGs as rendered); no personal details, metadata or outside links",
+    "on": "2026-12-20"
+  },
+  "9d9320e52755bd9815cf0d8558302494837a15e0e83d55f53cf816549c054586": {
+    "where": "site/public/mascot/logos/pompom_logo_transparent_v1_1.png (the Pompom logo: mascot and name)",
+    "by": "Claude (Sonnet 5.5), Stream D: looked at the picture (SVGs as rendered); no personal details, metadata or outside links",
+    "on": "2026-12-20"
+  },
+  "79e254066954b1160d28b184a4feffe81c37bd193c7a22ecd6921f195b148f82": {
+    "where": "site/public/mascot/logos/pompom_logo_transparent_v1_1.svg (the Pompom logo: mascot and name)",
+    "by": "Claude (Sonnet 5.5), Stream D: looked at the picture (SVGs as rendered); no personal details, metadata or outside links",
+    "on": "2026-12-20"
+  },
+  "a1b67121f21e32c488a71711f31a56d457c2e8ff16b273b70aecadfa7cdcc7e1": {
+    "where": "site/public/mascot/logos/pompom_logo_v1_1.png (the Pompom logo: mascot and name)",
+    "by": "Claude (Sonnet 5.5), Stream D: looked at the picture (SVGs as rendered); no personal details, metadata or outside links",
+    "on": "2026-12-20"
+  },
+  "0ae2a05247486128cd662afd2d06a27e19c9e98a7a9694aeac1cf8cfbe131142": {
+    "where": "site/public/mascot/logos/pompom_logo_v1_1.svg (the Pompom logo: mascot and name)",
+    "by": "Claude (Sonnet 5.5), Stream D: looked at the picture (SVGs as rendered); no personal details, metadata or outside links",
+    "on": "2026-12-20"
+  },
+  "a3c468b61c39917876c0f9355c2bc4a8c3b38cba142c80f7fc3b9d593cba2ca7": {
+    "where": "site/public/mascot/logos/pompom_profile_circle_v1_1.png (the Pompom logo: mascot and name)",
+    "by": "Claude (Sonnet 5.5), Stream D: looked at the picture (SVGs as rendered); no personal details, metadata or outside links",
+    "on": "2026-12-20"
+  },
+  "652f6f6249514c5ceed51b7be594961a27444b060ad4a227f06603fa1ed67795": {
+    "where": "site/public/share.jpg (the link preview card: mascot, name and line)",
+    "by": "Claude (Sonnet 5.5), Stream D: looked at the picture (SVGs as rendered); no personal details, metadata or outside links",
+    "on": "2026-12-20"
+  },
+  "5b11c2514a5abd3b8ef283dcd30c0a6d16a250b417a827023f7990ea009f16ec": {
+    "where": "site/share.svg (the link preview card: mascot, name and line)",
+    "by": "Claude (Sonnet 5.5), Stream D: looked at the picture (SVGs as rendered); no personal details, metadata or outside links",
+    "on": "2026-12-20"
+  },
+  "0c604207e3576c81089226e006a7ce9532b6c1af07bf81096c39209ffb76a6b1": {
+    "where": "design/readme/lisbon-command-bar-small-dark.gif",
+    "by": "Codex reviewed the Lisbon animation with fictional notes, two citations and a task for tomorrow from Today. No personal details.",
+    "on": "2026-12-20"
+  },
+  "78de098fb3a5b8a77ddb85ae0bbf75f887c62f4c841e89653f21562e65f2560c": {
+    "where": "design/readme/lisbon-command-bar-small-light.gif",
+    "by": "Codex reviewed the Lisbon animation with fictional notes, two citations and a task for tomorrow from Today. No personal details.",
+    "on": "2026-12-20"
+  },
+  "38ff9ed2ceb222393a990518f21a84bfb2ab9123f170f41d5b6f4ab3ff25ac9f": {
+    "where": "design/readme/lisbon-command-bar-wide-dark.gif",
+    "by": "Codex reviewed the Lisbon animation with fictional notes, two citations and a task for tomorrow from Today. No personal details.",
+    "on": "2026-12-20"
+  },
+  "e7be5e800d43a0c085381b45cb57754087f0be1204987dabb28fb6e548dfe612": {
+    "where": "design/readme/lisbon-command-bar-wide-light.gif",
+    "by": "Codex reviewed the Lisbon animation with fictional notes, two citations and a task for tomorrow from Today. No personal details.",
+    "on": "2026-12-20"
+  },
+  "8e8c5acbb8ac67f898d19be9ae48210d6625ff6fdb3208c933d48609590d39ab": {
+    "where": "design/readme/lisbon-tall-dark.png",
+    "by": "Codex reviewed the Lisbon illustration with fictional notes, two citations and a task for tomorrow from Today. No personal details.",
+    "on": "2026-12-20"
+  },
+  "9bc85b7436132a072d049a1b0e53eec5e4e51a67e1edee634a40a6d43087d364": {
+    "where": "design/readme/lisbon-tall-light.png",
+    "by": "Codex reviewed the Lisbon illustration with fictional notes, two citations and a task for tomorrow from Today. No personal details.",
+    "on": "2026-12-20"
+  },
+  "ddfe6803b3430b9220daba44513e61a1321a297d989098b66d5b2dbea8c98c0e": {
+    "where": "design/readme/lisbon-wide-dark.png",
+    "by": "Codex reviewed the Lisbon illustration with fictional notes, two citations and a task for tomorrow from Today. No personal details.",
+    "on": "2026-12-20"
+  },
+  "18e08f46e6162f4248cbe3e07942197c690d3f03734ab481547234d364e8b6b7": {
+    "where": "design/readme/lisbon-wide-light.png",
+    "by": "Codex reviewed the Lisbon illustration with fictional notes, two citations and a task for tomorrow from Today. No personal details.",
+    "on": "2026-12-20"
+  },
+  "ef28383cddb68e8f1245317ecae3ebb49cba7a214b4f01958ce9531595ff389d": {
+    "where": "design/readme/pompom-wide-light.png",
+    "by": "Codex reviewed the research illustration with fictional notes, two citations and a task for tomorrow from Today. No personal details.",
+    "on": "2026-12-20"
+  },
+  "d756110fb05636aac4bc24bea6a77c503605f9dd2ee5cf4090bd752c0663cd12": {
+    "where": "design/readme/pompom-wide-dark.png",
+    "by": "Codex reviewed the research illustration with fictional notes, two citations and a task for tomorrow from Today. No personal details.",
+    "on": "2026-12-20"
+  },
+  "5e5f95b84eff433ce0e33aba41dad58d45c822177827045ba5536a6eaa954ab3": {
+    "where": "design/readme/pompom-tall-dark.png",
+    "by": "Codex reviewed the research illustration with fictional notes, two citations and a task for tomorrow from Today. No personal details.",
+    "on": "2026-12-20"
+  },
+  "a7d621238dde7b3c78d67ba5edd00b5b4cd9b0ee9cdb094a55c6060a1b3ecb81": {
+    "where": "design/readme/pompom-tall-light.png",
+    "by": "Codex reviewed the research illustration with fictional notes, two citations and a task for tomorrow from Today. No personal details.",
+    "on": "2026-12-20"
+  },
+  "e8fff7e9b32956a3391cab2b81a3cee370861db6d672481753ba2ffbca411a4e": {
+    "where": "design/readme/command-bar-wide-light.gif",
+    "by": "Codex reviewed the research animation with fictional notes, two citations and a task for tomorrow from Today. No personal details.",
+    "on": "2026-12-20"
+  },
+  "28c22350e53b4c7ad955437b9ac3c0208884a917f41c10ad82fcd52905e842a7": {
+    "where": "design/readme/command-bar-wide-dark.gif",
+    "by": "Codex reviewed the research animation with fictional notes, two citations and a task for tomorrow from Today. No personal details.",
+    "on": "2026-12-20"
+  },
+  "9c5caaec777fb3a8cefba76be56b08e30b839facc536235573177e32954e0b7a": {
+    "where": "design/readme/command-bar-small-light.gif",
+    "by": "Codex reviewed the research animation with fictional notes, two citations and a task for tomorrow from Today. No personal details.",
+    "on": "2026-12-20"
+  },
+  "d486caa98a9187f7723cadb97d33137441a2ee6684426b2de8843fcf84c2f3cc": {
+    "where": "design/readme/command-bar-small-dark.gif",
+    "by": "Codex reviewed the research animation with fictional notes, two citations and a task for tomorrow from Today. No personal details.",
+    "on": "2026-12-20"
+  }
+}

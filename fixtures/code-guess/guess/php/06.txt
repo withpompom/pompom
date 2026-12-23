@@ -1,0 +1,4 @@
+<?php
+header('Content-Type: application/json');
+http_response_code(202);
+echo json_encode(['job' => $jobId, 'accepted' => true], JSON_THROW_ON_ERROR);

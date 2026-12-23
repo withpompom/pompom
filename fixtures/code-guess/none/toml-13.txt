@@ -1,0 +1,5 @@
+[network.retry]
+delays_ms = [200, 800, 2400]
+maximum_attempts = 4
+retry_statuses = [429, 502, 503]
+respect_retry_after = true

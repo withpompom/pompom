@@ -1,0 +1,2005 @@
+[
+ {
+  "id": "O198",
+  "labels": [
+   "Chinese/给Sam的拼音表.md"
+  ],
+  "why": "aspirated vs unaspirated"
+ },
+ {
+  "id": "I164",
+  "labels": [
+   "Papers/pi0.md"
+  ],
+  "why": "flow-matching actions, folding"
+ },
+ {
+  "id": "K166",
+  "labels": [
+   "Code/checkpoint 读错了.md"
+  ],
+  "why": "eval loaded old checkpoint"
+ },
+ {
+  "id": "H219",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "O031",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "N066",
+  "labels": [
+   "Cooking/Banana bread disaster.md"
+  ],
+  "why": "oven runs cool"
+ },
+ {
+  "id": "J062",
+  "labels": [
+   "Projects/Gripper/Finger tracking camera.md"
+  ],
+  "why": "camera rig fps lighting"
+ },
+ {
+  "id": "O184",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "H105",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "L144",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "L036",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "O209",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "I231",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "I171",
+  "labels": [
+   "Ideas/Reviewer 2 post.md"
+  ],
+  "why": "angry reply to review"
+ },
+ {
+  "id": "J137",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "O006",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "M232",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "N235",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "J239",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "O119",
+  "labels": [
+   "Chinese/字帖选择.md"
+  ],
+  "why": "looser copybook"
+ },
+ {
+  "id": "I031",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "I145",
+  "labels": [
+   "Home/Upstairs neighbours.md"
+  ],
+  "why": "neighbour noise"
+ },
+ {
+  "id": "J216",
+  "labels": [
+   "Projects/Gripper/Tubing and fittings.md"
+  ],
+  "why": "push-in fittings thread"
+ },
+ {
+  "id": "M201",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "O111",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "H233",
+  "labels": [
+   "Research/World models/Overfitting to teleop demos.md"
+  ],
+  "why": "good on train, wrong unseen"
+ },
+ {
+  "id": "L025",
+  "labels": [
+   "Photography/Exposure maths.md"
+  ],
+  "why": "long exposure film"
+ },
+ {
+  "id": "H125",
+  "labels": [
+   "Research/Robot learning/Eval protocol.md"
+  ],
+  "why": "rater agreement"
+ },
+ {
+  "id": "M012",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "J206",
+  "labels": [
+   "Projects/Gripper/Noise in pressure readings.md",
+   "Projects/Gripper/Pump noise.md"
+  ],
+  "why": "pump pressure ripple"
+ },
+ {
+  "id": "O130",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "J141",
+  "labels": [
+   "Projects/Gripper/Silicone casting recipe.md"
+  ],
+  "why": "silicone batch variation"
+ },
+ {
+  "id": "O068",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "K179",
+  "labels": [
+   "Go/布局想法.md"
+  ],
+  "why": "star points, invasion"
+ },
+ {
+  "id": "H155",
+  "labels": [
+   "Ideas/Failure log.md"
+  ],
+  "why": "log failures"
+ },
+ {
+  "id": "M221",
+  "labels": [
+   "Health/Stress.md"
+  ],
+  "why": "jaw clenching, spiral"
+ },
+ {
+  "id": "J124",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "M190",
+  "labels": [
+   "Running/Bad run 心情不好.md"
+  ],
+  "why": "bad 10k"
+ },
+ {
+  "id": "H021",
+  "labels": [
+   "Research/Robot learning/Contact-rich tasks.md"
+  ],
+  "why": "probe contact"
+ },
+ {
+  "id": "N026",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "I168",
+  "labels": [
+   "Projects/Gripper/Strain limiting layer.md"
+  ],
+  "why": "fabric layer constrains inflation"
+ },
+ {
+  "id": "H152",
+  "labels": [
+   "Research/Robot learning/Benchmarks I do not trust.md"
+  ],
+  "why": "benchmark noise"
+ },
+ {
+  "id": "I069",
+  "labels": [
+   "Ideas/给爸妈讲我的工作.md"
+  ],
+  "why": "explain to layperson"
+ },
+ {
+  "id": "K249",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "J128",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "O092",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "N050",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "N189",
+  "labels": [
+   "Cooking/在家做冷锅串串.md"
+  ],
+  "why": "leftover broth skewers"
+ },
+ {
+  "id": "M197",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "I240",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "J179",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "O114",
+  "labels": [
+   "People/周日电话.md"
+  ],
+  "why": "call with mum"
+ },
+ {
+  "id": "N214",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "H163",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "K080",
+  "labels": [
+   "Code/KataGo setup.md"
+  ],
+  "why": "engine settings"
+ },
+ {
+  "id": "J181",
+  "labels": [
+   "Code/matplotlib for papers.md"
+  ],
+  "why": "colour-blind figures"
+ },
+ {
+  "id": "K058",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "H100",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "K180",
+  "labels": [
+   "Code/JAX vmap and jit.md"
+  ],
+  "why": "vmap compile"
+ },
+ {
+  "id": "I220",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "M092",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "N092",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "H030",
+  "labels": [
+   "Research/Robot learning/Score matching in one page.md"
+  ],
+  "why": "score arrows"
+ },
+ {
+  "id": "O010",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "J045",
+  "labels": [
+   "Projects/Gripper/手指材料选择.md",
+   "Projects/Gripper/Ecoflex vs Dragon Skin.md"
+  ],
+  "why": "soft vs tough silicone"
+ },
+ {
+  "id": "K207",
+  "labels": [
+   "Go/黑白之间.md"
+  ],
+  "why": "a game after bad experiment day"
+ },
+ {
+  "id": "M208",
+  "labels": [
+   "Health/Physio exercises.md"
+  ],
+  "why": "squats bridges step-downs"
+ },
+ {
+  "id": "K005",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "J197",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "J091",
+  "labels": [
+   "Projects/Gripper/Slip detection idea.md"
+  ],
+  "why": "ripple slip detection"
+ },
+ {
+  "id": "O178",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "N018",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "M129",
+  "labels": [
+   "Running/Run log April.md"
+  ],
+  "why": "month 78 km knee"
+ },
+ {
+  "id": "M224",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "M114",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "K015",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "O120",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "O054",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "L155",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "M111",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "J106",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "N150",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "M126",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "K103",
+  "labels": [
+   "Maths/Cross entropy and NLL.md"
+  ],
+  "why": "entropy plus KL"
+ },
+ {
+  "id": "N072",
+  "labels": [
+   "Cooking/Pantry.md"
+  ],
+  "why": "pantry staples"
+ },
+ {
+  "id": "I097",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "K026",
+  "labels": [
+   "Code/CUDA OOM checklist.md"
+  ],
+  "why": "memory leak checks"
+ },
+ {
+  "id": "J187",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "K192",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "M101",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "J010",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "J215",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "K052",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "N099",
+  "labels": [
+   "Cooking/凉拌黄瓜.md"
+  ],
+  "why": "smashed cucumber"
+ },
+ {
+  "id": "H002",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "N192",
+  "labels": [
+   "Cooking/Where to buy in London.md"
+  ],
+  "why": "shops for spices"
+ },
+ {
+  "id": "K108",
+  "labels": [
+   "Code/hydra or dataclasses.md"
+  ],
+  "why": "dataclass config"
+ },
+ {
+  "id": "J064",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "J007",
+  "labels": [
+   "Work/Lab/Supervising Tom.md"
+  ],
+  "why": "rewriting student's code"
+ },
+ {
+  "id": "M058",
+  "labels": [
+   "Running/Tempo Tuesday.md"
+  ],
+  "why": "tempo run flat after chat"
+ },
+ {
+  "id": "O228",
+  "labels": [
+   "Private/Flight home options.md"
+  ],
+  "why": "flight to Chengdu with leave"
+ },
+ {
+  "id": "L188",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "H153",
+  "labels": [
+   "Research/World models/FVD is not enough.md"
+  ],
+  "why": "metric vs control"
+ },
+ {
+  "id": "N148",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "I236",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "O122",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "K158",
+  "labels": [
+   "Code/CUDA OOM checklist.md"
+  ],
+  "why": "graph kept alive leak"
+ },
+ {
+  "id": "J081",
+  "labels": [
+   "Work/Lab/ICRA travel form.md"
+  ],
+  "why": "signature chain travel claim"
+ },
+ {
+  "id": "H134",
+  "labels": [
+   "Research/World models/Priya figure feedback.md"
+  ],
+  "why": "figure feedback"
+ },
+ {
+  "id": "K217",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "K016",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "L229",
+  "labels": [
+   "Photography/Exposure maths.md"
+  ],
+  "why": "long exposure film"
+ },
+ {
+  "id": "O246",
+  "labels": [
+   "Travel/Kyoto trip retro.md"
+  ],
+  "why": "three lodgings in nine days"
+ },
+ {
+  "id": "N081",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "K226",
+  "labels": [
+   "Code/explaining git to Sam.md"
+  ],
+  "why": "teaching git"
+ },
+ {
+  "id": "N151",
+  "labels": [
+   "People/Birthdays.md"
+  ],
+  "why": "forgot birthday"
+ },
+ {
+  "id": "M167",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "N216",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "K082",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "M160",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "N041",
+  "labels": [
+   "Cooking/Tea snacks 茶点.md"
+  ],
+  "why": "snacks with tea"
+ },
+ {
+  "id": "I096",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "K025",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "L238",
+  "labels": [
+   "Books/Sapiens.md"
+  ],
+  "why": "dropped Sapiens"
+ },
+ {
+  "id": "H205",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "J073",
+  "labels": [
+   "Projects/Gripper/Bellows vs fin ray.md"
+  ],
+  "why": "bellows vs printed ribs"
+ },
+ {
+  "id": "H169",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "N003",
+  "labels": [
+   "Cooking/口水鸡.md"
+  ],
+  "why": "poached chicken ice bath"
+ },
+ {
+  "id": "M133",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "H183",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "J138",
+  "labels": [
+   "Work/Lab/Visa letter for Wei.md"
+  ],
+  "why": "invitation letter"
+ },
+ {
+  "id": "J192",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "I202",
+  "labels": [
+   "Ideas/诗和 loss function.md"
+  ],
+  "why": "metre as constraint"
+ },
+ {
+  "id": "O014",
+  "labels": [
+   "Private/Things I can't tell Mum.md"
+  ],
+  "why": "not telling mum"
+ },
+ {
+  "id": "J070",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "K244",
+  "labels": [
+   "Ideas/Film scan archive.md"
+  ],
+  "why": "rename photos by date"
+ },
+ {
+  "id": "N201",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "N171",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "H033",
+  "labels": [
+   "Research/Robot learning/Eval protocol.md"
+  ],
+  "why": "scoring trial videos"
+ },
+ {
+  "id": "N083",
+  "labels": [
+   "Cooking/Mum's 腊肉 package.md"
+  ],
+  "why": "steaming cured pork"
+ },
+ {
+  "id": "H090",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "I226",
+  "labels": [
+   "Code/matplotlib for papers.md"
+  ],
+  "why": "colour-blind figures"
+ },
+ {
+  "id": "M042",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "M019",
+  "labels": [
+   "Cycling/Lea Valley towpath.md",
+   "Cycling/骑车 thinking time.md"
+  ],
+  "why": "early path ride, thinking"
+ },
+ {
+  "id": "H234",
+  "labels": [
+   "Research/World models/Wrist vs overhead camera.md"
+  ],
+  "why": "palm vs ceiling view"
+ },
+ {
+  "id": "I111",
+  "labels": [
+   "Papers/STORM 世界模型.md",
+   "Research/World models/Stochastic vs deterministic latents.md"
+  ],
+  "why": "stochastic sampling Atari"
+ },
+ {
+  "id": "L131",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "H055",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "O029",
+  "labels": [
+   "Chinese/杜甫草堂.md",
+   "Photography/成都街拍计划.md"
+  ],
+  "why": "poet's house, film plan"
+ },
+ {
+  "id": "O250",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "L176",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "O045",
+  "labels": [
+   "Chinese/Handwriting practice log.md"
+  ],
+  "why": "squared notebook week six"
+ },
+ {
+  "id": "O153",
+  "labels": [
+   "Travel/京都红叶.md"
+  ],
+  "why": "quiet small temple"
+ },
+ {
+  "id": "L235",
+  "labels": [
+   "Films/Festival plans.md"
+  ],
+  "why": "film programme budget"
+ },
+ {
+  "id": "L170",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "N143",
+  "labels": [
+   "Money/Fuji lens wishlist.md"
+  ],
+  "why": "wide converter £180"
+ },
+ {
+  "id": "L015",
+  "labels": [
+   "Photography/Exposure maths.md"
+  ],
+  "why": "long exposure film"
+ },
+ {
+  "id": "L096",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "M038",
+  "labels": [
+   "Tea/茶叶罐.md"
+  ],
+  "why": "tins dated"
+ },
+ {
+  "id": "H074",
+  "labels": [
+   "Research/Robot learning/遥操作数据太脏.md"
+  ],
+  "why": "filter dirty demos"
+ },
+ {
+  "id": "I016",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "N209",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "M011",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "J162",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "L060",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "M016",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "H008",
+  "labels": [
+   "Research/World models/Why I distrust PSNR.md"
+  ],
+  "why": "blurry frames high score"
+ },
+ {
+  "id": "H210",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "L113",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "O094",
+  "labels": [
+   "Travel/出差太累了.md"
+  ],
+  "why": "conference fatigue"
+ },
+ {
+  "id": "L128",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "L233",
+  "labels": [
+   "Books/流浪地球.md"
+  ],
+  "why": "book vs film"
+ },
+ {
+  "id": "H094",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "M087",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "N025",
+  "labels": [
+   "Home/Repair request 回复.md"
+  ],
+  "why": "landlord email"
+ },
+ {
+  "id": "M250",
+  "labels": [
+   "Tea/Anxi Tieguanyin farm.md"
+  ],
+  "why": "family tea farm"
+ },
+ {
+  "id": "M001",
+  "labels": [
+   "Cycling/Near miss on Mare Street.md",
+   "Cycling/爸妈问我骑车安全吗.md"
+  ],
+  "why": "cycling fall helmet"
+ },
+ {
+  "id": "J167",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "M002",
+  "labels": [
+   "Tea/周日 tea with 爸妈.md"
+  ],
+  "why": "dad's tea rinse"
+ },
+ {
+  "id": "H036",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "N054",
+  "labels": [
+   "Money/买书和字帖.md",
+   "Books/唐诗三百首 抄写.md"
+  ],
+  "why": "copybook of Tang poems"
+ },
+ {
+  "id": "O113",
+  "labels": [
+   "Chinese/电话里爸爸的口音.md",
+   "Chinese/四川话和普通话.md"
+  ],
+  "why": "dad's dialect"
+ },
+ {
+  "id": "I229",
+  "labels": [
+   "Papers/I-JEPA.md",
+   "Research/World models/JEPA vs reconstruction.md"
+  ],
+  "why": "predict in abstract space"
+ },
+ {
+  "id": "N224",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "I115",
+  "labels": [
+   "Research/World models/RSSM vs transformer dynamics.md"
+  ],
+  "why": "attention-free sequence model"
+ },
+ {
+  "id": "O090",
+  "labels": [
+   "Travel/带给爸妈的东西.md"
+  ],
+  "why": "gifts for parents"
+ },
+ {
+  "id": "M172",
+  "labels": [
+   "Health/Return to running plan.md"
+  ],
+  "why": "never raise two things"
+ },
+ {
+  "id": "J063",
+  "labels": [
+   "Projects/Gripper/Noise in pressure readings.md",
+   "Projects/Gripper/Pump noise.md"
+  ],
+  "why": "pump ripple"
+ },
+ {
+  "id": "I209",
+  "labels": [
+   "Papers/Dactyl 灵巧手.md",
+   "Papers/Domain randomization.md"
+  ],
+  "why": "randomised sim hand"
+ },
+ {
+  "id": "N029",
+  "labels": [
+   "Cooking/Cumin lamb.md"
+  ],
+  "why": "lamb slicing"
+ },
+ {
+  "id": "J076",
+  "labels": [
+   "Projects/Gripper/Noise in pressure readings.md",
+   "Projects/Gripper/Pump noise.md"
+  ],
+  "why": "pump ripple"
+ },
+ {
+  "id": "N020",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "K073",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "J147",
+  "labels": [
+   "Work/Meetings/2026-07-20 Lab move.md"
+  ],
+  "why": "building works bench space"
+ },
+ {
+  "id": "M235",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "N222",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "K174",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "N215",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "H172",
+  "labels": [
+   "Research/World models/Gripper contact events dataset.md"
+  ],
+  "why": "contact head"
+ },
+ {
+  "id": "M138",
+  "labels": [
+   "Running/Race day checklist.md"
+  ],
+  "why": "night-before kit"
+ },
+ {
+  "id": "H087",
+  "labels": [
+   "Research/World models/Posterior or prior sampling.md"
+  ],
+  "why": "imagination vs real posterior"
+ },
+ {
+  "id": "N236",
+  "labels": [
+   "Money/Conference travel claims.md"
+  ],
+  "why": "hotel advance claim"
+ },
+ {
+  "id": "L178",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "O107",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "H174",
+  "labels": [
+   "Research/Robot learning/Control loop latency.md",
+   "Research/World models/Camera latency.md"
+  ],
+  "why": "140 ms latency"
+ },
+ {
+  "id": "O049",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "K020",
+  "labels": [
+   "Chinese/围棋词汇 Go terms.md"
+  ],
+  "why": "Go terms in languages"
+ },
+ {
+  "id": "L119",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "N219",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "O123",
+  "labels": [
+   "Chinese/偏旁部首.md"
+  ],
+  "why": "left radical 讠"
+ },
+ {
+  "id": "N019",
+  "labels": [
+   "People/Sam Mandarin progress.md"
+  ],
+  "why": "Sam hesitant speaking"
+ },
+ {
+  "id": "O221",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "I161",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "I176",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "K075",
+  "labels": [
+   "Code/ROS 2 launch files.md"
+  ],
+  "why": "python launch dual-arm"
+ },
+ {
+  "id": "H109",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "K071",
+  "labels": [
+   "Go/死活 problem of the week.md"
+  ],
+  "why": "hard life and death"
+ },
+ {
+  "id": "H114",
+  "labels": [
+   "Research/World models/Uncertainty from ensembles.md"
+  ],
+  "why": "penalise uncertainty"
+ },
+ {
+  "id": "N180",
+  "labels": [
+   "Money/Self assessment checklist.md",
+   "Money/报税 reminder.md"
+  ],
+  "why": "tax return"
+ },
+ {
+  "id": "I166",
+  "labels": [
+   "Papers/Latent Diffusion.md"
+  ],
+  "why": "diffusion in compressed space"
+ },
+ {
+  "id": "O125",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "H175",
+  "labels": [
+   "Research/World models/Pushing benchmark setup.md"
+  ],
+  "why": "pushing benchmark"
+ },
+ {
+  "id": "L220",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "M205",
+  "labels": [
+   "Tea/肉桂.md"
+  ],
+  "why": "rou gui tasting"
+ },
+ {
+  "id": "J101",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "H223",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "M045",
+  "labels": [
+   "Tea/Tea and running.md"
+  ],
+  "why": "no strong tea before long run"
+ },
+ {
+  "id": "I128",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "N024",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "O007",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "L010",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "O033",
+  "labels": [
+   "Travel/Skye spending.md"
+  ],
+  "why": "trip spending lessons"
+ },
+ {
+  "id": "O239",
+  "labels": [
+   "Travel/ICRA packing list.md"
+  ],
+  "why": "packing for conference"
+ },
+ {
+  "id": "K141",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "K216",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "M043",
+  "labels": [
+   "Running/Intervals 6x800.md"
+  ],
+  "why": "track session"
+ },
+ {
+  "id": "H027",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "O069",
+  "labels": [
+   "Chinese/成语 in lab meeting.md"
+  ],
+  "why": "idiom in lab"
+ },
+ {
+  "id": "N225",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "K135",
+  "labels": [
+   "Maths/高斯分布的性质.md",
+   "Maths/Kalman filter.md"
+  ],
+  "why": "gaussian closure filtering"
+ },
+ {
+  "id": "M088",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "K036",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "I024",
+  "labels": [
+   "Ideas/Gripper failure taxonomy.md"
+  ],
+  "why": "failure piles"
+ },
+ {
+  "id": "N119",
+  "labels": [
+   "People/Reference letter for Wei.md"
+  ],
+  "why": "PhD reference letter"
+ },
+ {
+  "id": "L087",
+  "labels": [
+   "Music/Guitar vs running time.md"
+  ],
+  "why": "practice slots"
+ },
+ {
+  "id": "K248",
+  "labels": [
+   "Go/London Go club.md"
+  ],
+  "why": "club etiquette"
+ },
+ {
+  "id": "H247",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "I052",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "H144",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "K054",
+  "labels": [
+   "Home/Upstairs neighbours.md"
+  ],
+  "why": "trumpet next door"
+ },
+ {
+  "id": "M184",
+  "labels": [
+   "Cycling/Winter commute kit.md"
+  ],
+  "why": "hi-vis gloves merino"
+ },
+ {
+  "id": "K211",
+  "labels": [
+   "Code/训练不收敛排查.md"
+  ],
+  "why": "training stalled checklist"
+ },
+ {
+  "id": "H035",
+  "labels": [
+   "Research/World models/FVD is not enough.md"
+  ],
+  "why": "real vs imagined video test"
+ },
+ {
+  "id": "N239",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "I144",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "H224",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "J011",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "H017",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "N090",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "I245",
+  "labels": [
+   "Papers/Implicit BC.md"
+  ],
+  "why": "energy-based policy"
+ },
+ {
+  "id": "I141",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "L154",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "I238",
+  "labels": [
+   "Papers/Is Sora a world model.md"
+  ],
+  "why": "looks right vs understands physics"
+ },
+ {
+  "id": "O098",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "H117",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "K038",
+  "labels": [
+   "Code/profiling a training step.md"
+  ],
+  "why": "timing decorator"
+ },
+ {
+  "id": "L084",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "L210",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "L095",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "J110",
+  "labels": [
+   "Projects/Gripper/Leak at finger base.md",
+   "Projects/Gripper/Delamination.md"
+  ],
+  "why": "barb leak"
+ },
+ {
+  "id": "I006",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "J001",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "L130",
+  "labels": [
+   "Films/三体剧集.md"
+  ],
+  "why": "TV adaptation disappointing"
+ },
+ {
+  "id": "O146",
+  "labels": [
+   "Home/洗衣机异响.md"
+  ],
+  "why": "washing machine spluttering"
+ },
+ {
+  "id": "I071",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "K119",
+  "labels": [
+   "Code/pdb and breakpoint.md"
+  ],
+  "why": "post-mortem debugger"
+ },
+ {
+  "id": "K223",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "O124",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "N038",
+  "labels": [
+   "Home/Bedroom ceiling damp patch.md"
+  ],
+  "why": "brown patch above window"
+ },
+ {
+  "id": "O084",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "N211",
+  "labels": [
+   "Home/Winter heating costs.md"
+  ],
+  "why": "energy bills"
+ },
+ {
+  "id": "J208",
+  "labels": [
+   "Projects/Gripper/Pressure sensor choice.md"
+  ],
+  "why": "barometer vs Freescale"
+ },
+ {
+  "id": "L017",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "K169",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "K209",
+  "labels": [
+   "Go/Enclosure joseki cheat sheet.md"
+  ],
+  "why": "corner sequences"
+ },
+ {
+  "id": "I080",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "L227",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "I233",
+  "labels": [
+   "Ideas/Lab reading group format.md"
+  ],
+  "why": "critique session"
+ },
+ {
+  "id": "M165",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "L159",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "M064",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "I093",
+  "labels": [
+   "Ideas/论文 intro 写不出来.md",
+   "Research/World models/Why I keep rewriting the intro.md"
+  ],
+  "why": "opening paragraph stuck"
+ },
+ {
+  "id": "K177",
+  "labels": [
+   "Maths/Extended Kalman filter linearisation.md"
+  ],
+  "why": "re-linearise Jacobian"
+ },
+ {
+  "id": "K128",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "K001",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "O021",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "J034",
+  "labels": [
+   "Projects/Gripper/Pump noise.md"
+  ],
+  "why": "exhaust muffler"
+ },
+ {
+  "id": "J117",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "N231",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "H073",
+  "labels": [
+   "Research/World models/Paper reading backlog.md"
+  ],
+  "why": "reading order"
+ },
+ {
+  "id": "N036",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "M227",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "O095",
+  "labels": [
+   "Travel/成都想吃的.md",
+   "Cooking/Chengdu 想吃的 list.md"
+  ],
+  "why": "food hit list for Chengdu"
+ },
+ {
+  "id": "M030",
+  "labels": [
+   "Running/Should I do a 10k first.md"
+  ],
+  "why": "10k as fitness check"
+ },
+ {
+  "id": "K132",
+  "labels": [
+   "Maths/旋转矩阵 vs 欧拉角.md",
+   "Maths/SO(3) vs quaternions.md"
+  ],
+  "why": "gimbal lock"
+ },
+ {
+  "id": "N086",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "N078",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "H095",
+  "labels": [
+   "Projects/Gripper/Slip detection idea.md"
+  ],
+  "why": "pressure signal as sensor"
+ },
+ {
+  "id": "I152",
+  "labels": [
+   "Research/Robot learning/Offline RL vs BC.md",
+   "Papers/Offline RL tutorial.md"
+  ],
+  "why": "offline RL pessimism"
+ },
+ {
+  "id": "H108",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "H028",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "H138",
+  "labels": [
+   "Research/World models/Seed variance.md",
+   "Research/Robot learning/Seeds.md"
+  ],
+  "why": "seed spread"
+ },
+ {
+  "id": "I077",
+  "labels": [
+   "Research/Robot learning/Spacemouse vs VR teleop.md"
+  ],
+  "why": "headset teleop"
+ },
+ {
+  "id": "K170",
+  "labels": [
+   "Maths/Hessian 为什么重要.md",
+   "Maths/为什么 Hessian 的特征值决定 step size.md"
+  ],
+  "why": "saddle points Hessian"
+ },
+ {
+  "id": "O195",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "H023",
+  "labels": [
+   "Research/World models/DreamerV3 symlog trick.md"
+  ],
+  "why": "symlog targets"
+ },
+ {
+  "id": "J054",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "M236",
+  "labels": [
+   "Running/Half marathon 目标.md"
+  ],
+  "why": "time target"
+ },
+ {
+  "id": "M145",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "O132",
+  "labels": [
+   "Travel/Gifts for parents.md"
+  ],
+  "why": "posting gifts home"
+ },
+ {
+  "id": "M242",
+  "labels": [
+   "Tea/第七泡.md"
+  ],
+  "why": "seventh infusion"
+ },
+ {
+  "id": "L089",
+  "labels": [
+   "Photography/暗房 workshop signup.md"
+  ],
+  "why": "darkroom printing session"
+ },
+ {
+  "id": "N242",
+  "labels": [
+   "Cooking/周日 meal prep.md"
+  ],
+  "why": "prep for the week"
+ },
+ {
+  "id": "M200",
+  "labels": [
+   "Cycling/Brighton 之后.md"
+  ],
+  "why": "sore after long ride"
+ },
+ {
+  "id": "L243",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "I146",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "H112",
+  "labels": [
+   "Research/World models/世界模型 综述笔记.md"
+  ],
+  "why": "disagree with survey"
+ },
+ {
+  "id": "J078",
+  "labels": [
+   "Projects/Gripper/Grip force measurement rig.md"
+  ],
+  "why": "load cells per finger"
+ },
+ {
+  "id": "I214",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "O174",
+  "labels": [],
+  "why": "no clear note"
+ },
+ {
+  "id": "N049",
+  "labels": [
+   "Home/家里的茶桌.md"
+  ],
+  "why": "tea table corner"
+ },
+ {
+  "id": "H072",
+  "labels": [
+   "Projects/Gripper/Slip detection idea.md"
+  ],
+  "why": "pressure trace classifier"
+ },
+ {
+  "id": "H043",
+  "labels": [
+   "Projects/Gripper/Paper outline.md",
+   "Projects/Gripper/Grasp success table.md"
+  ],
+  "why": "rigid vs soft comparison"
+ },
+ {
+  "id": "N246",
+  "labels": [],
+  "why": "no clear note"
+ }
+]

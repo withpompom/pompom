@@ -1,0 +1,9 @@
+struct EmptyCollectionView: View {
+    var body: some View {
+        VStack(spacing: 12) {
+            Image(systemName: "leaf")
+            Text("还没有观察记录")
+            Text("从今天看到的一片叶子开始吧。")
+        }
+    }
+}

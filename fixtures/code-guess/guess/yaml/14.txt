@@ -1,0 +1,9 @@
+scene:
+  name: greenhouse
+  lighting:
+    ambient: [0.25, 0.31, 0.28]
+    sun_angle: 34
+  entities:
+    - prefab: seedling
+      position: [3, 0, 8]
+      scale: 0.8

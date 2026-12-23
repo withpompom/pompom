@@ -1,0 +1,777 @@
+# Pompom's release (docs/release-workflow.md). Runs only for a version tag, and builds only when
+# that tag is signed by the release key whose fingerprint release/ keeps, on a commit main holds.
+# Mac and Linux bundles are built and tried on their own systems. Windows uses the friends' Unix
+# zip tools on Linux and is tried on Windows. The launcher and zip ship unsigned until SignPath.
+# A separate job scans the archives for private strings. The release includes the bundles, sums,
+# install.sh, install.ps1 and the Homebrew formula, attested, in a DRAFT release. It never publishes:
+# the draft is read and published by hand.
+#
+# Rules kept by test/release-workflow.test.ts (scripts/release/rules.ts): no permission at the top;
+# each job only what it needs (contents: write only where the draft is made, id-token and
+# attestations: write only where the attestations are made); every action GitHub's own and pinned
+# to a full commit; nothing cached; checkout keeps no credentials; every job waits for the tag
+# check; one build job a target, each uploading one artifact, every artifact taken by the ID and
+# checked against the digest its upload step gave, never by name; the private strings only in the
+# scan's one step, in a job that installs nothing.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify-tag:
+    name: Check the tag's signature
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Checked Node
+        id: node
+        uses: ./.github/actions/node
+      # Only main's history and this one tag, with the tag object itself (checkout's own fetch
+      # keeps only the commit). The token is read-only, and only git sees it.
+      - name: Fetch main and the tag, and nothing else
+        env:
+          TAG: ${{ github.ref_name }}
+          TOKEN: ${{ github.token }}
+        run: |
+          printf '%s\n' "$TAG" | grep -Eqx 'v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?' || { echo "Not a version tag."; exit 1; }
+          auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="http.$GITHUB_SERVER_URL/.extraheader" \
+            GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth" \
+            git fetch --no-tags --unshallow origin \
+            "+refs/heads/main:refs/remotes/origin/main" "+refs/tags/$TAG:refs/tags/$TAG"
+      - name: Check the tag
+        id: check
+        env:
+          TAG: ${{ github.ref_name }}
+          COMMIT: ${{ github.sha }}
+          NODE: ${{ steps.node.outputs.node }}
+        run: |
+          "$NODE" scripts/release/verify-tag.ts "$TAG" --main refs/remotes/origin/main --commit "$COMMIT"
+          echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
+
+  # One job a target, so each one's result is its own: the release goes ahead without Intel
+  # (best effort, release plan D14) only when needs.build-darwin-x64.result says it failed. The
+  # four native builds have the same steps. Windows runs its three trials in a separate job.
+  build-darwin-arm64:
+    name: Bundle (darwin-arm64)
+    needs: verify-tag
+    runs-on: macos-15
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    # The one artifact's ID and digest, as its upload step gave them: the later jobs take it by
+    # these alone, since a name can be deleted and uploaded again by any job of the run.
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
+      artifact-digest: ${{ steps.upload.outputs.artifact-digest }}
+    env:
+      VERSION: ${{ needs.verify-tag.outputs.version }}
+      TARGET: darwin-arm64
+      ARCHIVE: tar.gz
+      GITLEAKS: darwin_arm64
+      GITLEAKS_SHA256: b40ab0ae55c505963e365f271a8d3846efbc170aa17f2607f13df610a9aeb6a5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Node, pnpm and the dependencies
+        uses: ./.github/actions/setup
+      - name: Install gitleaks (checked against its pinned SHA-256)
+        run: |
+          archive="$RUNNER_TEMP/gitleaks.tar.gz"
+          curl --proto '=https' --tlsv1.2 -fsSL -o "$archive" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_${GITLEAKS}.tar.gz"
+          echo "${GITLEAKS_SHA256}  $archive" | shasum -a 256 -c -
+          mkdir "$RUNNER_TEMP/gitleaks"
+          tar -xzf "$archive" -C "$RUNNER_TEMP/gitleaks" gitleaks
+          echo "$RUNNER_TEMP/gitleaks" >> "$GITHUB_PATH"
+      - name: Check the build runner
+        run: |
+          here=$(pnpm exec node -p 'process.platform + "-" + process.arch')
+          test "$here" = "$TARGET" || { echo "This runner is $here, not $TARGET."; exit 1; }
+      - name: Build the bundle
+        run: pnpm -s bundle --version "$VERSION" --target "$TARGET"
+      # Every check but the private strings, which this job never holds (the scan below).
+      - name: The checked bundle's checks
+        run: pnpm -s friends:bundle --release "build/bundle/pompom-$VERSION-$TARGET"
+      - name: Run the bundle from its archive
+        run: |
+          out="$RUNNER_TEMP/try"
+          mkdir "$out"
+          tar -xzf "build/bundle/pompom-$VERSION-$TARGET.tar.gz" -C "$out"
+          test "$(cat "$out/pompom-$VERSION-$TARGET/VERSION")" = "$VERSION"
+          env -i HOME="$out" PATH=/usr/bin:/bin "$out/pompom-$VERSION-$TARGET/bin/pompom" --help
+      # The PDF processes from the bundle: pdf.js reads a PDF's text, and the canvas's native part for
+      # this system draws its first page (capture step 4, packaging).
+      - name: Read a PDF with the bundle
+        run: pnpm -s exec tsx --conditions=source scripts/bundle/pdf-smoke.ts "$RUNNER_TEMP/try/pompom-$VERSION-$TARGET"
+      # The picture reader from the bundle, inside its wall; a bundle with none passes (docs/picture-reader-plan.md, step 6).
+      - name: Read a picture with the bundle
+        run: pnpm -s exec tsx --conditions=source scripts/bundle/reader-smoke.ts "$RUNNER_TEMP/try/pompom-$VERSION-$TARGET"
+      - id: upload
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: bundle-${{ env.TARGET }}
+          path: |
+            build/bundle/pompom-${{ env.VERSION }}-${{ env.TARGET }}.${{ env.ARCHIVE }}
+            build/bundle/pompom-${{ env.VERSION }}-${{ env.TARGET }}.${{ env.ARCHIVE }}.sha256
+            build/bundle/pompom-${{ env.VERSION }}-${{ env.TARGET }}.${{ env.ARCHIVE }}.check.json
+          if-no-files-found: error
+          retention-days: 7
+
+  build-darwin-x64:
+    name: Bundle (darwin-x64, best effort)
+    needs: verify-tag
+    runs-on: macos-15-intel
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    # The one artifact's ID and digest, as its upload step gave them: the later jobs take it by
+    # these alone, since a name can be deleted and uploaded again by any job of the run.
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
+      artifact-digest: ${{ steps.upload.outputs.artifact-digest }}
+    env:
+      VERSION: ${{ needs.verify-tag.outputs.version }}
+      TARGET: darwin-x64
+      ARCHIVE: tar.gz
+      GITLEAKS: darwin_x64
+      GITLEAKS_SHA256: dfe101a4db2255fc85120ac7f3d25e4342c3c20cf749f2c20a18081af1952709
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Node, pnpm and the dependencies
+        uses: ./.github/actions/setup
+      - name: Install gitleaks (checked against its pinned SHA-256)
+        run: |
+          archive="$RUNNER_TEMP/gitleaks.tar.gz"
+          curl --proto '=https' --tlsv1.2 -fsSL -o "$archive" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_${GITLEAKS}.tar.gz"
+          echo "${GITLEAKS_SHA256}  $archive" | shasum -a 256 -c -
+          mkdir "$RUNNER_TEMP/gitleaks"
+          tar -xzf "$archive" -C "$RUNNER_TEMP/gitleaks" gitleaks
+          echo "$RUNNER_TEMP/gitleaks" >> "$GITHUB_PATH"
+      - name: Check the build runner
+        run: |
+          here=$(pnpm exec node -p 'process.platform + "-" + process.arch')
+          test "$here" = "$TARGET" || { echo "This runner is $here, not $TARGET."; exit 1; }
+      - name: Build the bundle
+        run: pnpm -s bundle --version "$VERSION" --target "$TARGET"
+      # Every check but the private strings, which this job never holds (the scan below).
+      - name: The checked bundle's checks
+        run: pnpm -s friends:bundle --release "build/bundle/pompom-$VERSION-$TARGET"
+      - name: Run the bundle from its archive
+        run: |
+          out="$RUNNER_TEMP/try"
+          mkdir "$out"
+          tar -xzf "build/bundle/pompom-$VERSION-$TARGET.tar.gz" -C "$out"
+          test "$(cat "$out/pompom-$VERSION-$TARGET/VERSION")" = "$VERSION"
+          env -i HOME="$out" PATH=/usr/bin:/bin "$out/pompom-$VERSION-$TARGET/bin/pompom" --help
+      # The PDF processes from the bundle: pdf.js reads a PDF's text, and the canvas's native part for
+      # this system draws its first page (capture step 4, packaging).
+      - name: Read a PDF with the bundle
+        run: pnpm -s exec tsx --conditions=source scripts/bundle/pdf-smoke.ts "$RUNNER_TEMP/try/pompom-$VERSION-$TARGET"
+      # The picture reader from the bundle, inside its wall; a bundle with none passes (docs/picture-reader-plan.md, step 6).
+      - name: Read a picture with the bundle
+        run: pnpm -s exec tsx --conditions=source scripts/bundle/reader-smoke.ts "$RUNNER_TEMP/try/pompom-$VERSION-$TARGET"
+      - id: upload
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: bundle-${{ env.TARGET }}
+          path: |
+            build/bundle/pompom-${{ env.VERSION }}-${{ env.TARGET }}.${{ env.ARCHIVE }}
+            build/bundle/pompom-${{ env.VERSION }}-${{ env.TARGET }}.${{ env.ARCHIVE }}.sha256
+            build/bundle/pompom-${{ env.VERSION }}-${{ env.TARGET }}.${{ env.ARCHIVE }}.check.json
+          if-no-files-found: error
+          retention-days: 7
+
+  build-linux-x64:
+    name: Bundle (linux-x64)
+    needs: verify-tag
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    # The one artifact's ID and digest, as its upload step gave them: the later jobs take it by
+    # these alone, since a name can be deleted and uploaded again by any job of the run.
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
+      artifact-digest: ${{ steps.upload.outputs.artifact-digest }}
+    env:
+      VERSION: ${{ needs.verify-tag.outputs.version }}
+      TARGET: linux-x64
+      ARCHIVE: tar.gz
+      # No picture reader on Linux in 0.1.0, said in the release notes.
+      POMPOM_READER: "off"
+      GITLEAKS: linux_x64
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Node, pnpm and the dependencies
+        uses: ./.github/actions/setup
+      - name: Install gitleaks (checked against its pinned SHA-256)
+        run: |
+          archive="$RUNNER_TEMP/gitleaks.tar.gz"
+          curl --proto '=https' --tlsv1.2 -fsSL -o "$archive" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_${GITLEAKS}.tar.gz"
+          echo "${GITLEAKS_SHA256}  $archive" | shasum -a 256 -c -
+          mkdir "$RUNNER_TEMP/gitleaks"
+          tar -xzf "$archive" -C "$RUNNER_TEMP/gitleaks" gitleaks
+          echo "$RUNNER_TEMP/gitleaks" >> "$GITHUB_PATH"
+      - name: Check the build runner
+        run: |
+          here=$(pnpm exec node -p 'process.platform + "-" + process.arch')
+          test "$here" = "$TARGET" || { echo "This runner is $here, not $TARGET."; exit 1; }
+      - name: Build the bundle
+        run: pnpm -s bundle --version "$VERSION" --target "$TARGET"
+      # Every check but the private strings, which this job never holds (the scan below).
+      - name: The checked bundle's checks
+        run: pnpm -s friends:bundle --release "build/bundle/pompom-$VERSION-$TARGET"
+      - name: Run the bundle from its archive
+        run: |
+          out="$RUNNER_TEMP/try"
+          mkdir "$out"
+          tar -xzf "build/bundle/pompom-$VERSION-$TARGET.tar.gz" -C "$out"
+          test "$(cat "$out/pompom-$VERSION-$TARGET/VERSION")" = "$VERSION"
+          env -i HOME="$out" PATH=/usr/bin:/bin "$out/pompom-$VERSION-$TARGET/bin/pompom" --help
+      # The PDF processes from the bundle: pdf.js reads a PDF's text, and the canvas's native part for
+      # this system draws its first page (capture step 4, packaging).
+      - name: Read a PDF with the bundle
+        run: pnpm -s exec tsx --conditions=source scripts/bundle/pdf-smoke.ts "$RUNNER_TEMP/try/pompom-$VERSION-$TARGET"
+      # The picture reader from the bundle, inside its wall; a bundle with none passes (docs/picture-reader-plan.md, step 6).
+      - name: Read a picture with the bundle
+        run: pnpm -s exec tsx --conditions=source scripts/bundle/reader-smoke.ts "$RUNNER_TEMP/try/pompom-$VERSION-$TARGET"
+      - id: upload
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: bundle-${{ env.TARGET }}
+          path: |
+            build/bundle/pompom-${{ env.VERSION }}-${{ env.TARGET }}.${{ env.ARCHIVE }}
+            build/bundle/pompom-${{ env.VERSION }}-${{ env.TARGET }}.${{ env.ARCHIVE }}.sha256
+            build/bundle/pompom-${{ env.VERSION }}-${{ env.TARGET }}.${{ env.ARCHIVE }}.check.json
+          if-no-files-found: error
+          retention-days: 7
+
+  build-linux-arm64:
+    name: Bundle (linux-arm64)
+    needs: verify-tag
+    runs-on: ubuntu-22.04-arm
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    # The one artifact's ID and digest, as its upload step gave them: the later jobs take it by
+    # these alone, since a name can be deleted and uploaded again by any job of the run.
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
+      artifact-digest: ${{ steps.upload.outputs.artifact-digest }}
+    env:
+      VERSION: ${{ needs.verify-tag.outputs.version }}
+      TARGET: linux-arm64
+      ARCHIVE: tar.gz
+      # No picture reader on Linux in 0.1.0, said in the release notes.
+      POMPOM_READER: "off"
+      GITLEAKS: linux_arm64
+      GITLEAKS_SHA256: e4a487ee7ccd7d3a7f7ec08657610aa3606637dab924210b3aee62570fb4b080
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Node, pnpm and the dependencies
+        uses: ./.github/actions/setup
+      - name: Install gitleaks (checked against its pinned SHA-256)
+        run: |
+          archive="$RUNNER_TEMP/gitleaks.tar.gz"
+          curl --proto '=https' --tlsv1.2 -fsSL -o "$archive" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_${GITLEAKS}.tar.gz"
+          echo "${GITLEAKS_SHA256}  $archive" | shasum -a 256 -c -
+          mkdir "$RUNNER_TEMP/gitleaks"
+          tar -xzf "$archive" -C "$RUNNER_TEMP/gitleaks" gitleaks
+          echo "$RUNNER_TEMP/gitleaks" >> "$GITHUB_PATH"
+      - name: Check the build runner
+        run: |
+          here=$(pnpm exec node -p 'process.platform + "-" + process.arch')
+          test "$here" = "$TARGET" || { echo "This runner is $here, not $TARGET."; exit 1; }
+      - name: Build the bundle
+        run: pnpm -s bundle --version "$VERSION" --target "$TARGET"
+      # Every check but the private strings, which this job never holds (the scan below).
+      - name: The checked bundle's checks
+        run: pnpm -s friends:bundle --release "build/bundle/pompom-$VERSION-$TARGET"
+      - name: Run the bundle from its archive
+        run: |
+          out="$RUNNER_TEMP/try"
+          mkdir "$out"
+          tar -xzf "build/bundle/pompom-$VERSION-$TARGET.tar.gz" -C "$out"
+          test "$(cat "$out/pompom-$VERSION-$TARGET/VERSION")" = "$VERSION"
+          env -i HOME="$out" PATH=/usr/bin:/bin "$out/pompom-$VERSION-$TARGET/bin/pompom" --help
+      # The PDF processes from the bundle: pdf.js reads a PDF's text, and the canvas's native part for
+      # this system draws its first page (capture step 4, packaging).
+      - name: Read a PDF with the bundle
+        run: pnpm -s exec tsx --conditions=source scripts/bundle/pdf-smoke.ts "$RUNNER_TEMP/try/pompom-$VERSION-$TARGET"
+      # The picture reader from the bundle, inside its wall; a bundle with none passes (docs/picture-reader-plan.md, step 6).
+      - name: Read a picture with the bundle
+        run: pnpm -s exec tsx --conditions=source scripts/bundle/reader-smoke.ts "$RUNNER_TEMP/try/pompom-$VERSION-$TARGET"
+      - id: upload
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: bundle-${{ env.TARGET }}
+          path: |
+            build/bundle/pompom-${{ env.VERSION }}-${{ env.TARGET }}.${{ env.ARCHIVE }}
+            build/bundle/pompom-${{ env.VERSION }}-${{ env.TARGET }}.${{ env.ARCHIVE }}.sha256
+            build/bundle/pompom-${{ env.VERSION }}-${{ env.TARGET }}.${{ env.ARCHIVE }}.check.json
+          if-no-files-found: error
+          retention-days: 7
+
+  build-win32-x64:
+    name: Bundle (win32-x64)
+    needs: verify-tag
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    # The one artifact's ID and digest, as its upload step gave them: the later jobs take it by
+    # these alone, since a name can be deleted and uploaded again by any job of the run.
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
+      artifact-digest: ${{ steps.upload.outputs.artifact-digest }}
+    env:
+      VERSION: ${{ needs.verify-tag.outputs.version }}
+      TARGET: win32-x64
+      ARCHIVE: zip
+      # No picture reader on Windows in 0.1.0 (Windows card 1 (a)), even on an image with MinGW.
+      POMPOM_READER: "off"
+      GITLEAKS: linux_x64
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Node, pnpm and the dependencies
+        uses: ./.github/actions/setup
+      - name: Install gitleaks (checked against its pinned SHA-256)
+        run: |
+          archive="$RUNNER_TEMP/gitleaks.tar.gz"
+          curl --proto '=https' --tlsv1.2 -fsSL -o "$archive" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_${GITLEAKS}.tar.gz"
+          echo "${GITLEAKS_SHA256}  $archive" | shasum -a 256 -c -
+          mkdir "$RUNNER_TEMP/gitleaks"
+          tar -xzf "$archive" -C "$RUNNER_TEMP/gitleaks" gitleaks
+          echo "$RUNNER_TEMP/gitleaks" >> "$GITHUB_PATH"
+      # Windows' bundle is made across on Linux with the friends' zip tools.
+      - name: Check the build runner
+        run: |
+          here=$(pnpm exec node -p 'process.platform + "-" + process.arch')
+          test "$here" = "linux-x64" || { echo "This runner is $here, not linux-x64."; exit 1; }
+      - name: Build the bundle
+        run: pnpm -s bundle --version "$VERSION" --target "$TARGET"
+      # Every check but the private strings, which this job never holds (the scan below).
+      - name: The checked bundle's checks
+        run: pnpm -s friends:bundle --release "build/bundle/pompom-$VERSION-$TARGET"
+      - id: upload
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: bundle-${{ env.TARGET }}
+          path: |
+            build/bundle/pompom-${{ env.VERSION }}-${{ env.TARGET }}.${{ env.ARCHIVE }}
+            build/bundle/pompom-${{ env.VERSION }}-${{ env.TARGET }}.${{ env.ARCHIVE }}.sha256
+            build/bundle/pompom-${{ env.VERSION }}-${{ env.TARGET }}.${{ env.ARCHIVE }}.check.json
+          if-no-files-found: error
+          retention-days: 7
+
+  try-win32-x64:
+    name: Try the Windows bundle
+    needs: [verify-tag, build-win32-x64]
+    runs-on: windows-2025
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      VERSION: ${{ needs.verify-tag.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Node, pnpm and the dependencies
+        uses: ./.github/actions/setup
+      - name: A temporary folder of the account's own, on Windows
+        run: |
+          $t = Join-Path $env:USERPROFILE "pompom-tmp"
+          New-Item -ItemType Directory -Force $t | Out-Null
+          "TEMP=$t" >> $env:GITHUB_ENV
+          "TMP=$t" >> $env:GITHUB_ENV
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          artifact-ids: ${{ needs.build-win32-x64.outputs.artifact-id }}
+          path: build/artifacts/win32-x64
+          skip-decompress: true
+          digest-mismatch: error
+      - name: Check the download and the Windows zip
+        env:
+          DIGEST: ${{ needs.build-win32-x64.outputs.artifact-digest }}
+        run: |
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $files = @(Get-ChildItem -LiteralPath 'build/artifacts/win32-x64' -Force)
+          if ($files.Count -ne 1 -or $files[0].PSIsContainer -or $files[0].LinkType) {
+            throw 'The download must be one plain file.'
+          }
+          $artifact = $files[0].FullName
+          if ((Get-FileHash -LiteralPath $artifact -Algorithm SHA256).Hash -ne $env:DIGEST) {
+            throw 'The download differs from the artifact the Windows build uploaded.'
+          }
+          $name = "pompom-$env:VERSION-win32-x64.zip"
+          $expected = [string[]]@($name, "$name.sha256", "$name.check.json")
+          $from = (New-Item -ItemType Directory -Path "$env:TEMP\artifact").FullName
+          $zip = [IO.Compression.ZipFile]::OpenRead($artifact)
+          try {
+            $names = [Collections.Generic.HashSet[string]]::new($expected)
+            if ($zip.Entries.Count -ne 3 -or !$names.SetEquals([string[]]$zip.Entries.FullName)) {
+              throw 'The artifact must hold the Windows zip, its sum and its check.'
+            }
+            foreach ($entry in $zip.Entries) {
+              $type = ($entry.ExternalAttributes -shr 16) -band 0xf000
+              # Unix file type (when set), and Windows directory and reparse point attributes.
+              $special = [IO.FileAttributes]::Directory -bor [IO.FileAttributes]::ReparsePoint
+              if ($type -notin 0, 0x8000 -or ($entry.ExternalAttributes -band $special)) {
+                throw 'The artifact must hold plain files.'
+              }
+              [IO.Compression.ZipFileExtensions]::ExtractToFile($entry, (Join-Path $from $entry.FullName))
+            }
+          } finally {
+            $zip.Dispose()
+          }
+          $hash = (Get-FileHash -LiteralPath "$from\$name" -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ([IO.File]::ReadAllText("$from\$name.sha256") -cne "$hash  $name`n") {
+            throw 'The sum file must name the Windows zip and its SHA-256.'
+          }
+      - name: Compare the two Windows unpackers
+        run: |
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $archive = "$env:TEMP\artifact\pompom-$env:VERSION-win32-x64.zip"
+          $tar = New-Item -ItemType Directory -Path "$env:TEMP\tar"
+          $dotnet = New-Item -ItemType Directory -Path "$env:TEMP\dotnet"
+          & 'C:\Windows\System32\tar.exe' -xf $archive -C $tar.FullName
+          if ($LASTEXITCODE -ne 0) { throw 'tar.exe could not unpack the Windows zip.' }
+          [IO.Compression.ZipFile]::ExtractToDirectory($archive, $dotnet.FullName)
+
+          function Get-Tree($root) {
+            foreach ($item in (Get-ChildItem -LiteralPath $root -Force -Recurse)) {
+              $path = [IO.Path]::GetRelativePath($root, $item.FullName)
+              if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw "Link in bundle: $path" }
+              if ($item.PSIsContainer) { "$path/" }
+              else { "$path $((Get-FileHash -LiteralPath $item.FullName -Algorithm SHA256).Hash)" }
+            }
+          }
+          $listing = [Collections.Generic.HashSet[string]]::new([string[]]@(Get-Tree $tar.FullName))
+          if (!$listing.SetEquals([string[]]@(Get-Tree $dotnet.FullName))) {
+            throw 'tar.exe and .NET disagree on the names or contents in the Windows zip.'
+          }
+      - name: Run the bundle from its archive
+        run: |
+          $bundle = "$env:TEMP\tar\pompom-$env:VERSION-win32-x64"
+          if ((Get-Content -LiteralPath "$bundle\VERSION" -Raw).TrimEnd() -cne $env:VERSION) {
+            throw 'The Windows bundle has the wrong version.'
+          }
+          if (Test-Path -LiteralPath "$bundle\reader") {
+            throw 'The Windows bundle holds a picture reader, which 0.1.0 leaves out on Windows.'
+          }
+          # The runner's own Node, npm and pnpm settings must not reach the bundle's Node.
+          Get-ChildItem Env: | Where-Object { $_.Name -match '^(NODE_|npm_|PNPM)' } |
+            ForEach-Object { Remove-Item -LiteralPath "Env:$($_.Name)" }
+          & "$bundle\bin\pompom.cmd" --help
+      - name: Read a PDF with the bundle
+        run: pnpm -s exec tsx --conditions=source scripts/bundle/pdf-smoke.ts "$env:TEMP\tar\pompom-$env:VERSION-win32-x64"
+      - name: Read a picture with the bundle
+        run: pnpm -s exec tsx --conditions=source scripts/bundle/reader-smoke.ts "$env:TEMP\tar\pompom-$env:VERSION-win32-x64"
+
+  # The private strings, apart from the builds: this job installs nothing and runs no dependency's
+  # code, only the runner's tools, a Node checked against release/node-sums.json and the
+  # repository's self-contained scan. The secret is in the scan's one step and nowhere else.
+  private-strings:
+    name: The private strings (nothing installed)
+    needs: [verify-tag, build-darwin-arm64, build-darwin-x64, build-linux-x64, build-linux-arm64, build-win32-x64, try-win32-x64]
+    if: ${{ !cancelled() && needs.verify-tag.result == 'success' && needs.build-darwin-arm64.result == 'success' && needs.build-linux-x64.result == 'success' && needs.build-linux-arm64.result == 'success' && needs.build-win32-x64.result == 'success' && needs.try-win32-x64.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    # Holds the private strings, given only to runs for v* tags.
+    environment: release-checks
+    permissions:
+      contents: read
+    outputs:
+      scanned: ${{ steps.passed.outputs.scanned }}
+    env:
+      VERSION: ${{ needs.verify-tag.outputs.version }}
+      INTEL: ${{ needs.build-darwin-x64.result == 'success' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Checked Node
+        id: node
+        uses: ./.github/actions/node
+      # Each target's artifact by the ID its build's upload step gave, as uploaded (the zip), into a
+      # folder of its own; take-bundle.sh checks it against the digest the same step gave.
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          artifact-ids: ${{ needs.build-darwin-arm64.outputs.artifact-id }}
+          path: build/artifacts/darwin-arm64
+          skip-decompress: true
+          digest-mismatch: error
+      - if: needs.build-darwin-x64.result == 'success'
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          artifact-ids: ${{ needs.build-darwin-x64.outputs.artifact-id }}
+          path: build/artifacts/darwin-x64
+          skip-decompress: true
+          digest-mismatch: error
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          artifact-ids: ${{ needs.build-linux-x64.outputs.artifact-id }}
+          path: build/artifacts/linux-x64
+          skip-decompress: true
+          digest-mismatch: error
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          artifact-ids: ${{ needs.build-linux-arm64.outputs.artifact-id }}
+          path: build/artifacts/linux-arm64
+          skip-decompress: true
+          digest-mismatch: error
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          artifact-ids: ${{ needs.build-win32-x64.outputs.artifact-id }}
+          path: build/artifacts/win32-x64
+          skip-decompress: true
+          digest-mismatch: error
+      - name: Take each target's files from its own artifact
+        env:
+          DIGESTS: darwin-arm64=${{ needs.build-darwin-arm64.outputs.artifact-digest }} darwin-x64=${{ needs.build-darwin-x64.outputs.artifact-digest }} linux-x64=${{ needs.build-linux-x64.outputs.artifact-digest }} linux-arm64=${{ needs.build-linux-arm64.outputs.artifact-digest }} win32-x64=${{ needs.build-win32-x64.outputs.artifact-digest }}
+        run: |
+          targets="darwin-arm64 linux-x64 linux-arm64 win32-x64"
+          if [ "$INTEL" = true ]; then targets="$targets darwin-x64"; fi
+          for t in $targets; do
+            sh scripts/release/take-bundle.sh "build/artifacts/$t" "$VERSION" "$t" build/bundle "$DIGESTS"
+          done
+      - name: Look for the private strings
+        env:
+          NODE: ${{ steps.node.outputs.node }}
+          PRIVATE_STRINGS: ${{ secrets.POMPOM_PRIVATE_STRINGS }}
+        run: '"$NODE" scripts/release/private-strings.ts --record "$RUNNER_TEMP/scanned" build/bundle/*.tar.gz build/bundle/*.zip'
+      - name: Name the archives that passed
+        id: passed
+        run: |
+          echo "scanned=$(awk '{ printf "%s%s=%s", (NR > 1 ? " " : ""), $2, $1 }' "$RUNNER_TEMP/scanned")" >> "$GITHUB_OUTPUT"
+
+  assemble:
+    name: Sums, install.sh, install.ps1 and the formula
+    needs: [verify-tag, build-darwin-arm64, build-darwin-x64, build-linux-x64, build-linux-arm64, build-win32-x64, try-win32-x64, private-strings]
+    if: ${{ !cancelled() && needs.verify-tag.result == 'success' && needs.build-darwin-arm64.result == 'success' && needs.build-linux-x64.result == 'success' && needs.build-linux-arm64.result == 'success' && needs.build-win32-x64.result == 'success' && needs.try-win32-x64.result == 'success' && needs.private-strings.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
+      artifact-digest: ${{ steps.upload.outputs.artifact-digest }}
+    env:
+      VERSION: ${{ needs.verify-tag.outputs.version }}
+      INTEL: ${{ needs.build-darwin-x64.result == 'success' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Node, pnpm and the dependencies
+        uses: ./.github/actions/setup
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          artifact-ids: ${{ needs.build-darwin-arm64.outputs.artifact-id }}
+          path: build/artifacts/darwin-arm64
+          skip-decompress: true
+          digest-mismatch: error
+      - if: needs.build-darwin-x64.result == 'success'
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          artifact-ids: ${{ needs.build-darwin-x64.outputs.artifact-id }}
+          path: build/artifacts/darwin-x64
+          skip-decompress: true
+          digest-mismatch: error
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          artifact-ids: ${{ needs.build-linux-x64.outputs.artifact-id }}
+          path: build/artifacts/linux-x64
+          skip-decompress: true
+          digest-mismatch: error
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          artifact-ids: ${{ needs.build-linux-arm64.outputs.artifact-id }}
+          path: build/artifacts/linux-arm64
+          skip-decompress: true
+          digest-mismatch: error
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          artifact-ids: ${{ needs.build-win32-x64.outputs.artifact-id }}
+          path: build/artifacts/win32-x64
+          skip-decompress: true
+          digest-mismatch: error
+      # What was checked is what ships: each archive is the one its own build's check recorded
+      # and the one the private strings scan passed.
+      - name: Take each target's files from its own artifact, as the scan passed them
+        env:
+          SCANNED: ${{ needs.private-strings.outputs.scanned }}
+          DIGESTS: darwin-arm64=${{ needs.build-darwin-arm64.outputs.artifact-digest }} darwin-x64=${{ needs.build-darwin-x64.outputs.artifact-digest }} linux-x64=${{ needs.build-linux-x64.outputs.artifact-digest }} linux-arm64=${{ needs.build-linux-arm64.outputs.artifact-digest }} win32-x64=${{ needs.build-win32-x64.outputs.artifact-digest }}
+        run: |
+          test ! -e build/bundle || { echo "build/bundle is there already."; exit 1; }
+          targets="darwin-arm64 linux-x64 linux-arm64 win32-x64"
+          if [ "$INTEL" = true ]; then targets="$targets darwin-x64"; fi
+          for t in $targets; do
+            sum=$(sh scripts/release/take-bundle.sh "build/artifacts/$t" "$VERSION" "$t" build/bundle "$DIGESTS")
+            archive="pompom-$VERSION-$t.tar.gz"
+            if [ "$t" = win32-x64 ]; then archive="pompom-$VERSION-$t.zip"; fi
+            case " $SCANNED " in
+              *" $archive=$sum "*) ;;
+              *) echo "$archive is not the archive the private strings scan passed."; exit 1 ;;
+            esac
+          done
+      - name: Stamp install.sh and install.ps1 and write the formula
+        env:
+          REPO: ${{ github.repository }}
+        run: |
+          pnpm -s linux:install-script --version "$VERSION" --repo "$REPO"
+          pnpm -s windows:install-script --version "$VERSION" --repo "$REPO"
+          pnpm -s formula --version "$VERSION" --repo "$REPO"
+      - name: Gather the release's files and their sums
+        run: |
+          mkdir dist
+          cp build/bundle/pompom-"$VERSION"-*.tar.gz build/bundle/pompom-"$VERSION"-*.zip build/install/install.sh build/install/install.ps1 build/tap/Formula/pompom.rb dist/
+          (cd dist && sha256sum -- * > SHA256SUMS && cat SHA256SUMS)
+      - id: upload
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: release-files
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  attest:
+    name: Build attestations
+    needs: [verify-tag, assemble]
+    if: ${{ !cancelled() && needs.verify-tag.result == 'success' && needs.assemble.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    # Only this job can sign: it checks out no code and runs nothing of the repository's.
+    permissions:
+      id-token: write # to sign the attestations with this run's identity
+      attestations: write # to store them with the repository
+    steps:
+      # By the ID assemble's upload step gave, as uploaded (the zip), checked against the digest the
+      # same step gave before anything in it is unpacked.
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          artifact-ids: ${{ needs.assemble.outputs.artifact-id }}
+          path: build/release-files
+          skip-decompress: true
+          digest-mismatch: error
+      - name: Check the files are assemble's, and against their sums
+        env:
+          DIGEST: ${{ needs.assemble.outputs.artifact-digest }}
+        run: |
+          set -- build/release-files/*
+          { [ $# -eq 1 ] && [ -f "$1" ] && [ ! -L "$1" ]; } || { echo "The download is not one zip."; exit 1; }
+          echo "$DIGEST  $1" | sha256sum -c -
+          if unzip -Z1 "$1" </dev/null | grep -qvx '[A-Za-z0-9][A-Za-z0-9._-]*'; then
+            echo "The release's files are not all plain names."
+            exit 1
+          fi
+          mkdir dist
+          unzip -qq "$1" -d dist </dev/null
+          (cd dist && sha256sum -c SHA256SUMS)
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            dist/*.tar.gz
+            dist/*.zip
+            dist/install.sh
+            dist/install.ps1
+            dist/pompom.rb
+
+  draft:
+    name: Draft release (never published)
+    needs: [verify-tag, assemble, attest]
+    if: ${{ !cancelled() && needs.verify-tag.result == 'success' && needs.assemble.result == 'success' && needs.attest.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    # An approval by hand, if the environment asks for it (docs/release-workflow.md).
+    environment: release
+    permissions:
+      contents: write # to make the draft release and upload its files
+    env:
+      TAG: ${{ github.ref_name }}
+      VERSION: ${{ needs.verify-tag.outputs.version }}
+      REPO: ${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      # By the ID assemble's upload step gave, as uploaded (the zip), checked against the digest the
+      # same step gave before anything in it is unpacked.
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          artifact-ids: ${{ needs.assemble.outputs.artifact-id }}
+          path: build/release-files
+          skip-decompress: true
+          digest-mismatch: error
+      - name: Check the files are assemble's, and against their sums
+        env:
+          DIGEST: ${{ needs.assemble.outputs.artifact-digest }}
+        run: |
+          set -- build/release-files/*
+          { [ $# -eq 1 ] && [ -f "$1" ] && [ ! -L "$1" ]; } || { echo "The download is not one zip."; exit 1; }
+          echo "$DIGEST  $1" | sha256sum -c -
+          if unzip -Z1 "$1" </dev/null | grep -qvx '[A-Za-z0-9][A-Za-z0-9._-]*'; then
+            echo "The release's files are not all plain names."
+            exit 1
+          fi
+          mkdir dist
+          unzip -qq "$1" -d dist </dev/null
+          (cd dist && sha256sum -c SHA256SUMS)
+      - name: Make the draft
+        run: |
+          if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
+            echo "A release for $TAG already exists; nothing is changed."
+            exit 1
+          fi
+          {
+            echo "Pompom $VERSION. A draft made by the release workflow: write the notes from"
+            echo "CHANGELOG.md, check the files, and publish by hand."
+            echo
+            echo "SHA-256:"
+            echo
+            echo '```'
+            cat dist/SHA256SUMS
+            echo '```'
+          } > "$RUNNER_TEMP/notes.md"
+          # A tag with a "-" (v0.1.0-rc.1) is a pre-release: never GitHub's latest, which Pompom's
+          # updater and release:mirror read, even if the draft is published as it is.
+          pre=""
+          case "$TAG" in *-*) pre="--prerelease --latest=false" ;; esac
+          # shellcheck disable=SC2086
+          gh release create "$TAG" --repo "$REPO" --draft --verify-tag $pre \
+            --title "Pompom $VERSION" --notes-file "$RUNNER_TEMP/notes.md" dist/*

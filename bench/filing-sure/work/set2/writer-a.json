@@ -1,0 +1,1752 @@
+[
+  {
+    "id": "T0001",
+    "lang": "en",
+    "text": "The ROS 2 QoS mismatch again, subscriber silent because of best effort. Check topic info before anything.",
+    "homes": ["Code/ROS 2 QoS mismatch.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0002",
+    "lang": "en",
+    "text": "Teleop with the VR rig gives smoother demos than dragging the arm. #research/robot-learning",
+    "homes": ["Research/Robot learning/Kinesthetic vs teleop.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0003",
+    "lang": "en",
+    "text": "Combined cameras beat overhead only by 6 points, wrist alone close behind. [camera note](Research/World models/Wrist vs overhead camera.md).",
+    "homes": ["Research/World models/Wrist vs overhead camera.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0004",
+    "lang": "en",
+    "text": "SFT then a reward model then PPO, three stages, clean slide for the lecture. #paper",
+    "homes": ["Papers/InstructGPT.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0005",
+    "lang": "en",
+    "text": "Before pressurising anything today I went through the safety checklist: eye protection on, regulator capped, clips checked.",
+    "homes": ["Projects/Gripper/Safety checklist.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0006",
+    "lang": "en",
+    "text": "Watched a pro review where she kept saying 'it feels thin'. That is the intuition I mean when comparing a policy network to human shape sense: [[Go 和 planning|Go and planning]].",
+    "homes": ["Research/Robot learning/Go 和 planning.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0007",
+    "lang": "en",
+    "text": "Only half of the thirty demos were usable. Quality over quantity, again. #research/robot-learning",
+    "homes": ["Research/Robot learning/Data quality over quantity.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0008",
+    "lang": "en",
+    "text": "Online rank 13k again after a bad Tuesday. #go/games",
+    "homes": ["Go/Rank tracker.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0009",
+    "lang": "en",
+    "text": "Kinesthetic vs teleop isn't even close for the soft gripper, the arm drags and the demos are jerky.",
+    "homes": ["Research/Robot learning/Kinesthetic vs teleop.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0010",
+    "lang": "en",
+    "text": "Analysis mode works with 4 threads and a 20-block net on the laptop. Next, plug it into the SGF parser. #code/tools",
+    "homes": ["Code/KataGo setup.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0011",
+    "lang": "en",
+    "text": "Wei used a chengyu in the meeting and Priya asked what it meant. #language/chinese/idioms",
+    "homes": ["Chinese/成语 in lab meeting.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0012",
+    "lang": "en",
+    "text": "Should I raise authorship with Okafor before or after the funding point? Try the order in [[Okafor one to one prep#Agenda]] and see.",
+    "homes": ["People/Okafor one to one prep.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0013",
+    "lang": "en",
+    "text": "Plant on the windowsill is leaning towards the light. Turn it round on Sundays.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T0014",
+    "lang": "en",
+    "text": "Octopus on the menu again, I can't eat anything that looks at me. Had the bread.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T0015",
+    "lang": "en",
+    "text": "The Flamingo resampler idea might shrink our video tokens a lot. Have to test whether gated cross-attention helps at all with two cameras.",
+    "homes": ["Papers/Flamingo.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0016",
+    "lang": "en",
+    "text": "Wrist vs overhead camera isn't a fair fight, the wrist sees contact and the overhead sees the whole bin. Use both.",
+    "homes": ["Research/World models/Wrist vs overhead camera.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0017",
+    "lang": "en",
+    "text": "Courtyard light at four, need the tripod next time. #photography",
+    "homes": ["Photography/外婆家的光.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0018",
+    "lang": "en",
+    "text": "Seed variance again: the 4% improvement disappears once you look at five seeds. Write that on the whiteboard for Tom.",
+    "homes": ["Research/World models/Seed variance.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0019",
+    "lang": "en",
+    "text": "Contrastive loss dropped planning success by 12 points, so reconstruction it is. #research/world-models/runs",
+    "homes": ["Research/World models/Contrastive loss failed.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0020",
+    "lang": "en",
+    "text": "Cycled to the lab and then wondered why I bother logging it. Strava makes the ride feel like a task.",
+    "homes": ["Cycling/Strava.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0021",
+    "lang": "en",
+    "text": "Poster tube on planes again: Ryanair want it in the hold. Ask Okafor which airline for the next conference.",
+    "homes": ["Travel/Poster tube on planes.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0022",
+    "lang": "en",
+    "text": "Spoke to Jess about the weekend, she may come on Sunday. No decision.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T0023",
+    "lang": "en",
+    "text": "Dreamer on a real quadruped, an hour to walking. Quote this in the intro. #paper",
+    "homes": ["Papers/DayDreamer.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0024",
+    "lang": "en",
+    "text": "Next paper title brainstorm in the shower: 'Feeling Rollouts'? 'Contact in the Latent'? Neither is right yet.",
+    "homes": ["Research/World models/Next paper title brainstorm.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0025",
+    "lang": "en",
+    "text": "Ran out of milk, bought some Yorkshire teabags at the corner shop. #tea",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T0026",
+    "lang": "en",
+    "text": "[[Contrastive loss failed]] again, this time with a bigger batch and still a 12 point drop. Not [[Representation collapse]], the features are fine, the planning is what suffers.",
+    "homes": ["Research/World models/Contrastive loss failed.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0027",
+    "lang": "en",
+    "text": "Figure sizes for the two column format: 3.5 inch wide, font 8, pdf fonttype 42, done #code/python",
+    "homes": ["Code/matplotlib for papers.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0028",
+    "lang": "en",
+    "text": "Explained the score function to Tom with the noisy moons picture and he got it. Add the picture to [[Score matching in one page]].",
+    "homes": ["Research/Robot learning/Score matching in one page.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0029",
+    "lang": "en",
+    "text": "Single track roads, passing places, keep left. #travel/scotland",
+    "homes": ["Travel/Skye driving notes.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0030",
+    "lang": "en",
+    "text": "Latent size 64 is noticeably worse, 256 and 512 are the same. #research/world-models/runs",
+    "homes": ["Research/World models/Wei ablation.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0031",
+    "lang": "en",
+    "text": "Eleven locks between Victoria Park and Camden, use them as checkpoints. #running",
+    "homes": ["Running/Canal lock counting.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0032",
+    "lang": "en",
+    "text": "BA said the tube is fine as hand luggage if it fits the sizer. #travel/conference",
+    "homes": ["Travel/Poster tube on planes.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0033",
+    "lang": "en",
+    "text": "Reminder for next trip: passing places are for pulling in on the left, not for overtaking. See [[Skye driving notes#Single track roads]].",
+    "homes": ["Travel/Skye driving notes.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0034",
+    "lang": "en",
+    "text": "R3M frozen features at 64 demos beat training from scratch, though not by much. Worth writing next to [[R3M]].",
+    "homes": ["Papers/R3M.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0035",
+    "lang": "en",
+    "text": "Drift starts around step 12 whichever checkpoint I use. Try a multi-step loss? [[Why does rollout drift]].",
+    "homes": ["Research/World models/Why does rollout drift.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0036",
+    "lang": "en",
+    "text": "Dinner with Sam was all in Mandarin again, and he managed ordering and counting. His Sam Mandarin progress is real, tones are the only mess.",
+    "homes": ["People/Sam Mandarin progress.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0037",
+    "lang": "en",
+    "text": "The Whale pump arrived: 72 dB is fine, but it only holds 90 kPa at low flow. Update [[气泵选型|the air pump choice]].",
+    "homes": ["Projects/Gripper/气泵选型.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0038",
+    "lang": "en",
+    "text": "Daniel can't do pork so the main needs to change, tofu should be fine. #cooking/menu",
+    "homes": ["Cooking/Dinner party menu March.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0039",
+    "lang": "en",
+    "text": "Rollouts drift at step 12 for every checkpoint. Compounding error, I think. #research/world-models/latent",
+    "homes": ["Research/World models/Why does rollout drift.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0040",
+    "lang": "en",
+    "text": "The silicone casting recipe says 20-23 degrees and that was the whole problem, lab was 17 last night. Nothing cured.",
+    "homes": ["Projects/Gripper/Silicone casting recipe.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0041",
+    "lang": "en",
+    "text": "Tom brought pastries, they were gone in ten minutes. Good start to the day.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T0042",
+    "lang": "en",
+    "text": "Eval protocol draft needs three lighting conditions, five seeds, and one real object not in training.",
+    "homes": ["Research/World models/Eval protocol draft.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0043",
+    "lang": "en",
+    "text": "Add 'switch the pump off before lunch' to [[Safety checklist]] after Tom left it running.",
+    "homes": ["Projects/Gripper/Safety checklist.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0044",
+    "lang": "en",
+    "text": "Gripper pitch near 90 degrees blew up the Jacobian, so switch to rotation matrices. #maths/linear-algebra",
+    "homes": ["Maths/旋转矩阵 vs 欧拉角.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0045",
+    "lang": "en",
+    "text": "Ektar on a grey day is fine, the reds are lovely, but skin is still orange. [[Ektar 100 notes]].",
+    "homes": ["Photography/Ektar 100 notes.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0046",
+    "lang": "en",
+    "text": "Does [[PaLM-E]] mean we just wait for a bigger model to solve manipulation? Probably not, at least not for contact.",
+    "homes": ["Papers/PaLM-E.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0047",
+    "lang": "en",
+    "text": "Want chuanchuan on the old street and Mum's twice cooked pork. #travel/china",
+    "homes": ["Travel/成都想吃的.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0048",
+    "lang": "en",
+    "text": "Counted endgame values by hand tonight: the gote vs sente gap finally clicked. Ten more problems tomorrow, see [[官子|endgame values]].",
+    "homes": ["Go/官子.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0049",
+    "lang": "en",
+    "text": "Moved the dinner to the 14th so [[Dinner party menu March]] has to flex. Starter still works the day before. Daniel doesn't eat pork so the main needs a plan B.",
+    "homes": ["Cooking/Dinner party menu March.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0050",
+    "lang": "en",
+    "text": "Novablasts at about 400 km and the midsole feels flat. Replace before the next race. [Shoes](Running/Shoes.md).",
+    "homes": ["Running/Shoes.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0051",
+    "lang": "en",
+    "text": "Cast three more fingers, two with bubbles. Feeling flat about it. Same mood as [[今天 casting 的心情|the last casting day]] but the third finger is decent.",
+    "homes": ["Projects/Gripper/今天 casting 的心情.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0052",
+    "lang": "en",
+    "text": "Leaning green. Sam says grey is sensible but I'm the one sitting there. #home",
+    "homes": ["Home/Sofa decision.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0053",
+    "lang": "en",
+    "text": "Ensembles of probabilistic networks keep coming up as baselines. Read the epistemic uncertainty part again. #paper",
+    "homes": ["Papers/PETS.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0054",
+    "lang": "en",
+    "text": "Chipped away at the marking backlog on the train, 12 scripts. Rubric is clear, my patience isn't.",
+    "homes": ["Work/Lab/Marking backlog.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0055",
+    "lang": "en",
+    "text": "Smacked the cucumbers, salted for 15 minutes, garlic and chilli oil. Best quick dish for tonight's guests. #cooking/sichuan",
+    "homes": ["Cooking/凉拌黄瓜.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0056",
+    "lang": "en",
+    "text": "Cleaning the fridge, found a jar of something from March. Binned. #home",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T0057",
+    "lang": "en",
+    "text": "First residual RL run on top of the BC policy: corrections are tiny and success goes from 62 to 71%. [[Residual policy]].",
+    "homes": ["Research/Robot learning/Residual policy.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0058",
+    "lang": "en",
+    "text": "Go books to buy before the holiday: endgame reference and the beginner tsumego, I think, not the joseki dictionary.",
+    "homes": ["Go/Books to buy.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0059",
+    "lang": "en",
+    "text": "Did the tax return, boring but done. Pay by January. #research",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T0060",
+    "lang": "en",
+    "text": "Soft gripper reading to add: [[Pneunets]], [[Rus and Tolley soft robots]], [[Soft gripper risk assessment]], [[Marchese review]]. Put a line on why each matters in [[Reading list soft grippers]].",
+    "homes": ["Projects/Gripper/Reading list soft grippers.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0061",
+    "lang": "en",
+    "text": "Spring pre-rain longjing at 75 degrees, chestnut aroma. #tea/green",
+    "homes": ["Tea/龙井.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0062",
+    "lang": "en",
+    "text": "Boiled eggs and rice after the 20k, no willpower for more. #cooking",
+    "homes": ["Cooking/Cooking after long run.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0063",
+    "lang": "en",
+    "text": "Finished memorising the Du Fu poem, next Jingye si by hand. #language/chinese/poems",
+    "homes": ["Chinese/古诗背诵进度.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0064",
+    "lang": "en",
+    "text": "Octo fine-tune looks fine on the sim arm, but the camera names must match or the tokenizer chokes. That cost an hour. [[Octo]].",
+    "homes": ["Papers/Octo.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0065",
+    "lang": "en",
+    "text": "Still no idea what to get for Priya baby gift purposes. A cloth book, maybe, and a red envelope. Don't leave it until February.",
+    "homes": ["People/Priya baby gift.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0066",
+    "lang": "en",
+    "text": "Frozen encoder at 5 points behind on the small data, which is half the gap I wrote. [frozen vs end to end](Research/World models/Frozen encoder or end to end.md), rerun with three seeds.",
+    "homes": ["Research/World models/Frozen encoder or end to end.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0067",
+    "lang": "en",
+    "text": "Walking past the cinema, a poster of some arthouse film, looks nice, no time this week. #films",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T0068",
+    "lang": "en",
+    "text": "Wontons again, folded as triangles. The filling was too wet this time, drain the ginger water properly. Add to [[红油抄手|chilli oil wontons]].",
+    "homes": ["Cooking/红油抄手.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0069",
+    "lang": "en",
+    "text": "Eval day tomorrow, so go through the checklist: cameras calibrated, lights matched, batteries charged.",
+    "homes": ["Research/Robot learning/Eval day checklist.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0070",
+    "lang": "en",
+    "text": "Flamingos at the zoo were pink and perfectly still, Sam took about a hundred pictures of one leg.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T0071",
+    "lang": "en",
+    "text": "Residual correction is clipped at 0.1 and it still fixes the worst failure mode. Surprising. #residual-policy",
+    "homes": ["Research/Robot learning/Residual policy.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0072",
+    "lang": "en",
+    "text": "Dropped to 60 psi front for the canal, much comfier on the wrists. #cycling/bike",
+    "homes": ["Cycling/Tyre pressure.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0073",
+    "lang": "en",
+    "text": "Panic on the ride: rear tyre felt mushy at the gravel. Checked the tyre pressure and I was at 50, should have been 55.",
+    "homes": ["Cycling/Tyre pressure.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0074",
+    "lang": "en",
+    "text": "Tried kinesthetic teaching once more because the VR rig was booked. Still jerky. Teleop stays: [[Kinesthetic vs teleop]], and [[Wrist vs overhead camera]] for the camera set up.",
+    "homes": ["Research/Robot learning/Kinesthetic vs teleop.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0075",
+    "lang": "en",
+    "text": "Plotted the ellipse for the tactile sensor noise: the long axis points along the drift. See [[协方差矩阵 intuition|covariance intuition]], eigenvalues tell you how stretched it is.",
+    "homes": ["Maths/协方差矩阵 intuition.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0076",
+    "lang": "en",
+    "text": "Train delayed 40 minutes at Clapham, sat on the platform reading nothing. Home late. (see [[Okafor one to one prep]] for the agenda, not that I looked)",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T0077",
+    "lang": "en",
+    "text": "Quads still sore, chain needs lube, and I want a 150 km ride next year. #cycling/routes",
+    "homes": ["Cycling/Brighton 之后.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0078",
+    "lang": "en",
+    "text": "The sofa at the lab smells like old crisps and nobody will say who's responsible.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T0079",
+    "lang": "en",
+    "text": "Monday's agenda needs a line about the ICRA travel money, and honestly how Wei is doing. Put it in [[Okafor one to one prep]].",
+    "homes": ["People/Okafor one to one prep.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0080",
+    "lang": "en",
+    "text": "Mum's knee is worse. The reminder should show what I wanted to ask last week. Put a sketch in [[Sunday call app]].",
+    "homes": ["Ideas/Sunday call app.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0081",
+    "lang": "en",
+    "text": "Reproducing PlaNet baseline finally gives similar numbers on cartpole. Action repeat of 2 was the missing piece.",
+    "homes": ["Research/World models/Reproducing PlaNet baseline.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0082",
+    "lang": "en",
+    "text": "Student asked about the link between NLL and KL again, drew the decomposition on the board. #maths/probability",
+    "homes": ["Maths/Cross entropy and NLL.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0083",
+    "lang": "en",
+    "text": "Residual policy on top of BC: my current favourite idea for the gripper, it needs a small safety clip on the residual.",
+    "homes": ["Research/Robot learning/Residual policy.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0084",
+    "lang": "en",
+    "text": "Week 4 lecture on kinematics: forward kinematics, the Jacobian, singularities, then a taste of inverse.",
+    "homes": ["Work/Lab/Week 4 lecture kinematics.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0085",
+    "lang": "en",
+    "text": "Updated my gear list with the OM-1 spare battery and the converter. Nothing else for now.",
+    "homes": ["Photography/Gear list.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0086",
+    "lang": "en",
+    "text": "PlaNet cartpole matches the paper now after fixing the action repeat. #research/world-models",
+    "homes": ["Research/World models/Reproducing PlaNet baseline.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0087",
+    "lang": "en",
+    "text": "Finally the KataGo setup is working with the 20 block net. Next step: GTP connection and then the SGF parser.",
+    "homes": ["Code/KataGo setup.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0088",
+    "lang": "en",
+    "text": "Re-reading Making sense of vision and touch for the related work: they fuse vision, force and proprioception in one latent.",
+    "homes": ["Papers/Making sense of vision and touch.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0089",
+    "lang": "en",
+    "text": "Exam question ideas: a 2-link arm near a singularity, and what the controllability matrix rank tells you.",
+    "homes": ["Work/Lab/Exam question ideas.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0090",
+    "lang": "en",
+    "text": "Shaped about forty wontons, the sauce needed more black vinegar. #cooking/sichuan #cooking/recipe",
+    "homes": ["Cooking/红油抄手.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0091",
+    "lang": "en",
+    "text": "Meeting moved to 3pm, remember the room code. #todo",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T0092",
+    "lang": "en",
+    "text": "Octo needs the wrist camera named exactly like in the dataset or nothing loads, lost an hour on that. #octo",
+    "homes": ["Papers/Octo.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0093",
+    "lang": "en",
+    "text": "The D D U D U D D U one is my favourite for folk songs now. #music/guitar",
+    "homes": ["Music/Strumming patterns.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0094",
+    "lang": "en",
+    "text": "Entropy temperature in [[SAC]] bit me again, alpha went to zero after 200k steps. Use automatic tuning with a target entropy.",
+    "homes": ["Papers/SAC.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0095",
+    "lang": "en",
+    "text": "Tried a gel at 35 minutes instead of 40 on the long run, no stomach trouble at all #fuelling",
+    "homes": ["Running/Fuelling.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0096",
+    "lang": "en",
+    "text": "Six people coming, so the dinner party menu for March needs the tofu done in two pans. Daniel's pork thing is the open question.",
+    "homes": ["Cooking/Dinner party menu March.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0097",
+    "lang": "en",
+    "text": "Sam booked the Kyoto and Osaka itinerary hotels, the Gracery one is a ten minute walk from the station.",
+    "homes": ["Travel/Kyoto and Osaka itinerary.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0098",
+    "lang": "en",
+    "text": "Friday night: Paddington 2 again, no regrets. Add Spirited Away's second slot back to [[Rewatch comfort films]]; Sam still hasn't agreed to it.",
+    "homes": ["Films/Rewatch comfort films.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0099",
+    "lang": "en",
+    "text": "Reminder idea for Sundays at 2pm with a list of things to ask Mum. #idea/side-project",
+    "homes": ["Ideas/Sunday call app.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0100",
+    "lang": "en",
+    "text": "Spent the day in neovim or vscode? Back to neovim for remote editing, VS Code for debugging.",
+    "homes": ["Code/neovim or vscode.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0101",
+    "lang": "en",
+    "text": "Three more seeds done, spread 390 to 710. Keep the table in [[Seed variance]] and stop writing 'improves by 4%'.",
+    "homes": ["Research/World models/Seed variance.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0102",
+    "lang": "en",
+    "text": "Sam did the tone drill with no pinyin and got 7 out of 10. He still says the numbers four and ten the same. Add to [[Sam Mandarin progress]].",
+    "homes": ["People/Sam Mandarin progress.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0103",
+    "lang": "en",
+    "text": "Light in the courtyard was lovely at four. Next time bring a tripod and the Superia: [[外婆家的光|light at grandma's house]].",
+    "homes": ["Photography/外婆家的光.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0104",
+    "lang": "en",
+    "text": "Neck sore by two o'clock again, need a riser or a different chair #Desk_Setup",
+    "homes": ["Home/Desk setup.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0105",
+    "lang": "en",
+    "text": "Marking backlog down to 24 scripts. Gave myself until Friday and coffee at 3.",
+    "homes": ["Work/Lab/Marking backlog.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0106",
+    "lang": "en",
+    "text": "Contrastive loss failed, as predicted, but one useful thing: the representation was fine and only planning suffered.",
+    "homes": ["Research/World models/Contrastive loss failed.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0107",
+    "lang": "en",
+    "text": "Carbon-plated shoes for race day only, the rest of the rotation is enough. #running/gear",
+    "homes": ["Running/Shoes.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0108",
+    "lang": "en",
+    "text": "Wei's 128 run finished, sitting between the 64 and 256 results. Put it in [[Wei ablation]].",
+    "homes": ["Research/World models/Wei ablation.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0109",
+    "lang": "en",
+    "text": "R3M embeddings are fine as a baseline on 64 demos but nothing special once there's more data.",
+    "homes": ["Papers/R3M.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0110",
+    "lang": "en",
+    "text": "Too tired to think, so egg fried rice with frozen peas again. It's on my list of things to cook when tired for a reason.",
+    "homes": ["Cooking/Things to cook when tired.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0111",
+    "lang": "en",
+    "text": "After 18k on Sunday I ate toast standing up. The boiled eggs in [[Cooking after long run]] need doing on Saturday night. [[Things to cook when tired]] is no use, I can't even open a tin.",
+    "homes": ["Cooking/Cooking after long run.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0112",
+    "lang": "en",
+    "text": "Ordered the endgame reference at last. Tick it off in [[Books to buy]] and put the tsumego collection on next payday.",
+    "homes": ["Go/Books to buy.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0113",
+    "lang": "en",
+    "text": "Learning latent plans from play still seems the right idea for our messy teleop data, although the VAE bottleneck might wash out contact events.",
+    "homes": ["Papers/Learning latent plans from play.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0114",
+    "lang": "en",
+    "text": "Wondering if the resampler idea is overkill when we only have two cameras #flamingo",
+    "homes": ["Papers/Flamingo.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0115",
+    "lang": "en",
+    "text": "Fuelling the car on the way home, queue to the pump was ten cars long.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T0116",
+    "lang": "en",
+    "text": "Open X pretrained generalist policy with a diffusion head, fine-tunes in hours. #paper",
+    "homes": ["Papers/Octo.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0117",
+    "lang": "en",
+    "text": "Used the lock numbers as checkpoints on the long run, the lock counting trick really does break up the mental grind. Lock 9 was brutal.",
+    "homes": ["Running/Canal lock counting.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0118",
+    "lang": "en",
+    "text": "Seed packets for the balcony arrived, basil and chives. Plant on Saturday if it doesn't rain.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T0119",
+    "lang": "en",
+    "text": "Added Dm7 and Cadd9 to [[Chord shapes cheat sheet]]. Cadd9 is a lovely lazy shape.",
+    "homes": ["Music/Chord shapes cheat sheet.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0120",
+    "lang": "en",
+    "text": "Thinking of cooking tonight, then decided against it and ordered noodles. Fine.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T0121",
+    "lang": "en",
+    "text": "Ektar punches reds and greens, bad for faces. #photography/film",
+    "homes": ["Photography/Ektar 100 notes.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0122",
+    "lang": "en",
+    "text": "Bought the cloth book with the animals, £9, wrapped. Tick it in [[Priya baby gift]] and check with Tom about splitting the cost.",
+    "homes": ["People/Priya baby gift.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0123",
+    "lang": "en",
+    "text": "Reviewer 2 anticipated: they'll ask for TD-MPC2 and a second gripper. We'll say compute, and offer the one-gripper ablation.",
+    "homes": ["Research/World models/Reviewer 2 anticipated.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0124",
+    "lang": "en",
+    "text": "Citing DayDreamer in the intro as evidence that world models are not just for simulation, one sentence, no more.",
+    "homes": ["Papers/DayDreamer.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0125",
+    "lang": "en",
+    "text": "Only rinse the clay pot with hot water, no soap ever. #tea/teaware",
+    "homes": ["Tea/养壶.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0126",
+    "lang": "en",
+    "text": "KL trust region constraint explained with two bubbles, finally intuitive. #paper",
+    "homes": ["Papers/TRPO.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0127",
+    "lang": "en",
+    "text": "Booked the guesthouse for May near the Dujiangyan fish mouth. #travel/china",
+    "homes": ["Travel/都江堰一日.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0128",
+    "lang": "en",
+    "text": "Cross entropy and NLL are the same thing up to the entropy of the data, I should have said that in the first lecture.",
+    "homes": ["Maths/Cross entropy and NLL.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0129",
+    "lang": "en",
+    "text": "Whiteboard question: what is the right gradient descent step size for a quadratic? 1/L, and then show the contraction factor.",
+    "homes": ["Maths/Gradient descent step size.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0130",
+    "lang": "en",
+    "text": "Draft Q3 about singularities and the Jacobian determinant. #work/teaching",
+    "homes": ["Work/Lab/Exam question ideas.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0131",
+    "lang": "en",
+    "text": "Posterior or prior sampling in imagination? Prior, and I caught myself using the posterior in run 9 again.",
+    "homes": ["Research/World models/Posterior or prior sampling.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0132",
+    "lang": "en",
+    "text": "A quadruped learning to walk in an hour is still my best argument for real-robot world models. Quote [[DayDreamer]] in the intro.",
+    "homes": ["Papers/DayDreamer.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0133",
+    "lang": "en",
+    "text": "Still can't play the F chord without buzzing on the B string. Might just stay with the mini-F until June.",
+    "homes": ["Music/F chord.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0134",
+    "lang": "en",
+    "text": "Rewatching the comfort films again and I notice Paddington 2 is the only one I never skip through.",
+    "homes": ["Films/Rewatch comfort films.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0135",
+    "lang": "en",
+    "text": "The perceiver resampler squeezes any number of frames down to 64 tokens. [[Flamingo]] - might be the right move for our video input too.",
+    "homes": ["Papers/Flamingo.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0136",
+    "lang": "en",
+    "text": "Charcoal roasted tie guan yin tastes deeper than the green style, I prefer it. #tea/oolong",
+    "homes": ["Tea/铁观音 清香还是浓香.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0137",
+    "lang": "en",
+    "text": "Not sure about my own mood today, flat, a bit tired, don't want to analyse it. #research/world-models",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T0138",
+    "lang": "en",
+    "text": "Chord progressions for a friend's wedding song, no idea yet. Maybe Cadd9 to G? Ask her what key she sings in.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T0139",
+    "lang": "en",
+    "text": "Bike lock key lost, spare is at Mum's. Need to ask Sam to bring it round. #cycling",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T0140",
+    "lang": "en",
+    "text": "Egg test round two: 10/10 with the approach speed halved. Details go in [[抓鸡蛋测试|the egg grasp test]].",
+    "homes": ["Projects/Gripper/抓鸡蛋测试.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0141",
+    "lang": "en",
+    "text": "Imagination must sample from the prior, not the posterior, and I almost did it wrong in run 14. #research/world-models/latent",
+    "homes": ["Research/World models/Posterior or prior sampling.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0142",
+    "lang": "en",
+    "text": "Library book is overdue, again. Return tomorrow, maybe a fine.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T0143",
+    "lang": "en",
+    "text": "Strava says I walked 11k steps today, mostly in the supermarket. Dinner: pasta.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T0144",
+    "lang": "en",
+    "text": "Compared Ken Liu's handling of the sophon passage with the original; he leaves it foreign and I think that's right. Add to [[Chinese sci-fi in translation|translation notes]] with the footnotes complaint.",
+    "homes": ["Books/Chinese sci-fi in translation.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0145",
+    "lang": "en",
+    "text": "Thumb lower on the neck and the full barre buzzed less. Roughly one clean in three now: [[F chord]].",
+    "homes": ["Music/F chord.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0146",
+    "lang": "en",
+    "text": "Ran the towpath with the lock numbers as checkpoints, it worked. [lock counting](Running/Canal lock counting.md), legs gone by lock 8 this time though.",
+    "homes": ["Running/Canal lock counting.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0147",
+    "lang": "en",
+    "text": "Our teleop data is messy and diverse in just the way [[Learning latent plans from play]] likes. A latent plan prior could regularise the policy.",
+    "homes": ["Papers/Learning latent plans from play.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0148",
+    "lang": "en",
+    "text": "Open question: does the fusion of force and vision in [[Making sense of vision and touch]] survive a soft sensor with lots of hysteresis?",
+    "homes": ["Papers/Making sense of vision and touch.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0149",
+    "lang": "en",
+    "text": "Tom wants score matching in one page, with a picture of the noisy moons. I can do it but the time conditioning will take a second.",
+    "homes": ["Research/Robot learning/Score matching in one page.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0150",
+    "lang": "en",
+    "text": "Frozen encoder or end to end? End to end with a smaller learning rate, even though it's slow.",
+    "homes": ["Research/World models/Frozen encoder or end to end.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0151",
+    "lang": "en",
+    "text": "Reused the key across the vmap again, same noise everywhere. Split first! #JAX_random_keys",
+    "homes": ["Code/JAX random keys.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0152",
+    "lang": "en",
+    "text": "Barre buzzing less, thumb behind the neck seems to be the thing #f-chord",
+    "homes": ["Music/F chord.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0153",
+    "lang": "en",
+    "text": "Tutorial question: why is minimising NLL the same as minimising cross entropy to the empirical distribution? Because the entropy term is constant. [[Cross entropy and NLL]].",
+    "homes": ["Maths/Cross entropy and NLL.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0154",
+    "lang": "en",
+    "text": "Subscriber silent because of best effort vs reliable, in the usual way. Check topic info before restarting anything. #ros-2-qos-mismatch",
+    "homes": ["Code/ROS 2 QoS mismatch.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0155",
+    "lang": "en",
+    "text": "Found a bug in run 14: posterior states leaking into imagination. It's the same trap as in [[Posterior or prior sampling]], not the problem in [[Seed variance]].",
+    "homes": ["Research/World models/Posterior or prior sampling.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0156",
+    "lang": "en",
+    "text": "Teaching workload this term is closer to 140 hours than 125 if I add the supervision meetings.",
+    "homes": ["Work/Lab/Teaching workload.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0157",
+    "lang": "en",
+    "text": "In tomorrow's lecture the InstructGPT diagram goes on slide 12, with a question about reward model errors.",
+    "homes": ["Papers/InstructGPT.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0158",
+    "lang": "en",
+    "text": "What if tactile tokens are contact events and the vocabulary is learned, like byte-pair encoding for forces? Dump it in [[Idea dump 周末|the idea dump]] and run a tiny experiment on the sensor array.",
+    "homes": ["Ideas/Idea dump 周末.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0159",
+    "lang": "en",
+    "text": "Frozen R3M features with a small head beat scratch with 64 demos. #paper #research/robot-learning",
+    "homes": ["Papers/R3M.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0160",
+    "lang": "en",
+    "text": "Ice on the canal this morning, a swan standing on it looking unimpressed.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T0161",
+    "lang": "en",
+    "text": "Endgame: always compare gote values by sente, not points alone. Do ten problems on Saturday. #go",
+    "homes": ["Go/官子.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0162",
+    "lang": "en",
+    "text": "PneuNets and McKibben actuators still the baseline to compare with. #project/gripper",
+    "homes": ["Projects/Gripper/Reading list soft grippers.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0163",
+    "lang": "en",
+    "text": "Back at 13k after beating a 12k twice. Not touching [[Rank tracker]] until the month ends, otherwise I'll obsess.",
+    "homes": ["Go/Rank tracker.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0164",
+    "lang": "en",
+    "text": "PlaNet on cartpole now matches the paper within 5%. Reacher is still low, check the action repeat again. [[Reproducing PlaNet baseline]].",
+    "homes": ["Research/World models/Reproducing PlaNet baseline.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0165",
+    "lang": "en",
+    "text": "Went through Tom's 40 demos, about 25 clean. Same lesson as [[Data quality over quantity]], I should say it in the group meeting.",
+    "homes": ["Research/Robot learning/Data quality over quantity.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0166",
+    "lang": "en",
+    "text": "Thought about [[Station Eleven]] on the bus again. 'Survival is insufficient' still lands, and maybe the neat plot is the price for prose that good. Going back to a clean 4/5.",
+    "homes": ["Books/Station Eleven.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0167",
+    "lang": "en",
+    "text": "Try the race-morning oats with a spoon of peanut butter, but on a long run first, not on the day. [[Half marathon fuel]] says nothing new is allowed in the final week.",
+    "homes": ["Cooking/Half marathon fuel.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0168",
+    "lang": "en",
+    "text": "Showed Wei TRPO and then PPO as the practical clipped version of the same idea.",
+    "homes": ["Papers/TRPO.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0169",
+    "lang": "en",
+    "text": "Tap valve ordered, silicone sealant bought, damp patch needs a proper look. #home/repairs",
+    "homes": ["Home/Fix before spring.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0170",
+    "lang": "en",
+    "text": "Songs to try with the new patterns: [[Songs to learn]], [[Wonderwall]], [[Heart of gold]], [[Pentatonic box 1]]. Probably the strumming in [[Strumming patterns]] helps with Heart of Gold first.",
+    "homes": [],
+    "kind": "link"
+  },
+  {
+    "id": "T0171",
+    "lang": "en",
+    "text": "SAC alpha collapsed to zero after 200k steps, so turn automatic temperature tuning back on.",
+    "homes": ["Papers/SAC.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0172",
+    "lang": "en",
+    "text": "Plot the noise ellipse for the tactile array, axes are eigenvectors of the covariance. #maths/linear-algebra",
+    "homes": ["Maths/协方差矩阵 intuition.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0173",
+    "lang": "en",
+    "text": "Does BYOL still avoid collapse with tactile images? The EMA target and the predictor are the whole trick, see [[BYOL 不用负样本|BYOL without negatives]]. Try it on our data.",
+    "homes": ["Papers/BYOL 不用负样本.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0174",
+    "lang": "en",
+    "text": "Handwriting keyboard is slow but my fingers are remembering the strokes. #language/chinese/characters",
+    "homes": ["Chinese/Pinyin 输入法 vs 手写.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0175",
+    "lang": "en",
+    "text": "Cut the doubanjiang to 100g and the numbing is finally audible. Next batch: more peppercorn. [[火锅底料配方改良|hotpot base tweaks]].",
+    "homes": ["Ideas/火锅底料配方改良.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0176",
+    "lang": "en",
+    "text": "Expired Kodak Gold 200 from the drawer, shot at 100, grain big but a charming colour cast.",
+    "homes": ["Photography/Kodak Gold 200 expired.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0177",
+    "lang": "en",
+    "text": "Things to bring: [[Parts list v3]], [[2026-05-14 Funding review]], [[Gripper timeline]], [[Wei data collection day]]. All should be linked from [[Okafor one to one prep]].",
+    "homes": [],
+    "kind": "link"
+  },
+  {
+    "id": "T0178",
+    "lang": "en",
+    "text": "Rain all day. The bus was full of wet coats. Nothing happened.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T0179",
+    "lang": "en",
+    "text": "Gels every 40 minutes worked fine on the long run, just need to carry water. Details under [[Fuelling#During]].",
+    "homes": ["Running/Fuelling.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0180",
+    "lang": "en",
+    "text": "Rotated the Pegasus into the easy runs and kept the Novablasts for tempo, calves happier #shoes",
+    "homes": ["Running/Shoes.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0181",
+    "lang": "en",
+    "text": "Converted another repo to uv, 11 seconds against 40 minutes of conda. [conda is dead](Code/conda is dead.md) was right.",
+    "homes": ["Code/conda is dead.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0182",
+    "lang": "en",
+    "text": "Degassing without a chamber got rid of about 70% of the bubbles. Tomorrow I'll tap the mould more often.",
+    "homes": ["Projects/Gripper/Degassing without a chamber.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0183",
+    "lang": "en",
+    "text": "Went back through Wei's demos. Data quality over quantity, again, 15 out of 30 usable.",
+    "homes": ["Research/Robot learning/Data quality over quantity.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0184",
+    "lang": "en",
+    "text": "Recited it on the bike home and got the last line right. #language/chinese/poems",
+    "homes": ["Chinese/春晓.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0185",
+    "lang": "en",
+    "text": "Box one at 100 bpm, pinky still lags on the 8th fret. #music/practice",
+    "homes": ["Music/Pentatonic box 1.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0186",
+    "lang": "en",
+    "text": "Booking the Lisbon trip: BA lets a poster tube through as hand luggage, Ryanair doesn't. Add to [[Poster tube on planes]]; [[Kyoto and Osaka itinerary]] has nothing to do with this.",
+    "homes": ["Travel/Poster tube on planes.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0187",
+    "lang": "en",
+    "text": "Practised the half marathon fuel plan on Saturday: oats at 4:30 equivalent, a banana, one gel. No stomach trouble.",
+    "homes": ["Cooking/Half marathon fuel.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0188",
+    "lang": "en",
+    "text": "Regulator capped at 150 kPa, tubing clips checked, goggles on. #todo #project/gripper",
+    "homes": ["Projects/Gripper/Safety checklist.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0189",
+    "lang": "en",
+    "text": "With eta = 1/L the quadratic contracts by 1 - lambda_i/L along each eigendirection, so the slowest direction is lambda_min over L. Add to [[Gradient descent step size]].",
+    "homes": ["Maths/Gradient descent step size.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0190",
+    "lang": "en",
+    "text": "Printed the chord shapes cheat sheet and taped it above the desk, Cadd9 is now my favourite.",
+    "homes": ["Music/Chord shapes cheat sheet.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0191",
+    "lang": "en",
+    "text": "Chinese pages took twice as long tonight and I'll remember them for months. Want to say something about that trade-off in [[Reading in two languages]], speed vs what sticks.",
+    "homes": ["Books/Reading in two languages.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0192",
+    "lang": "en",
+    "text": "Remember the spare batteries and the grid layout for the objects. #research/robot-learning",
+    "homes": ["Research/Robot learning/Eval day checklist.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0193",
+    "lang": "en",
+    "text": "Switched off the segment leaderboards and I'm already calmer about last week's time #strava",
+    "homes": ["Cycling/Strava.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0194",
+    "lang": "en",
+    "text": "Mum asked what I wrote about her knee. I need that Sunday call app thing, a place to keep what to ask before dialling.",
+    "homes": ["Ideas/Sunday call app.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0195",
+    "lang": "en",
+    "text": "Printed the protocol but forgot the spare batteries again. Moving it up in [[Eval day checklist#Night before]].",
+    "homes": ["Research/Robot learning/Eval day checklist.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0196",
+    "lang": "en",
+    "text": "That's 140 hours this term if I count supervision honestly. #work/teaching",
+    "homes": ["Work/Lab/Teaching workload.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0197",
+    "lang": "en",
+    "text": "Title idea: 'Feeling the Rollout'. Too cute? Put it with the rest in [[Next paper title brainstorm]].",
+    "homes": ["Research/World models/Next paper title brainstorm.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0198",
+    "lang": "en",
+    "text": "Bad week. Comfort reading again, the airport chapters of Mandel's book, which is Station Eleven, and nothing since has made me this nostalgic for ordinary things.",
+    "homes": ["Books/Station Eleven.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0199",
+    "lang": "en",
+    "text": "Octopus arms with tactile feedback built in, a good model for gripper sensing. #paper #research/robot-learning/soft-robots",
+    "homes": ["Papers/软体机器人 仿生进化.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0200",
+    "lang": "en",
+    "text": "Ran seeds 6 to 10 overnight, returns all over the place again. Stop quoting single runs. #seed-variance",
+    "homes": ["Research/World models/Seed variance.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0201",
+    "lang": "en",
+    "text": "Mix ratio by weight, degas, pour slow, cure overnight. Temperature matters. #hardware/silicone",
+    "homes": ["Projects/Gripper/Silicone casting recipe.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0202",
+    "lang": "en",
+    "text": "Doctor's appointment moved to next Wednesday afternoon.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T0203",
+    "lang": "en",
+    "text": "Burnt the sugar again, second pan this month. Pull it off at amber, not when it starts smoking: [[糖色|caramelised sugar colour]].",
+    "homes": ["Cooking/糖色.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0204",
+    "lang": "en",
+    "text": "Slower reading in Chinese makes me remember more, and I wonder whether that's the same as reading in two languages being two different activities.",
+    "homes": ["Books/Reading in two languages.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0205",
+    "lang": "en",
+    "text": "Sam moved the Kyoto hotel by one night, so check [[Kyoto and Osaka itinerary#Flights and hotels]] and the return seats.",
+    "homes": ["Travel/Kyoto and Osaka itinerary.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0206",
+    "lang": "en",
+    "text": "The pen leaked in my bag again and now the notebook is blue inside. Buying a different pen.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T0207",
+    "lang": "en",
+    "text": "Segment leaderboards off, and today I didn't even look at last week's time. [[Strava]] is just a log again, which is how it should be.",
+    "homes": ["Cycling/Strava.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0208",
+    "lang": "en",
+    "text": "Sat on the grey one at John Lewis for ten minutes. Comfortable but £780 is a lot for 'sensible'. [[Sofa decision]] is still leaning to the green one.",
+    "homes": ["Home/Sofa decision.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0209",
+    "lang": "en",
+    "text": "Sam knocked a cup over again. Considering a tray with a lip for the corner, see [[家里的茶桌|the tea table at home]].",
+    "homes": ["Home/家里的茶桌.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0210",
+    "lang": "en",
+    "text": "Oats and banana two hours before a long run remains the safest. #running/training",
+    "homes": ["Running/Fuelling.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0211",
+    "lang": "en",
+    "text": "Miso noodles with tinned sweetcorn, one pan, no chopping. Goes in the rotation, see [[Things to cook when tired]].",
+    "homes": ["Cooking/Things to cook when tired.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0212",
+    "lang": "en",
+    "text": "Updated my rank tracker with last night's results. 14k again. I keep telling myself it's noise.",
+    "homes": ["Go/Rank tracker.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0213",
+    "lang": "en",
+    "text": "Gave in and ordered the 28mm converter. [[Gear list]] updated, nothing else until spring.",
+    "homes": ["Photography/Gear list.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0214",
+    "lang": "en",
+    "text": "Pentatonic box 1 at 100 bpm, five times in a row without mistakes. Moving on to the second box soon.",
+    "homes": ["Music/Pentatonic box 1.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0215",
+    "lang": "en",
+    "text": "My mother's birthday is on the 3rd, don't forget a card, or at least ring.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T0216",
+    "lang": "en",
+    "text": "Why does rollout drift after exactly 12 steps? Wondering if it's the GRU hidden size and not the loss.",
+    "homes": ["Research/World models/Why does rollout drift.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0217",
+    "lang": "en",
+    "text": "Strumming patterns: stuck with all downstrokes for too long. Tonight D D U D U D D U and it sounds alive.",
+    "homes": ["Music/Strumming patterns.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0218",
+    "lang": "en",
+    "text": "Found my old climbing shoes in the cupboard. They are tiny. How did my feet ever fit?",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T0219",
+    "lang": "en",
+    "text": "Step size 1/L on a quadratic contracts by a fixed factor per eigendirection. Write up for the tutorial. #maths/optimisation",
+    "homes": ["Maths/Gradient descent step size.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0220",
+    "lang": "en",
+    "text": "Jess asked for my Ishiguro ranked properly with reasons. Remains of the Day first, Klara third, though honestly the order of the top two changes with my mood.",
+    "homes": ["Books/Ishiguro ranked.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0221",
+    "lang": "en",
+    "text": "Watched something where nothing happened for ten minutes and I wasn't bored for a second. Add it to [[Why do I like slow films]] as evidence for the pace theory.",
+    "homes": ["Films/Why do I like slow films.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0222",
+    "lang": "en",
+    "text": "Fix before spring list: tap, damp, the bathroom fan. Plumber comes Thursday for the tap.",
+    "homes": ["Home/Fix before spring.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0223",
+    "lang": "en",
+    "text": "PaLM-E is too big to reproduce, which is a shame, since the embodied transfer result is the most interesting thing.",
+    "homes": ["Papers/PaLM-E.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0224",
+    "lang": "en",
+    "text": "Need my matplotlib for papers settings: 3.5 inch wide, 8 pt font, fonttype 42, and check the PDF.",
+    "homes": ["Code/matplotlib for papers.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0225",
+    "lang": "en",
+    "text": "Rou gui had a strong cinnamon note again, six good infusions. #tea/oolong",
+    "homes": ["Tea/肉桂.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0226",
+    "lang": "en",
+    "text": "A student asked why not just use Euler angles for the gripper pose. Told her about gimbal lock and sent her to [[旋转矩阵 vs 欧拉角|rotation matrices vs Euler angles]]; quaternions next week.",
+    "homes": ["Maths/旋转矩阵 vs 欧拉角.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0227",
+    "lang": "en",
+    "text": "Octopus arm idea: put the tactile feedback in the actuator itself. Straight from [[软体机器人 仿生进化|the soft robots bio-inspired review]]. Quote it in related work.",
+    "homes": ["Papers/软体机器人 仿生进化.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0228",
+    "lang": "en",
+    "text": "Three-member ensemble is all the GPU budget allows, so the disagreement signal may be weak #PETS",
+    "homes": ["Papers/PETS.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0229",
+    "lang": "en",
+    "text": "28mm converter for the X100V is on order, nothing more until spring. #photography/gear",
+    "homes": ["Photography/Gear list.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0230",
+    "lang": "en",
+    "text": "Box 1 at 100 bpm is finally clean, box 2 is a mess. The pinky is the problem. Log it under [[Pentatonic box 1]].",
+    "homes": ["Music/Pentatonic box 1.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0231",
+    "lang": "en",
+    "text": "Is it worth upgrading the phone? The battery is bad but the camera is fine. Ask Sam. [[Gear list]]",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T0232",
+    "lang": "en",
+    "text": "Finished the Ektar 100 roll, saturated and unforgiving with faces, so no portraits.",
+    "homes": ["Photography/Ektar 100 notes.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0233",
+    "lang": "en",
+    "text": "Why do I like slow films so much? Part of it is that the long takes give me permission to stop checking my phone.",
+    "homes": ["Films/Why do I like slow films.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0234",
+    "lang": "en",
+    "text": "Sam wants the grey one, I want the green. Sofa decision postponed again until the January sales.",
+    "homes": ["Home/Sofa decision.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0235",
+    "lang": "en",
+    "text": "Whale GP1688 quiet enough for the shared lab, 90 kPa at low flow. #hardware #project/gripper",
+    "homes": ["Projects/Gripper/气泵选型.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0236",
+    "lang": "en",
+    "text": "Thirty-seven scripts left, ten a day. #work/teaching",
+    "homes": ["Work/Lab/Marking backlog.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0237",
+    "lang": "en",
+    "text": "Another half hour waiting for conda is dead obvious. Switched to uv for good.",
+    "homes": ["Code/conda is dead.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0238",
+    "lang": "en",
+    "text": "Add Marchese's soft robotics review to [[Reading list soft grippers]], plus the PneuNets paper again.",
+    "homes": ["Projects/Gripper/Reading list soft grippers.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0239",
+    "lang": "en",
+    "text": "Heat gun on low and a slow pour got rid of most bubbles; tapping every 30 seconds helps more than I thought. See [[Degassing without a chamber]].",
+    "homes": ["Projects/Gripper/Degassing without a chamber.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T0240",
+    "lang": "en",
+    "text": "Finished the second half of Station Eleven in one go on the train. The Symphony sections are the best, the plot twist at the end felt like a bow tied too tight.",
+    "homes": ["Books/Station Eleven.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0241",
+    "lang": "en",
+    "text": "Priya read the eval protocol draft and asked for a second object set. Fine, but it needs another day of data.",
+    "homes": ["Research/World models/Eval protocol draft.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0242",
+    "lang": "en",
+    "text": "They'll say one gripper, small dataset, no TD-MPC2. Pre-empt in the rebuttal. #research",
+    "homes": ["Research/World models/Reviewer 2 anticipated.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0243",
+    "lang": "en",
+    "text": "Whatever happened to that guy from the conference? Cannot remember his name or his lab, only the red jacket.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T0244",
+    "lang": "en",
+    "text": "Tapping the mould and a warm heat gun gets most bubbles out. #hardware/silicone",
+    "homes": ["Projects/Gripper/Degassing without a chamber.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0245",
+    "lang": "en",
+    "text": "Skye driving notes for the next trip: keep left in the passing places and wave when someone lets you through.",
+    "homes": ["Travel/Skye driving notes.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0246",
+    "lang": "en",
+    "text": "Dentist at 9, then lunch with Priya. Nothing to say about either.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T0247",
+    "lang": "en",
+    "text": "Slides for Thursday are half done. The Jacobian part works, but singularities need a picture of the arm folded flat, add it to the week 4 lecture on kinematics.",
+    "homes": ["Work/Lab/Week 4 lecture kinematics.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T0248",
+    "lang": "en",
+    "text": "Level and oblique tones need the middle Chinese categories, not Mandarin tones. #language/chinese/poems",
+    "homes": ["Chinese/平仄入门.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T0249",
+    "lang": "en",
+    "text": "Need new shoes for the wedding, ones I can stand in all day. Not running shoes. Black, maybe brown.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T0250",
+    "lang": "en",
+    "text": "Fog on the canal at 6.30, meter underexposes, plus one stop. #photography",
+    "homes": ["Photography/雾天的伦敦.md"],
+    "kind": "tag"
+  }
+]

@@ -1,0 +1,5 @@
+$rows = Import-Csv -LiteralPath .\readings.csv
+$rows | Group-Object Station | ForEach-Object {
+    $average = ($_.Group | Measure-Object Voltage -Average).Average
+    [pscustomobject]@{ Station = $_.Name; MeanVoltage = $average }
+} | Export-Csv -LiteralPath .\summary.csv -NoTypeInformation

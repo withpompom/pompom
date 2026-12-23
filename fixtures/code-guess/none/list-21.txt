@@ -1,0 +1,4 @@
+Venue: Lantern Room
+Entrance: Courtyard side
+There is no step-free route through the front shop.
+The courtyard gate stays open during booked sessions.

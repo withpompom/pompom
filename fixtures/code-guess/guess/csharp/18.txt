@@ -1,0 +1,5 @@
+// 按账户汇总待结算金额
+var pending = payments.Where(p => p.Status == PaymentStatus.Pending)
+    .GroupBy(p => p.AccountId)
+    .ToDictionary(group => group.Key, group => group.Sum(p => p.Amount));
+Console.WriteLine($"待结算账户：{pending.Count}");

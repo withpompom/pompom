@@ -1,0 +1,6 @@
+public function withLocale(string $locale): self
+{
+    $copy = clone $this;
+    $copy->locale = $locale;
+    return $copy;
+}

@@ -1,0 +1,5 @@
+shopt -s nullglob
+for source in audio/*.wav; do
+  name=${source##*/}
+  ffmpeg -nostdin -i "$source" -ar 16000 "speech/${name%.wav}.flac"
+done

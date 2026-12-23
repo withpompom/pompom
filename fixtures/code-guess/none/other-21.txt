@@ -1,0 +1,6 @@
+type Reading = { Station: string; Value: float; Accepted: bool }
+let averages readings =
+    readings
+    |> Seq.filter (fun reading -> reading.Accepted)
+    |> Seq.groupBy (fun reading -> reading.Station)
+    |> Seq.map (fun (station, rows) -> station, Seq.averageBy (fun row -> row.Value) rows)

@@ -1,0 +1,5 @@
+$statement = $pdo->prepare('UPDATE bookings SET confirmed = 1 WHERE token = :token');
+$statement->execute(['token' => $request->token]);
+if ($statement->rowCount() !== 1) {
+    throw new RuntimeException('Booking was not found');
+}

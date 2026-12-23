@@ -1,0 +1,5 @@
+| Colour | Hex value | Intended use |
+| --- | --- | --- |
+| Reed green | #4c7563 | Accepted observations |
+| Clay red | #a45c48 | Items needing attention |
+| River blue | #48738d | Links and annotations |

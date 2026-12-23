@@ -1,0 +1,3 @@
+A large queue does not always mean the workers are too slow.
+This morning the arrival rate doubled for ten minutes and then returned to normal.
+Look at how long the oldest task waited before changing the worker count.

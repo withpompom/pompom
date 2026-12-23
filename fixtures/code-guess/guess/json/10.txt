@@ -1,0 +1,9 @@
+{
+  "display": {
+    "fontFamily": "system-ui",
+    "fontSize": 17,
+    "theme": "paper",
+    "lineNumbers": false
+  },
+  "locale": "en-IE"
+}

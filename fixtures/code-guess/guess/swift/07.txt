@@ -1,0 +1,7 @@
+func fetchWeather() async throws -> Forecast {
+    let (data, response) = try await URLSession.shared.data(from: endpoint)
+    guard (response as? HTTPURLResponse)?.statusCode == 200 else {
+        throw ForecastError.unavailable
+    }
+    return try JSONDecoder().decode(Forecast.self, from: data)
+}

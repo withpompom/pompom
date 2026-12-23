@@ -1,0 +1,8 @@
+class FileHandle {
+    FILE* file_;
+public:
+    explicit FileHandle(FILE* file) : file_(file) {}
+    ~FileHandle() { if (file_) std::fclose(file_); }
+    FileHandle(const FileHandle&) = delete;
+    FileHandle& operator=(const FileHandle&) = delete;
+};

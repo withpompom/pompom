@@ -1,0 +1,1929 @@
+[
+ {
+  "id": "H139",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "J195",
+  "labels": [
+   "Research/World models/Workshop or wait.md"
+  ],
+  "why": "workshop first then extend"
+ },
+ {
+  "id": "L166",
+  "labels": [
+   "Photography/中秋 lantern photos.md"
+  ],
+  "why": "lantern photos at Jess's"
+ },
+ {
+  "id": "H066",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "N161",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "H148",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "L018",
+  "labels": [
+   "Films/饮食男女 Eat Drink Man Woman.md"
+  ],
+  "why": "opening cooking scene"
+ },
+ {
+  "id": "L180",
+  "labels": [
+   "Photography/成都老照片.md"
+  ],
+  "why": "old negatives at parents"
+ },
+ {
+  "id": "K242",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "I076",
+  "labels": [
+   "Papers/AlphaGo Zero 读后.md"
+  ],
+  "why": "self-play from scratch"
+ },
+ {
+  "id": "M238",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "K197",
+  "labels": [
+   "Code/git worktree.md"
+  ],
+  "why": "second checkout"
+ },
+ {
+  "id": "K147",
+  "labels": [
+   "Maths/Hessian 为什么重要.md"
+  ],
+  "why": "Hessian eigenvalues saddle"
+ },
+ {
+  "id": "L007",
+  "labels": [
+   "Photography/成都老照片.md"
+  ],
+  "why": "old negatives at parents"
+ },
+ {
+  "id": "O238",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "O190",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "O159",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "H204",
+  "labels": [
+   "Research/World models/Data augmentation for encoder.md"
+  ],
+  "why": "shift crop colour jitter"
+ },
+ {
+  "id": "N118",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "K042",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "N012",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "N245",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "H137",
+  "labels": [
+   "Research/World models/Wrist vs overhead camera.md"
+  ],
+  "why": "wrist camera swap"
+ },
+ {
+  "id": "M189",
+  "labels": [
+   "Travel/Fujian tea trip plan.md"
+  ],
+  "why": "October itinerary"
+ },
+ {
+  "id": "I239",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "J158",
+  "labels": [
+   "Projects/Gripper/Supplier notes.md"
+  ],
+  "why": "RS Farnell suppliers"
+ },
+ {
+  "id": "N051",
+  "labels": [
+   "People/Marta.md"
+  ],
+  "why": "lab manager Marta"
+ },
+ {
+  "id": "H098",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "I121",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "I143",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "N035",
+  "labels": [
+   "Cooking/Fridge clear-out soup.md"
+  ],
+  "why": "leftover veg soup"
+ },
+ {
+  "id": "H190",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "J173",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "H147",
+  "labels": [
+   "Research/Robot learning/Residual policy.md"
+  ],
+  "why": "frozen base plus correction"
+ },
+ {
+  "id": "H013",
+  "labels": [
+   "Research/Robot learning/Real robot failure log.md"
+  ],
+  "why": "cable pull failures"
+ },
+ {
+  "id": "I038",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "L115",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "K163",
+  "labels": [
+   "Go/Books to buy.md"
+  ],
+  "why": "Go books wanted"
+ },
+ {
+  "id": "M173",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "H199",
+  "labels": [
+   "Research/Robot learning/DAgger.md"
+  ],
+  "why": "expert relabelling needed"
+ },
+ {
+  "id": "I119",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "J171",
+  "labels": [
+   "Work/Meetings/2026-08-31 Tom viva mock.md"
+  ],
+  "why": "mock viva"
+ },
+ {
+  "id": "N017",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "H054",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "O041",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "J080",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "L047",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "M050",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "J005",
+  "labels": [
+   "Work/Lab/Robotics course plan 2025.md"
+  ],
+  "why": "undergrad practical design"
+ },
+ {
+  "id": "N121",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "M024",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "I247",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "O079",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "J240",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "M199",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "K114",
+  "labels": [
+   "Code/checkpoint 读错了.md",
+   "Research/World models/Checkpoint selection.md"
+  ],
+  "why": "pick by open-loop error"
+ },
+ {
+  "id": "M116",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "L203",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "M090",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "L045",
+  "labels": [
+   "Photography/Light in November.md"
+  ],
+  "why": "orange light before sunset"
+ },
+ {
+  "id": "M223",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "I170",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "M033",
+  "labels": [
+   "Home/晒被子 duvet.md"
+  ],
+  "why": "airing the duvet"
+ },
+ {
+  "id": "L057",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "K077",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "H026",
+  "labels": [
+   "Research/Robot learning/Inverse dynamics aside.md"
+  ],
+  "why": "infer actions from frames"
+ },
+ {
+  "id": "H091",
+  "labels": [
+   "Research/World models/Open-loop prediction horizon.md"
+  ],
+  "why": "usable rollout horizon"
+ },
+ {
+  "id": "N065",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "H040",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "J237",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "K041",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "O055",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "L239",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "J163",
+  "labels": [
+   "Projects/Gripper/硅胶硬度.md"
+  ],
+  "why": "Shore hardness to material params"
+ },
+ {
+  "id": "I199",
+  "labels": [
+   "Papers/Robomimic.md"
+  ],
+  "why": "systematic demo comparison"
+ },
+ {
+  "id": "H154",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "H197",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "O222",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "M062",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "K095",
+  "labels": [
+   "Code/conda is dead.md"
+  ],
+  "why": "switching to uv"
+ },
+ {
+  "id": "J164",
+  "labels": [
+   "Projects/Gripper/Valve driver code.md"
+  ],
+  "why": "solenoids hiss after power cycle"
+ },
+ {
+  "id": "L100",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "K229",
+  "labels": [
+   "Code/pre-commit hooks.md"
+  ],
+  "why": "linter"
+ },
+ {
+  "id": "I157",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "I029",
+  "labels": [
+   "Research/Robot learning/Domain randomisation.md"
+  ],
+  "why": "randomise sim appearance"
+ },
+ {
+  "id": "O008",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "N227",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "I114",
+  "labels": [
+   "Ideas/Things I wish I knew in year one.md"
+  ],
+  "why": "advice to year-one self"
+ },
+ {
+  "id": "O070",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "M187",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "M109",
+  "labels": [
+   "Tea/岩茶 vs 单丛 我的偏好.md"
+  ],
+  "why": "yancha vs dancong preference"
+ },
+ {
+  "id": "M096",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "I246",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "L076",
+  "labels": [
+   "Photography/Light in November.md"
+  ],
+  "why": "orange light before sunset"
+ },
+ {
+  "id": "L175",
+  "labels": [
+   "Photography/暗房 workshop signup.md"
+  ],
+  "why": "print session negatives"
+ },
+ {
+  "id": "N140",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "L221",
+  "labels": [
+   "Films/Rewatch comfort films.md"
+  ],
+  "why": "comfort film rotation"
+ },
+ {
+  "id": "I250",
+  "labels": [
+   "Ideas/给爸妈讲我的工作.md"
+  ],
+  "why": "explaining work to parents"
+ },
+ {
+  "id": "I156",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "K124",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "I127",
+  "labels": [
+   "Papers/Eureka.md"
+  ],
+  "why": "LLM-written reward functions"
+ },
+ {
+  "id": "N064",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "O118",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "I140",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "K085",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "L083",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "K185",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "O155",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "H167",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "O042",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "N067",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "I099",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "N102",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "J227",
+  "labels": [
+   "Projects/Gripper/Sensor 接线.md"
+  ],
+  "why": "wire strain relief"
+ },
+ {
+  "id": "I172",
+  "labels": [
+   "Papers/V-JEPA.md"
+  ],
+  "why": "masked video feature prediction"
+ },
+ {
+  "id": "L184",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "N130",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "O224",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "J157",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "N059",
+  "labels": [
+   "Cooking/Equipment wishlist.md"
+  ],
+  "why": "cookware wish list"
+ },
+ {
+  "id": "J241",
+  "labels": [
+   "Work/Meetings/2026-06-24 1-1 authorship.md"
+  ],
+  "why": "author order"
+ },
+ {
+  "id": "H237",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "N191",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "O073",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "I082",
+  "labels": [
+   "Papers/Director.md"
+  ],
+  "why": "manager and worker policies"
+ },
+ {
+  "id": "N096",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "N142",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "I089",
+  "labels": [
+   "Papers/QT-Opt.md"
+  ],
+  "why": "large-scale grasping"
+ },
+ {
+  "id": "O053",
+  "labels": [
+   "Chinese/Pinyin 输入法 vs 手写.md"
+  ],
+  "why": "recognise vs write characters"
+ },
+ {
+  "id": "J220",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "L187",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "L246",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "I107",
+  "labels": [
+   "Ideas/Sunday call app.md"
+  ],
+  "why": "Sunday call reminder and list"
+ },
+ {
+  "id": "L234",
+  "labels": [
+   "Books/浮生六记.md"
+  ],
+  "why": "Fusheng liuji tea scene"
+ },
+ {
+  "id": "J186",
+  "labels": [
+   "Work/Lab/Coursework 2 spec.md"
+  ],
+  "why": "late penalty rule"
+ },
+ {
+  "id": "J200",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "J053",
+  "labels": [
+   "Research/World models/Loss curves fine but rollouts bad.md"
+  ],
+  "why": "good one-step bad rollouts"
+ },
+ {
+  "id": "J228",
+  "labels": [
+   "Research/World models/Sim to real gap for the world model.md"
+  ],
+  "why": "82% sim vs 51% real"
+ },
+ {
+  "id": "O038",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "J082",
+  "labels": [
+   "Projects/Gripper/Gripper weight budget.md"
+  ],
+  "why": "hand over weight target"
+ },
+ {
+  "id": "O249",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "I197",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "H057",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "N010",
+  "labels": [
+   "Money/本月开销.md"
+  ],
+  "why": "eating out too costly"
+ },
+ {
+  "id": "H136",
+  "labels": [
+   "Research/World models/Next paper title brainstorm.md"
+  ],
+  "why": "paper title wording"
+ },
+ {
+  "id": "H159",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "J121",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "J037",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "K203",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "H084",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "O218",
+  "labels": [
+   "Health/妈妈电话里的叮嘱.md"
+  ],
+  "why": "Mum's advice about cold and knees"
+ },
+ {
+  "id": "K125",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "J108",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "K168",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "O051",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "N145",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "H107",
+  "labels": [
+   "Research/World models/相关工作笔记.md"
+  ],
+  "why": "related-work comparison"
+ },
+ {
+  "id": "K027",
+  "labels": [
+   "Maths/Mutual information.md"
+  ],
+  "why": "mutual information forms"
+ },
+ {
+  "id": "M147",
+  "labels": [
+   "Cycling/和 Sam 骑车 Epping.md"
+  ],
+  "why": "first longer ride with Sam"
+ },
+ {
+  "id": "I187",
+  "labels": [
+   "Home/绿萝黄叶.md"
+  ],
+  "why": "rescuing pothos"
+ },
+ {
+  "id": "I129",
+  "labels": [
+   "Papers/LoRA.md"
+  ],
+  "why": "low-rank adaptation"
+ },
+ {
+  "id": "H212",
+  "labels": [
+   "Research/Robot learning/周三读论文.md"
+  ],
+  "why": "week of reading world model papers"
+ },
+ {
+  "id": "H149",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "L125",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "M009",
+  "labels": [
+   "Tea/熟普 2015 勐海.md"
+  ],
+  "why": "same shou pu"
+ },
+ {
+  "id": "M044",
+  "labels": [
+   "Tea/Wuyishan day 2.md"
+  ],
+  "why": "second morning Wuyishan"
+ },
+ {
+  "id": "I063",
+  "labels": [
+   "Papers/TD3.md"
+  ],
+  "why": "twin critics"
+ },
+ {
+  "id": "I035",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "H018",
+  "labels": [
+   "Research/Robot learning/Eval day checklist.md"
+  ],
+  "why": "night-before eval prep"
+ },
+ {
+  "id": "H130",
+  "labels": [
+   "Research/Robot learning/Domain randomisation.md"
+  ],
+  "why": "randomisation too conservative"
+ },
+ {
+  "id": "M134",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "N033",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "N185",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "K126",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "K008",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "L208",
+  "labels": [
+   "Photography/Zine sequencing.md"
+  ],
+  "why": "zine layout"
+ },
+ {
+  "id": "L194",
+  "labels": [
+   "Films/哪吒之魔童闹海.md"
+  ],
+  "why": "same film"
+ },
+ {
+  "id": "H240",
+  "labels": [
+   "Research/Robot learning/Data quality over quantity.md"
+  ],
+  "why": "data amount vs quality"
+ },
+ {
+  "id": "J074",
+  "labels": [
+   "Work/Lab/组会 notes.md"
+  ],
+  "why": "Tom ablation fair baselines"
+ },
+ {
+  "id": "I188",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "N027",
+  "labels": [
+   "Travel/Chengdu trip costs.md"
+  ],
+  "why": "trip timing and budget"
+ },
+ {
+  "id": "I021",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "H085",
+  "labels": [
+   "Research/World models/RSSM vs transformer dynamics.md"
+  ],
+  "why": "history attention vs recurrent state"
+ },
+ {
+  "id": "J182",
+  "labels": [
+   "Code/tmux basics.md"
+  ],
+  "why": "persistent sessions"
+ },
+ {
+  "id": "K142",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "N122",
+  "labels": [
+   "Money/Big purchases 2025.md"
+  ],
+  "why": "wish list ranking"
+ },
+ {
+  "id": "L167",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "N044",
+  "labels": [
+   "Cooking/糖色.md"
+  ],
+  "why": "caramel sugar colour"
+ },
+ {
+  "id": "J093",
+  "labels": [
+   "Work/Meetings/2026-08-31 Tom viva mock.md"
+  ],
+  "why": "mock viva feedback"
+ },
+ {
+  "id": "O216",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "O110",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "H146",
+  "labels": [
+   "Home/Upstairs neighbours.md"
+  ],
+  "why": "upstairs neighbours"
+ },
+ {
+  "id": "H012",
+  "labels": [
+   "Research/Robot learning/Teleop data collection setup.md"
+  ],
+  "why": "operator protocol heights"
+ },
+ {
+  "id": "J178",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "O225",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "O081",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "I185",
+  "labels": [
+   "Ideas/Blog draft - what a world model is not.md"
+  ],
+  "why": "what a world model is not"
+ },
+ {
+  "id": "I005",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "K118",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "M020",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "N133",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "O151",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "J209",
+  "labels": [
+   "Projects/Gripper/Strain limiting layer.md"
+  ],
+  "why": "inextensible layer materials"
+ },
+ {
+  "id": "O158",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "K246",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "L249",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "I237",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "O142",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "L157",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "O048",
+  "labels": [
+   "Private/咨询 homework.md"
+  ],
+  "why": "three honest lines nightly"
+ },
+ {
+  "id": "L098",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "H065",
+  "labels": [
+   "Projects/Gripper/Marker tracking script.md"
+  ],
+  "why": "fluorescent markers tracking"
+ },
+ {
+  "id": "J153",
+  "labels": [
+   "Projects/Gripper/Valve driver code.md"
+  ],
+  "why": "solenoid pins at boot"
+ },
+ {
+  "id": "I225",
+  "labels": [
+   "Papers/GelSight.md"
+  ],
+  "why": "camera-based tactile sensor"
+ },
+ {
+  "id": "O034",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "M046",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "H135",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "I184",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "J066",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "N195",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "O176",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "K028",
+  "labels": [
+   "Code/loss is NaN.md"
+  ],
+  "why": "first steps for NaN"
+ },
+ {
+  "id": "M115",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "L016",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "H089",
+  "labels": [
+   "Research/World models/Learned simulators vs world models.md"
+  ],
+  "why": "stand-in vs planning model"
+ },
+ {
+  "id": "H128",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "L158",
+  "labels": [
+   "Films/Past Lives.md"
+  ],
+  "why": "Korean-American reunion film"
+ },
+ {
+  "id": "M006",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "M193",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "L213",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "M029",
+  "labels": [
+   "Cycling/Brighton ride plan.md"
+  ],
+  "why": "hillier L2B route"
+ },
+ {
+  "id": "H102",
+  "labels": [
+   "Research/Robot learning/Kinesthetic vs teleop.md"
+  ],
+  "why": "drag teaching rejected"
+ },
+ {
+  "id": "N154",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "I222",
+  "labels": [
+   "Papers/TRPO.md"
+  ],
+  "why": "limit policy step size"
+ },
+ {
+  "id": "J203",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "M161",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "K088",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "N250",
+  "labels": [
+   "Cooking/Sourdough failures.md"
+  ],
+  "why": "dense sourdough loaves"
+ },
+ {
+  "id": "H004",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "K022",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "N166",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "M072",
+  "labels": [
+   "Health/半夜醒来的处理办法.md"
+  ],
+  "why": "waking at night rules"
+ },
+ {
+  "id": "I177",
+  "labels": [
+   "Projects/Gripper/Bend angle model.md"
+  ],
+  "why": "bend sensor choice"
+ },
+ {
+  "id": "O011",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "J029",
+  "labels": [
+   "Projects/Gripper/Bend angle model.md"
+  ],
+  "why": "constant-curvature fit"
+ },
+ {
+  "id": "J150",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "N200",
+  "labels": [
+   "Home/Sunday reset.md"
+  ],
+  "why": "tidy before Sunday call"
+ },
+ {
+  "id": "H127",
+  "labels": [
+   "Research/World models/Uncertainty from ensembles.md"
+  ],
+  "why": "ensemble spread vs error"
+ },
+ {
+  "id": "L172",
+  "labels": [
+   "Photography/Framing ideas.md"
+  ],
+  "why": "framing ideas"
+ },
+ {
+  "id": "N093",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "L085",
+  "labels": [
+   "Books/Klara and the Sun.md"
+  ],
+  "why": "robot companion novel"
+ },
+ {
+  "id": "J247",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "K194",
+  "labels": [
+   "Maths/蒙特卡洛 sampling.md"
+  ],
+  "why": "Monte Carlo pi"
+ },
+ {
+  "id": "N162",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "L081",
+  "labels": [
+   "Films/哪吒之魔童闹海.md"
+  ],
+  "why": "same film"
+ },
+ {
+  "id": "L106",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "K097",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "J026",
+  "labels": [
+   "Projects/Gripper/硅胶硬度.md"
+  ],
+  "why": "soft core hard shell"
+ },
+ {
+  "id": "I196",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "O077",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "I235",
+  "labels": [
+   "Ideas/Go joseki trainer.md"
+  ],
+  "why": "spaced repetition of joseki"
+ },
+ {
+  "id": "I154",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "J003",
+  "labels": [
+   "Projects/Gripper/Marker tracking script.md"
+  ],
+  "why": "colour-dot bend angle"
+ },
+ {
+  "id": "O235",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "L078",
+  "labels": [
+   "Films/Columbus.md"
+  ],
+  "why": "slow modernist film"
+ },
+ {
+  "id": "M026",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "N023",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "L110",
+  "labels": [
+   "Music/Songs to learn.md"
+  ],
+  "why": "wish-list of pieces"
+ },
+ {
+  "id": "K002",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "J243",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "O189",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "K044",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "L023",
+  "labels": [
+   "Books/浮生六记.md"
+  ],
+  "why": "Fusheng liuji tea scene"
+ },
+ {
+  "id": "I123",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "I147",
+  "labels": [
+   "Papers/GPT-3 few-shot.md"
+  ],
+  "why": "in-context examples"
+ },
+ {
+  "id": "O191",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "J115",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "I182",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "H014",
+  "labels": [
+   "Research/Robot learning/Real robot failure log.md"
+  ],
+  "why": "glare on shiny objects"
+ },
+ {
+  "id": "H226",
+  "labels": [
+   "Research/Robot learning/Real robot failure log.md"
+  ],
+  "why": "shadow/glare failures"
+ },
+ {
+  "id": "L012",
+  "labels": [
+   "Photography/Photo walk Broadway Market.md"
+  ],
+  "why": "crowded market walk"
+ },
+ {
+  "id": "O185",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "I110",
+  "labels": [
+   "Research/World models/Tactile in the world model.md"
+  ],
+  "why": "fusing touch and vision"
+ },
+ {
+  "id": "I109",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "J019",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "I043",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "J024",
+  "labels": [
+   "Work/Meetings/2026-05-28 Offsite planning.md"
+  ],
+  "why": "away day venues"
+ },
+ {
+  "id": "K224",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "H232",
+  "labels": [
+   "Research/Robot learning/Observation history length.md"
+  ],
+  "why": "frame stack vs motion image"
+ },
+ {
+  "id": "K055",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "I056",
+  "labels": [
+   "Papers/KataGo.md"
+  ],
+  "why": "KataGo training write-up"
+ },
+ {
+  "id": "K109",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "K040",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "K196",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "J111",
+  "labels": [
+   "Projects/Gripper/Grip force measurement rig.md"
+  ],
+  "why": "load cells for finger force"
+ },
+ {
+  "id": "N137",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "J234",
+  "labels": [
+   "Projects/Gripper/Bellows vs fin ray.md"
+  ],
+  "why": "actuator shape choice"
+ },
+ {
+  "id": "N240",
+  "labels": [
+   "Cooking/Half marathon fuel.md"
+  ],
+  "why": "race week boring eating"
+ },
+ {
+  "id": "M103",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "M083",
+  "labels": [
+   "Running/Pace table script.md"
+  ],
+  "why": "per-km target times"
+ },
+ {
+  "id": "M209",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "L029",
+  "labels": [
+   "Books/Klara and the Sun.md"
+  ],
+  "why": "robot companion novel"
+ },
+ {
+  "id": "O078",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "K156",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "I191",
+  "labels": [
+   "Code/wandb sweeps.md"
+  ],
+  "why": "bayesian sweep"
+ },
+ {
+  "id": "O025",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "I058",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "O215",
+  "labels": [
+   "Travel/Skye packing.md"
+  ],
+  "why": "waterproofs layers midge net"
+ },
+ {
+  "id": "J183",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "O143",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "I060",
+  "labels": [
+   "Code/pressure sensor calibration.md"
+  ],
+  "why": "GP calibration few samples"
+ },
+ {
+  "id": "J021",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "O134",
+  "labels": [
+   "Travel/Gifts for parents.md"
+  ],
+  "why": "gifts for Mum and Dad"
+ },
+ {
+  "id": "L192",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "K247",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "N186",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "I020",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "N218",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "J052",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "J056",
+  "labels": [
+   "Projects/Gripper/Sensor 接线.md"
+  ],
+  "why": "wiring transducers"
+ },
+ {
+  "id": "I061",
+  "labels": [
+   "Research/World models/Data augmentation for encoder.md"
+  ],
+  "why": "random shift aug"
+ },
+ {
+  "id": "O116",
+  "labels": [
+   "Chinese/Lookalike characters.md"
+  ],
+  "why": "lookalike radicals"
+ },
+ {
+  "id": "J132",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "H213",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "N011",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "K062",
+  "labels": [
+   "Code/loss is NaN.md"
+  ],
+  "why": "find first NaN"
+ },
+ {
+  "id": "I094",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "L099",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "O052",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "M003",
+  "labels": [
+   "Tea/茶席.md"
+  ],
+  "why": "tea table setup"
+ },
+ {
+  "id": "L169",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "H104",
+  "labels": [
+   "Research/Robot learning/Why does the policy hesitate.md"
+  ],
+  "why": "multimodal demo averaging"
+ },
+ {
+  "id": "M060",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "I084",
+  "labels": [],
+  "why": "none"
+ }
+]

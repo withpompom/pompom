@@ -1,0 +1,5 @@
+def resolve_asset(root: Path, relative: str) -> Path:
+    target = (root / relative).resolve()
+    if not target.is_relative_to(root.resolve()):
+        raise ValueError('asset leaves the bundle')
+    return target

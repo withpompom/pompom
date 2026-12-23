@@ -1,0 +1,3 @@
+Operation cancelled before any files were written.
+The destination folder is still empty.
+Temporary preview images were removed successfully.

@@ -1,0 +1,9 @@
+function readRecords(string $path): Generator
+{
+    $handle = fopen($path, 'r');
+    try {
+        while (($row = fgetcsv($handle, escape: '')) !== false) yield $row;
+    } finally {
+        fclose($handle);
+    }
+}

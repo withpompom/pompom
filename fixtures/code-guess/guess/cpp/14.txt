@@ -1,0 +1,6 @@
+using Packet = std::variant<Heartbeat, Measurement, Disconnect>;
+void dispatch(const Packet& packet) {
+    std::visit([](const auto& value) {
+        process(value);
+    }, packet);
+}

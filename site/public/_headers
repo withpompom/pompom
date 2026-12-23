@@ -1,0 +1,20 @@
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: interest-cohort=()
+  Strict-Transport-Security: max-age=31536000
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/nav.js
+  Cache-Control: no-cache
+
+/mascot/Pompom_v1_0.stl
+  Content-Type: model/stl
+  Content-Disposition: attachment; filename="Pompom_v1_0.stl"
+
+/mascot/Pompom_colour_v1_0.3mf
+  Content-Type: model/3mf
+  Content-Disposition: attachment; filename="Pompom_colour_v1_0.3mf"

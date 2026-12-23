@@ -1,0 +1,52 @@
+{
+  "version": "26 on Mac",
+  "accounts": { "1": { "name": "Test account" } },
+  "folders": {
+    "10": {
+      "primary_key": 10,
+      "name": "Projects",
+      "account_id": 1,
+      "account": "Test account",
+      "child_folders": {
+        "11": {
+          "primary_key": 11,
+          "name": "研究",
+          "account_id": 1,
+          "account": "Test account",
+          "child_folders": {}
+        }
+      }
+    }
+  },
+  "notes": {
+    "100": {
+      "note_id": 100,
+      "uuid": "synthetic-note-100",
+      "account_key": 1,
+      "account": "Test account",
+      "folder_key": 11,
+      "folder": "研究",
+      "title": "Field notes",
+      "creation_time": "2026-10-01 09:30:00 +0100",
+      "modify_time": "2026-10-24 18:00:00 +0000",
+      "is_password_protected": false,
+      "is_pinned": true,
+      "hashtags": ["#research", "#研究"],
+      "embedded_objects": [],
+      "html": "<div><h1>Note 100</h1><div><b>Account:</b> Test account</div><div class=\"note-content\"><h1>Field notes</h1><p>English and 中文.</p><ul class=\"checklist\"><li class=\"checked\">Read<ul class=\"checklist\"><li class=\"unchecked\">Compare</li></ul></li><li class=\"unchecked\">Write</li></ul><table><tr><td>Item</td><td>Result</td></tr><tr><td>A | B</td><td>First<br>Second</td></tr></table><p><a href=\"../files/diagram.svg\"><img src=\"../files/diagram.svg\" width=\"400\" height=\"200\" alt=\"Two circles\"></a></p><p><a href=\"../files/scan.pdf\">Scan</a></p><p><a href=\"../files/missing.png\">Missing picture</a></p><p><a href=\"#note_101\">Locked target</a></p><script>alert(1)</script><img src=\"https://example.invalid/tracker\" onerror=\"alert(2)\"></div></div>"
+    },
+    "101": {
+      "note_id": 101,
+      "uuid": "synthetic-note-101",
+      "account_key": 1,
+      "account": "Test account",
+      "folder_key": 11,
+      "folder": "研究",
+      "title": "Locked example",
+      "is_password_protected": true,
+      "html": "<div class=\"note-content\">PLAINTEXT MUST NEVER ARRIVE<img src=\"../files/locked.svg\"></div>",
+      "hashtags": [],
+      "embedded_objects": []
+    }
+  }
+}

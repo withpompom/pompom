@@ -1,0 +1,4 @@
+val pending by lazy { repository.findPending() }
+val result = pending.mapNotNull { item ->
+    item.owner?.let { owner -> owner.id to item.cost }
+}.groupBy({ it.first }, { it.second })

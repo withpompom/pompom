@@ -1,0 +1,10 @@
+query StationReadings($station: ID!, $limit: Int = 24) {
+  station(id: $station) {
+    name
+    readings(last: $limit) {
+      recordedAt
+      voltage
+      quality
+    }
+  }
+}

@@ -1,0 +1,6 @@
+available(Room, Start, End) :-
+    room(Room, Capacity), Capacity >= 6,
+    \+ (booking(Room, BookedStart, BookedEnd),
+        Start < BookedEnd, End > BookedStart).
+room(lantern, 12).
+booking(lantern, 900, 1030).

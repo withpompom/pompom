@@ -1,0 +1,7 @@
+# zizmor's settings for `pnpm release:check` (docs/release-workflow.md).
+rules:
+  # zizmor asks for "$/..." in place of "./..." for this repository's own actions, but actionlint
+  # refuses it and GitHub's documentation still gives "./...". The shared setup action is used as
+  # "./.github/actions/setup", from the same checked-out commit as the workflow itself.
+  self-repository:
+    disable: true

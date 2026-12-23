@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pompom: Ask</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#16181D}a:hover{color:#2F4FD0}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #DDE0E6; color: #16181D; font-family: 'IBM Plex Sans', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif; font-size: 15px; line-height: 1.5">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 10px 24px; background: #F2F3F5; border-bottom: 1px solid #C9CDD6">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 8px; font: 600 24px 'Newsreader', Georgia, serif; color: #16181D; text-decoration: none; letter-spacing: -0.01em"><img src="/_blob/d0c74d94d0e81c566af5b4e49e5067f5" alt="" style="display: block; width: 32px; height: 36px"><span>Pompom</span></a>
+<nav aria-label="Screens" style="display: flex; gap: 4px">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; color: #3A4050; font-weight: 500; text-decoration: none">Today</a>
+<a href="Graph.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; color: #3A4050; font-weight: 500; text-decoration: none">Graph</a>
+</nav>
+<span style="flex: 1 1 200px; color: #3A4050">The bar opens over whatever screen you are on.</span>
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; color: #3A4050">3 model calls today</span>
+</header>
+
+<main style="max-width: 820px; margin: 0 auto; padding: 48px 24px 72px">
+<section style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #C9CDD6; border-radius: 16px; box-shadow: 0 18px 48px rgba(22, 24, 29, 0.16); overflow: hidden">
+
+<div style="display: flex; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid #D9DCE3">
+<label for="ask" style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: #4A5060">Ask</label>
+<input id="ask" type="text" value="what did I save about sim-to-real last month?" style="flex: 1; min-width: 0; min-height: 44px; padding: 0; border: 0; outline: none; background: transparent; color: #16181D; font: 400 19px 'IBM Plex Sans', system-ui, sans-serif">
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; padding: 3px 8px; border: 1px solid #8A90A0; border-radius: 6px; color: #4A5060">esc</span>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 20px; border-bottom: 1px solid #D9DCE3">
+<button type="button" aria-pressed="true" style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #16181D; background: #16181D; color: #FFFFFF; font: 500 14px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer">Answer</button>
+<button type="button" aria-pressed="false" style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #8A90A0; background: #FFFFFF; color: #16181D; font: 500 14px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer">Notes, 6</button>
+<button type="button" aria-pressed="false" style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #8A90A0; background: #FFFFFF; color: #16181D; font: 500 14px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer">Commands, 2</button>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 18px; padding: 24px 28px">
+<p style="margin: 0; max-width: 62ch; font: 400 20px/1.6 'Newsreader', Georgia, serif">You saved three things on sim-to-real in September. Two argue that domain randomisation is enough for vision policies <a href="Note.dc.html" style="font: 600 14px 'IBM Plex Mono', ui-monospace, monospace">[1]</a> <a href="Note.dc.html" style="font: 600 14px 'IBM Plex Mono', ui-monospace, monospace">[2]</a>. One disagrees for contact-rich tasks, where touch mattered more than randomised visuals <a href="Note.dc.html" style="font: 600 14px 'IBM Plex Mono', ui-monospace, monospace">[3]</a>.</p>
+
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; color: #4A5060">Enter opens a source. Shift-Enter peeks at it beside your note.</span>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 12px 0; border-top: 1px solid #D9DCE3">
+<span style="font: 600 14px 'IBM Plex Mono', ui-monospace, monospace">[1]</span>
+<a href="Note.dc.html" style="flex: 1 1 260px; font-weight: 600">Sim-to-real transfer</a>
+<span style="color: #4A5060">Your note, edited 22 September</span>
+</li>
+<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 12px 0; border-top: 1px solid #D9DCE3">
+<span style="font: 600 14px 'IBM Plex Mono', ui-monospace, monospace">[2]</span>
+<a href="Note.dc.html" style="flex: 1 1 260px; font-weight: 600">Randomisation is all you need?</a>
+<span style="color: #4A5060">Article, clipped 14 September</span>
+</li>
+<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 12px 0; border-top: 1px solid #D9DCE3; border-bottom: 1px solid #D9DCE3">
+<span style="font: 600 14px 'IBM Plex Mono', ui-monospace, monospace">[3]</span>
+<a href="Note.dc.html" style="flex: 1 1 260px; font-weight: 600">Tactile sensing</a>
+<span style="color: #4A5060">Your note, edited 9 September</span>
+</li>
+</ol>
+
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #16181D; background: #16181D; color: #FFFFFF; font: 500 14px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer">Save as a note</button>
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #8A90A0; background: #FFFFFF; color: #16181D; font: 500 14px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer">Turn into a timeline page</button>
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #8A90A0; background: #FFFFFF; color: #16181D; font: 500 14px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer">Copy</button>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 16px 28px 8px; border-top: 1px solid #D9DCE3">
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: #4A5060">Or tell Pompom what to do</span>
+<button type="button" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; min-height: 44px; padding: 6px 0; border: 0; background: transparent; color: #16181D; text-align: left; font: 400 15px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer">
+<span>Create a note with this title</span>
+<span style="font: 400 13px 'IBM Plex Mono', ui-monospace, monospace; color: #4A5060">find or create</span>
+</button>
+<button type="button" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; min-height: 44px; padding: 6px 0; border: 0; background: transparent; color: #16181D; text-align: left; font: 400 15px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer">
+<span>Clip the page in my front browser tab</span>
+<span style="font: 400 13px 'IBM Plex Mono', ui-monospace, monospace; color: #4A5060">pompom capture --front-tab</span>
+</button>
+<button type="button" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; min-height: 44px; padding: 6px 0; border: 0; background: transparent; color: #16181D; text-align: left; font: 400 15px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer">
+<span>Show notes that nothing links to</span>
+<span style="font: 400 13px 'IBM Plex Mono', ui-monospace, monospace; color: #4A5060">pompom links --orphans</span>
+</button>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; padding: 14px 28px; background: #F2F3F5; border-top: 1px solid #D9DCE3; font: 400 13px 'IBM Plex Mono', ui-monospace, monospace; color: #3A4050">
+<span>3 notes sent to Claude. Private notes left out.</span>
+<span>Same answer from a shell: pompom ask "…" --json</span>
+</div>
+
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":1100}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

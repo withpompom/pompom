@@ -1,0 +1,5 @@
+@JvmInline
+value class AccountId(val raw: String) {
+    init { require(raw.startsWith("acct_")) }
+    override fun toString(): String = raw
+}

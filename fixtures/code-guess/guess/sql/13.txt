@@ -1,0 +1,3 @@
+ALTER TABLE sensors ADD COLUMN calibration_offset NUMERIC(8, 4) DEFAULT 0;
+UPDATE sensors SET calibration_offset = -0.1250 WHERE model = 'T8';
+ALTER TABLE sensors ALTER COLUMN calibration_offset SET NOT NULL;

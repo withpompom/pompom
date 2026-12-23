@@ -1,0 +1,6 @@
+log_dir="${LOG_DIR:-./logs}"
+mkdir -p "$log_dir"
+./simulation --seed 81 > "$log_dir/run-81.log" 2>&1 &
+worker_pid=$!
+wait "$worker_pid"
+printf 'worker finished with %d\n' "$?"

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Emoji picker</title>
+<!-- The full emoji picker (docs/emoji-plan.md, section 4; build step 4): a card of 352 by 400 px at
+     the caret, light and dark. Rendered to ../emoji-picker.png by opening it in Chromium at 1240 by
+     700 and taking a screenshot. Colours are the app's tokens. -->
+<style>
+  .light {
+    --ground: #f2f3f5; --card: #ffffff; --line: #d9dce3; --ink: #16181d; --muted: #3a4050;
+    --muted-2: #4a5060; --agent: #2f4fd0; --hover: #e8eaee; --sel: #e2e5eb;
+    --shadow: rgb(22 24 29 / 0.14);
+  }
+  .dark {
+    --ground: #101216; --card: #181b21; --line: #2d323c; --ink: #e8e6e1; --muted: #b6bac4;
+    --muted-2: #9ea3ae; --agent: #8fa4ff; --hover: #1f232b; --sel: #262b34;
+    --shadow: rgb(0 0 0 / 0.45);
+  }
+  :root {
+    --emoji: "Apple Color Emoji", "Pompom Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+    --serif: "Newsreader", "Songti SC", Georgia, serif;
+    --sans: "IBM Plex Sans", "PingFang SC", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; display: flex; background: #888; font-family: var(--sans); }
+  .pane {
+    width: 620px; height: 700px; background: var(--ground); color: var(--ink);
+    padding: 36px 0 0 40px; position: relative; overflow: hidden;
+  }
+  .paper {
+    width: 560px; height: 640px; background: var(--card); border: 1px solid var(--line);
+    border-radius: 10px; padding: 34px 40px; font-family: var(--serif); font-size: 17px;
+    line-height: 1.6;
+  }
+  .paper h1 { font-size: 26px; font-weight: 600; margin: 0 0 14px; }
+  .paper p { margin: 0 0 12px; }
+  .e { font-family: var(--emoji); }
+  .caret { display: inline-block; width: 1.5px; height: 20px; background: var(--ink); vertical-align: -4px; }
+  .typed { color: var(--muted-2); }
+  .picker {
+    position: absolute; left: 76px; top: 262px; width: 352px; height: 400px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    box-shadow: 0 10px 30px var(--shadow), 0 1px 3px var(--shadow);
+    display: flex; flex-direction: column; font-family: var(--sans); color: var(--ink);
+  }
+  .top { display: flex; gap: 8px; padding: 12px 12px 8px; }
+  .search {
+    flex: 1; height: 34px; border: 1px solid var(--line); border-radius: 8px; display: flex;
+    align-items: center; gap: 8px; padding: 0 10px; font-size: 14px; color: var(--muted-2);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--agent) 22%, transparent);
+    border-color: color-mix(in srgb, var(--agent) 55%, var(--line));
+  }
+  .search svg { flex: none; }
+  .tone {
+    width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 8px; display: grid;
+    place-items: center; font-family: var(--emoji); font-size: 18px;
+  }
+  .cats { display: flex; justify-content: space-between; padding: 2px 12px 6px; border-bottom: 1px solid var(--line); }
+  .cat { width: 32px; height: 30px; display: grid; place-items: center; border-radius: 7px; color: var(--muted-2); position: relative; }
+  .cat.on { color: var(--ink); background: var(--sel); }
+  .cat svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .grid { flex: 1; overflow: hidden; padding: 6px 12px 0; }
+  .label { font-size: 12px; color: var(--muted-2); margin: 4px 2px 4px; letter-spacing: 0.01em; }
+  .row { display: grid; grid-template-columns: repeat(9, 32px); justify-content: space-between; }
+  .cell { width: 32px; height: 32px; display: grid; place-items: center; font-family: var(--emoji); font-size: 24px; line-height: 1; border-radius: 7px; }
+  .cell.at { background: var(--hover); box-shadow: inset 0 0 0 1px var(--line); }
+  .foot {
+    height: 58px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 12px;
+    padding: 0 14px;
+  }
+  .foot .big { font-family: var(--emoji); font-size: 32px; line-height: 1; }
+  .foot .names { font-size: 13px; line-height: 1.35; }
+  .foot .names b { font-weight: 600; }
+  .foot .short { color: var(--muted-2); font-size: 12px; }
+  .foot .short code { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; }
+  .tag { position: absolute; left: 40px; bottom: 12px; font-size: 12px; color: var(--muted-2); }
+</style>
+</head>
+<body>
+<template id="pane">
+  <div class="paper">
+    <h1>Gripper trials</h1>
+    <p>The new fingers held at 3 N, then slipped once the cable warmed up. 新的夹爪在三牛顿时还能抓住。</p>
+    <p>Next week we try the softer pads <span class="e">🧪</span> and order two spare motors.</p>
+    <p><span class="typed">/emo</span><span class="caret"></span></p>
+  </div>
+  <div class="picker" role="dialog" aria-label="Emoji">
+    <div class="top">
+      <div class="search">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.8"/><path d="M10.6 10.6 14 14" stroke-linecap="round"/></svg>
+        Search emoji
+      </div>
+      <div class="tone" title="Skin tone">👍🏽</div>
+    </div>
+    <div class="cats">
+      <div class="cat on" title="Frequently used"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 6v4.2l2.8 1.8"/></svg></div>
+      <div class="cat" title="Smileys and people"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M7 12c1.6 1.8 4.4 1.8 6 0"/><path d="M7.6 8h.01M12.4 8h.01" stroke-width="2.2"/></svg></div>
+      <div class="cat" title="Animals and nature"><svg viewBox="0 0 20 20"><path d="M4 16c0-6 4-11 12-12-1 8-6 12-12 12z"/><path d="M4 16 11 9"/></svg></div>
+      <div class="cat" title="Food and drink"><svg viewBox="0 0 20 20"><path d="M4 8h10v3a5 5 0 0 1-10 0z"/><path d="M14 9h1.5a2 2 0 0 1 0 4H14"/><path d="M7 3.5c-.6.9.6 1.6 0 2.5M10 3.5c-.6.9.6 1.6 0 2.5"/></svg></div>
+      <div class="cat" title="Activity"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M3.4 8.5c4 1 9.2 1 13.2 0M5.5 15c2.5-3.5 6.5-3.5 9 0M5.5 5c2.5 3 6.5 3 9 0"/></svg></div>
+      <div class="cat" title="Travel and places"><svg viewBox="0 0 20 20"><path d="M3.5 13.5V10l2-4.5h9l2 4.5v3.5z"/><path d="M3.5 10h13"/><circle cx="6.5" cy="15" r="1.3"/><circle cx="13.5" cy="15" r="1.3"/></svg></div>
+      <div class="cat" title="Objects"><svg viewBox="0 0 20 20"><path d="M7.5 14.5h5M8 17h4"/><path d="M10 3a5 5 0 0 0-3 9c.4.3.5.8.5 1.3v1.2h5v-1.2c0-.5.1-1 .5-1.3A5 5 0 0 0 10 3z"/></svg></div>
+      <div class="cat" title="Symbols"><svg viewBox="0 0 20 20"><path d="M10 16.5S3.5 12.6 3.5 8A3.3 3.3 0 0 1 10 6.6 3.3 3.3 0 0 1 16.5 8c0 4.6-6.5 8.5-6.5 8.5z"/></svg></div>
+      <div class="cat" title="Flags"><svg viewBox="0 0 20 20"><path d="M5 17.5V3"/><path d="M5 3.5h10l-2 3.5 2 3.5H5"/></svg></div>
+    </div>
+    <div class="grid">
+      <div class="label">Frequently used</div>
+      <div class="row"><div class="cell">🚀</div><div class="cell">✅</div><div class="cell">🧪</div><div class="cell">🍵</div><div class="cell">👍🏽</div><div class="cell">🤖</div><div class="cell">📌</div><div class="cell">❤️</div><div class="cell">🇬🇧</div></div>
+      <div class="row"><div class="cell">😄</div><div class="cell">🎉</div><div class="cell">💡</div><div class="cell">🔥</div><div class="cell">📚</div><div class="cell">🌱</div><div class="cell">☕</div><div class="cell">✏️</div><div class="cell">🐹</div></div>
+      <div class="label">Smileys and people</div>
+      <div class="row"><div class="cell">😀</div><div class="cell">😃</div><div class="cell">😄</div><div class="cell">😁</div><div class="cell">😆</div><div class="cell">😅</div><div class="cell">🤣</div><div class="cell">😂</div><div class="cell">🙂</div></div>
+      <div class="row"><div class="cell">🙃</div><div class="cell">🫠</div><div class="cell">😉</div><div class="cell">😊</div><div class="cell">😇</div><div class="cell">🥰</div><div class="cell">😍</div><div class="cell">🤩</div><div class="cell">😘</div></div>
+      <div class="row"><div class="cell">😗</div><div class="cell">☺️</div><div class="cell">😚</div><div class="cell">😙</div><div class="cell">🥲</div><div class="cell">😋</div><div class="cell">😛</div><div class="cell">😜</div><div class="cell">🤪</div></div>
+      <div class="row"><div class="cell">😝</div><div class="cell">🤑</div><div class="cell">🤗</div><div class="cell">🤭</div><div class="cell">🫢</div><div class="cell">🫣</div><div class="cell">🤫</div><div class="cell">🤔</div><div class="cell">🫡</div></div>
+    </div>
+    <div class="foot">
+      <div class="big">🚀</div>
+      <div class="names"><b>Rocket</b> · 火箭<div class="short">Type <code>:rocket:</code> to put it in as you write</div></div>
+    </div>
+  </div>
+</template>
+<div class="pane light"></div>
+<div class="pane dark"></div>
+<script>
+  for (const p of document.querySelectorAll(".pane")) {
+    p.append(document.getElementById("pane").content.cloneNode(true));
+    // The first cell under the keyboard after Down from the search.
+    p.querySelector(".row .cell").classList.add("at");
+  }
+</script>
+</body>
+</html>

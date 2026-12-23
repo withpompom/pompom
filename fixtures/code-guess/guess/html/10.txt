@@ -1,0 +1,5 @@
+<fieldset>
+  <legend>Map layers</legend>
+  <label><input type="checkbox" name="layer" value="paths" checked> Footpaths</label>
+  <label><input type="checkbox" name="layer" value="water"> Watercourses</label>
+</fieldset>

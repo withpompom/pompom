@@ -1,0 +1,5 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Bench booking</title></head>
+<body><main><h1>Reserve an instrument</h1><p>No slots remain today.</p></main></body>
+</html>

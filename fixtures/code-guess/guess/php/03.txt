@@ -1,0 +1,5 @@
+final readonly class Coordinates
+{
+    public function __construct(public float $latitude, public float $longitude) {}
+    public function key(): string { return sprintf('%.5f,%.5f', $this->latitude, $this->longitude); }
+}

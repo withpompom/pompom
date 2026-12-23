@@ -1,0 +1,6 @@
+#include <stdlib.h>
+/* 为图像分配连续内存 */
+unsigned char *new_image(size_t width, size_t height) {
+    if (height && width > (size_t)-1 / height) return NULL;
+    return calloc(width * height, 1);
+}

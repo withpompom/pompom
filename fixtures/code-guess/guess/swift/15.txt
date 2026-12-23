@@ -1,0 +1,5 @@
+func save(_ data: Data, to destination: URL) throws {
+    let parent = destination.deletingLastPathComponent()
+    try FileManager.default.createDirectory(at: parent, withIntermediateDirectories: true)
+    try data.write(to: destination, options: [.atomic])
+}

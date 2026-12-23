@@ -1,0 +1,4 @@
+rank	player	score	checkpoint
+1	FernRunner	18420	old greenhouse
+2	MossPilot	17980	canal lock
+3	QuietKite	17640	windmill roof

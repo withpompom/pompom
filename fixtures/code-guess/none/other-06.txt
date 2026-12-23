@@ -1,0 +1,6 @@
+Future<List<Station>> loadStations(Uri endpoint) async {
+  final response = await client.get(endpoint);
+  if (response.statusCode != 200) throw StateError('Station list unavailable');
+  final rows = jsonDecode(response.body) as List<dynamic>;
+  return rows.map((row) => Station.fromJson(row as Map<String, dynamic>)).toList();
+}

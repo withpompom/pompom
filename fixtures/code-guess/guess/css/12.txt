@@ -1,0 +1,6 @@
+@supports (text-wrap: balance) {
+  .article-title {
+    text-wrap: balance;
+    max-inline-size: 24ch;
+  }
+}

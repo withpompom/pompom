@@ -1,0 +1,15 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: compact-cache
+spec:
+  schedule: '15 3 * * 1'
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: compact
+              image: cache-tools:2.1
+              args: [compact, --older-than, 7d]

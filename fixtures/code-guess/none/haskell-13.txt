@@ -1,0 +1,4 @@
+retryDelay :: Int -> NominalDiffTime
+retryDelay attempt
+  | attempt <= 0 = 0
+  | otherwise = min 30 (fromIntegral (2 ^ min attempt 5))

@@ -1,0 +1,9 @@
+retry() {
+    local attempt=0
+    until "$@"; do
+        ((attempt += 1))
+        ((attempt >= 4)) && return 1
+        sleep "$attempt"
+    done
+}
+retry curl --fail 'https://status.example.invalid/ready'

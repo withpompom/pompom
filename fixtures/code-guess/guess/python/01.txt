@@ -1,0 +1,4 @@
+from pathlib import Path
+for path in Path('observations').glob('*.csv'):
+    rows = path.read_text(encoding='utf-8').splitlines()
+    print(f'{path.stem}: {max(0, len(rows) - 1)} records')

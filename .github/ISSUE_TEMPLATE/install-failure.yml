@@ -1,0 +1,59 @@
+name: Pompom would not install or start
+description: The install, the first start or an update did not work.
+labels: [install-failure]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Sorry it did not work. We read these first.
+        If Pompom installed and something else is wrong, please use "Something is wrong" instead.
+  - type: dropdown
+    id: system
+    attributes:
+      label: Your computer
+      options:
+        - Mac (Apple chip)
+        - Mac (Intel)
+        - Linux
+        - Windows
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: The system's version
+      placeholder: "macOS 15.2, Ubuntu 24.04 on arm64, Windows 11 24H2"
+    validations:
+      required: true
+  - type: input
+    id: pompom-version
+    attributes:
+      label: Pompom's version, if you know it
+      description: "`pompom --version`, or the name of the file you downloaded."
+      placeholder: "0.1.0"
+  - type: dropdown
+    id: how
+    attributes:
+      label: How you installed it
+      options:
+        - The install script (curl ... | sh)
+        - Homebrew
+        - A file from GitHub's releases
+        - An update from an earlier version
+        - Something else (say in What happened)
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The last lines it printed, or what you saw on screen. Please leave out your name, folder names and anything private.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `pompom doctor --public`, if Pompom runs at all
+      description: Counts and states only; it holds no note text, names or paths.
+      render: text

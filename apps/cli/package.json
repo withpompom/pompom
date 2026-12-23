@@ -1,0 +1,22 @@
+{
+  "name": "@pompom/cli",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "pompom": "./dist/main.js"
+  },
+  "dependencies": {
+    "@pompom/ai": "workspace:*",
+    "@pompom/core": "workspace:*",
+    "@pompom/server": "workspace:*",
+    "zod": "^4.6.5"
+  }
+}

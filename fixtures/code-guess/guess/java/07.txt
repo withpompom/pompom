@@ -1,0 +1,7 @@
+ExecutorService pool = Executors.newFixedThreadPool(4);
+try {
+    Future<Long> total = pool.submit(() -> scanDirectory(root));
+    System.out.println("Indexed bytes: " + total.get(20, TimeUnit.SECONDS));
+} finally {
+    pool.shutdown();
+}

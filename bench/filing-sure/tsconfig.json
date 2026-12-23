@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": false,
+    "noEmit": true,
+    "customConditions": ["source"]
+  },
+  "include": [
+    "../filing-sure.ts",
+    "measure.ts",
+    "../../test/filing-sure.test.ts",
+    "../../packages/core/src/**/*.d.ts"
+  ]
+}

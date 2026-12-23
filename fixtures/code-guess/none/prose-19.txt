@@ -1,0 +1,3 @@
+This draft explains what the feature does but not when I would use it.
+Begin with the moment of confusion, then show the smallest useful action.
+The technical details can follow once the reader understands why they matter.

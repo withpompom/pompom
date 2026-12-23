@@ -1,0 +1,6 @@
+const banner = document.querySelector('[role="status"]');
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  banner.textContent = '正在保存，请稍候';
+  saveDraft(new FormData(form));
+});

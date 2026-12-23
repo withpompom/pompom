@@ -1,0 +1,1752 @@
+[
+ {
+  "id": "K001",
+  "lang": "zh",
+  "kind": "none",
+  "text": "今天试着用左手刷牙，结果牙膏沾得满脸都是。一开始很好笑，后来变得有些沮丧：原来一件做了几十年的事，换一只手就这么陌生。我坚持了三天，现在已经有点像样了。",
+  "intended": null
+ },
+ {
+  "id": "K002",
+  "lang": "zh",
+  "kind": "near",
+  "text": "用一块小开发板接了一颗灯，压力超过阈值就亮，放在手指旁边当一个直观的指示。其实五分钟就能做完，但同事路过时都停下来看了一会儿，比屏幕上的曲线更能让人一下子明白发生了什么。",
+  "intended": null
+ },
+ {
+  "id": "K003",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "两条 bell curves 相乘，结果还是 bell curve：新的均值是按精度加权的平均，精度就是方差的倒数，两边的精度直接相加。这正是把预测和测量合到一起的那一步，and the information form 比协方差形式干净得多，不用到处求逆。",
+  "intended": "Maths/高斯 product 公式.md"
+ },
+ {
+  "id": "K004",
+  "lang": "en",
+  "kind": "near",
+  "text": "Someone at the club said the number of legal positions on the full board has more than a hundred and seventy digits, which is far greater than the count of atoms in the universe. I know the figure from a talk but hearing it casually over tea still produced a tiny shiver in me.",
+  "intended": null
+ },
+ {
+  "id": "K005",
+  "lang": "en",
+  "kind": "none",
+  "text": "A stranger on the platform told me my scarf was the exact colour of her late grandmother's front door, and then walked away before I could say anything. I thought about it for the rest of the evening and wore the scarf again the next day on purpose.",
+  "intended": null
+ },
+ {
+  "id": "K006",
+  "lang": "zh",
+  "kind": "home",
+  "text": "用贝叶斯方法在学习率和预测步长两个维度上搜超参数，配上提前终止，一开始同时开三十二个并行代理太浪费，降到十六个就够。每个任务离线跑，结束之后再同步日志，六小时超时以免排队堵塞。",
+  "intended": "Code/wandb sweeps.md"
+ },
+ {
+  "id": "K007",
+  "lang": "zh",
+  "kind": "near",
+  "text": "组里要把一些脚本公开出去，我对着几种开源许可证读了一晚上，最后发现关键区别只有一条：别人拿去改了之后，要不要把改动也公开。商量之后大家倾向于最宽松的那种，条文也最短。",
+  "intended": null
+ },
+ {
+  "id": "K008",
+  "lang": "en",
+  "kind": "near",
+  "text": "My notebook crashed and when I reopened it the cells ran in a different order from the one I remembered, so a variable I thought was fresh held a stale value from earlier. Wasted an hour on a plot that was wrong for a boring reason. From now on every notebook I send to anybody gets restarted and run top to bottom first.",
+  "intended": null
+ },
+ {
+  "id": "K009",
+  "lang": "en",
+  "kind": "none",
+  "text": "At the barber's the man cutting my hair talked the whole time about his allotment, and I came away knowing more about slugs than I ever planned to. The cut is fine. I may return, mostly for the slugs.",
+  "intended": null
+ },
+ {
+  "id": "K010",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Dockerfile 要写得精简，层次安排好，这样重新构建时不用把所有东西再同步一遍。Build locally，测试通过以后，再到有管理员权限的机器上转换成镜像文件，最后拷到集群上跑。That way the 24GB 的 A100 上和我笔记本上的行为一模一样。",
+  "intended": "Code/apptainer on the cluster.md"
+ },
+ {
+  "id": "K011",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "被一个很老的问题救了：有人在网上回答说，把循环里的字符串拼接换成 join 就快几十倍。I had read the same advice a hundred times but only believed it once the profiler 的数字摆在眼前。有时候人需要亲眼看一遍。",
+  "intended": null
+ },
+ {
+  "id": "K012",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "写注意力的打分时用一条带命名下标的收缩写法，比先 reshape 再相乘清爽得多。Pairwise 平方距离也是把平方展开再拼起来，对角线单独算一次。最容易忘的是除以键维度的平方根，and always assert the shapes before the call, otherwise a silent mismatch eats an afternoon.",
+  "intended": "Code/einsum reminders.md"
+ },
+ {
+  "id": "K013",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "今天第一次看见了对面楼里的人家：a man 站在窗前慢慢拉着小提琴，我听不到声音，只看见手臂一下一下地动。 I watched for five minutes，觉得自己像在看一部无声电影。",
+  "intended": null
+ },
+ {
+  "id": "K014",
+  "lang": "zh",
+  "kind": "none",
+  "text": "楼下花店的老板娘在黑板上写了一句今日不卖玫瑰，原因没有写。我路过三次，都想问问为什么，最后还是没有开口。回家以后我还在想，也许那只是一个很好的玩笑。",
+  "intended": null
+ },
+ {
+  "id": "K015",
+  "lang": "en",
+  "kind": "none",
+  "text": "I dreamed that my supervisor and I were running a small bakery and that I had forgotten how to make bread. We sold paper instead and the customers were delighted. I woke with a strong sense that something important had been resolved and no idea what.",
+  "intended": null
+ },
+ {
+  "id": "K016",
+  "lang": "en",
+  "kind": "none",
+  "text": "Reading to the end of a long email from the university about the new fire-safety procedure took longer than the fire drill itself. I now know the colour of the assembly point sign and almost nothing else. It felt like homework from a very polite stranger.",
+  "intended": null
+ },
+ {
+  "id": "K017",
+  "lang": "en",
+  "kind": "near",
+  "text": "The little thermal camera I plugged into the laptop shows heat spreading through a silicone finger after it has been squeezed, and the trail fades in a few seconds. I recorded a minute of footage as a curiosity. It has nothing to do with the paper, but it is the prettiest thing I have seen in the lab this week.",
+  "intended": null
+ },
+ {
+  "id": "K018",
+  "lang": "en",
+  "kind": "none",
+  "text": "The wobbly table in the kitchen finally got a folded beer mat under its short leg, a solution I had refused for a year out of stubborn pride. It works perfectly. I think there is a lesson in there, but I am not going to learn it today.",
+  "intended": null
+ },
+ {
+  "id": "K019",
+  "lang": "zh",
+  "kind": "near",
+  "text": "传感器的状态位是把八个开关压在一个字节里，读出来要用位运算一个个拆开。我写了个小函数把它们翻译成人能读的名字，调试的时候一眼就能看出是哪个标志位在作怪，比盯着十六进制数舒服多了。",
+  "intended": null
+ },
+ {
+  "id": "K020",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "看一本老棋书的时候发现，同一个动作在不同语言里叫法完全不同，英文、日文和中文的术语各有各的来源。 It made me realise how much of a hobby 其实是一套共同语言，而不只是规则。",
+  "intended": null
+ },
+ {
+  "id": "K021",
+  "lang": "zh",
+  "kind": "none",
+  "text": "出门时把钥匙锁在了屋里，只好在楼下的长椅上等开锁的师傅。他来了不到两分钟就打开了，收费比我预想的便宜。我站在门口，觉得自己白白紧张了一个小时。",
+  "intended": null
+ },
+ {
+  "id": "K022",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "我在楼梯上遇到邻居，he said hello in a language I could not place，我也用中文回了一句你好。 We both nodded as if that settled everything. 后来我想了很久，那真的是个很好的开始。",
+  "intended": null
+ },
+ {
+  "id": "K023",
+  "lang": "en",
+  "kind": "near",
+  "text": "Spent an evening with a livestream of a professional game where a commentator explained what each side was probably thinking in plain language. It made me realise how much of the strength of a strong player is simply knowing which side of the board matters now, and I want to listen to more of that kind of talk.",
+  "intended": null
+ },
+ {
+  "id": "K024",
+  "lang": "en",
+  "kind": "none",
+  "text": "Spent a long time folding a paper boat for my nephew, following a video, and it kept collapsing at the same step. Finally realised I had been folding the wrong corner. He will not care that it is lopsided. I think I will make three, in case he does.",
+  "intended": null
+ },
+ {
+  "id": "K025",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Sat on the stairs outside my flat for twenty minutes because 钥匙 was in the other coat. 邻居经过了三次，each time he asked if I was fine. 第三次他递给我一块饼干，and I accepted it without any shame.",
+  "intended": null
+ },
+ {
+  "id": "K026",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Hunting leaks 的时候先把峰值统计清零，跑一步前后各打印一次总结；allocated 和 reserved 差得太多，通常是碎片。还检查了优化器里的状态数是不是等于参数个数，and whether some forward hook is silently piling up activations 一步比一步多。",
+  "intended": "Code/CUDA OOM checklist.md"
+ },
+ {
+  "id": "K027",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Three equivalent forms 之间我最爱第一种：知道 Y 之后 X 的熵减少了多少。第二种说它是平均意义下的后验和先验之间的差距，which is nice when I want an exploration bonus for the robot, 让它多去那些一看就能学到东西的状态。",
+  "intended": "Maths/Mutual information.md"
+ },
+ {
+  "id": "K028",
+  "lang": "zh",
+  "kind": "home",
+  "text": "遇到数值炸掉，先把同一条命令跑两遍：只出现一次多半是随机性的问题，每次都出现就是代码或数据真有毛病。在训练循环里加一句检查，一发现异常就打印每一项损失并退出，这样才看得出到底是哪一项先坏的。",
+  "intended": "Code/loss is NaN.md"
+ },
+ {
+  "id": "K029",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "好奇试了一下 Emacs 里的 org mode，把待办、笔记和代码块放在同一个文件里。 Fun for an evening，但我很快发现自己更喜欢把想法放在别处，so I closed it and went back to what I had.",
+  "intended": null
+ },
+ {
+  "id": "K030",
+  "lang": "zh",
+  "kind": "near",
+  "text": "日志里的时间戳一部分是本地时间，一部分是协调世界时，对齐两台机器的记录时，莫名其妙差了一个小时。查了半天才发现是夏令时切换的那个周末。以后所有的记录一律只用一种时间。",
+  "intended": null
+ },
+ {
+  "id": "K031",
+  "lang": "zh",
+  "kind": "near",
+  "text": "把软体手指的晃动近似成一个带阻尼的弹簧，质量、刚度和阻尼三个数就决定了它是慢慢回到原位，还是来回振荡几次再停下。拿手机拍了一段慢动作，用肉眼估出来的衰减比，竟然跟计算的差不多。",
+  "intended": null
+ },
+ {
+  "id": "K032",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "从五个样本里取最大值，expected maximum 会比单个样本的均值高出不少，样本越多越高，but slower and slower. 今天用一个小程序抽了几千次，画出曲线，才对这个增长的速度有了手感。",
+  "intended": null
+ },
+ {
+  "id": "K033",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Commit message 的新规矩：用动词原形开头，一行不超过五十个字符，不再写 fix stuff 这种什么都没说的话。看了别人仓库里的好例子，像 Add calibration routine 这样，一眼就知道改了什么，我也要让自己写得这么清楚。",
+  "intended": "Code/git 提交信息.md"
+ },
+ {
+  "id": "K034",
+  "lang": "en",
+  "kind": "home",
+  "text": "Finally plotted the noise of the fingertip sensors as an ellipse instead of staring at a grid of numbers. The long axis shows the direction in which readings wander most, its length says by how much, and the thin axis shows a direction that is nearly noise-free. It looks like two channels share a common disturbance, probably the power supply.",
+  "intended": "Maths/协方差矩阵 intuition.md"
+ },
+ {
+  "id": "K035",
+  "lang": "zh",
+  "kind": "home",
+  "text": "想在目录树里找体积最大的文件：先列出所有文件的大小，再按大小排序；看每个子目录占了多少空间，也是同样的套路。要从日志里把所有实验编号提出来去重，就是查找加管道再排序去重。这些命令我总是记不住，每次都得重新搜一遍。",
+  "intended": "Code/shell one-liners.md"
+ },
+ {
+  "id": "K036",
+  "lang": "zh",
+  "kind": "none",
+  "text": "手机相册里躺着两千多张截图，大部分是我已经想不起来的东西。花了一个晚上清理，留下了不到两百张。删到最后我停在一张写着一串电话号码的截图上，不知道是谁的，没舍得删。",
+  "intended": null
+ },
+ {
+  "id": "K037",
+  "lang": "zh",
+  "kind": "home",
+  "text": "实验室的网关换了网络以后，跳板机的设置全坏了，连不上GPU节点，编辑器的远程连接也一直超时。得先查网关的公钥认证是不是过期了，再向同事要新的地址，不然今天没法登录去跑训练。",
+  "intended": "Code/ssh config.md"
+ },
+ {
+  "id": "K038",
+  "lang": "en",
+  "kind": "near",
+  "text": "Added a tiny decorator that prints how long each function took, and found that the slowest part of my preprocessing is a string formatting call buried in a loop. Replaced it with a lookup table and the script went from nineteen seconds to under three. A satisfying fix for something that took five minutes to spot.",
+  "intended": null
+ },
+ {
+  "id": "K039",
+  "lang": "zh",
+  "kind": "near",
+  "text": "给组里的数据集写了一份说明文件，讲清楚每个文件夹放什么、单位是什么、采样频率多少、哪些录像被丢掉了以及为什么。写完才发现我自己都已经忘了一半。以后新来的人至少不用再每个问题都来问我。",
+  "intended": null
+ },
+ {
+  "id": "K040",
+  "lang": "en",
+  "kind": "none",
+  "text": "Had a long chat with the woman at the till of the corner shop about her daughter's school play, in which the child is a tree who has to say one line. The line is apparently very important. I promised to ask how it went next time.",
+  "intended": null
+ },
+ {
+  "id": "K041",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Went to buy a train ticket 去朋友那里过周末，the queue was long and the machine kept rejecting my card. 排在我后面的老先生很耐心，还告诉我他年轻时候买票要排一整夜的队。 It made my small problem feel quite small.",
+  "intended": null
+ },
+ {
+  "id": "K042",
+  "lang": "en",
+  "kind": "none",
+  "text": "Walked around the block twice to finish a phone call with a friend who is deciding whether to move abroad. I mostly listened. By the end she had decided, though she says she has not, and I have learned not to say that I noticed.",
+  "intended": null
+ },
+ {
+  "id": "K043",
+  "lang": "zh",
+  "kind": "home",
+  "text": "一枚硬币抛出一次正面，如果我一开始完全不知道它偏不偏，结论会很宽松；要是我坚信它是公平的，一次正面几乎改变不了我的想法。同样的数据，不同的出发点，结果就大不一样，这不是漏洞而是特点。学语言也一样，早年形成的错误习惯后来很难纠正。",
+  "intended": "Maths/Bayes 公式 and 先验.md"
+ },
+ {
+  "id": "K044",
+  "lang": "en",
+  "kind": "near",
+  "text": "My partner brought up the three-doors game-show puzzle at dinner and we argued for twenty minutes. In the end I wrote a small script that plays ten thousand rounds and the switching strategy wins about two thirds of the time. He conceded, but still says it feels wrong, which is exactly how everybody feels.",
+  "intended": null
+ },
+ {
+  "id": "K045",
+  "lang": "zh",
+  "kind": "home",
+  "text": "周四开会前的清单：把变分下界的推导从头走一遍，先用那个不等式，再说明差值等于哪个散度；用一维的数字例子弄明白滤波器的增益为什么是不确定性的比值；还有耗材表要交，剩下的钱只够再做几批硅胶样品，下单之前必须先批准。",
+  "intended": "Maths/Maths to do before group meeting.md"
+ },
+ {
+  "id": "K046",
+  "lang": "zh",
+  "kind": "home",
+  "text": "想让手指自己挑下一个去按的位置，就选那个让信念改变得最大的动作，也就是预期的后验和先验之间的差距。用一组网络的分歧当不确定性，比严格的贝叶斯推断便宜很多，缺点是各个头学到的模式彼此相关，会不会把探索信号带歪我还没想清楚。",
+  "intended": "Maths/Information gain vs KL.md"
+ },
+ {
+  "id": "K047",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "自己写了一遍 hash table，才懂得为什么冲突处理那么关键：two different keys 落到同一个格子里，不处理的话查找就悄悄返回错误的值。 Library 里的实现平时用着，从来没想过里面这么多小心思。",
+  "intended": null
+ },
+ {
+  "id": "K048",
+  "lang": "en",
+  "kind": "home",
+  "text": "A colleague lost two days because his parameter change was ignored, and it came down to a subtly wrong ordering list in the configuration tree. For a lab where four people share a project that is too much machinery. Now I define a plain record with defaults and let a small library build the command line from it; I can search it and keep it under version control.",
+  "intended": "Code/hydra or dataclasses.md"
+ },
+ {
+  "id": "K049",
+  "lang": "en",
+  "kind": "home",
+  "text": "Noticed that deciding what not to test is the same skill as abandoning a corner on the board. A colleague wanted every material pairing measured; I argued for picking one direction and going deep, because a clear signal drowns when there are too many comparisons. And one dazzling result on a single object is probably luck, so wait for the rest before changing course.",
+  "intended": "Go/围棋和研究.md"
+ },
+ {
+  "id": "K050",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "组里在 GPU 上有硬上限，一共八块，提交之前先看队列。上次有人在大家交稿周一口气排了三个完整训练，所以现在定了规矩：interactive 调试每人一块，最多两小时，大的超参搜索排到晚上。New visitors 第一次提交前先问我或者 Priya 一声，五分钟的事。",
+  "intended": "Code/cluster etiquette.md"
+ },
+ {
+  "id": "K051",
+  "lang": "zh",
+  "kind": "home",
+  "text": "把变换器的每个块包一层，反向传播时才临时重算中间的激活，显存省了大约四成，速度慢了四分之一。显存吃紧的时候值得这么做，不过要先把别的办法试完，比如降低精度、减小批量，再来动它。",
+  "intended": "Code/gradient checkpointing.md"
+ },
+ {
+  "id": "K052",
+  "lang": "en",
+  "kind": "near",
+  "text": "Explained the birthday coincidence to my partner over dinner: with only twenty-three people in a room the chance of a shared birthday is already above one half, because what counts is the number of pairs, not the number of people. He did not believe me until I drew a table of all the pairs on a napkin.",
+  "intended": null
+ },
+ {
+  "id": "K053",
+  "lang": "en",
+  "kind": "near",
+  "text": "Playing an online game with a short main clock and several overtime periods made me careless: I kept reaching the final period and then panicking. The rule of thumb among strong players seems to be to spend most of the time in the opening and early fighting. I will try giving myself a limit for each decision.",
+  "intended": null
+ },
+ {
+  "id": "K054",
+  "lang": "zh",
+  "kind": "none",
+  "text": "楼里有人在练小号，每天傍晚吹同一段，总在第三小节走调。我已经听得能在心里替他补上正确的音了。今天他居然一口气吹对了，我差点在厨房里鼓掌。",
+  "intended": null
+ },
+ {
+  "id": "K055",
+  "lang": "en",
+  "kind": "near",
+  "text": "Toying with rewriting the little motor-driver loop in a language with strict ownership rules. Everything the compiler complained about turned out to be a genuine hazard in my old version, which is both humbling and a bit annoying. I am not sure the whole lab would put up with the learning curve, though.",
+  "intended": null
+ },
+ {
+  "id": "K056",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Phone 在排队等位的时候没电了，so I did something unusual: 我看着周围的人，一个人一个人地观察。 一个孩子在偷偷吃糖，一位老太太在织一只很小的袜子。 It was a quietly absorbing half hour.",
+  "intended": null
+ },
+ {
+  "id": "K057",
+  "lang": "zh",
+  "kind": "home",
+  "text": "把常用的几条命令写成几个目标：建环境、训练、评估、清缓存，不用每次重新敲。我在想要不要换成更新一点的命令运行器，少一些历史包袱，但这个老工具哪台机器上都有，暂时没有理由动它。",
+  "intended": "Code/makefile for experiments.md"
+ },
+ {
+  "id": "K058",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "向量的内积可以看成一个向量在另一个向量上的影子 times the length of the other，这个画面我很喜欢。 Every time a student 问我为什么要除以长度，我就把它画出来。",
+  "intended": null
+ },
+ {
+  "id": "K059",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Opened the mailbox to find nothing but a pizza menu and a letter from a bank 我并没有账户的那家。 I read both twice，不知道哪个更没用。 The pizza one has a coupon, so I kept it.",
+  "intended": null
+ },
+ {
+  "id": "K060",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Three sensors, one on each finger segment，量程一兆帕，四到二十毫安的电流输出，经过一块带十六位采样的微控制器，sampled a hundred times a second. The rig is a hand pump plus a reference gauge，数据走串口，and every channel gets its own pass.",
+  "intended": "Code/pressure sensor calibration.md"
+ },
+ {
+  "id": "K061",
+  "lang": "zh",
+  "kind": "near",
+  "text": "听说韩国有专门培养小孩的围棋道场，孩子从小学放学就去，一待就是五六个小时，晚上还要做题。我听着有点心疼，又很羡慕那种整个社区都把它当回事的气氛。",
+  "intended": null
+ },
+ {
+  "id": "K062",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "数值错误像病毒一样扩散，等到最后的损失里看见它，源头可能在计算图的任何地方。Narrow it down：在编码器的输入和输出前后各打印一次，再看 logits、隐藏状态和注意力权重里有没有坏值。The first place it appears 就是要抓的那一步。",
+  "intended": "Code/loss is NaN.md"
+ },
+ {
+  "id": "K063",
+  "lang": "zh",
+  "kind": "near",
+  "text": "小时候听过的传说：尧教自己的儿子下棋，是想让他收一收浮躁的心性。真假无从考证，但我喜欢这个起源，一件小小的游戏，一开始就带着父亲的叮嘱。",
+  "intended": null
+ },
+ {
+  "id": "K064",
+  "lang": "zh",
+  "kind": "home",
+  "text": "把非线性的运动模型在当前估计点附近做一阶泰勒展开，用局部斜率矩阵顶替原来的线性映射，滤波器就能接着用。但这些矩阵每个时刻都得重算一遍，而且非线性一强，近似就不准，估计会慢慢偏掉。今天在手腕姿态的估计里亲眼见到了。",
+  "intended": "Maths/Extended Kalman filter linearisation.md"
+ },
+ {
+  "id": "K065",
+  "lang": "zh",
+  "kind": "none",
+  "text": "隔壁在装修，电钻声从早上一直响到傍晚，墙上的画都在轻轻地抖。我戴上耳塞之后，发现自己竟然比平时更在意那种震动。好在管理员说明天就结束了。",
+  "intended": null
+ },
+ {
+  "id": "K066",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Two weeks 用终端里的编辑器，远程连到 GPU 节点上确实快很多，不用再等整个 IDE 追上来。唯一想念的是图形化的调试：单步、看调用栈、看变量，一下子回到 print 大法，感觉像倒退。When a student asks me to check something in their simulation, I really need that full picture.",
+  "intended": "Code/neovim or vscode.md"
+ },
+ {
+  "id": "K067",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Dropped my umbrella in a puddle... no wait, 不是雨伞，是一本借来的书掉进了水坑，晾了一晚上，still wrinkled。 我准备写一张道歉的纸条夹在里面，and offer to buy the owner a new copy.",
+  "intended": null
+ },
+ {
+  "id": "K068",
+  "lang": "en",
+  "kind": "home",
+  "text": "Copying out an ancient treatise on the game by hand, one line stuck with me: better to sacrifice a few stones than to lose the initiative. I half agree. Priya asked what happens when giving up the initiative wins more later, and I had no good answer. The old wisdom seems right on average, but a strong player weighs each position instead of reciting a proverb.",
+  "intended": "Go/棋经十三篇摘抄.md"
+ },
+ {
+  "id": "K069",
+  "lang": "en",
+  "kind": "none",
+  "text": "Spent an evening teaching my cousin on a video call how to fold a paper crane, holding my sheet up to the camera upside down because I forgot the picture was reversed. His came out better than mine. We both agreed to keep the evidence.",
+  "intended": null
+ },
+ {
+  "id": "K070",
+  "lang": "zh",
+  "kind": "none",
+  "text": "客厅的挂钟电池没电了，停在三点十分，家里谁也没发现，直到今天有客人问我现在几点。换上电池之后，我把它调快了一个小时，才对上手机，大家都说这样才对。",
+  "intended": null
+ },
+ {
+  "id": "K071",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "黑先杀白，白三个子挤在一二路，应手很窄。I stared at the corner for twenty minutes and tried four or five variations, 每次都发现白还能做出两只眼。正解的第一手是我完全没算进去的倒扑，所以关键的虎口少数了一个。Hardest puzzle in the whole set，也错得最冤。",
+  "intended": "Go/死活 problem of the week.md"
+ },
+ {
+  "id": "K072",
+  "lang": "en",
+  "kind": "near",
+  "text": "The automated build on our shared repository failed all morning because it pinned an older interpreter than the one on my laptop, and a dependency quietly dropped support. I learned to read the matrix of environments in the workflow file properly rather than skimming for red text.",
+  "intended": null
+ },
+ {
+  "id": "K073",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Bought an ergonomic keyboard 想缓解手腕的酸痛，前三天打字慢得像回到十岁。 I am told the muscle memory comes back after two weeks，现在只是想念原来的布局，并且怀疑自己是否会坚持下来。",
+  "intended": null
+ },
+ {
+  "id": "K074",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "以前加载数据的测试里路径写死在代码里，现在每个测试自动拿到一个全新的临时目录，跑完就消失，so runs can never trip over each other's leftovers. 三种文件格式也不用写三份测试了，让同一个函数把每种格式各跑一遍就行。",
+  "intended": "Code/pytest fixtures.md"
+ },
+ {
+  "id": "K075",
+  "lang": "en",
+  "kind": "home",
+  "text": "Rewrote the start-up scripts for the dual-arm rig in Python rather than XML. A declared argument picks the left or right namespace, so the same script starts either controller; clashing topic names are remapped, and parameters load from a YAML file whose layout mirrors the namespaces. Much less copy-pasting than before.",
+  "intended": "Code/ROS 2 launch files.md"
+ },
+ {
+  "id": "K076",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "买了一把很便宜的折叠椅，plastic，but 坐上去会发出一种很轻的、像叹气一样的声音。 I took it back to the shop and the assistant tried it too，然后我们两个都沉默了几秒，最后他说这种声音是正常的。",
+  "intended": null
+ },
+ {
+  "id": "K077",
+  "lang": "en",
+  "kind": "near",
+  "text": "Instead of piling up spreadsheets of results I started writing every run's summary numbers into a small embedded database file, so questions like which settings gave the lowest error last week become a single query rather than an afternoon of copy-pasting. Nobody else in the group is convinced yet, but the table is already more useful than my folders.",
+  "intended": null
+ },
+ {
+  "id": "K078",
+  "lang": "zh",
+  "kind": "none",
+  "text": "收到一个陌生人寄来的明信片，是用铅笔写的，说他在旧书里夹着的纸条上看到了我的地址。内容只有一句祝你有一个安静的周末。我把它贴在了冰箱上。",
+  "intended": null
+ },
+ {
+  "id": "K079",
+  "lang": "zh",
+  "kind": "home",
+  "text": "检查一个对称矩阵是不是正定，有好几种等价的办法：所有特征值为正，二次型对任何非零向量都大于零，从左上角起各阶主子式全为正。协方差矩阵至少要半正定，要是传感器特征之间线性相关就会奇异，所以求逆之前先看一眼秩。",
+  "intended": "Maths/Positive definite matrices.md"
+ },
+ {
+  "id": "K080",
+  "lang": "en",
+  "kind": "home",
+  "text": "Got the strongest open engine running on the laptop with the smaller of the two network weight files. Capped the number of search visits at ten thousand, because for studying my own mistakes I do not need perfect play and the fans stay quiet. Switched on territory estimates for every turn. Testing the text-protocol connection is still on my list.",
+  "intended": "Code/KataGo setup.md"
+ },
+ {
+  "id": "K081",
+  "lang": "en",
+  "kind": "none",
+  "text": "Went to renew my library card and discovered it had expired in 2019. The librarian laughed and asked if I had been abroad. I said something vague about work. She gave me a new card and a bookmark with a quote about patience that was uncomfortably relevant.",
+  "intended": null
+ },
+ {
+  "id": "K082",
+  "lang": "en",
+  "kind": "near",
+  "text": "A random walk on a handful of connected states settles into the same long-run proportions no matter where it starts, as long as every state can eventually be reached from every other. I saw this clearly today with a toy chain of four rooms, and it made a half-forgotten idea from my undergraduate years finally feel real.",
+  "intended": null
+ },
+ {
+  "id": "K083",
+  "lang": "en",
+  "kind": "none",
+  "text": "Held the door for a woman carrying a cello and she thanked me in a way that sounded rehearsed, like a line in a play. I walked on feeling slightly better about my own Tuesday, though I could not say why a stranger's politeness should do that.",
+  "intended": null
+ },
+ {
+  "id": "K084",
+  "lang": "en",
+  "kind": "none",
+  "text": "Found an old receipt in a coat pocket for a sandwich I do not remember buying, in a town I do not remember visiting. I kept it in my wallet as a small mystery. Perhaps someone will eventually explain it to me.",
+  "intended": null
+ },
+ {
+  "id": "K085",
+  "lang": "zh",
+  "kind": "none",
+  "text": "楼下新开了一家文具店，门口摆着一排不同粗细的钢笔。我进去买了一本空白笔记本，其实家里已经有三本没用完的。老板送了我一张小书签，上面印着一棵歪歪的树。",
+  "intended": null
+ },
+ {
+  "id": "K086",
+  "lang": "zh",
+  "kind": "near",
+  "text": "接手了前任学生留下的一个老库，里面有一半是十几年前的 C++，注释只有一句道歉。我花了一整个下午只是读懂它的数据结构，一行都没改。读别人的旧代码有点像考古，慢慢地能听见那个人当年的心思。",
+  "intended": null
+ },
+ {
+  "id": "K087",
+  "lang": "zh",
+  "kind": "none",
+  "text": "同事要结婚了，我花了一下午挑礼物，在一家家居店里转了三圈，最后买了一套手工的茶杯垫。包装的时候店员问是送给谁的，我说一个很爱笑的人，她就替我多系了一个蝴蝶结。",
+  "intended": null
+ },
+ {
+  "id": "K088",
+  "lang": "en",
+  "kind": "none",
+  "text": "Tried to glue a loose chair leg and ended up gluing my own thumb to the table. Peeling it off took acetone and some patience, and the leg is still wobbling. The thumb has a shiny patch that will probably last a week.",
+  "intended": null
+ },
+ {
+  "id": "K089",
+  "lang": "en",
+  "kind": "none",
+  "text": "My nephew sent me a voice message that was ninety seconds of him describing a drawing of a dragon, with long pauses where he was apparently adding details. I played it twice. I do not know how to reply in a way that will be half as good.",
+  "intended": null
+ },
+ {
+  "id": "K090",
+  "lang": "en",
+  "kind": "near",
+  "text": "A log parser of mine fell over on a timestamp format that changes halfway through the file, and the fix was a lookbehind pattern that only matches the digits after a certain bracket. I spent an hour reading my own regex back to myself afterwards, then added three comments so my future self does not curse me.",
+  "intended": null
+ },
+ {
+  "id": "K091",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Played a 500-piece jigsaw 到晚上，the last piece 却怎么都找不到，我趴在地板上看了半个小时。最后发现它掉进了沙发的缝里。 Funny how a missing piece makes the whole picture feel unfinished.",
+  "intended": null
+ },
+ {
+  "id": "K092",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "反向传播里永远不要真的把整张局部导数矩阵造出来，that would blow up memory. 每一层只需要实现一个 row-vector 乘矩阵的操作，把上游传来的梯度乘过去，then pass it on to the layer below. 这样整个链式展开就变成一连串便宜的乘法。",
+  "intended": "Maths/Chain rule in backprop.md"
+ },
+ {
+  "id": "K093",
+  "lang": "en",
+  "kind": "near",
+  "text": "Euler's formula was on a coffee mug in a shop window and I stood there working out why a number raised to an imaginary power lands on a circle. It is silly, but it is the first time in years that a piece of mathematics made me stop walking. I bought neither the mug nor an explanation.",
+  "intended": null
+ },
+ {
+  "id": "K094",
+  "lang": "zh",
+  "kind": "home",
+  "text": "往回传梯度的时候从来不会真的把整块导数矩阵写出来，那样太占内存。每一层只要会算一个行向量乘以自己的局部导数矩阵就够了，然后从输出那头一层一层往回乘。想通之后觉得很优雅：每层只管把上游递来的东西往下游转交，别的都不用知道。",
+  "intended": "Maths/Chain rule in backprop.md"
+ },
+ {
+  "id": "K095",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Never again：解析依赖花了四十分钟，我受够了，so all new repos are switching to the faster tool. 不过集群上的任务还是需要那个 CUDA 模块，can't escape entirely，只是本地的软体手指项目终于清爽了。",
+  "intended": "Code/conda is dead.md"
+ },
+ {
+  "id": "K096",
+  "lang": "zh",
+  "kind": "none",
+  "text": "把几件穿旧的 T 恤剪成了抹布，边缘用针线缝了一圈，厨房里一下子多了一摞。剪第一刀的时候有点舍不得，剪到第三件就麻木了。现在擦桌子的时候还偶尔认出一个旧图案。",
+  "intended": null
+ },
+ {
+  "id": "K097",
+  "lang": "zh",
+  "kind": "none",
+  "text": "手机屏幕摔出一道裂纹，我在商场里找了个摊位贴膜。师傅一边贴一边讲他在老家开过多少年的修理铺，手上的动作却一点没停。贴好之后我才发现，裂纹还在膜的下面，只是不那么扎眼了。",
+  "intended": null
+ },
+ {
+  "id": "K098",
+  "lang": "en",
+  "kind": "home",
+  "text": "Three tactical shapes this week. Pressing hard against a stone to force an answer; offering a stone so the opponent captures it and walks into a trap, which I constantly mix up because I forget who is actually in danger; and the gap capture where either escape route fails. I worked through a puzzle or two of each. Most of my errors were missing the opponent's forcing reply.",
+  "intended": "Go/手筋.md"
+ },
+ {
+  "id": "K099",
+  "lang": "en",
+  "kind": "near",
+  "text": "Read a paper whose whole argument rests on a result being significant at the five percent level, and realised that most of my colleagues, myself included, could not say precisely what that number means. It is not the probability the claim is wrong. Spent the afternoon trying to explain it without using the word probability and failing.",
+  "intended": null
+ },
+ {
+  "id": "K100",
+  "lang": "zh",
+  "kind": "none",
+  "text": "扫地机器人今天卡在了椅子腿之间，原地转圈转了半小时，发出一种委屈的嗡嗡声。我把它抱出来放到客厅中间，它立刻满意地走了。不知道为什么，我对它产生了一点点责任感。",
+  "intended": null
+ },
+ {
+  "id": "K101",
+  "lang": "zh",
+  "kind": "home",
+  "text": "投稿用的图要先按单栏的宽度来画，字号设成八，坐标刻度更小一点，导出矢量格式时要记得把字体嵌进去。配色选色盲也看得清的那种，最后一定要把生成的文件打开亲眼看一遍，再提交。",
+  "intended": "Code/matplotlib for papers.md"
+ },
+ {
+  "id": "K102",
+  "lang": "zh",
+  "kind": "home",
+  "text": "给同事讲手指位姿估计器时总是含糊其辞，说明我自己没真懂。三维朝向的矩阵集合不是平坦的向量空间，两个矩阵加起来得不到合法的朝向，它是嵌在九维空间里的一张三维曲面，优化用的小扰动活在它在单位元处的切空间里。先把这个想通，读论文才不用靠猜。",
+  "intended": "Maths/Lie groups for rotations.md"
+ },
+ {
+  "id": "K103",
+  "lang": "zh",
+  "kind": "home",
+  "text": "拿数据去拟合一个模型分布，目标可以拆成两块：真实分布自己的不确定性，加上模型与真实之间的差距。第一块由数据决定，怎么调模型都不会变，所以真正在动的只有第二块。这样一想，为什么这个损失能让模型去贴近我们看到的东西就清楚了。",
+  "intended": "Maths/Cross entropy and NLL.md"
+ },
+ {
+  "id": "K104",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "The board game 有明确的输赢，而做科研没有裁判告诉你比赛结束了：什么时候该写论文，什么时候该放弃一个方向，都得自己判断。棋盘上一切都看得见，实验里却有材料批次、室温、我那天的手法这些 hidden variables，世界经常出千。",
+  "intended": "Go/围棋和研究.md"
+ },
+ {
+  "id": "K105",
+  "lang": "en",
+  "kind": "none",
+  "text": "A rubber stamp I ordered for my letters arrived with the wrong date format and my name spelled right but my address wrong. I decided I liked it better that way and stamped the first three envelopes before realising nobody would deliver them.",
+  "intended": null
+ },
+ {
+  "id": "K106",
+  "lang": "en",
+  "kind": "none",
+  "text": "Finally returned the borrowed ladder to the neighbour two doors down, three months late. He said he had forgotten about it and invited me in to see his collection of antique clocks, all of them slightly wrong. We stayed for tea and left at half past nine.",
+  "intended": null
+ },
+ {
+  "id": "K107",
+  "lang": "zh",
+  "kind": "near",
+  "text": "两个向量内积的绝对值，不会超过它们长度的乘积，只有两者方向一致时才取到相等。我今天终于想出了一个自己能说服自己的理由：一个向量在另一个向量上的影子，不会比它本身更长。",
+  "intended": null
+ },
+ {
+  "id": "K108",
+  "lang": "zh",
+  "kind": "home",
+  "text": "组里同一个项目最多四个人做，不需要那么重的配置系统，同事光是弄清覆盖的先后顺序就花了两天。我现在直接写一个带默认值的数据类，让工具从里面生成命令行，全是普通代码，能搜索，也能放进版本管理。",
+  "intended": "Code/hydra or dataclasses.md"
+ },
+ {
+  "id": "K109",
+  "lang": "en",
+  "kind": "none",
+  "text": "The zip on my favourite jacket gave up at the bus stop, so I carried it home half open and spent the evening with a pair of pliers and a safety pin, which fixed it badly. I will take it to the little repair shop on Saturday and hope the owner is as patient as he looks.",
+  "intended": null
+ },
+ {
+  "id": "K110",
+  "lang": "zh",
+  "kind": "none",
+  "text": "一只橘猫蹲在邻居的车顶上，一动不动地看着我，眼神像是在检查我今天有没有按时倒垃圾。我对它点了点头，它才慢悠悠地跳下去，走了。",
+  "intended": null
+ },
+ {
+  "id": "K111",
+  "lang": "en",
+  "kind": "home",
+  "text": "My submission bounced again, complaining that I had exceeded the per-person limit on graphics cards. The lab clearly watches resources closely. Throttling a big batch so only six tasks run together fixes it, and a misspelt billing account or a too-short time limit explains most other rejections. I still do not understand how the scheduler computes priority weights; Tom insists it depends on recent usage.",
+  "intended": "Code/slurm 报错合集.md"
+ },
+ {
+  "id": "K112",
+  "lang": "en",
+  "kind": "home",
+  "text": "I keep launching attacks before I know how many breathing spaces the enemy group has. Next time I will count them first, work out where the group could run, and only then strike. Otherwise I just hand over free material.",
+  "intended": "Go/中盘 notes.md"
+ },
+ {
+  "id": "K113",
+  "lang": "en",
+  "kind": "none",
+  "text": "The office printer jammed on page three of a twelve-page document and made a grinding noise like a small animal. After ten minutes of opening and closing flaps I pulled out a crumpled sheet and it carried on as if nothing had happened. I felt a little proud and a little foolish.",
+  "intended": null
+ },
+ {
+  "id": "K114",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Eval 前现在先把加载文件的 SHA256 写进日志，这样路径不对，看一眼日志就能发现。Also changed the fallback：找不到新文件就直接崩溃，不会再偷偷用上个月的旧模型。选哪个存档也不该只看训练损失，而应该看验证集上二十步的开环误差。",
+  "intended": "Code/checkpoint 读错了.md"
+ },
+ {
+  "id": "K115",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "The lift 在我们楼里停了一个上午，a note on it 说技术人员下午来，笔迹很工整。 Everyone took the stairs and said hello in the stairwell more than usual，我认识了三楼新搬来的一对夫妻。",
+  "intended": null
+ },
+ {
+  "id": "K116",
+  "lang": "en",
+  "kind": "near",
+  "text": "Looked at the slate and shell stones in a shop, the sort with a faint grain, and the weight of a single stone in my palm explained why people become fussy about them. They cost about as much as a month of my broadband, so I only held them and gave them back with some regret.",
+  "intended": null
+ },
+ {
+  "id": "K117",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "网上下棋的时候总在最后一个 byo-yomi 里慌掉：as soon as time pressure arrives I start playing randomly. Strong players apparently spend most of their clock in the opening and early fighting，我打算给每一手设个思考上限，try it for a month.",
+  "intended": null
+ },
+ {
+  "id": "K118",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "外卖送错了地址，the delivery guy 在我楼下打了三次电话，每次都说我在哪里哪里，but I was inside the building the whole time. 最后我下去接，他很抱歉，我也很抱歉，我们都拿着那袋不太热的面站了一会儿。",
+  "intended": null
+ },
+ {
+  "id": "K119",
+  "lang": "en",
+  "kind": "home",
+  "text": "When a script dies, I no longer squint at the last line of the traceback. I jump into the debugger after the crash, stand on the exact line that failed, walk up and down the call stack, and inspect every local variable. It is far more reliable than guessing from an error message, and the interactive prompt lets me try several expressions in a row.",
+  "intended": "Code/pdb and breakpoint.md"
+ },
+ {
+  "id": "K120",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "A pigeon 在窗台上走来走去，像在检查我有没有把窗关好。 I tapped the glass，它歪着头看我，然后完全无视。 We have been neighbours for two years and I still do not know its name.",
+  "intended": null
+ },
+ {
+  "id": "K121",
+  "lang": "en",
+  "kind": "near",
+  "text": "Wondered whether a cache of intermediate results saved in a file between pipeline stages is worth the clutter. For me it saves forty minutes per run but I have twice forgotten to invalidate it after changing the code upstream. Considering adding a version string to the filename so stale files become impossible.",
+  "intended": null
+ },
+ {
+  "id": "K122",
+  "lang": "zh",
+  "kind": "home",
+  "text": "知道了Y之后X的不确定性少了多少，就是两者共有的信息量，这个量对两边是对称的，彼此独立时恰好为零。也可以看成联合分布和两个边缘分布乘积之间的差距。我想把它当作机器人探索时的奖励，让它去访问最能降低不确定性的状态。",
+  "intended": "Maths/Mutual information.md"
+ },
+ {
+  "id": "K123",
+  "lang": "en",
+  "kind": "none",
+  "text": "The shop was out of the oat milk I like, so I stood in the aisle for a surprisingly long time deciding whether it was a sign. In the end I bought almond and have been oddly cheerful about it, as if I had overcome something.",
+  "intended": null
+ },
+ {
+  "id": "K124",
+  "lang": "en",
+  "kind": "none",
+  "text": "A parcel I had been waiting for all week was left with a neighbour I have never met. I knocked three times before a very small boy opened the door and handed it over without a word, then closed it again. I felt like I had taken part in a heist.",
+  "intended": null
+ },
+ {
+  "id": "K125",
+  "lang": "zh",
+  "kind": "near",
+  "text": "老师傅说，三颗子围成一个空三角，看起来紧凑，其实效率很低，因为这样的形状浪费了本来可以向外伸的那一步。他把这个叫作难看的形状。我今天走了两手空三角，觉得有点不好意思。",
+  "intended": null
+ },
+ {
+  "id": "K126",
+  "lang": "en",
+  "kind": "near",
+  "text": "Asked a friend how many stones a weaker player gets at each gap in strength and where they are placed on the board; it turns out the nine standard points are filled in a fixed order. I had always assumed the stronger side chooses. The small rule is oddly satisfying to me, like finding out that a ritual has a reason.",
+  "intended": null
+ },
+ {
+  "id": "K127",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Spent twenty minutes choosing the font and colour scheme for my terminal, 最后选了一套暖色的低对比度配色，眼睛不累。 A silly thing to be fussy about, but I stare at that window for most of the day.",
+  "intended": null
+ },
+ {
+  "id": "K128",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "博物馆里展出一本手写的棋谱，墨迹已经淡了，but a few of the moves still had tiny corrections beside them. 看到有人当年在旁边修改自己的判断，我忽然觉得，我们记笔记的样子其实没怎么变。",
+  "intended": null
+ },
+ {
+  "id": "K129",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Pascal 三角里每一行的和是二的幂，斜着数是斐波那契数，把奇数涂黑还会出现一个小三角形套小三角形的图案。 Somebody on the train 在纸上画了一个，我忍不住凑过去看了很久。",
+  "intended": null
+ },
+ {
+  "id": "K130",
+  "lang": "zh",
+  "kind": "near",
+  "text": "连续抛一百次硬币，如果没有出现连着六次相同的，反而说明这串结果是人编出来的。我拿这个跟学生做了个小游戏，让他们一半写一半真抛，我居然猜对了大部分。随机的东西看上去总是比我们想的更不均匀。",
+  "intended": null
+ },
+ {
+  "id": "K131",
+  "lang": "zh",
+  "kind": "none",
+  "text": "路过公园的时候，有一对新人正在拍婚纱照，摄影师让新郎把新娘抱起来转圈，新郎试了三次都差点摔倒。围观的人拍手鼓励，最后一次终于成了，大家一起欢呼，像是看了一场球赛。",
+  "intended": null
+ },
+ {
+  "id": "K132",
+  "lang": "en",
+  "kind": "home",
+  "text": "Orientation stored as three successive turns looks friendly, but when the middle angle reaches ninety degrees the first and third axes line up and a degree of freedom vanishes, which is awful for a wrist that pitches steeply while grasping. A compact form for saving and a matrix for kinematics works better.",
+  "intended": "Maths/旋转矩阵 vs 欧拉角.md"
+ },
+ {
+  "id": "K133",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Wrote a tiny script 把每天的日志按周打包压缩放进归档目录，and added a reminder to look at the folder size on Mondays. 没有任何技术含量，可是终于不用在磁盘快满的时候手忙脚乱地删东西了。",
+  "intended": null
+ },
+ {
+  "id": "K134",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "把图的配色改成了深色背景下也不刺眼的那一套，and thinned the lines by a third. 同一个结果，换一种画法，同事说看着舒服多了，其实数据一点没变。",
+  "intended": null
+ },
+ {
+  "id": "K135",
+  "lang": "zh",
+  "kind": "home",
+  "text": "如果过程噪声和观测噪声都能当成正态的，整套状态估计就始终待在同一个家族里：线性变换之后还是正态，拿到观测之后后验也还是正态，所以不用请出粒子滤波那样的重武器。对软体手指的项目，这个假设合不合理，就是我首先要核对的东西。",
+  "intended": "Maths/高斯分布的性质.md"
+ },
+ {
+  "id": "K136",
+  "lang": "zh",
+  "kind": "near",
+  "text": "读到一个老故事，有位棋手在一盘大棋里下出一手，对面的医生看了一眼，旁人说他的耳朵都红了。据说那一手后来被叫作耳赤之局。我喜欢这类小故事，它们让一盘早已无人记得的棋留下了温度。",
+  "intended": null
+ },
+ {
+  "id": "K137",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Accidentally 把一整杯水倒在了键盘旁边的纸上，the ink ran in blue rivers across the page. 那是我两周前写的一张提醒清单，现在谁也读不懂了，所以我决定它从来没有存在过。",
+  "intended": null
+ },
+ {
+  "id": "K138",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "朋友家的狗今天第一次见到我就跳上沙发坐在我腿上，and refused to move for the whole film. 我动都不敢动，觉得自己被一个毛茸茸的、又沉又暖的东西认定了。回家的时候裤子上全是毛。",
+  "intended": null
+ },
+ {
+  "id": "K139",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "The neighbours 在阳台上办了一个小小的派对，I could hear 一首我很熟悉的老歌，唱到副歌时所有人一起跑调。 I opened my window just a little，没有打扰他们，但我也跟着哼了一句。",
+  "intended": null
+ },
+ {
+  "id": "K140",
+  "lang": "zh",
+  "kind": "home",
+  "text": "程序崩溃时别光看报错信息，直接进入事后检查模式，停在出错的那一行，在调用栈里上下移动，把局部变量一个个打印出来，比对着一行错误猜原因靠谱多了。还有一个小窍门：想要交互式地试几条命令，就在停住的地方开一个解释器。",
+  "intended": "Code/pdb and breakpoint.md"
+ },
+ {
+  "id": "K141",
+  "lang": "zh",
+  "kind": "near",
+  "text": "把实验室里散落的十几个小脚本整理成一个可以安装的包，加了入口命令和版本号。过程比想象的繁琐，但现在同事们装一次就能用，也不会再有人问我那个文件到底放在哪个文件夹里。",
+  "intended": null
+ },
+ {
+  "id": "K142",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Helped a stranger carry a very large box of 绿色 balloons up two flights of stairs, 她一路都在道歉。 At the top she gave me one balloon as a thank you，我拿着它走回楼下，像个误入派对的人。",
+  "intended": null
+ },
+ {
+  "id": "K143",
+  "lang": "zh",
+  "kind": "none",
+  "text": "今天发现自己哼了一整天同一段旋律，却怎么也想不起来是什么。同事说那是她小时候一支洗衣粉广告里的歌。现在我停不下来了，倒也不讨厌，好像一直有个人在旁边陪着我做事。",
+  "intended": null
+ },
+ {
+  "id": "K144",
+  "lang": "en",
+  "kind": "home",
+  "text": "Every run now gets its own folder named with the date and a few words on what it tries. Inside sit the complete settings file, the exact source revision saved as plain text, a summary I begin writing before the run even finishes, and subfolders for saved weights, logs and plots. On Friday afternoons I sweep through them all and mark which setting won. Three months on, I can rebuild any result.",
+  "intended": "Code/实验记录 workflow.md"
+ },
+ {
+  "id": "K145",
+  "lang": "en",
+  "kind": "home",
+  "text": "A colleague criticised my annotations, and he is half right. The only ones that earn their keep are tensor-shape annotations, which have caught real bugs, plus path annotations for file arguments, and nullable markers when they matter. Generic containers on internal helpers and unions where a nullable would do are noise, and the confidence they give is false.",
+  "intended": "Code/type hints I actually use.md"
+ },
+ {
+  "id": "K146",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Sensor 读数看起来像撒了一把亮片，有时是负数，有时重复上一帧的几个字节。原因是串口读取只读到一半，缓冲起来再和下一帧拼接就成了乱码；另外 baud rate 也设错了，写成了九千六百而不是十一万五千二。Fix: 一直读到换行符再解析，and add a timeout in case the board dies mid-message.",
+  "intended": "Code/gripper serial bug.md"
+ },
+ {
+  "id": "K147",
+  "lang": "zh",
+  "kind": "home",
+  "text": "二阶导数矩阵的特征值正负混着出现，就说明停在了鞍点，而不是谷底。牛顿法要把整张矩阵存下来再求逆，参数有上百万个时内存和时间都吃不消，所以实际上都靠一阶方法。不过看一眼曲率的谱，对排查优化卡在哪里很有帮助。",
+  "intended": "Maths/Hessian 为什么重要.md"
+ },
+ {
+  "id": "K148",
+  "lang": "zh",
+  "kind": "home",
+  "text": "对群里的一个元素做前后夹住的变换，就能把一个很小的转动搬到另一个参照系里去看。公式我一行行都推得下来，可是为什么非得这样搬才对，几何上还是没有直觉。打算把基点处的微分重新推一遍，再画张图，不然下次讲给别人听又要卡住。",
+  "intended": "Maths/Adjoint representation confusion.md"
+ },
+ {
+  "id": "K149",
+  "lang": "en",
+  "kind": "none",
+  "text": "Spent ten minutes watching a man in a high-visibility vest try to park a very long van in a very short space. He gave up, got out, stared at it, got back in and did it first time. I do not know why this made my whole afternoon, but I laughed all the way up the stairs.",
+  "intended": null
+ },
+ {
+  "id": "K150",
+  "lang": "zh",
+  "kind": "none",
+  "text": "窗外电线上停了七只鸟，我数了好几次，每次数出的结果都不一样，因为它们总在换位置。最后我放弃了，只是看着。它们突然一起飞走，电线晃了一会儿才静下来。",
+  "intended": null
+ },
+ {
+  "id": "K151",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "为什么最优点上目标的梯度必须和约束的梯度平行？Because if it were not, 我就可以沿着约束面再滑一小段，而且目标还会继续变好，那就根本不是最优。换句话说，沿约束允许的方向全部都和目标的梯度垂直，then there is nowhere left to go.",
+  "intended": "Maths/Lagrange multipliers.md"
+ },
+ {
+  "id": "K152",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Analysis 的时候把搜索次数限制在一万，因为复盘自己的棋不需要完美下法，笔记本也不会烫得吓人。Same principle for my own code：做到收益递减就该停，不要把一个够用的控制器磨到极致。",
+  "intended": "Code/KataGo setup.md"
+ },
+ {
+  "id": "K153",
+  "lang": "en",
+  "kind": "home",
+  "text": "Compilation kept restarting every few minutes because my trajectories have different lengths and the compiler treats each new shape as a new program. Padding everything to the maximum length with a mask fixed it. I also remembered you cannot ask for the batch index inside the mapped function; you write for a single element and let the framework fan it out.",
+  "intended": "Code/JAX vmap and jit.md"
+ },
+ {
+  "id": "K154",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "今年的目标是冲到十级，现在大概十四级。Three weak spots：收官时大小官子的先后总是算反；对方下得很快时我读不清就匆匆应了；开局没有主见。Plan：每周三下一盘长棋，早上的死活题改成每周挑两道反复琢磨 the pattern, not just the answer.",
+  "intended": "Go/棋力进步计划.md"
+ },
+ {
+  "id": "K155",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "双臂那套启动脚本里，名字冲突的 topic 都重新映射掉，参数从 YAML 读，层级和 namespace 一一对应。跑的时候把 left 或 right 当命令行参数传进去，同一份脚本就能起另一只手臂的控制器，so no more two near-identical copies drifting apart.",
+  "intended": "Code/ROS 2 launch files.md"
+ },
+ {
+  "id": "K156",
+  "lang": "en",
+  "kind": "none",
+  "text": "Found out that the man who lives opposite and I have been tidying our pavements around a quiet agreement for a year: he sweeps his side, I sweep mine, and the line down the middle belongs to nobody. Today he left a single dandelion exactly on it. I left it there.",
+  "intended": null
+ },
+ {
+  "id": "K157",
+  "lang": "en",
+  "kind": "none",
+  "text": "Spent half an hour standing in the post office queue behind a man trying to send a canoe paddle to Norway. The clerk was calm throughout. I watched them argue about customs forms and thought this was probably the most interesting conversation I had overheard all month.",
+  "intended": null
+ },
+ {
+  "id": "K158",
+  "lang": "en",
+  "kind": "home",
+  "text": "Memory crept up every iteration until the graphics card gave up. The culprit sat in my logging code: I was appending loss tensors, still attached to the computation graph, to a list outside the loop, so each step's entire graph stayed alive. Storing plain numbers fixed it. I also compared allocated against reserved amounts before and after a single pass; a big gap hints at fragmentation.",
+  "intended": "Code/CUDA OOM checklist.md"
+ },
+ {
+  "id": "K159",
+  "lang": "en",
+  "kind": "near",
+  "text": "Learned that the area-counting style used in China and the territory-counting style used in Japan almost always give the same winner, but the way you handle the last neutral points differs. Watching two friends argue over a finished game's score at the club made it clear why a shared convention matters.",
+  "intended": null
+ },
+ {
+  "id": "K160",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "The little bell 在店门口响了一下，a woman came in 带着一把很大的伞，却一直没有打开。 She bought a single stamp and left. 我在想她要把那封信寄给谁，写了什么，一直想到晚饭。",
+  "intended": null
+ },
+ {
+  "id": "K161",
+  "lang": "en",
+  "kind": "near",
+  "text": "Set up a scheduled job on the lab machine that copies the raw sensor logs to a second disk every night and emails me only when something fails. It took one evening and will probably save a month of grief someday. Wrote down the restore steps too, since a backup nobody has ever tried restoring is only a hope.",
+  "intended": null
+ },
+ {
+  "id": "K162",
+  "lang": "zh",
+  "kind": "near",
+  "text": "要逐行处理一个几个 GB 的日志文件，我把读取改写成了生成器，内存占用从满屏飙红降到几乎看不见。以前总是整个读进来再切分，现在一行一行地吐，处理管道也顺了。这一招该早点学会的。",
+  "intended": null
+ },
+ {
+  "id": "K163",
+  "lang": "en",
+  "kind": "home",
+  "text": "Need three more volumes for the shelf: the second part of a fundamentals series, a beginners' puzzle collection, and something that lays out how to finish a game, since closing sequences are my weakest point.",
+  "intended": "Go/Books to buy.md"
+ },
+ {
+  "id": "K164",
+  "lang": "zh",
+  "kind": "home",
+  "text": "每次保存改动之前自动跑一遍代码风格检查，现在还想再加一步，把笔记本里的输出单元清掉，不然每回比较差异时都夹着一大堆图片和数字，很烦人。回头问问同事她是不是已经在用了。",
+  "intended": "Code/pre-commit hooks.md"
+ },
+ {
+  "id": "K165",
+  "lang": "zh",
+  "kind": "home",
+  "text": "把编码器编译一下，每次前向从十二毫秒降到八点五毫秒，快了约四成；整条流水线只快了两成，因为瓶颈挪到了读数据和解码器上。原因之一是代码里有按特征维度走分支的条件语句，把计算图切碎了，改写成掩码选择之后才好一些。",
+  "intended": "Code/torch.compile notes.md"
+ },
+ {
+  "id": "K166",
+  "lang": "en",
+  "kind": "home",
+  "text": "Had two days of lovely numbers and nearly announced them at the group talk. Then a colleague asked which training run my saved weights came from, and I realised the evaluation script had quietly climbed up a directory when the new folder was missing and loaded last month's model. Now every evaluation logs a fingerprint of the file it opened, and a missing folder is a hard crash instead of a silent fallback.",
+  "intended": "Code/checkpoint 读错了.md"
+ },
+ {
+  "id": "K167",
+  "lang": "en",
+  "kind": "home",
+  "text": "A day lost to a ghost. The policy's error fell fast in training yet it was useless on the real arm, and Tom and Priya saw the same thing. I traced the data from the instant it was saved to the instant it reached the network, putting assertions at every stage, and ended up suspecting that arrays of mixed numeric types were silently promoted and then squeezed back, losing precision on the depth channel. Dull detective work, but nothing else would have found it.",
+  "intended": "Code/今天 debug 了一整天.md"
+ },
+ {
+  "id": "K168",
+  "lang": "en",
+  "kind": "none",
+  "text": "Someone left a half-finished crossword on a bench in the square. I filled in four answers in pen, felt guilty, and left it where it was. Perhaps the next person will notice that the handwriting changed halfway through and wonder who was there.",
+  "intended": null
+ },
+ {
+  "id": "K169",
+  "lang": "en",
+  "kind": "near",
+  "text": "Took a Fourier transform of the vibration signal from the test rig and found a sharp peak at fifty hertz with a smaller one at its double, which smells like the mains supply leaking in. Moving the power cable away from the signal wires should confirm it. Ordered some shielded cable just in case.",
+  "intended": null
+ },
+ {
+  "id": "K170",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Saddle point 的特征：二阶导矩阵的特征值有正有负，所以看上去平坦却不是极小值。Newton 的一步要解一个线性方程组，立方级的计算量，对几百万个参数来说是 completely hopeless，只好退回 SGD 或 Adam。不过 eigenvalue spectrum 能告诉我 loss surface 有多狭窄。",
+  "intended": "Maths/Hessian 为什么重要.md"
+ },
+ {
+  "id": "K171",
+  "lang": "en",
+  "kind": "none",
+  "text": "Lost a glove somewhere between the library and the supermarket and walked back the whole way looking at the pavement. Found it on a wall where someone had kindly put it, which made me ridiculously happy for the rest of the afternoon. People are kinder than my daily news seems to suggest.",
+  "intended": null
+ },
+ {
+  "id": "K172",
+  "lang": "en",
+  "kind": "near",
+  "text": "The error of a low-order expansion of a smooth function grows with the cube of the step, so halving the time step in my small simulator should cut the local error by a factor of eight. I tested it with a pendulum and the numbers did exactly that. It is nice when the theory shows up in a plot.",
+  "intended": null
+ },
+ {
+  "id": "K173",
+  "lang": "en",
+  "kind": "home",
+  "text": "Quick test for whether a covariance estimate from my sensor data is usable: every eigenvalue above zero, and every top-left block has a determinant above zero. If two channels are perfectly linearly related the matrix is merely non-negative and inversion fails, so I look at the rank before assuming anything.",
+  "intended": "Maths/Positive definite matrices.md"
+ },
+ {
+  "id": "K174",
+  "lang": "zh",
+  "kind": "near",
+  "text": "出差之前自己用硬纸板和马克笔做了一张折叠的纸棋盘，又用两种颜色的纽扣当棋子。很粗糙，但在火车上摊开来，旁边的小孩一直盯着看，还问我能不能教他。我很高兴。",
+  "intended": null
+ },
+ {
+  "id": "K175",
+  "lang": "en",
+  "kind": "home",
+  "text": "Realised I answer every single threat automatically, so my opponent keeps the initiative the whole game. New rule: when they play, pause for three seconds and ask what they threaten next, how big that is, and whether something larger waits elsewhere. If the answer is not the loss of a group, walk away and make my own threat. It feels uncomfortable, which is how a habit breaks.",
+  "intended": "Go/Sente 先手.md"
+ },
+ {
+  "id": "K176",
+  "lang": "zh",
+  "kind": "none",
+  "text": "取件码的短信一直没收到，快递柜前的屏幕上说包裹明明就在里面。我对着柜子站了十分钟，最后一位路过的老人教我可以用手机号码取。他大概经常遇到这种事。",
+  "intended": null
+ },
+ {
+  "id": "K177",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Jacobian 要在每个新的估计点上重新算，千万别缓存，because the straight-line approximation only holds near the current point. 非线性一强，协方差的传播就开始骗人，the estimate slowly floats away while the estimator stays confident. 今天手腕的仿真里这个现象很明显。",
+  "intended": "Maths/Extended Kalman filter linearisation.md"
+ },
+ {
+  "id": "K178",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Today 我把抽屉里所有的钥匙都拿出来，tried to match each to a lock，结果有七把我完全不知道是开什么的。 I put them back in the same drawer, 打算以后再说，大概永远不会再说。",
+  "intended": null
+ },
+ {
+  "id": "K179",
+  "lang": "zh",
+  "kind": "home",
+  "text": "最近觉得开局总是被动防守，没有自己的主张。打算这个月多走星位，不用死记复杂的变化，再认真学三个稳妥的办法，来对付对方点进角里的那一手，哪怕只会三种也好。",
+  "intended": "Go/布局想法.md"
+ },
+ {
+  "id": "K180",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "编译器看到的是整条展开的轨迹，所以可以跨步骤优化，this is the real win，比在 PyTorch 里去赌图能不能抓住要踏实。代价是形状一变就重新编译，所以长度不同的 rollout 要先补齐，并且在映射里面只能想一个元素会发生什么。",
+  "intended": "Code/JAX vmap and jit.md"
+ },
+ {
+  "id": "K181",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "二十四组配置写进一个 bash 数组，用任务编号当下标取出一组，比写二十四个提交脚本省事得多；随机种子也用基数加编号。Also cap the concurrency, 一次最多跑六个，不然同事会恨我，文件系统也吃不消。",
+  "intended": "Code/slurm array jobs.md"
+ },
+ {
+  "id": "K182",
+  "lang": "en",
+  "kind": "none",
+  "text": "Replaced the batteries in the smoke alarm after it began its single short chirp at three in the morning, and then could not find the matching ones in any drawer. It turns out we own seven different sizes of battery and none of them is the right one.",
+  "intended": null
+ },
+ {
+  "id": "K183",
+  "lang": "en",
+  "kind": "none",
+  "text": "A small bird flew into the stairwell of the building and spent an hour going between two windows before someone opened the fire door. The whole floor stood watching in silence, as if at a performance. When it left, people drifted back to their desks smiling.",
+  "intended": null
+ },
+ {
+  "id": "K184",
+  "lang": "zh",
+  "kind": "near",
+  "text": "为什么今天最厉害的人都下不过程序？一位朋友说，不仅是算力，更重要的是程序不会有疲惫和犹豫，每一手都用同样的专注。我听了觉得这个答案既让人沮丧，又有点安慰。",
+  "intended": null
+ },
+ {
+  "id": "K185",
+  "lang": "en",
+  "kind": "near",
+  "text": "Tried fitting a smooth curve through scattered measurements using a kernel-based regression and the key decision turned out to be how quickly the correlation between two points dies off with distance. Too short and the curve wiggles through every point; too long and it flattens everything. I am still choosing by eye.",
+  "intended": null
+ },
+ {
+  "id": "K186",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "直接拿录制包训练太慢，所以转成列式文件：可以内存映射，只挑图像和关节状态这两类消息就能快速过滤，batch 读起来也顺。Another bonus: 分享清洗过的数据集时不用再传几十 GB 的原始录像，and nested multi-modal fields still survive.",
+  "intended": "Code/rosbag2 to parquet.md"
+ },
+ {
+  "id": "K187",
+  "lang": "zh",
+  "kind": "none",
+  "text": "帮同事把一份四十页的材料打印并装订起来，用了一台老式的订书机，每一页都要对齐三次。他一再道谢，我说没什么，其实心里很享受这种单纯的体力活。",
+  "intended": null
+ },
+ {
+  "id": "K188",
+  "lang": "en",
+  "kind": "near",
+  "text": "A student asked why we normalise a vector by its length and I realised I only knew the mechanical answer. Spent twenty minutes finding an intuitive one: it separates direction from size, so you can compare two arrows without the larger one dominating. I am not sure the student was impressed, but I felt better.",
+  "intended": null
+ },
+ {
+  "id": "K189",
+  "lang": "en",
+  "kind": "home",
+  "text": "Packed the whole training environment, PyTorch and the GPU runtime included, into a single image file so my home directory quota stops filling up with environment clutter. I debug locally in Docker, convert the result on a machine where I have admin rights, and the run on the big GPUs behaves identically. Finally an end to the works-on-my-machine arguments.",
+  "intended": "Code/apptainer on the cluster.md"
+ },
+ {
+  "id": "K190",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Counting paths on a grid from the top left corner to the bottom right，只能向右或向下，答案是一个组合数。 My student found it faster to draw the grid and add up the numbers than to use the formula，我没有纠正他，因为他算对了。",
+  "intended": null
+ },
+ {
+  "id": "K191",
+  "lang": "en",
+  "kind": "home",
+  "text": "Wrote up feedback on the visiting student's patch today. The architecture idea is sound, but one shared dictionary gets mutated from several places with no lock, and the only test walks the happy path. I will talk to him privately, since he goes quiet in meetings, with the technical bits in English and the reasoning in Mandarin, and start with two things he genuinely did well.",
+  "intended": "Code/Wei 的 code review.md"
+ },
+ {
+  "id": "K192",
+  "lang": "zh",
+  "kind": "near",
+  "text": "把一个四百行的函数拆成了七个小函数，每个只做一件事，名字尽量说清楚它干什么。拆完之后发现有两处重复的逻辑，原来的写法把它们藏得很好。代码短了，读起来也不再让人头晕。",
+  "intended": null
+ },
+ {
+  "id": "K193",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "In the pipeline, orientation is stored as four compact numbers，算正运动学时才转成九个数的矩阵，because composition by multiplication is the most direct. Axis-angle 在角度为零的地方导数很乱，and one rotation has two spellings. Hence I pick one form for storage and another for computation.",
+  "intended": "Maths/SO(3) vs quaternions.md"
+ },
+ {
+  "id": "K194",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "用往正方形里随机撒点的方法估计 pi，撒一万个点，误差还有百分之一。 It is a toy, but watching the estimate wobble towards the right number 比任何公式都更让我相信它会收敛。",
+  "intended": null
+ },
+ {
+  "id": "K195",
+  "lang": "zh",
+  "kind": "home",
+  "text": "先假设更新等于预测加上一个矩阵乘以新息，再把更新之后的误差写出来，它的协方差就成了这个矩阵的函数；让协方差的迹对这个矩阵的导数为零，解出来的就是最优的那一个。几何上是不确定性之比我早就懂了，但矩阵形式必须一步步写下来才肯信。",
+  "intended": "Maths/卡尔曼增益 derivation.md"
+ },
+ {
+  "id": "K196",
+  "lang": "zh",
+  "kind": "near",
+  "text": "午休时在白板上手写了一遍筛法找质数，从二开始把倍数一个个划掉。很简单，但看着数字一层层被淘汰，剩下的越来越稀，还是有一种小小的快乐。同事路过，随手帮我划掉了三的倍数。",
+  "intended": null
+ },
+ {
+  "id": "K197",
+  "lang": "zh",
+  "kind": "home",
+  "text": "为了不让评估脚本被我正在折腾的改动影响，在旁边的目录里另外检出一份稳定分支，需要对比时进去跑，不用重新装环境。用完要记得清理这些多出来的工作目录，不然越积越乱。",
+  "intended": "Code/git worktree.md"
+ },
+ {
+  "id": "K198",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "跟同事争论 p-value 到底是什么意思，nobody could say it without using the word probability wrongly. Maybe at the next meeting one person should explain it properly for ten minutes，不然大家总是在凭印象说话。",
+  "intended": null
+ },
+ {
+  "id": "K199",
+  "lang": "en",
+  "kind": "near",
+  "text": "Followed the opening games of a women's professional league, where one young player won with a bold invasion in the very first corner. Her opponent took a long time to answer and I kept expecting a wrong reply. It reminded me how much of the pressure in these games is psychological rather than technical.",
+  "intended": null
+ },
+ {
+  "id": "K200",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "新项目先初始化，再用一条命令加依赖，同步一下锁文件，然后直接执行脚本，no need to activate any virtual environment first，光这一点就省掉了一半的环境烦恼。几秒钟的事，不再像以前那样去泡杯茶等着。",
+  "intended": "Code/uv cheatsheet.md"
+ },
+ {
+  "id": "K201",
+  "lang": "en",
+  "kind": "near",
+  "text": "Made a small chart comparing how three optimisers progress on a toy valley-shaped function, with momentum swinging back and forth across the narrow floor. It is a well-known picture, yet drawing it myself finally made the difference between them visible rather than abstract.",
+  "intended": null
+ },
+ {
+  "id": "K202",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Spent a long time choosing 一个新的笔记本，纸张要不洇墨，封面要软，尺寸要放得进外套口袋。 In the end I bought the first one I had picked up，这大概就是我一直的毛病，喜欢花时间去确认已经知道的答案。",
+  "intended": null
+ },
+ {
+  "id": "K203",
+  "lang": "en",
+  "kind": "home",
+  "text": "Gave a PhD student two stones on a small board over lunch and he beat me by about eight points. Around the fortieth stone I got greedy for captures, charged into the centre, was cut in two, and survived only by wasting a pile of turns. He stayed calm, fixed his weak spots, and collected every little endgame gain I left lying about. For the first time I wonder whether I should stop handicapping him.",
+  "intended": "Go/和Tom的一盘棋复盘.md"
+ },
+ {
+  "id": "K204",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "最喜欢的是落子的声音：a clean click 敲在木盘上，清脆又干净，和手机上的静音版本完全不同。 Somebody at the club said the sound is half of why they still play over the board。",
+  "intended": null
+ },
+ {
+  "id": "K205",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Interactive 改写提交历史时中途冲突，我一慌就放弃，结果指针停在三轮之前的位置，six commits 看起来全没了。其实那个操作日志里什么都在，只是没有分支指向它们，把分支强制挪回去就好。Lesson: 慌的时候先别 force push，先深呼吸。",
+  "intended": "Code/git rebase panic.md"
+ },
+ {
+  "id": "K206",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Tried a new flavour of ice cream at the corner stand，味道像是桂花加海盐，which I did not expect to like and then finished in five minutes. 老板问我觉得怎么样，我说很特别，他笑着说你是今天第一个这么说的人。",
+  "intended": null
+ },
+ {
+  "id": "K207",
+  "lang": "en",
+  "kind": "home",
+  "text": "Too tired to think at seven, yet I sat down for a single game anyway and my head went quiet. The experiment was a mess today, readings scattered everywhere, but two colours on a grid have no hidden variables and each step follows from the last. After the noise of the lab it felt like drinking clean water.",
+  "intended": "Go/黑白之间.md"
+ },
+ {
+  "id": "K208",
+  "lang": "en",
+  "kind": "home",
+  "text": "Watched the famous machine-versus-champion second game again, the stone dropped on the fifth line beside the corner stone. Nobody had a word for it at the time. What chills me is not that it won but that it reasoned outside any grammar humans had written down. The commentators first thought it a blunder. Seeing the champion leave the room still gives me goosebumps.",
+  "intended": "Go/Move 37.md"
+ },
+ {
+  "id": "K209",
+  "lang": "en",
+  "kind": "home",
+  "text": "I play too often to keep corner sequences in my head, so I wrote down only the few I trust. Main principle: do not leave the 3-3 point open, or have a plan for the invasion. Keep an approach simple and consolidate; a single line of difference can change who has time. A couple of life-and-death puzzles beforehand also sharpen my eye for false eyes.",
+  "intended": "Go/Enclosure joseki cheat sheet.md"
+ },
+ {
+  "id": "K210",
+  "lang": "zh",
+  "kind": "near",
+  "text": "哥尼斯堡七座桥的故事，今天跟学生重新讲了一遍：一个点连着奇数条线的地方，最多只能有两个，才能一笔走完。他们很喜欢，因为这个问题不需要任何公式，却让一个古老的城市留在了数学史里。",
+  "intended": null
+ },
+ {
+  "id": "K211",
+  "lang": "en",
+  "kind": "home",
+  "text": "Training stalled, so I stopped guessing and walked the list. First suspect is always the step size, so I cut it by a factor of ten. Then I printed per-layer gradient norms and flagged anything above ten. Then I confirmed the short warm-up at the start was really running, because normalised networks hate big first steps. An oscillating curve usually means too much momentum in the optimiser.",
+  "intended": "Code/训练不收敛排查.md"
+ },
+ {
+  "id": "K212",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Notebook 和脚本之间的取舍今天又争了一次：探索的时候用笔记本，一旦要重复跑就必须变成脚本，otherwise nobody can reproduce what I did. 这条规矩听起来简单，执行起来总是拖拖拉拉。",
+  "intended": null
+ },
+ {
+  "id": "K213",
+  "lang": "zh",
+  "kind": "home",
+  "text": "选姿态表示要同时满足三条：不会锁死、算得快、存得省。四元数只要四个数，没有奇异点，插值很顺，两次转动的组合只要十六次乘法；缺点是不直观，而且互为相反数的两个四元数表示同一个朝向，比较之前要先统一符号。",
+  "intended": "Maths/SO(3) vs quaternions.md"
+ },
+ {
+  "id": "K214",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Debugging 一个计时问题时，发现自己对二分查找的边界条件总是写错，off by one at the high end. 今天认真画了一个小表，把每次循环的 low、high 和 mid 都写出来，才算真正想通。",
+  "intended": null
+ },
+ {
+  "id": "K215",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Found a cassette tape 在抽屉最里面，没有标签，也没有播放机。 I held it up to the light 看了很久，trying to guess what is on it. 可能是一首歌，也可能是一段早已忘记的对话，我决定先不去找播放机。",
+  "intended": null
+ },
+ {
+  "id": "K216",
+  "lang": "en",
+  "kind": "none",
+  "text": "Ate lunch on a bench and was joined by a very persistent wasp that circled my sandwich for ten minutes. I held still, it left, and I discovered I had been holding my breath. Strange how a small insect can turn an ordinary lunch break into an event.",
+  "intended": null
+ },
+ {
+  "id": "K217",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "在学一点 Rust 的所有权规则，the compiler 的每一条抱怨都有道理，但读起来像是一位严格的老师在批改作业。 I am not sure I will ship anything with it，但思路确实改变了我写 Python 的方式。",
+  "intended": null
+ },
+ {
+  "id": "K218",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Found a hair tie on the staircase and could not decide 要不要放在栏杆上。 I put it there，三个小时后又不见了。 Somebody 有了它，I like to think they needed it more than I wanted to be tidy.",
+  "intended": null
+ },
+ {
+  "id": "K219",
+  "lang": "en",
+  "kind": "near",
+  "text": "Teaching a first-year seminar this week meant writing out a proof by induction from scratch for students who have never met one. The base case is where they get lazy, and the step is where they get lost. I drew a line of falling dominoes on the board and it seemed to help more than any notation I wrote.",
+  "intended": null
+ },
+ {
+  "id": "K220",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "公园里有几位老人在石桌上下棋，围了一圈人。 I stood behind for an hour and understood almost nothing，但观战的人比下棋的人更激动，一直在小声争论。这种气氛，实验室里很少有。",
+  "intended": null
+ },
+ {
+  "id": "K221",
+  "lang": "en",
+  "kind": "home",
+  "text": "Three defeats in one week, Friday, Monday and Wednesday, and just looking at the stones now irritates me. So no new games, only studying the old ones. The same faults keep recurring: attacking too fast when a group could still survive, noticing a two-way threat a turn too late, and not counting the final points properly. Back to basics and daily puzzles.",
+  "intended": "Go/输棋之后.md"
+ },
+ {
+  "id": "K222",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "计算机里的随机数其实是伪随机的，由一个公式一步一步算出来，only the starting number matters. 想到我们做的每一个看起来随机的实验，背后都是一串可以重复的数，有点好笑。",
+  "intended": null
+ },
+ {
+  "id": "K223",
+  "lang": "en",
+  "kind": "none",
+  "text": "My sweater came out of the wash two sizes smaller, which would be fine if I had a child. I have draped it over a chair in case it recovers. Everyone in the household has now tried it on and been disappointed in the same way.",
+  "intended": null
+ },
+ {
+  "id": "K224",
+  "lang": "zh",
+  "kind": "none",
+  "text": "整理旧纸箱时翻到一张十年前同学寄来的明信片，背面写着一句关于她新养的猫的玩笑话。我坐在地板上看了很久，决定给她回一张，虽然不知道地址还对不对。",
+  "intended": null
+ },
+ {
+  "id": "K225",
+  "lang": "zh",
+  "kind": "near",
+  "text": "手算了一遍把一堆点拟合成一条直线：先把每个点投影到直线上，让垂直距离的平方和最小。这个几何图景比代数推导要容易记得多，我把它画在笔记本的页边，打算下次直接给学生看。",
+  "intended": null
+ },
+ {
+  "id": "K226",
+  "lang": "en",
+  "kind": "home",
+  "text": "Taught my partner version control through the drafts analogy: every saved version stays available and two can be merged. He mixed up saving with saving-as. Parallel universes worked for branches. What tripped him was never staging before recording, then wondering why nothing was kept, and confusing moving to a version with resetting to it. Interactive history rewriting terrifies him, so that waits.",
+  "intended": "Code/explaining git to Sam.md"
+ },
+ {
+  "id": "K227",
+  "lang": "zh",
+  "kind": "home",
+  "text": "拿平方和最小、两个数相加等于二当玩具题，写好拉格朗日函数，三个偏导都令为零，两个数一比较就相等，各是一，那个乘子刚好是二，最小值也是二。这么小的例子算一遍，比背一页定理管用得多，下次碰到等式约束就照这个套路来。",
+  "intended": "Maths/Lagrange multipliers.md"
+ },
+ {
+  "id": "K228",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Endgame 输了五六目：上边那块他的形状更紧凑，左下角我忘了补一手，被他先手做活，中间零零碎碎的小官子又丢了一两目。I should really memorise the values of the big ones, 而不是每次都临场算，然后算错。",
+  "intended": "Go/和Tom的一盘棋复盘.md"
+ },
+ {
+  "id": "K229",
+  "lang": "en",
+  "kind": "near",
+  "text": "Tried a new linter that complains about everything from import order to a stray trailing space, and my first impression is that it is mostly good. A few of its complaints about the length of a line in a long mathematical expression feel pedantic, so I told it to ignore one particular directory.",
+  "intended": null
+ },
+ {
+  "id": "K230",
+  "lang": "en",
+  "kind": "home",
+  "text": "Started building a single place to score the learned predictors: fixed fifty-step open-loop predictions from held-out episodes, pixel error and a perceptual score at every step, completely separate from the training code, every random seed pinned. Pixel error rewards blurry guesses, so the perceptual score is the number I trust to say whether the fingertip lands in the right spot.",
+  "intended": "Code/world model eval harness.md"
+ },
+ {
+  "id": "K231",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "清理 Downloads 文件夹的时候，found a folder called new folder 3，里面是十一个同名但内容不一样的文本文件。 I deleted everything except the smallest one, 因为它只有一行：记得买电池。",
+  "intended": null
+ },
+ {
+  "id": "K232",
+  "lang": "zh",
+  "kind": "none",
+  "text": "眼镜的鼻托松了，一低头就往下滑。我拿细铁丝绕了两圈，勉强能戴，下午抽空去店里换了新的。验光师傅只说了一句，你这副眼镜戴得有点久了，让我莫名有点不好意思。",
+  "intended": null
+ },
+ {
+  "id": "K233",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "看了一场 pro game 的直播，解说用很白话的语言讲每一手背后的想法。 Realised that much of what makes strong players strong is simply knowing which side of the whole board matters right now，我想多听这类讲解。",
+  "intended": null
+ },
+ {
+  "id": "K234",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "均值和中位数在偏斜的数据上差得很远，I showed my students 一个例子：把一个亿万富翁请进一间咖啡馆，所有人的平均收入立刻翻了好几倍，而中位数几乎没动。 They remembered that one.",
+  "intended": null
+ },
+ {
+  "id": "K235",
+  "lang": "zh",
+  "kind": "near",
+  "text": "实验室共享盘上有人把一个目录的权限改成了只读，我的脚本写不进去，报了一串让人摸不着头脑的错误。花了半小时才想到去看目录属于谁。往后组里的公共目录最好统一规定一个用户组，别再各人各设。",
+  "intended": null
+ },
+ {
+  "id": "K236",
+  "lang": "zh",
+  "kind": "near",
+  "text": "一个每次缩小一半的无穷级数，把一块饼切一半、再切剩下的一半，一直切下去，总和恰好是一整块。画一个正方形一层层涂色就能看出来，我给学生画了一遍，他们安静了几秒，才开口说原来如此。",
+  "intended": null
+ },
+ {
+  "id": "K237",
+  "lang": "zh",
+  "kind": "none",
+  "text": "邻居家的小孩让我给他画一只恐龙，要有三个角还会喷火。我画得很差，他很认真地看了半天，说这个太温柔了。我又加了几道锯齿的背脊，他才点头收下了。",
+  "intended": null
+ },
+ {
+  "id": "K238",
+  "lang": "zh",
+  "kind": "home",
+  "text": "一个长度为三的数组加上一个三行一列的数组，结果悄悄变成三乘三，而不是我以为的长度三。形状乍看都对，语义却错了，已经被这个坑了两次。以后运算之前先断言形状，混合批维度和特征维度的时候尤其要小心。",
+  "intended": "Code/numpy broadcasting gotchas.md"
+ },
+ {
+  "id": "K239",
+  "lang": "zh",
+  "kind": "home",
+  "text": "每次训练一开头都固定随机数种子，但这只是最低要求，显卡上有些算法默认就带随机性，同一个种子两次结果也可能不同。想要完全一致得把确定性开关打开，代价是慢两成左右。读数据的子进程也要各自单独设种子。",
+  "intended": "Code/reproducibility seeds.md"
+ },
+ {
+  "id": "K240",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "听说以前的人用 slide rule 和对数表做乘法，把乘变成加。 I tried one at a museum 的下午，拨来拨去算出了三位有效数字，旁边的小朋友觉得很神奇，我自己也有点惊讶。",
+  "intended": null
+ },
+ {
+  "id": "K241",
+  "lang": "zh",
+  "kind": "none",
+  "text": "有一个很常用的词，我怎么也想不起来，只记得它的第一个音节和大概的意思。一整天它都悬在舌尖上，直到夜里刷牙时忽然冒出来，是个特别普通的词，普通得让人生气。",
+  "intended": null
+ },
+ {
+  "id": "K242",
+  "lang": "zh",
+  "kind": "near",
+  "text": "六个人围着圆桌坐，有多少种坐法？转一圈算同一种，答案是一百二十种。我给学生讲的时候先固定一个人的位置，剩下的就是五个人的排列，他们一下子就明白了，比背公式有效。",
+  "intended": null
+ },
+ {
+  "id": "K243",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "我给朋友发了一条很长的消息，then deleted it and wrote 好久不见，最近怎么样。 她两分钟后就回了一个大大的笑脸，which made me realise that I had wasted ten minutes on a draft that did not matter.",
+  "intended": null
+ },
+ {
+  "id": "K244",
+  "lang": "en",
+  "kind": "near",
+  "text": "Found a forgotten script in my home folder that renames photographs by the date they were taken, and spent a surprisingly happy hour fixing it so it no longer stumbles on files without any date stored in them. Not related to research at all, but it left me in a good mood for the evening.",
+  "intended": null
+ },
+ {
+  "id": "K245",
+  "lang": "en",
+  "kind": "none",
+  "text": "Tried a new route to the shops by cutting through the churchyard, and discovered a bench dedicated to a man who loved the view. I sat on it for a few minutes to check, and he was right. I will go back with a flask.",
+  "intended": null
+ },
+ {
+  "id": "K246",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "隔壁的小朋友送了我一张自己画的卡片，on the front 是一个很大的太阳和一只比房子还大的猫。 Inside he wrote my name 少了一个字母，but I put it on the shelf anyway，放在最显眼的位置。",
+  "intended": null
+ },
+ {
+  "id": "K247",
+  "lang": "zh",
+  "kind": "none",
+  "text": "一位陌生人向我问路，我很自信地指了个方向，走出去几十米才发现指反了，赶紧追上去纠正。他笑着说没关系，我们两个都气喘吁吁地站在路边，有一种莫名其妙的默契。",
+  "intended": null
+ },
+ {
+  "id": "K248",
+  "lang": "zh",
+  "kind": "near",
+  "text": "下完一盘棋对着对手鞠一躬，是我在俱乐部学到的第一件事，比任何开局都早。这个小小的动作让输赢变得轻了一点，也让我明白，认真对待一个游戏，其实就是认真对待陪你玩的人。",
+  "intended": null
+ },
+ {
+  "id": "K249",
+  "lang": "zh",
+  "kind": "none",
+  "text": "早上写了一张待办清单，一共七条，划掉第一条就是把清单本身抄好，感觉很好笑也很满足。到傍晚只划掉了三条，剩下的一条条挪到了明天，像是往后推的一排小石子。",
+  "intended": null
+ },
+ {
+  "id": "K250",
+  "lang": "en",
+  "kind": "near",
+  "text": "Read about how floating point numbers are laid out in memory and finally understood why adding a tiny value to a huge one does nothing at all. It explains a bug I hit last year with a clock that was counting seconds since a distant starting date. A day I would have preferred not to remember, but the lesson stuck.",
+  "intended": null
+ }
+]

@@ -1,0 +1,5 @@
+// 在展示之前校验金额
+function formatCents(cents: number, currency: string = 'CNY'): string {
+  if (!Number.isInteger(cents)) throw new Error('金额必须是整数分');
+  return new Intl.NumberFormat('zh-CN', { style: 'currency', currency }).format(cents / 100);
+}

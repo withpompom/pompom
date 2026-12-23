@@ -1,0 +1,1752 @@
+[
+  {
+    "id": "T1001",
+    "lang": "mixed",
+    "text": "The Remains of the Day 里 Stevens 一直说 dignity，我读到一半想起爸，他从来不说想我。最后一段 pier 的场景我读了两遍。",
+    "homes": ["Books/The Remains of the Day.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1002",
+    "lang": "mixed",
+    "text": "Eigendecomposition reminders：对称矩阵 A=QΛQ^T，特征值都是实数。PCA 就是协方差矩阵的特征分解，我今天又忘了一遍。",
+    "homes": ["Maths/Eigendecomposition reminders.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1003",
+    "lang": "mixed",
+    "text": "今晚开始读 [[月亮的诗]] 里列的那首 春江花月夜，太长了，I'll do four lines a night. 中秋要读的 水调歌头 也先抄一遍，手写比较记得住。",
+    "homes": ["Chinese/月亮的诗.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1004",
+    "lang": "mixed",
+    "text": "#home/repairs washing machine 甩干的时候 noise 太大，像 metal 在撞。Open it up next weekend 看看，如果是弹簧问题就叫维修的，不要再自己乱拆了。",
+    "homes": ["Home/洗衣机异响.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1005",
+    "lang": "mixed",
+    "text": "cluster 又 preempt 了我的 job，6 小时的 gripper 实验白跑。加了 `--signal=SIGUSR1@120` 和 `--requeue`，细节在 [[slurm preemption]]，注意 [[cluster etiquette]] 别乱占 partition。",
+    "homes": ["Code/slurm preemption.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1006",
+    "lang": "mixed",
+    "text": "Sourdough failures 又多一条：这次 bulk 在 proofing box 里 24 度，4 小时，终于有 open crumb，底部还是有点 dense。",
+    "homes": ["Cooking/Sourdough failures.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1007",
+    "lang": "mixed",
+    "text": "SVD 和特征分解的关系老是记混。[[Eigendecomposition reminders]] 里说 PCA 是协方差的 eigen，所以 SVD 的奇异值是特征值的平方根。",
+    "homes": ["Maths/Eigendecomposition reminders.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1008",
+    "lang": "mixed",
+    "text": "#cycling/bike 700c 轮周长 2100mm，cadence 70 的时候爬 8% 的坡，大概只能用最低档。",
+    "homes": ["Cycling/Gear ratios.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1009",
+    "lang": "mixed",
+    "text": "rsync flags 我又记混了：-a 递归加权限，-z 压缩，-P 显示进度，还能断点续传。从 cluster 拉 checkpoint 之前先 --dry-run。",
+    "homes": ["Code/rsync flags.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1010",
+    "lang": "mixed",
+    "text": "Epping Forest loop 要不要带 Sam 一起？他不会 gravel，forest 路又容易迷路，我可能先带一次短的。",
+    "homes": ["Cycling/Epping Forest loop.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1011",
+    "lang": "mixed",
+    "text": "#language/chinese 16 种声调组合，每次只练四种，不要全做，Sam 做到一半就不想说话了。",
+    "homes": ["Chinese/Tone pair drills.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1012",
+    "lang": "mixed",
+    "text": "#language/chinese/poems 满月那天在 Hackney 的阳台上念了 静夜思 给 Sam 听，he repeated 床前明月光 twice with perfect tones，我差点哭。",
+    "homes": ["Chinese/月亮的诗.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1013",
+    "lang": "mixed",
+    "text": "Changed the bathroom bulb for an LED，亮得像手术室。Sam 说太亮，I agree，but 我真的不想再爬凳子换第二次。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T1014",
+    "lang": "mixed",
+    "text": "我们 lab 的 kettle 坏了，大家都在喝 cold brew，Marta 说要不买个新的，我说我来 descale 一下，结果是电源线问题。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T1015",
+    "lang": "mixed",
+    "text": "#travel/scotland 九月中旬的 Skye，天气预报很糟，but 云一直在变，光线比晴天好看，下次还是这个时间。",
+    "homes": ["Travel/Isle of Skye.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1016",
+    "lang": "mixed",
+    "text": "(N,) 加 (N,1) 又悄悄变成 (N,N)，这次是 loss 里的 mask。[[numpy broadcasting gotchas]] 里说的习惯：运算之前先 assert shape。",
+    "homes": ["Code/numpy broadcasting gotchas.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1017",
+    "lang": "mixed",
+    "text": "Watering schedule 今天改了：绿萝每周一次，之前太勤了，叶子都黄。balcony 的小葱可以多浇。",
+    "homes": ["Home/Watering schedule.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1018",
+    "lang": "mixed",
+    "text": "想起 月亮的诗 那一页，舒婷 和 顾城 的月亮意象 maybe worth a try, 古诗配月亮比较自然，but modern poems 更像今晚的 Hackney。",
+    "homes": ["Chinese/月亮的诗.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1019",
+    "lang": "mixed",
+    "text": "#maths/linear-algebra 旋转矩阵的指数映射 exp(θK) 展开到二阶就是封闭形式，K 是 skew-symmetric。",
+    "homes": ["Maths/Rodrigues formula.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1020",
+    "lang": "mixed",
+    "text": "Race day checklist 要加：胶水、一次性雨披、手机 charged。昨天差点忘了 old hoodie，冷得要死，起跑线等了 20 分钟。",
+    "homes": ["Running/Race day checklist.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1021",
+    "lang": "mixed",
+    "text": "#research/robot-learning Chi 那篇 visuomotor 的结果打败了 behaviour cloning，在 peg insertion 上提升最大，但真机的推理延迟是个问题。",
+    "homes": ["Papers/Diffusion Policy.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1022",
+    "lang": "mixed",
+    "text": "Notes for tomorrow: [[Pachinko]]、[[Piranesi]]、[[Sapiens]]、[[Station Eleven]]、[[Exhalation]]，只是一个 reading list，还没决定读哪本，别当成笔记。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T1023",
+    "lang": "mixed",
+    "text": "Descaling the kettle 别用 vinegar，上次泡出来的 oolong 都有醋味，Sam 还以为我加了什么，笑死。",
+    "homes": ["Home/Descaling the kettle.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1024",
+    "lang": "mixed",
+    "text": "服务器上 `tmux a` 回去，训练还在跑，终于不用担心 ssh 断线。[[tmux basics]] 里没写 `tmux list-sessions`，要补。",
+    "homes": ["Code/tmux basics.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1025",
+    "lang": "mixed",
+    "text": "今天 review 了一篇 paper，写得很 messy，lab 的 [[Reading for work]] 还没更新。Jess 说她也看了，but 没有意见，奇怪。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T1026",
+    "lang": "mixed",
+    "text": "Banana bread disaster 之后我不敢再烤了，but 买了温度计，下周再试，用 170 而不是 180。",
+    "homes": ["Cooking/Banana bread disaster.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1027",
+    "lang": "mixed",
+    "text": "周六又骑了 [[Epping Forest loop]]，这次先下载了 offline map，没有迷路，High Beach 之后的 gravel 在 55 psi 很舒服。",
+    "homes": ["Cycling/Epping Forest loop.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1028",
+    "lang": "mixed",
+    "text": "Pixian doubanjiang 一定要买 red label 的，other brands are a waste of money，要炒到油红才下别的料，this is the bit I always forget.",
+    "homes": ["Cooking/Pixian doubanjiang.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1029",
+    "lang": "mixed",
+    "text": "#language/chinese Measure words by shape: 条 for long things, 张 for flat ones, 把 for things with a handle，我拿 Fuji 的照片举例子，一张 photograph，he got it.",
+    "homes": ["Chinese/Measure words cheat sheet.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1030",
+    "lang": "mixed",
+    "text": "Rodrigues formula 的 θ 很小的时候数值不稳定，得做个泰勒展开，不然 sinθ/θ 会 NaN，昨天 debug 了半天。",
+    "homes": ["Maths/Rodrigues formula.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1031",
+    "lang": "mixed",
+    "text": "Sam 的 Tone sandhi 不 and 一 还是错：不 + 第四声是 bù，其他 bú，他居然都说 bù，我明天用 不好 不对 做 minimal pair。",
+    "homes": ["Chinese/Tone sandhi 不 and 一.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1032",
+    "lang": "mixed",
+    "text": "Heart rate zones 今天又在 zone 3 里跑了，运河上太平了，感觉很强，但数据告诉我该慢下来。Polar chest strap 要用。",
+    "homes": ["Running/Heart rate zones.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1033",
+    "lang": "mixed",
+    "text": "Sam likes numbing more than heat，所以今天水煮牛肉 chilli 1:1 之后又 added half a spoon of 花椒. Maybe the 麻辣 balance ratio should be 1:1.5 now? [[麻辣 balance]]",
+    "homes": ["Cooking/麻辣 balance.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1034",
+    "lang": "mixed",
+    "text": "Reviewing the game I realised it's not that I can't read，I just keep playing gote. 宁输数子，不失一先，I understand the saying but doing it is hard. #go",
+    "homes": ["Go/Sente 先手.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1035",
+    "lang": "mixed",
+    "text": "又错了：把 已 写成 己，and 末 和 未 也混了。这些都已经在 [错别字合集](Chinese/错别字合集.md) 里记过，I keep making the same mistakes，手写 just 没有手感。",
+    "homes": ["Chinese/错别字合集.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1036",
+    "lang": "mixed",
+    "text": "Hysteresis in finger bend 在 40-60 kPa 最明显，充气和放气差 3-5 度。今天重复了三次，一致，所以不是传感器噪声。",
+    "homes": ["Projects/Gripper/Hysteresis in finger bend.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1037",
+    "lang": "mixed",
+    "text": "新弦 stretch 之后 tuning 稳多了，Elixir 果然比之前的耐用，换弦一次也没有再断。 #music/guitar",
+    "homes": ["Music/String change.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1038",
+    "lang": "mixed",
+    "text": "换 stem 时拿 [[Torque specs]] 对了一遍，M5 螺丝不要超过 6 Nm，不然碳纤维要裂，吓人。",
+    "homes": ["Cycling/Torque specs.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1039",
+    "lang": "mixed",
+    "text": "#maths/probability variational posterior q(z|x) 越接近真实 posterior，bound 越紧，gap 就是那个 KL。",
+    "homes": ["Maths/ELBO.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1040",
+    "lang": "mixed",
+    "text": "slurm preemption 的 handler 里 checkpoint 要先写临时文件再 atomic rename，不然 SIGKILL 来的时候写到一半，文件就坏了。",
+    "homes": ["Code/slurm preemption.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1041",
+    "lang": "mixed",
+    "text": "有人问我 oolong 和 black tea 的区别，我答了发酵程度，他说那 puer 呢，我想了一会儿，说下次请他喝，大概是 tea 的 tag 都用上了 #tea #tea/oolong #tea/puer #tea/green。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T1042",
+    "lang": "mixed",
+    "text": "This month's 错别字合集 gets three more entries: 戴 missing a stroke, 戍 and 戌 mixed up, and 曰 vs 日 which look identical at small sizes. I copied each one five times, and Sam found the whole thing very funny, he even quizzed me at dinner.",
+    "homes": ["Chinese/错别字合集.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1043",
+    "lang": "mixed",
+    "text": "The pitch kept dropping the day after the [[String change]]，拉了几次琴弦才稳。Next time I'll watch the video first before touching anything.",
+    "homes": ["Music/String change.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1044",
+    "lang": "mixed",
+    "text": "Severance season 2 最后一集终于有点回来了，但我已经不 care 了。Sam 说是我要求太高，办公室 set design 还是好看。",
+    "homes": ["Films/Severance season 2.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1045",
+    "lang": "mixed",
+    "text": "节拍器降到 50 之后，错误一下少了很多，precision 比速度重要，bad habits 以后更难改。 #music/practice",
+    "homes": ["Music/Slow is fast.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1046",
+    "lang": "mixed",
+    "text": "Fingertip calluses 第六周：食指还有点 tender，但中指已经 hard，今天练了 25 分钟没停。",
+    "homes": ["Music/Fingertip calluses.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1047",
+    "lang": "mixed",
+    "text": "先教 个 吧，别一上来就条张把。[[Measure words cheat sheet]] 说 个 是 fallback，让他先说顺，一个月后再 layer。",
+    "homes": ["Chinese/Measure words cheat sheet.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1048",
+    "lang": "mixed",
+    "text": "Brewed 武夷岩茶 up to the seventh infusion, the liquor was nearly clear but I kept going. 想起 [[第七泡]] 里写的那种尾声感，hands repeating, mind quiet.",
+    "homes": ["Tea/第七泡.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1049",
+    "lang": "mixed",
+    "text": "水烧开以后等 90 秒才倒进 gaiwan，到杯里已经降了两三度。Water for tea 那篇是不是该加一条 temperature drift，别只写 TDS。",
+    "homes": ["Tea/Water for tea.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1050",
+    "lang": "mixed",
+    "text": "新米 1:1.1，陈米 1:1.3，今天煮的是放了半年的米，结果偏硬。更新 [[Rice cooker ratio]]，下次问妈。",
+    "homes": ["Cooking/Rice cooker ratio.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1051",
+    "lang": "mixed",
+    "text": "[[Songs to learn]] 加一首 Blackbird，虽然现在弹不了，but 值得 attempt，fingerpicking 先放着。",
+    "homes": ["Music/Songs to learn.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1052",
+    "lang": "mixed",
+    "text": "Winter commute kit 的 overshoes 缩水了，穿不进，Decathlon 那个太便宜，想换一个耐用点的，Alpkit 看看。",
+    "homes": ["Cycling/Winter commute kit.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1053",
+    "lang": "mixed",
+    "text": "买对了 35mm 的 cartridge！[[Leaking kitchen tap]] 终于不滴了，Grohe Quickfix 真的 slot 进去就行，花了 20 分钟。",
+    "homes": ["Home/Leaking kitchen tap.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1054",
+    "lang": "mixed",
+    "text": "今天好冷，穿了 merino，但是上班路上 Mare Street 堵死了，一个小时才到。想想 [[Why not the tube]] 那篇，今天我是不是该坐地铁。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T1055",
+    "lang": "mixed",
+    "text": "#cycling/bike/maintenance 座管夹 5 Nm，我之前凭手感，现在每次骑之前检查，防止 slipping。",
+    "homes": ["Cycling/Torque specs.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1056",
+    "lang": "mixed",
+    "text": "Got the reviewer comments back: two of the three are reasonable，一条完全是误解。Wrote half the reply, will finish tomorrow, 别在晚上写，太情绪化。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T1057",
+    "lang": "mixed",
+    "text": "Chinatown 找到一罐陈的郫县豆瓣，说是 aged 两年，比较圆润。[[Pixian doubanjiang]] 的笔记要加一条价格。",
+    "homes": ["Cooking/Pixian doubanjiang.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1058",
+    "lang": "mixed",
+    "text": "#language/chinese/poems 回成都一定要在草堂待一个完整的上午，带上 春望 和 茅屋为秋风所破歌，no rush, 不要赶时间，书店也逛逛。",
+    "homes": ["Chinese/杜甫草堂.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1059",
+    "lang": "mixed",
+    "text": "Sam's new noise cancelling headphones 挺好，but he can't hear me calling him for dinner in the living room. 我喊了三次，最后冲过去敲了桌子。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T1060",
+    "lang": "mixed",
+    "text": "Mum 说草堂冬天开门时间会变，I should check before we go. 小时候她在小溪边念过 春夜喜雨，所以 [[杜甫草堂]] 对我不只是景点，it's that afternoon by the water.",
+    "homes": ["Chinese/杜甫草堂.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1061",
+    "lang": "mixed",
+    "text": "Stroke order rules again: 必 的竖 comes late, and 国 is box first, then inside, then close the bottom. I wrote each one three times and still second-guessed myself.",
+    "homes": ["Chinese/Stroke order rules.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1062",
+    "lang": "mixed",
+    "text": "#cycling/routes 森林里从 High Beach 往 Theydon Bois 的路还是不好找，下次早上 7:30 出发，留 buffer。",
+    "homes": ["Cycling/Epping Forest loop.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1063",
+    "lang": "mixed",
+    "text": "Three days of debugging and none of the runs worked, but I'm not going to sit and wait for a lucky seed, am I? [[守株待兔]] is exactly that kind of passive waiting，我不能这样。",
+    "homes": ["Chinese/守株待兔.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1064",
+    "lang": "mixed",
+    "text": "Capo 夹 fret 2，G shapes 变 A，唱 成都 刚好在我的音域，but fret 5 以上就别放了。[[Capo notes]]",
+    "homes": ["Music/Capo notes.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1065",
+    "lang": "mixed",
+    "text": "按 [[Hysteresis in finger bend]] 里的 Δ(P) ≈ 3 + 0.05P 做了补偿，放气曲线单独一条，bend 角度稳多了。",
+    "homes": ["Projects/Gripper/Hysteresis in finger bend.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1066",
+    "lang": "mixed",
+    "text": "Why do I keep forgetting 蝴蝶 and 凝? 为什么记不住 这个问题我写过好几次，抄写没用，I'm going to try making little stories for each character and put them in Anki.",
+    "homes": ["Chinese/为什么记不住.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1067",
+    "lang": "mixed",
+    "text": "有个新同学问我怎么 apply 去 CoRL 的 travel grant，我说看官网，别问我，我也不太清楚，真的。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T1068",
+    "lang": "mixed",
+    "text": "两份岩茶样品并排泡，水仙软、肉桂厚，finish 肉桂更长，水仙第六泡就 watery 了，还是肉桂划算。 #tea/oolong",
+    "homes": ["Tea/Shui Xian vs Rou Gui.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1069",
+    "lang": "mixed",
+    "text": "#language/chinese/characters 试了一个新办法：凝 = 冰 + 几，冰凝聚，sound 加 story，two minutes of cards a day，看两周有没有用。",
+    "homes": ["Chinese/为什么记不住.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1070",
+    "lang": "mixed",
+    "text": "晚饭吃了 tomato soup 和面包，no recipe，随便煮的，味道还行。Sam 说下次放点 chili oil，我说好。#cooking-sichuan",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T1071",
+    "lang": "mixed",
+    "text": "把车锁在 Mare Street 那个 rack 上，D-lock 穿过车架和后轮，Sam 说 front wheel 也要，我偷懒了。 #cycling",
+    "homes": ["Cycling/Bike lock.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1072",
+    "lang": "mixed",
+    "text": "Gear ratios 算到最后发现，50/34 配 11-32 在 Brighton 的坡上有点 tight，audax 的人都用 30 前盘。",
+    "homes": ["Cycling/Gear ratios.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1073",
+    "lang": "mixed",
+    "text": "#running/race Don't try anything new before the start：gel 是训练时吃过的那种，shoes too, otherwise something will go wrong on the day，不要冒险。",
+    "homes": ["Running/Race day checklist.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1074",
+    "lang": "mixed",
+    "text": "Leftover rice rules: cool within an hour, fridge for one day at most，只做蛋炒饭或者粥. The rice from yesterday was two days old so I threw it away, couldn't risk it.",
+    "homes": ["Cooking/Leftover rice rules.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1075",
+    "lang": "mixed",
+    "text": "路过 [[Postcard Teas]] 但没进去，just 想起来要买 bin bags 和电池。今天真的 no tea，只想早点回家。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T1076",
+    "lang": "mixed",
+    "text": "下午去 gym，做了深蹲和 deadlift，腰有点酸。教练说 form 有进步，我自己觉得 bar 太轻了，下次加重量。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T1077",
+    "lang": "mixed",
+    "text": "This Sunday: stew with extra 山楂 and 花椒, rice for four days, and the 卤蛋 with rock sugar this time. Shopping is mostly in [[Shopping list Saturday]], but [[周日 meal prep]] 是主计划，早上十点前做完。",
+    "homes": ["Cooking/周日 meal prep.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1078",
+    "lang": "mixed",
+    "text": "今天 lab meeting 讲了 world model 的 eval，Okafor 问我 [[Move 37]] 那样的例子能不能算 creativity，我没有答好，随便讲了点。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T1079",
+    "lang": "mixed",
+    "text": "Ruth 那句 slow is fast 我贴在琴盒上了，今天 metronome 60 bpm，每个 chord 扎根，真的不一样。",
+    "homes": ["Music/Slow is fast.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1080",
+    "lang": "mixed",
+    "text": "Pre-boil 之后等 30 秒再倒，温度掉得很快，所以 oolong 我现在先温杯再 pour，第一泡 10 秒。 #tea",
+    "homes": ["Tea/Brewing parameters.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1081",
+    "lang": "mixed",
+    "text": "#code/tools 给 lab-gateway 和 gpu-node-1 各写了一个 Host，ProxyJump 一行，从此 `ssh gpu-node-1` 就行。",
+    "homes": ["Code/ssh config.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1082",
+    "lang": "mixed",
+    "text": "Arrival 那句 'no way to know that' 一直在脑子里，电影把 Chiang 的 time 写成了浪漫，其实是 planning 倒推。",
+    "homes": ["Films/Arrival.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1083",
+    "lang": "mixed",
+    "text": "#cooking 周六 long run，所以周日 prep 要简单：白粥和馄饨 before the run，roasted veg at 250 度 20 分钟，分装 containers 标日期。",
+    "homes": ["Cooking/周日 meal prep.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1084",
+    "lang": "mixed",
+    "text": "#paper 噪声预测目标和 score matching 是等价的，Ho 的 L_simple 比完整 ELBO 简单，效果反而更好，很神奇。",
+    "homes": ["Papers/DDPM.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1085",
+    "lang": "mixed",
+    "text": "#research/world-models 离散 latent 比连续的好，可是 straight-through 梯度估计有点 hacky，Sam 问我为什么不用 VQ-VAE。",
+    "homes": ["Papers/DreamerV2.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1086",
+    "lang": "mixed",
+    "text": "ELBO 的两种推法，一个用 Jensen，一个用 KL 分解，哪个更直观？我觉得 KL 分解让 gap 看得更清楚。",
+    "homes": ["Maths/ELBO.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1087",
+    "lang": "mixed",
+    "text": "读完 [[The Remains of the Day]]，Stevens 太像我了，那种克制，不愿意说出来的事。不是安慰，but 5 星，因为真。",
+    "homes": ["Books/The Remains of the Day.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1088",
+    "lang": "mixed",
+    "text": "#code/pytorch NaN 排查：每一层 print min/max/mean，torch.isnan(t).any() 一个个查，最后发现 attention 的 softmax 输入全是 inf。",
+    "homes": ["Code/loss is NaN.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1089",
+    "lang": "mixed",
+    "text": "DDPM 的 sampling 里 σ_t^2 取 β̃_t 还是 β_t，paper 里说都行，我实验里差别很小，但 FID 有点变化。",
+    "homes": ["Papers/DDPM.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1090",
+    "lang": "mixed",
+    "text": "Torque specs 贴在工具箱盖上了，stem bolts 5-6 Nm，crank 35 Nm，今天用 torque wrench 拧了一遍，才发现 seatpost 太紧。",
+    "homes": ["Cycling/Torque specs.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1091",
+    "lang": "mixed",
+    "text": "想到一个 blog idea：为什么 code review 里 nitpick 总是最后才提？不知道写成什么，先记着，也许会和 [[Newsletter for lab]] 合并。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T1092",
+    "lang": "mixed",
+    "text": "鱼香茄子 finally doesn't soak up oil: salt for 15 minutes, dry it, microwave for 3 minutes, then into the wok, and I used half the oil I did last time.",
+    "homes": ["Cooking/鱼香茄子.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1093",
+    "lang": "mixed",
+    "text": "Boiler pressure 又掉到 1 bar 以下了，我用 loop valve 补到 1.5，这周第二次。应该有漏的地方，得叫 landlord 派 engineer。",
+    "homes": ["Home/Boiler pressure.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1094",
+    "lang": "mixed",
+    "text": "每个月至少参加一次 club 的 informal tournament，实战才看得出进步，三小时左右，下午。 #go",
+    "homes": ["Go/棋力进步计划.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1095",
+    "lang": "mixed",
+    "text": "While making tomato egg I found the wok had no oil left, so I called Mum: should I fry the tomato first or the egg first? 她说我这样问就是不想学，which is fair.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T1096",
+    "lang": "mixed",
+    "text": "做 功夫茶 timer 的话，ESP32 加一块小屏，每泡加 5 秒。[[Tea timer]] 的预设可以直接读 [[Brewing parameters]]，Sam 估计也会用。",
+    "homes": ["Ideas/Tea timer.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1097",
+    "lang": "mixed",
+    "text": "Diffusion Policy 的好处是 multimodal：同一个任务有两种抓法，MSE 会平均成一个糊掉的动作，diffusion 不会。读完才懂。",
+    "homes": ["Papers/Diffusion Policy.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1098",
+    "lang": "mixed",
+    "text": "春茶铁观音第五泡开始 flat 了，该停在第五泡的，florals 都薄了。roast 几乎没有，还是更爱 charcoal 的那种深。 #tea/oolong",
+    "homes": ["Tea/Tieguanyin 2023 spring tasting.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1099",
+    "lang": "mixed",
+    "text": "又想到 [[Arrival]]：Heptapod 的 logogram 和汉字真的不一样，汉字还是线性读的，but 那个圆形构图好像 world model 的 latent。",
+    "homes": ["Films/Arrival.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1100",
+    "lang": "mixed",
+    "text": "Exhalation is still my favourite in the collection, the title story about entropy and consciousness. Chiang writes metaphysics so concretely that 读完我睡不着。",
+    "homes": ["Books/Exhalation.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1101",
+    "lang": "mixed",
+    "text": "第五批 chili oil：first pour 160，second pour 185，这次多放了点蒜片，香得不一样。[[Chili oil]] 的表格要更新。",
+    "homes": ["Cooking/Chili oil.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1102",
+    "lang": "mixed",
+    "text": "Wish You Were Here intro 第三小节的 hammer-on 2h4 今天终于连起来了，60 bpm，next 提到 70。",
+    "homes": ["Music/Wish You Were Here intro.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1103",
+    "lang": "mixed",
+    "text": "高音 E 弦又断了，换了 Elixir，说明书说要先 stretch。string change 之后要多调几次音，别再 aggressive 了。",
+    "homes": ["Music/String change.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1104",
+    "lang": "mixed",
+    "text": "干煸四季豆 这次少放油，炒久一点让 beans 起皱纹，最后加榨菜和肉末。Sam 说 better than the restaurant on Kingsland Road，我才不信，but 好吃。",
+    "homes": ["Cooking/干煸四季豆.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1105",
+    "lang": "mixed",
+    "text": "#cooking/sichuan dry-fried green beans: 油少一点，beans 要炒到起皱，加 preserved mustard stem 和 minced pork 才对味。",
+    "homes": ["Cooking/干煸四季豆.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1106",
+    "lang": "mixed",
+    "text": "又买了 100g 岩茶，这次是武夷肉桂。买茶 again, I really must stop, 家里已经有开着的铁观音和银针了。Sam says I'm a collector, not a drinker, and he's right.",
+    "homes": ["Tea/买茶 again.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1107",
+    "lang": "mixed",
+    "text": "Rule: no new tea until the open ones are finished. Broke it again today, 又买了。Should I log it in [[Tea budget]] or just pretend [[买茶 again]] never happened? 下周真的停。",
+    "homes": ["Tea/买茶 again.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1108",
+    "lang": "mixed",
+    "text": "#tea Seven a.m., before email, one pot of 白毫银针 at about 85 degrees. 看着叶子在杯里慢慢打开，I feel calmer than with coffee.",
+    "homes": ["Tea/早晨的茶.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1109",
+    "lang": "mixed",
+    "text": "Packing system 这次试了 40L Osprey 加 packing cubes，一周的衣服都装下了，Ryanair 没查，鞋子只带一双。",
+    "homes": ["Travel/Packing system.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1110",
+    "lang": "mixed",
+    "text": "#project/gripper 手指放气之后没有回到零角度，tendon 摩擦和硅胶 hysteresis 都有，再加一个 first-order 的动态项试试。",
+    "homes": ["Projects/Gripper/Hysteresis in finger bend.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1111",
+    "lang": "mixed",
+    "text": "朋友送了 50g 水仙，说是三年陈火。先泡一次看看是不是那种 woody 的，和我之前写的 Shui Xian vs Rou Gui 对不对得上，aroma 应该很像旧家具。",
+    "homes": ["Tea/Shui Xian vs Rou Gui.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1112",
+    "lang": "mixed",
+    "text": "上次的 Tieguanyin 2023 spring tasting 用了 6g/100ml，太多了，这次改 5g，看 orchid notes 会不会更清楚。水温应该也降一点。",
+    "homes": ["Tea/Tieguanyin 2023 spring tasting.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1113",
+    "lang": "mixed",
+    "text": "gripper 测试又坏了，这次终于用 `git bisect run ./test_gripper.sh`，七个 commit 里两步就找到，比手动翻快多了。万一搞乱了去看 [[git rebase panic#Reflog rescue]]。",
+    "homes": ["Code/git bisect.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1114",
+    "lang": "mixed",
+    "text": "Picturehouse 门口又看到只剩车架的自行车，吓死了。[[Bike lock]] 的事不能拖了，Abus Granit 今晚就下单，£90 就 £90。",
+    "homes": ["Cycling/Bike lock.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1115",
+    "lang": "mixed",
+    "text": "Tom 问我 shell 里怎么批量重命名文件，我说用 `rename`，但 macOS 上没有，要装 brew 的。他说算了，手动改。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T1116",
+    "lang": "mixed",
+    "text": "#home/cleaning Descaled the kettle, the shower head and the tap aerator today，柠檬酸真的好用，spent the whole afternoon scrubbing. 手都泡皱了。",
+    "homes": ["Home/Descaling the kettle.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1117",
+    "lang": "mixed",
+    "text": "明天比赛，照 [[Race day checklist]] 过一遍：bib 两个别针、三个 gel 检查日期、vaseline、Oyster card，七点吃点东西。",
+    "homes": ["Running/Race day checklist.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1118",
+    "lang": "mixed",
+    "text": "Walked past a shop selling pots，老板说他的壶都是真的紫砂，I didn't buy one. Looked at my own at home, nothing has changed，反而心安了。 #tea/teaware",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T1119",
+    "lang": "mixed",
+    "text": "Dragged along by the opponent again, I responded to every single move and never got sente once. Sente 先手 is a habit I must fix，下次应之前先停三秒。",
+    "homes": ["Go/Sente 先手.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1120",
+    "lang": "mixed",
+    "text": "今天 Hackney 的天空特别蓝，下班走回家，听了个 podcast 讲 tokenizer，居然忘了 stop 去买面包，只好点外卖。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T1121",
+    "lang": "mixed",
+    "text": "Bathroom mould 在窗框右边扩散到 10cm 了，Sam 说这浴室像热带雨林。我今天买了 dehumidifier，不知道有没有用。",
+    "homes": ["Home/Bathroom mould.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1122",
+    "lang": "mixed",
+    "text": "#music/guitar/songs 前奏是 Em 重复两小节，bar 3-4 那段才是难点，手指总在 4 上掉链子。",
+    "homes": ["Music/Wish You Were Here intro.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1123",
+    "lang": "mixed",
+    "text": "早晨的茶 是今天最好的十分钟：kettle 的声音，Sam 还在睡，我一个人坐在厨房想今天 gripper 的 test。tea went cold before I left, no regret.",
+    "homes": ["Tea/早晨的茶.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1124",
+    "lang": "mixed",
+    "text": "Lost another game by attacking before counting liberties. 先数气，再看对方逃路，[[中盘 notes]] 里就这么写的，我 just 没做。下次棋盘上先问：他能逃吗？",
+    "homes": ["Go/中盘 notes.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1125",
+    "lang": "mixed",
+    "text": "While practising I noticed that 右 starts with the right-hand stroke, same exception as in [[Stroke order rules]]. I had it backwards the whole time，难怪总不顺。",
+    "homes": ["Chinese/Stroke order rules.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1126",
+    "lang": "mixed",
+    "text": "洗衣机异响 is back, a metallic clanking during the spin cycle. I checked it's level, no coins in the drum，是不是弹簧松了？Ask Sam if he noticed anything.",
+    "homes": ["Home/洗衣机异响.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1127",
+    "lang": "mixed",
+    "text": "Measure words cheat sheet 要加一条：一张 photograph、一条 road、一把 chair，Sam 今天说 三个 chair，我没纠正。",
+    "homes": ["Chinese/Measure words cheat sheet.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1128",
+    "lang": "mixed",
+    "text": "#photography 阴天 EV 大概 12，早晨 EV 14，meter 读数偏的话要曝光补偿 +1，胶片 over 比 under 好。",
+    "homes": ["Photography/Exposure maths.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1129",
+    "lang": "mixed",
+    "text": "EV 12 的光，f/4 1/125 和 f/5.6 1/60 都一样。[[Exposure maths]] 里的公式我又抄了一遍，对皮肤测光不要对雪。",
+    "homes": ["Photography/Exposure maths.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1130",
+    "lang": "mixed",
+    "text": "#maths/probability 拟合 world model 选 KL(p||q) 还是 KL(q||p) 是个大问题，前者不会漏掉 mode。",
+    "homes": ["Maths/Why KL is asymmetric.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1131",
+    "lang": "mixed",
+    "text": "Ecoflex 00-30 的比例 1:1 体积，1:1.15 重量，今天按 [[Silicone casting recipe]] 称了 0.1g 精度，倒之前一定要刷 mould release。",
+    "homes": ["Projects/Gripper/Silicone casting recipe.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1132",
+    "lang": "mixed",
+    "text": "棋力进步计划 这周更新：周三 club 三盘，赢一盘，online 还是 14k。年底十级可能 optimistic，但还是别改目标。",
+    "homes": ["Go/棋力进步计划.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1133",
+    "lang": "mixed",
+    "text": "#photography 做册子的时候页数要 4 的倍数，我这次 24 页刚好，blank page 不要超过两张。",
+    "homes": ["Photography/Zine sequencing.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1134",
+    "lang": "mixed",
+    "text": "傍晚在 Hackney 走了一圈，只有 HP5，光线快没了。拍完想起 [[HP5 pushed to 1600]] 里那次 push 两档，这次 1/60 f/2 够用。",
+    "homes": ["Photography/HP5 pushed to 1600.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1135",
+    "lang": "mixed",
+    "text": "capo on 3 试了一下，Sam 想唱的那首太高了，还是回到 fret 2。Capo notes 里记一下，neck 到 fret 5 以后确实很别扭。",
+    "homes": ["Music/Capo notes.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1136",
+    "lang": "mixed",
+    "text": "教 Sam 变调的时候，不要在对话中打断他，Sam 不喜欢被纠正，做 game 比较好。 #language/chinese",
+    "homes": ["Chinese/Tone sandhi 不 and 一.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1137",
+    "lang": "mixed",
+    "text": "Is it 'cycling' or 'biking'? Sam says biking, I say cycling, 他笑我 British。反正我们俩都骑车，别吵了。 #cycling-bike",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T1138",
+    "lang": "mixed",
+    "text": "买了 oat milk、鸡蛋、香菜、两瓶啤酒、一个电池，还有 Sam 要的胶带，别忘了拿 receipt，明天要退啤酒。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T1139",
+    "lang": "mixed",
+    "text": "Half the email was written when the system crashed，重写。Honestly I hate Outlook but the university only allows it, 换 Thunderbird 的话 IT 会来找我。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T1140",
+    "lang": "mixed",
+    "text": "Songs to learn 里 Let Her Go 的 fingerpicking 还是乱，先把 chords D-A-Bm-G 弹顺，本月底想搞定。",
+    "homes": ["Music/Songs to learn.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1141",
+    "lang": "mixed",
+    "text": "axis-angle 转 R：I + sinθ K + (1-cosθ) K²，别忘了 K² 项。[[Rodrigues formula]] 里有 K 的矩阵，我之前抄错了符号。",
+    "homes": ["Maths/Rodrigues formula.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1142",
+    "lang": "mixed",
+    "text": "Pinning 一下：[[Roasting a chicken]] 好像我没有这篇，但我想写。先随便记一下：180 度 1 小时 20 分，休息 20 分钟再切。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T1143",
+    "lang": "mixed",
+    "text": "Weekend plan：洗衣服、买菜、给 Mum 打电话、整理 Photos，如果天气好就去 Victoria Park 走走，别 overplan。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T1144",
+    "lang": "mixed",
+    "text": "#tea/teaware 那把 110ml 的 zhuni 壶这周只泡 roasted rou gui，没混别的茶，壶壁开始润了，朋友也说香气不一样。",
+    "homes": ["Tea/Yixing pot seasoning.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1145",
+    "lang": "mixed",
+    "text": "[[Enclosure joseki cheat sheet]] 里的 approach 部分今天用上了，对手 solid 一手我直接 consolidate，棋居然赢了，thickness 没有朝错方向。",
+    "homes": ["Go/Enclosure joseki cheat sheet.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1146",
+    "lang": "mixed",
+    "text": "麻辣 balance went wrong again today: I wanted more heat and Sam wanted more numbing, so how do we balance one hotpot base? Maybe two pots，分开煮。",
+    "homes": ["Cooking/麻辣 balance.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1147",
+    "lang": "mixed",
+    "text": "指尖终于不脱皮了，callus 长出来之后可以多练十分钟，不用 wince。 #music/guitar",
+    "homes": ["Music/Fingertip calluses.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1148",
+    "lang": "mixed",
+    "text": "Add one thing to [[棋力进步计划]]: each week pick two tsumego to repeat, not just new ones, and understand why the pattern lives. 不是为了记答案，是为了理解。",
+    "homes": ["Go/棋力进步计划.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1149",
+    "lang": "mixed",
+    "text": "#code/tools 新建 session 用 `tmux new -s name`，detach 用 prefix d，现在每个实验一个 session，名字带日期。",
+    "homes": ["Code/tmux basics.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1150",
+    "lang": "mixed",
+    "text": "#reading/fiction 英国管家的小说，克制到让人难受，Ishiguro 总是写不说出口的东西，Klara 也一样。",
+    "homes": ["Books/The Remains of the Day.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1151",
+    "lang": "mixed",
+    "text": "Changed the chain myself last night, took 40 minutes and the squeaking is gone，shifting 安静多了。[[链条换了]] says I need a work stand, so let's actually buy one, my legs go numb crouching.",
+    "homes": ["Cycling/链条换了.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1152",
+    "lang": "mixed",
+    "text": "中盘 notes 要加一句：don't attack with both hands，一手攻击一手补强。今天对方在中盘 cut 我，我手太快，几十目就没了。",
+    "homes": ["Go/中盘 notes.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1153",
+    "lang": "mixed",
+    "text": "[[Move 37]] 让我想到我们的 world model：不是 imitate 人的 prior，而是自己 imagine 出来的东西，有点吓人，but 也很美。",
+    "homes": ["Go/Move 37.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1154",
+    "lang": "mixed",
+    "text": "#cycling/bike/maintenance 链条换完之后顺便擦了 cassette，脏得离谱，下次 6000 km 再检查。",
+    "homes": ["Cycling/链条换了.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1155",
+    "lang": "mixed",
+    "text": "#cycling 下班骑车路上雨很大，想起小时候坐爸爸后座，那件黄色的塑料雨披沙沙响。I slowed down on purpose, just like he did.",
+    "homes": ["Cycling/小时候在成都骑车.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1156",
+    "lang": "mixed",
+    "text": "Mum sent an old photo, 我穿着雨披站在自行车边。小时候在成都骑车 的那些日子，the 二八 bike, Dad's steady pace, I miss it more than I expected.",
+    "homes": ["Cycling/小时候在成都骑车.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1157",
+    "lang": "mixed",
+    "text": "翻了翻 [[Isle of Skye]] 的照片，Quiraing 那天雾太大，X100V 全放在 Domke 包里，没拍几张，Sam 说下次一定要去 Neist Point。",
+    "homes": ["Travel/Isle of Skye.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1158",
+    "lang": "mixed",
+    "text": "白茶 3g/100ml 泡出来还是偏淡，Brewing parameters 里那个 ratio 是不是该改成 3.5？先试一次再说，别全推翻。",
+    "homes": ["Tea/Brewing parameters.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1159",
+    "lang": "mixed",
+    "text": "Kettle 里一层白垢，citric acid 泡了一晚才下去。[[Descaling the kettle]] 说每月一次，我偷懒了，茶都有味了。",
+    "homes": ["Home/Descaling the kettle.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1160",
+    "lang": "mixed",
+    "text": "Bought a small pot of mint and put it on the windowsill, no idea if it will live. 邻居说 mint 很容易种，I said everything I grow dies.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T1161",
+    "lang": "mixed",
+    "text": "今天零下，merino base layer 加 lobster gloves，终于不冷了。[[Winter commute kit]] 里该加一条 overshoes，脚最先冻。",
+    "homes": ["Cycling/Winter commute kit.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1162",
+    "lang": "mixed",
+    "text": "#maths/linear-algebra 变量替换里 det(J) 是体积缩放，forward 用 J·v，backward 用 λ^T·J，别乱。",
+    "homes": ["Maths/Jacobians.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1163",
+    "lang": "mixed",
+    "text": "换了家 producer，也号称 hand-rolled，叶子大小不均匀，估计不是真手揉，写法和 [[Tieguanyin 2023 spring tasting]] 那次的疑问一样。",
+    "homes": ["Tea/Tieguanyin 2023 spring tasting.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1164",
+    "lang": "mixed",
+    "text": "Added 芙蓉镇 to the list, Mum 说想再看一遍，but I'm not sure of the exact title. 先放进 [[想和爸妈一起看的片子]]，再问她一次。 Check subtitles for 霸王别姬 too.",
+    "homes": ["Films/想和爸妈一起看的片子.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1165",
+    "lang": "mixed",
+    "text": "第六个 loaf 还是紧，bulk 的 temp 太低，暖气没开。[[Sourdough failures]] 里的诊断是对的，是 flat 太冷。",
+    "homes": ["Cooking/Sourdough failures.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1166",
+    "lang": "mixed",
+    "text": "今天终于给那把 zhuni 壶做了第一次 proper season，strong roasted oolong 泡了五道，茶汤浇在壶身上。见 [[Yixing pot seasoning]]，三天后再继续，别急。",
+    "homes": ["Tea/Yixing pot seasoning.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1167",
+    "lang": "mixed",
+    "text": "Rou gui 和 shui xian 我又对比了一次，同一个壶、同样 95 度，rou gui 到第七泡还有 cinnamon 味，水仙早就散了。[[Shui Xian vs Rou Gui]] 的结论不变，下次只买肉桂。",
+    "homes": ["Tea/Shui Xian vs Rou Gui.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1168",
+    "lang": "mixed",
+    "text": "Isle of Skye 的小屋里有壁炉，木头烧得很快，Portree 的超市九点就关，晚饭差点没吃。",
+    "homes": ["Travel/Isle of Skye.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1169",
+    "lang": "mixed",
+    "text": "骑到 King's Cross 手都冻僵了，regular gloves 根本不行，要换 lobster 手套，还有 headband。 #cycling",
+    "homes": ["Cycling/Winter commute kit.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1170",
+    "lang": "mixed",
+    "text": "#films/watchlist Need a film all three of us will actually sit through：爸爸要战争片，妈妈要新剧，没有交集。maybe 让子弹飞 在四川话版本 is the safe pick.",
+    "homes": ["Films/想和爸妈一起看的片子.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1171",
+    "lang": "mixed",
+    "text": "#travel Pack only five days of underwear whatever the trip length, and wash the rest in the sink. 26 岁学到的，一直管用，再也不托运了。",
+    "homes": ["Travel/Packing system.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1172",
+    "lang": "mixed",
+    "text": "[[Severance season 2]] 中间几集真的拖，第 4 集之后我就不猜了，Mariah Carey 的 score 还在，but 剧情在 spinning wheels。",
+    "homes": ["Films/Severance season 2.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1173",
+    "lang": "mixed",
+    "text": "Used the three questions from [[Sente 先手]] today and tenuki'd once, and it turned out to be right! 对方的威胁其实没那么大，I was just scared.",
+    "homes": ["Go/Sente 先手.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1174",
+    "lang": "mixed",
+    "text": "每周三次 [[Tone pair drills]]，1-2 的差别 Sam 总听成一样，都觉得 high。今天用 皮肤 来练，还是不行。",
+    "homes": ["Chinese/Tone pair drills.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1175",
+    "lang": "mixed",
+    "text": "新买的 sheng puerh 用 4.5g/100ml，第一泡太苦，下次降到 85 度，更新到 [[Brewing parameters]] 的 table 里。",
+    "homes": ["Tea/Brewing parameters.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1176",
+    "lang": "mixed",
+    "text": "DreamerV2 用 discrete categorical latents，在 Atari 上到 human level。[[DreamerV3]] 把这条线整理得更干净，我们的 32x32 实验见 [[Categorical latents 32x32]]。",
+    "homes": ["Papers/DreamerV2.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1177",
+    "lang": "mixed",
+    "text": "回家前 to-do：book the airport pickup (舅舅 might have to help), 换人民币，药品够不够，and print Sam's visa papers, 周五再过一遍。",
+    "homes": ["Travel/回家前 to-do.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1178",
+    "lang": "mixed",
+    "text": "晚上煮 pasta，不小心放多了盐，用土豆救了一下。想想 [[Rice cooker ratio]]，我的 measuring 习惯真的很差，改天认真量一量。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T1179",
+    "lang": "mixed",
+    "text": "#travel/china 要带的：Aesop 护手霜、灰围巾、Fenix 手电筒、Earl Grey，别忘了 Hotel Chocolat。Mum will say 你怎么瘦了 anyway.",
+    "homes": ["Travel/回家前 to-do.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1180",
+    "lang": "mixed",
+    "text": "今天组会上 Okafor 问我 why that prior, 我答不上来。回去翻 [[Bayes 公式 and 先验]]：weak prior 对数据 open-minded，but with little data 结果摇摆得很厉害。",
+    "homes": ["Maths/Bayes 公式 and 先验.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1181",
+    "lang": "mixed",
+    "text": "#maths/probability 硬币投了一次 H，uniform prior 之下 posterior 是 Beta(2,1)，如果 prior 强信 fair coin 就几乎不动，信息一样，答案不同。",
+    "homes": ["Maths/Bayes 公式 and 先验.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1182",
+    "lang": "mixed",
+    "text": "#code/tools 120 秒的窗口够存模型，30 秒就存完，但 optimizer state 加起来要 90 秒，有点紧，想想是不是减半。",
+    "homes": ["Code/slurm preemption.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1183",
+    "lang": "mixed",
+    "text": "把 gripper 项目的环境换成 uv，`uv add torch` 加 index-url，40 分钟的 conda solve 变成几秒。[[uv cheatsheet]] 里要加一行 python pin 3.11。",
+    "homes": ["Code/uv cheatsheet.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1184",
+    "lang": "mixed",
+    "text": "#language/chinese/characters 四 和 回 的笔顺：先外框，右边封口，再写里面，我还是会犹豫。",
+    "homes": ["Chinese/Stroke order rules.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1185",
+    "lang": "mixed",
+    "text": "#films The first two episodes of Severance season two were fine but the middle really drags, 我看到一半去煮面了。Might finish it when Sam wants to watch.",
+    "homes": ["Films/Severance season 2.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1186",
+    "lang": "mixed",
+    "text": "五月只练了 18 天，F 和弦稳定到 70%，but 半马周几乎没碰琴。Updating [[练琴记录 五月]] and comparing with [[Practice log April]]，进度比我想的慢。",
+    "homes": ["Music/练琴记录 五月.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1187",
+    "lang": "mixed",
+    "text": "Bought a new set of Elixir strings but the phone died while I was tuning, so forget it, 明天再说。Honestly 今天真的没心情弹，worked until ten.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T1188",
+    "lang": "mixed",
+    "text": "#home/plants 阳台的 rosemary 冬天不用浇，土完全干透才加一点水，其他的看土壤湿度。",
+    "homes": ["Home/Watering schedule.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1189",
+    "lang": "mixed",
+    "text": "Rewatched AlphaGo vs Lee Sedol game 2 昨晚，那个 shoulder hit 真是 alien，没有人类 prior 会走。 #go/games",
+    "homes": ["Go/Move 37.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1190",
+    "lang": "mixed",
+    "text": "Jet lag is back after flying to Chengdu, an 8 hour shift. Daytime walks, no coffee after noon, still can't sleep，强迫自己 3 点吃早饭的方法有效。",
+    "homes": ["Travel/Jet lag.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1191",
+    "lang": "mixed",
+    "text": "White water marks keep appearing on the pot，是 kettle 水太硬吗？Or did I do the Yixing pot seasoning steps the wrong way round, is drying it on the windowsill a bad idea?",
+    "homes": ["Tea/Yixing pot seasoning.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1192",
+    "lang": "mixed",
+    "text": "A matrix only stretches along certain directions and eigenvectors are those directions. Symmetric ones are especially nice, but [[特征值与特征向量]] is too short, I want to add a 2x2 example.",
+    "homes": ["Maths/特征值与特征向量.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1193",
+    "lang": "mixed",
+    "text": "练琴记录 五月 的结论：Dm-F-C 在 100 bpm 勉强过关，but the high E still buzzes on the barre F，可能要调整 wrist angle.",
+    "homes": ["Music/练琴记录 五月.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1194",
+    "lang": "mixed",
+    "text": "Exposure maths 里 sunny 16 我今天用上了：ISO 400，f/16，1/400，OM-1 的测光电池没电，居然拍得挺准。",
+    "homes": ["Photography/Exposure maths.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1195",
+    "lang": "mixed",
+    "text": "菜刀今天又在 1000 grit 上磨了，角度没漂，strop 之后能削纸。[[Knife sharpening]] 要加一行：用 holder，不要用折起来的布。",
+    "homes": ["Cooking/Knife sharpening.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1196",
+    "lang": "mixed",
+    "text": "Ran the canal from Hackney to Camden today, 空气清得让人想哭。想起 [[成都跑步 vs London]] 里写的府南河，那边的霾和 humidity 把人闷死，this is a different sport.",
+    "homes": ["Running/成都跑步 vs London.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1197",
+    "lang": "mixed",
+    "text": "红油做好以后拌了凉粉，花椒面多了一点，麻得舌头发木。下次 oil temp 再低一点，第一遍 150 就够。 #cooking/sichuan",
+    "homes": ["Cooking/Chili oil.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1198",
+    "lang": "mixed",
+    "text": "Pace maths：1:55 半马，5:27/km，等于 8:46 一英里。昨天的 tempo 跑了 5:20，好像太快了，race day 别冲。",
+    "homes": ["Running/Pace maths.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1199",
+    "lang": "mixed",
+    "text": "浴室天花板的黑霉又长了，没有 extractor fan 真的不行。白醋喷了一遍，but 根因是 ventilation，要写进 [[Bathroom mould]]，还要 email 房东。",
+    "homes": ["Home/Bathroom mould.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1200",
+    "lang": "mixed",
+    "text": "Bike lock 这周终于到了，Abus 那把，重得像砖头。Sam 笑我背着一个 brick 骑车，but 至少车还在。",
+    "homes": ["Cycling/Bike lock.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1201",
+    "lang": "mixed",
+    "text": "又把 J 的形状弄反了，m×n，每一行是一个 output 的 gradient。[[Jacobians]] 里的表格我要再抄一遍，backprop 是左乘 λ^T。",
+    "homes": ["Maths/Jacobians.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1202",
+    "lang": "mixed",
+    "text": "打算下个月去看 Hackney Marshes 的 birds，带 X100V 吗？还是 Sam 的双筒？先订闹钟，早上 6 点，别又起不来。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T1203",
+    "lang": "mixed",
+    "text": "Brita 过滤后的水泡铁观音还是有点 grainy，下周试 Waitrose 的 low-TDS 瓶装水，数字要和 [[Water for tea]] 里那张 table 对一下。",
+    "homes": ["Tea/Water for tea.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1204",
+    "lang": "mixed",
+    "text": "#running/training 配速换算：每公里 5:27 约等于 8:46/mile，手表上要设 5:25 到 5:30 的区间提醒。",
+    "homes": ["Running/Pace maths.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1205",
+    "lang": "mixed",
+    "text": "#running 12 公里 canal 往返，天黑前跑完，冷但是 clear，比成都早上六点的 humidity 舒服得多，Sam 说 London runners are mad.",
+    "homes": ["Running/成都跑步 vs London.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1206",
+    "lang": "mixed",
+    "text": "周日 call 的时候爸爸说想学用 WeChat 视频，我说我教你，他说不用，让 Sam 教，Sam 笑得停不下来。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T1207",
+    "lang": "mixed",
+    "text": "#tea/puer 那块 357g 的饼放进 bamboo leaf 里了，湿度计今天 68%，不错，冬天暖气一开就要继续盯，不能放冰箱。",
+    "homes": ["Tea/Sheng puer storage.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1208",
+    "lang": "mixed",
+    "text": "Should I switch to a different smelling cup after 第七泡? The aroma has faded to just water, but 杯底还有一点 sweetness, can't bring myself to pour it away.",
+    "homes": ["Tea/第七泡.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1209",
+    "lang": "mixed",
+    "text": "Rou gui at the seventh and eighth infusion: aroma nearly gone, only a watery feel left, 倒是很安静，像收尾。 #tea/oolong",
+    "homes": ["Tea/第七泡.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1210",
+    "lang": "mixed",
+    "text": "#maths/probability joint Gaussian 的协方差矩阵必须是半正定，不然条件分布没有意义，今天数值上遇到负特征值。",
+    "homes": ["Maths/Gaussian conditioning.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1211",
+    "lang": "mixed",
+    "text": "盖碗烫手这个问题我放弃了，白茶改用小壶试试。gaiwan vs pot 其实取决于茶类，not either/or，我之前想得太简单。",
+    "homes": ["Tea/Gaiwan vs pot.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1212",
+    "lang": "mixed",
+    "text": "#photography/film 在浴室里冲 push 过的 HP5，温度没控制好，negatives 偏软，得买 Paterson tank 才行。",
+    "homes": ["Photography/HP5 pushed to 1600.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1213",
+    "lang": "mixed",
+    "text": "[[Slow is fast]] 对跑步也成立：easy run 慢下来，tempo 才跑得动。吉他、跑步、ablation 都是一个道理。",
+    "homes": ["Music/Slow is fast.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1214",
+    "lang": "mixed",
+    "text": "Zine sequencing 今天定了：24 页，大景和小细节交错，雾中的 Marshes 之后放一页空白，对面放小 portrait。",
+    "homes": ["Photography/Zine sequencing.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1215",
+    "lang": "mixed",
+    "text": "Maths 作业还没写，今天只做了 Q1，后面的 Hessian 看不懂，周末再说吧，先去 [[Eigendecomposition reminders]]？不，还是先睡觉。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T1216",
+    "lang": "mixed",
+    "text": "Gripper test failed again at the same spot, 下午 doomscrolling，晚上跑了 10k 才平静下来。This is the pattern in [[Bad run 心情不好]]：不跑就一直在 loop 里。",
+    "homes": ["Running/Bad run 心情不好.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1217",
+    "lang": "mixed",
+    "text": "Bad run 心情不好 again: legs heavy, 第一个 5km 看了五次表，最后关掉 Strava 就好多了，still finished, and the last kilometre felt easy.",
+    "homes": ["Running/Bad run 心情不好.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1218",
+    "lang": "mixed",
+    "text": "Dreamed I was in an exam and couldn't answer a single question, then woke up and realised it's just deadline anxiety. 喝了杯水，went back to sleep.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T1219",
+    "lang": "mixed",
+    "text": "#films 重看了一次，Heptapod writing 的那一段，circular 的 logogram 让我想起汉字的偏旁，不一样，但很迷人。",
+    "homes": ["Films/Arrival.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1220",
+    "lang": "mixed",
+    "text": "手算了一遍，21.0975 km 用 1:55 是 5:27/km，[[Pace maths]] 里的 mile 换算没错，5:25-5:30 都能接受。",
+    "homes": ["Running/Pace maths.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1221",
+    "lang": "mixed",
+    "text": "The so-called 大红袍 I bought is fake again, the shop owner in Hackney kept talking about mother trees. No 岩韵 at all and way too much roast, next time Sam's old shop.",
+    "homes": ["Tea/大红袍.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1222",
+    "lang": "mixed",
+    "text": "The note on [[ND filter]] says the built-in one is enough, and today at the seaside at noon f/2 on the waves I confirmed it. 确实不用买外置，but remember to switch it back.",
+    "homes": ["Photography/ND filter.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1223",
+    "lang": "mixed",
+    "text": "loss 变 NaN 的第一件事：先 reproduce 两次，只出现一次就是 seed，见 [[loss is NaN]]。今天发现是 kl_loss 先炸，不是 recon。",
+    "homes": ["Code/loss is NaN.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1224",
+    "lang": "mixed",
+    "text": "#reading/fiction Ted Chiang 的短篇一直排前面：Story of Your Life，Exhalation，The Great Silence，我今天又读了一遍。",
+    "homes": ["Books/Exhalation.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1225",
+    "lang": "mixed",
+    "text": "一个 yí ge 还是 yì ge？Sam 又问了。见 [[Tone sandhi 不 and 一]]，一 + 第四声变 yí，其他变 yì，我今天用 game 教的。",
+    "homes": ["Chinese/Tone sandhi 不 and 一.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1226",
+    "lang": "mixed",
+    "text": "对方 3-3 invasion 我还是不会应，想在 enclosure joseki cheat sheet 里补一条 standard answer，别再 play by feel 了。",
+    "homes": ["Go/Enclosure joseki cheat sheet.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1227",
+    "lang": "mixed",
+    "text": "Left hand index and middle finger hurt again, Ruth says short sessions many times beat one long one, so 今天分三次，每次 10 min，还行。[[指尖疼]]",
+    "homes": ["Music/指尖疼.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1228",
+    "lang": "mixed",
+    "text": "Used long aubergines for [[鱼香茄子]] this time and they soften faster than round ones. I doubled the doubanjiang and Sam said it's heavier than the pork version.",
+    "homes": ["Cooking/鱼香茄子.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1229",
+    "lang": "mixed",
+    "text": "#home/cleaning Wiped off the mould spots and opened the window for two hours, hard in winter but 不开窗只会更糟。Next time use the squeegee after a shower.",
+    "homes": ["Home/Bathroom mould.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1230",
+    "lang": "mixed",
+    "text": "#go/joseki enclosure 之后，对方一间高挂我要不要 tenuki？先写下来，别 overcomplicate，只记我真的信的那几个。",
+    "homes": ["Go/Enclosure joseki cheat sheet.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1231",
+    "lang": "mixed",
+    "text": "Marta 说下周一 budget meeting 改到下午三点了，要准备 [[Gripper build budget]] 的数字吗？不，那个是 Okafor 负责的，我先别管。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T1232",
+    "lang": "mixed",
+    "text": "DreamerV2 的 reconstructions 比 Gaussian 的清晰，但训练更 messy。今天我们的 world model 也试了 categorical，loss 抖得厉害。",
+    "homes": ["Papers/DreamerV2.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1233",
+    "lang": "mixed",
+    "text": "HP5 pushed to 1600 这次用 Rodinal 1:25 显了 9 分钟，grain 很凶，但 blacks 还有层次。以后还是 rate 800 吧。",
+    "homes": ["Photography/HP5 pushed to 1600.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1234",
+    "lang": "mixed",
+    "text": "#photography/gear X100V 的内置 ND 在日光 f2 时够用，不用再买 screw-on 的了，省 £30。",
+    "homes": ["Photography/ND filter.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1235",
+    "lang": "mixed",
+    "text": "重新推了一遍：log p(x) ≥ E_q[log p(x|z)] - KL(q||p)，第二步用的是 Jensen。[[ELBO]] 里我漏了 q 的上下文。",
+    "homes": ["Maths/ELBO.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1236",
+    "lang": "mixed",
+    "text": "forward KL 是 mode-covering，reverse KL 是 mode-seeking，[[Why KL is asymmetric]] 我今天才真正想明白，q 在 p=0 的地方可以不管。",
+    "homes": ["Maths/Why KL is asymmetric.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1237",
+    "lang": "mixed",
+    "text": "又重读了 [[Exhalation]]，The Lifecycle of Software Objects 还是让我最难受，funding 一断 digital organisms 怎么办？像极了我们的 world model。",
+    "homes": ["Books/Exhalation.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1238",
+    "lang": "mixed",
+    "text": "#music/guitar/songs Knockin on Heaven's Door 的 Em-G-D-A 今天 strumming 干净了，可以勾掉了。",
+    "homes": ["Music/Songs to learn.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1239",
+    "lang": "mixed",
+    "text": "用 5th fret harmonic 校音比 tuner 快，但 B 弦永远是 nightmare，要不是 tuner 电池没电也不会想起这个。 #music/guitar",
+    "homes": ["Music/Tuning.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1240",
+    "lang": "mixed",
+    "text": "半马目标 1:55，前半 5:30 后半 5:18 的 [[Negative splits]]，我根本没有 5:30 的 feel，必须在长跑里练。",
+    "homes": ["Running/Negative splits.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1241",
+    "lang": "mixed",
+    "text": "Sam asked why tea goes in a jar and not the fridge, I said humidity, and he asked why cheese goes in the fridge then. 我无言以对，really.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T1242",
+    "lang": "mixed",
+    "text": "#maths/linear-algebra 对称矩阵的 spectral theorem：Q 正交，Λ 对角，唯一到符号和顺序，PCA 的主轴。",
+    "homes": ["Maths/Eigendecomposition reminders.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "T1243",
+    "lang": "mixed",
+    "text": "想到 [[Hackney Half]] 的 route 要经过 Victoria Park，不知道今年起跑点会不会变，先别想，报名都还没开。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T1244",
+    "lang": "mixed",
+    "text": "Jacobians 对 7-DOF 的 arm 是 6×7，我昨天在 debug 里还想成 7×6。画一下 twist 和 joint velocity 就清楚了。",
+    "homes": ["Maths/Jacobians.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1245",
+    "lang": "mixed",
+    "text": "[[Diffusion Policy]] 的 receding horizon 取 8 步，只执行第一步，我们 gripper 的控制频率不够，可能要改成执行前 2 步。",
+    "homes": ["Papers/Diffusion Policy.md"],
+    "kind": "link"
+  },
+  {
+    "id": "T1246",
+    "lang": "mixed",
+    "text": "Read a line today：做事不要太着急，要有 patience. Couldn't remember which book it came from and even checked [[Quotes collected]], nothing, so never mind.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T1247",
+    "lang": "mixed",
+    "text": "#tea-oolong Who invented this tag, I misspelled it again. 先随便写着，I'll tidy the tags up later, right now I just want dinner.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T1248",
+    "lang": "mixed",
+    "text": "Tone pair drills 今天做了 3-3 和 2-3，Sam 的 你好 还是 ní hǎo，变调没出来，我们再用 手指 和 美妙 对比一下。",
+    "homes": ["Chinese/Tone pair drills.md"],
+    "kind": "name"
+  },
+  {
+    "id": "T1249",
+    "lang": "mixed",
+    "text": "看了 [[Go]]，不对，我是想看 Go 之外的东西，比如 Rust 的 borrow checker。真的有点晕，今天就到这。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "T1250",
+    "lang": "mixed",
+    "text": "Monstera 每十天，rosemary 几乎不浇，balcony pots 每周一和周四。更新 [[Watering schedule]]，Sam 出差时让他按这个来。",
+    "homes": ["Home/Watering schedule.md"],
+    "kind": "link"
+  }
+]

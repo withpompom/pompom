@@ -1,0 +1,4 @@
+station,temperature_c,humidity_percent
+north-shed,18.4,62.1
+greenhouse,24.8,71.3
+river-bank,16.9,78.4

@@ -1,0 +1,4 @@
+ Device              Capacity   Available   Format
+ Field Recorder      64 GB      41.2 GB     exFAT
+ Camera Card         128 GB     18.8 GB     exFAT
+ Archive Drive       2 TB       1.1 TB      APFS

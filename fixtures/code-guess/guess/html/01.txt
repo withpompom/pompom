@@ -1,0 +1,5 @@
+<section aria-labelledby="recent-title">
+  <h2 id="recent-title">Recent field notes</h2>
+  <p>Observations from the eastern bank.</p>
+  <a href="/walks/april">Read the April survey</a>
+</section>

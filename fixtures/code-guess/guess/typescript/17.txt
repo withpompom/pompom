@@ -1,0 +1,29 @@
+interface Lease {
+  readonly id: string;
+  expiresAt: number;
+}
+
+export class LeaseTable {
+  private readonly leases = new Map<string, Lease>();
+
+  reserve(id: string, durationMs: number, now: number): Lease {
+    const existing = this.leases.get(id);
+    if (existing && existing.expiresAt > now) {
+      throw new Error(`Lease ${id} is still active`);
+    }
+    const lease: Lease = { id, expiresAt: now + durationMs };
+    this.leases.set(id, lease);
+    return lease;
+  }
+
+  expire(now: number): string[] {
+    const removed: string[] = [];
+    for (const [id, lease] of this.leases) {
+      if (lease.expiresAt <= now) {
+        this.leases.delete(id);
+        removed.push(id);
+      }
+    }
+    return removed;
+  }
+}

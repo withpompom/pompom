@@ -1,0 +1,4 @@
+// 空标题使用默认名称
+fun displayTitle(raw: String?): String {
+    return raw?.trim()?.takeIf { it.isNotEmpty() } ?: "未命名的记录"
+}

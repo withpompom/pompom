@@ -1,0 +1,7 @@
+use File::Find;
+my @reports;
+find(sub {
+    return unless -f $_ && /\.csv\z/;
+    push @reports, $File::Find::name;
+}, 'reports');
+printf "%s\n", $_ for sort @reports;

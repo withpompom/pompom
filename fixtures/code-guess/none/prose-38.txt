@@ -1,0 +1,3 @@
+The export should preserve the order in which the observations were made.
+日期相同的记录也不能随意交换，因为有些描述依赖前一条的上下文。
+Use the original sequence as the tie-breaker and keep missing dates visible.

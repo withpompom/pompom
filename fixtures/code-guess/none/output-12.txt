@@ -1,0 +1,3 @@
+Filesystem      Size   Used  Avail Capacity  Mounted on
+/dev/disk4s1    460Gi  281Gi  152Gi    65%    /System/Volumes/Data
+/dev/disk7s1    932Gi  418Gi  514Gi    45%    /Volumes/FieldArchive

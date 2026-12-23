@@ -1,0 +1,5 @@
+fun explainFailure(error: Throwable): String = when (error) {
+    is FileNotFoundException -> "找不到指定文件"
+    is AccessDeniedException -> "没有读取权限"
+    else -> "暂时无法打开，请稍后重试"
+}

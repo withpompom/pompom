@@ -1,0 +1,7 @@
+local worker = coroutine.create(function()
+    for index, job in ipairs(queue) do
+        process(job)
+        coroutine.yield(index)
+    end
+end)
+coroutine.resume(worker)

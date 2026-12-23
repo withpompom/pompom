@@ -1,0 +1,9 @@
+use strict;
+use warnings;
+my %counts;
+while (my $line = <STDIN>) {
+    chomp $line;
+    my ($station, $value) = split /\t/, $line;
+    $counts{$station}++ if defined $value && length $value;
+}
+print "$_\t$counts{$_}\n" for sort keys %counts;

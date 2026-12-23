@@ -1,0 +1,4 @@
+with open('calibration.csv', newline='', encoding='utf-8') as handle:
+    reader = csv.DictReader(handle)
+    offsets = {row['probe']: float(row['offset']) for row in reader}
+print(sorted(offsets.items(), key=lambda pair: pair[1]))

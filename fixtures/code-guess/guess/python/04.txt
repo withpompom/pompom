@@ -1,0 +1,8 @@
+async def collect_frames(camera, limit=120):
+    frames = []
+    async for frame in camera:
+        if frame.exposure > 0:
+            frames.append(frame)
+        if len(frames) >= limit:
+            break
+    return frames

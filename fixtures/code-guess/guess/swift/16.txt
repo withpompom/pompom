@@ -1,0 +1,6 @@
+let task = Task { [weak self] in
+    for await event in notificationStream {
+        guard !Task.isCancelled else { break }
+        await self?.handle(event)
+    }
+}

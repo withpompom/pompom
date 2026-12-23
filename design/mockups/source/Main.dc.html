@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pompom: Today</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#16181D}a:hover{color:#2F4FD0}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F2F3F5; color: #16181D; font-family: 'IBM Plex Sans', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif; font-size: 15px; line-height: 1.5">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 10px 24px; background: #FFFFFF; border-bottom: 1px solid #D9DCE3">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 8px; font: 600 24px 'Newsreader', Georgia, serif; color: #16181D; text-decoration: none; letter-spacing: -0.01em"><img src="/_blob/d0c74d94d0e81c566af5b4e49e5067f5" alt="" style="display: block; width: 32px; height: 36px"><span>Pompom</span></a>
+<nav aria-label="Screens" style="display: flex; gap: 4px">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; background: #ECEEF2; color: #16181D; font-weight: 600; text-decoration: none">Today</a>
+<a href="Graph.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; color: #4A5060; font-weight: 500; text-decoration: none">Graph</a>
+</nav>
+<a href="Ask.dc.html" style="flex: 1 1 280px; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 14px; border: 1px solid #8A90A0; border-radius: 10px; background: #FFFFFF; color: #4A5060; text-decoration: none">
+<span>Ask, search, or tell Pompom what to do</span>
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; color: #4A5060">Cmd K</span>
+</a>
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; color: #4A5060">3 model calls today</span>
+</header>
+
+<main style="max-width: 1240px; margin: 0 auto; padding: 32px 24px 64px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+
+<section style="display: flex; flex-direction: column; gap: 14px; padding: 28px 32px; background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px">
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: #4A5060">Daily note</span>
+<h1 style="margin: 0; font: 500 38px/1.15 'Newsreader', Georgia, serif; letter-spacing: -0.01em">Monday, 5 October</h1>
+<p style="margin: 0; max-width: 62ch; font: 400 19px/1.6 'Newsreader', Georgia, serif">Reread the draft on <a href="Note.dc.html">world models</a> before lunch. The sim-to-real section still leans on one paper, so find a second source.</p>
+<p style="margin: 0; max-width: 62ch; font: 400 19px/1.6 'Newsreader', Georgia, serif">Idea: compare <span style="color: {{accent}}; border-bottom: 2px dashed {{accent}}">tactile</span> and vision-only policies in one table.</p>
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; color: {{accent}}">Typed at 10:05. Pompom suggests linking it to Tactile sensing.</span>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding-top: 6px">
+<label for="thought" style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: #4A5060">Jot a thought</label>
+<input id="thought" type="text" placeholder="Type it and press Enter. It stays in this note, and Pompom links it." style="flex: 1 1 320px; min-height: 44px; padding: 0 14px; border: 1px solid #8A90A0; border-radius: 10px; background: #FFFFFF; color: #16181D; font: 400 15px 'IBM Plex Sans', system-ui, sans-serif">
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px">
+<h2 style="margin: 0; font: 600 18px 'IBM Plex Sans', system-ui, sans-serif">Holding tray</h2>
+<span style="color: #4A5060">2 screenshots. Nothing is read or stored until you keep it.</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 14px; background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 12px">
+<div style="display: flex; align-items: center; justify-content: center; height: 104px; border-radius: 8px; background: #E3E6EC; font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; color: #4A5060">Screenshot, 10:41</div>
+<div style="display: flex; gap: 8px">
+<button type="button" style="flex: 1; min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #16181D; background: #16181D; color: #FFFFFF; font: 500 14px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer">Keep</button>
+<button type="button" style="flex: 1; min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #8A90A0; background: #FFFFFF; color: #16181D; font: 500 14px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer">Discard</button>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 14px; background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 12px">
+<div style="display: flex; align-items: center; justify-content: center; height: 104px; border-radius: 8px; background: #E3E6EC; font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; color: #4A5060">Screenshot, 11:02</div>
+<div style="display: flex; gap: 8px">
+<button type="button" style="flex: 1; min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #16181D; background: #16181D; color: #FFFFFF; font: 500 14px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer">Keep</button>
+<button type="button" style="flex: 1; min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #8A90A0; background: #FFFFFF; color: #16181D; font: 500 14px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer">Discard</button>
+</div>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; padding: 24px 32px 12px; background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding-bottom: 16px">
+<h2 style="margin: 0; font: 600 18px 'IBM Plex Sans', system-ui, sans-serif">Inbox</h2>
+<span style="color: #4A5060">2 new captures, already titled, tagged and summarised.</span>
+</div>
+
+<article style="display: flex; flex-direction: column; gap: 10px; padding: 20px 0; border-top: 1px solid #D9DCE3">
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: #4A5060">Article, clipped 09:14</span>
+<a href="Note.dc.html" style="font: 600 21px/1.3 'Newsreader', Georgia, serif; color: #16181D">Why robots still struggle outside the lab</a>
+<p style="margin: 0; max-width: 68ch; color: {{accent}}">Argues that most failures come from contact, not perception, and that simulators underrate friction.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; padding: 3px 8px; border-radius: 6px; background: #ECEEF2; color: #3A4050">#robotics</span>
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; padding: 3px 8px; border-radius: 6px; background: #ECEEF2; color: #3A4050">#sim-to-real</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 10px 12px; border: 1px dashed {{accent}}; border-radius: 10px">
+<span style="flex: 1 1 240px">File to <strong>Robotics / Sim-to-real</strong>, where 6 similar notes live</span>
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #16181D; background: #16181D; color: #FFFFFF; font: 500 14px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer">Accept</button>
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #8A90A0; background: #FFFFFF; color: #16181D; font: 500 14px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer">Change</button>
+</div>
+</article>
+
+<article style="display: flex; flex-direction: column; gap: 10px; padding: 20px 0; border-top: 1px solid #D9DCE3">
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: #4A5060">PDF, dropped 09:40</span>
+<a href="Note.dc.html" lang="zh" style="font: 600 21px/1.3 'Newsreader', 'PingFang SC', 'Noto Serif SC', Georgia, serif; color: #16181D">世界模型论文笔记</a>
+<p lang="zh" style="margin: 0; max-width: 68ch; color: {{accent}}">三篇论文都把世界模型当作可用于规划的模拟器，分歧在于模型需要多精确。</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; padding: 3px 8px; border-radius: 6px; background: #ECEEF2; color: #3A4050">#world-models</span>
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; padding: 3px 8px; border-radius: 6px; background: #ECEEF2; color: #3A4050">#papers</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 10px 12px; border: 1px dashed {{accent}}; border-radius: 10px">
+<span style="flex: 1 1 240px">File to <strong>Robotics / World models</strong> and link to <a href="Note.dc.html">World models</a></span>
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #16181D; background: #16181D; color: #FFFFFF; font: 500 14px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer">Accept</button>
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #8A90A0; background: #FFFFFF; color: #16181D; font: 500 14px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer">Change</button>
+</div>
+</article>
+
+</section>
+
+</div>
+
+<aside style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font: 600 18px 'IBM Plex Sans', system-ui, sans-serif">Review queue</h2>
+<span style="color: #4A5060">4 proposals. Changes to your own words wait here until you decide.</span>
+</div>
+
+<article style="display: flex; flex-direction: column; gap: 10px; padding: 16px; background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 12px">
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: #4A5060">Link, in Sim-to-real transfer</span>
+<p style="margin: 0; font: 400 17px/1.55 'Newsreader', Georgia, serif">…trained with domain randomisation, the same trick used for <span style="color: {{accent}}; font-weight: 600">[[</span>world models<span style="color: {{accent}}; font-weight: 600">]]</span> in simulation.</p>
+<div style="display: flex; gap: 8px">
+<button type="button" style="flex: 1; min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #16181D; background: #16181D; color: #FFFFFF; font: 500 14px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer">Accept</button>
+<button type="button" style="flex: 1; min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #8A90A0; background: #FFFFFF; color: #16181D; font: 500 14px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer">Reject</button>
+</div>
+</article>
+
+<article style="display: flex; flex-direction: column; gap: 10px; padding: 16px; background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 12px">
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: #4A5060">Related, on Diffusion policy</span>
+<p style="margin: 0">Add <span style="color: {{accent}}; font-weight: 600">[[Tactile sensing]]</span> to this note's related list. Both describe contact-rich manipulation.</p>
+<div style="display: flex; gap: 8px">
+<button type="button" style="flex: 1; min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #16181D; background: #16181D; color: #FFFFFF; font: 500 14px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer">Accept</button>
+<button type="button" style="flex: 1; min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #8A90A0; background: #FFFFFF; color: #16181D; font: 500 14px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer">Reject</button>
+</div>
+</article>
+
+<article style="display: flex; flex-direction: column; gap: 10px; padding: 16px; background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 12px">
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: #4A5060">Merge, 2 notes</span>
+<p style="margin: 0"><strong>World model</strong> and <strong>World models</strong> cover the same ground. Merge them and keep both titles as aliases.</p>
+<div style="display: flex; gap: 8px">
+<button type="button" style="flex: 1; min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #16181D; background: #16181D; color: #FFFFFF; font: 500 14px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer">See the diff</button>
+<button type="button" style="flex: 1; min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #8A90A0; background: #FFFFFF; color: #16181D; font: 500 14px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer">Reject</button>
+</div>
+</article>
+
+<article style="display: flex; flex-direction: column; gap: 10px; padding: 16px; background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 12px">
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: #4A5060">Tags, 7 notes</span>
+<p style="margin: 0">Fold <strong>#sim2real</strong> into <strong>#sim-to-real</strong> so one topic has one tag.</p>
+<div style="display: flex; gap: 8px">
+<button type="button" style="flex: 1; min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #16181D; background: #16181D; color: #FFFFFF; font: 500 14px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer">Accept</button>
+<button type="button" style="flex: 1; min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #8A90A0; background: #FFFFFF; color: #16181D; font: 500 14px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer">Reject</button>
+</div>
+</article>
+
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border: 1px dashed {{accent}}; border-radius: 12px">
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid {{accent}}; background: #FFFFFF; color: {{accent}}; font: 600 14px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer">Accept both link proposals</button>
+<label for="auto-links" style="display: flex; align-items: center; gap: 10px; min-height: 44px; color: #16181D">
+<input id="auto-links" type="checkbox" style="width: 20px; height: 20px; margin: 0">
+<span>From now on, link exact title matches without asking</span>
+</label>
+</div>
+</aside>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2F4FD0","options":["#2F4FD0","#0F6E6E","#7A3FC4","#B4460F"]},"$preview":{"width":1360,"height":1500}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#2F4FD0' };
+}
+}
+</script>
+</body>
+</html>

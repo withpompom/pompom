@@ -1,0 +1,6 @@
+-- 合并同一账户的金额
+local totals = {}
+for _, payment in ipairs(payments) do
+    totals[payment.account] = (totals[payment.account] or 0) + payment.cents
+end
+return totals

@@ -1,0 +1,3 @@
+curl --fail --silent 'https://metrics.example.invalid/daily.csv' |
+  awk -F, 'NR > 1 { total += $3 } END { print total }' |
+  tee daily-total.txt

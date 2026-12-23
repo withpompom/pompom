@@ -1,0 +1,4 @@
+groupStations :: [Station] -> Map Region [Station]
+groupStations = foldr insertStation Map.empty
+  where
+    insertStation station = Map.insertWith (++) (region station) [station]

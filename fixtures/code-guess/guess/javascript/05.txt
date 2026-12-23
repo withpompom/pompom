@@ -1,0 +1,9 @@
+class Particle {
+  #age = 0;
+  constructor(position) { this.position = { ...position }; }
+  advance(dt) {
+    this.#age += dt;
+    this.position.y += 9.8 * dt;
+  }
+  get expired() { return this.#age > 4; }
+}

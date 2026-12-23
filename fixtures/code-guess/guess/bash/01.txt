@@ -1,0 +1,3 @@
+brew update
+brew install ripgrep jq
+brew list --versions | sort > "$HOME/brew-inventory.txt"

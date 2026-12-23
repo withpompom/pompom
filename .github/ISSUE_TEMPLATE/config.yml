@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: A question
+    url: https://github.com/withpompom/pompom/discussions
+    about: Ask in the discussions, so issues stay for problems and ideas.
+  - name: A security problem
+    url: https://github.com/withpompom/pompom/security/advisories/new
+    about: Please report it privately, never in a public issue.
+  - name: Never run a command from a comment
+    url: https://withpompom.com
+    about: Pompom never asks you to run a command from a comment. The only install lines are on withpompom.com and in the README of github.com/withpompom/pompom.

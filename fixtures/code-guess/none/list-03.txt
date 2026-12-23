@@ -1,0 +1,3 @@
+[ ] Ask whether the room has a working projector
+[x] Reserve two folding tables for the map exercise
+[ ] Print the large-print handouts on cream paper

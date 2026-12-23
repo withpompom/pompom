@@ -1,0 +1,48 @@
+diff --git a/dist/index.cjs b/dist/index.cjs
+index 68d14f396f563ca15f51a55eec3c943b64ca14c0..5477e4679fda272f5b8ddf3154fbc6c8793d339b 100644
+--- a/dist/index.cjs
++++ b/dist/index.cjs
+@@ -535,8 +535,17 @@ class LanguageState {
+         // state updates with parse work beyond the viewport.
+         let upto = this.context.treeLen == tr.startState.doc.length ? undefined
+             : Math.max(tr.changes.mapPos(this.context.treeLen), newCx.viewport.to);
+-        if (!newCx.work(20 /* Work.Apply */, upto))
+-            newCx.takeTree();
++        // Patched for Pompom: past the viewport, parse only for a moment inside the transaction. A
++        // change near the top of a long note (a code fence typed) may change how all the rest reads,
++        // and parsing all of it took up to 20ms a key; after 2ms the parse stops at the end of the
++        // viewport, and the parse worker finishes the rest in idle time.
++        if (!newCx.work(2, upto)) {
++            let vpTo = newCx.viewport.to;
++            if (upto == null || upto > vpTo)
++                upto = vpTo;
++            if (!newCx.work(18, upto))
++                newCx.takeTree();
++        }
+         return new LanguageState(newCx);
+     }
+     static init(state) {
+diff --git a/dist/index.js b/dist/index.js
+index 1873fde2b33afaf2e35c88a0098cc46ad167a949..ae7da7c928aafb08fdb159c39af8881715d9d2aa 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -533,8 +533,17 @@ class LanguageState {
+         // state updates with parse work beyond the viewport.
+         let upto = this.context.treeLen == tr.startState.doc.length ? undefined
+             : Math.max(tr.changes.mapPos(this.context.treeLen), newCx.viewport.to);
+-        if (!newCx.work(20 /* Work.Apply */, upto))
+-            newCx.takeTree();
++        // Patched for Pompom: past the viewport, parse only for a moment inside the transaction. A
++        // change near the top of a long note (a code fence typed) may change how all the rest reads,
++        // and parsing all of it took up to 20ms a key; after 2ms the parse stops at the end of the
++        // viewport, and the parse worker finishes the rest in idle time.
++        if (!newCx.work(2, upto)) {
++            let vpTo = newCx.viewport.to;
++            if (upto == null || upto > vpTo)
++                upto = vpTo;
++            if (!newCx.work(18, upto))
++                newCx.takeTree();
++        }
+         return new LanguageState(newCx);
+     }
+     static init(state) {

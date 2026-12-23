@@ -1,0 +1,5 @@
+acceptedMean :: [Reading] -> Maybe Double
+acceptedMean readings =
+  case map voltage (filter valid readings) of
+    [] -> Nothing
+    values -> Just (sum values / fromIntegral (length values))

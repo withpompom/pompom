@@ -1,0 +1,1752 @@
+[
+ {
+  "id": "I001",
+  "lang": "en",
+  "kind": "none",
+  "text": "Signed up for a night class on drawing faces, mostly to be among people who are bad at something together. The teacher told us to look at the shape of the space around the nose instead of the nose itself. My portrait looked like a potato wearing a hat, but I enjoyed it more than expected.",
+  "intended": null
+ },
+ {
+  "id": "I002",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Picked up a pair of trousers from the tailor today, 裤脚改短了两厘米，刚刚好。The old man refused to take more than five pounds and gave me a lecture about never buying clothes in a hurry. 我点头点得像个听话的学生，心里却想着下次还是会冲动。",
+  "intended": null
+ },
+ {
+  "id": "I003",
+  "lang": "zh",
+  "kind": "home",
+  "text": "不给任何奖励信号，只让网络看大量推东西的视频，学会猜下一帧画面，然后在脑子里试几种推法，挑画面最接近目标的那种去执行。猜得一旦模糊，计划就会出错，所以论文里只敢往后看很短的几步。",
+  "intended": "Papers/Visual Foresight.md"
+ },
+ {
+  "id": "I004",
+  "lang": "en",
+  "kind": "none",
+  "text": "Queued twenty minutes at the post office to collect a parcel that turned out to be a gift from my aunt: a set of six chopstick rests shaped like tiny pandas. The man behind the counter asked if they were fragile and I said only emotionally. Put them on the shelf next to the kettle where they will probably stay forever.",
+  "intended": null
+ },
+ {
+  "id": "I005",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "每次投稿前都要重新排一遍参考文献的格式，so tedious and so easy to get wrong. 听说有个小工具可以让引用自动随期刊模板变，I want to try it on this submission first, 看看到底能省多少时间。如果真的省了半天，那以后每篇都用，也算是为未来的自己做了件好事。",
+  "intended": null
+ },
+ {
+  "id": "I006",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Our flat's boiler made a loud knocking sound at midnight, 像是有人在管道里敲门。I put a towel over my head and decided to deal with it in the morning. 早上它已经安静了，仿佛什么也没发生过，which is the most infuriating kind of problem.",
+  "intended": null
+ },
+ {
+  "id": "I007",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Good players keep the whole board in mind, 不会为了眼前一块地方的小便宜丢了全局。放弃一块换另一块，这个取舍和机械臂安排动作的先后很像。局部最优和全局最优总是打架，棋手靠直觉解决，我们靠搜索。",
+  "intended": "Ideas/围棋与规划.md"
+ },
+ {
+  "id": "I008",
+  "lang": "zh",
+  "kind": "home",
+  "text": "把连续的表示强行换成一本字典里最接近的条目，机器就能像读文字那样处理图像了。麻烦在于挑最近条目这一步没法求导，所以反向传播的时候假装它不存在，把梯度原样递回去。听起来像作弊，却真的有效。我还没搞懂字典里有些条目为什么从来没被用到过。",
+  "intended": "Papers/VQ-VAE.md"
+ },
+ {
+  "id": "I009",
+  "lang": "en",
+  "kind": "none",
+  "text": "The bulb in the hallway finally died after flickering for a week, and replacing it took a stepladder, two attempts at the right fitting and a long conversation with my own bad balance. It is now so bright that the hallway looks like an interrogation room. Might swap it for a warmer one at the weekend.",
+  "intended": null
+ },
+ {
+  "id": "I010",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "想做一次小型的「用户测试」：请几位不懂机器人的朋友来，递给他们那只软手，让他们随便捏。I will only watch and write down what they do first. 我猜他们会先捏手指尖，而不是握手掌，这样的话我们该加强的是指尖的耐用度。",
+  "intended": null
+ },
+ {
+  "id": "I011",
+  "lang": "zh",
+  "kind": "none",
+  "text": "烤箱预热的时候，我发现里面还留着上次烤饼干的一张油纸，已经变得又脆又黄。取出来的时候它碎成了好几片，满地都是。收拾了半天，才想起自己明明答应过自己，每次用完都要检查一下。",
+  "intended": null
+ },
+ {
+  "id": "I012",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Explained my day to an aunt on the phone, 发现很多英文词在中文里根本没有现成的说法，要么太书面，要么听着像机翻。I now keep a scrap list: 左边是行话，右边是我对不懂行的人真正会说的那句话。Wei 看过以后说比教科书上的译法好懂。",
+  "intended": "Ideas/翻译 robot terms.md"
+ },
+ {
+  "id": "I013",
+  "lang": "zh",
+  "kind": "none",
+  "text": "参加了一次社区的旧物交换，我拿一只用不上的电饭煲换了一盏台灯，台灯的灯罩有一块被烟熏黄了，但亮度正好。回家插上电，书桌一下子变得很温柔。这样的交换比买新的更让人觉得东西是有来历的。",
+  "intended": null
+ },
+ {
+  "id": "I014",
+  "lang": "en",
+  "kind": "near",
+  "text": "Lost most of a day because a colleague's code needed a different version of a library than mine, and neither of us remembered which. Decided to wrap the whole experiment setup in a sealed container with all its dependencies fixed, so that whoever runs it in a year gets the same behaviour. It adds friction at the start but removes a whole class of excuses.",
+  "intended": null
+ },
+ {
+  "id": "I015",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "英伟达放出了一批在海量视频上训练的基础模型，说是给物理世界用的。I skimmed the technical report: 架构挺干净，但真要在我们自己的手指数据上微调，算力就是个大问题。Their claims about long-horizon prediction are tempting, 只是我没有看到在真实接触上的检验，所以先不抱太大期待。",
+  "intended": "Papers/Cosmos.md"
+ },
+ {
+  "id": "I016",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Went to a car boot sale and bought a brass bell for one pound, 铃声清脆得像小时候学校门口那一只。The seller told me it came from a railway station, though he could not remember which. 我把它挂在门把手上，现在每次开门都像在欢迎自己回家。",
+  "intended": null
+ },
+ {
+  "id": "I017",
+  "lang": "en",
+  "kind": "none",
+  "text": "Spilled a glass of red wine on the sofa cushion while laughing at a joke, then spent the next hour on my knees dabbing it with salt and soda water, while my friend supervised with a cup of tea. It is now only a very pale pink and I have decided to call it design.",
+  "intended": null
+ },
+ {
+  "id": "I018",
+  "lang": "zh",
+  "kind": "home",
+  "text": "十二分钟的报告，最后一分钟留给没解决的问题。开头先用一句话讲清楚故事：从交互里学一个预测模型，动手之前在脑子里先演一遍，换了新物体也比单纯模仿强。演示视频挑一段失手后自己恢复过来的，观众最容易记住。提问大概会占掉额外的时间。",
+  "intended": "Ideas/Talk outline for ICRA.md"
+ },
+ {
+  "id": "I019",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Queued at the pharmacy behind a man who was explaining his whole medical history to the pharmacist, 我只好站着看架子上的润喉糖。When my turn came the pharmacist smiled and said, 「他每周都来」。I bought a packet of the lemon ones out of solidarity and walked home with a very sweet mouth.",
+  "intended": null
+ },
+ {
+  "id": "I020",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Bought a second-hand umbrella from a stall for two pounds, 伞骨有点歪，但是颜色是很少见的深绿。When it rained on the way home, 它撑得比我想象的稳，路人还问我在哪里买的。I felt oddly smug all evening.",
+  "intended": null
+ },
+ {
+  "id": "I021",
+  "lang": "zh",
+  "kind": "near",
+  "text": "一直想写一篇给高中生看的文章，讲机器人是怎么学会拿东西的，不用公式，用煮面条、抓娃娃机这样的例子。写了一半发现很难解释为什么机器不能像人那样一下子学会。也许可以把写的过程当成练习，提高我自己对问题的理解。",
+  "intended": null
+ },
+ {
+  "id": "I022",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Showing the worked steps before the answer helps a lot on arithmetic, 但只有模型足够大才灵，小的写出来的步骤反而是一本正经的胡说。Obvious in hindsight, 可有人真的量出了这个分界线。想看看机器人的动作输出里加一段中间推理有没有同样的门槛。",
+  "intended": "Papers/Chain of thought.md"
+ },
+ {
+  "id": "I023",
+  "lang": "en",
+  "kind": "home",
+  "text": "Every time I read model code I lose the thread of the objective with two competing terms: one wants the decoded picture to match the original, the other wants the compressed code to stay close to a plain bell-shaped prior. Wrote it out again, starting from the log probability of the data and applying Jensen to get a lower bound, and this time the tug between the two terms finally felt intuitive rather than memorised. Taping the derivation above the monitor.",
+  "intended": "Papers/VAE.md"
+ },
+ {
+  "id": "I024",
+  "lang": "en",
+  "kind": "home",
+  "text": "Sorted this month's bad trials into piles. By far the largest pile is the object sliding out of the fingers, then the slow loss of air pressure over half a minute, then the sensor baseline wandering once the room heats up, then a few ruptured chambers right where the tube enters. Seeing the percentages makes it obvious that the dramatic bangs are rare and the boring slow leaks are what ruin the afternoon.",
+  "intended": "Ideas/Gripper failure taxonomy.md"
+ },
+ {
+  "id": "I025",
+  "lang": "zh",
+  "kind": "home",
+  "text": "拿网上海量没有标注的视频来训练，竟然能学出一个可以用手柄操控的小天地。动作是模型自己发明的，一共只有几个离散的编码，每个编码对应画面里某种变化。它学到的更像是按下去会怎样，而不是真正的物理，参数大概一百多亿。",
+  "intended": "Papers/Genie.md"
+ },
+ {
+  "id": "I026",
+  "lang": "zh",
+  "kind": "home",
+  "text": "读到章鱼的触手没有一个统一的指挥中心，每条手臂自己就能感觉、自己决定怎么动，感觉器官也长在手臂里面。象鼻则相反，靠一整块肌肉把力量分布到全长。大自然早就解决了我们发愁的问题，设计手指的时候不妨先问问动物是怎么做的。",
+  "intended": "Papers/软体机器人 仿生进化.md"
+ },
+ {
+  "id": "I027",
+  "lang": "en",
+  "kind": "near",
+  "text": "The conference now encourages a ninety-second spoken summary clip alongside every paper. I have no idea what to say that would not be a pale copy of the abstract. Maybe a single clear shot of the hand failing, followed by the hand succeeding, with a one-line caption. People remember pictures far more than sentences, and I would rather be remembered than thorough for ninety seconds.",
+  "intended": null
+ },
+ {
+  "id": "I028",
+  "lang": "zh",
+  "kind": "none",
+  "text": "去看牙医，护士让我提前十五分钟到，结果我到的时候前台说医生还在吃午饭。在候诊室里翻杂志，上面全是关于装修的广告，我居然认真看了二十分钟。离开的时候，拿着一张预约单，上面写着三个月以后。",
+  "intended": null
+ },
+ {
+  "id": "I029",
+  "lang": "en",
+  "kind": "home",
+  "text": "Heard a good argument for training in a deliberately ugly virtual world: paint the table a different colour every episode, move the lights around, swap the wallpaper for noise. The network never gets to memorise what the simulator looks like, so the real lab ends up looking like one more odd variation among thousands. It is a bit like learning to drive in fog, snow and glare so an ordinary Tuesday feels easy. The cost is training time, because the policy has to learn to ignore a lot.",
+  "intended": "Papers/Domain randomization.md"
+ },
+ {
+  "id": "I030",
+  "lang": "zh",
+  "kind": "home",
+  "text": "二十多个机构把各自机器人的操作记录汇到一起，形态各异的臂和手混在同一个数据集里。有意思的是，拿这个大杂烩训练出来的网络，在原来那台机器上的表现反而变好了。多样性本身就是一种营养，不一定要同一台机器反复做同一件事。",
+  "intended": "Papers/Open X-Embodiment.md"
+ },
+ {
+  "id": "I031",
+  "lang": "zh",
+  "kind": "none",
+  "text": "下午去超市买酱油，在货架前面站了很久，发现有二十几种牌子，包装都差不多。最后随手拿了一瓶价格中等的，回家一尝，咸得发苦。看来下次还是得认准以前买的那个牌子，别做无谓的冒险。",
+  "intended": null
+ },
+ {
+  "id": "I032",
+  "lang": "en",
+  "kind": "none",
+  "text": "My landlord's contractor came to repaint the bathroom ceiling and announced that he would be back in two hours, then left. That was Tuesday. Today a different man appeared with a ladder and no paint. We both stood there looking at the ceiling for a while before he said he would check and call. He has not called.",
+  "intended": null
+ },
+ {
+  "id": "I033",
+  "lang": "en",
+  "kind": "near",
+  "text": "A friend who folds paper for fun showed me a flat sheet that collapses into a tube and then twists as it is squeezed. If something like that were cut from plastic film it could give a finger that curls with a single pull and weighs almost nothing. I keep sketching crease patterns on the back of printouts. The open question is what happens to the creases after a few thousand cycles, because paper certainly does not forgive them.",
+  "intended": null
+ },
+ {
+  "id": "I034",
+  "lang": "zh",
+  "kind": "near",
+  "text": "听了一场报告，讲一种薄膜在通电以后会变薄变宽，像肌肉一样收缩。它不用管路，也不用泵，就是需要很高的电压，实验室里得小心。如果能做成一层贴在手指表面的东西，也许可以让指尖自己轻轻颤动，去感觉物体表面是不是滑。",
+  "intended": null
+ },
+ {
+  "id": "I035",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Heard about a competition where robots have to open a stuck jar, 评委按能不能在三分钟内拧开来打分。I thought: that is exactly the kind of boring everyday task nobody trains for. 我们的手指连旋转都不会，更别提发力扭。也许把它当作一个长期目标贴在白板上。",
+  "intended": null
+ },
+ {
+  "id": "I036",
+  "lang": "en",
+  "kind": "none",
+  "text": "Bought a second-hand bookshelf from a woman two streets away and carried it home between us like a stretcher. We stopped at every corner and complained cheerfully. It does not quite fit under the window but is perfectly fine against the other wall, and the smell of old pine fills the room.",
+  "intended": null
+ },
+ {
+  "id": "I037",
+  "lang": "zh",
+  "kind": "none",
+  "text": "给手机换了新的壳，是透明的，能看到后面的原色。结果第一天就在上面发现了一道划痕，是被钥匙蹭出来的。心里别扭了一小会儿，但转念一想，反正以后总会有的，早一点晚一点而已。",
+  "intended": null
+ },
+ {
+  "id": "I038",
+  "lang": "en",
+  "kind": "near",
+  "text": "A talk on language networks that route each input to only a few specialist sub-networks, so the total size is huge but the cost per token stays small. It made me wonder whether a robot controller could keep separate specialists for pinching, wrapping and scooping and consult only one at a time. The danger is that the router becomes the weak point, picking badly in situations nobody trained it for.",
+  "intended": null
+ },
+ {
+  "id": "I039",
+  "lang": "en",
+  "kind": "none",
+  "text": "Went to the dentist for a check-up and was told that I am brushing too hard. Apparently there is such a thing. The hygienist demonstrated a tiny circular movement and made me do it ten times while she watched like a driving examiner. I left with a free sample of mint paste and an odd sense of having passed.",
+  "intended": null
+ },
+ {
+  "id": "I040",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Our departmental seminar speaker said the key to reading a hard paper is to write down the one question it answers before reading the method, 然后再看方法有没有回答这个问题。I tried it on the paper that has been on my desk for two weeks. 三十分钟以后就发现它的主要实验其实回答的是另一个问题。",
+  "intended": null
+ },
+ {
+  "id": "I041",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "把新旧策略的概率之比夹在一个小区间里，超出就不给梯度，更新步长自然就不会太大。It is boring in the best sense: 几乎不用调参，换个任务也照样跑。现在很多大规模仿真训练的默认选择，都是它。",
+  "intended": "Papers/PPO.md"
+ },
+ {
+  "id": "I042",
+  "lang": "zh",
+  "kind": "near",
+  "text": "最近在想，实验室的吉祥物应该是什么。有人提议用一只软乎乎的章鱼，因为触手灵活；我更想要一只会捏碎鸡蛋又懊恼的小机器人。做成贴纸放在每台设备上，出了故障的时候看到它就笑一下，大概能让气氛轻松一点。",
+  "intended": null
+ },
+ {
+  "id": "I043",
+  "lang": "en",
+  "kind": "near",
+  "text": "Borrowed a heat-sensing camera from the next lab to see how warm the pump gets after an hour of continuous running. The motor casing sits at almost sixty degrees, much hotter than I expected, and the nearby tubing is clearly softening. That might explain the slow loss of grip I blamed on the silicone last month. Going to add a small fan and compare.",
+  "intended": null
+ },
+ {
+  "id": "I044",
+  "lang": "en",
+  "kind": "none",
+  "text": "Tried to open a jar of pickled onions with a tea towel, a spoon and finally a rubber glove. The lid gave way all at once and a quarter of the brine ended up on my sleeve. The onions were excellent. I put the jar at the back of the fridge so I do not think about the struggle.",
+  "intended": null
+ },
+ {
+  "id": "I045",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Language-conditioned pick-and-place on a flat table: 语言告诉它拿什么，一张俯视的特征图告诉它放在哪里。It works nicely in the paper, 但只适用于从正上方看的桌面，我们的抓取是侧面斜着来的，所以参考价值有限，除非要做对比才会回头看它。",
+  "intended": "Papers/CLIPort.md"
+ },
+ {
+  "id": "I046",
+  "lang": "en",
+  "kind": "none",
+  "text": "Spent half an hour on hold with the bank to dispute a charge from a gym I have never joined. The recorded music was a single saxophone loop that I will probably hear in my sleep. The agent was kind and cancelled the card on the spot, so a new one is on its way and everything with a direct debit is going to be fun.",
+  "intended": null
+ },
+ {
+  "id": "I047",
+  "lang": "en",
+  "kind": "near",
+  "text": "Instead of hand-tuning the finger's wall thickness and chamber spacing, let a search procedure propose the next few designs based on how the earlier ones performed. We can afford only perhaps forty prints, so every trial has to count. I have not tried this kind of automated tuning before, and I should find out whether anyone nearby has set it up so I do not reinvent it.",
+  "intended": null
+ },
+ {
+  "id": "I048",
+  "lang": "zh",
+  "kind": "home",
+  "text": "论文里的办法很朴素：先在真机上测一批电机的实际响应，训练一个小网络来记住电机会怎样偏离理想指令，然后把它装进模拟器。这样虚拟的腿和真实的腿动起来就很接近了，不需要把参数乱调一气。我们的气动手指非线性更厉害，同样的思路也许行得通。",
+  "intended": "Papers/四足机器人 sim2real 读后.md"
+ },
+ {
+  "id": "I049",
+  "lang": "en",
+  "kind": "near",
+  "text": "The control board has almost no memory, so I tried storing the network's weights as small integers instead of long decimals. Accuracy dropped less than I feared, about two points, and the speed on the little board roughly tripled. I still need to test whether the drop is concentrated in the hard cases, because averages can hide a lot when the failures are the part we care about.",
+  "intended": null
+ },
+ {
+  "id": "I050",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "一个很安静的下午，I finally sorted through the box of postcards from friends over the years. 有一张是十年前一个已经没联系的同学寄的，写着「下次一定来看你」。我对着它看了很久，然后把它又放回了盒子里，在最上面。",
+  "intended": null
+ },
+ {
+  "id": "I051",
+  "lang": "zh",
+  "kind": "none",
+  "text": "去银行办一张新卡，柜员问我要不要办信用卡，我说不要，她又问了两次，每次都换了一个说法。我很佩服她的耐心，也很佩服自己的耐心。最后办完出来，手里多了一张折叠的宣传单，我顺手拿来垫了盘子。",
+  "intended": null
+ },
+ {
+  "id": "I052",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "The window cleaner knocked unexpectedly and I had to pay him in coins, 凑了半天才凑够。He counted them out loud in front of me with a straight face. 我觉得有点羞愧，也有点好笑，decided to keep a note in the hallway for exactly this kind of situation.",
+  "intended": null
+ },
+ {
+  "id": "I053",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "A friend wants to record casual chats in two languages about living abroad, 找工作、文化差异、思乡这些话题。I like it because we only manage quick coffees now, 录音倒成了认真聊天的借口。先录一集试试，不剪辑，不对着稿子，看看有没有人愿意听。",
+  "intended": "Ideas/小雨 podcast idea.md"
+ },
+ {
+  "id": "I054",
+  "lang": "en",
+  "kind": "none",
+  "text": "Booked a haircut for Saturday and then spent the evening worrying about how to describe what I want, which is the same as last time but slightly less. The barber is a quiet man who seems to read minds. Hope he does again, because I have no photos and no vocabulary.",
+  "intended": null
+ },
+ {
+  "id": "I055",
+  "lang": "zh",
+  "kind": "none",
+  "text": "下雨的前一天晚上把阳台上的衣服收回来，发现有一件被风吹到了楼下的灌木上。下去捡的时候碰到了楼下的老先生，他正蹲在那里给一棵番茄绑支架。我们站着聊了十分钟，关于怎么让番茄长得更甜，他的答案是少浇水。",
+  "intended": null
+ },
+ {
+  "id": "I056",
+  "lang": "en",
+  "kind": "home",
+  "text": "Went through the write-up on how a strong open Go engine was trained for a fraction of the original cost. Extra outputs that guess who owns each point and the final score give the network far more feedback per game than win or lose alone, and playing some positions with deliberately narrower searches saves compute. My own rating has been flat for months, so I may as well load its analysis of last night's loss and see which three moves swung the evaluation most.",
+  "intended": "Papers/KataGo.md"
+ },
+ {
+  "id": "I057",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Reading about how bats use sound to find insects in complete darkness, 把声音发出去，再从回声里算出物体的位置。I started wondering about a finger that taps lightly and listens, a bit like tapping a melon in the market. 当然只是一个念头，可它让我多想了十分钟。",
+  "intended": null
+ },
+ {
+  "id": "I058",
+  "lang": "en",
+  "kind": "near",
+  "text": "There is a paper about soft actuators filled with a fluid containing tiny magnetic particles, bent by a magnet moved outside the body, with no tubes attached at all. For something that has to go into narrow gaps that is lovely. For lifting a kilogram it is hopeless, the forces are minuscule. I admire the idea without being able to use it, which is a familiar feeling.",
+  "intended": null
+ },
+ {
+  "id": "I059",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "两个网络，一个学生，一个更新得很慢的老师，给同一张图的两种裁剪，让学生去猜老师的输出。No contrast against other images at all, 却不会塌成一个常数，靠的就是老师缓慢地跟着学生走。批量也不必很大，一块显卡就够了，这对我们很重要。",
+  "intended": "Papers/BYOL 不用负样本.md"
+ },
+ {
+  "id": "I060",
+  "lang": "en",
+  "kind": "near",
+  "text": "Read a short note on using a smooth probabilistic curve fit to estimate an unknown function from very few samples, with honest error bars everywhere. For us it could turn a handful of pressure-versus-force measurements into a calibration that admits where it is guessing. The cost grows quickly with the number of points, but we will never have more than a few hundred, so that seems fine.",
+  "intended": null
+ },
+ {
+  "id": "I061",
+  "lang": "en",
+  "kind": "home",
+  "text": "There was a stretch when everyone bolted a similarity-learning objective onto reinforcement learning from camera images, and I was sold on it. Then a plainer result showed that merely shifting and cropping the frames at random gets most of the benefit with none of the extra machinery. A good reminder that the elegant add-on is not always the one doing the work. For our camera data I will try the crop first and see how far it gets.",
+  "intended": "Papers/CURL.md"
+ },
+ {
+  "id": "I062",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Treat the whole history as one long sentence: 状态、动作、奖励一个接一个排下去，让网络续写，再用束搜索挑出总回报最高的那一条。No separate value function and no policy gradients. 结果比我预想的好，只是推理很慢，因为每一步都要生成一长串。",
+  "intended": "Papers/Trajectory Transformer.md"
+ },
+ {
+  "id": "I063",
+  "lang": "en",
+  "kind": "home",
+  "text": "Reminder to self about why the continuous-control baseline keeps blowing up: the value estimate gets inflated because one network both picks the best action and scores it. The cure is to keep two separate critics and trust the pessimistic one, update the policy less often than the value, and blur the target action slightly so sharp peaks cannot be exploited. Three small changes, all cheap, and the training curve stops looking like a seismograph.",
+  "intended": "Papers/TD3.md"
+ },
+ {
+  "id": "I064",
+  "lang": "en",
+  "kind": "none",
+  "text": "Made a spreadsheet of the birthdays of everyone I want to remember this year, then realised I had misspelled four names. The embarrassing part was that one of them was my cousin. Spent an hour fixing it and promised myself to send her something silly with the right spelling and a small cake.",
+  "intended": null
+ },
+ {
+  "id": "I065",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Spent the afternoon reading about a loss that treats two images as the same if they are close in a transport sense, 也就是把一堆沙子从一种形状搬成另一种形状所需的最小功。It sounds like a more honest way to compare predicted and real pressure curves, 不会因为稍微错开一点就被重罚。数学有点吓人，但我想先找个小例子玩一玩。",
+  "intended": null
+ },
+ {
+  "id": "I066",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Went to a flat-warming where I knew only the host. 一位陌生人看到我手里的酒，说那是他最爱的牌子，然后我们聊了一个小时关于葡萄园的事。He turned out to be an accountant who dreams of owning a goat. 离开的时候我还没搞清楚他叫什么名字。",
+  "intended": null
+ },
+ {
+  "id": "I067",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "The plumber arrived at nine as promised and finished in ten minutes, 一个小垫圈就解决了水龙头滴水的问题。He charged me sixty pounds and said it was cheaper than a new tap. 我说谢谢，心想自己查了一晚上的视频，原来都是白看了。",
+  "intended": null
+ },
+ {
+  "id": "I068",
+  "lang": "en",
+  "kind": "home",
+  "text": "Odd but appealing: ask a video generator to imagine the whole scene of the task being done from the written instruction, then use a small model that works out which motions would explain consecutive frames. Planning happens as pictures rather than as joint angles, so internet footage could teach the planner. My doubt is that generated clips never have to respect contact, and for anything squishy that is the whole problem.",
+  "intended": "Papers/UniPi.md"
+ },
+ {
+  "id": "I069",
+  "lang": "en",
+  "kind": "near",
+  "text": "The funding body wants a plain-language paragraph of a hundred words that a neighbour could follow. Harder than the technical abstract. I tried explaining it as a hand that moulds itself around whatever it touches, like a bean bag, and then admitted that it must also notice when something is slipping. My neighbour, an electrician, said that sounded useful in his job, which was the best test I could have asked for.",
+  "intended": null
+ },
+ {
+  "id": "I070",
+  "lang": "en",
+  "kind": "none",
+  "text": "My passport photo came out looking like a hostage notice. The machine would not let me smile, so I stared at the lens and tried to look neutral, which apparently means furious. Considering getting a proper one taken at the chemist, where at least a human will say when the eyes are open.",
+  "intended": null
+ },
+ {
+  "id": "I071",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "A neighbour brought round a plate of dumplings in return for me taking in her parcel last week, 还附了一小碟蘸料。They were slightly overcooked but I ate every one. I realised I do not even know her name, 下次见面一定要问问。",
+  "intended": null
+ },
+ {
+  "id": "I072",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Read a short essay on why simple baselines are underrated: 很多复杂方法在认真调好基线以后，优势就缩小了一大半。I recognised my own habit of tuning the new method for a week and the baseline for an hour. 下一篇论文里，给基线也留一样多的时间。",
+  "intended": null
+ },
+ {
+  "id": "I073",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "这篇论文把加噪声和去噪声统一成一条随时间演化的随机过程，once you see it that way, 之前一堆看起来无关的方法都只是离散化的不同选择。读之前我只是听同事念叨，现在终于明白为什么大家都说它是总纲。Still, the proofs need another pass.",
+  "intended": "Papers/Score SDE.md"
+ },
+ {
+  "id": "I074",
+  "lang": "zh",
+  "kind": "home",
+  "text": "一家做自动驾驶的公司训练了一个九十亿参数的模型，输入视频、文字和驾驶动作，输出看起来很像真的街景。画面确实令人信服，但我更想看到它在闭环里真正控制车辆的结果。好看不等于可用，没有这一步，我还不能说它学会了什么。",
+  "intended": "Papers/GAIA-1.md"
+ },
+ {
+  "id": "I075",
+  "lang": "en",
+  "kind": "home",
+  "text": "A language model that keeps a growing shelf of small programs it has written for itself is a surprisingly good picture of how I learn a new workshop tool. Each time something fails it patches the routine, tests it, and files the working version with a one-line description. Later tasks are assembled from that shelf instead of being solved from scratch. For the arm, the question is whether any of those routines survive when contact forces change.",
+  "intended": "Papers/Voyager.md"
+ },
+ {
+  "id": "I076",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "完全不看人类的棋谱，从乱走开始自己跟自己下，每赢一盘就把下法再练一遍，居然超过了所有前辈。The loop is almost embarrassingly simple: 搜索产生更好的走法，网络学会这些走法，网络又让搜索更强。我以前总以为 deep learning 离不开大批人工标注，这篇把我的偏见打碎了。",
+  "intended": "Papers/AlphaGo Zero 读后.md"
+ },
+ {
+  "id": "I077",
+  "lang": "zh",
+  "kind": "near",
+  "text": "试了一下头戴式显示器，从机械臂的视角看桌面，居然很快就习惯了。如果用它来远程操作，也许可以录到更自然的示范。就是戴久了会头晕，一次最多二十分钟，我坐下去不到十分钟就想把它摘掉。",
+  "intended": null
+ },
+ {
+  "id": "I078",
+  "lang": "zh",
+  "kind": "home",
+  "text": "不再一步步去噪，而是直接学一个速度场，告诉每个点在每个时刻应该往哪边走，路径几乎是一条直线。训练时只需要在噪声和数据之间随便挑一个中间点，让网络去回归方向。因为路线笔直，采样时用很少的步数就够了，比之前那套随机过程的推导干净多了。",
+  "intended": "Papers/Flow matching.md"
+ },
+ {
+  "id": "I079",
+  "lang": "zh",
+  "kind": "near",
+  "text": "想给机械手做一个小盒子，不用的时候放进去，里面有软垫，旁边贴上使用说明。一直把它随便扔在抽屉里，有一次手指被钥匙扎出一个小口。听起来是件无关紧要的事，但东西被好好对待，用起来也会更小心。",
+  "intended": null
+ },
+ {
+  "id": "I080",
+  "lang": "zh",
+  "kind": "none",
+  "text": "快递员把包裹放在了隔壁的门口，隔壁的邻居昨天刚搬走，新来的是一对年轻夫妻。敲门说明以后，他们很客气地把箱子抱出来，还问我要不要进去坐坐，说刚买了一箱橘子。我说下次吧，心里却很想去。",
+  "intended": null
+ },
+ {
+  "id": "I081",
+  "lang": "zh",
+  "kind": "home",
+  "text": "想写一篇专讲做坏了的东西的短文：第一版手指为什么一再出问题，哪些材料和粘合办法试了没用。同行很可能正踩着同样的坑，这样的文章比一篇光鲜的成功故事更容易被引用。写的时候要保留当时真实的过程，而不是事后整理得好像一切早在预料之中。",
+  "intended": "Ideas/Negative results.md"
+ },
+ {
+  "id": "I082",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "上层只负责在内部的想象空间里挑一个想到达的目标状态，下层负责真的走过去。The manager looks far ahead and the worker looks near, 分工以后长任务不再被短期细节拖垮。想到我们的任务也是先靠近，再包住，最后抬起，这样拆也许合理。",
+  "intended": "Papers/Director.md"
+ },
+ {
+  "id": "I083",
+  "lang": "en",
+  "kind": "near",
+  "text": "Idea for a lookup habit: when the arm is about to grasp something unfamiliar, search our recorded attempts for the five most similar scenes and show their outcomes to the network as extra input. It would be like a person recalling the last few times they held something slippery. I would need a decent way to measure similarity between scenes, which is probably the real research question hidden in here.",
+  "intended": null
+ },
+ {
+  "id": "I084",
+  "lang": "zh",
+  "kind": "none",
+  "text": "发现冰箱里有半盒不知道放了多久的酸奶，盖子已经鼓起来。我没敢打开，直接连盒子一起扔进了垃圾袋，系得紧紧的。这样的事每隔几个月就发生一次，我决定在冰箱门上贴一张小标签，写下每样东西的开封日期。",
+  "intended": null
+ },
+ {
+  "id": "I085",
+  "lang": "en",
+  "kind": "home",
+  "text": "Thought about planning as sculpture instead of walking. Rather than choosing one move, simulating it, then choosing the next, you start with a block of static covering the entire plan and keep chipping at it until a sensible path emerges, every step refined at once. The odd consequence is that the end of the trajectory can shape the start, which a step-by-step planner can never do. I wonder how it copes when the goal moves halfway through, since the whole block would need cleaning up again.",
+  "intended": "Papers/Diffuser.md"
+ },
+ {
+  "id": "I086",
+  "lang": "zh",
+  "kind": "near",
+  "text": "有个团队把肌肉上的电信号读出来控制假肢，用户只要想着握拳，手就会合拢。最难的是每个人的信号都不一样，每次换个位置贴电极又得重新校准。我在想如果我们的手指用在这类场合，温和的触感是不是比精准更重要。",
+  "intended": null
+ },
+ {
+  "id": "I087",
+  "lang": "zh",
+  "kind": "home",
+  "text": "让一个小控制器完全在自己的梦里练习，再放到真正的赛车游戏里去开，居然开得不差。前提是先把画面压成很短的一串数，再训练一个带记忆的网络去猜下一串数。整个系统分成看、想、做三块，分工清楚，这个结构后来被很多人沿用。",
+  "intended": "Papers/World Models.md"
+ },
+ {
+  "id": "I088",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "今天在组会上有人问，我们的报告为什么总是只讲成功的视频。I did not have a good answer, 只能说好看的片段更容易放进幻灯片。Maybe we should open each talk with the worst trial of the week. 观众会立刻放松下来，也会更认真地听接下来的解释。",
+  "intended": null
+ },
+ {
+  "id": "I089",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "十几台机械臂连续跑了几个月，攒下五十多万次抓取，用基于价值的方法学会了从杂乱的箱子里挑东西。Impressive engineering, 但问题是除了谷歌这样的地方，who else has that kind of budget and floor space? 我们只有一张桌子和一个周末。",
+  "intended": "Papers/QT-Opt.md"
+ },
+ {
+  "id": "I090",
+  "lang": "en",
+  "kind": "none",
+  "text": "Took a bag of old clothes to the charity shop on the high street and was surprised by how much it hurt to hand over a green jumper I have not worn in four years. The volunteer folded it as if it mattered. Walked home lighter and slightly annoyed with myself for being sentimental about wool.",
+  "intended": null
+ },
+ {
+  "id": "I091",
+  "lang": "en",
+  "kind": "home",
+  "text": "Sampling from the image generator took a hundred passes through the network, which is hopeless inside a ten hertz control loop. Apparently you can keep the same trained weights, make the backward walk non-random, and skip most of the stops along the way, ending up with about ten passes and nearly the same quality. That is the kind of free speedup I normally distrust. Plan: time it on the arm's actual GPU before getting excited.",
+  "intended": "Papers/DDIM.md"
+ },
+ {
+  "id": "I092",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Got stopped on the street by a man collecting for a charity, 我平时很快就走过去，但这次他先开口说我的围巾很好看。We chatted about knitting for a minute and I ended up signing up for a small monthly donation. 回头想想，我是被夸围巾夸来的，还挺值得。",
+  "intended": null
+ },
+ {
+  "id": "I093",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Three days on one opening paragraph, 每一版都像教科书的第一页。The real novelty is clear in my head, 可一落笔就变成空话。Maybe start from the failure in the lab and work backwards, 先把最具体的那个画面写下来，再回头补背景。",
+  "intended": "Ideas/论文 intro 写不出来.md"
+ },
+ {
+  "id": "I094",
+  "lang": "zh",
+  "kind": "near",
+  "text": "读到一个很小的训练技巧：不要把正确答案标成百分之百，而是留一点点概率给其他选项，网络反而不容易过度自信。听起来像是一种谦虚。我们的分类器在新物体上总是特别笃定，也许值得拿来试一试，改动只有一行。",
+  "intended": null
+ },
+ {
+  "id": "I095",
+  "lang": "en",
+  "kind": "near",
+  "text": "Spent the evening on a family of models that transform a simple distribution into a complicated one through a chain of invertible steps, so you can compute exact likelihoods and sample cheaply. Neat maths, but the invertibility requirement really limits what the layers can be. For the arm's action distribution it might be overkill. I will keep it in the back of my head in case we ever need an exact probability.",
+  "intended": null
+ },
+ {
+  "id": "I096",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Went to the optician for an eye test and was told my left eye has changed slightly, 度数加了二十五度。The assistant spent a long time asking whether I preferred the first lens or the second, 我始终说不清楚，最后选了第一个，因为看起来字母更黑一些。",
+  "intended": null
+ },
+ {
+  "id": "I097",
+  "lang": "en",
+  "kind": "none",
+  "text": "A man on the pavement stopped me to ask the way to a street that is behind us, and I pointed in the wrong direction with great confidence. Realised ten steps later, ran back and found him cheerfully going the right way anyway. We shook hands for no reason. It is the most useful thing I did all day.",
+  "intended": null
+ },
+ {
+  "id": "I098",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "The new lab manager wants every group to keep a one-page card on each machine: who last serviced it, which cable is fragile, 以及出了问题应该先问谁。It sounds bureaucratic, but I have wasted whole mornings looking for the right hex key. 我先从机械臂开始写，周五给大家看看格式合不合适。",
+  "intended": null
+ },
+ {
+  "id": "I099",
+  "lang": "zh",
+  "kind": "near",
+  "text": "去了一个草莓农场，采摘的人动作又快又轻，一只只托着转一下，果柄就断了。我们的手如果做这件事，慢不说，大概还会把成熟的捏烂。农场主说，真正的难题是叶子，枝叶总挡着视线，机器看不到果子在哪里。",
+  "intended": null
+ },
+ {
+  "id": "I100",
+  "lang": "en",
+  "kind": "none",
+  "text": "The smoke alarm in the kitchen chirped at three in the morning, once every minute, and I could not tell which of the two in the flat it was. Stood on a chair with a torch and took out the battery from the wrong one first. By the time I got the right one, I was wide awake and hungry.",
+  "intended": null
+ },
+ {
+  "id": "I101",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Still thinking about a walk with Tom where he said the best grasp is the one you never need to correct. 这话我越想越对：也许与其让网络学会修正，不如让手本来就比较宽容，容错越大，对控制的要求就越低。I should write that down before it gets lost in the week.",
+  "intended": null
+ },
+ {
+  "id": "I102",
+  "lang": "zh",
+  "kind": "home",
+  "text": "用一组随机初始化的小网络同时预测下一步，它们意见一致的地方说明数据够了，意见分歧的地方说明没见过。再从这些预测里抽样出很多条未来，选总回报最高的一条动作。把本来就嘈杂和我不知道区分开，是这篇最聪明的地方。",
+  "intended": "Papers/PETS.md"
+ },
+ {
+  "id": "I103",
+  "lang": "zh",
+  "kind": "home",
+  "text": "想把川菜的做法放进一个有版本记录的文件夹里：每次调了花椒的量或者煸炒的时间，就留一条改动。这样半年以后还能翻出那一版为什么太咸。每道菜一个文件，写清楚用量比例和火候，妈妈在电话里挑的毛病也记上一笔。",
+  "intended": "Ideas/Recipe repo.md"
+ },
+ {
+  "id": "I104",
+  "lang": "zh",
+  "kind": "near",
+  "text": "用超声波去测物体和手指之间的距离，原理简单，价格也便宜。缺点是软的东西会把声音吸掉，回波非常弱，而且手指弯曲时自己也会反射。想先拿一块硬纸板试试，看看量得准不准，再决定要不要接着做。",
+  "intended": null
+ },
+ {
+  "id": "I105",
+  "lang": "en",
+  "kind": "none",
+  "text": "Had dinner with friends who brought their two-year-old, who rearranged every spoon on the table into a long careful line and then looked at us as though we had done something wrong. I love how seriously small people take order. Left with a drawing of a dog that may also be a sofa.",
+  "intended": null
+ },
+ {
+  "id": "I106",
+  "lang": "en",
+  "kind": "near",
+  "text": "A marine biologist visiting the department asked whether a soft arm could pick up deep-sea specimens without crushing them. The idea of operating through hundreds of metres of cold dark water, with seals that must never leak, is far from our bench. Still, the question of how gently you can hold a jellyfish interests me more than most of what we do on dry land.",
+  "intended": null
+ },
+ {
+  "id": "I107",
+  "lang": "zh",
+  "kind": "home",
+  "text": "想做个很小的工具：每周日下午提醒我给家里打电话，旁边放一份随手记的清单，比如妈妈膝盖这周怎么样、血压数字、上次忘了问的事。平时想到什么就先记进去，通话时对着念，免得放下听筒才想起漏了一件。",
+  "intended": "Ideas/Sunday call app.md"
+ },
+ {
+  "id": "I108",
+  "lang": "en",
+  "kind": "near",
+  "text": "Agreed to bring the little air-powered hand to a primary school science day next month. Ten-year-olds are the toughest audience, they will ask why it is wobbly and whether it can pick up a worm. I want a demo where each child squeezes a bulb and feels the finger curl, so they understand the idea without a single slide. Need to check the risk assessment form first.",
+  "intended": null
+ },
+ {
+  "id": "I109",
+  "lang": "zh",
+  "kind": "none",
+  "text": "去剪头发，理发师问我想剪成什么样，我说和上次一样，他认真地看了我五秒，说上次是哪次。我们都笑了。最后剪得比我想的短，但是很清爽，回家照镜子的时候觉得自己像刚入学的新生。",
+  "intended": null
+ },
+ {
+  "id": "I110",
+  "lang": "zh",
+  "kind": "home",
+  "text": "一根插销对准孔洞，眼睛负责大致方位，最后几毫米靠手指的感觉和用力。有人把摄像头、力传感器和关节读数一起塞进一个网络，让它预测下一刻会是什么样子，几种信息自己就对齐了。比只看图好很多，尤其是视线被手臂挡住的时候。",
+  "intended": "Papers/Making sense of vision and touch.md"
+ },
+ {
+  "id": "I111",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "每一步预测下一个状态的时候都从分布里抽样，而不是直接取最可能的那个，so the model does not pretend to be certain where it is not. It runs on Atari with only a hundred thousand steps. 我关心的是类似的随机抽样对软物体的接触会不会更合适，毕竟同样的力每次变形都不太一样。",
+  "intended": "Papers/STORM 世界模型.md"
+ },
+ {
+  "id": "I112",
+  "lang": "zh",
+  "kind": "home",
+  "text": "把触觉读数切成一小段一小段，像字词一样编号，然后丢给擅长处理序列的网络去续写。难点是词表怎么定：按固定时长切、按聚类切，还是按刚接触上、开始打滑这样的事件切。朋友说这是强行类比，但我总觉得里面藏着一套语法。",
+  "intended": "Ideas/Tactile sensing as language.md"
+ },
+ {
+  "id": "I113",
+  "lang": "zh",
+  "kind": "none",
+  "text": "邻居养的猫总爱趴在我家窗台上，今天它居然带来了一只死老鼠，放在了我的脚垫上。我又惊又气，又觉得它是在送礼物，只好戴着手套处理掉，还对着窗外的它说了一声谢谢。它看了我一眼，转身走了，毫无愧色。",
+  "intended": null
+ },
+ {
+  "id": "I114",
+  "lang": "en",
+  "kind": "home",
+  "text": "If I could send a message to myself at the start of the PhD it would say: you will not manage to cover every article, and nobody expects you to. Pick a handful, understand them until you can rebuild a figure, and let the rest wait. Also tell the person supervising you what you are stuck on, because they are busy and cannot guess. I lost most of a term pretending to be fine.",
+  "intended": "Ideas/Things I wish I knew in year one.md"
+ },
+ {
+  "id": "I115",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Tried a tiny experiment with a sequence model that has no attention at all, 它把整段历史压成一个会不断更新的状态，所以长度再长，耗时也只是线性增长。For our rollouts of a few hundred steps it would be a lot cheaper than the usual approach. 还不确定它能不能记住很久以前的事，下周先在玩具任务上看看。",
+  "intended": null
+ },
+ {
+  "id": "I116",
+  "lang": "en",
+  "kind": "none",
+  "text": "Read the gas meter for the first time and sent the numbers off, feeling oddly grown up. The dial is behind a cupboard of old shoes and took ten minutes to reach. Made a note on a sticky label inside the cupboard door for next quarter so I do not have to rediscover where it hides.",
+  "intended": null
+ },
+ {
+  "id": "I117",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "去超市买鸡蛋的时候，the cashier asked whether I wanted a bag, and I said no, then carried twelve eggs home in my hands like a waiter. 一路上提心吊胆，一颗都没碎。到了家才发现自己的手一直在发抖。",
+  "intended": null
+ },
+ {
+  "id": "I118",
+  "lang": "en",
+  "kind": "near",
+  "text": "Read about a flexible optical strand that loses a little light every time it bends, so one thread can report the curvature along the whole finger. It avoids electronics inside the soft part, which is where our wires keep breaking. The electronics at the end need careful calibration, but that is a problem I would trade for cracked solder joints any day.",
+  "intended": null
+ },
+ {
+  "id": "I119",
+  "lang": "en",
+  "kind": "none",
+  "text": "Joined a pub quiz team at short notice because someone dropped out. We came fourth out of twelve, mostly thanks to a retired plumber who knew the capital of every country in the world and the name of a Victorian drainage engineer. I contributed one answer about volcanoes. The prize was a round of crisps, and they were delicious.",
+  "intended": null
+ },
+ {
+  "id": "I120",
+  "lang": "zh",
+  "kind": "home",
+  "text": "模仿和预测其实是同一件事的两种做法：一个直接猜该做什么动作，另一个先猜世界接下来会怎样，再倒推动作。前者快、稳，示范里没有的情形就抓瞎；后者能回答换个做法会怎样，却要承担模型出错的代价。我越来越觉得区别只在于猜的是什么对象。",
+  "intended": "Ideas/Imitation vs prediction.md"
+ },
+ {
+  "id": "I121",
+  "lang": "zh",
+  "kind": "none",
+  "text": "上午去图书馆还书，发现借出的那本书里夹着前一个人留下的书签，是一张折了角的电影票，日期是十年前。我把它重新放回了原处，没有拿走。不知道下一个借这本书的人，会不会也在某一页停下来想一想。",
+  "intended": null
+ },
+ {
+  "id": "I122",
+  "lang": "en",
+  "kind": "near",
+  "text": "What if, instead of teleoperating, we simply recorded a person's real hand picking up the objects, with reflective markers on the knuckles and a few cameras round the table? We would get clean joint angles for every grasp and could ask how a finger with far fewer joints could approximate them. I need to check whether the department's capture room is free in the spring, and who knows how to run it.",
+  "intended": null
+ },
+ {
+  "id": "I123",
+  "lang": "zh",
+  "kind": "near",
+  "text": "看了一个关于手语翻译手套的短片，戴着它的人比划，旁边的屏幕就出字幕。传感器很多，价格却不贵。我们的手指传感器要是也这样便宜就好了。回头问问做手套的人，他们是怎样把许多路信号收到一块小板子上的。",
+  "intended": null
+ },
+ {
+  "id": "I124",
+  "lang": "zh",
+  "kind": "none",
+  "text": "给奶奶打电话，她说院子里的石榴树今年结了十几个果子，她每个都用小袋子套起来，怕被鸟吃了。我说不用管，她说那怎么行。听着听着，我突然很想吃石榴，想用手把皮掰开，一粒一粒剥出来的那种。",
+  "intended": null
+ },
+ {
+  "id": "I125",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Spent time with a book on the history of automata, 那些十八世纪会写字、会画画的精巧钟表人。Their makers clearly cared about gesture and touch long before anyone had a camera or a network. 看着那些齿轮和凸轮，我忽然觉得自己的难题并不是新的，只是换了材料。",
+  "intended": null
+ },
+ {
+  "id": "I126",
+  "lang": "en",
+  "kind": "home",
+  "text": "Still no label for the hand. One colleague wants something that describes how the fingers curl like a plant reaching out; I lean towards a homely food word because the thing is round, yielding and a bit unglamorous. A label should tell people what to expect when they meet it. I will put five candidates on the whiteboard and let a few visitors vote without any explanation.",
+  "intended": "Ideas/Soft gripper naming.md"
+ },
+ {
+  "id": "I127",
+  "lang": "en",
+  "kind": "home",
+  "text": "Spent the morning watching a chatbot write a reward formula, look at the training result, then rewrite the formula with the failure in mind, round after round. The first drafts were awful, the fifth looked better than anything I hand-tuned last spring. What worries me is the bill: every round needs a full learning run, so unless the simulator is quick, the cleverness is bought with electricity. Might try it only on the small stacking task.",
+  "intended": "Papers/Eureka.md"
+ },
+ {
+  "id": "I128",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "下班后绕路去看了那家一直路过却没进去的花店。The woman inside was repotting a cactus with bare hands and a calm face, 我看得入神。买了一小盆多肉，她叮嘱我一个月最多浇一次水，I will probably forget which month it was.",
+  "intended": null
+ },
+ {
+  "id": "I129",
+  "lang": "en",
+  "kind": "home",
+  "text": "My graphics card cannot hold a copy of the big language-and-vision model that I want to adapt, never mind update every weight. The trick is to leave the original numbers frozen and train only two thin matrices per layer whose product nudges the output. The saved file is tiny, so we could keep one little adapter per gripper setup and swap them. Would be nice to find out how few directions are enough.",
+  "intended": "Papers/LoRA.md"
+ },
+ {
+  "id": "I130",
+  "lang": "zh",
+  "kind": "home",
+  "text": "不用专门设计任务，让人随便摆弄机械臂，戳戳这个推推那个，再把这些乱七八糟的录像压缩成一小段一小段的计划。之后给一个目标，网络就从中挑一段合适的接上去。杂乱的数据里重复和出错很多，但覆盖的情形也很多。",
+  "intended": "Papers/Learning latent plans from play.md"
+ },
+ {
+  "id": "I131",
+  "lang": "en",
+  "kind": "near",
+  "text": "Read about thin alloy wires that shorten when you pass current through them and spring back as they cool. As a finger tendon they would need no pump and no tubing, which is tempting. The catch is the cooling: a full cycle takes several seconds, so anything quick would need a fan or a water bath. Wondering if slow and silent might actually suit picking up fruit, where nobody is in a hurry.",
+  "intended": null
+ },
+ {
+  "id": "I132",
+  "lang": "en",
+  "kind": "near",
+  "text": "Went to a seminar on robots that assist in operating theatres, where surgeons said they trust a tool they can feel far more than one that is merely accurate. I thought about how little feedback our hand gives its operator. It does not need to be a medical device to benefit from the idea that a person wants to feel what the machine feels.",
+  "intended": null
+ },
+ {
+  "id": "I133",
+  "lang": "en",
+  "kind": "home",
+  "text": "What I keep admiring is that you never ask the model to be clever about reward at all. You tell it the score you would like at the end of the episode, show it the history so far, and it fills in what a player with that score would do next. Asking for a mediocre outcome gets mediocre behaviour, asking for a great one gets better. It would be interesting to request slightly more than anything in the data and see whether it extrapolates or just freezes.",
+  "intended": "Papers/Decision Transformer.md"
+ },
+ {
+  "id": "I134",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Keep the big language model completely frozen, 中间插一个小模块把图像压成少数几个视觉词，再通过新加的交叉注意力让文字去「看」图。Only the glue gets trained, so a few examples in the prompt are enough to teach a new task. 我想看看这个思路能不能用来让机器人听懂一句简单的口头指令。",
+  "intended": "Papers/Flamingo.md"
+ },
+ {
+  "id": "I135",
+  "lang": "en",
+  "kind": "near",
+  "text": "Wondering whether representing the scene as a network of parts and the relations between them, rather than a grid of pixels, would help when the object is a crumpled bag. Each node would be a patch of cloth, each edge a spring. The learning could pass messages along the edges. It sounds elegant on paper, but getting a clean set of nodes out of a camera image seems like a project of its own.",
+  "intended": null
+ },
+ {
+  "id": "I136",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "不用真的机械臂来示范，手里拿一个夹具，头上绑个运动相机，采集到的视频就能教真正的臂去做。It is cheaper and people can demonstrate anywhere, 比在实验室里遥操作灵活得多。我关心的是夹具上的手指能不能换成我们自己的去录。",
+  "intended": "Papers/UMI.md"
+ },
+ {
+  "id": "I137",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Went to an evening about open hardware where someone released a complete robot hand with drawings, parts list and a build video. 看完我有点惭愧，我们的手指设计至今只存在几个不同版本的文件夹里。Maybe the best thing I can do for the field is write up the mould dimensions properly.",
+  "intended": null
+ },
+ {
+  "id": "I138",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "三年前我还在摆弄那种硬邦邦的夹具，直到被问到能不能握住一个生鸡蛋而不捏碎，试了几次满桌都是蛋液。那天回家 Sam asked why we do not just make it squishy, 我答不上来。后来才明白，刚性结构的脆弱和被动的柔顺，恰好是反过来的两件事。",
+  "intended": "Ideas/为什么做软体手爪.md"
+ },
+ {
+  "id": "I139",
+  "lang": "en",
+  "kind": "none",
+  "text": "Tried a new bakery on the corner where the loaves are sold by weight and the baker writes the price on the bag in felt tip. The rye was dense and sour in a good way. Bought a second one for the freezer and then forgot it in my bag on the bus for most of an afternoon.",
+  "intended": null
+ },
+ {
+  "id": "I140",
+  "lang": "en",
+  "kind": "none",
+  "text": "Went to the council recycling centre with a broken desk chair and had a surprisingly good conversation with the man at the gate about wheels. Apparently every cheap office chair fails in the same place. He pointed me towards the right skip and wished me a good weekend as though I were about to board a ship.",
+  "intended": null
+ },
+ {
+  "id": "I141",
+  "lang": "zh",
+  "kind": "near",
+  "text": "有人做了一只带传感器的手套，戴上以后每个关节的弯曲度都能记下来。想借来让几位同学各抓一遍同样的物体，看看大家的手势有多不一样。不过手套的接线很容易松，一次录制中间断了两回，得先找个人帮忙把它固定好。",
+  "intended": null
+ },
+ {
+  "id": "I142",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "只用两个小时的游戏数据就追平人类，据说关键是三招：让模型自己预测的下一状态要和真实观测对得上，预测一小段价值而不是等到最后，还有修正旧数据过期的问题。It made me rethink what sample efficient means: 不是更多数据，而是让每一份数据教会模型更多。作者来自清华，这点也让我有点自豪。",
+  "intended": "Papers/EfficientZero.md"
+ },
+ {
+  "id": "I143",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "下午在公园的长椅上看见一个老人在喂鸽子，he was wearing a hat with a tiny feather. 他每撒一把就跟鸽子说一句话，好像在点名。I sat for twenty minutes and did not take a single photo, which I am quietly proud of.",
+  "intended": null
+ },
+ {
+  "id": "I144",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "朋友寄来一盒手工做的绿豆糕，including a hand-written note in tiny characters that I had to squint at. 里面写着她搬到了新城市，每天都会走错一次路。I ate three pieces at once and then felt guilty, so I wrapped the rest for tomorrow.",
+  "intended": null
+ },
+ {
+  "id": "I145",
+  "lang": "en",
+  "kind": "none",
+  "text": "The upstairs neighbour has started practising a trumpet at seven in the evening. It is not terrible, it is just persistently slightly flat. Left a polite note under his door with a smiley face and a request for earlier or later. Half expecting him to take it badly, half hoping he will invite me round to hear a proper tune.",
+  "intended": null
+ },
+ {
+  "id": "I146",
+  "lang": "en",
+  "kind": "none",
+  "text": "Went to a friend's engagement party in a pub function room with a buffet of tiny sausages. I was given the job of guarding the cake from children. They were extremely polite and extremely organised in their plot. Failed once, narrowly, and nobody noticed because the icing was lovely and it was dark.",
+  "intended": null
+ },
+ {
+  "id": "I147",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Show the huge language model three or four worked examples inside the prompt, 它就能照着模样做新的题，一个参数都没改。The authors say it seems to recognise the type of task from the examples. 我还不确定这算不算真的在学习，但对机器人来说，示范几次就会做的诱惑太大了，值得认真琢磨。",
+  "intended": "Papers/GPT-3 few-shot.md"
+ },
+ {
+  "id": "I148",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "A colleague keeps her papers in a folder of one-page summaries she writes in her own words immediately after reading, 她说这样三年以后还能想起来为什么读过。I have a pile of PDFs with highlights I cannot decode. 打算从下周起，读完就立刻写三行，不写完不关文件。",
+  "intended": null
+ },
+ {
+  "id": "I149",
+  "lang": "en",
+  "kind": "none",
+  "text": "Dropped my phone on the stairs and the screen has a crack running corner to corner. It works fine, which makes it difficult to justify the repair. Every time I use it my thumb finds the sharp bit. Have decided to live with it until the contract is up and to be careful with swiping the left edge.",
+  "intended": null
+ },
+ {
+  "id": "I150",
+  "lang": "en",
+  "kind": "none",
+  "text": "Went to the swimming baths early and had a whole lane to myself for the first time. Forty lengths in a slow, steady rhythm with the lights rippling on the bottom. An elderly man in the next lane gave me a thumbs up at the end, which I did not deserve, but took.",
+  "intended": null
+ },
+ {
+  "id": "I151",
+  "lang": "zh",
+  "kind": "none",
+  "text": "周末参加了朋友的婚礼，新郎在致辞时哽咽得一句话都说不完，台下的人都在笑，也都在擦眼睛。我坐的那桌有一个小女孩一直在偷吃桌上的糖果，等被发现的时候嘴巴上还有糖粉。那是我今年看到最让人高兴的一幕。",
+  "intended": null
+ },
+ {
+  "id": "I152",
+  "lang": "en",
+  "kind": "home",
+  "text": "The thing I took away from the lecture-style survey is how treacherous it is to learn from a fixed pile of logged robot data. The agent trusts its own estimate for actions nobody ever tried, those estimates are wildly optimistic, and it happily steers straight toward them. So the methods all boil down to staying close to what the logs contain. For our tiny set of demonstrations that is good news, because staying close is what we can afford anyway.",
+  "intended": "Papers/Offline RL tutorial.md"
+ },
+ {
+  "id": "I153",
+  "lang": "en",
+  "kind": "home",
+  "text": "Trying to explain to Priya how a network can teach itself with no labels and no negative examples. One copy sees a cropped view, another slowly-updating copy sees the whole picture, and the first has to agree with the second. The second is just a running average of the first, which somehow stops everything settling on one useless answer. The attention maps it produces end up outlining objects cleanly, which still feels like a magic trick.",
+  "intended": "Papers/DINO.md"
+ },
+ {
+  "id": "I154",
+  "lang": "en",
+  "kind": "none",
+  "text": "There is a heron standing in the canal near the bridge, perfectly still, ignoring joggers, dogs and a child with a toy boat. I stopped for five minutes and it did not move once. Then it flicked its neck and had a fish. I clapped quietly, out of nobody's earshot and slightly embarrassed.",
+  "intended": null
+ },
+ {
+  "id": "I155",
+  "lang": "zh",
+  "kind": "near",
+  "text": "朋友介绍了一种模仿神经元放电的网络，信息只在有事发生的时候才传递，功耗特别低。要是真的能装在手指里，一块小电池可以撑很久。可是训练它比普通网络麻烦得多，目前也没有顺手的工具，我只能先当故事听一听。",
+  "intended": null
+ },
+ {
+  "id": "I156",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "邻居家的小朋友在楼梯口问我，how do you say good morning in your language? 我教了他「早上好」，他练了好几遍，每次都把尾音拖得很长，像在唱歌。第二天碰面，他一本正经地对我说了一遍，我差点笑出声。",
+  "intended": null
+ },
+ {
+  "id": "I157",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "今天尝试把一个很旧的图像分类网络直接拿来看手指拍下来的接触画面，没有任何调整，准确率居然有八成。It makes me suspect that half of the cleverness in our pipeline is unnecessary. 下周把更简单的版本跑完整个实验，再决定要不要保留复杂的那部分。",
+  "intended": null
+ },
+ {
+  "id": "I158",
+  "lang": "zh",
+  "kind": "home",
+  "text": "他们把双臂装在带轮子的小车上，让人推着走，连炒虾、擦桌子这样的家务也能录下来。聪明的地方是和原先固定在桌上的数据一起训练，少量新演示就够了。看视频时我笑了好几遍，因为锅里的虾真的熟了。",
+  "intended": "Papers/Mobile ALOHA.md"
+ },
+ {
+  "id": "I159",
+  "lang": "zh",
+  "kind": "none",
+  "text": "同楼的一个小朋友来敲门，问我能不能借一支胶水，他的作业是做一张贺卡。我找了半天，只有一支快干了的。他一点也不介意，认真地涂了三层，把一朵纸花粘在卡片上，然后送我一张小纸条，上面写着谢谢叔叔。",
+  "intended": null
+ },
+ {
+  "id": "I160",
+  "lang": "zh",
+  "kind": "near",
+  "text": "有人把一层导电的墨水印在柔软的薄膜上，拉伸的时候电阻会变化，可以当成手指的弯曲传感器。印刷出来的线条细得像头发，反复拉几百次就开始裂。想问问做这个的同学，有没有办法给它加一层保护，而不让手指变硬。",
+  "intended": null
+ },
+ {
+  "id": "I161",
+  "lang": "zh",
+  "kind": "none",
+  "text": "眼镜的鼻托松了一边，戴着总是歪。去街角的眼镜店，师傅用小镊子拨了两下就好，没有收钱。我忍不住多买了一块擦镜布，算是回礼，其实家里已经有三块了。",
+  "intended": null
+ },
+ {
+  "id": "I162",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Found an old mixtape in a shoebox, 磁带上用圆珠笔写着「夏天，十七岁」。I do not own anything that can play it any more. 把它放回盒子，想着也许可以托朋友把里面的歌转出来，哪怕只是听第一首。",
+  "intended": null
+ },
+ {
+  "id": "I163",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "今天读到有人用一个很大的语言模型来给机器人写「为什么失败」的解释，the output was articulate and confidently wrong. 我们大概也会忍不住拿来用，但至少要和视频逐条对一遍，不然会被一段好听的废话带偏。",
+  "intended": null
+ },
+ {
+  "id": "I164",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "他们用一种直线式的生成方式来输出一小段动作，而不是逐个编码去猜，所以连续控制比较平滑，叠衣服这样的复杂活也演示得不错。The model itself is not open, 但技术细节够多，足以让我理解思路。想看看这种输出方式对气动手指这么慢的执行器是否合适。",
+  "intended": "Papers/pi0.md"
+ },
+ {
+  "id": "I165",
+  "lang": "en",
+  "kind": "near",
+  "text": "Wondering whether a cheap microphone taped to the base of the finger would hear the moment of contact, the creak of slipping, even the difference between a ripe and an unripe pear. Sound is so much easier to record than touch. The first thing is to find out how much of the pump's own noise swamps it, and whether the lab is quiet enough at night.",
+  "intended": null
+ },
+ {
+  "id": "I166",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Run the whole generation process inside a small compressed picture instead of at full resolution, 然后最后再解码回来，算力一下子少了好几倍。The quality barely drops, because most of the pixels were redundant anyway. 我在想，我们的手指录像一帧也有几百万个像素，真正有用的信息其实只有几个手指的轮廓。",
+  "intended": "Papers/Latent Diffusion.md"
+ },
+ {
+  "id": "I167",
+  "lang": "zh",
+  "kind": "near",
+  "text": "看了一段视频，一大群很小的机器人自己排队、合力搬运比它们重得多的东西，没有谁在指挥。我们总是想把一只手做得很聪明，也许许多只笨手一起干活会更省事。当然，那样的话得先搞清楚它们怎样互相避让，而不是互相碰撞。",
+  "intended": null
+ },
+ {
+  "id": "I168",
+  "lang": "zh",
+  "kind": "near",
+  "text": "读到有人用一层很薄的织物做成机器人的外衣，让里面的气囊鼓起来的时候只能朝一个方向变形。这样就不需要把每个部分都做成不同的厚度了。想试试把我们手上用的旧围巾剪开做个样品，反正不贵，失败了也不心疼。",
+  "intended": null
+ },
+ {
+  "id": "I169",
+  "lang": "en",
+  "kind": "none",
+  "text": "Tried to return a library book two weeks late and the librarian waived the fine because it was my first offence, as she put it. Felt like a minor criminal who had been let off. Borrowed three more as penance, including one about the history of salt that I can already tell I will enjoy.",
+  "intended": null
+ },
+ {
+  "id": "I170",
+  "lang": "zh",
+  "kind": "none",
+  "text": "有一位同学托我帮她带一包东西去机场，对方是她表弟。我在到达厅等了半个小时，一个比我还高的小伙子冲过来，把包拎走，说了一声谢谢就不见了。整件事前后不到一分钟，但我整个下午都觉得自己像个特工。",
+  "intended": null
+ },
+ {
+  "id": "I171",
+  "lang": "en",
+  "kind": "home",
+  "text": "Woke up to the decision email and spent two hours drafting a furious reply about how the person obviously stopped after the abstract. Then I closed the laptop and went for a walk. Two days later the angry paragraphs looked embarrassing, but two of the complaints, a small dataset and a missing comparison, were just correct. The best answer is a calm list of what we will change, not a speech.",
+  "intended": "Ideas/Reviewer 2 post.md"
+ },
+ {
+  "id": "I172",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "视频里遮住一整段时空，只要求网络在特征空间里猜出缺失的部分，never in pixels. 这样它得先弄懂东西怎么动才猜得对。No labels and no negatives, 冻结后的特征却能把不同动作分得很清楚。想拿来试试我们抓取的录像，看看能不能区分成功和滑落。",
+  "intended": "Papers/V-JEPA.md"
+ },
+ {
+  "id": "I173",
+  "lang": "en",
+  "kind": "none",
+  "text": "Phoned my cousin to catch up and we ended up talking for ninety minutes, mostly about whether our grandmother's fridge would still be running when we are old. We decided yes, because it has outlasted three prime ministers and a flood. We agreed to visit it together next spring.",
+  "intended": null
+ },
+ {
+  "id": "I174",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "每一层只需要学在原来的基础上改一点点，因为输入被直接抄了一份加到输出上。The error signal can travel straight back through that shortcut, 所以一百多层也训练得动。Funny that such a tiny change decided whether deep nets worked at all. 组里没人愿意换掉它，因为稳定、快、不出幺蛾子。",
+  "intended": "Papers/ResNet 残差.md"
+ },
+ {
+  "id": "I175",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "让策略一边追求回报，一边尽量保持行为的随机性，鼓励它多试不同做法，不要太早收敛到一条路上。That bonus for randomness is what keeps exploration alive on real hardware, 反正机械臂也没时间重来几百万次。缺点是对温度这个系数比较敏感。",
+  "intended": "Papers/SAC.md"
+ },
+ {
+  "id": "I176",
+  "lang": "en",
+  "kind": "near",
+  "text": "Saw a poster on actuators sealed inside a knitted sleeve, where the pattern of the stitches decides which way the whole thing bends when it fills with air. It is such a cheap way to steer motion without moulding anything. Could the same trick put a bit of grip texture on the inside of a finger? I would have to learn to knit first, which is a perfectly good excuse to ask my gran.",
+  "intended": null
+ },
+ {
+  "id": "I177",
+  "lang": "en",
+  "kind": "near",
+  "text": "Thin plastic films that produce a voltage when bent are tempting as a bending sensor for the finger, because they are almost free and weigh nothing. They only respond to change, though, so they cannot tell you how much a finger is bent while it sits still. I will try one anyway on a spare finger, mostly to find out how noisy the thing is in a real lab.",
+  "intended": null
+ },
+ {
+  "id": "I178",
+  "lang": "zh",
+  "kind": "none",
+  "text": "晚上楼上的人在搬家具，拖椅子的声音此起彼伏。起初很烦，后来仔细一听，竟有一点节奏，像是某种笨拙的鼓点。我把耳机摘下来，靠在沙发上听了一会儿，倒也不坏。大概是人在不抱期望的时候，才会觉得一切都很有趣。",
+  "intended": null
+ },
+ {
+  "id": "I179",
+  "lang": "en",
+  "kind": "near",
+  "text": "Might try letting an evolution-style search mutate and recombine finger designs in simulation overnight, keeping the survivors, then print the three best. It is how nature solved most of its problems and I am impatient with my own guesses. The danger is that the simulator rewards weird shapes that exploit its mistakes, so every winner needs a real print before I believe it.",
+  "intended": null
+ },
+ {
+  "id": "I180",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "A forecast sounds like weather, 但我需要的是脑子里有一幅世界如何运转的图景，能用来选动作的那种。Not what will the next frame be but if I close my fingers now, 这个杯子会怎样。中文里的设想和构想，比预测更接近我要的意思。",
+  "intended": "Ideas/为什么机器人要想象.md"
+ },
+ {
+  "id": "I181",
+  "lang": "en",
+  "kind": "near",
+  "text": "Had coffee with a researcher who builds artificial hands for amputees. She said users reject devices that look clever but are tiring to wear, so weight and battery life matter more than the number of joints. That is the opposite of how our lab talks about hands. I scribbled down three questions about what makes someone keep using a device after the first month.",
+  "intended": null
+ },
+ {
+  "id": "I182",
+  "lang": "zh",
+  "kind": "near",
+  "text": "读到一种方法，用一小批人工合成的怪异样本来测试网络是否容易被骗，比如把图像里加几点肉眼看不见的噪声。我们的抓取网络如果换了个桌布就崩了，也算是一种被骗的形式。想先试试最简单的，看看究竟多少图像就能让它出错。",
+  "intended": null
+ },
+ {
+  "id": "I183",
+  "lang": "en",
+  "kind": "none",
+  "text": "Went to the doctor about a persistent cough and was told to wait and see, and take honey with lemon. The whole thing took six minutes including the walk from the waiting room. I wish all of life's problems could be solved with a nod and a spoonful of something sticky.",
+  "intended": null
+ },
+ {
+  "id": "I184",
+  "lang": "zh",
+  "kind": "near",
+  "text": "参观了一家处理可回收垃圾的工厂，传送带上几十只机械手在高速抓取塑料瓶。让我惊讶的是，工人说最常坏的不是电机，而是被脏东西堵住的吸盘。真实环境和实验室差别太大了，我们那些干净的小物件在这里根本是另一个世界。",
+  "intended": null
+ },
+ {
+  "id": "I185",
+  "lang": "zh",
+  "kind": "home",
+  "text": "想写一篇给外行看的文章，专门讲这类系统不是什么：它不是会拍电影的视频生成器，也不是把所有受力都算清的物理引擎。它只需要在关键的地方猜得对，比如指尖会往哪边偏。开头先放一个常见的误会，再逐条纠正。",
+  "intended": "Ideas/Blog draft - what a world model is not.md"
+ },
+ {
+  "id": "I186",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "刚开始学着用一个叫做 Kalman 的老方法给压力读数做平滑，the idea is to blend what the sensor says with what the physics says should happen next. 比简单的滑动平均聪明很多，尤其在读数突然跳的时候。参数还不会调，估计要花一个晚上慢慢试。",
+  "intended": null
+ },
+ {
+  "id": "I187",
+  "lang": "zh",
+  "kind": "none",
+  "text": "我想把一盆快死的绿萝救活，翻出来一看，根全烂了。剪掉所有的烂根，只留下几段还绿的茎，插在玻璃杯里，放到有光的窗台。现在才第三天，什么也没变，我却每天都忍不住去看一眼，像是在等一个迟到的人。",
+  "intended": null
+ },
+ {
+  "id": "I188",
+  "lang": "zh",
+  "kind": "none",
+  "text": "整理旧照片的时候翻到一张大学时代的合影，有几个人我完全叫不出名字，却记得他们的笑声。隔了这么多年，竟然还会为一张照片突然想念某一个下午。扫描存好以后，又在背面写了日期，免得以后又不记得。",
+  "intended": null
+ },
+ {
+  "id": "I189",
+  "lang": "en",
+  "kind": "home",
+  "text": "Rereading the big overview from 2015 made me notice how many claimed benefits come with a matching cost: safe around people but weak, adaptable but hard to model, cheap to cast but fiddly to sense. The honest takeaway for our hand is that bendiness does not come free, it moves the difficulty from the mechanics into the control. Might build a little table for the thesis with each virtue next to its price.",
+  "intended": "Papers/Rus and Tolley soft robots.md"
+ },
+ {
+  "id": "I190",
+  "lang": "en",
+  "kind": "none",
+  "text": "Sorted through the drawer of cables and found seven chargers for devices I no longer own. Kept two, put the rest in an envelope for the electronics recycling bin, and made a mental vow not to buy anything with a proprietary plug again. Almost certainly a vow I will break within the year.",
+  "intended": null
+ },
+ {
+  "id": "I191",
+  "lang": "zh",
+  "kind": "near",
+  "text": "想学着用一个很简单的方法来挑实验的超参数：先随便试几组，再让一个小程序根据结果推荐下一组。以前都是凭感觉改，一个周末能试八组就算多的。如果这个方法真的管用，每周省下来的时间也许能用来多读几篇论文。",
+  "intended": null
+ },
+ {
+  "id": "I192",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Tried to fix a squeaky door hinge with a drop of oil and ended up with a stain on the carpet. 擦了半天，没擦掉，反而扩大了一圈。The door no longer squeaks, though, and I decided the carpet could take it. 地毯反正也是房东的。",
+  "intended": null
+ },
+ {
+  "id": "I193",
+  "lang": "en",
+  "kind": "near",
+  "text": "The camera on the wrist and the arm disagree about where things are by almost a centimetre, and I finally traced it to a sloppy alignment routine I did in a hurry. Plan: print a checkerboard, hold it in twelve different poses, and solve for the fixed offset properly, then check against a known peg position. Boring, but every later experiment depends on it, so it deserves an afternoon.",
+  "intended": null
+ },
+ {
+  "id": "I194",
+  "lang": "zh",
+  "kind": "home",
+  "text": "这个月连着三个晚上睡不到五小时，早上起来心跳很快。决定周四整天不开会，周日不看邮件，如果还不行就去找医生聊聊。已经答应别人的事先做完，别再接新的。想约朋友吃顿饭，见一个不会问论文进度的人。",
+  "intended": "Ideas/Notes to self about burnout.md"
+ },
+ {
+  "id": "I195",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "读了一篇关于「不确定时就问人」的论文：if the network is unsure it pauses and asks the operator which of two grasps looks better, 一次问一个简单的选择题。我觉得在我们的场景里非常合理，反正本来就有人守着机械臂，不如让他参与进来。",
+  "intended": null
+ },
+ {
+  "id": "I196",
+  "lang": "zh",
+  "kind": "none",
+  "text": "洗衣机在脱水的时候突然发出像拖拉机一样的声音，整个厨房都在抖。我把衣服拿出来重新摆了一遍，声音就小了。原来只是几件牛仔裤全缠在一起。这种问题总是这样，担心半天，其实只需要把东西理一理。",
+  "intended": null
+ },
+ {
+  "id": "I197",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "A former classmate now works on an exoskeleton glove for stroke patients, 他说最大的难点不是力气，而是让一个正在恢复的人愿意每天都戴。Comfort and trust come before performance. 我听完才意识到，我们对「好用」的理解可能太窄了，只算了成功率。",
+  "intended": null
+ },
+ {
+  "id": "I198",
+  "lang": "en",
+  "kind": "home",
+  "text": "One sentence per frame, written the same evening I develop the roll: where I stood, what the light was doing, why I bothered to press the button. Not literature, just enough to jog my memory in five years. Typed into a plain file that sits next to the scans so nothing needs opening to browse. Left it a month last time and could not recall half of what I had been looking at.",
+  "intended": "Ideas/Photo captions.md"
+ },
+ {
+  "id": "I199",
+  "lang": "zh",
+  "kind": "home",
+  "text": "做了一次很系统的比较：同样的示范数据，换不同的算法、不同的观测方式、示范者是熟手还是新手，结果差别有多大。结论是数据质量和有多少人参与录制，比算法的花样更重要。我想在自己的夹持任务上先照着这个流程跑一遍基线。",
+  "intended": "Papers/Robomimic.md"
+ },
+ {
+  "id": "I200",
+  "lang": "en",
+  "kind": "none",
+  "text": "Got my glasses adjusted at the optician after months of them sliding down my nose. The assistant bent the frame with two fingers in about three seconds and charged nothing. I felt silly for putting it off so long, and also strangely grateful, like a person who has been carrying a pebble in a shoe and finally shook it out.",
+  "intended": null
+ },
+ {
+  "id": "I201",
+  "lang": "zh",
+  "kind": "near",
+  "text": "在手腕上贴了一个很小的加速度计，机械臂一碰到东西，读数就会抖一下。比起看画面，这个信号来得更快，大概只要几毫秒。可是臂本身运动时也在抖，要把两种抖分开，需要先录一段什么都没碰到的基准。打算周末做一遍，看看能不能当作碰撞的早期警报。",
+  "intended": null
+ },
+ {
+  "id": "I202",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "格律就像一组硬约束，五个字或七个字、平仄、对仗，你只能在合法的范围里找最好的那个词。Training a network under a penalty feels similar: 目标和限制互相拉扯，最后挤出来的答案反而更准。越是限制多，写出来的东西越有力量，我最近对这点很有体会。",
+  "intended": "Ideas/诗和 loss function.md"
+ },
+ {
+  "id": "I203",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Priya mentioned that one lab ships its dataset with a short video of each trial plus a sheet of notes on what went wrong, 这样别人拿到数据以后不用问就能知道哪些该扔。I love how humble that is. 我们的录像里有一半没人记得为什么多拍了一遍，也许该趁现在把说明补上。",
+  "intended": null
+ },
+ {
+  "id": "I204",
+  "lang": "zh",
+  "kind": "home",
+  "text": "把旧经验存起来再随机抽着重放，另外给目标值单独放一份慢慢更新的参照，这两个小改动让神经网络第一次在街机游戏里稳定地学了下去。想到我们的抓取数据也是一条条按时间排好的，连着训练会让网络只记得刚发生的事，打乱以后效果应该会好很多。",
+  "intended": "Papers/DQN.md"
+ },
+ {
+  "id": "I205",
+  "lang": "zh",
+  "kind": "near",
+  "text": "在博物馆看了一场互动展览，让观众伸手进一个黑箱，摸里面的东西猜是什么。小孩子猜得特别准，大人反而犹豫。我想起我们一直在想办法让机器分辨材质，却很少问一个人到底是怎么在一秒钟里辨别的，也许值得下次带个盲盒到实验室试试。",
+  "intended": null
+ },
+ {
+  "id": "I206",
+  "lang": "zh",
+  "kind": "home",
+  "text": "二零一六年发在自然杂志上的那篇论文，把两张网络分了工，一张负责推荐下一手，一张负责判断局面好坏，再靠搜索把二者串起来。最打动我的是搜索并不是新发明，真正的突破是让网络替它挑出值得多看的分支，省下了巨大的计算量。",
+  "intended": "Papers/围棋 AlphaGo 原版.md"
+ },
+ {
+  "id": "I207",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Spent the evening teaching Sam to play a card game from my childhood, 规则很简单，但他总是把大小弄反。He laughed so hard he fell off the sofa, and the cards went everywhere. 我们最后谁赢了都没数清，却比赢了还开心。",
+  "intended": null
+ },
+ {
+  "id": "I208",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "七十亿参数，建立在一个开源的大语言模型加视觉编码器上，却在多数操作基准上比更大的闭源系统还好。The action comes out as tokens, 一次前向就出结果。If I adapt it, 想在一块显卡上微调，别动大部分权重，先看看能不能控制得住我们的手。",
+  "intended": "Papers/OpenVLA.md"
+ },
+ {
+  "id": "I209",
+  "lang": "zh",
+  "kind": "home",
+  "text": "让一只五指的机械手在仿真里把方块转来转去，累积了相当于一万多年的练习，再原样搬到真实的手上。靠的是把摩擦、重量和颜色全都随机乱改，让网络别依赖任何一种固定设定。结果令人佩服，但我怀疑别的实验室没有这样的算力去复现。",
+  "intended": "Papers/Dactyl 灵巧手.md"
+ },
+ {
+  "id": "I210",
+  "lang": "zh",
+  "kind": "near",
+  "text": "同事推荐了一本讲工匠如何手工制作乐器的书，里面说好的琴匠靠敲木头听声音来决定下刀的位置。读了几章，觉得很多经验和我们调手指壁厚的做法一模一样，只是他们没有传感器。感觉手艺和研究之间的距离，没有想象中那么远。",
+  "intended": null
+ },
+ {
+  "id": "I211",
+  "lang": "en",
+  "kind": "home",
+  "text": "Idea from a talk: train a rich teacher in simulation that knows friction, payload and terrain exactly, then train a second network that has to guess those hidden quantities from the last few seconds of its own joint readings. At deployment only the second network runs. For our fingers the equivalent hidden numbers would be stiffness and surface slipperiness, and the arm's own pressure history might be enough to estimate them.",
+  "intended": "Papers/RMA.md"
+ },
+ {
+  "id": "I212",
+  "lang": "zh",
+  "kind": "home",
+  "text": "每次试验出了岔子都应该当场记下来：日期、哪里坏了、改了什么、下次想试什么。不然一周以后脑子里只剩一句硅胶有点怪。这些零碎的记录以后可以整理成分类，也能给一篇讲踩坑的文章提供证据。",
+  "intended": "Ideas/Failure log.md"
+ },
+ {
+  "id": "I213",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Friend asked me to be a witness at her flat's lease signing, 我只需要在一页纸的右下角签个字。The landlord looked at my signature for a while and then said it looked like a doctor's. 我谦虚地说了声谢谢，其实是写得太快，连自己都看不清。",
+  "intended": null
+ },
+ {
+  "id": "I214",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Booked a table for four on a Friday and then realised only three people had said yes. 打电话改成三个人，对方说没问题，还加了一句「我们最喜欢小桌子」。I felt a little ridiculous for being so anxious about one empty chair.",
+  "intended": null
+ },
+ {
+  "id": "I215",
+  "lang": "zh",
+  "kind": "none",
+  "text": "街上有人在发免费的气球，我拿了一个红色的，走了二十米才想起自己并不需要。后来遇到一个哭着的小姑娘，我就把它递过去了。她愣了一下，接了过去，立刻就不哭了。我觉得这个气球终于有了该有的用处。",
+  "intended": null
+ },
+ {
+  "id": "I216",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "想试试 Bayesian 的办法来挑手指的壁厚：每做一个原型就更新一次对「厚度和弯曲量」关系的看法，then suggest the next thickness to print. 一共只能打印十几个，所以每次选择都要尽量有信息量。回头问问隔壁有没有现成的代码，免得我自己从头写。",
+  "intended": null
+ },
+ {
+  "id": "I217",
+  "lang": "zh",
+  "kind": "none",
+  "text": "朋友送了我一包手工的姜糖，用牛皮纸包着，上面画了一只很丑的小鸭子。吃了一颗，辣得眼睛发热，然后嘴里慢慢回甘。她说这是她奶奶的配方，只在冬天做。我把剩下的放在书桌最上层的抽屉里，打算在写不下去的时候吃一颗。",
+  "intended": null
+ },
+ {
+  "id": "I218",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "今天晚上试着给自己煮了一碗面，就放了葱、酱油和一个荷包蛋。It tasted exactly like the ones my aunt used to make when I was ill. 吃到一半，我停了一下，突然很想给她打个电话，说声谢谢，后来还是发了一条短信。",
+  "intended": null
+ },
+ {
+  "id": "I219",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "曾经和一位做陶艺的朋友聊天，她说手感比技巧更难教：you can feel when the clay is about to collapse long before you can see it. 这和我们想让手指预判物体滑落的想法特别像，只是她的传感器是一生练出来的手掌。",
+  "intended": null
+ },
+ {
+  "id": "I220",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Our budget meeting ended with a surprise: 经费可以多买一个相机，但不能买传感器，因为已经过了采购期。So the question is whether a third camera helps more than an extra week of pilot trials. 我倾向于先把现有设置调好，免得多一个镜头只是多一份麻烦。",
+  "intended": null
+ },
+ {
+  "id": "I221",
+  "lang": "zh",
+  "kind": "home",
+  "text": "四百张底片散落在几块硬盘里，没人记得哪张用的什么机身、什么胶卷、在哪里拍的。打算统一建一份表，把拍摄日期、相机、型号和卷号逐条补上，不确定的日期就写个大概。不然以后想找一张照片，只能一张张翻。",
+  "intended": "Ideas/Film scan archive.md"
+ },
+ {
+  "id": "I222",
+  "lang": "zh",
+  "kind": "home",
+  "text": "策略每次更新都不能走得太远，否则一步走歪，之前学到的东西就全丢了。办法是给新旧两种行为之间的差异设一个上限，在这个范围里尽量往好的方向走。道理像登山时先系好保护绳，慢一点，但不会摔下去。推导太长我没有啃完，只记住了这个直觉。",
+  "intended": "Papers/TRPO.md"
+ },
+ {
+  "id": "I223",
+  "lang": "zh",
+  "kind": "near",
+  "text": "看到一个视频，小型飞行器收起翅膀以后用一对软爪稳稳停在树枝上，落地时的冲击全被爪子吸收了。我们从没想过手可以装在会飞的东西上。那种场合重量要求极严，每一克都得算，我们现在这只手又重又大，显然完全不行。",
+  "intended": null
+ },
+ {
+  "id": "I224",
+  "lang": "zh",
+  "kind": "none",
+  "text": "街角新开了一家小书店，门口摆着一排旧的连环画，价格都很便宜。我翻到一本小时候看过的，里面的画几乎和记忆里一模一样，连折角的地方都像是我自己折的。最后买下它，花了五块钱，路上舍不得放进包里，一直捧在手里。",
+  "intended": null
+ },
+ {
+  "id": "I225",
+  "lang": "en",
+  "kind": "home",
+  "text": "Found a camera-in-a-pad touch sensor small enough to fit on a fingertip and cheap enough that we could put one on every finger. The price per unit is a fraction of the older research designs, and the resolution is good enough to pick out the edge of a coin. Should ask Marta whether the equipment budget stretches to three, and check if the pad survives being pressed against sharp rim edges in the bowl tests.",
+  "intended": "Papers/DIGIT.md"
+ },
+ {
+  "id": "I226",
+  "lang": "en",
+  "kind": "near",
+  "text": "Someone pointed out after the talk that my red and green curves are indistinguishable for about one viewer in twelve. Went home and swapped them for a blue and orange pair with different line styles, and checked the figure in greyscale as well. It is a ten-minute fix I should have made years ago, and now I cannot unsee how many of my old figures rely on that red and green contrast.",
+  "intended": null
+ },
+ {
+  "id": "I227",
+  "lang": "zh",
+  "kind": "near",
+  "text": "今天在厨房观察妈妈拿豆腐，她用两根手指轻轻托着，一点点把力气收进去，豆腐一点都没碎。我试了三次，碎了两次。大概因为她提前知道每块豆腐有多软。机器要在碰到之前就知道这一点，真是个不小的要求，我想把这个画面做成讲座的开头。",
+  "intended": null
+ },
+ {
+  "id": "I228",
+  "lang": "en",
+  "kind": "home",
+  "text": "Booked the early slot again before my inbox opens and, for once, nothing interrupted it. Ninety quiet minutes produced two proper pages of the methods section, more than the whole of last week. The slot only survives if I switch off the phone and refuse to peek at anything. Nine o'clock meetings keep trying to creep into it, so I am putting a stubborn calendar block on the days nobody ever books.",
+  "intended": "Ideas/Writing mornings.md"
+ },
+ {
+  "id": "I229",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "不去还原被遮住的像素，而是让网络预测这些区域在抽象空间里应该是什么样子。That seems more sensible to me, 因为像素里有太多无关紧要的纹理和光线噪声。听完讲座以后我在想，同样的办法能不能用在我们的压力曲线上，只猜发生了什么，而不是每一格的数值。",
+  "intended": "Papers/I-JEPA.md"
+ },
+ {
+  "id": "I230",
+  "lang": "en",
+  "kind": "home",
+  "text": "Tried giving a language model a short list of functions that find objects and move the end of the arm, then asking it to write the program for putting the red block left of the sponge. It worked first time on tidy tables and fell apart when I added the word gently. Programs have no word for gently. A system that writes its own scripts is only as capable as the vocabulary of the functions we hand it.",
+  "intended": "Papers/Code as Policies.md"
+ },
+ {
+  "id": "I231",
+  "lang": "en",
+  "kind": "near",
+  "text": "Our shared bibliography file has at least thirty entries with the same paper under different keys, and half of them lack the year. Spent the evening merging duplicates and adopting a rule: first author surname, year, one word. It feels petty but every time I add a citation I lose five minutes hunting for the right key, so the saving will return within a month.",
+  "intended": null
+ },
+ {
+  "id": "I232",
+  "lang": "en",
+  "kind": "near",
+  "text": "Sat next to a first-year undergraduate for two hours while she wrote her first control script, saying nothing unless she asked. She fixed three bugs on her own by reading the error aloud. I came away convinced that the most helpful thing a supervisor can do is stay quiet and look interested. Might offer the same afternoon every fortnight if she is willing.",
+  "intended": null
+ },
+ {
+  "id": "I233",
+  "lang": "en",
+  "kind": "home",
+  "text": "Proposal for Thursday's session: whoever presents spends the time on what the article does not show, the controls that are missing, the claim the plots barely support, instead of summarising the successes. Forty minutes, no slides, and the presenter then leads the questions. I think people will study more carefully if they know they will be asked to criticise, and the polite silence we have now might finally break.",
+  "intended": "Ideas/Lab reading group format.md"
+ },
+ {
+  "id": "I234",
+  "lang": "en",
+  "kind": "home",
+  "text": "Hiding three quarters of an image and asking the network to paint the missing patches sounds like it should be impossible, yet that is exactly what makes it learn something. With only a quarter visible, copying neighbours does not work, so it has to understand objects. I wonder what the equivalent is for finger-pressure traces: blank out most of a grasp and ask for the rest. Maybe the ratio should be even more extreme because the signal is so smooth.",
+  "intended": "Papers/MAE.md"
+ },
+ {
+  "id": "I235",
+  "lang": "zh",
+  "kind": "home",
+  "text": "每次下到开局的分岔口就卡壳，明明背过。想做个小练习：给一个局面，要我走出下一手，答错了第二天再考，答对了隔几天再考。先只收六七个最常遇到的角部变化，每个附一句为什么这么走。也可能背谱根本没用，该多看高手的实战。",
+  "intended": "Ideas/Go joseki trainer.md"
+ },
+ {
+  "id": "I236",
+  "lang": "zh",
+  "kind": "near",
+  "text": "有一种传感器，手指还没碰到物体就能感觉到它靠近，靠的是电场的细微变化。如果能装在手指内侧，也许就能在接触之前减速，不会一下子撞过去。试用了样品，对金属特别敏感，对水果几乎没反应，真可惜。",
+  "intended": null
+ },
+ {
+  "id": "I237",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Went for a haircut and the stylist, a very young woman, 竟然问我是不是学生。I almost kissed her. 付钱的时候给了双倍的小费，回家路上一直在摸自己的头发，像一个虚荣的老头。",
+  "intended": null
+ },
+ {
+  "id": "I238",
+  "lang": "en",
+  "kind": "home",
+  "text": "Prettier frames do not by themselves prove the system understands anything about physics. A clip of a glass falling can look right while the glass passes through the table two frames later. For me the test is whether you could use the generator to choose between two actions and be right more often than chance. Until someone shows that, I would call the thing a very good film-maker, not a simulator.",
+  "intended": "Papers/Is Sora a world model.md"
+ },
+ {
+  "id": "I239",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "读到一种把大模型压成很小、跑在手机上的办法：让一个小模型模仿大模型的输出，而不是直接去拟合标签。It reminded me that the soft targets carry information the hard labels throw away. 如果将来要把网络放进手指里的小板子，大概也得走这一步。",
+  "intended": null
+ },
+ {
+  "id": "I240",
+  "lang": "en",
+  "kind": "near",
+  "text": "Someone at the seminar described fingers made of water-rich gel, transparent and slightly sticky, that can pick up wet and slippery things like peeled fruit. They dry out within a day if left in open air, which sounds like a nightmare for a bench that runs for weeks. Still, nothing else I have seen hugs a wet surface so well, so I put the group's contact on my list to email.",
+  "intended": null
+ },
+ {
+  "id": "I241",
+  "lang": "en",
+  "kind": "home",
+  "text": "Forty minutes of wobbling train each way, and lately my plan has been to digest dense PDFs from a phone screen. Nothing sticks, just scrolling and nodding. Puzzles and spoken-word shows work much better in that setting, while serious study belongs at a desk with a clear head. Accepting that some kinds of attention do not travel feels like a relief.",
+  "intended": "Ideas/Why I stopped reading papers on the tube.md"
+ },
+ {
+  "id": "I242",
+  "lang": "zh",
+  "kind": "near",
+  "text": "今天开始记录每次开机时空气压缩机的声音，用手机录一小段，标上日期。听起来很傻，但它的声音一旦变了，往往意味着有什么东西快要坏了。以前老师傅就是靠听声音判断机器的状态，我想把这种经验留下一点点。",
+  "intended": null
+ },
+ {
+  "id": "I243",
+  "lang": "zh",
+  "kind": "none",
+  "text": "有一支笔不见了，我翻遍了所有的口袋和抽屉，最后在冰箱上面的盒子里找到了它。我完全想不起来自己什么时候把它放在那里。又一次证明，我的记忆力在没有人监督的时候特别不靠谱。",
+  "intended": null
+ },
+ {
+  "id": "I244",
+  "lang": "en",
+  "kind": "home",
+  "text": "What stays with me is that the agent is never told the rules. It only learns to predict three things from an imagined internal state: how good the position is, what immediate reward follows, and which move to favour. Everything else about the world can stay blurry. If that is enough to beat people at board games, maybe our hand model only needs to predict whether the object stays held, not paint what the finger looks like.",
+  "intended": "Papers/MuZero.md"
+ },
+ {
+  "id": "I245",
+  "lang": "en",
+  "kind": "home",
+  "text": "A single regression head averages whenever there are two valid answers, so if people sometimes reach around the left and sometimes the right of an obstacle, the network learns to go straight through it. The alternative is to learn a score for every action given what is seen and then search for the best-scoring one. That lets the model hold two peaks at once. The price is an optimisation at run time for every action, which hurts at control rates.",
+  "intended": "Papers/Implicit BC.md"
+ },
+ {
+  "id": "I246",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "一位师姐说她每次做完大的实验，都会写一页「如果重来一次我会怎么做」，then file it with the data. 我觉得这个习惯比日志本身更有价值，因为日志只记发生了什么，而这一页记的是学到了什么。打算从这个月开始照着做。",
+  "intended": null
+ },
+ {
+  "id": "I247",
+  "lang": "en",
+  "kind": "near",
+  "text": "Read how large language models can have a small cheap model guess several words ahead and then have the big one check them all in one go, accepting the guesses that match. Same answers, faster. It is a lovely trick and I keep thinking of an analogue for robots: a quick reflex proposing the next ten motions while a slower planner only vetoes the bad ones.",
+  "intended": null
+ },
+ {
+  "id": "I248",
+  "lang": "zh",
+  "kind": "home",
+  "text": "几种驱动方式各有各的脾气：充气的出力大但管路麻烦，靠线拉的简单好控，把细粉装进袋子再抽真空的能适应怪形状，静电吸附的轻薄却怕灰尘。选哪种取决于要拿什么，不存在最好的一种。我们先把自己的约束写清楚，再决定走哪条路。",
+  "intended": "Papers/Soft grippers review 软体抓手.md"
+ },
+ {
+  "id": "I249",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Went to a tiny cinema that has only twenty seats, 放的是一部老电影，字幕有一半被前排的头挡住。The projector clicked loudly the whole time, and somehow that made the whole thing better. 散场的时候大家都不太想走，站在门口聊了一会儿。",
+  "intended": null
+ },
+ {
+  "id": "I250",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Dad asked whether it just means the machine learns from watching videos, 妈妈则问有什么用。想用下棋来解释：高手落子前先在脑子里推几步，机器也一样，先在内部演一遍再动手。做饭也行，第一次做新菜时人会先想一想步骤。避开 neural network 这些词。",
+  "intended": "Ideas/给爸妈讲我的工作.md"
+ }
+]

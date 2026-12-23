@@ -1,0 +1,5 @@
+public synchronized void addMeasurement(double value) {
+    measurements.addLast(value);
+    while (measurements.size() > capacity) measurements.removeFirst();
+    notifyAll();
+}

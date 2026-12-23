@@ -1,0 +1,1 @@
+<Relationships><Relationship Id="pic" Target="media/flower.png" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"/><Relationship Id="remote" Target="https://example.com/article" TargetMode="External" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink"/></Relationships>

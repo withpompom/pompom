@@ -1,0 +1,6 @@
+const jobs = endpoints.map(async endpoint => {
+  const reply = await fetch(endpoint);
+  return { endpoint, status: reply.status };
+});
+const settled = await Promise.allSettled(jobs);
+console.table(settled.filter(result => result.status === 'fulfilled'));

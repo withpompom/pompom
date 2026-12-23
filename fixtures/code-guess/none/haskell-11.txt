@@ -1,0 +1,5 @@
+parsePort :: String -> Maybe Int
+parsePort raw = do
+  port <- readMaybe raw
+  guard (port > 1023 && port < 65536)
+  pure port

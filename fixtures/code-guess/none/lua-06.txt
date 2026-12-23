@@ -1,0 +1,9 @@
+local listeners = {}
+function subscribe(callback)
+    table.insert(listeners, callback)
+    return function()
+        for index, current in ipairs(listeners) do
+            if current == callback then table.remove(listeners, index); break end
+        end
+    end
+end

@@ -1,0 +1,9 @@
+[[stations]]
+id = "east-bank"
+latitude = 53.32
+longitude = -6.21
+
+[[stations]]
+id = "garden-gate"
+latitude = 53.34
+longitude = -6.18

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "example-01",
+    "example": true,
+    "lang": "en",
+    "text": "Raised the monitor for [[Home/Desk setup|Desk setup]] today; my neck felt better by lunch.",
+    "labels": ["Home/Desk setup.md"]
+  },
+  {
+    "id": "example-02",
+    "example": true,
+    "lang": "zh",
+    "text": "今天拆开检查了[[洗衣机异响]]，滚筒边缘找到一枚硬币，取出来之后安静多了。",
+    "labels": ["Home/洗衣机异响.md"]
+  },
+  {
+    "id": "example-03",
+    "example": true,
+    "lang": "mixed",
+    "text": "今天试了 [[Projects/Gripper/Pump noise|Pump noise]] 里说的办法, the reservoir helped a little but the table still shakes.",
+    "labels": ["Projects/Gripper/Pump noise.md"]
+  },
+  {
+    "id": "example-04",
+    "example": true,
+    "lang": "en",
+    "text": "The washer stopped rattling after I removed a coin; added that result to [[Home/洗衣机异响|the repair note]].",
+    "labels": ["Home/洗衣机异响.md"]
+  },
+  {
+    "id": "example-05",
+    "example": true,
+    "lang": "zh",
+    "text": "把显示器垫高之后，今天下午脖子没有那么酸了，灯也换到右边。[[Home/Desk setup|桌面布置]]还需要继续调整。",
+    "labels": ["Home/Desk setup.md"]
+  },
+  {
+    "id": "example-06",
+    "example": true,
+    "lang": "mixed",
+    "text": "关于[[气泵选型]]，the quieter model arrived today, 试了十分钟没有明显发热，tomorrow we can measure the pressure.",
+    "labels": ["Projects/Gripper/气泵选型.md"]
+  },
+  {
+    "id": "example-07",
+    "example": true,
+    "lang": "en",
+    "text": "Moved the lamp to the other side and raised the screen with a wooden box. #desk-setup",
+    "labels": ["Home/Desk setup.md"]
+  },
+  {
+    "id": "example-08",
+    "example": true,
+    "lang": "zh",
+    "text": "今天终于找到了滚筒里面那枚硬币，甩干时不再响了。#洗衣机异响",
+    "labels": ["Home/洗衣机异响.md"]
+  },
+  {
+    "id": "example-09",
+    "example": true,
+    "lang": "mixed",
+    "text": "今天把灯移开了，the keyboard is easier to see now and my shoulders feel better. #DESK-SETUP",
+    "labels": ["Home/Desk setup.md"]
+  },
+  {
+    "id": "example-10",
+    "example": true,
+    "lang": "en",
+    "text": "Desk setup needs another tweak: the new riser is steady but the lamp cable is too short.",
+    "labels": ["Home/Desk setup.md"]
+  },
+  {
+    "id": "example-11",
+    "example": true,
+    "lang": "zh",
+    "text": "洗衣机异响这次有了线索，硬币卡在密封圈旁边，取出来再试一次。",
+    "labels": ["Home/洗衣机异响.md"]
+  },
+  {
+    "id": "example-12",
+    "example": true,
+    "lang": "mixed",
+    "text": "Pump noise 今天明显小了，the rubber feet help more than I expected, 但桌面还是有点抖。",
+    "labels": ["Projects/Gripper/Pump noise.md"]
+  },
+  {
+    "id": "example-13",
+    "example": true,
+    "lang": "en",
+    "text": "# Desk setup\n\nDesk setup still makes my shoulder ache; the screen is now too far to the left.",
+    "labels": ["Home/Desk setup.md"]
+  },
+  {
+    "id": "example-14",
+    "example": true,
+    "lang": "mixed",
+    "text": "- Added rubber feet after reading [[Pump noise]]; the quieter pump also changes our tests. #气泵选型",
+    "labels": ["Projects/Gripper/Pump noise.md", "Projects/Gripper/气泵选型.md"]
+  },
+  {
+    "id": "example-15",
+    "example": true,
+    "lang": "en",
+    "text": "I left the umbrella on the bus again, then bought a sandwich and walked home in the drizzle.",
+    "labels": []
+  },
+  {
+    "id": "example-16",
+    "example": true,
+    "lang": "zh",
+    "text": "出门才发现袜子穿反了，回家路上又忘了买盐，今天真是迷迷糊糊。",
+    "labels": []
+  },
+  {
+    "id": "example-17",
+    "example": true,
+    "lang": "mixed",
+    "text": "今天有点困，just a quiet walk around the block, 没有什么特别的事情。",
+    "labels": []
+  },
+  {
+    "id": "example-18",
+    "example": true,
+    "lang": "en",
+    "text": "Reference tabs left open, unrelated to one another: [[Desk setup]], [[Pump noise]], [[洗衣机异响|washer]], [[气泵选型|pump choice]].",
+    "labels": []
+  },
+  {
+    "id": "example-19",
+    "example": true,
+    "lang": "en",
+    "text": "Desk setups in the shop all looked too shiny; I was only passing through on my way to the bus.",
+    "labels": []
+  },
+  {
+    "id": "example-20",
+    "example": true,
+    "lang": "en",
+    "text": "[[Home/Desk setup|The desk]] needs a riser and [[Home/Bookshelf build|the bookshelf]] needs a second support; two small jobs for Sunday.",
+    "labels": ["Home/Desk setup.md", "Home/Bookshelf build.md"]
+  }
+]

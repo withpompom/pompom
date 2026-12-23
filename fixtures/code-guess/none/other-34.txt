@@ -1,0 +1,11 @@
+class ReadingCard extends StatelessWidget {
+  const ReadingCard({super.key, required this.voltage});
+  final double voltage;
+  @override
+  Widget build(BuildContext context) {
+    return Card(child: Padding(
+      padding: const EdgeInsets.all(16),
+      child: Text('${voltage.toStringAsFixed(3)} V'),
+    ));
+  }
+}

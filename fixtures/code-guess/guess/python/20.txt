@@ -1,0 +1,5 @@
+# 保留原始顺序，去掉空白标签
+labels = list(dict.fromkeys(
+    label.strip() for label in raw_labels if label.strip()
+))
+print('整理后的标签：' + '、'.join(labels))

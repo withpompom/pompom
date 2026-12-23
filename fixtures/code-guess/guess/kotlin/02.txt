@@ -1,0 +1,5 @@
+suspend fun refreshInventory(store: InventoryStore): List<Item> = coroutineScope {
+    val local = async { store.readLocal() }
+    val remote = async { store.fetchRemote() }
+    (local.await() + remote.await()).distinctBy { it.sku }
+}

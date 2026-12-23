@@ -1,0 +1,5 @@
+await foreach (var message in channel.Reader.ReadAllAsync(stoppingToken))
+{
+    logger.LogInformation("Delivering batch {BatchId}", message.BatchId);
+    await sender.SendAsync(message, stoppingToken);
+}

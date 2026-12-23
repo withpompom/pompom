@@ -1,0 +1,8 @@
+enum class Severity : unsigned char { info, warning, error };
+std::string_view label(Severity level) {
+    switch (level) {
+        case Severity::warning: return "warning";
+        case Severity::error: return "error";
+        default: return "info";
+    }
+}

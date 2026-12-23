@@ -1,0 +1,7 @@
+Public Function TotalCents(entries As IEnumerable(Of Payment)) As Long
+    Dim total As Long = 0
+    For Each entry As Payment In entries
+        If entry.Posted Then total += entry.Cents
+    Next
+    Return total
+End Function

@@ -1,0 +1,146 @@
+# What the public repository is made of (docs/release-plan.md, section 1, "Export, do not copy"),
+# read by scripts/release/export.ts. One rule a line: a file, or a folder ending in "/"; a line
+# starting with "!" takes out what a line above let in. Anything not let in stays out. A few
+# things never go, whatever this says (NEVER in the script): the working notes for Claude (CLAUDE.md,
+# REVIEW.md, .claude/), the
+# private procedures, the cloud task logs, the API and backup scripts, and LEAP until it is released.
+
+# The top-level files
+README.md
+LICENSE
+AGENTS.md
+CONTRIBUTING.md
+SECURITY.md
+CODE_OF_CONDUCT.md
+CHANGELOG.md
+ACKNOWLEDGEMENTS.md
+# Written by the export itself (scripts/release/export.ts), so tracked in the public repository
+THIRD_PARTY_NOTICES.txt
+.gitignore
+.nvmrc
+biome.json
+package.json
+pnpm-lock.yaml
+pnpm-workspace.yaml
+tsconfig.base.json
+tsconfig.json
+vitest.config.ts
+vitest.unit.config.ts
+patches/
+vendor/
+.github/
+
+# The code and its tests
+apps/
+packages/
+test/
+bench/
+scripts/
+fixtures/
+release/
+
+# Scripts made for one job (pictures of one change, a gate already passed, a spike), which nothing public
+# uses or names: they stay private. A test holds every other script directly in scripts/ to being named.
+!scripts/backlink-count-shots.ts
+!scripts/bar-words-shots.ts
+!scripts/clip-gate.ts
+!scripts/clip-today-shots.ts
+!scripts/day-calendar-shots.ts
+!scripts/emoji-picker-shots.ts
+!scripts/find-replace-shots.ts
+!scripts/folder-icon-shots.ts
+!scripts/folder-page-shots.ts
+!scripts/gap-cursor-shots.ts
+!scripts/gate-ask.ts
+!scripts/handoff-history-clean.py
+!scripts/header-tools-shots.ts
+!scripts/heading-shots.ts
+!scripts/history-props-shots.ts
+!scripts/import-unzipped-shots.ts
+!scripts/key-where-shots.ts
+!scripts/later-list-shots.ts
+!scripts/left-toggle-shots.ts
+!scripts/link-card-shots.ts
+!scripts/link-titles-gate.ts
+!scripts/links-drawn-audit.ts
+!scripts/links-prototype.ts
+!scripts/meaning-card-shots.ts
+!scripts/mermaid-shots.ts
+!scripts/move-button-shots.ts
+!scripts/move-word-shots.ts
+!scripts/narrow-shots.ts
+!scripts/nav-pill-shots.ts
+!scripts/note-files-shots.ts
+!scripts/note-pin-shots.ts
+!scripts/one-page-sweep.ts
+!scripts/picture-hit-shots.ts
+!scripts/rail-order-shots.ts
+!scripts/rename-row-shots.ts
+!scripts/reveal-shots.ts
+!scripts/rhythm-enter-shots.ts
+!scripts/screenshots-setting-shots.ts
+!scripts/settings-words-shots.ts
+!scripts/smart-table-shots.ts
+!scripts/spike-rhythm.ts
+!scripts/suggest-echoes-shots.ts
+!scripts/today-auto-shots.ts
+!scripts/toggle-shots.ts
+!scripts/undo-words-shots.ts
+
+# Working notes that sit beside the code: a task's progress log, two briefs for a test's writers, and
+# the list of checks made by hand before a package
+!packages/testkit/src/edge/PROGRESS.md
+!bench/filing-sure/work/labeller-brief.md
+!bench/filing-sure/work/writer-brief.md
+!test/whiskers/BY-HAND.md
+
+# The design, after a read for personal details at the final pass
+design/
+# The committed screen pictures show older versions of the app (16 December 2026)
+!design/screens/
+design/screens/README.md
+# Mockups of a feature not yet decided
+!design/mockups/outside-files-editing-dark-1280.png
+!design/mockups/outside-files-editing-dark-390.png
+!design/mockups/outside-files-editing-light-1280.png
+!design/mockups/outside-files-editing-light-390.png
+!design/mockups/outside-files-entry-dark-1280.png
+!design/mockups/outside-files-entry-dark-390.png
+!design/mockups/outside-files-entry-light-1280.png
+!design/mockups/outside-files-entry-light-390.png
+!design/mockups/outside-files-files-dark-1280.png
+!design/mockups/outside-files-files-dark-390.png
+!design/mockups/outside-files-files-light-1280.png
+!design/mockups/outside-files-files-light-390.png
+!design/mockups/outside-files-findkept-dark-1280.png
+!design/mockups/outside-files-findkept-dark-390.png
+!design/mockups/outside-files-findkept-light-1280.png
+!design/mockups/outside-files-findkept-light-390.png
+!design/mockups/outside-files-reversal-dark-1280.png
+!design/mockups/outside-files-reversal-dark-390.png
+!design/mockups/outside-files-reversal-light-1280.png
+!design/mockups/outside-files-reversal-light-390.png
+!design/mockups/outside-files-states-dark-1280.png
+!design/mockups/outside-files-states-dark-390.png
+!design/mockups/outside-files-states-light-1280.png
+!design/mockups/outside-files-states-light-390.png
+!design/mockups/outside-files-vaults-dark-1280.png
+!design/mockups/outside-files-vaults-dark-390.png
+!design/mockups/outside-files-vaults-light-1280.png
+!design/mockups/outside-files-vaults-light-390.png
+!design/mockups/source/outside-files.html
+
+# docs/ is private by default (decided 8 December 2026: "docs/ private by default + an explicit
+# allow list"): only the files named below go, after the same read, each by its own name, so a new
+# doc or picture stays private until it is listed here. "!docs/" marks every doc as left out on
+# purpose; the lines after it let the listed ones back in. Plans, briefs, spikes and phase notes
+# stay private.
+!docs/
+docs/known-issues.md
+docs/privacy.md
+docs/running-the-tests.md
+
+# withpompom.com: the site is public already; the friends' link code lives only in R2 and private run notes
+site/
+
+# Private runners, their tests and lane plans are refused by NEVER and RUNNER_PATH in the exporter.

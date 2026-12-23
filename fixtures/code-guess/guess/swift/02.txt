@@ -1,0 +1,6 @@
+func loadSnapshot(from url: URL) throws -> Snapshot {
+    let data = try Data(contentsOf: url)
+    let decoder = JSONDecoder()
+    decoder.dateDecodingStrategy = .iso8601
+    return try decoder.decode(Snapshot.self, from: data)
+}

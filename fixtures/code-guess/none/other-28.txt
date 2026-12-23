@@ -1,0 +1,10 @@
+diff --git a/notes/route.txt b/notes/route.txt
+index 8c319e2..0b4a291 100644
+--- a/notes/route.txt
++++ b/notes/route.txt
+@@ -1,3 +1,4 @@
+ Meet beside the harbour gate.
+-Take the ridge path after the bridge.
++Take the lower path after the bridge.
++The ridge is closed while the steps are repaired.
+ Finish at the village shop.

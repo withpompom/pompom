@@ -1,0 +1,4 @@
+data class Reading(val sensor: String, val value: Double, val valid: Boolean)
+val averages = readings.filter { it.valid }
+    .groupBy { it.sensor }
+    .mapValues { (_, group) -> group.map { it.value }.average() }

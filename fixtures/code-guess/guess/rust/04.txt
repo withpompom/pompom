@@ -1,0 +1,5 @@
+enum UploadState {
+    Waiting,
+    Sending { received: u64, total: u64 },
+    Failed(std::io::Error),
+}

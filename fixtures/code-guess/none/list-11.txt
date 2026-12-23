@@ -1,0 +1,3 @@
+- [x] Confirm which measurements use millimetres
+- [ ] Mark uncertain values with a visible note
+- [ ] Keep the raw readings beside the corrected series

@@ -1,0 +1,4 @@
+Merge made by the 'ort' strategy.
+ docs/fieldwork.md   | 12 +++++++++---
+ maps/river.svg     |  4 ++--
+ 2 files changed, 11 insertions(+), 5 deletions(-)

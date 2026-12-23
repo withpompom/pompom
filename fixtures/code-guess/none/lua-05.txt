@@ -1,0 +1,6 @@
+local ok, result = pcall(read_snapshot, snapshot_path)
+if not ok then
+    io.stderr:write("snapshot failed: ", tostring(result), "\n")
+    return false
+end
+return result

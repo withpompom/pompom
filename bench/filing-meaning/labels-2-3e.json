@@ -1,0 +1,1997 @@
+[
+ {
+  "id": "L090",
+  "labels": [],
+  "why": "charity shop coat"
+ },
+ {
+  "id": "I193",
+  "labels": [
+   "Research/Robot learning/Camera placement.md"
+  ],
+  "why": "camera calibration procedure"
+ },
+ {
+  "id": "J120",
+  "labels": [
+   "Work/Lab/Tom thesis chapter plan.md"
+  ],
+  "why": "thesis chapter order and deadlines"
+ },
+ {
+  "id": "K004",
+  "labels": [
+   "Go/AlphaGo and world models.md"
+  ],
+  "why": "board position count, 10^170"
+ },
+ {
+  "id": "N221",
+  "labels": [
+   "Money/钱的焦虑.md"
+  ],
+  "why": "worry loop about parents and savings"
+ },
+ {
+  "id": "M179",
+  "labels": [],
+  "why": "ladder and bulb"
+ },
+ {
+  "id": "H005",
+  "labels": [],
+  "why": "time to contact idea, no note"
+ },
+ {
+  "id": "M068",
+  "labels": [],
+  "why": "neighbour watering tree"
+ },
+ {
+  "id": "L055",
+  "labels": [],
+  "why": "fridge soup note"
+ },
+ {
+  "id": "O165",
+  "labels": [],
+  "why": "bag zip repair"
+ },
+ {
+  "id": "M229",
+  "labels": [],
+  "why": "phone album clean-up"
+ },
+ {
+  "id": "I086",
+  "labels": [],
+  "why": "prosthesis article"
+ },
+ {
+  "id": "I047",
+  "labels": [
+   "Projects/Gripper/Finger geometry sketch.md"
+  ],
+  "why": "searching wall thickness and chamber spacing"
+ },
+ {
+  "id": "L105",
+  "labels": [],
+  "why": "new pen"
+ },
+ {
+  "id": "M212",
+  "labels": [],
+  "why": "running in heat"
+ },
+ {
+  "id": "O139",
+  "labels": [
+   "Ideas/翻译 robot terms.md"
+  ],
+  "why": "robot terms in Chinese"
+ },
+ {
+  "id": "H061",
+  "labels": [
+   "Code/the off-by-one frame.md"
+  ],
+  "why": "actions misaligned by one frame"
+ },
+ {
+  "id": "M139",
+  "labels": [
+   "Running/Run log March.md"
+  ],
+  "why": "March weekly mileage"
+ },
+ {
+  "id": "N205",
+  "labels": [
+   "Cooking/豆花蘸水.md"
+  ],
+  "why": "mum's dipping sauce"
+ },
+ {
+  "id": "L101",
+  "labels": [],
+  "why": "street piano"
+ },
+ {
+  "id": "J229",
+  "labels": [
+   "Projects/Gripper/Slip detection idea.md"
+  ],
+  "why": "slip from pressure oscillations"
+ },
+ {
+  "id": "K116",
+  "labels": [
+   "Money/买围棋棋盘.md"
+  ],
+  "why": "handling slate and shell stones in a shop"
+ },
+ {
+  "id": "K234",
+  "labels": [],
+  "why": "mean versus median teaching example"
+ },
+ {
+  "id": "O230",
+  "labels": [],
+  "why": "father's receipt habit"
+ },
+ {
+  "id": "L241",
+  "labels": [
+   "Books/Foyles 逛书店.md"
+  ],
+  "why": "bookshop visit and Chinese shelf"
+ },
+ {
+  "id": "H020",
+  "labels": [],
+  "why": "keyboard earrings"
+ },
+ {
+  "id": "M040",
+  "labels": [
+   "Running/早起跑步还是下班跑.md"
+  ],
+  "why": "morning or evening run decision"
+ },
+ {
+  "id": "N178",
+  "labels": [],
+  "why": "old lyrics notebook"
+ },
+ {
+  "id": "K046",
+  "labels": [
+   "Research/World models/Uncertainty from ensembles.md"
+  ],
+  "why": "ensemble disagreement as exploration signal"
+ },
+ {
+  "id": "I025",
+  "labels": [
+   "Papers/Genie.md"
+  ],
+  "why": "unlabelled video world with latent actions"
+ },
+ {
+  "id": "O019",
+  "labels": [
+   "Chinese/成语整理.md",
+   "Chinese/成语 in lab meeting.md"
+  ],
+  "why": "four-character phrase about priorities"
+ },
+ {
+  "id": "J085",
+  "labels": [
+   "Projects/Gripper/Hysteresis in finger bend.md"
+  ],
+  "why": "up and down pressure traces differ"
+ },
+ {
+  "id": "M216",
+  "labels": [],
+  "why": "new notebook"
+ },
+ {
+  "id": "J105",
+  "labels": [],
+  "why": "street cellist"
+ },
+ {
+  "id": "J100",
+  "labels": [],
+  "why": "odd sock"
+ },
+ {
+  "id": "N006",
+  "labels": [],
+  "why": "air fryer"
+ },
+ {
+  "id": "I139",
+  "labels": [],
+  "why": "bakery"
+ },
+ {
+  "id": "M234",
+  "labels": [],
+  "why": "fringe cut"
+ },
+ {
+  "id": "L214",
+  "labels": [],
+  "why": "lost mitten"
+ },
+ {
+  "id": "H086",
+  "labels": [
+   "Projects/Gripper/Finger tracking camera.md"
+  ],
+  "why": "reflection losing marker tracking"
+ },
+ {
+  "id": "J136",
+  "labels": [
+   "Projects/Gripper/Supplier notes.md"
+  ],
+  "why": "comparing suppliers and lead times"
+ },
+ {
+  "id": "J036",
+  "labels": [],
+  "why": "email typo"
+ },
+ {
+  "id": "O232",
+  "labels": [
+   "Travel/成都想吃的.md",
+   "Cooking/Chengdu 想吃的 list.md"
+  ],
+  "why": "street food to eat on next Chengdu trip"
+ },
+ {
+  "id": "J184",
+  "labels": [],
+  "why": "caliper purchase, no note"
+ },
+ {
+  "id": "N228",
+  "labels": [],
+  "why": "baby photo"
+ },
+ {
+  "id": "I041",
+  "labels": [
+   "Research/Robot learning/PPO reminder.md",
+   "Papers/PPO.md"
+  ],
+  "why": "clipped ratio objective"
+ },
+ {
+  "id": "H176",
+  "labels": [
+   "Research/Robot learning/Observation history length.md"
+  ],
+  "why": "policy copying last action"
+ },
+ {
+  "id": "H215",
+  "labels": [],
+  "why": "pomelo"
+ },
+ {
+  "id": "M188",
+  "labels": [],
+  "why": "running club social"
+ },
+ {
+  "id": "I074",
+  "labels": [
+   "Papers/GAIA-1.md"
+  ],
+  "why": "driving world model looks real but no closed loop"
+ },
+ {
+  "id": "M106",
+  "labels": [],
+  "why": "picture book"
+ },
+ {
+  "id": "M070",
+  "labels": [
+   "Health/Gripper crunch week.md"
+  ],
+  "why": "sleeping in lab before demo"
+ },
+ {
+  "id": "L058",
+  "labels": [],
+  "why": "passport photo"
+ },
+ {
+  "id": "L104",
+  "labels": [],
+  "why": "instant camera"
+ },
+ {
+  "id": "K030",
+  "labels": [],
+  "why": "timestamp bug"
+ },
+ {
+  "id": "K056",
+  "labels": [],
+  "why": "queue observation"
+ },
+ {
+  "id": "O160",
+  "labels": [
+   "Private/Salary negotiation prep.md"
+  ],
+  "why": "rehearsing the pay conversation"
+ },
+ {
+  "id": "N115",
+  "labels": [],
+  "why": "street sweeper"
+ },
+ {
+  "id": "J129",
+  "labels": [
+   "Work/Meetings/2026-09-25 Wei 送别.md",
+   "People/Reference letter for Wei.md"
+  ],
+  "why": "visiting student leaving and reference to write"
+ },
+ {
+  "id": "L193",
+  "labels": [],
+  "why": "old paperback"
+ },
+ {
+  "id": "I195",
+  "labels": [],
+  "why": "ask-for-help policy, no note"
+ },
+ {
+  "id": "L093",
+  "labels": [
+   "Photography/Photo walk Broadway Market.md"
+  ],
+  "why": "crowded market street shoot lesson"
+ },
+ {
+  "id": "H038",
+  "labels": [],
+  "why": "bench photo habit, no note"
+ },
+ {
+  "id": "H207",
+  "labels": [],
+  "why": "Cantonese class"
+ },
+ {
+  "id": "N167",
+  "labels": [],
+  "why": "thank-you note"
+ },
+ {
+  "id": "J043",
+  "labels": [
+   "Projects/Gripper/Paper outline.md"
+  ],
+  "why": "photographing the hand for paper figure"
+ },
+ {
+  "id": "O024",
+  "labels": [
+   "Private/Grandmother diagnosis.md"
+  ],
+  "why": "grandmother's medication and cardiologist questions"
+ },
+ {
+  "id": "K014",
+  "labels": [],
+  "why": "florist sign"
+ },
+ {
+  "id": "J113",
+  "labels": [
+   "Money/红包 and Chinese New Year.md"
+  ],
+  "why": "how much to put in a red envelope"
+ },
+ {
+  "id": "N248",
+  "labels": [],
+  "why": "refund"
+ },
+ {
+  "id": "I104",
+  "labels": [],
+  "why": "ultrasonic sensing idea"
+ },
+ {
+  "id": "M059",
+  "labels": [
+   "Tea/铁观音 清香还是浓香.md"
+  ],
+  "why": "light versus heavy roast oolong styles"
+ },
+ {
+  "id": "N002",
+  "labels": [
+   "Cooking/干煸四季豆.md"
+  ],
+  "why": "dry-fried green beans with less oil"
+ },
+ {
+  "id": "K087",
+  "labels": [],
+  "why": "wedding gift"
+ },
+ {
+  "id": "O136",
+  "labels": [],
+  "why": "old keyboard lessons"
+ },
+ {
+  "id": "M249",
+  "labels": [
+   "Running/Last year's Hackney Half.md"
+  ],
+  "why": "last year's time and cramp"
+ },
+ {
+  "id": "N131",
+  "labels": [],
+  "why": "cupboard clear-out"
+ },
+ {
+  "id": "K243",
+  "labels": [],
+  "why": "message to friend"
+ },
+ {
+  "id": "I065",
+  "labels": [
+   "Maths/Wasserstein vs KL.md"
+  ],
+  "why": "transport-based loss for comparing curves"
+ },
+ {
+  "id": "K091",
+  "labels": [],
+  "why": "jigsaw"
+ },
+ {
+  "id": "M037",
+  "labels": [
+   "Tea/岩茶焙火.md"
+  ],
+  "why": "visit to a charcoal roasting workshop"
+ },
+ {
+  "id": "I075",
+  "labels": [
+   "Papers/Voyager.md"
+  ],
+  "why": "growing library of self-written skills"
+ },
+ {
+  "id": "I135",
+  "labels": [],
+  "why": "graph network idea, no note"
+ },
+ {
+  "id": "J140",
+  "labels": [],
+  "why": "glove on railing"
+ },
+ {
+  "id": "O036",
+  "labels": [],
+  "why": "Cantonese on the bus"
+ },
+ {
+  "id": "M130",
+  "labels": [],
+  "why": "race sign"
+ },
+ {
+  "id": "K221",
+  "labels": [
+   "Go/输棋之后.md"
+  ],
+  "why": "three losses, back to review"
+ },
+ {
+  "id": "L124",
+  "labels": [],
+  "why": "post office queue"
+ },
+ {
+  "id": "O135",
+  "labels": [],
+  "why": "gap year talk with mother"
+ },
+ {
+  "id": "M055",
+  "labels": [],
+  "why": "boba"
+ },
+ {
+  "id": "K191",
+  "labels": [
+   "Code/Wei 的 code review.md"
+  ],
+  "why": "feedback on visiting student's patch"
+ },
+ {
+  "id": "J236",
+  "labels": [
+   "Projects/Gripper/Delamination.md"
+  ],
+  "why": "glue choice for bonded joints"
+ },
+ {
+  "id": "K018",
+  "labels": [],
+  "why": "wobbly table"
+ },
+ {
+  "id": "I162",
+  "labels": [],
+  "why": "old mixtape"
+ },
+ {
+  "id": "J204",
+  "labels": [
+   "Projects/Gripper/Hysteresis in finger bend.md"
+  ],
+  "why": "up and down pressure give different angles"
+ },
+ {
+  "id": "J065",
+  "labels": [
+   "Projects/Gripper/Object set for grasp tests.md"
+  ],
+  "why": "pilot with wet and oily objects"
+ },
+ {
+  "id": "N117",
+  "labels": [
+   "Money/Self assessment checklist.md"
+  ],
+  "why": "why tax return is needed"
+ },
+ {
+  "id": "I227",
+  "labels": [],
+  "why": "mum handling tofu, no note"
+ },
+ {
+  "id": "O085",
+  "labels": [],
+  "why": "slippers"
+ },
+ {
+  "id": "N190",
+  "labels": [
+   "Home/Balcony plants.md"
+  ],
+  "why": "fig, monstera, rosemary and chillies"
+ },
+ {
+  "id": "I059",
+  "labels": [
+   "Papers/BYOL 不用负样本.md"
+  ],
+  "why": "student-teacher without negatives"
+ },
+ {
+  "id": "L042",
+  "labels": [],
+  "why": "gallery photo"
+ },
+ {
+  "id": "M141",
+  "labels": [],
+  "why": "kombucha culture"
+ },
+ {
+  "id": "I205",
+  "labels": [],
+  "why": "museum touch box idea, no note"
+ },
+ {
+  "id": "H120",
+  "labels": [
+   "Research/World models/跑步时想到的.md"
+  ],
+  "why": "training only on failure data"
+ },
+ {
+  "id": "K214",
+  "labels": [],
+  "why": "binary search bug"
+ },
+ {
+  "id": "I248",
+  "labels": [
+   "Papers/Soft grippers review 软体抓手.md"
+  ],
+  "why": "comparing actuation methods for soft grippers"
+ },
+ {
+  "id": "M036",
+  "labels": [],
+  "why": "paper plane"
+ },
+ {
+  "id": "O213",
+  "labels": [],
+  "why": "trip planning to northern isles"
+ },
+ {
+  "id": "M098",
+  "labels": [],
+  "why": "scam call"
+ },
+ {
+  "id": "H116",
+  "labels": [],
+  "why": "SIM swap"
+ },
+ {
+  "id": "J151",
+  "labels": [],
+  "why": "whale documentary"
+ },
+ {
+  "id": "N234",
+  "labels": [],
+  "why": "wrong number call"
+ },
+ {
+  "id": "M047",
+  "labels": [],
+  "why": "house viewing"
+ },
+ {
+  "id": "O193",
+  "labels": [],
+  "why": "tailor"
+ },
+ {
+  "id": "J044",
+  "labels": [],
+  "why": "burnt toast"
+ },
+ {
+  "id": "L053",
+  "labels": [
+   "Photography/Photo walk Broadway Market.md"
+  ],
+  "why": "crowded weekend street shoot lesson"
+ },
+ {
+  "id": "M082",
+  "labels": [],
+  "why": "tea bag argument"
+ },
+ {
+  "id": "N047",
+  "labels": [],
+  "why": "junction anecdote"
+ },
+ {
+  "id": "L133",
+  "labels": [
+   "Books/Station Eleven.md"
+  ],
+  "why": "travelling troupe novel review"
+ },
+ {
+  "id": "I118",
+  "labels": [
+   "Projects/Gripper/液态金属 strain sensor.md"
+  ],
+  "why": "alternative bend sensing inside the finger"
+ },
+ {
+  "id": "O192",
+  "labels": [
+   "Private/Sam and the Mandarin thing.md"
+  ],
+  "why": "stop marking Sam's tones"
+ },
+ {
+  "id": "L216",
+  "labels": [],
+  "why": "poetry night"
+ },
+ {
+  "id": "O121",
+  "labels": [],
+  "why": "swap meet"
+ },
+ {
+  "id": "I034",
+  "labels": [],
+  "why": "electroactive film talk"
+ },
+ {
+  "id": "N075",
+  "labels": [
+   "People/Dad 语音.md"
+  ],
+  "why": "dad's voice clips"
+ },
+ {
+  "id": "N095",
+  "labels": [],
+  "why": "cashback app"
+ },
+ {
+  "id": "N247",
+  "labels": [],
+  "why": "leaving drinks"
+ },
+ {
+  "id": "O104",
+  "labels": [],
+  "why": "scam call"
+ },
+ {
+  "id": "O009",
+  "labels": [
+   "Chinese/春望.md"
+  ],
+  "why": "letter from home worth gold"
+ },
+ {
+  "id": "N079",
+  "labels": [],
+  "why": "library fines"
+ },
+ {
+  "id": "H034",
+  "labels": [
+   "Work/Lab/Week 4 lecture kinematics.md"
+  ],
+  "why": "kinematic singularity at the wrist"
+ },
+ {
+  "id": "N062",
+  "labels": [],
+  "why": "dog anecdote"
+ },
+ {
+  "id": "I218",
+  "labels": [],
+  "why": "noodles memory"
+ },
+ {
+  "id": "I053",
+  "labels": [
+   "Ideas/小雨 podcast idea.md"
+  ],
+  "why": "bilingual chat recording"
+ },
+ {
+  "id": "J023",
+  "labels": [
+   "Projects/Gripper/Grip force measurement rig.md"
+  ],
+  "why": "five load cells for finger force"
+ },
+ {
+  "id": "K063",
+  "labels": [],
+  "why": "go legend, no note"
+ },
+ {
+  "id": "L137",
+  "labels": [],
+  "why": "film cans found"
+ },
+ {
+  "id": "M151",
+  "labels": [],
+  "why": "steps count"
+ },
+ {
+  "id": "L109",
+  "labels": [
+   "Work/Lab/Fire drill.md"
+  ],
+  "why": "fire alarm test at work"
+ },
+ {
+  "id": "M219",
+  "labels": [],
+  "why": "hopscotch"
+ },
+ {
+  "id": "N165",
+  "labels": [
+   "Cooking/四川泡菜.md"
+  ],
+  "why": "quick pickling at home"
+ },
+ {
+  "id": "M244",
+  "labels": [],
+  "why": "hay fever"
+ },
+ {
+  "id": "L112",
+  "labels": [
+   "Films/Cinema trips London.md"
+  ],
+  "why": "comparing London cinemas by price and sound"
+ },
+ {
+  "id": "I126",
+  "labels": [
+   "Ideas/Soft gripper naming.md"
+  ],
+  "why": "naming the hand"
+ },
+ {
+  "id": "I007",
+  "labels": [
+   "Ideas/围棋与规划.md",
+   "Research/Robot learning/Go 和 planning.md"
+  ],
+  "why": "local versus global trade-off in Go and planning"
+ },
+ {
+  "id": "I200",
+  "labels": [],
+  "why": "glasses adjusted"
+ },
+ {
+  "id": "M107",
+  "labels": [
+   "Health/焦虑的时候.md"
+  ],
+  "why": "body signs before a lab meeting"
+ },
+ {
+  "id": "K113",
+  "labels": [],
+  "why": "printer jam"
+ },
+ {
+  "id": "I241",
+  "labels": [],
+  "why": "reading on the train"
+ },
+ {
+  "id": "K023",
+  "labels": [],
+  "why": "commentary livestream"
+ },
+ {
+  "id": "K037",
+  "labels": [
+   "Code/ssh config.md"
+  ],
+  "why": "broken gateway jump host"
+ },
+ {
+  "id": "K101",
+  "labels": [
+   "Code/matplotlib for papers.md"
+  ],
+  "why": "figure size, fonts and colours for submission"
+ },
+ {
+  "id": "N030",
+  "labels": [
+   "Cooking/Dinner party menu June.md"
+  ],
+  "why": "fish for eight guests"
+ },
+ {
+  "id": "I009",
+  "labels": [],
+  "why": "bulb"
+ },
+ {
+  "id": "L185",
+  "labels": [
+   "Films/Cinema trips London.md"
+  ],
+  "why": "comparing small cinemas"
+ },
+ {
+  "id": "K120",
+  "labels": [],
+  "why": "pigeon"
+ },
+ {
+  "id": "H059",
+  "labels": [
+   "Research/Robot learning/Why does the policy hesitate.md"
+  ],
+  "why": "arm hesitating above target"
+ },
+ {
+  "id": "J119",
+  "labels": [],
+  "why": "juggling"
+ },
+ {
+  "id": "M094",
+  "labels": [
+   "Running/Lee Valley long run.md"
+  ],
+  "why": "reservoir run, wind and surface"
+ },
+ {
+  "id": "M077",
+  "labels": [],
+  "why": "milk argument"
+ },
+ {
+  "id": "L223",
+  "labels": [],
+  "why": "wedding photo observation"
+ },
+ {
+  "id": "J226",
+  "labels": [],
+  "why": "student welfare, no note"
+ },
+ {
+  "id": "O087",
+  "labels": [
+   "Chinese/钢笔和毛笔.md"
+  ],
+  "why": "trying a brush pen"
+ },
+ {
+  "id": "I008",
+  "labels": [
+   "Papers/VQ-VAE.md"
+  ],
+  "why": "nearest codebook entry and straight-through gradient"
+ },
+ {
+  "id": "H077",
+  "labels": [
+   "Research/Robot learning/recording 命名.md"
+  ],
+  "why": "recording metadata and conditions"
+ },
+ {
+  "id": "H243",
+  "labels": [],
+  "why": "museum visit"
+ },
+ {
+  "id": "N060",
+  "labels": [],
+  "why": "library lift"
+ },
+ {
+  "id": "M018",
+  "labels": [],
+  "why": "school sports memory"
+ },
+ {
+  "id": "I083",
+  "labels": [],
+  "why": "retrieval idea, no note"
+ },
+ {
+  "id": "H231",
+  "labels": [],
+  "why": "multi-task question, no note"
+ },
+ {
+  "id": "M228",
+  "labels": [],
+  "why": "stain removal"
+ },
+ {
+  "id": "H115",
+  "labels": [
+   "Research/World models/Loss curves fine but rollouts bad.md"
+  ],
+  "why": "watching sample videos not only loss curves"
+ },
+ {
+  "id": "L149",
+  "labels": [],
+  "why": "bin anecdote"
+ },
+ {
+  "id": "I155",
+  "labels": [],
+  "why": "spiking network idea"
+ },
+ {
+  "id": "J202",
+  "labels": [
+   "Work/Lab/ICRA travel form.md",
+   "Money/Conference travel claims.md"
+  ],
+  "why": "conference expense paperwork"
+ },
+ {
+  "id": "L111",
+  "labels": [
+   "Photography/Lab prices.md"
+  ],
+  "why": "comparing develop and scan labs"
+ },
+ {
+  "id": "N174",
+  "labels": [
+   "Money/Big purchases 2025.md"
+  ],
+  "why": "ranking things to buy this year"
+ },
+ {
+  "id": "O169",
+  "labels": [],
+  "why": "post office"
+ },
+ {
+  "id": "J154",
+  "labels": [],
+  "why": "mango"
+ },
+ {
+  "id": "K104",
+  "labels": [
+   "Go/围棋和研究.md"
+  ],
+  "why": "research versus Go decisions"
+ },
+ {
+  "id": "J109",
+  "labels": [],
+  "why": "bakery"
+ },
+ {
+  "id": "I001",
+  "labels": [],
+  "why": "drawing class"
+ },
+ {
+  "id": "M240",
+  "labels": [
+   "Running/Thames path 18k.md"
+  ],
+  "why": "long run along the Thames path"
+ },
+ {
+  "id": "J094",
+  "labels": [
+   "Projects/Gripper/气泵选型.md"
+  ],
+  "why": "battery pump version too heavy"
+ },
+ {
+  "id": "N127",
+  "labels": [
+   "Cooking/鱼香茄子.md"
+  ],
+  "why": "salting and microwaving aubergine"
+ },
+ {
+  "id": "M174",
+  "labels": [
+   "Health/Questions for physio.md"
+  ],
+  "why": "questions for next physio visit"
+ },
+ {
+  "id": "J077",
+  "labels": [
+   "Projects/Gripper/Tubing and fittings.md"
+  ],
+  "why": "colour tape for air lines"
+ },
+ {
+  "id": "H049",
+  "labels": [
+   "Code/CUDA OOM checklist.md"
+  ],
+  "why": "gradient accumulation for batch that does not fit"
+ },
+ {
+  "id": "K145",
+  "labels": [
+   "Code/type hints I actually use.md"
+  ],
+  "why": "which annotations earn their keep"
+ },
+ {
+  "id": "M215",
+  "labels": [],
+  "why": "wrist ache from soldering"
+ },
+ {
+  "id": "N007",
+  "labels": [
+   "Money/Monthly budget.md"
+  ],
+  "why": "pay against housing and bills"
+ },
+ {
+  "id": "H119",
+  "labels": [],
+  "why": "ironing board"
+ },
+ {
+  "id": "N087",
+  "labels": [],
+  "why": "tulips"
+ },
+ {
+  "id": "J098",
+  "labels": [
+   "Projects/Gripper/Silicone casting recipe.md",
+   "Projects/Gripper/Delamination.md"
+  ],
+  "why": "tacky demoulded surface and bonding"
+ },
+ {
+  "id": "K047",
+  "labels": [],
+  "why": "hash table learning"
+ },
+ {
+  "id": "O204",
+  "labels": [
+   "Chinese/Pinyin 输入法 vs 手写.md"
+  ],
+  "why": "handwriting keyboard to keep stroke order"
+ },
+ {
+  "id": "M146",
+  "labels": [],
+  "why": "video call bricks"
+ },
+ {
+  "id": "L027",
+  "labels": [
+   "Chinese/Watching films without subtitles.md"
+  ],
+  "why": "watching in original language track"
+ },
+ {
+  "id": "K017",
+  "labels": [],
+  "why": "thermal camera curiosity"
+ },
+ {
+  "id": "M156",
+  "labels": [
+   "Health/GP visit 14 May.md"
+  ],
+  "why": "telling the doctor about tiredness and knee"
+ },
+ {
+  "id": "H245",
+  "labels": [
+   "Research/World models/Frozen encoder or end to end.md"
+  ],
+  "why": "frozen versus adapting backbone"
+ },
+ {
+  "id": "M135",
+  "labels": [
+   "Running/Hackney Half.md"
+  ],
+  "why": "start time and bag drop logistics"
+ },
+ {
+  "id": "K123",
+  "labels": [],
+  "why": "oat milk"
+ },
+ {
+  "id": "K198",
+  "labels": [],
+  "why": "p-value argument, no note"
+ },
+ {
+  "id": "L217",
+  "labels": [],
+  "why": "pigeons"
+ },
+ {
+  "id": "I192",
+  "labels": [],
+  "why": "door hinge"
+ },
+ {
+  "id": "L245",
+  "labels": [
+   "Books/Library vs buying.md"
+  ],
+  "why": "borrow before buying books"
+ },
+ {
+  "id": "J148",
+  "labels": [
+   "Projects/Gripper/Cure time vs temperature.md"
+  ],
+  "why": "warm cure box for faster curing"
+ },
+ {
+  "id": "K078",
+  "labels": [],
+  "why": "postcard anecdote"
+ },
+ {
+  "id": "H078",
+  "labels": [
+   "Research/Robot learning/PPO reminder.md"
+  ],
+  "why": "PPO default numbers"
+ },
+ {
+  "id": "M010",
+  "labels": [
+   "Health/Why do I wake at 4am.md"
+  ],
+  "why": "waking at four each night"
+ },
+ {
+  "id": "M213",
+  "labels": [
+   "Tea/Brewing parameters.md"
+  ],
+  "why": "gaiwan ratio and infusion times"
+ },
+ {
+  "id": "M091",
+  "labels": [
+   "Cycling/Ride log analysis.md"
+  ],
+  "why": "script reading GPX files"
+ },
+ {
+  "id": "M032",
+  "labels": [
+   "Health/周日 call 之后.md"
+  ],
+  "why": "mum's concern about sleep after Sunday call"
+ },
+ {
+  "id": "L244",
+  "labels": [
+   "Books/红楼梦 读到第几回.md"
+  ],
+  "why": "drawing a family tree for the novel"
+ },
+ {
+  "id": "K184",
+  "labels": [],
+  "why": "why programs beat humans, no clear note"
+ },
+ {
+  "id": "J146",
+  "labels": [],
+  "why": "pub quiz"
+ },
+ {
+  "id": "J218",
+  "labels": [],
+  "why": "lost cat poster"
+ },
+ {
+  "id": "L181",
+  "labels": [],
+  "why": "moon photo lesson, no clear note"
+ },
+ {
+  "id": "L150",
+  "labels": [],
+  "why": "leaflet"
+ },
+ {
+  "id": "M155",
+  "labels": [],
+  "why": "route art idea"
+ },
+ {
+  "id": "H193",
+  "labels": [],
+  "why": "new idea on arm stiffness, no note"
+ },
+ {
+  "id": "I002",
+  "labels": [],
+  "why": "tailor anecdote"
+ },
+ {
+  "id": "J135",
+  "labels": [
+   "Projects/Gripper/Silicone casting recipe.md"
+  ],
+  "why": "weighing silicone parts"
+ },
+ {
+  "id": "H048",
+  "labels": [
+   "Research/Robot learning/Offline RL vs BC.md"
+  ],
+  "why": "conservative value learning beyond demos"
+ },
+ {
+  "id": "I232",
+  "labels": [
+   "Work/Lab/Supervising Tom.md"
+  ],
+  "why": "staying quiet when supervising"
+ },
+ {
+  "id": "N094",
+  "labels": [
+   "Cooking/Recipe scaling script.md"
+  ],
+  "why": "scaling recipe quantities by headcount"
+ },
+ {
+  "id": "H118",
+  "labels": [
+   "Projects/Gripper/Finger tracking camera.md"
+  ],
+  "why": "lighting flicker in the footage"
+ },
+ {
+  "id": "H032",
+  "labels": [],
+  "why": "mural anecdote"
+ },
+ {
+  "id": "N159",
+  "labels": [],
+  "why": "neighbour maths help"
+ },
+ {
+  "id": "J027",
+  "labels": [],
+  "why": "open day demo, no note"
+ },
+ {
+  "id": "N238",
+  "labels": [],
+  "why": "kite anecdote"
+ },
+ {
+  "id": "O152",
+  "labels": [],
+  "why": "childhood bus memory"
+ },
+ {
+  "id": "H129",
+  "labels": [
+   "Research/Robot learning/Data quality over quantity.md"
+  ],
+  "why": "variety of operators in demos"
+ },
+ {
+  "id": "J025",
+  "labels": [
+   "Work/Lab/Wei project check-in.md"
+  ],
+  "why": "Wei's calibration done but behind"
+ },
+ {
+  "id": "J035",
+  "labels": [],
+  "why": "shared drive folder tidy, no note"
+ },
+ {
+  "id": "I081",
+  "labels": [
+   "Ideas/Negative results.md"
+  ],
+  "why": "writing up what went wrong"
+ },
+ {
+  "id": "J145",
+  "labels": [],
+  "why": "photo clean-up"
+ },
+ {
+  "id": "J097",
+  "labels": [],
+  "why": "bin sorting"
+ },
+ {
+  "id": "H131",
+  "labels": [
+   "Research/Robot learning/Camera placement.md"
+  ],
+  "why": "camera calibration saved before each session"
+ },
+ {
+  "id": "O004",
+  "labels": [],
+  "why": "haircut anecdote"
+ },
+ {
+  "id": "J067",
+  "labels": [],
+  "why": "video call anecdote"
+ },
+ {
+  "id": "J143",
+  "labels": [
+   "Home/厨房收纳.md"
+  ],
+  "why": "reorganising kitchen spice jars"
+ },
+ {
+  "id": "O163",
+  "labels": [],
+  "why": "dream"
+ },
+ {
+  "id": "O229",
+  "labels": [],
+  "why": "freezer defrost"
+ },
+ {
+  "id": "M041",
+  "labels": [
+   "Tea/Brewing parameters.md"
+  ],
+  "why": "leaf to water ratio"
+ },
+ {
+  "id": "N128",
+  "labels": [],
+  "why": "neighbour kimchi"
+ },
+ {
+  "id": "I130",
+  "labels": [
+   "Papers/Learning latent plans from play.md"
+  ],
+  "why": "plans from unstructured play data"
+ },
+ {
+  "id": "M230",
+  "labels": [],
+  "why": "hay fever"
+ },
+ {
+  "id": "J230",
+  "labels": [
+   "Work/Lab/Exam question ideas.md"
+  ],
+  "why": "drafting exam questions"
+ },
+ {
+  "id": "N055",
+  "labels": [],
+  "why": "moths anecdote"
+ },
+ {
+  "id": "H124",
+  "labels": [],
+  "why": "phone screen anecdote"
+ },
+ {
+  "id": "M152",
+  "labels": [
+   "Tea/Yancha cheat sheet.md"
+  ],
+  "why": "rock tea buying cheat sheet"
+ },
+ {
+  "id": "N229",
+  "labels": [],
+  "why": "busker anecdote"
+ },
+ {
+  "id": "I101",
+  "labels": [
+   "Ideas/为什么做软体手爪.md"
+  ],
+  "why": "forgiving hand reduces control demand"
+ },
+ {
+  "id": "K144",
+  "labels": [
+   "Code/实验记录 workflow.md"
+  ],
+  "why": "run folder naming and records"
+ },
+ {
+  "id": "O047",
+  "labels": [
+   "Chinese/Teaching Sam tones.md"
+  ],
+  "why": "stop correcting Sam mid-sentence"
+ },
+ {
+  "id": "J041",
+  "labels": [
+   "Work/Meetings/2026-04-22 Reading group JEPA.md"
+  ],
+  "why": "Wei's first talk on predicting representations"
+ },
+ {
+  "id": "H208",
+  "labels": [
+   "Research/Robot learning/Grant idea world model for soft grasp.md"
+  ],
+  "why": "funding pitch predicting soft contact"
+ },
+ {
+  "id": "I022",
+  "labels": [
+   "Papers/Chain of thought.md"
+  ],
+  "why": "worked steps help only large models"
+ },
+ {
+  "id": "O241",
+  "labels": [
+   "Chinese/水调歌头.md"
+  ],
+  "why": "Su Shi's poem for his brother under the moon"
+ },
+ {
+  "id": "N123",
+  "labels": [
+   "Cooking/Dinner party menu March.md"
+  ],
+  "why": "menu for a six-person dinner"
+ },
+ {
+  "id": "O023",
+  "labels": [
+   "Travel/Kyoto food list.md"
+  ],
+  "why": "where to eat in Kyoto"
+ },
+ {
+  "id": "L153",
+  "labels": [
+   "Books/我与地坛.md"
+  ],
+  "why": "mother in the garden essay"
+ },
+ {
+  "id": "J104",
+  "labels": [
+   "Projects/Gripper/Silicone casting recipe.md"
+  ],
+  "why": "casting bench cleanup practice"
+ },
+ {
+  "id": "L168",
+  "labels": [],
+  "why": "passport photo"
+ },
+ {
+  "id": "I190",
+  "labels": [],
+  "why": "cable drawer"
+ },
+ {
+  "id": "M248",
+  "labels": [],
+  "why": "park observation"
+ },
+ {
+  "id": "L164",
+  "labels": [
+   "Photography/Zine sequencing.md"
+  ],
+  "why": "page rhythm of wide and close shots"
+ },
+ {
+  "id": "O226",
+  "labels": [],
+  "why": "keyboard switching annoyance"
+ },
+ {
+  "id": "L139",
+  "labels": [],
+  "why": "zip repair anecdote"
+ },
+ {
+  "id": "J075",
+  "labels": [
+   "Projects/Gripper/Finger tracking camera.md"
+  ],
+  "why": "camera rig for grip trials"
+ },
+ {
+  "id": "M217",
+  "labels": [
+   "Running/跑步日志 五月.md"
+  ],
+  "why": "May running month summary"
+ },
+ {
+  "id": "O166",
+  "labels": [
+   "Travel/Chengdu flight options.md"
+  ],
+  "why": "comparing seats and routes for home trip"
+ },
+ {
+  "id": "H225",
+  "labels": [
+   "Research/World models/JEPA vs reconstruction.md",
+   "Research/World models/为什么要预测而不是重建.md"
+  ],
+  "why": "predicting embeddings instead of pixels"
+ },
+ {
+  "id": "I194",
+  "labels": [
+   "Health/Stress.md"
+  ],
+  "why": "short sleep and stress plan"
+ },
+ {
+  "id": "L103",
+  "labels": [
+   "Films/Festival plans.md"
+  ],
+  "why": "October festival budget and picks"
+ },
+ {
+  "id": "O233",
+  "labels": [],
+  "why": "grandfather memory"
+ },
+ {
+  "id": "M158",
+  "labels": [],
+  "why": "toenail anecdote"
+ },
+ {
+  "id": "L151",
+  "labels": [],
+  "why": "bin anecdote"
+ },
+ {
+  "id": "N120",
+  "labels": [],
+  "why": "lending money"
+ },
+ {
+  "id": "I072",
+  "labels": [],
+  "why": "baselines essay, no note"
+ },
+ {
+  "id": "J221",
+  "labels": [
+   "Work/Meetings/2026-05-28 Offsite planning.md"
+  ],
+  "why": "picking a venue for the lab offsite"
+ },
+ {
+  "id": "H056",
+  "labels": [
+   "Research/World models/Compute budget.md",
+   "Work/Lab/GPU quota.md"
+  ],
+  "why": "shared GPU hours and planning"
+ },
+ {
+  "id": "I124",
+  "labels": [],
+  "why": "call with grandmother"
+ },
+ {
+  "id": "M123",
+  "labels": [
+   "Health/Health admin.md"
+  ],
+  "why": "overdue eye and dental appointments"
+ },
+ {
+  "id": "N243",
+  "labels": [],
+  "why": "whistling"
+ },
+ {
+  "id": "L117",
+  "labels": [],
+  "why": "barber anecdote"
+ },
+ {
+  "id": "K086",
+  "labels": [],
+  "why": "reading old code"
+ },
+ {
+  "id": "J177",
+  "labels": [],
+  "why": "licence enquiry, no note"
+ },
+ {
+  "id": "N172",
+  "labels": [
+   "Cooking/Sam's first dumplings.md"
+  ],
+  "why": "Sam making dumplings"
+ },
+ {
+  "id": "K181",
+  "labels": [
+   "Code/slurm array jobs.md"
+  ],
+  "why": "array job with concurrency cap"
+ },
+ {
+  "id": "H191",
+  "labels": [
+   "Ideas/Gripper failure taxonomy.md"
+  ],
+  "why": "sorting failure causes into categories"
+ },
+ {
+  "id": "O017",
+  "labels": [
+   "Chinese/电话里爸爸的口音.md"
+  ],
+  "why": "dad's dialect words to note"
+ },
+ {
+  "id": "I224",
+  "labels": [],
+  "why": "comic book anecdote"
+ },
+ {
+  "id": "I189",
+  "labels": [
+   "Papers/Rus and Tolley soft robots.md"
+  ],
+  "why": "2015 soft robotics overview trade-offs"
+ },
+ {
+  "id": "H194",
+  "labels": [
+   "Research/Robot learning/Why does DDIM work.md",
+   "Papers/DDIM.md"
+  ],
+  "why": "deterministic denoising fewer steps"
+ },
+ {
+  "id": "J061",
+  "labels": [
+   "Projects/Gripper/Mould print settings.md"
+  ],
+  "why": "print warping and bed temperature"
+ },
+ {
+  "id": "O108",
+  "labels": [
+   "Chinese/半马 idioms.md"
+  ],
+  "why": "race-day mantras"
+ },
+ {
+  "id": "O243",
+  "labels": [
+   "People/Sam Mandarin progress.md"
+  ],
+  "why": "Sam ordering food in Mandarin"
+ },
+ {
+  "id": "N132",
+  "labels": [],
+  "why": "condolence note"
+ },
+ {
+  "id": "L080",
+  "labels": [],
+  "why": "zip repair anecdote"
+ },
+ {
+  "id": "H246",
+  "labels": [
+   "Research/Robot learning/Eval protocol.md",
+   "Research/Robot learning/Success rate is not enough.md"
+  ],
+  "why": "stricter success criterion for scoring"
+ },
+ {
+  "id": "K161",
+  "labels": [],
+  "why": "backup job, no note"
+ },
+ {
+  "id": "O127",
+  "labels": [
+   "Travel/Chengdu 回家日记.md"
+  ],
+  "why": "day by day at home in Chengdu"
+ },
+ {
+  "id": "L064",
+  "labels": [],
+  "why": "window cleaner"
+ },
+ {
+  "id": "N212",
+  "labels": [],
+  "why": "rice crust"
+ },
+ {
+  "id": "I113",
+  "labels": [],
+  "why": "cat anecdote"
+ },
+ {
+  "id": "K208",
+  "labels": [
+   "Go/Move 37.md"
+  ],
+  "why": "machine game two stone"
+ },
+ {
+  "id": "O188",
+  "labels": [
+   "Private/咨询第二次.md"
+  ],
+  "why": "counselling and fear of mistakes"
+ },
+ {
+  "id": "K102",
+  "labels": [
+   "Maths/Lie groups for rotations.md"
+  ],
+  "why": "tangent space of rotation group"
+ },
+ {
+  "id": "N098",
+  "labels": [],
+  "why": "van anecdote"
+ },
+ {
+  "id": "N210",
+  "labels": [],
+  "why": "restaurant observation"
+ },
+ {
+  "id": "K201",
+  "labels": [
+   "Maths/Gradient descent step size.md"
+  ],
+  "why": "optimiser behaviour on a valley"
+ },
+ {
+  "id": "J040",
+  "labels": [],
+  "why": "feedback on colleague draft, no note"
+ },
+ {
+  "id": "I108",
+  "labels": [],
+  "why": "outreach demo, no note"
+ },
+ {
+  "id": "J205",
+  "labels": [
+   "Work/Lab/Marking rubric.md"
+  ],
+  "why": "checking marking consistency"
+ },
+ {
+  "id": "I134",
+  "labels": [
+   "Papers/Flamingo.md"
+  ],
+  "why": "frozen LM with cross-attention glue"
+ },
+ {
+  "id": "J125",
+  "labels": [],
+  "why": "lab tool log, no note"
+ },
+ {
+  "id": "K035",
+  "labels": [
+   "Code/shell one-liners.md"
+  ],
+  "why": "find, sort, uniq recipes"
+ },
+ {
+  "id": "H162",
+  "labels": [],
+  "why": "hopscotch anecdote"
+ },
+ {
+  "id": "K099",
+  "labels": [],
+  "why": "no note on significance"
+ },
+ {
+  "id": "L092",
+  "labels": [],
+  "why": "zip repair anecdote"
+ },
+ {
+  "id": "O056",
+  "labels": [],
+  "why": "seal script curiosity, no note"
+ },
+ {
+  "id": "J059",
+  "labels": [
+   "Projects/Gripper/Leak at finger base.md"
+  ],
+  "why": "inlet leak at finger base"
+ },
+ {
+  "id": "K049",
+  "labels": [
+   "Go/围棋和研究.md"
+  ],
+  "why": "choosing what not to test like giving up a corner"
+ },
+ {
+  "id": "I131",
+  "labels": [],
+  "why": "new actuator idea, no note on it"
+ },
+ {
+  "id": "M105",
+  "labels": [
+   "Health/晚上不喝茶.md"
+  ],
+  "why": "continues the no evening tea sleep trial"
+ },
+ {
+  "id": "I079",
+  "labels": [],
+  "why": "storage box for the gripper is housekeeping, no note"
+ },
+ {
+  "id": "I033",
+  "labels": [
+   "Projects/Gripper/v3 的想法.md"
+  ],
+  "why": "new finger concept idea for v3"
+ },
+ {
+  "id": "L059",
+  "labels": [
+   "Photography/Framing ideas.md"
+  ],
+  "why": "doorway and gap framing ideas"
+ },
+ {
+  "id": "N109",
+  "labels": [
+   "Cooking/伦敦川菜馆对比.md"
+  ],
+  "why": "another visit judging a Sichuan restaurant in London"
+ },
+ {
+  "id": "I198",
+  "labels": [
+   "Photography/胶卷日记.md"
+  ],
+  "why": "film diary of frames continues the film diary note"
+ }
+]

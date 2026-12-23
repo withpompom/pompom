@@ -1,0 +1,3 @@
+This is the code language guess regression set for unmarked fenced blocks in Pompom notes, described in [section 4 of the plan](../../docs/code-language-guess-plan.md#4-which-detector-a-spike-decides). It covers recognisable code and blocks that should remain unlabelled. Every snippet was written afresh for Pompom and is licensed under MIT, like the repository.
+
+The `guess/<word>/01.txt` to `20.txt` folders contain 380 snippets: 20 each for bash, c, cpp, csharp, css, go, html, java, javascript, json, kotlin, php, python, ruby, rust, sql, swift, typescript and yaml. The `none/<kind>-NN.txt` files contain 300 blocks: 40 prose, 45 log, 45 output, 30 table, 30 list, 20 lua, 20 haskell, 20 toml and 50 other snippets. These `none` blocks must never get a guess.

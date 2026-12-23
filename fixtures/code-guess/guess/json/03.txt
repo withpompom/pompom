@@ -1,0 +1,7 @@
+{
+    "error": {
+        "code": "LEASE_EXPIRED",
+        "message": "Reserve the instrument again before uploading.",
+        "retryable": false
+    }
+}

@@ -1,0 +1,5 @@
+(defonce pending (atom clojure.lang.PersistentQueue/EMPTY))
+(defn enqueue! [job]
+  (swap! pending conj (assoc job :queued-at (System/currentTimeMillis))))
+(defn pending-count []
+  (count @pending))

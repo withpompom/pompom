@@ -1,0 +1,5 @@
+SELECT account_id, SUM(amount_cents) AS balance
+FROM ledger_entries
+WHERE posted_at IS NOT NULL
+GROUP BY account_id
+HAVING SUM(amount_cents) < 0;

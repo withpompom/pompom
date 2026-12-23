@@ -1,0 +1,6 @@
+val route = Route().apply {
+    name = "Canal loop"
+    waypoints += Point(53.3, -6.2)
+    waypoints += Point(53.4, -6.1)
+}
+println("${route.name}: ${route.waypoints.size} stops")

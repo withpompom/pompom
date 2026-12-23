@@ -1,0 +1,6 @@
+interface Reading {
+  probe: string;
+  value: number;
+  quality: 'accepted' | 'rejected';
+}
+const accepted: Reading[] = readings.filter((r: Reading) => r.quality === 'accepted');

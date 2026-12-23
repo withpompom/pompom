@@ -1,0 +1,6 @@
+ByteBuffer packet = ByteBuffer.allocate(24).order(ByteOrder.LITTLE_ENDIAN);
+packet.putInt(sequenceNumber);
+packet.putLong(timestampMillis);
+packet.putDouble(temperature);
+packet.flip();
+channel.write(packet);

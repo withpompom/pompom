@@ -1,0 +1,6 @@
+from functools import lru_cache
+
+@lru_cache(maxsize=128)
+def load_palette(name):
+    with (PALETTE_DIR / f'{name}.json').open() as stream:
+        return tuple(json.load(stream)['colours'])

@@ -1,0 +1,4 @@
+Processes: 312 total, 2 running, 310 sleeping, 1488 threads
+Load Avg: 1.24, 1.18, 1.09
+CPU usage: 4.21% user, 2.88% sys, 92.91% idle
+PhysMem: 12G used, 3G unused.

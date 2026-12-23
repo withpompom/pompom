@@ -1,0 +1,7 @@
+trait RecordsActivity
+{
+    protected function record(string $action): void
+    {
+        $this->audit->append(['actor' => $this->id, 'action' => $action]);
+    }
+}

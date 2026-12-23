@@ -1,0 +1,5 @@
+windowPairs :: [a] -> [(a, a)]
+windowPairs values = zip values (drop 1 values)
+
+changes :: [Double] -> [Double]
+changes = map (uncurry (flip (-))) . windowPairs

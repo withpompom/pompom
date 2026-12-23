@@ -1,0 +1,4 @@
+experiment	condition	replicates	status
+reed-growth	shade	8	complete
+reed-growth	sun	8	complete
+reed-growth	partial shade	6	review needed

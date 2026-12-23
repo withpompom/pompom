@@ -1,0 +1,23 @@
+{
+  "v": 3,
+  "createdOnFiles": {"v": 1, "at": "2026-10-05T10:50:00Z"},
+  "title": "Pompom: the four screens",
+  "launch": {"view": "canvas"},
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {"x": 0, "y": 0, "w": 1360, "h": 1500, "title": "Today", "expand": "fill", "is_interactive": true},
+    "Note.dc.html": {"x": 1440, "y": 0, "w": 1360, "h": 1700, "title": "Note", "expand": "fill", "is_interactive": true},
+    "Graph.dc.html": {"x": 2880, "y": 0, "w": 1360, "h": 900, "title": "Graph", "expand": "fill", "is_interactive": true},
+    "Ask.dc.html": {"x": 4320, "y": 0, "w": 1360, "h": 1100, "title": "Ask", "expand": "fill", "is_interactive": true},
+    "Search.dc.html": {"x": 5760, "y": 0, "w": 1360, "h": 1180, "title": "Search, the command bar as you type", "expand": "fill", "is_interactive": true},
+    "Agents.dc.html": {"x": 0, "y": 2160, "w": 1360, "h": 1400, "title": "Agents", "expand": "fill", "is_interactive": true},
+    "Character.dc.html": {"x": 1440, "y": 2160, "w": 1360, "h": 1620, "title": "Character sheet", "expand": "fill", "is_interactive": true},
+    "Mascot.dc.html": {"x": 2880, "y": 2160, "w": 880, "h": 520, "title": "Mascot"}
+  },
+  "order": ["Main.dc.html", "Note.dc.html", "Graph.dc.html", "Ask.dc.html", "Search.dc.html", "Agents.dc.html", "Character.dc.html", "Mascot.dc.html"],
+  "notes": {
+    "heading": {"x": 0, "y": -300, "text": "Pompom: the four screens", "kind": "title1", "maxW": 7120},
+    "characters": {"x": 0, "y": 1860, "text": "Future idea: agent characters", "kind": "title1", "maxW": 2800}
+  },
+  "designSystems": []
+}

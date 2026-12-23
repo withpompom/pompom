@@ -1,0 +1,3 @@
+11:21:44.901 D/CameraFeed: capture requested, exposure 8000us
+11:21:44.919 D/CameraFeed: frame received, 1920x1080, sequence 872
+11:21:44.923 I/CameraFeed: preview updated, dropped frames 0

@@ -1,0 +1,5 @@
+func TestExpiredLease(t *testing.T) {
+    now := time.Date(2026, 3, 1, 8, 0, 0, 0, time.UTC)
+    lease := Lease{Expires: now.Add(-time.Minute)}
+    if lease.ValidAt(now) { t.Fatal("expired lease accepted") }
+}

@@ -1,0 +1,5 @@
+trait Store {
+    type Error;
+    fn read(&self, key: &str) -> Result<Vec<u8>, Self::Error>;
+    fn remove(&mut self, key: &str) -> Result<(), Self::Error>;
+}

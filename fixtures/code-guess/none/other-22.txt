@@ -1,0 +1,5 @@
+(defun count-accepted (readings)
+  (loop for reading in readings
+        when (getf reading :accepted)
+          sum (getf reading :count 1)))
+(format t "Accepted samples: ~D~%" (count-accepted readings))

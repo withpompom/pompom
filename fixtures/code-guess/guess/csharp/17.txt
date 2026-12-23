@@ -1,0 +1,6 @@
+lock (_stateLock)
+{
+    _lastPosition = new Vector2(player.X, player.Y);
+    _frameNumber++;
+    Monitor.PulseAll(_stateLock);
+}

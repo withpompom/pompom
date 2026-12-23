@@ -1,0 +1,7 @@
+val samples = sequence {
+    var position = start
+    while (position < end) {
+        yield(probe.at(position))
+        position += interval
+    }
+}.take(120).toList()

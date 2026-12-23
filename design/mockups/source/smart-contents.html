@@ -1,0 +1,133 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Pompom Smart Contents</title>
+<style>
+/* The Contents column at 260 px and 200 px, light and dark. Frames keep Pompom's own palettes; the page around them is neutral. Sizes match apps/web/src/styles.css (.contents). */
+:root { --pg:#E9EBEF; --pg-ink:#16181D; --pg-muted:#4A5060; --pg-line:#D2D6DE;
+  --serif:"Newsreader", Georgia, serif; --sans:"IBM Plex Sans", -apple-system, "Helvetica Neue", Arial, sans-serif; --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace; }
+* { box-sizing:border-box; }
+body { background:var(--pg); color:var(--pg-ink); font-family:var(--sans); margin:0; }
+.wrap { max-width:1240px; margin:0 auto; padding:36px 16px 64px; display:flex; flex-direction:column; gap:24px; }
+.intro { max-width:72ch; display:flex; flex-direction:column; gap:8px; }
+.eyebrow { font-family:var(--mono); font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--pg-muted); }
+h1 { font-family:var(--serif); font-weight:500; font-size:36px; margin:0; line-height:1.1; }
+.intro p { margin:0; color:var(--pg-muted); line-height:1.55; }
+.notes { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px; }
+.notes div { background:var(--pg); border:1px solid var(--pg-line); border-radius:10px; padding:14px 16px; display:flex; flex-direction:column; gap:4px; }
+.notes b { font-weight:600; font-size:14.5px; }
+.notes span { color:var(--pg-muted); font-size:14px; line-height:1.5; }
+.label { font-family:var(--mono); font-size:12px; color:var(--pg-muted); letter-spacing:.05em; text-transform:uppercase; }
+.row-of { display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap; }
+.frame { display:flex; flex-direction:column; gap:8px; }
+
+/* Pompom's tokens, fixed per frame. */
+.app { --ground:#F2F3F5; --card:#FFFFFF; --line:#D9DCE3; --ink:#16181D; --muted:#4A5060; --muted2:#6B7180; --hover:#E8EAEE; --sel:#E2E5EB; --hi:#FFF1C2; --danger:#B3261E;
+  background:var(--ground); color:var(--ink); font-family:var(--sans); border:1px solid var(--line); border-radius:10px; padding:12px; }
+.app.dark { --ground:#101216; --card:#181B21; --line:#2D323C; --ink:#E8E6E1; --muted:#B6BAC4; --muted2:#9CA2AE; --hover:#1F232B; --sel:#262B34; --hi:#4D4018; --danger:#F2B8B5; }
+.col { display:flex; flex-direction:column; gap:8px; font-size:14px; }
+.w260 { width:260px; } .w200 { width:200px; }
+.tabs { display:flex; gap:4px; background:var(--hover); padding:3px; border-radius:8px; }
+.tabs span { flex:1; text-align:center; padding:6px 0; border-radius:6px; color:var(--muted); font-size:13.5px; font-weight:500; }
+.tabs span.on { background:var(--card); color:var(--ink); box-shadow:0 1px 2px rgba(0,0,0,.08); }
+
+.cont { font:400 14px/1.35 var(--sans); position:relative; padding-right:10px; }
+.cont-head { display:flex; align-items:center; justify-content:space-between; margin:2px 0 4px; }
+.cont-title { font:500 11px var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--muted2); margin:0; }
+.mag { width:24px; height:24px; display:grid; place-items:center; color:var(--muted2); border-radius:6px; }
+.mag svg { width:14px; height:14px; }
+.resume { display:block; font-size:13px; color:var(--muted); padding:4px 8px; margin:0 0 6px; border-radius:6px; background:var(--hover); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.resume em { font-style:italic; color:var(--ink); }
+.field { height:30px; border:1px solid var(--line); border-radius:7px; display:flex; align-items:center; gap:6px; padding:0 8px; color:var(--ink); background:var(--card); font-size:13.5px; margin-bottom:6px; }
+.field svg { width:13px; height:13px; color:var(--muted2); flex:none; }
+.field .caret { width:1px; height:15px; background:var(--ink); margin-left:-4px; }
+.field .x { margin-left:auto; color:var(--muted2); font-size:12px; }
+ol { list-style:none; margin:0; padding:0; }
+li { position:relative; }
+.item { display:flex; align-items:center; gap:2px; min-height:30px; padding-right:2px; border-left:2px solid transparent; border-radius:0 6px 6px 0; color:var(--muted2); }
+.item:hover { color:var(--ink); }
+.item.cur { color:var(--ink); border-left-color:var(--ink); background:var(--sel); }
+.arrow { width:18px; height:18px; flex:none; display:grid; place-items:center; color:var(--muted2); }
+.arrow svg { width:12px; height:12px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.arrow.none svg { display:none; }
+.txt { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:5px 2px; }
+.bar { width:30px; height:3px; border-radius:2px; background:var(--line); flex:none; position:relative; margin-left:4px; }
+.bar i { position:absolute; left:0; top:0; bottom:0; border-radius:2px; background:var(--muted2); opacity:.55; }
+.folded .txt::after { content:" …"; color:var(--muted2); }
+.hits { padding:0 0 4px 38px; display:flex; flex-direction:column; gap:1px; }
+.hit { font-size:12.5px; line-height:1.4; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:1px 4px; }
+.hit mark { background:var(--hi); color:inherit; border-radius:2px; }
+.more { font-size:12px; color:var(--muted2); padding:0 4px 2px; }
+.empty { font-size:12.5px; color:var(--muted2); padding:6px 8px; }
+/* The progress line: down the right edge, the window's part in ink. */
+.prog { position:absolute; right:0; top:0; bottom:0; width:2px; border-radius:1px; background:var(--line); }
+.prog i { position:absolute; left:0; right:0; border-radius:1px; background:var(--muted2); }
+</style>
+
+<div class="wrap">
+  <div class="intro">
+    <span class="eyebrow">Pompom · Smart Contents · mockup, 15 October 2026</span>
+    <h1>Contents that knows the note</h1>
+    <p>The Contents column at 260 px and 200 px, in light and dark. It follows <code>docs/smart-contents-plan.md</code> (draft 4), steps 1 to 4. Everything extra is muted: nothing moves or flashes while you write.</p>
+  </div>
+  <div class="notes">
+    <div><b>Fold arrow</b><span>The same fold as the chevron in the note, kept in step both ways. A folded section shows a faint "…". Alt-click folds every section at that level.</span></div>
+    <div><b>Length bars and progress line</b><span>A faint bar beside each heading shows how much its section holds; the line at the right edge shows where the window is. Bars change only on a pause or a save.</span></div>
+    <div><b>Filter and Continue</b><span>The magnifier (or / in the list) opens the filter. Matches inside sections show under their heading. A reopened long note offers one quiet line to continue where you were.</span></div>
+    <div><b>Keys</b><span>Arrows move, Enter jumps, Left and Right fold, Alt-Shift-Left and Right change a level, and each row has a menu.</span></div>
+  </div>
+
+  <span class="label">260 px</span>
+  <div class="row-of" id="r260"></div>
+  <span class="label">200 px</span>
+  <div class="row-of" id="r200"></div>
+</div>
+
+<template id="mag"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg></template>
+<template id="down"><svg viewBox="0 0 16 16"><path d="M3.5 6 8 10.5 12.5 6"/></svg></template>
+<template id="right"><svg viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5"/></svg></template>
+
+<script>
+const M = document.getElementById("mag").innerHTML, D = document.getElementById("down").innerHTML, R = document.getElementById("right").innerHTML;
+// [level, text, arrow ("d" open, "r" folded, "" none), bar 0..1, extra class]
+const rows = [
+  [1, "World models", "d", 0.15, ""],
+  [2, "Why it matters for robots", "d", 0.55, "cur"],
+  [3, "Planning in imagination", "", 0.35, ""],
+  [3, "Sim-to-real transfer", "", 0.8, ""],
+  [2, "Open questions", "r", 0.25, "folded"],
+  [1, "Second argument", "d", 0.1, ""],
+  [2, "Hardware limits", "", 0, ""],
+  [2, "世界模型的局限", "", 0.45, ""],
+  [1, "Sources", "", 0.2, ""],
+];
+function bar(v) { return v ? `<span class="bar"><i style="width:${Math.max(3, v * 100)}%"></i></span>` : `<span class="bar"></span>`; }
+function item(r) {
+  const [lv, t, a, b, c] = r;
+  return `<li><div class="item ${c}" style="padding-left:${(lv - 1) * 14}px"><span class="arrow ${a ? "" : "none"}">${a === "r" ? R : D}</span><span class="txt">${t}</span>${bar(b)}</div></li>`;
+}
+function list() { return `<ol>${rows.map(item).join("")}</ol>`; }
+function normal(w) {
+  return `<div class="col w${w}"><div class="tabs"><span>Files</span><span class="on">Contents</span></div>
+  <nav class="cont"><div class="cont-head"><h2 class="cont-title">Contents</h2><span class="mag">${M}</span></div>
+  <span class="resume">Continue at <em>Second argument</em></span>${list()}
+  <div class="prog"><i style="top:34%;height:22%"></i></div></nav></div>`;
+}
+function filtered(w) {
+  return `<div class="col w${w}"><div class="tabs"><span>Files</span><span class="on">Contents</span></div>
+  <nav class="cont"><div class="cont-head"><h2 class="cont-title">Contents</h2><span class="mag">${M}</span></div>
+  <div class="field">${M}<span>sim</span><span class="caret"></span><span class="x">Esc</span></div>
+  <ol>
+  <li><div class="item" style="padding-left:0"><span class="arrow">${D}</span><span class="txt">World models</span></div></li>
+  <li><div class="item" style="padding-left:14px"><span class="arrow">${D}</span><span class="txt">Why it matters for robots</span></div>
+    <div class="hits"><div class="hit">pairs with <mark>Sim</mark>-to-real transfer</div><div class="hit">a <mark>sim</mark>ulator for plans</div></div></li>
+  <li><div class="item cur" style="padding-left:28px"><span class="arrow none"></span><span class="txt"><mark style="background:var(--hi);color:inherit">Sim</mark>-to-real transfer</span></div>
+    <div class="hits"><div class="hit">the <mark>sim</mark> is never exact</div><div class="hit">train in <mark>sim</mark>, test on hardware</div><div class="hit">domain gaps in <mark>sim</mark></div><div class="more">and 5 more</div></div></li>
+  </ol><div class="prog"><i style="top:34%;height:22%"></i></div></nav></div>`;
+}
+for (const w of [260, 200]) {
+  const out = document.getElementById("r" + w);
+  for (const [theme, fn, label] of [["", normal, "Light"], ["dark", normal, "Dark"], ["", filtered, "Light, filtering"], ["dark", filtered, "Dark, filtering"]]) {
+    out.insertAdjacentHTML("beforeend", `<div class="frame"><span class="label">${label}</span><div class="app ${theme}">${fn(w)}</div></div>`);
+  }
+}
+</script>

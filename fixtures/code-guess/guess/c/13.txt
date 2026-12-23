@@ -1,0 +1,9 @@
+#include <stdarg.h>
+#include <stdio.h>
+void audit_line(FILE *out, const char *format, ...) {
+    va_list args;
+    va_start(args, format);
+    vfprintf(out, format, args);
+    va_end(args);
+    fputc('\n', out);
+}

@@ -1,0 +1,5 @@
+fun observeFrames(): Flow<Frame> = callbackFlow {
+    val listener = FrameListener { frame -> trySend(frame) }
+    camera.addListener(listener)
+    awaitClose { camera.removeListener(listener) }
+}

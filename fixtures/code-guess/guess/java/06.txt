@@ -1,0 +1,8 @@
+@Service
+public class TicketService {
+    private final TicketRepository repository;
+    public TicketService(TicketRepository repository) {
+        this.repository = repository;
+    }
+    public Optional<Ticket> find(long id) { return repository.findById(id); }
+}

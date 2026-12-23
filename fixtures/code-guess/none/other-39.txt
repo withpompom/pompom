@@ -1,0 +1,8 @@
+FROM golang:1.24 AS compile
+WORKDIR /src
+COPY . .
+RUN CGO_ENABLED=0 go build -o /out/collector ./cmd/collector
+FROM scratch
+COPY --from=compile /out/collector /collector
+USER 10001
+ENTRYPOINT ["/collector"]

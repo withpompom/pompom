@@ -1,0 +1,3 @@
+visibleEntities :: [Entity] -> [Entity]
+visibleEntities entities =
+  [ entity | entity <- entities, enabled entity, opacity entity > 0 ]

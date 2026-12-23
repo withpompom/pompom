@@ -1,0 +1,3 @@
+Apr 18 09:21:07 meadow kernel: usb 2-1: new high-speed device number 8
+Apr 18 09:21:07 meadow kernel: usb 2-1: Product: Field Recorder
+Apr 18 09:21:08 meadow devicewatch[412]: mounted removable volume SURVEY

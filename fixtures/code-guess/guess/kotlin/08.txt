@@ -1,0 +1,4 @@
+val port = environment["PORT"]?.toIntOrNull()
+    ?.takeIf { it in 1024..65535 }
+    ?: 8088
+println("Listening on loopback port $port")

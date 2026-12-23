@@ -1,0 +1,10 @@
+---
+title: Observations from the reed bed
+date: 2026-04-18
+tags:
+  - ecology
+  - field-notes
+location:
+  latitude: 53.32
+  longitude: -6.21
+---

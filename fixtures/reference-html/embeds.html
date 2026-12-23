@@ -1,0 +1,32 @@
+<h1 id="h-embeds">Embeds</h1>
+<p>A whole note:</p>
+<div><div class="embed" data-path="Footnotes.md"><a class="embed-source internal" href="/note/Footnotes.md" data-path="Footnotes.md">Footnotes</a><div class="embed-body"><h1 id="h-footnotes">Footnotes</h1>
+<p>Model-based methods are usually more data efficient.<sup><a href="#user-content-fn-1" id="user-content-fnref-1" data-footnote-ref="" aria-describedby="user-content-footnote-label">1</a></sup> They are also harder to get right.<sup><a href="#user-content-fn-hard" id="user-content-fnref-hard" data-footnote-ref="" aria-describedby="user-content-footnote-label">2</a></sup></p>
+<section data-footnotes="" class="footnotes"><h2 class="sr-only" id="user-content-footnote-label">Footnotes</h2>
+<ol>
+<li id="user-content-fn-1">
+<p>At least on the benchmarks people tend to report. <a href="#user-content-fnref-1" data-footnote-backref="" aria-label="Back to reference 1" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-hard">
+<p>Mostly because the model has to be good everywhere the planner might look. <a href="#user-content-fnref-hard" data-footnote-backref="" aria-label="Back to reference 2" class="data-footnote-backref">↩</a></p>
+</li>
+</ol>
+</section></div></div></div>
+<p>One section of a note:</p>
+<div><div class="embed" data-path="World models.md"><a class="embed-source internal" href="/note/World%20models.md#Why they matter" data-path="World models.md">World models › Why they matter</a><div class="embed-body"><h2 id="h-why-they-matter">Why they matter</h2>
+<ul>
+<li>Planning without touching the real robot, which is slow and breaks things.</li>
+<li>Data efficiency: one hour of real experience can be replayed as many hours of imagined rollouts.</li>
+<li>They connect to <a class="internal" href="/note/Sim-to-real%20transfer.md" data-path="Sim-to-real transfer.md">Sim-to-real transfer</a>, because a good world model is a simulator you did not have to write by hand.</li>
+</ul>
+<h3 id="h-open-problems">Open problems</h3>
+<p>Compounding error over long horizons is the main one. Small mistakes in each predicted step add up until the imagined future has nothing to do with the real one. See <a class="internal" href="/note/Diffusion%20policies.md" data-path="Diffusion policies.md">Diffusion policies</a> for one way people sidestep it, and <a class="internal" href="/note/%E6%A8%A1%E5%9E%8B%E9%A2%84%E6%B5%8B%E6%8E%A7%E5%88%B6.md" data-path="模型预测控制.md">MPC</a> for the classical answer of replanning every step.</p></div></div></div>
+<p>One block:</p>
+<div><div class="embed" data-path="Sim-to-real transfer.md"><a class="embed-source internal" href="/note/Sim-to-real%20transfer.md#^grip-friction" data-path="Sim-to-real transfer.md">Sim-to-real transfer</a><div class="embed-body"><p id="b-grip-friction">On the arm in <a class="internal" href="/note/Projects%2FRobot%20arm%20build.md" data-path="Projects/Robot arm build.md">Robot arm build</a>, the thumb slipped on every grasp until we halved the fingertip friction in simulation.</p></div></div></div>
+<p>An image, at a set width, and an image with a Chinese file name:</p>
+<p><img src="/file/Attachments%2Fdiagram.png" alt="diagram.png" width="300"></p>
+<p><img src="/file/Attachments%2F%E6%B5%81%E7%A8%8B%E5%9B%BE.png" alt="流程图.png"></p>
+<p>A PDF:</p>
+<p><a class="file-embed" href="/file/Attachments%2Fpaper.pdf">PDF: paper.pdf</a></p>
+<p>A standard markdown image:</p>
+<p><img src="/file/Attachments%2Fdiagram.png" alt="The pipeline diagram"></p>

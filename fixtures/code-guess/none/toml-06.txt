@@ -1,0 +1,6 @@
+[experiment]
+name = "salt-diffusion"
+seed = 812
+started_at = 2026-04-18T08:30:00Z
+concentrations = [0.1, 0.3, 0.5]
+replicates = 8

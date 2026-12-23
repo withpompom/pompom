@@ -1,0 +1,8 @@
+[scene.lighting]
+ambient = [0.22, 0.31, 0.27]
+sun_angle = 34.0
+shadows = true
+
+[scene.fog]
+density = 0.012
+colour = [0.7, 0.8, 0.75]

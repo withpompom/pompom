@@ -1,0 +1,3 @@
+instance Show GridCell where
+  show (GridCell row column) =
+    "row " ++ show row ++ ", column " ++ show column

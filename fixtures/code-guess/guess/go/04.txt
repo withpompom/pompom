@@ -1,0 +1,8 @@
+for {
+    select {
+    case <-ctx.Done():
+        return ctx.Err()
+    case reading := <-samples:
+        totals[reading.Probe] += reading.Voltage
+    }
+}

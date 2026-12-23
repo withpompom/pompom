@@ -1,0 +1,6 @@
+{
+  "name": "level-garden",
+  "spawn": [12, 8, 0],
+  "ambient": {"wind": 0.4, "fog": 0.15},
+  "exits": [{"edge": "north", "target": "level-quarry"}]
+}

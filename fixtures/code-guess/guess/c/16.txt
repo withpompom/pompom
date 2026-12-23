@@ -1,0 +1,7 @@
+#include <stdlib.h>
+struct node *prepend(struct node *tail, int value) {
+    struct node *next = malloc(sizeof *next);
+    if (!next) return NULL;
+    *next = (struct node){ .value = value, .next = tail };
+    return next;
+}

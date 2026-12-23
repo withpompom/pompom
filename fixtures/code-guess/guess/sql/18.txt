@@ -1,0 +1,5 @@
+-- 统计每个城市的有效观测
+SELECT city, COUNT(*) AS sample_count
+FROM observations
+WHERE valid = TRUE AND region = '华东'
+GROUP BY city;

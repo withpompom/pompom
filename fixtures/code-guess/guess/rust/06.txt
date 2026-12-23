@@ -1,0 +1,6 @@
+fn prefix<'a>(line: &'a str, delimiter: &str) -> &'a str {
+    match line.find(delimiter) {
+        Some(index) => &line[..index],
+        None => line,
+    }
+}

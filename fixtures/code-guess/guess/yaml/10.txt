@@ -1,0 +1,10 @@
+experiment:
+  name: diffusion-grid
+  seed: 913
+  axes:
+    temperature: [18, 21, 24]
+    concentration: [0.1, 0.3, 0.5]
+  replicates: 8
+  output:
+    format: parquet
+    compression: zstd

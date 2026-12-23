@@ -1,0 +1,3 @@
+[checkpoint 12] epoch=4 samples=19200 loss=0.184 learning_rate=0.0003
+[checkpoint 13] epoch=4 samples=20800 loss=0.179 learning_rate=0.0003
+[checkpoint 14] epoch=4 samples=22400 loss=0.181 learning_rate=0.0003

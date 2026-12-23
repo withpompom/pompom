@@ -1,0 +1,1261 @@
+[
+  {
+    "id": "T0771",
+    "labels": ["Books/Story of Your Life.md"],
+    "why": "Adds a relevant fact or step about Story of Your Life"
+  },
+  {
+    "id": "T1229",
+    "labels": ["Home/Bathroom mould.md"],
+    "why": "Adds a relevant fact or step about Bathroom mould"
+  },
+  {
+    "id": "T0519",
+    "labels": ["Books/Pachinko.md"],
+    "why": "Adds a relevant fact or step about Pachinko"
+  },
+  {
+    "id": "T0395",
+    "labels": ["Travel/Skye packing.md"],
+    "why": "Adds a relevant fact or step about Skye packing"
+  },
+  {
+    "id": "T0705",
+    "labels": ["Travel/Skye packing.md"],
+    "why": "Adds a relevant fact or step about Skye packing"
+  },
+  {
+    "id": "T0974",
+    "labels": [],
+    "why": "Unidentified gifted tea; no note owns it"
+  },
+  {
+    "id": "T0132",
+    "labels": ["Papers/DayDreamer.md"],
+    "why": "Adds a relevant fact or step about DayDreamer"
+  },
+  {
+    "id": "T0836",
+    "labels": ["Chinese/本周成语.md"],
+    "why": "Adds a relevant fact or step about 本周成语"
+  },
+  {
+    "id": "T0350",
+    "labels": ["Code/bf16 vs fp16.md"],
+    "why": "Adds a relevant fact or step about bf16 vs fp16"
+  },
+  {
+    "id": "T1164",
+    "labels": ["Films/想和爸妈一起看的片子.md"],
+    "why": "Adds a relevant fact or step about 想和爸妈一起看的片子"
+  },
+  {
+    "id": "T1256",
+    "labels": ["Running/Victoria Park loop.md", "Running/Fuelling.md"],
+    "why": "Adds a relevant fact or step about Victoria Park loop, Fuelling"
+  },
+  {
+    "id": "T1208",
+    "labels": ["Tea/第七泡.md"],
+    "why": "Adds a relevant fact or step about 第七泡"
+  },
+  {
+    "id": "T1435",
+    "labels": ["Running/Podcasts for long runs.md"],
+    "why": "Adds a relevant fact or step about Podcasts for long runs"
+  },
+  {
+    "id": "T1450",
+    "labels": [],
+    "why": "Dinner mood about Sam; no subject note"
+  },
+  {
+    "id": "T0352",
+    "labels": ["Cooking/Starter feeding log.md"],
+    "why": "Adds a relevant fact or step about Starter feeding log"
+  },
+  {
+    "id": "T0356",
+    "labels": ["Go/Move 37.md"],
+    "why": "Adds a relevant fact or step about Move 37"
+  },
+  {
+    "id": "T1277",
+    "labels": ["Research/World models/Compute budget.md"],
+    "why": "Adds a relevant fact or step about Compute budget"
+  },
+  {
+    "id": "T0768",
+    "labels": ["Books/许渊冲的翻译.md"],
+    "why": "Adds a relevant fact or step about 许渊冲的翻译"
+  },
+  {
+    "id": "T1318",
+    "labels": ["Code/shell one-liners.md"],
+    "why": "Adds a relevant fact or step about shell one-liners"
+  },
+  {
+    "id": "T0950",
+    "labels": ["Books/The Master of Go.md"],
+    "why": "Adds a relevant fact or step about The Master of Go"
+  },
+  {
+    "id": "T1128",
+    "labels": ["Photography/Exposure maths.md"],
+    "why": "Adds a relevant fact or step about Exposure maths"
+  },
+  {
+    "id": "T1130",
+    "labels": ["Maths/Why KL is asymmetric.md", "Maths/KL divergence.md"],
+    "why": "Adds a relevant fact or step about Why KL is asymmetric, KL divergence"
+  },
+  {
+    "id": "T1258",
+    "labels": ["Home/Sunday reset.md"],
+    "why": "Adds a relevant fact or step about Sunday reset"
+  },
+  {
+    "id": "T0746",
+    "labels": ["Home/洗衣机异响.md"],
+    "why": "Adds a relevant fact or step about 洗衣机异响"
+  },
+  {
+    "id": "T0306",
+    "labels": ["Maths/KL divergence.md", "Maths/Why KL is asymmetric.md"],
+    "why": "Adds a relevant fact or step about KL divergence, Why KL is asymmetric"
+  },
+  {
+    "id": "T1479",
+    "labels": ["Cooking/Fridge clear-out soup.md"],
+    "why": "Adds a relevant fact or step about Fridge clear-out soup"
+  },
+  {
+    "id": "T0074",
+    "labels": ["Research/Robot learning/Kinesthetic vs teleop.md"],
+    "why": "Adds a relevant fact or step about Kinesthetic vs teleop"
+  },
+  {
+    "id": "T0862",
+    "labels": ["People/给爸妈带的东西.md"],
+    "why": "Adds a relevant fact or step about 给爸妈带的东西"
+  },
+  {
+    "id": "T0566",
+    "labels": ["Cooking/Chili oil.md", "Cooking/担担面芝麻酱.md"],
+    "why": "Adds a relevant fact or step about Chili oil, 担担面芝麻酱"
+  },
+  {
+    "id": "T0264",
+    "labels": ["Cooking/花椒.md", "Cooking/Where to buy in London.md"],
+    "why": "Adds a relevant fact or step about 花椒, Where to buy in London"
+  },
+  {
+    "id": "T1088",
+    "labels": ["Code/loss is NaN.md"],
+    "why": "Adds a relevant fact or step about loss is NaN"
+  },
+  {
+    "id": "T0165",
+    "labels": ["Research/Robot learning/Data quality over quantity.md"],
+    "why": "Adds a relevant fact or step about Data quality over quantity"
+  },
+  {
+    "id": "T1465",
+    "labels": ["Photography/Strap and bag.md"],
+    "why": "Adds a relevant fact or step about Strap and bag"
+  },
+  {
+    "id": "T0528",
+    "labels": ["Chinese/成语整理.md"],
+    "why": "Adds a relevant fact or step about 成语整理"
+  },
+  {
+    "id": "T0709",
+    "labels": [],
+    "why": "Mundane, no subject"
+  },
+  {
+    "id": "T0813",
+    "labels": ["Music/给爸妈弹一首.md"],
+    "why": "Adds a relevant fact or step about 给爸妈弹一首"
+  },
+  {
+    "id": "T1432",
+    "labels": ["Research/World models/Run 14 diverged.md"],
+    "why": "Adds a relevant fact or step about Run 14 diverged"
+  },
+  {
+    "id": "T0968",
+    "labels": ["Research/World models/潜变量可视化.md"],
+    "why": "Adds a relevant fact or step about 潜变量可视化"
+  },
+  {
+    "id": "T1259",
+    "labels": ["Chinese/水调歌头.md"],
+    "why": "Adds a relevant fact or step about 水调歌头"
+  },
+  {
+    "id": "T0762",
+    "labels": ["Chinese/山居秋暝.md"],
+    "why": "Adds a relevant fact or step about 山居秋暝"
+  },
+  {
+    "id": "T1137",
+    "labels": [],
+    "why": "Word-choice banter; tag has no note"
+  },
+  {
+    "id": "T0133",
+    "labels": ["Music/F chord.md"],
+    "why": "Adds a relevant fact or step about F chord"
+  },
+  {
+    "id": "T0597",
+    "labels": ["Home/阳台种菜.md"],
+    "why": "Adds a relevant fact or step about 阳台种菜"
+  },
+  {
+    "id": "T0067",
+    "labels": [],
+    "why": "Passing remark, no note"
+  },
+  {
+    "id": "T0629",
+    "labels": ["People/妈妈生日.md"],
+    "why": "Adds a relevant fact or step about 妈妈生日"
+  },
+  {
+    "id": "T1342",
+    "labels": ["Chinese/Lookalike characters.md"],
+    "why": "Adds a relevant fact or step about Lookalike characters"
+  },
+  {
+    "id": "T0309",
+    "labels": ["Research/Robot learning/Sim-to-real gap.md"],
+    "why": "Adds a relevant fact or step about Sim-to-real gap"
+  },
+  {
+    "id": "T1083",
+    "labels": ["Cooking/周日 meal prep.md"],
+    "why": "Adds a relevant fact or step about 周日 meal prep"
+  },
+  {
+    "id": "T0373",
+    "labels": ["Photography/Scanner workflow.md"],
+    "why": "Adds a relevant fact or step about Scanner workflow"
+  },
+  {
+    "id": "T1248",
+    "labels": ["Chinese/Tone pair drills.md"],
+    "why": "Adds a relevant fact or step about Tone pair drills"
+  },
+  {
+    "id": "T0579",
+    "labels": ["Go/打劫.md"],
+    "why": "Adds a relevant fact or step about 打劫"
+  },
+  {
+    "id": "T0420",
+    "labels": ["Go/Ladder reading.md"],
+    "why": "Adds a relevant fact or step about Ladder reading"
+  },
+  {
+    "id": "T0822",
+    "labels": ["Tea/熟普 2015 勐海.md"],
+    "why": "Adds a relevant fact or step about 熟普 2015 勐海"
+  },
+  {
+    "id": "T1280",
+    "labels": ["Maths/KKT conditions.md"],
+    "why": "Adds a relevant fact or step about KKT conditions"
+  },
+  {
+    "id": "T1027",
+    "labels": ["Cycling/Epping Forest loop.md"],
+    "why": "Adds a relevant fact or step about Epping Forest loop"
+  },
+  {
+    "id": "T1222",
+    "labels": ["Photography/ND filter.md"],
+    "why": "Adds a relevant fact or step about ND filter"
+  },
+  {
+    "id": "T0006",
+    "labels": ["Research/Robot learning/Go 和 planning.md"],
+    "why": "Adds a relevant fact or step about Go 和 planning"
+  },
+  {
+    "id": "T1269",
+    "labels": ["People/Jess.md"],
+    "why": "Adds a relevant fact or step about Jess"
+  },
+  {
+    "id": "T0715",
+    "labels": [],
+    "why": "Mundane"
+  },
+  {
+    "id": "T0844",
+    "labels": ["Code/今天 debug 了一整天.md"],
+    "why": "Adds a relevant fact or step about 今天 debug 了一整天"
+  },
+  {
+    "id": "T0783",
+    "labels": ["Cooking/妈妈的红烧肉.md", "Cooking/糖色.md"],
+    "why": "Adds a relevant fact or step about 妈妈的红烧肉, 糖色"
+  },
+  {
+    "id": "T1192",
+    "labels": ["Maths/特征值与特征向量.md"],
+    "why": "Adds a relevant fact or step about 特征值与特征向量"
+  },
+  {
+    "id": "T0032",
+    "labels": ["Travel/ICRA packing list.md"],
+    "why": "Adds a relevant fact or step about ICRA packing list"
+  },
+  {
+    "id": "T0348",
+    "labels": ["Code/einsum reminders.md"],
+    "why": "Adds a relevant fact or step about einsum reminders"
+  },
+  {
+    "id": "T0564",
+    "labels": ["Cooking/花椒.md", "Home/花椒盆栽.md"],
+    "why": "Adds a relevant fact or step about 花椒, 花椒盆栽"
+  },
+  {
+    "id": "T0097",
+    "labels": ["Travel/Kyoto and Osaka itinerary.md"],
+    "why": "Adds a relevant fact or step about Kyoto and Osaka itinerary"
+  },
+  {
+    "id": "T1041",
+    "labels": [],
+    "why": "Tag list chatter, nothing new for a tea note"
+  },
+  {
+    "id": "T0786",
+    "labels": ["Cooking/蒜泥白肉.md", "Cooking/Knife sharpening.md"],
+    "why": "Adds a relevant fact or step about 蒜泥白肉, Knife sharpening"
+  },
+  {
+    "id": "T0122",
+    "labels": ["People/Priya baby gift.md"],
+    "why": "Adds a relevant fact or step about Priya baby gift"
+  },
+  {
+    "id": "T0221",
+    "labels": ["Films/Why do I like slow films.md"],
+    "why": "Adds a relevant fact or step about Why do I like slow films"
+  },
+  {
+    "id": "T1440",
+    "labels": ["Travel/eSIM and Alipay.md"],
+    "why": "Adds a relevant fact or step about eSIM and Alipay"
+  },
+  {
+    "id": "T0156",
+    "labels": ["Work/Lab/Teaching workload.md"],
+    "why": "Adds a relevant fact or step about Teaching workload"
+  },
+  {
+    "id": "T0001",
+    "labels": ["Code/ROS 2 QoS mismatch.md"],
+    "why": "Adds a relevant fact or step about ROS 2 QoS mismatch"
+  },
+  {
+    "id": "T0749",
+    "labels": ["Chinese/听写 dictation.md", "Chinese/忘了怎么写的字.md"],
+    "why": "Adds a relevant fact or step about 听写 dictation, 忘了怎么写的字"
+  },
+  {
+    "id": "T0812",
+    "labels": ["Music/Fingerpicking pattern.md"],
+    "why": "Adds a relevant fact or step about Fingerpicking pattern"
+  },
+  {
+    "id": "T0423",
+    "labels": ["Films/Past Lives.md"],
+    "why": "Adds a relevant fact or step about Past Lives"
+  },
+  {
+    "id": "T0506",
+    "labels": ["Books/三体 重读.md"],
+    "why": "Adds a relevant fact or step about 三体 重读"
+  },
+  {
+    "id": "T1493",
+    "labels": ["Cooking/Miso aubergine.md"],
+    "why": "Adds a relevant fact or step about Miso aubergine"
+  },
+  {
+    "id": "T0029",
+    "labels": ["Travel/Skye driving notes.md"],
+    "why": "Adds a relevant fact or step about Skye driving notes"
+  },
+  {
+    "id": "T0583",
+    "labels": ["Go/神之一手.md"],
+    "why": "Adds a relevant fact or step about 神之一手"
+  },
+  {
+    "id": "T0631",
+    "labels": ["People/爸爸的膝盖.md"],
+    "why": "Adds a relevant fact or step about 爸爸的膝盖"
+  },
+  {
+    "id": "T0992",
+    "labels": [],
+    "why": "Helping a friend move; hotpot link is incidental"
+  },
+  {
+    "id": "T0604",
+    "labels": ["Ideas/想家.md"],
+    "why": "Adds a relevant fact or step about 想家"
+  },
+  {
+    "id": "T0644",
+    "labels": ["Photography/雾天的伦敦.md"],
+    "why": "Adds a relevant fact or step about 雾天的伦敦"
+  },
+  {
+    "id": "T1334",
+    "labels": ["Cooking/川北凉粉.md"],
+    "why": "Adds a relevant fact or step about 川北凉粉"
+  },
+  {
+    "id": "T0625",
+    "labels": ["People/外婆.md"],
+    "why": "Adds a relevant fact or step about 外婆"
+  },
+  {
+    "id": "T1064",
+    "labels": ["Music/Capo notes.md", "Music/成都 chords.md"],
+    "why": "Adds a relevant fact or step about Capo notes, 成都 chords"
+  },
+  {
+    "id": "T0202",
+    "labels": [],
+    "why": "Appointment reminder, health/private area"
+  },
+  {
+    "id": "T1346",
+    "labels": [
+      "Ideas/论文 intro 写不出来.md",
+      "Research/World models/Why I keep rewriting the intro.md"
+    ],
+    "why": "Adds a relevant fact or step about 论文 intro 写不出来, Why I keep rewriting the intro"
+  },
+  {
+    "id": "T1211",
+    "labels": ["Tea/Gaiwan vs pot.md"],
+    "why": "Adds a relevant fact or step about Gaiwan vs pot"
+  },
+  {
+    "id": "T1059",
+    "labels": [],
+    "why": "Household remark"
+  },
+  {
+    "id": "T0470",
+    "labels": [],
+    "why": "Haircut remark"
+  },
+  {
+    "id": "T1046",
+    "labels": ["Music/Fingertip calluses.md"],
+    "why": "Adds a relevant fact or step about Fingertip calluses"
+  },
+  {
+    "id": "T0064",
+    "labels": ["Papers/Octo.md"],
+    "why": "Adds a relevant fact or step about Octo"
+  },
+  {
+    "id": "T0503",
+    "labels": ["Books/活着.md"],
+    "why": "Adds a relevant fact or step about 活着"
+  },
+  {
+    "id": "T0477",
+    "labels": [],
+    "why": "A plan listing links; adds nothing to any one note"
+  },
+  {
+    "id": "T0735",
+    "labels": [],
+    "why": "Private-ish argument, no note"
+  },
+  {
+    "id": "T0759",
+    "labels": ["Cooking/Cumin lamb.md"],
+    "why": "Adds a relevant fact or step about Cumin lamb"
+  },
+  {
+    "id": "T0089",
+    "labels": ["Work/Lab/Exam question ideas.md"],
+    "why": "Adds a relevant fact or step about Exam question ideas"
+  },
+  {
+    "id": "T1224",
+    "labels": ["Books/Exhalation.md"],
+    "why": "Adds a relevant fact or step about Exhalation"
+  },
+  {
+    "id": "T1075",
+    "labels": [],
+    "why": "Walked past a shop; no fact about it"
+  },
+  {
+    "id": "T1215",
+    "labels": [],
+    "why": "Homework to-do; link incidental"
+  },
+  {
+    "id": "T0918",
+    "labels": ["Chinese/山居秋暝.md"],
+    "why": "Adds a relevant fact or step about 山居秋暝"
+  },
+  {
+    "id": "T0615",
+    "labels": ["Maths/雅可比矩阵直觉.md"],
+    "why": "Adds a relevant fact or step about 雅可比矩阵直觉"
+  },
+  {
+    "id": "T0151",
+    "labels": ["Code/JAX random keys.md"],
+    "why": "Adds a relevant fact or step about JAX random keys"
+  },
+  {
+    "id": "T0428",
+    "labels": ["Work/Lab/TA hiring.md"],
+    "why": "Adds a relevant fact or step about TA hiring"
+  },
+  {
+    "id": "T0368",
+    "labels": ["Papers/V-JEPA.md"],
+    "why": "Adds a relevant fact or step about V-JEPA"
+  },
+  {
+    "id": "T0025",
+    "labels": [],
+    "why": "Bought teabags; nothing for a note"
+  },
+  {
+    "id": "T1289",
+    "labels": ["Travel/厦门转机.md"],
+    "why": "Adds a relevant fact or step about 厦门转机"
+  },
+  {
+    "id": "T1438",
+    "labels": ["Travel/Long haul snacks.md"],
+    "why": "Adds a relevant fact or step about Long haul snacks"
+  },
+  {
+    "id": "T1040",
+    "labels": ["Code/slurm preemption.md"],
+    "why": "Adds a relevant fact or step about slurm preemption"
+  },
+  {
+    "id": "T0805",
+    "labels": ["Ideas/读杜甫的一点想法.md", "Chinese/春望.md"],
+    "why": "Adds a relevant fact or step about 读杜甫的一点想法, 春望"
+  },
+  {
+    "id": "T1186",
+    "labels": ["Music/练琴记录 五月.md"],
+    "why": "Adds a relevant fact or step about 练琴记录 五月"
+  },
+  {
+    "id": "T0383",
+    "labels": ["Research/World models/FVD is not enough.md"],
+    "why": "Adds a relevant fact or step about FVD is not enough"
+  },
+  {
+    "id": "T0740",
+    "labels": ["Chinese/四川话和普通话.md"],
+    "why": "Adds a relevant fact or step about 四川话和普通话"
+  },
+  {
+    "id": "T0079",
+    "labels": ["People/Okafor one to one prep.md"],
+    "why": "Adds a relevant fact or step about Okafor one to one prep"
+  },
+  {
+    "id": "T0893",
+    "labels": ["Cooking/Cumin lamb.md"],
+    "why": "Adds a relevant fact or step about Cumin lamb"
+  },
+  {
+    "id": "T0399",
+    "labels": ["Work/Lab/Marking rubric.md"],
+    "why": "Adds a relevant fact or step about Marking rubric"
+  },
+  {
+    "id": "T1184",
+    "labels": ["Chinese/Stroke order rules.md"],
+    "why": "Adds a relevant fact or step about Stroke order rules"
+  },
+  {
+    "id": "T0618",
+    "labels": ["Music/指尖疼.md"],
+    "why": "Adds a relevant fact or step about 指尖疼"
+  },
+  {
+    "id": "T0160",
+    "labels": [],
+    "why": "Scenery remark"
+  },
+  {
+    "id": "T0121",
+    "labels": ["Photography/Ektar 100 notes.md"],
+    "why": "Adds a relevant fact or step about Ektar 100 notes"
+  },
+  {
+    "id": "T0973",
+    "labels": [],
+    "why": "Restaurant remark, no note"
+  },
+  {
+    "id": "T0723",
+    "labels": [],
+    "why": "Candle purchase, peppercorns incidental"
+  },
+  {
+    "id": "T1394",
+    "labels": ["Research/Robot learning/EMA weights.md"],
+    "why": "Adds a relevant fact or step about EMA weights"
+  },
+  {
+    "id": "T0682",
+    "labels": ["Home/Monstera repotting.md"],
+    "why": "Adds a relevant fact or step about Monstera repotting"
+  },
+  {
+    "id": "T0912",
+    "labels": ["Cooking/冬瓜排骨汤.md"],
+    "why": "Adds a relevant fact or step about 冬瓜排骨汤"
+  },
+  {
+    "id": "T1011",
+    "labels": ["Chinese/Tone pair drills.md"],
+    "why": "Adds a relevant fact or step about Tone pair drills"
+  },
+  {
+    "id": "T0659",
+    "labels": [
+      "Research/Robot learning/Data quality over quantity.md",
+      "Research/Robot learning/Teleop data collection setup.md"
+    ],
+    "why": "Adds a relevant fact or step about Data quality over quantity, Teleop data collection setup"
+  },
+  {
+    "id": "T0080",
+    "labels": ["Ideas/Sunday call app.md"],
+    "why": "Adds a relevant fact or step about Sunday call app"
+  },
+  {
+    "id": "T0636",
+    "labels": ["People/Priya.md"],
+    "why": "Adds a relevant fact or step about Priya"
+  },
+  {
+    "id": "T1333",
+    "labels": ["Cooking/Fridge clear-out soup.md"],
+    "why": "Adds a relevant fact or step about Fridge clear-out soup"
+  },
+  {
+    "id": "T0775",
+    "labels": ["Chinese/电话里爸爸的口音.md"],
+    "why": "Adds a relevant fact or step about 电话里爸爸的口音"
+  },
+  {
+    "id": "T0828",
+    "labels": ["Cooking/担担面芝麻酱.md"],
+    "why": "Adds a relevant fact or step about 担担面芝麻酱"
+  },
+  {
+    "id": "T0988",
+    "labels": [],
+    "why": "Observation; tag has no note"
+  },
+  {
+    "id": "T0091",
+    "labels": [],
+    "why": "Meeting reminder"
+  },
+  {
+    "id": "T0098",
+    "labels": ["Films/Rewatch comfort films.md"],
+    "why": "Adds a relevant fact or step about Rewatch comfort films"
+  },
+  {
+    "id": "T0776",
+    "labels": ["Chinese/声调 mistakes.md"],
+    "why": "Adds a relevant fact or step about 声调 mistakes"
+  },
+  {
+    "id": "T0525",
+    "labels": ["Chinese/听写 dictation.md"],
+    "why": "Adds a relevant fact or step about 听写 dictation"
+  },
+  {
+    "id": "T0702",
+    "labels": ["People/问爸爸 list.md"],
+    "why": "Adds a relevant fact or step about 问爸爸 list"
+  },
+  {
+    "id": "T0791",
+    "labels": ["Cycling/骑车 thinking time.md"],
+    "why": "Adds a relevant fact or step about 骑车 thinking time"
+  },
+  {
+    "id": "T0063",
+    "labels": ["Chinese/古诗背诵进度.md"],
+    "why": "Adds a relevant fact or step about 古诗背诵进度"
+  },
+  {
+    "id": "T0865",
+    "labels": ["Photography/中秋 lantern photos.md"],
+    "why": "Adds a relevant fact or step about 中秋 lantern photos"
+  },
+  {
+    "id": "T1106",
+    "labels": ["Tea/买茶 again.md"],
+    "why": "Adds a relevant fact or step about 买茶 again"
+  },
+  {
+    "id": "T0489",
+    "labels": ["Home/Fix before spring.md"],
+    "why": "Adds a relevant fact or step about Fix before spring"
+  },
+  {
+    "id": "T1397",
+    "labels": ["Photography/Strap and bag.md"],
+    "why": "Adds a relevant fact or step about Strap and bag"
+  },
+  {
+    "id": "T0443",
+    "labels": ["Research/World models/RSSM vs transformer dynamics.md"],
+    "why": "Adds a relevant fact or step about RSSM vs transformer dynamics"
+  },
+  {
+    "id": "T1308",
+    "labels": ["Code/type hints I actually use.md", "Code/Wei 的 code review.md"],
+    "why": "Adds a relevant fact or step about type hints I actually use, Wei 的 code review"
+  },
+  {
+    "id": "T0037",
+    "labels": ["Projects/Gripper/气泵选型.md"],
+    "why": "Adds a relevant fact or step about 气泵选型"
+  },
+  {
+    "id": "T0040",
+    "labels": [
+      "Projects/Gripper/Cure time vs temperature.md",
+      "Projects/Gripper/Silicone casting recipe.md"
+    ],
+    "why": "Adds a relevant fact or step about Cure time vs temperature, Silicone casting recipe"
+  },
+  {
+    "id": "T0253",
+    "labels": ["Books/GEB.md"],
+    "why": "Adds a relevant fact or step about GEB"
+  },
+  {
+    "id": "T1383",
+    "labels": ["Maths/Information gain vs KL.md"],
+    "why": "Adds a relevant fact or step about Information gain vs KL"
+  },
+  {
+    "id": "T0945",
+    "labels": ["Music/Ruth 说 slow down.md"],
+    "why": "Adds a relevant fact or step about Ruth 说 slow down"
+  },
+  {
+    "id": "T1105",
+    "labels": ["Cooking/干煸四季豆.md"],
+    "why": "Adds a relevant fact or step about 干煸四季豆"
+  },
+  {
+    "id": "T1355",
+    "labels": ["Maths/高斯 product 公式.md", "Maths/Kalman filter.md"],
+    "why": "Adds a relevant fact or step about 高斯 product 公式, Kalman filter"
+  },
+  {
+    "id": "T0784",
+    "labels": ["Cooking/担担面芝麻酱.md"],
+    "why": "Adds a relevant fact or step about 担担面芝麻酱"
+  },
+  {
+    "id": "T0770",
+    "labels": ["Books/The Master of Go.md"],
+    "why": "Adds a relevant fact or step about The Master of Go"
+  },
+  {
+    "id": "T0848",
+    "labels": ["Films/饮食男女 Eat Drink Man Woman.md"],
+    "why": "Adds a relevant fact or step about 饮食男女 Eat Drink Man Woman"
+  },
+  {
+    "id": "T0418",
+    "labels": ["Home/Balcony plants.md"],
+    "why": "Adds a relevant fact or step about Balcony plants"
+  },
+  {
+    "id": "T1429",
+    "labels": ["Work/Lab/Visa letter for Wei.md"],
+    "why": "Adds a relevant fact or step about Visa letter for Wei"
+  },
+  {
+    "id": "T0774",
+    "labels": ["Chinese/繁体 vs 简体.md"],
+    "why": "Adds a relevant fact or step about 繁体 vs 简体"
+  },
+  {
+    "id": "T1023",
+    "labels": ["Home/Descaling the kettle.md"],
+    "why": "Adds a relevant fact or step about Descaling the kettle"
+  },
+  {
+    "id": "T0672",
+    "labels": ["Running/早起跑步还是下班跑.md"],
+    "why": "Adds a relevant fact or step about 早起跑步还是下班跑"
+  },
+  {
+    "id": "T1115",
+    "labels": ["Code/shell one-liners.md"],
+    "why": "Adds a relevant fact or step about shell one-liners"
+  },
+  {
+    "id": "T0458",
+    "labels": ["Running/Heart rate zones.md"],
+    "why": "Adds a relevant fact or step about Heart rate zones"
+  },
+  {
+    "id": "T1234",
+    "labels": ["Photography/ND filter.md"],
+    "why": "Adds a relevant fact or step about ND filter"
+  },
+  {
+    "id": "T0913",
+    "labels": ["Go/布局想法.md"],
+    "why": "Adds a relevant fact or step about 布局想法"
+  },
+  {
+    "id": "T0909",
+    "labels": ["Cooking/担担面芝麻酱.md", "Cooking/Dan dan noodles attempt 3.md"],
+    "why": "Adds a relevant fact or step about 担担面芝麻酱, Dan dan noodles attempt 3"
+  },
+  {
+    "id": "T0603",
+    "labels": ["Home/绿萝黄叶.md"],
+    "why": "Adds a relevant fact or step about 绿萝黄叶"
+  },
+  {
+    "id": "T0990",
+    "labels": [],
+    "why": "Mood remark, tag unrelated"
+  },
+  {
+    "id": "T0533",
+    "labels": ["Chinese/静夜思.md"],
+    "why": "Adds a relevant fact or step about 静夜思"
+  },
+  {
+    "id": "T1150",
+    "labels": ["Books/Ishiguro ranked.md"],
+    "why": "Adds a relevant fact or step about Ishiguro ranked"
+  },
+  {
+    "id": "T0980",
+    "labels": ["Ideas/读杜甫的一点想法.md"],
+    "why": "Adds a relevant fact or step about 读杜甫的一点想法"
+  },
+  {
+    "id": "T0578",
+    "labels": ["Go/打劫.md"],
+    "why": "Adds a relevant fact or step about 打劫"
+  },
+  {
+    "id": "T0191",
+    "labels": ["Books/Reading in two languages.md"],
+    "why": "Adds a relevant fact or step about Reading in two languages"
+  },
+  {
+    "id": "T0405",
+    "labels": ["Cooking/四川泡菜.md"],
+    "why": "Adds a relevant fact or step about 四川泡菜"
+  },
+  {
+    "id": "T1013",
+    "labels": [],
+    "why": "Bulb brightness; fuse note is about tripping circuit"
+  },
+  {
+    "id": "T0401",
+    "labels": ["Chinese/江雪.md"],
+    "why": "Adds a relevant fact or step about 江雪"
+  },
+  {
+    "id": "T0316",
+    "labels": ["Tea/泡茶水温.md"],
+    "why": "Adds a relevant fact or step about 泡茶水温"
+  },
+  {
+    "id": "T0344",
+    "labels": ["Code/rsync flags.md"],
+    "why": "Adds a relevant fact or step about rsync flags"
+  },
+  {
+    "id": "T1376",
+    "labels": ["Papers/Director.md"],
+    "why": "Adds a relevant fact or step about Director"
+  },
+  {
+    "id": "T0772",
+    "labels": ["Chinese/字帖选择.md"],
+    "why": "Adds a relevant fact or step about 字帖选择"
+  },
+  {
+    "id": "T0461",
+    "labels": ["Running/Hackney Half.md"],
+    "why": "Adds a relevant fact or step about Hackney Half"
+  },
+  {
+    "id": "T1034",
+    "labels": ["Go/Sente 先手.md"],
+    "why": "Adds a relevant fact or step about Sente 先手"
+  },
+  {
+    "id": "T0296",
+    "labels": ["Projects/Gripper/Pressure sensor choice.md"],
+    "why": "Adds a relevant fact or step about Pressure sensor choice"
+  },
+  {
+    "id": "T1228",
+    "labels": ["Cooking/鱼香茄子.md"],
+    "why": "Adds a relevant fact or step about 鱼香茄子"
+  },
+  {
+    "id": "T0824",
+    "labels": ["Travel/京都的茶室.md"],
+    "why": "Adds a relevant fact or step about 京都的茶室"
+  },
+  {
+    "id": "T1317",
+    "labels": ["Books/Library vs buying.md"],
+    "why": "Adds a relevant fact or step about Library vs buying"
+  },
+  {
+    "id": "T0327",
+    "labels": ["Chinese/提笔忘字.md"],
+    "why": "Adds a relevant fact or step about 提笔忘字"
+  },
+  {
+    "id": "T1238",
+    "labels": ["Music/Songs to learn.md"],
+    "why": "Adds a relevant fact or step about Songs to learn"
+  },
+  {
+    "id": "T0860",
+    "labels": ["Music/Fingerpicking pattern.md"],
+    "why": "Adds a relevant fact or step about Fingerpicking pattern"
+  },
+  {
+    "id": "T0896",
+    "labels": ["Films/Ozu notes.md"],
+    "why": "Adds a relevant fact or step about Ozu notes"
+  },
+  {
+    "id": "T1466",
+    "labels": ["People/Owe a message.md"],
+    "why": "Adds a relevant fact or step about Owe a message"
+  },
+  {
+    "id": "T1221",
+    "labels": ["Tea/大红袍.md"],
+    "why": "Adds a relevant fact or step about 大红袍"
+  },
+  {
+    "id": "T1021",
+    "labels": ["Papers/Diffusion Policy.md"],
+    "why": "Adds a relevant fact or step about Diffusion Policy"
+  },
+  {
+    "id": "T0379",
+    "labels": ["Research/Robot learning/DAgger.md"],
+    "why": "Adds a relevant fact or step about DAgger"
+  },
+  {
+    "id": "T0806",
+    "labels": ["Ideas/给爸妈讲我的工作.md"],
+    "why": "Adds a relevant fact or step about 给爸妈讲我的工作"
+  },
+  {
+    "id": "T0039",
+    "labels": ["Research/World models/Why does rollout drift.md"],
+    "why": "Adds a relevant fact or step about Why does rollout drift"
+  },
+  {
+    "id": "T1077",
+    "labels": ["Cooking/周日 meal prep.md"],
+    "why": "Adds a relevant fact or step about 周日 meal prep"
+  },
+  {
+    "id": "T0804",
+    "labels": ["Ideas/围棋与规划.md"],
+    "why": "Adds a relevant fact or step about 围棋与规划"
+  },
+  {
+    "id": "T0700",
+    "labels": ["Tea/Sheng puer storage.md"],
+    "why": "Adds a relevant fact or step about Sheng puer storage"
+  },
+  {
+    "id": "T1171",
+    "labels": ["Travel/Packing system.md"],
+    "why": "Adds a relevant fact or step about Packing system"
+  },
+  {
+    "id": "T0940",
+    "labels": ["Ideas/给爸妈讲我的工作.md"],
+    "why": "Adds a relevant fact or step about 给爸妈讲我的工作"
+  },
+  {
+    "id": "T0340",
+    "labels": ["Maths/Mutual information.md"],
+    "why": "Adds a relevant fact or step about Mutual information"
+  },
+  {
+    "id": "T0531",
+    "labels": ["Chinese/静夜思.md"],
+    "why": "Adds a relevant fact or step about 静夜思"
+  },
+  {
+    "id": "T0591",
+    "labels": ["Home/厨房收纳.md"],
+    "why": "Adds a relevant fact or step about 厨房收纳"
+  },
+  {
+    "id": "T0608",
+    "labels": ["Ideas/汉字手写打卡.md", "Chinese/Handwriting practice log.md"],
+    "why": "Adds a relevant fact or step about 汉字手写打卡, Handwriting practice log"
+  },
+  {
+    "id": "T0220",
+    "labels": ["Books/Ishiguro ranked.md"],
+    "why": "Adds a relevant fact or step about Ishiguro ranked"
+  },
+  {
+    "id": "T0815",
+    "labels": ["People/给爸妈带的东西.md"],
+    "why": "Adds a relevant fact or step about 给爸妈带的东西"
+  },
+  {
+    "id": "T0436",
+    "labels": ["Research/Robot learning/DAgger.md"],
+    "why": "Adds a relevant fact or step about DAgger"
+  },
+  {
+    "id": "T0330",
+    "labels": ["People/周日电话.md", "Chinese/Sunday call vocabulary.md"],
+    "why": "Adds a relevant fact or step about 周日电话, Sunday call vocabulary"
+  },
+  {
+    "id": "T0904",
+    "labels": ["Cooking/糖醋排骨.md"],
+    "why": "Adds a relevant fact or step about 糖醋排骨"
+  },
+  {
+    "id": "T0785",
+    "labels": ["Cooking/糖醋排骨.md"],
+    "why": "Adds a relevant fact or step about 糖醋排骨"
+  },
+  {
+    "id": "T0555",
+    "labels": ["Cooking/番茄炒蛋.md", "Cooking/Things to cook when tired.md"],
+    "why": "Adds a relevant fact or step about 番茄炒蛋, Things to cook when tired"
+  },
+  {
+    "id": "T0942",
+    "labels": ["Maths/蒙特卡洛 sampling.md"],
+    "why": "Adds a relevant fact or step about 蒙特卡洛 sampling"
+  },
+  {
+    "id": "T0110",
+    "labels": ["Cooking/Things to cook when tired.md", "Cooking/蛋炒饭.md"],
+    "why": "Adds a relevant fact or step about Things to cook when tired, 蛋炒饭"
+  },
+  {
+    "id": "T0173",
+    "labels": ["Papers/BYOL 不用负样本.md"],
+    "why": "Adds a relevant fact or step about BYOL 不用负样本"
+  },
+  {
+    "id": "T0398",
+    "labels": ["Work/Lab/TA hiring.md"],
+    "why": "Adds a relevant fact or step about TA hiring"
+  },
+  {
+    "id": "T0324",
+    "labels": ["Code/tmux 快捷键.md"],
+    "why": "Adds a relevant fact or step about tmux 快捷键"
+  },
+  {
+    "id": "T0107",
+    "labels": ["Running/Shoes.md"],
+    "why": "Adds a relevant fact or step about Shoes"
+  },
+  {
+    "id": "T0724",
+    "labels": [],
+    "why": "Mundane"
+  },
+  {
+    "id": "T0211",
+    "labels": ["Cooking/Things to cook when tired.md"],
+    "why": "Adds a relevant fact or step about Things to cook when tired"
+  },
+  {
+    "id": "T0210",
+    "labels": ["Running/Fuelling.md"],
+    "why": "Adds a relevant fact or step about Fuelling"
+  },
+  {
+    "id": "T0334",
+    "labels": ["Photography/成都街拍计划.md"],
+    "why": "Adds a relevant fact or step about 成都街拍计划"
+  },
+  {
+    "id": "T0172",
+    "labels": ["Maths/协方差矩阵 intuition.md"],
+    "why": "Adds a relevant fact or step about 协方差矩阵 intuition"
+  },
+  {
+    "id": "T0406",
+    "labels": ["Books/呐喊.md"],
+    "why": "Adds a relevant fact or step about 呐喊"
+  },
+  {
+    "id": "T1494",
+    "labels": ["Home/Landlord emails.md"],
+    "why": "Adds a relevant fact or step about Landlord emails"
+  },
+  {
+    "id": "T1446",
+    "labels": ["People/Wei visiting student.md"],
+    "why": "Adds a relevant fact or step about Wei visiting student"
+  },
+  {
+    "id": "T0681",
+    "labels": ["Home/房东又涨租了.md", "Home/Landlord emails.md"],
+    "why": "Adds a relevant fact or step about 房东又涨租了, Landlord emails"
+  },
+  {
+    "id": "T0441",
+    "labels": ["Research/World models/CEM planner settings.md"],
+    "why": "Adds a relevant fact or step about CEM planner settings"
+  },
+  {
+    "id": "T1111",
+    "labels": ["Tea/Shui Xian vs Rou Gui.md"],
+    "why": "Adds a relevant fact or step about Shui Xian vs Rou Gui"
+  },
+  {
+    "id": "T0574",
+    "labels": ["Films/霸王别姬.md"],
+    "why": "Adds a relevant fact or step about 霸王别姬"
+  },
+  {
+    "id": "T0873",
+    "labels": ["Tea/和 Sam 喝茶.md"],
+    "why": "Adds a relevant fact or step about 和 Sam 喝茶"
+  },
+  {
+    "id": "T0005",
+    "labels": ["Projects/Gripper/Safety checklist.md"],
+    "why": "Adds a relevant fact or step about Safety checklist"
+  },
+  {
+    "id": "T0424",
+    "labels": ["Films/Anatomy of a Fall.md"],
+    "why": "Adds a relevant fact or step about Anatomy of a Fall"
+  },
+  {
+    "id": "T1185",
+    "labels": ["Films/Severance season 2.md"],
+    "why": "Adds a relevant fact or step about Severance season 2"
+  },
+  {
+    "id": "T0056",
+    "labels": [],
+    "why": "Fridge clear-out of old jar, nothing to file"
+  },
+  {
+    "id": "T1348",
+    "labels": [],
+    "why": "Unsourced quote, no fitting note"
+  },
+  {
+    "id": "T0017",
+    "labels": [],
+    "why": "Passing photo remark"
+  },
+  {
+    "id": "T0116",
+    "labels": ["Papers/Open X-Embodiment.md"],
+    "why": "Adds a relevant fact or step about Open X-Embodiment"
+  },
+  {
+    "id": "T0194",
+    "labels": ["Ideas/Sunday call app.md"],
+    "why": "Adds a relevant fact or step about Sunday call app"
+  },
+  {
+    "id": "T1391",
+    "labels": ["Projects/Gripper/Borrowed vacuum chamber.md"],
+    "why": "Adds a relevant fact or step about Borrowed vacuum chamber"
+  },
+  {
+    "id": "T0439",
+    "labels": ["Research/World models/Representation collapse.md"],
+    "why": "Adds a relevant fact or step about Representation collapse"
+  },
+  {
+    "id": "T1187",
+    "labels": ["Music/String change.md"],
+    "why": "Adds a relevant fact or step about String change"
+  },
+  {
+    "id": "T1245",
+    "labels": ["Papers/Diffusion Policy.md"],
+    "why": "Adds a relevant fact or step about Diffusion Policy"
+  },
+  {
+    "id": "T0031",
+    "labels": ["Running/Canal lock counting.md"],
+    "why": "Adds a relevant fact or step about Canal lock counting"
+  },
+  {
+    "id": "T1343",
+    "labels": ["Chinese/半马 idioms.md"],
+    "why": "Adds a relevant fact or step about 半马 idioms"
+  },
+  {
+    "id": "T1395",
+    "labels": [],
+    "why": "To-do to tidy several notes, no single home"
+  },
+  {
+    "id": "T0610",
+    "labels": ["Maths/最大似然估计.md"],
+    "why": "Adds a relevant fact or step about 最大似然估计"
+  },
+  {
+    "id": "T1220",
+    "labels": ["Running/Pace maths.md"],
+    "why": "Adds a relevant fact or step about Pace maths"
+  }
+]

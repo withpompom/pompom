@@ -1,0 +1,5 @@
+find ./captures -type f -name '*.png' -print0 |
+while IFS= read -r -d '' path; do
+    target="${path%.png}.sha256"
+    shasum -a 256 "$path" > "$target"
+done

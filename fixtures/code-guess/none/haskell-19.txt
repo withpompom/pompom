@@ -1,0 +1,4 @@
+statusMessage :: Bool -> String
+statusMessage ready
+  | ready = "设备已经准备好，可以开始采样"
+  | otherwise = "设备正在预热，请稍后再试"

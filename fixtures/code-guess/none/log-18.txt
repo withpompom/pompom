@@ -1,0 +1,3 @@
+cache-1    | 10:58:01.009 notice checkpoint requested by timer
+cache-1    | 10:58:01.021 notice wrote 148 pages to snapshot
+cache-1    | 10:58:01.023 notice checkpoint complete, resident memory 18.2M

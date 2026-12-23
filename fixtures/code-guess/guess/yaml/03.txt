@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tile-worker
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: tile-worker
+  template:
+    metadata:
+      labels:
+        app: tile-worker
+    spec:
+      containers:
+        - name: worker
+          image: tiles:0.4.2
+          resources:
+            requests:
+              memory: 128Mi
+              cpu: 250m

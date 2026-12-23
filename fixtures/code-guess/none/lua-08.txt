@@ -1,0 +1,5 @@
+local colours = { reed = {0.2, 0.4, 0.3}, clay = {0.6, 0.3, 0.2} }
+function palette(name)
+    local selected = colours[name] or colours.reed
+    return table.unpack(selected)
+end

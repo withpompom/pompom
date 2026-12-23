@@ -1,0 +1,5 @@
+collectUntil :: (a -> Bool) -> [a] -> [a]
+collectUntil _ [] = []
+collectUntil stop (value:rest)
+  | stop value = []
+  | otherwise = value : collectUntil stop rest

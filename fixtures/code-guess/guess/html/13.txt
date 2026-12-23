@@ -1,0 +1,3 @@
+<label for="progress">Preparing the archive</label>
+<progress id="progress" value="37" max="120">37 of 120 files</progress>
+<p role="status">The photographs are being resized.</p>

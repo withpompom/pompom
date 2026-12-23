@@ -1,0 +1,4 @@
+readStations :: FilePath -> IO [String]
+readStations path = do
+  content <- readFile path
+  pure $ filter (not . null) $ lines content

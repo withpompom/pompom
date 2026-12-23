@@ -1,0 +1,5 @@
+[
+  {"stop": "Harbour", "arrival": "08:14", "accessible": true},
+  {"stop": "Market", "arrival": "08:22", "accessible": true},
+  {"stop": "Hilltop", "arrival": "08:39", "accessible": false}
+]

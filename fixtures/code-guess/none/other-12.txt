@@ -1,0 +1,12 @@
+upstream catalogue {
+    server 127.0.0.1:8094;
+    keepalive 8;
+}
+server {
+    listen 8088;
+    server_name atlas.example.invalid;
+    location /api/ {
+        proxy_pass http://catalogue;
+        proxy_set_header X-Request-ID $request_id;
+    }
+}

@@ -1,0 +1,5 @@
+(defclass station-cache ()
+  ((entries :initform (make-hash-table :test #'equal)
+            :accessor cache-entries)))
+(defmethod remember ((cache station-cache) key value)
+  (setf (gethash key (cache-entries cache)) value))

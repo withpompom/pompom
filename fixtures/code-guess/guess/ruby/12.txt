@@ -1,0 +1,7 @@
+class ExportJob < ApplicationJob
+  queue_as :reports
+  def perform(collection_id)
+    collection = Collection.find(collection_id)
+    ReportWriter.new(collection).write!
+  end
+end

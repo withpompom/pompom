@@ -1,0 +1,1752 @@
+[
+  {
+    "id": "S0001",
+    "lang": "en",
+    "text": "Reread the opening of [[Pachinko]] on the bus. Sunja's first chapters are still the strongest part, the later generations feel rushed. Want to say that out loud at the next meeting.",
+    "homes": ["Books/Pachinko.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0002",
+    "lang": "en",
+    "text": "Hackney library had 4 of my 9 wishlist books on the shelf. [[Library vs buying]] is winning, bought nothing this week!",
+    "homes": ["Books/Library vs buying.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0003",
+    "lang": "en",
+    "text": "Tried again with the carbon steel and a much hotter pan, smoke alarm went off but the prawns finally tasted right. See [[Wok hei#Problem]] - I think the real fix is smaller batches, not more heat.",
+    "homes": ["Cooking/Wok hei.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0004",
+    "lang": "en",
+    "text": "Brita filter plus a pinch of nothing else, vs bottled Volvic: Volvic wins again for the oolong. Adding that to [[Water for tea]] later.",
+    "homes": ["Tea/Water for tea.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0005",
+    "lang": "en",
+    "text": "Went out at 5:20 and held it, second 5k was 20 seconds faster. First real negative split on a long run, so noting it for [[Negative splits]].",
+    "homes": ["Running/Negative splits.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0006",
+    "lang": "en",
+    "text": "Bib collection is Friday after 4pm, not the Saturday I had in my head. Checking [[Hackney Half#Logistics]] again, meeting point looks unchanged.",
+    "homes": ["Running/Hackney Half.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0007",
+    "lang": "en",
+    "text": "[[London Go club]] moved to the room upstairs this week because of a quiz night, someone said it might become permanent. Lost to a very quiet teenager.",
+    "homes": ["Go/London Go club.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0008",
+    "lang": "en",
+    "text": "Finally got round to the lab's reply about frame 14 onwards being blank. Light leak again, probably the seals, so this belongs under [[OM-1 first roll disaster#What came back]].",
+    "homes": ["Photography/OM-1 first roll disaster.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0009",
+    "lang": "en",
+    "text": "Easy run at 148 felt properly easy for the first time in months. Updating [[Heart rate zones#Zones]] - maybe my zone 2 ceiling is closer to 150 than 145.",
+    "homes": ["Running/Heart rate zones.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0010",
+    "lang": "en",
+    "text": "Remembered something from [[Ruth lesson 1]]: she asked me to keep the thumb behind the neck and I have completely forgotten. Back to it tonight.",
+    "homes": ["Music/Ruth lesson 1.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0011",
+    "lang": "en",
+    "text": "Plumber rang, can come Thursday morning between 8 and 12. [[Leaking kitchen tap]] is now every 2 seconds, so at least not worse.",
+    "homes": ["Home/Leaking kitchen tap.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0012",
+    "lang": "en",
+    "text": "Landlord's agent replied: 3% not 5%. Still more than I wanted but I think we take it. [[Tenancy renewal]]",
+    "homes": ["Home/Tenancy renewal.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0013",
+    "lang": "en",
+    "text": "`uv run --with rich script.py` is great for one-offs without touching the env. Put it in [[uv cheatsheet#Daily commands]]?",
+    "homes": ["Code/uv cheatsheet.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0014",
+    "lang": "en",
+    "text": "Forgot the %4 throttle on the array and took half the partition for an hour. Everyone noticed. [[slurm array jobs]] needs that line in the template.",
+    "homes": ["Code/slurm array jobs.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0015",
+    "lang": "en",
+    "text": "Epping loop in the rain on Saturday, 48 km, the Lea Valley bit was a mud bath. Note for [[Epping Forest loop#Route]]: skip the gravel after Chingford if it has rained.",
+    "homes": ["Cycling/Epping Forest loop.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0016",
+    "lang": "en",
+    "text": "Quick reminder for the film shoot: ISO 400, f/8, 1/250 gives EV 14 in bright sun, one stop down under cloud. Could go in [[Exposure maths#Exposure value]].",
+    "homes": ["Photography/Exposure maths.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0017",
+    "lang": "en",
+    "text": "Still confusing myself about direction. If q is the model then forward KL is mass-covering, right? Writing it under [[KL divergence#Definition]] with a tiny Gaussian example.",
+    "homes": ["Maths/KL divergence.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0018",
+    "lang": "en",
+    "text": "The innovation covariance finally clicked while cycling. [[Kalman filter#Model]] should say that S is just the sensor noise plus the prediction uncertainty projected into measurement space.",
+    "homes": ["Maths/Kalman filter.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0019",
+    "lang": "en",
+    "text": "Doubled the Pixian doubanjiang and fried it much longer; the oil went deep red. Best [[Mapo tofu]] yet, Sam had seconds.",
+    "homes": ["Cooking/Mapo tofu.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0020",
+    "lang": "en",
+    "text": "Moving [[Klara and the Sun]] above [[Never Let Me Go]] in [[Ishiguro ranked]]? Not sure. The ending of Never Let Me Go is still the more devastating one.",
+    "homes": ["Books/Ishiguro ranked.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0021",
+    "lang": "en",
+    "text": "Finished a chapter of Chinese in 40 minutes tonight, which is a record. Adding to [[Reading in two languages#Speed]]: English is still about 1.5x faster but the gap is closing.",
+    "homes": ["Books/Reading in two languages.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0022",
+    "lang": "en",
+    "text": "Brewed the Dan cong in the gaiwan and then the pot, same leaf. The gaiwan gave a brighter first three steeps, the pot rounder later. [[Gaiwan vs pot]]",
+    "homes": ["Tea/Gaiwan vs pot.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0023",
+    "lang": "en",
+    "text": "Rewatched the opening cooking sequence from [[饮食男女 Eat Drink Man Woman|Eat Drink Man Woman]] while making dinner. Ang Lee's kitchen scenes make me hungry every time.",
+    "homes": ["Films/饮食男女 Eat Drink Man Woman.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0024",
+    "lang": "en",
+    "text": "Explained eigenvectors to Sam as the directions a matrix does not turn, only stretches. See [[特征值与特征向量|eigenvalues and eigenvectors]] for the notes I wrote last year, they are fine.",
+    "homes": ["Maths/特征值与特征向量.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0025",
+    "lang": "en",
+    "text": "Did day 12 of [[练字计划|the handwriting plan]], 15 minutes before breakfast. Strokes steadier, the hook strokes still look like wilted hair.",
+    "homes": ["Chinese/练字计划.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0026",
+    "lang": "en",
+    "text": "Used Mum's ratio again for [[妈妈的红烧肉|braised pork belly]], 40 g rock sugar for 800 g pork, and it came out right with no tweaking. She'll be pleased.",
+    "homes": ["Cooking/妈妈的红烧肉.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0027",
+    "lang": "en",
+    "text": "Fixed the lab gateway by adding `ProxyJump labgw` and `ServerAliveInterval 60`. Details in [my ssh notes](Code/ssh config.md), the old config is commented out.",
+    "homes": ["Code/ssh config.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0028",
+    "lang": "en",
+    "text": "Interesting: MI between the gripper's pressure and the bend angle is only 0.3 nats, so maybe the sensor is weaker than I thought. Details to go in [mutual information](Maths/Mutual information.md).",
+    "homes": ["Maths/Mutual information.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0029",
+    "lang": "en",
+    "text": "Guitar went flat overnight again because of the radiator. Retune with the harmonics at the 5th and 7th fret, see [tuning](Music/Tuning.md).",
+    "homes": ["Music/Tuning.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0030",
+    "lang": "en",
+    "text": "Watched Late Spring and the vase scene is exactly what I wrote about last time. More in [Ozu notes](Films/Ozu notes.md) - the camera never moves but the tension does.",
+    "homes": ["Films/Ozu notes.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0031",
+    "lang": "en",
+    "text": "New chain checker arrived. 0.5 mark passes, 0.75 doesn't, which matches what I wrote in [chain wear](Cycling/Chain wear.md).",
+    "homes": ["Cycling/Chain wear.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0032",
+    "lang": "en",
+    "text": "Scanned 36 frames in about 40 minutes with the Epson, dust is the main pain. Wrote my current steps down in [[Scanner workflow|my scanning routine]].",
+    "homes": ["Photography/Scanner workflow.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0033",
+    "lang": "en",
+    "text": "Race in 9 days and I already feel restless. [[Taper|The taper plan]] says mileage down again this week, trust it.",
+    "homes": ["Running/Taper.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0034",
+    "lang": "en",
+    "text": "Tried the dialogues out loud with Sam to see if they work as plays. They do, a bit. [[GEB|Gödel Escher Bach]] is still unfinished but I keep coming back.",
+    "homes": ["Books/GEB.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0035",
+    "lang": "en",
+    "text": "Ordered the sampler from [[Postcard Teas|that Marylebone shop]] again, they pack it so nicely. £34 though.",
+    "homes": ["Tea/Postcard Teas.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0036",
+    "lang": "en",
+    "text": "Booked the table for his birthday, Friday 7:30. Still need a present, see [[Sam birthday|his birthday list]].",
+    "homes": ["Inbox/Sam birthday.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0037",
+    "lang": "en",
+    "text": "Went back to the shop and asked about the [[大红袍|Da Hong Pao]] I got. The man said it was blended, which explains why it tastes so thin.",
+    "homes": ["Tea/大红袍.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0038",
+    "lang": "en",
+    "text": "Longjing from Qi still smells like chestnut after a week in the tin. [[龙井|Her spring tea]] needs 75 degrees, not boiling water, I keep forgetting.",
+    "homes": ["Tea/龙井.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0039",
+    "lang": "en",
+    "text": "Third infusion of the Rou Gui was the best one. [[肉桂|Rougui]] holds the cinnamon note even at the end, which Shui Xian doesn't.",
+    "homes": ["Tea/肉桂.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0040",
+    "lang": "en",
+    "text": "Rinsed the zhuni pot with hot water only and wiped it dry. My [[养壶|pot care notes]] say no soap, no leaves left overnight. Doing it right this time.",
+    "homes": ["Tea/养壶.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0041",
+    "lang": "en",
+    "text": "Mum asked if I had finished it yet. I told her I was still thinking about [[活着|To Live]], the way Fugui keeps going at the end.",
+    "homes": ["Books/活着.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0042",
+    "lang": "en",
+    "text": "Made twice-cooked pork with leeks instead of the Chinese garlic shoots, wrong but fine. [[回锅肉|Twice-cooked pork]] needs the pork boiled first, I skipped the cooling step and it fell apart.",
+    "homes": ["Cooking/回锅肉.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0043",
+    "lang": "en",
+    "text": "My pot of Sichuan pepper is almost dead on the balcony. Maybe [[花椒|the peppercorn notes]] should mention which one is red and which is green, I always mix them up.",
+    "homes": ["Cooking/花椒.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0044",
+    "lang": "en",
+    "text": "Tried writing out [[静夜思|Quiet Night Thought]] from memory with the brush pen, got the second line wrong again.",
+    "homes": ["Chinese/静夜思.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0045",
+    "lang": "en",
+    "text": "Thought of the stump-and-rabbit story today when Tom just waited for his run to finish. [[守株待兔|The rabbit idiom]] is a perfect description of that, bit mean to say so.",
+    "homes": ["Chinese/守株待兔.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0046",
+    "lang": "en",
+    "text": "Lost another 19x19 by 3.5 points in the endgame. [[官子|Endgame]] is where I keep leaking, I should do the problems every day.",
+    "homes": ["Go/官子.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0047",
+    "lang": "en",
+    "text": "Counted ko threats this time before starting the fight. Won it, finally. [[打劫|Ko]] is a counting game.",
+    "homes": ["Go/打劫.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0048",
+    "lang": "en",
+    "text": "Parents are coming in June so maybe [[霸王别姬|Farewell My Concubine]] on Sunday, Mum cried at it last time and I want to see her face again.",
+    "homes": ["Films/霸王别姬.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0049",
+    "lang": "en",
+    "text": "Sam wants to see [[让子弹飞|Let the Bullets Fly]] with the Sichuan dub, will have to find a copy with the right audio track.",
+    "homes": ["Films/让子弹飞.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0050",
+    "lang": "en",
+    "text": "Washing machine banging at the spin again. Checked the drum, no coins. [[洗衣机异响|The washer noise]] is still unresolved, maybe the feet.",
+    "homes": ["Home/洗衣机异响.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0051",
+    "lang": "en",
+    "text": "Learned two lines of the Li Bai poem today. [[Poems to memorise before Chengdu]] needs a deadline or I'll never finish.",
+    "homes": ["Chinese/Poems to memorise before Chengdu.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0052",
+    "lang": "en",
+    "text": "Dad sent a photo of the back mountain path in autumn. Definitely [[青城山|Mount Qingcheng]] in October next time, not summer.",
+    "homes": ["Travel/青城山.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0053",
+    "lang": "en",
+    "text": "Finger tips better after switching to light strings. [[指尖疼|Sore fingertips]], at least there's progress.",
+    "homes": ["Music/指尖疼.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0054",
+    "lang": "en",
+    "text": "Reworking the Gaussian MLE on paper, the variance estimate is biased by a factor n over n-1. See [[最大似然估计|maximum likelihood]].",
+    "homes": ["Maths/最大似然估计.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0055",
+    "lang": "en",
+    "text": "Called Grandma on Sunday, she says my voice sounds tired. [[外婆|Grandma]], need to speak slower on the phone.",
+    "homes": ["People/外婆.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0056",
+    "lang": "en",
+    "text": "Book spending this month, again: Foyles was £32, the second-hand shop £11. Compare [[Library vs buying]] with [[Reading list 2025]] and [[Reading log 2024]] and [[Sam's book recs]] and [[Quotes collected]] - I own far more than I read.",
+    "homes": ["Books/Library vs buying.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0057",
+    "lang": "en",
+    "text": "Switched the lab repo to uv and deleted the conda env. Still keep [[conda is dead]] to remind myself, and [[uv cheatsheet]] for the commands.",
+    "homes": ["Code/conda is dead.md", "Code/uv cheatsheet.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0058",
+    "lang": "en",
+    "text": "Final desk after the monitor arm: monitor higher, keyboard closer, lamp on the left. See [[Desk setup]], although I also looked at [[Sofa decision]] since the sofa gets in the way.",
+    "homes": ["Home/Desk setup.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0059",
+    "lang": "en",
+    "text": "Mileage this week: 41 km, which is already above plan. Should I ease [[Weekly mileage]] earlier, since the race is close?",
+    "homes": ["Running/Weekly mileage.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0060",
+    "lang": "en",
+    "text": "Seasoning the new pot: boiled it with old leaves for 20 mins, no soap. Compare [[Yixing pot seasoning]] with [[Gaiwan vs pot]], I prefer the pot for roasted tea.",
+    "homes": ["Tea/Yixing pot seasoning.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0061",
+    "lang": "en",
+    "text": "Third puncture in a month on Mare Street. [[Puncture repair]], and then I wrote the same lesson in [[Tyre pressure]] and [[Bike lock]] and [[Chain wear]] and [[Strava]] without noticing. I should clean this up.",
+    "homes": ["Cycling/Puncture repair.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0062",
+    "lang": "en",
+    "text": "The gap between ELBO and the log-likelihood is exactly the KL to the true posterior. [[ELBO]] and [[KL divergence]] together, and I should add a picture.",
+    "homes": ["Maths/ELBO.md", "Maths/KL divergence.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0063",
+    "lang": "en",
+    "text": "Wishlist while I wait for the film to dry: a lens hood for the X100V, a spare battery, [[Gear list]], [[ND filter]], [[Strap and bag]], [[Scanner workflow]], [[Photo walk Regent's Canal]]. Perhaps I should stop looking at gear.",
+    "homes": ["Photography/Gear list.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0064",
+    "lang": "en",
+    "text": "Ran out of chicken stock, rice and, for the third week, Chinese five spice. I also keep looking at [[Equipment wishlist]] when it is the [[Pantry]] I need to sort first.",
+    "homes": ["Cooking/Pantry.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0065",
+    "lang": "en",
+    "text": "Texted Jess about lunch and she replied with a photo of the hill. See [[Jess]] for her new job. Weather was lovely, nothing else to report really.",
+    "homes": [],
+    "kind": "link"
+  },
+  {
+    "id": "S0066",
+    "lang": "en",
+    "text": "Noted the pace of today's run, same as [[Tempo Tuesday]] last week but I felt worse. Mostly slept badly, and the neighbours were loud until 1.",
+    "homes": [],
+    "kind": "link"
+  },
+  {
+    "id": "S0067",
+    "lang": "en",
+    "text": "Spent the morning on email. The cluster was down again ([[Cluster down again]]) so I couldn't launch anything. Thinking of getting a coffee.",
+    "homes": [],
+    "kind": "link"
+  },
+  {
+    "id": "S0068",
+    "lang": "en",
+    "text": "Did 15 km today, legs heavy after the weekend. [[周日长跑|Sunday long run]] is slowly turning into my favourite hour, even when it hurts.",
+    "homes": ["Running/周日长跑.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0069",
+    "lang": "en",
+    "text": "The shop owner says the roast on my Rou Gui is medium-high, which is why it tastes slightly sweet. Putting it in [[岩茶焙火|the roasting note]] - more roast gives more toast, less floral.",
+    "homes": ["Tea/岩茶焙火.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0070",
+    "lang": "en",
+    "text": "Rank is still 14 kyu after a month of trying. Time to reread [[棋力进步计划|my improvement plan]] honestly, the goal was 10 kyu by December, which is looking silly.",
+    "homes": ["Go/棋力进步计划.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0071",
+    "lang": "en",
+    "text": "The pothos leaves have yellowed again even though I water once a week now. [[绿萝黄叶|Yellow pothos leaves]] - moving it away from the radiator.",
+    "homes": ["Home/绿萝黄叶.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0072",
+    "lang": "en",
+    "text": "Learned the third couplet of [[山居秋暝|Wang Wei's autumn poem]] on the walk to the station. The bit about the washerwomen coming home is lovely.",
+    "homes": ["Chinese/山居秋暝.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0073",
+    "lang": "en",
+    "text": "Burned the sugar again, third time. [[糖色|Caramel colour]] goes from amber to bitter in about five seconds, don't walk away from the pan.",
+    "homes": ["Cooking/糖色.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0074",
+    "lang": "en",
+    "text": "Managed to say the whole of [[春晓|Spring Dawn]] while cycling home in the rain. Nobody to tell, so writing it here. Still can't hear any birds at night in London.",
+    "homes": ["Chinese/春晓.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0075",
+    "lang": "en",
+    "text": "Finished the second chapter. The idea of the 'differential mode of association' in [[乡土中国|Fei Xiaotong's book]] explains so much about how Mum's family treats visitors.",
+    "homes": ["Books/乡土中国.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0076",
+    "lang": "en",
+    "text": "Finished the second part on the train, the school scenes are brutal. #pachinko",
+    "homes": ["Books/Pachinko.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0077",
+    "lang": "en",
+    "text": "Reread the part where he writes the Index of the Statues, still love it #Piranesi - maybe lend it to Jess.",
+    "homes": ["Books/Piranesi.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0078",
+    "lang": "en",
+    "text": "Legs feel heavy even though I've cut the miles, apparently that's normal. #taper",
+    "homes": ["Running/Taper.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0079",
+    "lang": "en",
+    "text": "Still no luck getting that smoky edge on the electric hob, tried preheating for 5 minutes. #wok-hei",
+    "homes": ["Cooking/Wok hei.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0080",
+    "lang": "en",
+    "text": "Third attempt used the Pixian paste fried slowly in oil, much better. #mapo_tofu",
+    "homes": ["Cooking/Mapo tofu.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0081",
+    "lang": "en",
+    "text": "Convinced myself again that KL is not symmetric, example with a coin and a biased coin. #KL-divergence",
+    "homes": ["Maths/KL divergence.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0082",
+    "lang": "en",
+    "text": "Chain at 0.5 wear after 2,000 km, probably have to swap before winter. #chain-wear",
+    "homes": ["Cycling/Chain wear.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0083",
+    "lang": "en",
+    "text": "Turned off the kudos notifications, too distracting. #strava",
+    "homes": ["Cycling/Strava.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0084",
+    "lang": "en",
+    "text": "Down to the last jar of fermented black beans, add to the shopping list. #pantry",
+    "homes": ["Cooking/Pantry.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0085",
+    "lang": "en",
+    "text": "Guitar is flat again, bit of a pain when the heating comes on. #tuning",
+    "homes": ["Music/Tuning.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0086",
+    "lang": "en",
+    "text": "Jess is moving to Bristol, she says the flat has a garden and a hot tub, hmm. #jess",
+    "homes": ["People/Jess.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0087",
+    "lang": "en",
+    "text": "Daniel finally agreed to a rematch on a 13x13 board, two weeks from now. #Daniel",
+    "homes": ["People/Daniel.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0088",
+    "lang": "en",
+    "text": "Priya had a good point about the contact rollouts today, she thinks we should log force too. #priya",
+    "homes": ["People/Priya.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0089",
+    "lang": "en",
+    "text": "Asked Marta about the silicone order, she says Tuesday but I don't believe her. #marta",
+    "homes": ["People/Marta.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0090",
+    "lang": "en",
+    "text": "Novablast soles are worn flat at 600 km, time to think about a new pair. #shoes",
+    "homes": ["Running/Shoes.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0091",
+    "lang": "en",
+    "text": "Stayed at about 168 spm over the whole 12k without thinking about it, which is progress. #cadence",
+    "homes": ["Running/Cadence.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0092",
+    "lang": "en",
+    "text": "Went out too fast again for the first 2k, the watch said 4:50. #pacing",
+    "homes": ["Running/Pacing.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0093",
+    "lang": "en",
+    "text": "Tried Brita water for the Tieguanyin, a lot softer than tap. #water-for-tea",
+    "homes": ["Tea/Water for tea.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0094",
+    "lang": "en",
+    "text": "£27 on tea this week without even trying. #tea-budget",
+    "homes": ["Tea/Tea budget.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0095",
+    "lang": "en",
+    "text": "Moved the lamp to the left side, shadows are better, neck still sore after four hours. #desk-setup",
+    "homes": ["Home/Desk setup.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0096",
+    "lang": "en",
+    "text": "Went to look at the grey one again, Sam still prefers the green. #sofa_decision",
+    "homes": ["Home/Sofa decision.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0097",
+    "lang": "en",
+    "text": "Pressure down to 0.8 again, topping up the loop. #boiler-pressure",
+    "homes": ["Home/Boiler pressure.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0098",
+    "lang": "en",
+    "text": "Remapped the prefix, hopefully my fingers learn by Friday. #tmux-basics",
+    "homes": ["Code/tmux basics.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0099",
+    "lang": "en",
+    "text": "NaN again at step 12,000, this time it was the log of a zero in my reward normalisation. #loss-is-nan",
+    "homes": ["Code/loss is NaN.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0100",
+    "lang": "en",
+    "text": "Almost deleted the wrong folder with --delete, dry run saved me. #rsync",
+    "homes": ["Code/rsync flags.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0101",
+    "lang": "en",
+    "text": "Parametrised fixtures are cleaner than what I had, rewrote the loader tests. #pytest-fixtures",
+    "homes": ["Code/pytest fixtures.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0102",
+    "lang": "en",
+    "text": "Not buying an ND filter after all, the X100V's built-in one is enough. #nd-filter",
+    "homes": ["Photography/ND filter.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0103",
+    "lang": "en",
+    "text": "Scan sizes: 4800 dpi was overkill, 3200 is plenty for prints. #scanner-workflow",
+    "homes": ["Photography/Scanner workflow.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0104",
+    "lang": "en",
+    "text": "Maybe 24 pages, saddle stitched, mostly Hackney at dusk and Broadway Market. #zine-idea",
+    "homes": ["Photography/Zine idea.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0105",
+    "lang": "en",
+    "text": "Light was completely flat all day but the 3pm sun on the wet pavement was lovely. #light-in-november",
+    "homes": ["Photography/Light in November.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0106",
+    "lang": "en",
+    "text": "Still thinking about the last scene at the taxi, how quiet it is. #past-lives",
+    "homes": ["Films/Past Lives.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0107",
+    "lang": "en",
+    "text": "Rewatched the heptapod scenes, the circular writing really is beautiful. #arrival",
+    "homes": ["Films/Arrival.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0108",
+    "lang": "en",
+    "text": "Went past a modernist library today and thought of Columbus. #columbus",
+    "homes": ["Films/Columbus.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0109",
+    "lang": "en",
+    "text": "Watched the Lee Sedol game 2 commentary again, move 37 still looks insane. #move37 #move-37",
+    "homes": ["Go/Move 37.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0110",
+    "lang": "en",
+    "text": "Missed a ladder breaker again tonight, brutal. #ladder-reading",
+    "homes": ["Go/Ladder reading.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0111",
+    "lang": "en",
+    "text": "Back down to 14 kyu after losing three in a row, argh. #rank-tracker",
+    "homes": ["Go/Rank tracker.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0112",
+    "lang": "en",
+    "text": "Mini barre only still buzzes on the B string, trying three frets up instead. #f-chord",
+    "homes": ["Music/F chord.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0113",
+    "lang": "en",
+    "text": "Calluses holding up after an hour of practice, finally. #fingertip-calluses",
+    "homes": ["Music/Fingertip calluses.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0114",
+    "lang": "en",
+    "text": "Practised the Em to G change at 70 bpm today, clean 8 out of 10. #metronome",
+    "homes": ["Music/Metronome settings.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0115",
+    "lang": "en",
+    "text": "Awake at 4am again, still on Chengdu time. #jet-lag",
+    "homes": ["Travel/Jet lag.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0116",
+    "lang": "en",
+    "text": "Packed for the weekend in a 20L backpack, felt smug. #packing-system",
+    "homes": ["Travel/Packing system.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0117",
+    "lang": "en",
+    "text": "Skye in September again? The light at Neist Point was incredible. #skye",
+    "homes": ["Travel/Isle of Skye.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0118",
+    "lang": "en",
+    "text": "Early start, around 5am to be at the Quiraing for sunrise next time. #quiraing",
+    "homes": ["Travel/Quiraing again.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0119",
+    "lang": "en",
+    "text": "Wrote ELBO as reconstruction minus KL one more time to burn it in. #elbo",
+    "homes": ["Maths/ELBO.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0120",
+    "lang": "en",
+    "text": "Always getting the Jacobian transposed in my head, the shape is outputs by inputs. #jacobians",
+    "homes": ["Maths/Jacobians.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0121",
+    "lang": "en",
+    "text": "Lagrange multipliers for the constrained least squares, easy once I drew the contours. #lagrange-multipliers",
+    "homes": ["Maths/Lagrange multipliers.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0122",
+    "lang": "en",
+    "text": "Tried page 300 again, the Crab canon was fun. #GEB",
+    "homes": ["Books/GEB.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0123",
+    "lang": "en",
+    "text": "Someone at the party was praising it again, I just smiled. #sapiens",
+    "homes": ["Books/Sapiens.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0124",
+    "lang": "en",
+    "text": "Reread the title story, the air-gauge image is incredible. #exhalation",
+    "homes": ["Books/Exhalation.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0125",
+    "lang": "en",
+    "text": "The Postcard Teas sampler came, tried the Darjeeling first. #postcard-teas",
+    "homes": ["Tea/Postcard Teas.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0126",
+    "lang": "en",
+    "text": "Loaf 6 collapsed in the oven, again. #sourdough",
+    "homes": ["Cooking/Sourdough failures.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0127",
+    "lang": "en",
+    "text": "Poured at 170 and 120 degrees in two batches, the 120 one smells better. #chili-oil",
+    "homes": ["Cooking/Chili oil.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0128",
+    "lang": "en",
+    "text": "New rice cooker ratio check: 1 to 1.1 gave perfect rice again. #rice-cooker-ratio",
+    "homes": ["Cooking/Rice cooker ratio.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0129",
+    "lang": "en",
+    "text": "Sharpened the cleaver on 1000 grit and honed it, shaves hair now. #knife-sharpening",
+    "homes": ["Cooking/Knife sharpening.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0130",
+    "lang": "en",
+    "text": "Swapped the bathroom and kitchen with Sam this week, he agreed after a bit of whining. #cleaning-rota",
+    "homes": ["Home/Cleaning rota.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0131",
+    "lang": "en",
+    "text": "Drip is back after the washer change, probably the cartridge. #leaking-kitchen-tap",
+    "homes": ["Home/Leaking kitchen tap.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0132",
+    "lang": "en",
+    "text": "Watered everything on the wrong day, oops, not the end of the world. #watering-schedule",
+    "homes": ["Home/Watering schedule.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0133",
+    "lang": "en",
+    "text": "Went down to 60 psi in the wet and it felt like a different bike. #tyre-pressure",
+    "homes": ["Cycling/Tyre pressure.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0134",
+    "lang": "en",
+    "text": "50/34 with an 11-32 is probably fine for Brighton, no need to buy a new cassette. #gear-ratios",
+    "homes": ["Cycling/Gear ratios.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0135",
+    "lang": "en",
+    "text": "Bought a second lock, one for the wheel and one for the frame. #bike-lock",
+    "homes": ["Cycling/Bike lock.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0136",
+    "lang": "en",
+    "text": "Registered for the Hackney Half at last, 54 days to train. #hackney-half",
+    "homes": ["Running/Hackney Half.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0137",
+    "lang": "en",
+    "text": "Did 6x800 with only 60 seconds rest, the last two were ugly. #intervals",
+    "homes": ["Running/Intervals 6x800.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0138",
+    "lang": "en",
+    "text": "Thermal gloves and a buff made the 6am run bearable. #winter-kit",
+    "homes": ["Running/Winter kit.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0139",
+    "lang": "en",
+    "text": "Heart rate crept to 160 at an easy pace, probably the coffee and the heat. #heart-rate-zones",
+    "homes": ["Running/Heart rate zones.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0140",
+    "lang": "en",
+    "text": "Submitted 24 seeds as an array on the partition. #SBATCH #code/tools",
+    "homes": ["Code/slurm array jobs.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0141",
+    "lang": "en",
+    "text": "Ran 10k reciting a poem at step cadence again, [[跑步时想起的诗|poems on the run]], it has become a habit. Might try Li Bai for a faster pace.",
+    "homes": ["Running/跑步时想起的诗.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0142",
+    "lang": "en",
+    "text": "Bought a second sample of Shui Xian, to compare against the Rou Gui properly. #tea/oolong #shui-xian-vs-rou-gui",
+    "homes": ["Tea/Shui Xian vs Rou Gui.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0143",
+    "lang": "en",
+    "text": "Lost the initiative in the opening, he kept taking sente at every corner. #sente",
+    "homes": ["Go/Sente 先手.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0144",
+    "lang": "en",
+    "text": "Spent far too long in the photography section again. #foyles",
+    "homes": ["Books/Foyles 逛书店.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0145",
+    "lang": "en",
+    "text": "Legs still heavy three days after Brighton, think I needed to eat more on the way. #brighton",
+    "homes": ["Cycling/Brighton 之后.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0146",
+    "lang": "en",
+    "text": "Added the zoom and rename-window keys to the cheat sheet. #tmux",
+    "homes": ["Code/tmux 快捷键.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0147",
+    "lang": "en",
+    "text": "Reading about the Hackney Half course changes, bit annoying. #hackney-halves",
+    "homes": [],
+    "kind": "tag"
+  },
+  {
+    "id": "S0148",
+    "lang": "en",
+    "text": "Rereading the opening line out of order. #Pachinko #reading/fiction",
+    "homes": ["Books/Pachinko.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0149",
+    "lang": "en",
+    "text": "Long day, new bike lights arrived but the mounts don't fit. #bike-lights",
+    "homes": [],
+    "kind": "tag"
+  },
+  {
+    "id": "S0150",
+    "lang": "en",
+    "text": "Tried a pastry from the new place on Broadway Market, too sweet. #cakes",
+    "homes": [],
+    "kind": "tag"
+  },
+  {
+    "id": "S0151",
+    "lang": "en",
+    "text": "Piranesi keeps coming back to me when I walk past the British Museum, all those statues. Might reread it in the new year.",
+    "homes": ["Books/Piranesi.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0152",
+    "lang": "en",
+    "text": "Sam asked what I was reading and I tried to explain Klara and the Sun in one sentence. Failed. Something about an AI who watches the sun as if it were a god.",
+    "homes": ["Books/Klara and the Sun.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0153",
+    "lang": "en",
+    "text": "Someone on the tube was reading Sapiens and I almost said something rude. Mildly proud of myself.",
+    "homes": ["Books/Sapiens.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0154",
+    "lang": "en",
+    "text": "The Remains of the Day is such a quiet horror about a man not saying what he feels. Thought about it all through the dull part of the meeting.",
+    "homes": ["Books/The Remains of the Day.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0155",
+    "lang": "en",
+    "text": "Never Let Me Go is the one I would hand to anyone who says they don't like sci-fi. Strange how little actually happens.",
+    "homes": ["Books/Never Let Me Go.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0156",
+    "lang": "en",
+    "text": "Station Eleven has a line about survival not being sufficient and I keep thinking about it while the lab is on fire.",
+    "homes": ["Books/Station Eleven.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0157",
+    "lang": "en",
+    "text": "Braiding Sweetgrass, the chapter on the serviceberry: gift economy, no accounting. I'd like to apply this to the lab but nobody would go for it.",
+    "homes": ["Books/Braiding Sweetgrass.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0158",
+    "lang": "en",
+    "text": "Meadows has a line about leverage points that fits the lab funding mess, from Thinking in Systems, reread it on the way home.",
+    "homes": ["Books/Thinking in Systems.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0159",
+    "lang": "en",
+    "text": "Cumin lamb for six on Saturday, I've got 2kg of shoulder in the freezer. Need to find more dried chillies.",
+    "homes": ["Cooking/Cumin lamb.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0160",
+    "lang": "en",
+    "text": "Dan dan noodles attempt 3 was all about the chilli oil, but the sesame paste was too thick, so I loosened it with the noodle water.",
+    "homes": ["Cooking/Dan dan noodles attempt 3.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0161",
+    "lang": "en",
+    "text": "Another of my sourdough failures, the crumb was dense, again. Maybe the kitchen is too cold for the starter.",
+    "homes": ["Cooking/Sourdough failures.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0162",
+    "lang": "en",
+    "text": "The cleaver needs sharpening, it crushed the tomato rather than cutting it. Bought a 3000 grit stone on the weekend.",
+    "homes": ["Cooking/Knife sharpening.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0163",
+    "lang": "en",
+    "text": "Old rice this time so I used 1 to 1.3 on the rice cooker ratio and it was perfect. Annoyingly satisfying.",
+    "homes": ["Cooking/Rice cooker ratio.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0164",
+    "lang": "en",
+    "text": "Pantry check: no cornflour, one jar of doubanjiang left, Sichuan pepper half full. Order from the Chinese supermarket on Friday.",
+    "homes": ["Cooking/Pantry.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0165",
+    "lang": "en",
+    "text": "Hotpot night on Saturday: 8 people, two pots, so one mild and one spicy. Need more beef tallow and a bigger table.",
+    "homes": ["Cooking/Hotpot night 火锅.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0166",
+    "lang": "en",
+    "text": "Chili oil batch number 5 in the jar, cooling. The smell filled the flat, Sam complained then ate half of it on rice.",
+    "homes": ["Cooking/Chili oil.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0167",
+    "lang": "en",
+    "text": "Strava told me I beat my own record on the canal. Which means nothing, I was cycling to work and just happened to have no traffic.",
+    "homes": ["Cycling/Strava.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0168",
+    "lang": "en",
+    "text": "Tyre pressure in the rear dropped 10 psi overnight, so a slow puncture. Pumping it every morning for now.",
+    "homes": ["Cycling/Tyre pressure.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0169",
+    "lang": "en",
+    "text": "Bike fit: saddle up 5 mm and the knee feels better. Might still book the proper fitting session.",
+    "homes": ["Cycling/Bike fit.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0170",
+    "lang": "en",
+    "text": "Brake pads are down to the wear line on the rear. Ordered a set from Wiggle, and this time I'll do the toe-in.",
+    "homes": ["Cycling/Brake pads.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0171",
+    "lang": "en",
+    "text": "Another near miss on Mare Street, this time a cab pulling out without looking. Heart rate still high, I should write a note to the council.",
+    "homes": ["Cycling/Near miss on Mare Street.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0172",
+    "lang": "en",
+    "text": "Drive My Car stays with me, especially the Vanya rehearsals. Three hours but never long.",
+    "homes": ["Films/Drive My Car.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0173",
+    "lang": "en",
+    "text": "Severance season 2 episode 6 is when I started to lose patience a bit. The set design is still excellent.",
+    "homes": ["Films/Severance season 2.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0174",
+    "lang": "en",
+    "text": "Argued with Tom about the Wong Kar-wai ranking: he puts Happy Together first, I'd still say In the Mood for Love.",
+    "homes": ["Films/Wong Kar-wai ranking.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0175",
+    "lang": "en",
+    "text": "Anatomy of a Fall again at the Rio, the courtroom argument scene is worth the ticket on its own.",
+    "homes": ["Films/Anatomy of a Fall.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0176",
+    "lang": "en",
+    "text": "My tsumego routine slipped this week, only did 2 out of 5 problems before work. Back to it tomorrow.",
+    "homes": ["Go/Tsumego routine.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0177",
+    "lang": "en",
+    "text": "Sam learning the rules of Go: he got captures straight away but doesn't understand why you shouldn't fill your own eyes.",
+    "homes": ["Go/Sam learning the rules.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0178",
+    "lang": "en",
+    "text": "Rank tracker update: 13 kyu on the server after a six-game win streak, don't get overconfident.",
+    "homes": ["Go/Rank tracker.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0179",
+    "lang": "en",
+    "text": "The monstera is still sulking after the repotting, two yellow leaves. Water less?",
+    "homes": ["Home/Monstera repotting.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0180",
+    "lang": "en",
+    "text": "Upstairs neighbours were running something heavy across the floor until 1am again. Think I'll write a note rather than knock.",
+    "homes": ["Home/Upstairs neighbours.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0181",
+    "lang": "en",
+    "text": "Winter heating costs were £140 last month, which is more than I had budgeted. Try the timer plus a lower setting at night.",
+    "homes": ["Home/Winter heating costs.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0182",
+    "lang": "en",
+    "text": "Bathroom mould is back in the corner above the bath, bleach and then the extractor fan. Maybe open the window longer.",
+    "homes": ["Home/Bathroom mould.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0183",
+    "lang": "en",
+    "text": "For the tea timer, I could use a small e-ink screen so it doesn't glow. Preset steeping times by tea type.",
+    "homes": ["Ideas/Tea timer.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0184",
+    "lang": "en",
+    "text": "Writing mornings are only working on the days I don't open email. 3 days out of 5 this week, which beats last week.",
+    "homes": ["Ideas/Writing mornings.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0185",
+    "lang": "en",
+    "text": "Started a failure log for the gripper, first entry: the moulds leaked. Maybe it's the start of a paper.",
+    "homes": ["Ideas/Failure log.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0186",
+    "lang": "en",
+    "text": "Learned a new strumming pattern for the folk song: down, down-up, up-down-up. My right arm is tired.",
+    "homes": ["Music/Strumming patterns.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0187",
+    "lang": "en",
+    "text": "Chord changes per minute: 38 on G to C, 22 on F to Bm. Embarrassing but improving.",
+    "homes": ["Music/Chord changes per minute.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0188",
+    "lang": "en",
+    "text": "Recording myself on the phone for the first time, I rush every chord change. Not nice to hear but useful.",
+    "homes": ["Music/Recording myself.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0189",
+    "lang": "en",
+    "text": "Mum's birthday is coming, March, need to remember the 8 hour difference before I call. Birthdays always sneak up.",
+    "homes": ["People/Birthdays.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0190",
+    "lang": "en",
+    "text": "Tom thesis worries again: he thinks his second chapter isn't enough. I told him the examiners care more about the argument.",
+    "homes": ["People/Tom thesis worries.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0191",
+    "lang": "en",
+    "text": "Okafor one to one prep for tomorrow: authorship, the conference budget, and ask about Tom's committee.",
+    "homes": ["People/Okafor one to one prep.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0192",
+    "lang": "en",
+    "text": "Sam's parents visit is confirmed for the last week of June. They want to see Kew, I need to book a table somewhere vegetarian.",
+    "homes": ["People/Sam's parents visit.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0193",
+    "lang": "en",
+    "text": "Ektar 100 is just too saturated for skin tones, I'll keep it for street. Bought two more rolls anyway.",
+    "homes": ["Photography/Ektar 100 notes.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0194",
+    "lang": "en",
+    "text": "Developed the HP5 pushed to 1600, grain is chunky but I love it. Two frames really work.",
+    "homes": ["Photography/HP5 pushed to 1600.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0195",
+    "lang": "en",
+    "text": "Thinking about home developing or sending out again. Home would be cheaper after 10 rolls but I don't have the space.",
+    "homes": ["Photography/Home developing or send out.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0196",
+    "lang": "en",
+    "text": "Taper week one done. I keep wanting to run an extra km and Sam keeps catching me lacing up.",
+    "homes": ["Running/Taper.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0197",
+    "lang": "en",
+    "text": "Race day checklist for the Hackney Half: gels, bib safety pins, throwaway jumper, 8:15 at the start. Also Jess's number.",
+    "homes": ["Running/Race day checklist.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0198",
+    "lang": "en",
+    "text": "Shoe rotation mileage: Novablast 410, Boston 180, old Pegasus 700. Retire the Pegasus.",
+    "homes": ["Running/Shoe rotation mileage.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0199",
+    "lang": "en",
+    "text": "Gaiwan versus the pot again, with the Tieguanyin I prefer the gaiwan, with the Rou Gui the pot.",
+    "homes": ["Tea/Gaiwan vs pot.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0200",
+    "lang": "en",
+    "text": "Anxi Tieguanyin farm: the owner remembered me from the spring and gave me a free tasting of the winter harvest. Their lighter style is gorgeous.",
+    "homes": ["Tea/Anxi Tieguanyin farm.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0201",
+    "lang": "en",
+    "text": "Sheng puer storage in the cupboard by the radiator is probably a mistake, moving the cake to the hallway.",
+    "homes": ["Tea/Sheng puer storage.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0202",
+    "lang": "en",
+    "text": "Wei's Taiwanese oolong is better than anything I have at home. Asked where he got it, apparently his aunt.",
+    "homes": ["Tea/Wei's Taiwanese oolong.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0203",
+    "lang": "en",
+    "text": "Packing system is working: cubes for everything, one pair of shoes. 7 days in a carry-on and nothing forgotten.",
+    "homes": ["Travel/Packing system.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0204",
+    "lang": "en",
+    "text": "Conference hotel checklist: early check-in request, quiet room, a kettle. Mine has none of those yet.",
+    "homes": ["Travel/Conference hotel checklist.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0205",
+    "lang": "en",
+    "text": "Rearranging the Kyoto and Osaka itinerary again: Fushimi Inari first thing, tea house at noon, food in Osaka at night.",
+    "homes": ["Travel/Kyoto and Osaka itinerary.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0206",
+    "lang": "en",
+    "text": "Skye driving notes for next time: passing places, sheep, and don't trust the satnav's time estimates. Sam handled it well.",
+    "homes": ["Travel/Skye driving notes.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0207",
+    "lang": "en",
+    "text": "Bayes rule cheat sheet needs one more example, so the medical test one with 1 percent prevalence. Which everyone gets wrong including me.",
+    "homes": ["Maths/Bayes rule cheat sheet.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0208",
+    "lang": "en",
+    "text": "Wrote out the reparameterisation trick for the Gaussian case, moving the randomness into epsilon. Easy when you see it.",
+    "homes": ["Maths/Reparameterisation trick.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0209",
+    "lang": "en",
+    "text": "Used git bisect to find the commit that broke the logger, 6 steps, felt like magic.",
+    "homes": ["Code/git bisect.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0210",
+    "lang": "en",
+    "text": "Shell one-liner of the day: `fd -e py | xargs wc -l | sort -n | tail`. Keep with the others.",
+    "homes": ["Code/shell one-liners.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0211",
+    "lang": "en",
+    "text": "Priya sync at 3: contact-rich eval, why the rollouts hesitate, her paper draft. Bring the plots.",
+    "homes": ["Inbox/Priya sync.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0212",
+    "lang": "en",
+    "text": "Foyles on Saturday again, came out with two books and no camera film. Used the cafe on the top floor.",
+    "homes": ["Books/Foyles 逛书店.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0213",
+    "lang": "en",
+    "text": "Legs are still wrecked after Brighton, plus a sunburnt neck. Would do the Surrey Hills route again.",
+    "homes": ["Cycling/Brighton 之后.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0214",
+    "lang": "en",
+    "text": "Pinyin is making me lazy. I typed a character 20 times today and could not write it by hand at lunch.",
+    "homes": ["Chinese/Pinyin 输入法 vs 手写.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0215",
+    "lang": "en",
+    "text": "Hotpot night went well, nobody complained about the smoke. Mum's tallow tip was the thing.",
+    "homes": ["Cooking/Hotpot night 火锅.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0216",
+    "lang": "en",
+    "text": "Dark Forest and lab politics: that dark forest theory describes our corridor perfectly, nobody wants to reveal their results first.",
+    "homes": ["Books/Dark Forest 黑暗森林 and lab politics.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0217",
+    "lang": "en",
+    "text": "Chinese sci-fi in translation always loses something in the names, Ken Liu does as well as anyone can.",
+    "homes": ["Books/Chinese sci-fi in translation.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0218",
+    "lang": "en",
+    "text": "Wei's code review comments were very polite and very correct. I should answer within a day.",
+    "homes": ["Code/Wei 的 code review.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0219",
+    "lang": "en",
+    "text": "Sam's tone practice this week went well, he finally gets the third tone dip without shouting.",
+    "homes": ["Chinese/Sam 的 tone 练习.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0220",
+    "lang": "en",
+    "text": "Chengdu wish list: dan dan noodles from the corner shop, bing fen, and breakfast soy milk with youtiao.",
+    "homes": ["Cooking/Chengdu 想吃的 list.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0221",
+    "lang": "en",
+    "text": "Tapering off the caffeine this week, down to one cup a day. Head hurts but it's improving.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0222",
+    "lang": "en",
+    "text": "Bought new running shoes for Sam's mum's birthday, a bit awkward as I don't know her size. Will check with him tonight.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0223",
+    "lang": "en",
+    "text": "The pantry in our old flat had a mouse problem, thinking about that for no reason this morning. Never again.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0224",
+    "lang": "en",
+    "text": "Watched an arrival of geese over the canal while waiting for the bus, hundreds of them, very loud. Made the day.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0225",
+    "lang": "en",
+    "text": "Columbus Circle is where we ended up after the airport in 2019. Funny how a street name sticks with you.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0226",
+    "lang": "en",
+    "text": "Jessica from the dentist's called to move my appointment to the 14th, third time they've done it.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0227",
+    "lang": "en",
+    "text": "Cleaned the whole fridge out and found a jar of something labelled 2022. Threw it unopened.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0228",
+    "lang": "en",
+    "text": "Bus was late, rain, wet socks, a bad start. Coffee at the corner place helped a little.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0229",
+    "lang": "en",
+    "text": "Need to remember to send the form to the department office by Friday. Also email about the room booking.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0230",
+    "lang": "en",
+    "text": "Dreamt that I'd forgotten to submit something and woke up at 4. Couldn't remember what.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0231",
+    "lang": "en",
+    "text": "Had lunch with a colleague from another floor, we talked about nothing important. Her sandwich looked better than mine.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0232",
+    "lang": "en",
+    "text": "Ordered a replacement charger, the old one frays at the end. Should arrive by Thursday if they're honest.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0233",
+    "lang": "en",
+    "text": "Thinking about repainting the hallway but I'm not sure which colour. Maybe leave it until spring.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0234",
+    "lang": "en",
+    "text": "Strava has been sending me emails about a subscription I never signed up for. Unsubscribed, again. #spam",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0235",
+    "lang": "en",
+    "text": "Saw a poster for a Wong Kar-wai season in Paris, wouldn't it be nice. Only a joke, no plans.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0236",
+    "lang": "en",
+    "text": "Sam's cousin got engaged, family WhatsApp group exploding. I muted it for 8 hours.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0237",
+    "lang": "en",
+    "text": "Quick one: remember to buy bin bags, batteries, and a birthday card. And stamps, maybe.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0238",
+    "lang": "en",
+    "text": "Why is it so hard to leave on time on Fridays? Always one more email and then it is 7pm.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0239",
+    "lang": "en",
+    "text": "Cycling past a pile of bricks on Dalston Lane, someone has stacked them neatly in the shape of a heart. Charming.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0240",
+    "lang": "en",
+    "text": "My landlord is a character, he rang about the neighbour's cat, which was not mine and not on our balcony.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0241",
+    "lang": "en",
+    "text": "The tea at the department kitchen tastes of dishwater. Probably the kettle. See Home notes for kettle descaling, not for this.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0242",
+    "lang": "en",
+    "text": "The tube strike is on Thursday, which means walking or cycling, and I forgot my waterproof. #weather",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0243",
+    "lang": "en",
+    "text": "Stopped at the cash machine, two fifties, no coins, went to buy bread and the baker didn't have change. Classic.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0244",
+    "lang": "en",
+    "text": "Spent half an hour looking for a library card that was in my other coat. Found it under the receipts.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0245",
+    "lang": "en",
+    "text": "Tried the new ramen place on Mare Street. Fine, nothing special. Broth too salty, noodles too soft, service quick.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0246",
+    "lang": "en",
+    "text": "Reading a paper on diffusion policy but I'm only skimming, the intro is long. Will come back to it when I have more energy. See [[Wei]].",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0247",
+    "lang": "en",
+    "text": "Called the bank about the card. Waited 22 minutes. Got a new one in the post, they said. Maybe.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0248",
+    "lang": "en",
+    "text": "A long list of small chores today: bins, recycling, post office, flowers for the office, charger, haircut booking.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0249",
+    "lang": "en",
+    "text": "Wonder if I should email Priya about the thing. Probably not, it can wait until Monday. It's nothing.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0250",
+    "lang": "en",
+    "text": "Look at the moon tonight, it was massive over Hackney Downs and a little orange. Took no photo, just stood there.",
+    "homes": [],
+    "kind": "nowhere"
+  }
+]

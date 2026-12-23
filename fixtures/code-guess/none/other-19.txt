@@ -1,0 +1,7 @@
+function normalise_columns!(matrix::Matrix{Float64})
+    for column in eachcol(matrix)
+        scale = maximum(abs, column)
+        scale > 0 && (column ./= scale)
+    end
+    return matrix
+end

@@ -1,0 +1,10 @@
+English word frequencies for word completion (packages/core/src/spell/english-words.ts), from
+wordfreq 3.1.1 by Robyn Speer, https://github.com/rspeer/wordfreq: the 50,000 commonest words of its
+"large" English list, letters a to z only, each with its Zipf frequency. Pompom ships this list
+adapted (filtered and reformatted) by scripts/english-words.py.
+
+This data is licensed under the Creative Commons Attribution-ShareAlike 4.0 International licence,
+https://creativecommons.org/licenses/by-sa/4.0/. The adapted list is shared under the same licence.
+wordfreq's data is drawn from sources its README lists (among them Wikipedia, OpenSubtitles,
+SUBTLEX, Google Books Ngrams, NewsCrawl, GlobalVoices, Reddit, Twitter and the Common Crawl via
+OSCAR), each credited there. The rest of Pompom stays under its own licence.

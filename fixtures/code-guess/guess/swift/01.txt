@@ -1,0 +1,6 @@
+struct Reading: Codable, Identifiable {
+    let id: UUID
+    let probe: String
+    let voltage: Double
+    var isSaturated: Bool { voltage >= 3.3 }
+}

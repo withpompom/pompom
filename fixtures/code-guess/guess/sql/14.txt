@@ -1,0 +1,4 @@
+SELECT percentile_cont(0.95) WITHIN GROUP (ORDER BY duration_ms) AS p95_ms,
+       AVG(duration_ms) AS mean_ms
+FROM requests
+WHERE route = '/search' AND started_at >= CURRENT_DATE;

@@ -1,0 +1,10 @@
+def decode_event(event)
+  case event
+  in { kind: 'reading', probe:, value: Numeric => value }
+    Reading.new(probe: probe, voltage: value)
+  in { kind: 'heartbeat' }
+    nil
+  else
+    raise ArgumentError, 'unknown event'
+  end
+end

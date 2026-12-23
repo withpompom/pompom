@@ -1,0 +1,110 @@
+{
+  "name": "@pompom/core",
+  "version": "0.1.0-rc.5",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./find": {
+      "source": "./src/find/index.ts",
+      "types": "./dist/find/index.d.ts",
+      "default": "./dist/find/index.js"
+    },
+    "./find/replace": {
+      "source": "./src/find/replace.ts",
+      "types": "./dist/find/replace.d.ts",
+      "default": "./dist/find/replace.js"
+    },
+    "./draft-keys": {
+      "source": "./src/draft-keys.ts",
+      "types": "./dist/draft-keys.d.ts",
+      "default": "./dist/draft-keys.js"
+    },
+    "./capture-kind": {
+      "source": "./src/capture/kind-words.ts",
+      "types": "./dist/capture/kind-words.d.ts",
+      "default": "./dist/capture/kind-words.js"
+    },
+    "./page-protocol": {
+      "source": "./src/page-protocol.ts",
+      "types": "./dist/page-protocol.d.ts",
+      "default": "./dist/page-protocol.js"
+    },
+    "./tag-word": {
+      "source": "./src/markdown/tag-word.ts",
+      "types": "./dist/markdown/tag-word.d.ts",
+      "default": "./dist/markdown/tag-word.js"
+    },
+    "./properties-at": {
+      "source": "./src/markdown/properties-at.ts",
+      "types": "./dist/markdown/properties-at.d.ts",
+      "default": "./dist/markdown/properties-at.js"
+    }
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.1.0",
+    "@napi-rs/keyring": "2.1.0",
+    "@peculiar/x509": "1.12.3",
+    "@pompom/emoji": "workspace:*",
+    "better-sqlite3": "^13.0.3",
+    "chrono-node": "^2.10.2",
+    "decode-named-character-reference": "1.3.0",
+    "defuddle": "0.19.5",
+    "dictionary-en": "4.0.0",
+    "dictionary-en-gb": "3.0.0",
+    "github-slugger": "^2.0.0",
+    "graphology": "0.26.0",
+    "graphology-communities-louvain": "2.0.2",
+    "graphology-layout-forceatlas2": "0.10.1",
+    "hast-util-from-html": "^2.0.3",
+    "hast-util-from-parse5": "^8.0.3",
+    "hast-util-sanitize": "^5.0.2",
+    "hast-util-to-html": "^9.0.5",
+    "hast-util-to-text": "^4.0.2",
+    "hastscript": "^9.0.1",
+    "ignore": "7.0.5",
+    "jieba-wasm": "^2.4.0",
+    "katex": "^0.19.0",
+    "linkedom": "0.18.14",
+    "mdast-util-to-string": "^4.0.0",
+    "micromark-util-character": "^2.1.1",
+    "micromark-util-symbol": "^2.0.1",
+    "nspell": "2.1.5",
+    "onnxruntime-node": "1.30.0",
+    "onnxruntime-web": "1.30.0",
+    "parse5": "7.3.0",
+    "pdfjs-dist": "6.5.438",
+    "pinyin-pro": "3.29.5",
+    "rehype-highlight": "^7.0.2",
+    "rehype-katex": "^7.0.1",
+    "rehype-raw": "^7.0.0",
+    "rehype-sanitize": "^6.0.0",
+    "rehype-stringify": "^10.0.1",
+    "remark-frontmatter": "^5.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.2",
+    "sharp": "~0.34.5",
+    "unified": "^11.0.5",
+    "unist-util-visit": "^5.1.0",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.5",
+    "zxing-wasm": "3.1.6"
+  },
+  "devDependencies": {
+    "@pompom/testkit": "workspace:*",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/hast": "^3.0.5",
+    "@types/mdast": "^4.0.4",
+    "@types/qrcode": "^1.5.6",
+    "@types/unist": "^3.0.3",
+    "mdast-util-from-markdown": "^2.1.0",
+    "micromark-util-types": "^2.0.3",
+    "qrcode": "^1.5.4"
+  }
+}

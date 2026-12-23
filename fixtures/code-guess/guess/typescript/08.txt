@@ -1,0 +1,5 @@
+function isInvoice(value: unknown): value is Invoice {
+  return typeof value === 'object' && value !== null &&
+    'cents' in value && typeof value.cents === 'number' &&
+    'currency' in value && typeof value.currency === 'string';
+}

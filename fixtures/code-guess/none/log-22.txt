@@ -1,0 +1,3 @@
+2026-04-18T11:15:09Z INFO migration current_version=7 target_version=8
+2026-04-18T11:15:09Z INFO migration added index=readings_by_station
+2026-04-18T11:15:10Z INFO migration committed duration_ms=918

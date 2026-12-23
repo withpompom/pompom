@@ -1,0 +1,6 @@
+@page { size: A4; margin: 18mm 16mm; }
+@media print {
+  nav, .actions { display: none !important; }
+  article { color: #000; background: #fff; }
+  h2 { break-after: avoid; }
+}

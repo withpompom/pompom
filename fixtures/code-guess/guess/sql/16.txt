@@ -1,0 +1,6 @@
+SELECT note_id, title
+FROM notes
+WHERE title ILIKE '%orchard%'
+  AND archived = FALSE
+ORDER BY updated_at DESC
+LIMIT 20 OFFSET 40;

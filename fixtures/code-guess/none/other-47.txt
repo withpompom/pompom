@@ -1,0 +1,7 @@
+struct ProbeReading
+    station::Symbol
+    voltage::Float64
+    accepted::Bool
+end
+accepted = filter(reading -> reading.accepted, readings)
+total = sum(reading.voltage for reading in accepted)

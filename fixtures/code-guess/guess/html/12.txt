@@ -1,0 +1,6 @@
+<template id="search-hit">
+  <article class="hit">
+    <h3><a class="hit-link" href="#"></a></h3>
+    <p class="hit-preview"></p>
+  </article>
+</template>

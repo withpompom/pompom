@@ -1,0 +1,5 @@
+# 温室采样任务
+[sampling]
+label = "春季温度记录"
+interval_seconds = 30
+station_ids = ["north", "south", "reference"]

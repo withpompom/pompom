@@ -1,0 +1,8 @@
+public final class InvalidReadingException extends Exception {
+    private final int sensorId;
+    public InvalidReadingException(int sensorId, String detail) {
+        super(detail);
+        this.sensorId = sensorId;
+    }
+    public int sensorId() { return sensorId; }
+}

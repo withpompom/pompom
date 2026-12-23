@@ -1,0 +1,1252 @@
+[
+  {
+    "id": "S0647",
+    "lang": "zh",
+    "text": "新买的两卷胶卷已经装好，等下个周末出去拍。 #胶卷日记 #photography"
+  },
+  {
+    "id": "S0998",
+    "lang": "zh",
+    "text": "哪吒之魔童闹海的特效真猛，水的流体做得特别细。"
+  },
+  {
+    "id": "S0247",
+    "lang": "en",
+    "text": "Called the bank about the card. Waited 22 minutes. Got a new one in the post, they said. Maybe."
+  },
+  {
+    "id": "S0821",
+    "lang": "zh",
+    "text": "比赛前一周又开始睡不着，数了数其实只剩五天。 #running/race"
+  },
+  {
+    "id": "S0348",
+    "lang": "en",
+    "text": "Wrote up an eval protocol for the egg grasp trials: ten eggs, same shelf, same approach speed."
+  },
+  {
+    "id": "S1356",
+    "lang": "mixed",
+    "text": "最近在 Characters I forgot how to write 这个 list 里加了第 12 个字：\"蠡\"。看了半天，hand 就是动不了。"
+  },
+  {
+    "id": "S0421",
+    "lang": "en",
+    "text": "Load cuda 12.2 first, then recreate the env from yaml. Exception to the uv rule #conda-env-on-cluster"
+  },
+  {
+    "id": "S1076",
+    "lang": "mixed",
+    "text": "Hesitate: the policy stalls 1 秒左右 above the object, 就像在犹豫. Sim 里没有. I think it's the 20 ms camera latency, not the model, 但没证据."
+  },
+  {
+    "id": "S1395",
+    "lang": "mixed",
+    "text": "写 \"鬱\" 又写不出来了，加到 [[Characters I forgot how to write]]，那个 㐭 的部件还是我的 blind spot。"
+  },
+  {
+    "id": "S0597",
+    "lang": "zh",
+    "text": "今天比平时早打，妈妈在做饭，背景全是抽油烟机的声音，聊了半小时。#周日电话"
+  },
+  {
+    "id": "S0582",
+    "lang": "zh",
+    "text": "晚上想吃甜的，翻了[[红糖糍粑]]，糯米粉要先蒸；本来想看[[四川泡菜]]，结果弄错了页面，今天先做糍粑。"
+  },
+  {
+    "id": "S0465",
+    "lang": "en",
+    "text": "Ecoflex vs Dragon Skin, round three: Dragon Skin survives my clumsy handling, Ecoflex doesn't. Pot life is the cost."
+  },
+  {
+    "id": "S0816",
+    "lang": "zh",
+    "text": "世界模型综述里的三个维度，我还没有完全理清。"
+  },
+  {
+    "id": "S0913",
+    "lang": "zh",
+    "text": "同一个场景，两种胶卷，色彩差别比我想的大。 #photography/film"
+  },
+  {
+    "id": "S0856",
+    "lang": "zh",
+    "text": "训练不收敛排查的第一步永远是数据，不要上来就改网络。"
+  },
+  {
+    "id": "S0249",
+    "lang": "en",
+    "text": "Wonder if I should email Priya about the thing. Probably not, it can wait until Monday. It's nothing."
+  },
+  {
+    "id": "S0158",
+    "lang": "en",
+    "text": "Meadows has a line about leverage points that fits the lab funding mess, from Thinking in Systems, reread it on the way home."
+  },
+  {
+    "id": "S0823",
+    "lang": "zh",
+    "text": "忽然想到下个月的车票还没订，周末记得处理一下。"
+  },
+  {
+    "id": "S0938",
+    "lang": "zh",
+    "text": "在家做夫妻肺片，牛杂买不到，牛腱和牛舌凑合。"
+  },
+  {
+    "id": "S0035",
+    "lang": "en",
+    "text": "Ordered the sampler from [[Postcard Teas|that Marylebone shop]] again, they pack it so nicely. £34 though."
+  },
+  {
+    "id": "S0461",
+    "lang": "en",
+    "text": "Ran the 0-80 kPa step test again, loop is still 3-5 degrees wide. Number goes into [[Hysteresis in finger bend]]."
+  },
+  {
+    "id": "S0563",
+    "lang": "zh",
+    "text": "山姆第一次包饺子，馅儿太湿了他很担心，其实刚刚好。[[Sam's first dumplings|山姆的第一次饺子]]"
+  },
+  {
+    "id": "S1112",
+    "lang": "mixed",
+    "text": "Phone call with an old colleague tonight. 聊了他的新工作, 搬家的事. Remember to send him that paper link."
+  },
+  {
+    "id": "S0166",
+    "lang": "en",
+    "text": "Chili oil batch number 5 in the jar, cooling. The smell filled the flat, Sam complained then ate half of it on rice."
+  },
+  {
+    "id": "S0791",
+    "lang": "zh",
+    "text": "轴角转旋转矩阵，平方那一项千万别写错。记到[[Rodrigues formula|罗德里格斯公式]]。"
+  },
+  {
+    "id": "S1453",
+    "lang": "mixed",
+    "text": "房子的 to-do 在三个 note 里：[[Flat inventory]]、[[Fix before spring]]、[[洗衣机异响]]、[[Spring balcony 计划]]。想合并成一个，but 不确定，maybe 保持分开，因为 landlord 的要单独 keep。"
+  },
+  {
+    "id": "S1235",
+    "lang": "mixed",
+    "text": "The grasp success table 更新: 橘子 now 8/10 after adding the texture. 鸡蛋 still 9/10. Sponge is the odd one, 压力不均匀."
+  },
+  {
+    "id": "S0303",
+    "lang": "en",
+    "text": "Diffusion Policy's receding horizon of 8 steps is the detail I forgot. Replan every 8, execute 8."
+  },
+  {
+    "id": "S0258",
+    "lang": "en",
+    "text": "Replanning every four steps in sim only costs about 3 percent #mpc-replan-frequency"
+  },
+  {
+    "id": "S0304",
+    "lang": "en",
+    "text": "Contact-event accuracy is the number I trust most for the gripper model; length of the open-loop horizon second. Sketching the table for [[评测指标|eval metrics]]."
+  },
+  {
+    "id": "S0963",
+    "lang": "zh",
+    "text": "今天又抄了一句喜欢的歌词，田埂和稻子那一句，想配上和弦试试，还没想好用哪几个。 #music/guitar/songs"
+  },
+  {
+    "id": "S0733",
+    "lang": "zh",
+    "text": "今天起得早，烧水泡茶，窗外还是黑的，很安静。 #早晨的茶"
+  },
+  {
+    "id": "S1164",
+    "lang": "mixed",
+    "text": "The checkpoint thing taught me one rule: log the hash. 完整过程在 [[checkpoint 读错了]], 还有 [[实验记录 workflow]]. Both need the same fix."
+  },
+  {
+    "id": "S0042",
+    "lang": "en",
+    "text": "Made twice-cooked pork with leeks instead of the Chinese garlic shoots, wrong but fine. [[回锅肉|Twice-cooked pork]] needs the pork boiled first, I skipped the cooling step and it fell apart."
+  },
+  {
+    "id": "S0615",
+    "lang": "zh",
+    "text": "整理旧照片，看到天井的那张，光是斜的，青石板很亮。#外婆家的光"
+  },
+  {
+    "id": "S0957",
+    "lang": "zh",
+    "text": "小册子的顺序还是要宽景和特写交替，眼睛才不累。想改一下前三页，更新[[Zine sequencing|小册子的排序]]。"
+  },
+  {
+    "id": "S1496",
+    "lang": "mixed",
+    "text": "周四开完 2026-04-02 组会 才发现我没记 Tom 的 augmentation 参数，I will ask him tomorrow，maybe 在 Slack 上。"
+  },
+  {
+    "id": "S0092",
+    "lang": "en",
+    "text": "Went out too fast again for the first 2k, the watch said 4:50. #pacing"
+  },
+  {
+    "id": "S0108",
+    "lang": "en",
+    "text": "Went past a modernist library today and thought of Columbus. #columbus"
+  },
+  {
+    "id": "S0891",
+    "lang": "zh",
+    "text": "论文开头写了五遍，还是太泛，没有一击即中的句子。 #writing"
+  },
+  {
+    "id": "S0542",
+    "lang": "zh",
+    "text": "读到第三十回，宝钗扑蝶那段。[[红楼梦 读到第几回]]"
+  },
+  {
+    "id": "S0389",
+    "lang": "en",
+    "text": "Switched inference to the averaged weights and the action chunks stopped twitching. Decay 0.999 #ema-weights"
+  },
+  {
+    "id": "S0470",
+    "lang": "en",
+    "text": "Thermometer for the calibration bench is still missing, borrowing one from Marta. Tick it off in [[传感器标定|sensor calibration]] later"
+  },
+  {
+    "id": "S1390",
+    "lang": "mixed",
+    "text": "读到 Chiang 说 digients 的时候又想到 [[Ted Chiang 与 world models]]：如果 grounding 来自 interaction，那 simulation 里学的 world model 算不算 grounded？"
+  },
+  {
+    "id": "S0876",
+    "lang": "zh",
+    "text": "字帖选择这件事我想了很久，最后还是买了楷书的。"
+  },
+  {
+    "id": "S1186",
+    "lang": "mixed",
+    "text": "Tea budget this month: £112 and counting. 唉. [[Tea budget]] 里我写过 £60 是 cap, 现在看起来像个 joke. 再买一次就要 Sam 没收卡了."
+  },
+  {
+    "id": "S0814",
+    "lang": "zh",
+    "text": "论文开头又写不出来，三天了，每一版都很空。"
+  },
+  {
+    "id": "S0368",
+    "lang": "en",
+    "text": "Rank-8 adapters on OpenVLA fit on one GPU, which is what the gripper project can actually afford #lora"
+  },
+  {
+    "id": "S0818",
+    "lang": "zh",
+    "text": "今天对爸爸说，世界模型就像下棋前先在脑子里走几步，他一下子懂了。记进[[给爸妈讲我的工作#可以用的比喻]]。"
+  },
+  {
+    "id": "S0026",
+    "lang": "en",
+    "text": "Used Mum's ratio again for [[妈妈的红烧肉|braised pork belly]], 40 g rock sugar for 800 g pork, and it came out right with no tweaking. She'll be pleased."
+  },
+  {
+    "id": "S0708",
+    "lang": "zh",
+    "text": "刚才楼下有人吵架，吵了十分钟才停，听不清说什么，只觉得很累。"
+  },
+  {
+    "id": "S0627",
+    "lang": "zh",
+    "text": "绕了一条新路，从公园穿过去，比大路安静得多。#骑车去上班"
+  },
+  {
+    "id": "S0439",
+    "lang": "en",
+    "text": "Medical tape on the fingertips made an obvious difference to slip, wasn't expecting that. Add it to [[指尖摩擦力|fingertip friction]] with a photo."
+  },
+  {
+    "id": "S1127",
+    "lang": "mixed",
+    "text": "Nothing today. 睡过头, 错过了 Okafor 的 meeting. 道歉邮件已发. #work/admin"
+  },
+  {
+    "id": "S0053",
+    "lang": "en",
+    "text": "Finger tips better after switching to light strings. [[指尖疼|Sore fingertips]], at least there's progress."
+  },
+  {
+    "id": "S0550",
+    "lang": "zh",
+    "text": "下次回成都主要用柯达波特拉，阳光足的时候用爱克塔，[[Film stock shortlist|胶卷候选]]那张表也该更新了。"
+  },
+  {
+    "id": "S0689",
+    "lang": "zh",
+    "text": "杜甫与草堂这本书我放在行李里了，打算在草堂里读几页。"
+  },
+  {
+    "id": "S1105",
+    "lang": "mixed",
+    "text": "Hessians again. Eigenvalues of the Hessian at the end of training 全正 — so a minimum, not a saddle. 之前以为一直卡 saddle，原来不是."
+  },
+  {
+    "id": "S0800",
+    "lang": "zh",
+    "text": "回成都的箱子里要塞茶叶、护手霜和给妈妈的围巾。[[回成都清单]]先列出来，缺的这周买。"
+  },
+  {
+    "id": "S1419",
+    "lang": "mixed",
+    "text": "Hydra override 又把 Tom 搞晕了，我以后全用 dataclass，终于。 #code/python"
+  },
+  {
+    "id": "S0546",
+    "lang": "zh",
+    "text": "买到了红标的郫县豆瓣，要晒制的那种。炒的时候要小火慢慢出红油，见[[Pixian doubanjiang|郫县豆瓣酱]]。"
+  },
+  {
+    "id": "S0521",
+    "lang": "zh",
+    "text": "又忘了怎么写“藏”字。[[为什么记不住]]，可能是只认识不会写。"
+  },
+  {
+    "id": "S0428",
+    "lang": "en",
+    "text": "Tidying: [[Fire drill]] on Tuesday, [[Office hours]] move to drop-in, [[Lab meeting rota]] needs a refresh, and [[Teaching workload]] still too high."
+  },
+  {
+    "id": "S1145",
+    "lang": "mixed",
+    "text": "Read that rock-tea 评价 piece. 提到肉桂 的 cinnamon notes 来自 土壤 + 焙火, which matches what I tasted last night. #tea/oolong"
+  },
+  {
+    "id": "S0954",
+    "lang": "zh",
+    "text": "Sam这周的声调错得很可爱，把睡觉念成了谁叫。"
+  },
+  {
+    "id": "S0228",
+    "lang": "en",
+    "text": "Bus was late, rain, wet socks, a bad start. Coffee at the corner place helped a little."
+  },
+  {
+    "id": "S0586",
+    "lang": "zh",
+    "text": "最近的业余爱好全在这儿了：[[练琴记录 五月]]，[[跑步日志 五月]]，[[汉字手写打卡]]，[[每日死活题]]，哪个都没落下，就是睡觉少了。"
+  },
+  {
+    "id": "S0931",
+    "lang": "zh",
+    "text": "抄到了第二十五首，笔画多的字要放慢速度，不然手一抖整行都歪了，今天抄的是李白。 #reading/poetry"
+  },
+  {
+    "id": "S0668",
+    "lang": "zh",
+    "text": "成都老照片还没扫完，爸爸说底片可能丢了，我也不知道放哪里了。"
+  },
+  {
+    "id": "S0334",
+    "lang": "en",
+    "text": "Festo's fin ray effect is simple enough to print in TPU this week #fin-ray-gripper"
+  },
+  {
+    "id": "S0447",
+    "lang": "en",
+    "text": "Slip detection idea: maybe 100 Hz of chamber pressure is already enough, no tactile skin. Need to sample faster first."
+  },
+  {
+    "id": "S0279",
+    "lang": "en",
+    "text": "Thinking I should learn to cook proper dumplings from scratch some day, the wrappers always tear."
+  },
+  {
+    "id": "S1104",
+    "lang": "mixed",
+    "text": "Gradient descent step sizes — 今天看到一个 blog 说 1/L 太保守, in practice 可以用 2/L 一下. 会发散吗? The quadratic example says no for exactly 2/L but yes beyond it."
+  },
+  {
+    "id": "S0773",
+    "lang": "zh",
+    "text": "想学着做一次手冲咖啡，需要买个滤杯，不知道哪个牌子好。"
+  },
+  {
+    "id": "S0869",
+    "lang": "zh",
+    "text": "火锅底料那个配方我想再改良一次，花椒加多点，冰糖也要。"
+  },
+  {
+    "id": "S1413",
+    "lang": "mixed",
+    "text": "[[Should I do a 10k first]] 还是 [[Half marathon plan]]？决定：先报 Hackney 10k，作为 benchmark，再按 result 调整 plan。"
+  },
+  {
+    "id": "S0376",
+    "lang": "en",
+    "text": "Voice note to Jess about marathon training still unsent #owe-a-message"
+  },
+  {
+    "id": "S0388",
+    "lang": "en",
+    "text": "The strain limiting layer decision drags on, fibreglass cloth or PET film. Cloth bonds better but frays everywhere."
+  },
+  {
+    "id": "S1187",
+    "lang": "mixed",
+    "text": "Failed grasps log: slip, slip, crushed, slip. 把这些加进 [[Failure log]], 另外 negative results 那篇可以引用. 这次 failure 里有一个新模式: 没有 slip 但没抓起来."
+  },
+  {
+    "id": "S1330",
+    "lang": "mixed",
+    "text": "今天又抄了 [[静夜思]]，handwriting 好了一点，\"举头望明月\" 那句的 structure finally 对了，not leaning left any more。"
+  },
+  {
+    "id": "S1129",
+    "lang": "mixed",
+    "text": "The 官子 exercises on [[官子#练习]] are too easy now. Increase to 20 positions, 每题限时 2 分钟, otherwise I still guess."
+  },
+  {
+    "id": "S0311",
+    "lang": "en",
+    "text": "A handheld gripper with a GoPro might be enough for our demos, much cheaper than a full teleop rig #umi"
+  },
+  {
+    "id": "S1301",
+    "lang": "mixed",
+    "text": "给 Sam 的 q/x 练习：他今天终于分出 qu 和 xu 了！加进 [[给Sam的拼音表]]，还差 zh/ch/sh 那组，要 drill 一周。"
+  },
+  {
+    "id": "S0220",
+    "lang": "en",
+    "text": "Chengdu wish list: dan dan noodles from the corner shop, bing fen, and breakfast soy milk with youtiao."
+  },
+  {
+    "id": "S1244",
+    "lang": "mixed",
+    "text": "Read the notes from last week's 组会 [[2026-08-07 组会后记]] again: funding report 是 Friday, 但我现在才发现 cluster quota 的新规则 affects the sim jobs."
+  },
+  {
+    "id": "S1131",
+    "lang": "mixed",
+    "text": "Kitchen update: 麻婆豆腐 should use [[花椒]] ground 现磨, 不要买 ready-made powder. 周末 take the grinder to Newport Court, 买红花椒和青花椒各一包."
+  },
+  {
+    "id": "S1159",
+    "lang": "mixed",
+    "text": "Chengdu 的雨 在伦敦下起来了. 想吃妈妈的小面. 早上没吃就出门了. #travel/china"
+  },
+  {
+    "id": "S1168",
+    "lang": "mixed",
+    "text": "Today's reading for the afternoon: [[批归一化 为什么有用]]; 我想看看 the Santurkar loss-landscape figure 能不能直接用到 group norm 上. 开会前十分钟看完."
+  },
+  {
+    "id": "S1121",
+    "lang": "mixed",
+    "text": "Zine 的 sequence 草稿: 照片 1 是 mum 在厨房的背影, 第二张是 [[Sunday call 拍爸妈]] 里的屏幕截图 — 屏幕里她在整理头发. Keep it quiet, no captions."
+  },
+  {
+    "id": "S0933",
+    "lang": "zh",
+    "text": "这次烫面用了刚烧开的水，饼子软得很。[[Scallion pancakes|葱油饼]]的做法算是找到了。"
+  },
+  {
+    "id": "S1256",
+    "lang": "mixed",
+    "text": "[[Reading list soft grippers#Classics]] 又加了一篇：Shepherd 的 untethered soft robot，还是 combustion 驱动的，very different from PneuNets。"
+  },
+  {
+    "id": "S0792",
+    "lang": "zh",
+    "text": "周会上Okafor对软夹爪很支持，就是担心传感器过于复杂。"
+  },
+  {
+    "id": "S0664",
+    "lang": "zh",
+    "text": "水煮鱼的鱼片一定要用蛋清腌，不然会老。今天做砸了一次。"
+  },
+  {
+    "id": "S1351",
+    "lang": "mixed",
+    "text": "Pentatonic box 1 终于不看谱了，[[Pentatonic box 1]] 里的 table 我自己默写了一遍 —— fret 5, 7, 8 都对，still 慢。"
+  },
+  {
+    "id": "S1372",
+    "lang": "mixed",
+    "text": "结果证明在 Overground 上读论文真的没用，[[Why I stopped reading papers on the tube]] 里应该补一句：改成 Go puzzles 以后 sleep 也好一点。"
+  },
+  {
+    "id": "S0188",
+    "lang": "en",
+    "text": "Recording myself on the phone for the first time, I rush every chord change. Not nice to hear but useful."
+  },
+  {
+    "id": "S0232",
+    "lang": "en",
+    "text": "Ordered a replacement charger, the old one frays at the end. Should arrive by Thursday if they're honest."
+  },
+  {
+    "id": "S1083",
+    "lang": "mixed",
+    "text": "Autumn plan: Royal Parks Half 还是 Hackney Half? 价格差 £30 而且前者 course 有坡. 先看哪个 train 方便. #running/race"
+  },
+  {
+    "id": "S0681",
+    "lang": "zh",
+    "text": "跑完吃什么，我好像越来越保守，每次都是蛋和米饭。"
+  },
+  {
+    "id": "S0174",
+    "lang": "en",
+    "text": "Argued with Tom about the Wong Kar-wai ranking: he puts Happy Together first, I'd still say In the Mood for Love."
+  },
+  {
+    "id": "S0474",
+    "lang": "en",
+    "text": "Planted tomato seeds on the windowsill, fingers crossed they actually come up this time. #gardening #seeds"
+  },
+  {
+    "id": "S0224",
+    "lang": "en",
+    "text": "Watched an arrival of geese over the canal while waiting for the bus, hundreds of them, very loud. Made the day."
+  },
+  {
+    "id": "S1313",
+    "lang": "mixed",
+    "text": "The new Overground timetable 有变，我的 usual train 取消了，要 take 下一班，晚十分钟。"
+  },
+  {
+    "id": "S0296",
+    "lang": "en",
+    "text": "Sam can't get the time off so I'll tell my parents this week. Thoughts are under [[春节回家#Sam要不要一起去|should Sam come]]."
+  },
+  {
+    "id": "S0021",
+    "lang": "en",
+    "text": "Finished a chapter of Chinese in 40 minutes tonight, which is a record. Adding to [[Reading in two languages#Speed]]: English is still about 1.5x faster but the gap is closing."
+  },
+  {
+    "id": "S0745",
+    "lang": "zh",
+    "text": "今天又在没开窗的房间里浇硅胶，头晕。这个气味和通风的问题要认真解决了。"
+  },
+  {
+    "id": "S0903",
+    "lang": "zh",
+    "text": "爸妈寄来的那箱书已经拆了，有两本是我小时候看过的。 #reading/books"
+  },
+  {
+    "id": "S0385",
+    "lang": "en",
+    "text": "Draft the letter once the CV arrives, deadline 15 Dec #reference-letter-for-wei"
+  },
+  {
+    "id": "S0898",
+    "lang": "zh",
+    "text": "周日和爸爸又下了一盘快棋，他还是急。[[周日和爸爸下棋]]这篇可以再添一句：他其实很想多聊聊。"
+  },
+  {
+    "id": "S0512",
+    "lang": "zh",
+    "text": "在家复刻[[酸辣粉]]失败，粉太软了，下次煮的时间减半。"
+  },
+  {
+    "id": "S1232",
+    "lang": "mixed",
+    "text": "Fractured v3 fingertip in the mould — 织物限位层 stuck to the silicone. 要加 release agent. #project/gripper"
+  },
+  {
+    "id": "S0849",
+    "lang": "zh",
+    "text": "今天按横按和弦，食指关节还是疼，十分钟就要停。放进[[Barre chords hurting|横按的疼]]里。"
+  },
+  {
+    "id": "S0679",
+    "lang": "zh",
+    "text": "链条换了之后，上坡的时候终于不跳了，这四十分钟花得值。"
+  },
+  {
+    "id": "S0770",
+    "lang": "zh",
+    "text": "又去了一次那家商业街上的川菜馆，麻度还是不够。看来[[伦敦川菜馆对比]]里给的分数不用改。"
+  },
+  {
+    "id": "S1307",
+    "lang": "mixed",
+    "text": "[[SVD for the gripper data]] 的结果：前两个 singular value 占了 90% 的 variance，所以 16 个 sensor 其实 effectively 只有两个 dimension？有点奇怪。"
+  },
+  {
+    "id": "S0074",
+    "lang": "en",
+    "text": "Managed to say the whole of [[春晓|Spring Dawn]] while cycling home in the rain. Nobody to tell, so writing it here. Still can't hear any birds at night in London."
+  },
+  {
+    "id": "S0996",
+    "lang": "zh",
+    "text": "高斯分布的性质里最好用的是线性变换后仍是高斯。"
+  },
+  {
+    "id": "S0958",
+    "lang": "zh",
+    "text": "卡尔曼增益的推导我今天换了个角度，用协方差直接看。"
+  },
+  {
+    "id": "S0583",
+    "lang": "zh",
+    "text": "晚上泡了岩茶，喝到[[第七泡]]的时候想起[[茶席]]上那只杯子，其实更想写的是第七泡本身：茶汤清了，心反而静。"
+  },
+  {
+    "id": "S0915",
+    "lang": "zh",
+    "text": "小调的这个和弦只要两根手指，热身最合适，开放弦的共鸣声也好听，每次练琴都先弹它。 #music/guitar"
+  },
+  {
+    "id": "S0569",
+    "lang": "zh",
+    "text": "相机的常用设定还是光圈优先，自动感光上限三千二，胶片模拟用经典负片。[[X100V settings cheat sheet|相机设置小抄]]"
+  },
+  {
+    "id": "S0864",
+    "lang": "zh",
+    "text": "侯孝贤镜头里的光线很淡，人总在画面边缘，慢得让人专注。 #films/chinese"
+  },
+  {
+    "id": "S1306",
+    "lang": "mixed",
+    "text": "Ishiguro 那本放到 June 的 Reading log 2024 里，评分 3.5，ending 我觉得 gentle but 有点 flat。"
+  },
+  {
+    "id": "S0101",
+    "lang": "en",
+    "text": "Parametrised fixtures are cleaner than what I had, rewrote the loader tests. #pytest-fixtures"
+  },
+  {
+    "id": "S0929",
+    "lang": "zh",
+    "text": "周日和爸爸下棋，让了四子还是赢，他总是想再来一盘。"
+  },
+  {
+    "id": "S0896",
+    "lang": "zh",
+    "text": "今天debug了一整天，最后发现只是数据顺序错了一步。"
+  },
+  {
+    "id": "S0835",
+    "lang": "zh",
+    "text": "今天开了一饼熟普，没有渥堆的味道，红枣的甜感很明显，冬天喝最合适。 #tea/puer"
+  },
+  {
+    "id": "S0909",
+    "lang": "zh",
+    "text": "夹爪的名字Tom还是想叫触手，我觉得馒头更贴切，又软又朴素。放进[[Soft gripper naming|软夹爪的名字]]再想想。"
+  },
+  {
+    "id": "S0570",
+    "lang": "zh",
+    "text": "福建茶之旅四月二十一号出发，厦门落地先住一晚，再坐火车去武夷山。[[Fujian tea trip plan|福建茶旅计划]]"
+  },
+  {
+    "id": "S1441",
+    "lang": "mixed",
+    "text": "本周读的东西 and 想继续的：[[pi0]]、[[UniPi]]、[[CLIPort]]、[[TD-MPC2 comparison]]，都是 VLA 或者 world model 线，周五 group meeting 前要 compare 一下 pros and cons。"
+  },
+  {
+    "id": "S1004",
+    "lang": "mixed",
+    "text": "背《春晓》背到第三句又卡住了，总是想成\"夜来风雨声\"之前的那句。需要写一遍。春晓 is so short and I still lose it, embarrassing."
+  },
+  {
+    "id": "S1169",
+    "lang": "mixed",
+    "text": "Tea snack idea: 桂花糕 with a light oolong. Maybe 这周 try with 肉桂? 桂花 might fight the spice. Needs a test, 小口喝."
+  },
+  {
+    "id": "S1096",
+    "lang": "mixed",
+    "text": "Ran out of 豆瓣酱. Pixian only, 红标. 买两袋，放冰箱. #cooking/sichuan"
+  },
+  {
+    "id": "S1364",
+    "lang": "mixed",
+    "text": "Metronome 调到 56，painfully slow。Ruth 说得对，手指要先记住，才能快。 #music/practice"
+  },
+  {
+    "id": "S0471",
+    "lang": "en",
+    "text": "Blurry mush that lost the fingers still scored 0.89. PSNR is not telling me anything #why-i-distrust-psnr"
+  },
+  {
+    "id": "S1458",
+    "lang": "mixed",
+    "text": "[[实验记录 workflow]] 和 [[hydra or dataclasses]] 其实是一件事的两面：config 要 reproducible。统一一下：以后所有 experiment 用 dataclass + tyro。"
+  },
+  {
+    "id": "S0675",
+    "lang": "zh",
+    "text": "成语整理今天加了三个，画龙点睛，守株待兔，还有一个叫什么来着。"
+  },
+  {
+    "id": "S0135",
+    "lang": "en",
+    "text": "Bought a second lock, one for the wheel and one for the frame. #bike-lock"
+  },
+  {
+    "id": "S0048",
+    "lang": "en",
+    "text": "Parents are coming in June so maybe [[霸王别姬|Farewell My Concubine]] on Sunday, Mum cried at it last time and I want to see her face again."
+  },
+  {
+    "id": "S1337",
+    "lang": "mixed",
+    "text": "Tempo Tuesday 今天 5 公里 @ 4:55，feel hard but OK。明天腿会 sore，Wednesday 休息。"
+  },
+  {
+    "id": "S1257",
+    "lang": "mixed",
+    "text": "今天 Tom 说 \"你看起来 tired\"，我 say 没事。其实 slept 5 小时，but 不想 explain。"
+  },
+  {
+    "id": "S1378",
+    "lang": "mixed",
+    "text": "Portra 400 扫描结果不错，茶馆里 skin tone 很 natural，but 暗部有 grain。 #photography/film"
+  },
+  {
+    "id": "S1303",
+    "lang": "mixed",
+    "text": "\"柔顺性\"这个词最好，but\"阻抗\"还是要解释半天。 #idea #writing"
+  },
+  {
+    "id": "S0227",
+    "lang": "en",
+    "text": "Cleaned the whole fridge out and found a jar of something labelled 2022. Threw it unopened."
+  },
+  {
+    "id": "S1285",
+    "lang": "mixed",
+    "text": "Dad 的 Mengding，[[周日 tea with 爸妈]] 里记过：first rinse 只要 10 秒。今天我照着做，真的 clearer，爸说\"你学会了\"，开心。"
+  },
+  {
+    "id": "S1488",
+    "lang": "mixed",
+    "text": "[[成都茶馆]] 那篇想再写几句：爷爷的盖碗是青花的，there was a chip on the rim，他从来不换，说\"补了就不是他的碗了\"。"
+  },
+  {
+    "id": "S1041",
+    "lang": "mixed",
+    "text": "Parcel for mum and dad: the jar of chilli oil must go in bubble wrap this time, 上次辣椒酱破了, it stained all the tea 妈妈寄来的. Also cannot post liquid with the cheap courier, check first."
+  },
+  {
+    "id": "S1315",
+    "lang": "mixed",
+    "text": "Robot films rant 之后 Sam 说 \"那你给我推荐一部 realistic 的\"，我 realise 没有。"
+  },
+  {
+    "id": "S0803",
+    "lang": "zh",
+    "text": "线性变换之后协方差是A乘A转置，每次都要推一遍。[[高斯分布的性质#线性变换]]里写成一行。"
+  },
+  {
+    "id": "S0732",
+    "lang": "zh",
+    "text": "今天的鹿肉饭很好吃，不过太贵，下次不点了。"
+  },
+  {
+    "id": "S1497",
+    "lang": "mixed",
+    "text": "黑白之间 这个标题 I like，但 it's not 关于 Go 本身，更像日记。"
+  },
+  {
+    "id": "S0357",
+    "lang": "en",
+    "text": "Sixteen hours on, the ones cured at room temperature are exactly as hard as the oven ones. Cure time vs temperature is mostly about patience."
+  },
+  {
+    "id": "S0027",
+    "lang": "en",
+    "text": "Fixed the lab gateway by adding `ProxyJump labgw` and `ServerAliveInterval 60`. Details in [my ssh notes](Code/ssh config.md), the old config is commented out."
+  },
+  {
+    "id": "S1369",
+    "lang": "mixed",
+    "text": "[[旋转矩阵 vs 欧拉角]] 补一句：quaternion 其实是第三条路，4 个数字 only，没有 gimbal lock，但 interpolation 要用 slerp，记得查。"
+  },
+  {
+    "id": "S0592",
+    "lang": "zh",
+    "text": "泡到后面，茶汤像水，手还是停不下来。#第七泡"
+  },
+  {
+    "id": "S0331",
+    "lang": "en",
+    "text": "Marta bounced the Tuesday train receipt again - not itemised. Adding it to [[Expenses receipts]] as another cautionary tale"
+  },
+  {
+    "id": "S0231",
+    "lang": "en",
+    "text": "Had lunch with a colleague from another floor, we talked about nothing important. Her sandwich looked better than mine."
+  },
+  {
+    "id": "S0482",
+    "lang": "en",
+    "text": "Laptop to Arduino commands: P channel kPa, S for the sensor dump #serial-protocol"
+  },
+  {
+    "id": "S0953",
+    "lang": "zh",
+    "text": "筛了半天遥操作数据，犹豫和重复抓取的片段太多。[[遥操作数据太脏]]里该写一个简单的过滤规则。"
+  },
+  {
+    "id": "S0451",
+    "lang": "en",
+    "text": "Pump at the petrol station on the corner was broken so I cycled to the next one, wasted ten minutes."
+  },
+  {
+    "id": "S1464",
+    "lang": "mixed",
+    "text": "Classic Neg 配方 on X100V：Highlight +1，Shadow +2，Color +4，Hackney 的砖墙很 work。 #photography/recipes"
+  },
+  {
+    "id": "S0175",
+    "lang": "en",
+    "text": "Anatomy of a Fall again at the Rio, the courtroom argument scene is worth the ticket on its own."
+  },
+  {
+    "id": "S1078",
+    "lang": "mixed",
+    "text": "New photo project idea: 每个星期天拍一张 phone call 的屏幕，爸妈的厨房 in the background. 他们同意了，只要先让妈妈整理一下头发. #photography"
+  },
+  {
+    "id": "S0399",
+    "lang": "en",
+    "text": "Plan for tomorrow: contact head, UMAP, separate plots for gripper state and object state. Same as [[潜变量可视化|latent visualisation]] already says, just re-ordered."
+  },
+  {
+    "id": "S0982",
+    "lang": "zh",
+    "text": "今天开了三个会，下午完全记不得谁说了什么。"
+  },
+  {
+    "id": "S0104",
+    "lang": "en",
+    "text": "Maybe 24 pages, saddle stitched, mostly Hackney at dusk and Broadway Market. #zine-idea"
+  },
+  {
+    "id": "S1410",
+    "lang": "mixed",
+    "text": "每次开新 project 我都 copy 实验记录 workflow，目录结构一模一样，要不要 make 一个 template repo？"
+  },
+  {
+    "id": "S0731",
+    "lang": "zh",
+    "text": "春天望着窗外的树发了半天呆，也没想到什么，就是舒服。"
+  },
+  {
+    "id": "S1147",
+    "lang": "mixed",
+    "text": "晚上整理平仄: 孤平 is the rule I keep breaking when I write my own lines. 入声字 要用普通话读成仄声，that's the trick. #language/chinese/poems"
+  },
+  {
+    "id": "S1183",
+    "lang": "mixed",
+    "text": "The 活着 of this city at 6am 是另一回事 - bakeries, bins, 清洁工. Walking home from the night shift lab 的感觉 is something else."
+  },
+  {
+    "id": "S1383",
+    "lang": "mixed",
+    "text": "爷爷的盖碗还在老家柜子里，next time 回去一定 bring it back with me。 #tea"
+  },
+  {
+    "id": "S0776",
+    "lang": "zh",
+    "text": "晚上Sam给我听写，二十个词错了六个，真丢人。"
+  },
+  {
+    "id": "S0402",
+    "lang": "en",
+    "text": "Log is concave so E[log X] sits below log E[X]. Hence the ELBO #jensen-inequality"
+  },
+  {
+    "id": "S1133",
+    "lang": "mixed",
+    "text": "今天在 Okafor 的组会上提了 funding report 的 deadline，周五. #work/funding"
+  },
+  {
+    "id": "S0076",
+    "lang": "en",
+    "text": "Finished the second part on the train, the school scenes are brutal. #pachinko"
+  },
+  {
+    "id": "S0263",
+    "lang": "en",
+    "text": "Fibreglass cloth edges still fray, going to try a hot knife to seal them ([layer notes](Strain%20limiting%20layer.md))."
+  },
+  {
+    "id": "S0706",
+    "lang": "zh",
+    "text": "这个月的信用卡账单出来了，比预想的少，先不看了。"
+  },
+  {
+    "id": "S0813",
+    "lang": "zh",
+    "text": "那卷过期的柯达金，减一档曝光，拍出来偏黄但有味道，洗出来整卷我都喜欢。 #photography/film"
+  },
+  {
+    "id": "S0655",
+    "lang": "zh",
+    "text": "蒙顶甘露今年的芽头更嫩，冲泡的时候水温别超过八十度。"
+  },
+  {
+    "id": "S1005",
+    "lang": "mixed",
+    "text": "The Novablast 2s have done ~500 km now and the midsole feels dead, 该换了。[[Shoes]] 要更新一下。Not buying before [[Autumn race shortlist]] is sorted though, 先定比赛再定鞋."
+  },
+  {
+    "id": "S0005",
+    "lang": "en",
+    "text": "Went out at 5:20 and held it, second 5k was 20 seconds faster. First real negative split on a long run, so noting it for [[Negative splits]]."
+  },
+  {
+    "id": "S0011",
+    "lang": "en",
+    "text": "Plumber rang, can come Thursday morning between 8 and 12. [[Leaking kitchen tap]] is now every 2 seconds, so at least not worse."
+  },
+  {
+    "id": "S0425",
+    "lang": "en",
+    "text": "TA hiring done, Wei and Tom both accepted. They start week 3."
+  },
+  {
+    "id": "S0868",
+    "lang": "zh",
+    "text": "强化学习的名词表里要再加一条：轨迹和回合的区别。"
+  },
+  {
+    "id": "S0144",
+    "lang": "en",
+    "text": "Spent far too long in the photography section again. #foyles"
+  },
+  {
+    "id": "S0825",
+    "lang": "zh",
+    "text": "我拍照的理由很简单，就是怕忘记。"
+  },
+  {
+    "id": "S0467",
+    "lang": "en",
+    "text": "The Reviewer 2 post is now two paragraphs shorter and much less angry."
+  },
+  {
+    "id": "S0651",
+    "lang": "zh",
+    "text": "周日电话打了四十分钟，妈妈今天话特别多，都是亲戚的事，最后问我要不要吃点好的。"
+  },
+  {
+    "id": "S0029",
+    "lang": "en",
+    "text": "Guitar went flat overnight again because of the radiator. Retune with the harmonics at the 5th and 7th fret, see [tuning](Music/Tuning.md)."
+  },
+  {
+    "id": "S0834",
+    "lang": "zh",
+    "text": "格律就是约束，写诗像在可行域里找最优解。 #Writing"
+  },
+  {
+    "id": "S0129",
+    "lang": "en",
+    "text": "Sharpened the cleaver on 1000 grit and honed it, shaves hair now. #knife-sharpening"
+  },
+  {
+    "id": "S1062",
+    "lang": "mixed",
+    "text": "Zine 的想法有进展: 每页一联诗, 照片只放四张. Framing ideas 那里的 rules I keep breaking 我也要重写，第三条放宽一点."
+  },
+  {
+    "id": "S0527",
+    "lang": "zh",
+    "text": "[[周末骑行]]：这次想试试往南骑，不去埃平森林了，腿有点累。"
+  },
+  {
+    "id": "S1253",
+    "lang": "mixed",
+    "text": "[[Robot films rant#What films get wrong]] 补一条：Ex Machina 的手其实还行，at least 有 compliance 的样子，但 Ava 走路太 smooth。"
+  },
+  {
+    "id": "S0593",
+    "lang": "zh",
+    "text": "黑棋的扳不能急着下，要先看有没有断点。今天复盘才想明白。 #手筋"
+  },
+  {
+    "id": "S1335",
+    "lang": "mixed",
+    "text": "给Sam的拼音表 要再加一栏 \"声调\"，他 tone 比声母更 weak。周末做 PDF 版 print 出来。"
+  },
+  {
+    "id": "S0200",
+    "lang": "en",
+    "text": "Anxi Tieguanyin farm: the owner remembered me from the spring and gave me a free tasting of the winter harvest. Their lighter style is gorgeous."
+  },
+  {
+    "id": "S0024",
+    "lang": "en",
+    "text": "Explained eigenvectors to Sam as the directions a matrix does not turn, only stretches. See [[特征值与特征向量|eigenvalues and eigenvectors]] for the notes I wrote last year, they are fine."
+  },
+  {
+    "id": "S0069",
+    "lang": "en",
+    "text": "The shop owner says the roast on my Rou Gui is medium-high, which is why it tastes slightly sweet. Putting it in [[岩茶焙火|the roasting note]] - more roast gives more toast, less floral."
+  },
+  {
+    "id": "S0452",
+    "lang": "en",
+    "text": "Lunch was a tuna sandwich at the desk, again. Resolve to make something better tomorrow."
+  },
+  {
+    "id": "S1018",
+    "lang": "mixed",
+    "text": "Sam 一直问我为什么 soft gripper 叫\"馒头\"，我解释不清楚。Tom 坚持 Tendril。Naming is harder than the fabrication, honestly."
+  },
+  {
+    "id": "S0287",
+    "lang": "en",
+    "text": "Fibreglass frays, PET film slips, paper degrades. Pick your poison #strain-limiting-layer"
+  },
+  {
+    "id": "S1296",
+    "lang": "mixed",
+    "text": "[[BYOL 不用负样本]] 里有个点我之前没想通：为什么 target network 用 EMA 就不会 collapse？看了 stop-gradient 的解释，还是 not fully convinced。"
+  },
+  {
+    "id": "S0372",
+    "lang": "en",
+    "text": "Remember to buy stamps, a birthday card and a charger cable at the post office. Not in that order."
+  },
+  {
+    "id": "S0214",
+    "lang": "en",
+    "text": "Pinyin is making me lazy. I typed a character 20 times today and could not write it by hand at lunch."
+  },
+  {
+    "id": "S1010",
+    "lang": "mixed",
+    "text": "The metronome trick finally worked: 60 bpm, 四遍干净才加 5. See [[Metronome settings]] — 但我今天 cheated 了，三遍就加了，晚上 chord changes 立刻乱掉."
+  },
+  {
+    "id": "S0725",
+    "lang": "zh",
+    "text": "晚上吃了面，加了一个蛋，味道一般，下次换别的牌子。"
+  },
+  {
+    "id": "S0566",
+    "lang": "zh",
+    "text": "长跑前两小时不要喝浓茶，会胃痛。跑完喝淡白茶没问题。[[Tea and running|喝茶和跑步]]"
+  },
+  {
+    "id": "S1411",
+    "lang": "mixed",
+    "text": "读书会下周轮到我，选一篇 tactile 的 paper 还是 world model 的？ #work/meeting #work/reading"
+  },
+  {
+    "id": "S0448",
+    "lang": "en",
+    "text": "Go joseki trainer might not help my reading at all. Studying pro games probably wins."
+  },
+  {
+    "id": "S0046",
+    "lang": "en",
+    "text": "Lost another 19x19 by 3.5 points in the endgame. [[官子|Endgame]] is where I keep leaking, I should do the problems every day."
+  },
+  {
+    "id": "S0065",
+    "lang": "en",
+    "text": "Texted Jess about lunch and she replied with a photo of the hill. See [[Jess]] for her new job. Weather was lovely, nothing else to report really."
+  },
+  {
+    "id": "S1058",
+    "lang": "mixed",
+    "text": "Rewatching with the parents next visit: 《让子弹飞》四川话版 first, 然后《活着》if mum agrees. Added both to [[Chinese films with parents 清单]] under \"next time\"."
+  },
+  {
+    "id": "S0853",
+    "lang": "zh",
+    "text": "早起跑了三天，精神很好，但中午会犯困，还是看天气吧。 #running/training"
+  },
+  {
+    "id": "S0241",
+    "lang": "en",
+    "text": "The tea at the department kitchen tastes of dishwater. Probably the kettle. See Home notes for kettle descaling, not for this."
+  },
+  {
+    "id": "S0504",
+    "lang": "zh",
+    "text": "白毫银针还是贵，三十五镑一小包，先不买。见[[福鼎白茶#价格]]。"
+  },
+  {
+    "id": "S0110",
+    "lang": "en",
+    "text": "Missed a ladder breaker again tonight, brutal. #ladder-reading"
+  },
+  {
+    "id": "S0970",
+    "lang": "zh",
+    "text": "失败的run这周已经三个了，每一个原因都不一样。"
+  },
+  {
+    "id": "S1230",
+    "lang": "mixed",
+    "text": "The 偏旁 flashcards are working: 礻 vs 衤 今天全对. 下一组：讠 vs 言. #language/chinese/characters"
+  },
+  {
+    "id": "S0629",
+    "lang": "zh",
+    "text": "周六往北骑，在森林里迷了路，还好有导航。 #周末骑行"
+  },
+  {
+    "id": "S0784",
+    "lang": "zh",
+    "text": "茶具用完要及时冲洗，紫砂壶只用清水，千万别放洗洁精。 #tea/teaware"
+  },
+  {
+    "id": "S0777",
+    "lang": "zh",
+    "text": "爸妈寄的绿茶到了，先放冰箱。爸爸在纸条上写了水温八十度。 #tea/green"
+  },
+  {
+    "id": "S0165",
+    "lang": "en",
+    "text": "Hotpot night on Saturday: 8 people, two pots, so one mild and one spicy. Need more beef tallow and a bigger table."
+  },
+  {
+    "id": "S0373",
+    "lang": "en",
+    "text": "Maybe the joseki trainer is the better place to talk about Go and learning-based planning. Back-link to [[围棋与规划|Go and planning]] there."
+  },
+  {
+    "id": "S0991",
+    "lang": "zh",
+    "text": "今天下班路上买了一份煎饼，加了两个蛋，太饱了。"
+  },
+  {
+    "id": "S1371",
+    "lang": "mixed",
+    "text": "Octo 的 diffusion head 比 pi0 的 flow matching 慢多少？要查 inference latency，I'd guess 3x。"
+  },
+  {
+    "id": "S0230",
+    "lang": "en",
+    "text": "Dreamt that I'd forgotten to submit something and woke up at 4. Couldn't remember what."
+  },
+  {
+    "id": "S0219",
+    "lang": "en",
+    "text": "Sam's tone practice this week went well, he finally gets the third tone dip without shouting."
+  },
+  {
+    "id": "S1457",
+    "lang": "mixed",
+    "text": "Tom's mock viva 之后的 follow-ups — [[2026-08-31 Tom viva mock]]：silicone vs TPE 的 answer 我帮他写了 outline，参考 [[Reading list soft grippers]]，他 next week 再练一次。"
+  },
+  {
+    "id": "S0702",
+    "lang": "zh",
+    "text": "同事说下午有个周日电话会议，我说我周日不工作，他笑了笑，没说话。"
+  },
+  {
+    "id": "S0253",
+    "lang": "en",
+    "text": "Camera poses saved with every recording from now on, the side camera moved between sessions again #research/camera-placement"
+  },
+  {
+    "id": "S0361",
+    "lang": "en",
+    "text": "Airport rituals before the CoRL flight: boarding pass printed, camera batteries charged, flat white in hand."
+  },
+  {
+    "id": "S1015",
+    "lang": "mixed",
+    "text": "tonight: tone drills with Sam, 三声 + 三声 still the killer. 他说\"你好\"像\"你号\". Keep pairs in real words, not isolated. #language/chinese"
+  },
+  {
+    "id": "S1266",
+    "lang": "mixed",
+    "text": "昨晚终于把 GPT-3 few-shot 读完，附录里 sample 的 failure cases 才是最 interesting 的部分。"
+  },
+  {
+    "id": "S0462",
+    "lang": "en",
+    "text": "Cleaning the kettle only to discover the new filter is the wrong size. Another trip to the shop."
+  },
+  {
+    "id": "S0410",
+    "lang": "en",
+    "text": "125 hours minimum this term, something has to give #teaching-workload"
+  },
+  {
+    "id": "S0191",
+    "lang": "en",
+    "text": "Okafor one to one prep for tomorrow: authorship, the conference budget, and ask about Tom's committee."
+  },
+  {
+    "id": "S0516",
+    "lang": "zh",
+    "text": "出发前把[[成都街拍计划]]再理一遍：十五卷够不够？可能再加两卷彩色。"
+  },
+  {
+    "id": "S0678",
+    "lang": "zh",
+    "text": "骑车去上班，今天刮大风，三十分钟变成了四十五分钟。"
+  },
+  {
+    "id": "S1106",
+    "lang": "mixed",
+    "text": "Lunch with Sam: 他第一次吃了口水鸡没喊辣. Proud. #cooking/sichuan #cooking/recipe"
+  },
+  {
+    "id": "S1162",
+    "lang": "mixed",
+    "text": "Which loss for the world model: 看 [[世界模型 vs policy]] 里我写的 Option A / B, 我今天又倾向 B, planner only. Okafor wants A, though. Writing it down so I don't forget why."
+  },
+  {
+    "id": "S1090",
+    "lang": "mixed",
+    "text": "Print the boarding passes, charge the power bank, check the passport expiry. 其他的明天早上再想."
+  },
+  {
+    "id": "S1436",
+    "lang": "mixed",
+    "text": "[[words I forgot 这周]] 又来了：扭矩 torque、 公差 tolerance、 垫圈 washer。跟妈妈讲 lab 的事时，一个都想不起来。"
+  },
+  {
+    "id": "S0218",
+    "lang": "en",
+    "text": "Wei's code review comments were very polite and very correct. I should answer within a day."
+  },
+  {
+    "id": "S0997",
+    "lang": "zh",
+    "text": "那盘输给Daniel的棋，我领先十五目的时候走了一步松手，后面全被追回来了，真气人。 #go/games"
+  },
+  {
+    "id": "S0571",
+    "lang": "zh",
+    "text": "带压之前先戴好护目镜，调压阀不要超过一百五十千帕，有人在的时候才做。[[Safety checklist|安全清单]]"
+  },
+  {
+    "id": "S1489",
+    "lang": "mixed",
+    "text": "[[周日长跑]]：今天 13 公里，much easier，膝盖没事。listened to 妈妈，早点睡了 for once。"
+  },
+  {
+    "id": "S1380",
+    "lang": "mixed",
+    "text": "Podcast 里讲到 \"stoicism\"，我 half-listen，but 有一句 stuck：control what you can。"
+  },
+  {
+    "id": "S1167",
+    "lang": "mixed",
+    "text": "Notes from mum's call, 记在 [[Sunday call 记下来的]]: 腊肉 要切厚一点, 蒸 40 分钟 enough. 下次问她糖和花椒的比例，这次忘了问."
+  },
+  {
+    "id": "S0888",
+    "lang": "zh",
+    "text": "盐度百分之三太咸，泡菜还是两点五合适，再算一遍水的重量。 #cooking/recipe"
+  }
+]

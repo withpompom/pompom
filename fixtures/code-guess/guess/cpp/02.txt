@@ -1,0 +1,7 @@
+template<class T>
+class RollingValue {
+    T current_{};
+public:
+    void update(T next) { current_ = std::move(next); }
+    const T& get() const noexcept { return current_; }
+};

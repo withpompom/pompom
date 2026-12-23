@@ -1,0 +1,1252 @@
+[
+  {
+    "id": "T0425",
+    "lang": "en",
+    "text": "Rewatching Drive My Car this weekend, mostly for the rehearsal scenes where everyone reads in their own language."
+  },
+  {
+    "id": "T1382",
+    "lang": "mixed",
+    "text": "高斯 product 公式 的结果就是 precision 加权平均，Kalman update 就是这么来的，写成 information form 更干净。"
+  },
+  {
+    "id": "T0068",
+    "lang": "en",
+    "text": "Wontons again, folded as triangles. The filling was too wet this time, drain the ginger water properly. Add to [[红油抄手|chilli oil wontons]]."
+  },
+  {
+    "id": "T1031",
+    "lang": "mixed",
+    "text": "Sam 的 Tone sandhi 不 and 一 还是错：不 + 第四声是 bù，其他 bú，他居然都说 bù，我明天用 不好 不对 做 minimal pair。"
+  },
+  {
+    "id": "T0430",
+    "lang": "en",
+    "text": "Forgot --gres again. Everything is on the SLURM basics page, with the 32G memory flag added this time."
+  },
+  {
+    "id": "T0679",
+    "lang": "zh",
+    "text": "小雨送的明前[[龙井]]，七十度的水，玻璃杯冲，栗香特别明显。太嫩了，不适合功夫泡。"
+  },
+  {
+    "id": "T0002",
+    "lang": "en",
+    "text": "Teleop with the VR rig gives smoother demos than dragging the arm. #research/robot-learning"
+  },
+  {
+    "id": "T1387",
+    "lang": "mixed",
+    "text": "下雨天 street shots：X100V 拍湿地面的 reflections 很绝，但镜头老是糊，需要买个 lens hood，不然擦布擦得烦。"
+  },
+  {
+    "id": "T0169",
+    "lang": "en",
+    "text": "Tap valve ordered, silicone sealant bought, damp patch needs a proper look. #home/repairs"
+  },
+  {
+    "id": "T0729",
+    "lang": "zh",
+    "text": "昨晚做了个奇怪的梦，梦到自己在考试，题目全是看不懂的字。"
+  },
+  {
+    "id": "T0386",
+    "lang": "en",
+    "text": "Mean and std from the train split only, no leaking validation data. #observation-normalisation"
+  },
+  {
+    "id": "T0065",
+    "lang": "en",
+    "text": "Still no idea what to get for Priya baby gift purposes. A cloth book, maybe, and a red envelope. Don't leave it until February."
+  },
+  {
+    "id": "T0438",
+    "lang": "en",
+    "text": "Another model with great FVD and useless rollouts. FVD is not enough, I'll say it in the paper."
+  },
+  {
+    "id": "T0182",
+    "lang": "en",
+    "text": "Degassing without a chamber got rid of about 70% of the bubbles. Tomorrow I'll tap the mould more often."
+  },
+  {
+    "id": "T0829",
+    "lang": "zh",
+    "text": "冬瓜排骨汤，排骨煮五十分钟，最后二十分钟放冬瓜，加两颗红枣，冬天喝很舒服 #cooking/recipe"
+  },
+  {
+    "id": "T0908",
+    "lang": "zh",
+    "text": "牛杂在伦敦根本找不到，只能拿牛腱和牛舌顶着，煮软晾凉后切薄片，想做个夫妻肺片的样子。"
+  },
+  {
+    "id": "T1483",
+    "lang": "mixed",
+    "text": "周六早上七点前去 Victoria Park loop 最好，周末人太多，4.3 km 刚好跑 steady pace，边跑边听 podcast。"
+  },
+  {
+    "id": "T0666",
+    "lang": "zh",
+    "text": "[[评测指标]]里再加一条：长时预测误差比逐帧的峰值信噪比有意义得多。"
+  },
+  {
+    "id": "T0246",
+    "lang": "en",
+    "text": "Dentist at 9, then lunch with Priya. Nothing to say about either."
+  },
+  {
+    "id": "T1475",
+    "lang": "mixed",
+    "text": "#半马-idioms 一鼓作气 for the last 3 km，半途而废 is the anti-example，功败垂成 don't even think about it，repeat it while running。"
+  },
+  {
+    "id": "T0353",
+    "lang": "en",
+    "text": "Measured again at 3,100 km and it is past the line. Replacing this weekend. #chain-wear"
+  },
+  {
+    "id": "T1193",
+    "lang": "mixed",
+    "text": "练琴记录 五月 的结论：Dm-F-C 在 100 bpm 勉强过关，but the high E still buzzes on the barre F，可能要调整 wrist angle."
+  },
+  {
+    "id": "T0392",
+    "lang": "en",
+    "text": "Went back to the Marylebone shop and tasted before buying, as always. #Postcard-Teas"
+  },
+  {
+    "id": "T0462",
+    "lang": "en",
+    "text": "Jess recommended a soba place near Nanzenji for the Kyoto food list. Go at 11:30 before the queue."
+  },
+  {
+    "id": "T0563",
+    "lang": "zh",
+    "text": "- 周六去唐人街一次买齐：\n  - [[花椒]]\n  - [[Pixian doubanjiang|郫县豆瓣酱]]\n  - [[Where to buy in London|伦敦哪里买]]\n  - [[Pantry|储藏柜]]\n  还有蜡烛和一包面条，别又忘了拿购物袋。"
+  },
+  {
+    "id": "T1148",
+    "lang": "mixed",
+    "text": "Add one thing to [[棋力进步计划]]: each week pick two tsumego to repeat, not just new ones, and understand why the pattern lives. 不是为了记答案，是为了理解。"
+  },
+  {
+    "id": "T0910",
+    "lang": "zh",
+    "text": "饿了，用隔夜饭炒了个十分钟的蛋，蛋先炒了盛起来，最后再回锅，不会老。随便叫它蛋炒饭吧。"
+  },
+  {
+    "id": "T0188",
+    "lang": "en",
+    "text": "Regulator capped at 150 kPa, tubing clips checked, goggles on. #todo #project/gripper"
+  },
+  {
+    "id": "T0678",
+    "lang": "zh",
+    "text": "五月一共跑了九十六公里，每周三次，膝盖终于稳了，最后一周有点累，六月要早起跑，避开下午的热。 #running"
+  },
+  {
+    "id": "T0851",
+    "lang": "zh",
+    "text": "周日大扫除：厨房灶台刷完，床单换了，浴室留给同住的人，拖地等跑完步再说。 #home/cleaning"
+  },
+  {
+    "id": "T0450",
+    "lang": "en",
+    "text": "Added a valve command to the serial protocol, V0 1 for open, still newline terminated at 115200 baud."
+  },
+  {
+    "id": "T0857",
+    "lang": "zh",
+    "text": "老师让我把和弦转换慢到每分钟六十拍，每个和弦都按扎实再换，难受但有用，比我自己乱赶强多了。 #music/practice"
+  },
+  {
+    "id": "T1332",
+    "lang": "mixed",
+    "text": "What I Talk About When I Talk About Running 重读了开头几页，还是觉得 thin，but 在 long run 的时候听着，有个人安静陪着的感觉，ok。"
+  },
+  {
+    "id": "T1104",
+    "lang": "mixed",
+    "text": "干煸四季豆 这次少放油，炒久一点让 beans 起皱纹，最后加榨菜和肉末。Sam 说 better than the restaurant on Kingsland Road，我才不信，but 好吃。"
+  },
+  {
+    "id": "T1301",
+    "lang": "mixed",
+    "text": "Revisiting [[Braiding Sweetgrass|the Kimmerer book]]——还是卡在第 14 章，这周末补上。serviceberry 那章 again，慢慢读，不赶。"
+  },
+  {
+    "id": "T1423",
+    "lang": "mixed",
+    "text": "#蒙顶甘露 Mum sent it，tight thin leaves，tender green，sweetness obvious once brewed，tonight in a glass slowly，不急。"
+  },
+  {
+    "id": "T0753",
+    "lang": "zh",
+    "text": "读完了[[Piranesi|那本关于大房子的小说]]，潮水和一排排雕像一直在脑子里转。结尾想再读一遍，只看他数数的那几页。"
+  },
+  {
+    "id": "T1310",
+    "lang": "mixed",
+    "text": "[[晒被子 duvet]] today again，balcony 太阳 proper，Sam came out with tea and stood there with me。突然想起 Mum 每个周末都这样，a bit homesick。"
+  },
+  {
+    "id": "T0407",
+    "lang": "en",
+    "text": "Huang Ray's book on the Ming year of nothing, Shen Shixing section especially. #reading/chinese"
+  },
+  {
+    "id": "T1427",
+    "lang": "mixed",
+    "text": "#marta-ordering-list 6 mm tubing 还没下单，e-stop 备件也是，周五前一定要给她，不然下周又拖。"
+  },
+  {
+    "id": "T1157",
+    "lang": "mixed",
+    "text": "翻了翻 [[Isle of Skye]] 的照片，Quiraing 那天雾太大，X100V 全放在 Domke 包里，没拍几张，Sam 说下次一定要去 Neist Point。"
+  },
+  {
+    "id": "T1129",
+    "lang": "mixed",
+    "text": "EV 12 的光，f/4 1/125 和 f/5.6 1/60 都一样。[[Exposure maths]] 里的公式我又抄了一遍，对皮肤测光不要对雪。"
+  },
+  {
+    "id": "T1384",
+    "lang": "mixed",
+    "text": "Sam asked me to play 之后我一直不好意思，今晚练了半小时 chord changes，还是不敢录，先弹给自己听。"
+  },
+  {
+    "id": "T0982",
+    "lang": "zh",
+    "text": "路过一家琴行，橱窗里挂着一把红色的电吉他，看了很久。没进去，怕自己真买下来，家里已经没地方放了。 #music/guitars"
+  },
+  {
+    "id": "T0761",
+    "lang": "zh",
+    "text": "周日的杂事：洗床单，划掉[[打扫清单]]里的灶台，给[[花椒盆栽]]换个背风的角落，把[[蛋炒饭]]要用的米饭提前煮硬，再把[[糖醋排骨]]的醋糖比例改一改，晚上还想看会儿电影"
+  },
+  {
+    "id": "T0329",
+    "lang": "en",
+    "text": "Wrote up day two of the Wuyi trip in [[武夷山茶山|the tea mountain notes]], the host brewed a pot before I'd even put my bag down."
+  },
+  {
+    "id": "T1487",
+    "lang": "mixed",
+    "text": "Lookalike characters 里的 己/已/巳 I got one wrong in an email today again，colleagues didn't notice，但我自己很烦，worst when my eyes are tired。"
+  },
+  {
+    "id": "T0414",
+    "lang": "en",
+    "text": "Finger four peeled after roughly 230 cycles. Edges lift first, then the whole strain layer goes, classic delamination."
+  },
+  {
+    "id": "T0708",
+    "lang": "zh",
+    "text": "今天地铁停运，走回家花了一个多小时，腿没事，就是很饿。"
+  },
+  {
+    "id": "T0199",
+    "lang": "en",
+    "text": "Octopus arms with tactile feedback built in, a good model for gripper sensing. #paper #research/robot-learning/soft-robots"
+  },
+  {
+    "id": "T0218",
+    "lang": "en",
+    "text": "Found my old climbing shoes in the cupboard. They are tiny. How did my feet ever fit?"
+  },
+  {
+    "id": "T1275",
+    "lang": "mixed",
+    "text": "#fire-drill 周二上午，laser cutter 先断电，Tom 和 Wei 都得通知到，别忘 assembly point。"
+  },
+  {
+    "id": "T0646",
+    "lang": "zh",
+    "text": "变量替换的时候别忘了乘雅可比行列式，形状也别搞反，输出是行，输入是列，每次都要从头想一遍，真烦。 #maths/linear-algebra"
+  },
+  {
+    "id": "T1126",
+    "lang": "mixed",
+    "text": "洗衣机异响 is back, a metallic clanking during the spin cycle. I checked it's level, no coins in the drum，是不是弹簧松了？Ask Sam if he noticed anything."
+  },
+  {
+    "id": "T1457",
+    "lang": "mixed",
+    "text": "[[Garmin or phone]] 的结论在 Hackney Half 上验证了：Garmin 在桥下也稳，同跑的人用手机一路飘，我就不换了。"
+  },
+  {
+    "id": "T1472",
+    "lang": "mixed",
+    "text": "#columbus Kogonada 的 framing 真的静，想去 King's Cross 附近拍那种 brutalist 的楼，周末试试。"
+  },
+  {
+    "id": "T0738",
+    "lang": "zh",
+    "text": "读到差序格局那一章，我拿老家过年串门的顺序去对照，居然完全对得上，周日电话里想问问爸爸他们是怎么排先后的。 #reading/non-fiction"
+  },
+  {
+    "id": "T1398",
+    "lang": "mixed",
+    "text": "Ran 5 km on the 14th 早上，easy run，so cold，hands went numb。回来 had a hot shower，早饭吃了两个 eggs。"
+  },
+  {
+    "id": "T1421",
+    "lang": "mixed",
+    "text": "#tea-and-running no strong tea before a long run，今天又喝了岩茶，stomach 不舒服，next time switch to white tea after。"
+  },
+  {
+    "id": "T1012",
+    "lang": "mixed",
+    "text": "#language/chinese/poems 满月那天在 Hackney 的阳台上念了 静夜思 给 Sam 听，he repeated 床前明月光 twice with perfect tones，我差点哭。"
+  },
+  {
+    "id": "T0794",
+    "lang": "zh",
+    "text": "重看开场那段做菜，[[饮食男女 Eat Drink Man Woman]]里老爸处理鱼的动作，真是一场编排好的舞蹈。看完饿得要命，打算周末试试那道红烧的菜。"
+  },
+  {
+    "id": "T1307",
+    "lang": "mixed",
+    "text": "[[reproducibility seeds#DataLoader seeds]] 提醒我：workers 的 seed 要在 DataLoader 创建之前就 set，今天 debug 了一个小时才想起来，笨。"
+  },
+  {
+    "id": "T0750",
+    "lang": "zh",
+    "text": "同事送了一盒茶叶，包装很漂亮，我还没拆，先放着，等周末再说。 #tea"
+  },
+  {
+    "id": "T1345",
+    "lang": "mixed",
+    "text": "[[Epping Forest loop]], [[Tyre pressure]], [[Bike lock]], [[Torque specs]], [[Brake pads]]——明天要把这几条检查一遍，感觉 bike 该做个 full service 了。"
+  },
+  {
+    "id": "T1406",
+    "lang": "mixed",
+    "text": "[[Missed sessions rule]] 又用上了：周三没跑成就算了，不补课。但 long run 不能连续两周跳过，[[Half marathon plan]] 的 momentum 会断。"
+  },
+  {
+    "id": "T0998",
+    "lang": "zh",
+    "text": "随手记：妹妹下个月生日，想买点小东西寄过去，预算别太高。她说想要一条围巾，具体什么颜色还没问。"
+  },
+  {
+    "id": "T1178",
+    "lang": "mixed",
+    "text": "晚上煮 pasta，不小心放多了盐，用土豆救了一下。想想 [[Rice cooker ratio]]，我的 measuring 习惯真的很差，改天认真量一量。"
+  },
+  {
+    "id": "T1087",
+    "lang": "mixed",
+    "text": "读完 [[The Remains of the Day]]，Stevens 太像我了，那种克制，不愿意说出来的事。不是安慰，but 5 星，因为真。"
+  },
+  {
+    "id": "T0213",
+    "lang": "en",
+    "text": "Gave in and ordered the 28mm converter. [[Gear list]] updated, nothing else until spring."
+  },
+  {
+    "id": "T0289",
+    "lang": "en",
+    "text": "Reread the [[KataGo]] paper for the ownership head. Forgot how cheap their self-play setup was compared with the original."
+  },
+  {
+    "id": "T0179",
+    "lang": "en",
+    "text": "Gels every 40 minutes worked fine on the long run, just need to carry water. Details under [[Fuelling#During]]."
+  },
+  {
+    "id": "T0598",
+    "lang": "zh",
+    "text": "显示器垫高之后脖子好多了，[[Desk setup|书桌布置]]里还剩台灯的位置没调。"
+  },
+  {
+    "id": "T0466",
+    "lang": "en",
+    "text": "Daniel and Jess want to go over Box Hill on the Brighton ride, about 100 km. I might train on hills first."
+  },
+  {
+    "id": "T1444",
+    "lang": "mixed",
+    "text": "Lab meeting rota 重排了，Tom 移到第三周，paper reading 放最后两周。Okafor 要统一结构，别忘提醒 Priya 的 slides。"
+  },
+  {
+    "id": "T0325",
+    "lang": "en",
+    "text": "Parents' wifi crawls at home in Chengdu, so [[清华源 mirror|the Tsinghua mirror]] is the fix for pip. Test before the trip."
+  },
+  {
+    "id": "T0999",
+    "lang": "zh",
+    "text": "今天又想了想要不要换手机，旧的电池越来越不耐用，一天要充两次。但新手机太贵，再用半年吧。 #cooking/sichuan #films"
+  },
+  {
+    "id": "T0112",
+    "lang": "en",
+    "text": "Ordered the endgame reference at last. Tick it off in [[Books to buy]] and put the tsumego collection on next payday."
+  },
+  {
+    "id": "T0820",
+    "lang": "zh",
+    "text": "长跑完洗澡，四点钟给爸妈打电话。跟[[Sunday long run 然后打电话]]那天一样，妈妈问我是不是吃够了，爸爸问夹爪的进展。外婆怎么样了又忘了问。"
+  },
+  {
+    "id": "T0906",
+    "lang": "zh",
+    "text": "今天的口水鸡，鸡腿煮十八分钟，捞出来直接扔进冰水，皮特别脆。就是红油汁里醋放多了，酸得盖过了花椒。"
+  },
+  {
+    "id": "T1092",
+    "lang": "mixed",
+    "text": "鱼香茄子 finally doesn't soak up oil: salt for 15 minutes, dry it, microwave for 3 minutes, then into the wok, and I used half the oil I did last time."
+  },
+  {
+    "id": "T0638",
+    "lang": "zh",
+    "text": "取回了十一号和十二号两卷，大部分曝光不足，倒是街角那张逆光很好看。[[胶卷日记]]记一笔。"
+  },
+  {
+    "id": "T0415",
+    "lang": "en",
+    "text": "Jet lag after the Chengdu flight was worse than ever, awake until 4 am even with the morning walk."
+  },
+  {
+    "id": "T1202",
+    "lang": "mixed",
+    "text": "打算下个月去看 Hackney Marshes 的 birds，带 X100V 吗？还是 Sam 的双筒？先订闹钟，早上 6 点，别又起不来。"
+  },
+  {
+    "id": "T0722",
+    "lang": "zh",
+    "text": "外婆家那条街今年好像要拆迁，听妈妈说的。回头再问清楚。"
+  },
+  {
+    "id": "T0265",
+    "lang": "en",
+    "text": "Third jar of pickles, salt weighed this time at 3 percent. Compare with the earlier batch in [[四川泡菜|Sichuan pickles]], that one went sour too fast."
+  },
+  {
+    "id": "T0952",
+    "lang": "zh",
+    "text": "平山的电影，让我重新想自己的早晨，先泡茶再出门，赶时间也不省。那种不追求任何东西、只是注意的日子，并不是浪费。"
+  },
+  {
+    "id": "T0557",
+    "lang": "zh",
+    "text": "[[四川泡菜]]第七天尝了一根辣椒，酸咸麻都在，不冲。放冰箱降温应该是对的。"
+  },
+  {
+    "id": "T0520",
+    "lang": "zh",
+    "text": "诺亚那一章，我在公交车上忍到下车才哭。想以后寄给妈妈，不过她可能不愿意再读沉重的书。 #reading/fiction"
+  },
+  {
+    "id": "T0426",
+    "lang": "en",
+    "text": "Walked past Postcard Teas on Marylebone High Street and bought 50 g of dan cong. The staff let me smell the dry leaf first."
+  },
+  {
+    "id": "T0701",
+    "lang": "zh",
+    "text": "[[青城山]]想带山姆去，走后山，不坐缆车。春天或秋天比较好，夏天太热。"
+  },
+  {
+    "id": "T0867",
+    "lang": "zh",
+    "text": "前五公里又冲太快，半马目标配速五分二十七，早于五分十五就会在后半程崩。 #running/training"
+  },
+  {
+    "id": "T0589",
+    "lang": "zh",
+    "text": "累的时候就做三道，不做零道，这条规矩救了我好几次。 #go/tsumego"
+  },
+  {
+    "id": "T0975",
+    "lang": "zh",
+    "text": "早上起晚了，地铁上看了会儿新闻，说是明天要降温。午饭吃了三明治，下午开了两个会，没什么特别的。 #go"
+  },
+  {
+    "id": "T0787",
+    "lang": "zh",
+    "text": "[[蛋炒饭]]要隔夜饭，今天饭煮软了，炒出来全粘成一团。下次煮饭少放点水。"
+  },
+  {
+    "id": "T0634",
+    "lang": "zh",
+    "text": "给小雨打了电话，这次一句建议都没给，只是听。她说工作的事慢慢来，不急。"
+  },
+  {
+    "id": "T0648",
+    "lang": "zh",
+    "text": "硅胶硬度的选择，这周要定下来。内层越软越好，外层要耐撕。"
+  },
+  {
+    "id": "T0841",
+    "lang": "zh",
+    "text": "小朋友今天说「我要吃水饺」，说成了「睡觉」，二声和四声还是弄反。 #language/chinese"
+  },
+  {
+    "id": "T0411",
+    "lang": "en",
+    "text": "Pump tops out at 50 kPa and the finger won't curl fully, so check for the leak. #project/gripper"
+  },
+  {
+    "id": "T1495",
+    "lang": "mixed",
+    "text": "[[Jess farewell dinner]], [[Birthdays]], [[Hotpot 火锅 guests]], [[Christmas cards]]——想办个 small party，名单还没定，先别 commit，也许 Daniel 他们会来。"
+  },
+  {
+    "id": "T0487",
+    "lang": "en",
+    "text": "Danielle at the cafe gave me an extra shot without asking, small joy of the day."
+  },
+  {
+    "id": "T0010",
+    "lang": "en",
+    "text": "Analysis mode works with 4 threads and a 20-block net on the laptop. Next, plug it into the SGF parser. #code/tools"
+  },
+  {
+    "id": "T1207",
+    "lang": "mixed",
+    "text": "#tea/puer 那块 357g 的饼放进 bamboo leaf 里了，湿度计今天 68%，不错，冬天暖气一开就要继续盯，不能放冰箱。"
+  },
+  {
+    "id": "T0937",
+    "lang": "zh",
+    "text": "灶台、床单已经完成，还剩浴室和拖地。浴室归同住的人，我负责拖地，到周日晚上之前划完这张打扫清单。"
+  },
+  {
+    "id": "T0670",
+    "lang": "zh",
+    "text": "五月跑了九十六公里，膝盖终于稳了。[[跑步日志 五月]]里加一行：最后一周有点累，别再加太快。"
+  },
+  {
+    "id": "T1189",
+    "lang": "mixed",
+    "text": "Rewatched AlphaGo vs Lee Sedol game 2 昨晚，那个 shoulder hit 真是 alien，没有人类 prior 会走。 #go/games"
+  },
+  {
+    "id": "T0984",
+    "lang": "zh",
+    "text": "帮朋友看了看她的论文摘要，提了几条意见，她说下周会改完再发给我。想着周末有空就细读一下。"
+  },
+  {
+    "id": "T0946",
+    "lang": "zh",
+    "text": "表弟高考，应该压力很大。带上那台旧相机，教他装胶卷，分散一下他的注意力。春节去重庆看舅舅一家，别忘了。"
+  },
+  {
+    "id": "T0769",
+    "lang": "zh",
+    "text": "想把[[围棋书单]]里的《围棋手筋大全》先买了，死活题得从最基础的啃起。吴清源的棋谈放到后面，现在读还太早。"
+  },
+  {
+    "id": "T0568",
+    "lang": "zh",
+    "text": "爸爸最爱的电影之一，四川话配音笑死人，今天又笑得停不下来，下次回成都一定要和他一起放一遍，顺便记下台词。 #films/chinese"
+  },
+  {
+    "id": "T1201",
+    "lang": "mixed",
+    "text": "又把 J 的形状弄反了，m×n，每一行是一个 output 的 gradient。[[Jacobians]] 里的表格我要再抄一遍，backprop 是左乘 λ^T。"
+  },
+  {
+    "id": "T0431",
+    "lang": "en",
+    "text": "Needed the closed form KL divergence between two Gaussians for the loss and had to rederive it from scratch."
+  },
+  {
+    "id": "T0003",
+    "lang": "en",
+    "text": "Combined cameras beat overhead only by 6 points, wrist alone close behind. [camera note](Research/World models/Wrist vs overhead camera.md)."
+  },
+  {
+    "id": "T1270",
+    "lang": "mixed",
+    "text": "Read it twice on the tube. 低秩 update 真的省显存，rank 8 就够了 #lora #paper，OpenVLA 单卡 finetune 可以试试。"
+  },
+  {
+    "id": "T1210",
+    "lang": "mixed",
+    "text": "#maths/probability joint Gaussian 的协方差矩阵必须是半正定，不然条件分布没有意义，今天数值上遇到负特征值。"
+  },
+  {
+    "id": "T0115",
+    "lang": "en",
+    "text": "Fuelling the car on the way home, queue to the pump was ten cars long."
+  },
+  {
+    "id": "T1084",
+    "lang": "mixed",
+    "text": "#paper 噪声预测目标和 score matching 是等价的，Ho 的 L_simple 比完整 ELBO 简单，效果反而更好，很神奇。"
+  },
+  {
+    "id": "T0219",
+    "lang": "en",
+    "text": "Step size 1/L on a quadratic contracts by a fixed factor per eigendirection. Write up for the tutorial. #maths/optimisation"
+  },
+  {
+    "id": "T0200",
+    "lang": "en",
+    "text": "Ran seeds 6 to 10 overnight, returns all over the place again. Stop quoting single runs. #seed-variance"
+  },
+  {
+    "id": "T0278",
+    "lang": "en",
+    "text": "ESP32 and the tiny screen arrived. For the [[Tea timer]] I want 5 seconds added per infusion and a big start button."
+  },
+  {
+    "id": "T0455",
+    "lang": "en",
+    "text": "The normalisation bug is back in the new dataloader, stats computed on the full set instead of train split."
+  },
+  {
+    "id": "T0497",
+    "lang": "en",
+    "text": "Half of The Alignment Problem read on the Tube. The reward modelling chapter is the useful one for us, inverse RL especially."
+  },
+  {
+    "id": "T0260",
+    "lang": "en",
+    "text": "The short story is colder than the film, noted under [[流浪地球|Wandering Earth]]. Liu keeps asking what survival costs. Read next to the Three Body reread."
+  },
+  {
+    "id": "T0967",
+    "lang": "zh",
+    "text": "世界模型的综述读完了，写 related work 的时候可以直接引用潜空间那一节。关于具身智能的结论我不太同意。"
+  },
+  {
+    "id": "T0102",
+    "lang": "en",
+    "text": "Sam did the tone drill with no pinyin and got 7 out of 10. He still says the numbers four and ten the same. Add to [[Sam Mandarin progress]]."
+  },
+  {
+    "id": "T1109",
+    "lang": "mixed",
+    "text": "Packing system 这次试了 40L Osprey 加 packing cubes，一周的衣服都装下了，Ryanair 没查，鞋子只带一双。"
+  },
+  {
+    "id": "T0902",
+    "lang": "zh",
+    "text": "周日电话里问妈妈酸辣粉的汤怎么调才不散味，她说黑醋一定最后放，粉条要选细的，我这才知道自己一直放早了。"
+  },
+  {
+    "id": "T0934",
+    "lang": "zh",
+    "text": "看到失去味觉那一段，一个做了一辈子饭的人，被自己的手艺抛下了。父亲和女儿们，各自的无奈，重看一次饮食男女还是难受。"
+  },
+  {
+    "id": "T1477",
+    "lang": "mixed",
+    "text": "#ink-and-paper-order 钢笔 fine nib 和田字格本子，别买太贵的纸，先从 Cult Pens 下单。"
+  },
+  {
+    "id": "T0994",
+    "lang": "zh",
+    "text": "今天和同事讨论了午饭吃什么，没有结果。最后一个人去吃了三明治，另一个人带了便当，还有一个人什么都没吃，说在减肥。 [[口水鸡]] [[夫妻肺片]]"
+  },
+  {
+    "id": "T0626",
+    "lang": "zh",
+    "text": "想给外婆手抄一本诗集，用毛笔，抄她小时候教我的那几首。得选一个好点的纸。"
+  },
+  {
+    "id": "T0632",
+    "lang": "zh",
+    "text": "- 机票改到初八回来，要见的人排一下：\n  - 外婆 [[外婆]]，最优先，说话要慢\n  - 舅舅一家 [[舅舅一家]]\n  - 老同学 [[成都老同学]]\n  - 礼物清单 [[给爸妈带的东西]]\n  火锅放最后一天，剩下的看时间。"
+  },
+  {
+    "id": "T0131",
+    "lang": "en",
+    "text": "Posterior or prior sampling in imagination? Prior, and I caught myself using the posterior in run 9 again."
+  },
+  {
+    "id": "T0062",
+    "lang": "en",
+    "text": "Boiled eggs and rice after the 20k, no willpower for more. #cooking"
+  },
+  {
+    "id": "T0941",
+    "lang": "zh",
+    "text": "回头复习一下凸函数，主要是一阶和二阶条件。要判断一个目标是不是凸的，最方便是看 Hessian 是否半正定。"
+  },
+  {
+    "id": "T1132",
+    "lang": "mixed",
+    "text": "棋力进步计划 这周更新：周三 club 三盘，赢一盘，online 还是 14k。年底十级可能 optimistic，但还是别改目标。"
+  },
+  {
+    "id": "T0271",
+    "lang": "en",
+    "text": "Saw the BFI restored print of [[霸王别姬|Farewell My Concubine]], three hours, and Cheng Dieyi's face still gets me. Cold walk home through Hackney."
+  },
+  {
+    "id": "T0588",
+    "lang": "zh",
+    "text": "每天早上五道题，[[Tsumego routine|每日死活题]]坚持了第九周。今天错了两道，都是没看到对方的手筋。"
+  },
+  {
+    "id": "T0881",
+    "lang": "zh",
+    "text": "浇硅胶的气味太大，周五打算在通风柜边上做，戴好手套，再开窗。 #hardware/silicone"
+  },
+  {
+    "id": "T1203",
+    "lang": "mixed",
+    "text": "Brita 过滤后的水泡铁观音还是有点 grainy，下周试 Waitrose 的 low-TDS 瓶装水，数字要和 [[Water for tea]] 里那张 table 对一下。"
+  },
+  {
+    "id": "T1492",
+    "lang": "mixed",
+    "text": "Why 的 is hard to teach 这个问题 Sam 又问了：为什么 机器人夹爪 不用 的，但 我的 要用？我也答不上来，只能说语感。"
+  },
+  {
+    "id": "T0955",
+    "lang": "zh",
+    "text": "陈了这些年，一点腥味都没有，喝起来像红枣，冬天喝最舒服。拿出来那两饼熟普，下次想配点核桃。"
+  },
+  {
+    "id": "T0731",
+    "lang": "zh",
+    "text": "想把客厅的灯换成暖色的，现在这种白光看久了眼睛疼。"
+  },
+  {
+    "id": "T1449",
+    "lang": "mixed",
+    "text": "Fire alarm went off at midnight，the neighbour burnt the toast，吓死，then I couldn't sleep，scrolled my phone for half an hour at 3am。"
+  },
+  {
+    "id": "T0662",
+    "lang": "zh",
+    "text": "世界模型和策略到底是替代还是辅助，我现在倾向于辅助：先模拟几步，再让策略决定。"
+  },
+  {
+    "id": "T0584",
+    "lang": "zh",
+    "text": "把豆瓣酱和花椒挪到了第二层，找起来方便多了，锅具还堆在柜子里，下周去买挂架，周末和山姆一起量一下墙。 #home"
+  },
+  {
+    "id": "T0853",
+    "lang": "zh",
+    "text": "围棋和机器人规划都要看几步以后，但棋盘是离散的、完全可见的，机器人面对的是连续空间和噪声，所以类比不太站得住。 #idea"
+  },
+  {
+    "id": "T1091",
+    "lang": "mixed",
+    "text": "想到一个 blog idea：为什么 code review 里 nitpick 总是最后才提？不知道写成什么，先记着，也许会和 [[Newsletter for lab]] 合并。"
+  },
+  {
+    "id": "T1096",
+    "lang": "mixed",
+    "text": "做 功夫茶 timer 的话，ESP32 加一块小屏，每泡加 5 秒。[[Tea timer]] 的预设可以直接读 [[Brewing parameters]]，Sam 估计也会用。"
+  },
+  {
+    "id": "T1288",
+    "lang": "mixed",
+    "text": "Dotonbori 最后一晚 Sam 第一口 takoyaki 就烫到舌头，霓虹灯下那半卷 Portra 不知道拍成什么样，得赶紧冲。"
+  },
+  {
+    "id": "T0575",
+    "lang": "zh",
+    "text": "散场后一个人走了很久，回家给爸爸发了一条消息，他很快就回了。 #films/chinese"
+  },
+  {
+    "id": "T1127",
+    "lang": "mixed",
+    "text": "Measure words cheat sheet 要加一条：一张 photograph、一条 road、一把 chair，Sam 今天说 三个 chair，我没纠正。"
+  },
+  {
+    "id": "T1366",
+    "lang": "mixed",
+    "text": "#bayes-rule-cheat-sheet odds form 比较两个 hypothesis 最清楚，evidence integral 别忘了写在最后。"
+  },
+  {
+    "id": "T1360",
+    "lang": "mixed",
+    "text": "BERT 读完了。[[BERT]] 的 pretrain-finetune 是现在的模板，但 architecture 本身对 manipulation 没什么用，细节回头看 [[Attention Is All You Need]]。"
+  },
+  {
+    "id": "T0185",
+    "lang": "en",
+    "text": "Box one at 100 bpm, pinky still lags on the 8th fret. #music/practice"
+  },
+  {
+    "id": "T0517",
+    "lang": "zh",
+    "text": "第二箱书到了，多了一本汪曾祺，邮费又比书贵。记在[[爸妈寄来的书]]里，下次回去自己背几本。"
+  },
+  {
+    "id": "T0523",
+    "lang": "zh",
+    "text": "今天又记了几个成语，志同道合和患难见真情我都会写，众志成城的城和厚积薄发的积还是总出错，周末再抄十遍。 #language/chinese/idioms"
+  },
+  {
+    "id": "T0652",
+    "lang": "zh",
+    "text": "气泡一直往外冒，脱气时间要加到五分钟，倒的时候动作要慢，让气泡自己浮出来，别用针扎，越扎气泡越多。 #project/gripper #hardware/silicone"
+  },
+  {
+    "id": "T1151",
+    "lang": "mixed",
+    "text": "Changed the chain myself last night, took 40 minutes and the squeaking is gone，shifting 安静多了。[[链条换了]] says I need a work stand, so let's actually buy one, my legs go numb crouching."
+  },
+  {
+    "id": "T0042",
+    "lang": "en",
+    "text": "Eval protocol draft needs three lighting conditions, five seeds, and one real object not in training."
+  },
+  {
+    "id": "T0393",
+    "lang": "en",
+    "text": "Morning walk and no coffee after noon, slept through the second night. #jet-lag"
+  },
+  {
+    "id": "T0886",
+    "lang": "zh",
+    "text": "降维以后接触瞬间糊成一团，是模型对接触不敏感吗？下一步换一种投影方法，再加一个接触预测的头，看潜变量能不能区分这些时刻。 #research/world_models/latent"
+  },
+  {
+    "id": "T1370",
+    "lang": "mixed",
+    "text": "#information-gain-vs-kl 想把 active sensing 那部分整理一下，soft gripper 的 probe 选择是重点。"
+  },
+  {
+    "id": "T0166",
+    "lang": "en",
+    "text": "Thought about [[Station Eleven]] on the bus again. 'Survival is insufficient' still lands, and maybe the neat plot is the price for prose that good. Going back to a clean 4/5."
+  },
+  {
+    "id": "T0421",
+    "lang": "en",
+    "text": "Knees are happier since the bike fit. Saddle up 6 mm and back, shorter stem, and I stopped hunching."
+  },
+  {
+    "id": "T1447",
+    "lang": "mixed",
+    "text": "The café's flat white went up again，£4.2，太夸张。Decided to make it at home from now on，Sam's beans 还有一大包 anyway。"
+  },
+  {
+    "id": "T0933",
+    "lang": "zh",
+    "text": "做了孜然羊肉，羊肉半冻着切，孜然先焙香再压碎。小朋友嫌干辣椒放多了，下次只放两个。"
+  },
+  {
+    "id": "T1409",
+    "lang": "mixed",
+    "text": "[[蒙顶甘露|妈妈寄的那袋绿茶]] brewed today，80 degrees water，glass cup，sweetness very obvious，想起 Grandpa's cup always had this，tell Mum on Sunday。"
+  },
+  {
+    "id": "T0668",
+    "lang": "zh",
+    "text": "今天十四公里，腿有点沉。[[周日长跑]]里记一下：下周试十三，不要急。"
+  },
+  {
+    "id": "T1319",
+    "lang": "mixed",
+    "text": "#pytest-fixtures parametrised fixture 一次跑 csv/json/parquet 三种格式，一个函数顶三个 test，爽。"
+  },
+  {
+    "id": "T0917",
+    "lang": "zh",
+    "text": "练字和下棋是一回事吧，都要求慢下来，落笔和落子一匆忙就后悔。我越来越觉得围棋与书法讲的是同一个耐心。"
+  },
+  {
+    "id": "T0899",
+    "lang": "zh",
+    "text": "十一月整个月都灰，只有日落前那十五分钟，砖墙发橙色。下次要刻意等这个窗口。 #photography"
+  },
+  {
+    "id": "T0359",
+    "lang": "en",
+    "text": "Finished the last episode, the unsubtitled Japanese was a good call and Mariko carried it. #Shogun"
+  },
+  {
+    "id": "T0152",
+    "lang": "en",
+    "text": "Barre buzzing less, thumb behind the neck seems to be the thing #f-chord"
+  },
+  {
+    "id": "T0859",
+    "lang": "zh",
+    "text": "调音器电池没电了，用五品泛音校，第二根弦最难对。 #music/guitar"
+  },
+  {
+    "id": "T0266",
+    "lang": "en",
+    "text": "Too tired for anything real, so [[番茄炒蛋|tomato and egg]] again. Tomato first, eggs last, wok very hot."
+  },
+  {
+    "id": "T1002",
+    "lang": "mixed",
+    "text": "Eigendecomposition reminders：对称矩阵 A=QΛQ^T，特征值都是实数。PCA 就是协方差矩阵的特征分解，我今天又忘了一遍。"
+  },
+  {
+    "id": "T0321",
+    "lang": "en",
+    "text": "My failing runs this week are basically [[守株待兔|waiting by the stump]] for luck. At least I'm debugging, not just waiting."
+  },
+  {
+    "id": "T0548",
+    "lang": "zh",
+    "text": "提交作业又被拒了，说是超过单用户的显卡上限，要限流提交。 #code/tools"
+  },
+  {
+    "id": "T0022",
+    "lang": "en",
+    "text": "Spoke to Jess about the weekend, she may come on Sunday. No decision."
+  },
+  {
+    "id": "T0088",
+    "lang": "en",
+    "text": "Re-reading Making sense of vision and touch for the related work: they fuse vision, force and proprioception in one latent."
+  },
+  {
+    "id": "T0764",
+    "lang": "zh",
+    "text": "晚饭后随手翻了翻[[山居秋暝]]，其实是在找上周抄错的一个字，结果字没找到，倒是看见电视里在放天气预报，明天又下雨。"
+  },
+  {
+    "id": "T0689",
+    "lang": "zh",
+    "text": "大红袍这个名字太混乱了，市场上的十有八九不是正岩的。店主说的母树就当听个故事。"
+  },
+  {
+    "id": "T0126",
+    "lang": "en",
+    "text": "KL trust region constraint explained with two bubbles, finally intuitive. #paper"
+  },
+  {
+    "id": "T0573",
+    "lang": "zh",
+    "text": "[[Brake pads|刹车片]]换了新的，装的时候发现旧片磨偏了一边，卡钳可能没对正，下周去车行看看。"
+  },
+  {
+    "id": "T0014",
+    "lang": "en",
+    "text": "Octopus on the menu again, I can't eat anything that looks at me. Had the bread."
+  },
+  {
+    "id": "T0283",
+    "lang": "en",
+    "text": "Tom still says Tendril. Should [[Soft gripper naming]] go to a vote at the group meeting, or does the steamed bun name win by default?"
+  },
+  {
+    "id": "T0049",
+    "lang": "en",
+    "text": "Moved the dinner to the 14th so [[Dinner party menu March]] has to flex. Starter still works the day before. Daniel doesn't eat pork so the main needs a plan B."
+  },
+  {
+    "id": "T0795",
+    "lang": "zh",
+    "text": "周日问爸妈有没有看过[[哪吒之魔童闹海]]，他们说成都影院放过但没去。下次回家一起看，让他们给我讲讲剧情里我没懂的地方。"
+  },
+  {
+    "id": "T1049",
+    "lang": "mixed",
+    "text": "水烧开以后等 90 秒才倒进 gaiwan，到杯里已经降了两三度。Water for tea 那篇是不是该加一条 temperature drift，别只写 TDS。"
+  },
+  {
+    "id": "T0493",
+    "lang": "en",
+    "text": "Tom joked that Move 37 would be a good band name. We are not starting a band."
+  },
+  {
+    "id": "T0367",
+    "lang": "en",
+    "text": "Planning in latent space with MPPI, value learned with TD. #TD-MPC"
+  },
+  {
+    "id": "T0201",
+    "lang": "en",
+    "text": "Mix ratio by weight, degas, pour slow, cure overnight. Temperature matters. #hardware/silicone"
+  },
+  {
+    "id": "T0529",
+    "lang": "zh",
+    "text": "整理成语的时候发现，我记得住意思，写不出字。今晚把东施效颦和南辕北辙各抄十遍。"
+  },
+  {
+    "id": "T0496",
+    "lang": "en",
+    "text": "Remind myself to ask the bank about the card, the letter looked official but I haven't opened it. #todo"
+  },
+  {
+    "id": "T0986",
+    "lang": "zh",
+    "text": "蛋炒饭要放什么葱，各家说法不一样，网上吵了一整天，我看了半小时，觉得谁说的都有道理，最后还是没做。"
+  },
+  {
+    "id": "T0725",
+    "lang": "zh",
+    "text": "不知道要不要买新手机，纠结了一个星期，还是等等再说。"
+  },
+  {
+    "id": "T1281",
+    "lang": "mixed",
+    "text": "今天 long run 前半段 pacing 太激进了，3k 之后配速直接掉，后面 hold 不住。明天复盘一下，别再 sabotage 自己。"
+  },
+  {
+    "id": "T0274",
+    "lang": "en",
+    "text": "Ten tsumego, all [[手筋|tesuji]] shapes, throw-ins and snapbacks. Snapback is still the wrong way round in my head."
+  },
+  {
+    "id": "T1145",
+    "lang": "mixed",
+    "text": "[[Enclosure joseki cheat sheet]] 里的 approach 部分今天用上了，对手 solid 一手我直接 consolidate，棋居然赢了，thickness 没有朝错方向。"
+  },
+  {
+    "id": "T0028",
+    "lang": "en",
+    "text": "Explained the score function to Tom with the noisy moons picture and he got it. Add the picture to [[Score matching in one page]]."
+  },
+  {
+    "id": "T1311",
+    "lang": "mixed",
+    "text": "给 Sam 做了十几张 flashcards，妈/马 那个 tone 的梗放最前面，他看了笑得不行。顺便瞄了一眼 [[Why 的 is hard to teach]]，以后再说。"
+  },
+  {
+    "id": "T0247",
+    "lang": "en",
+    "text": "Slides for Thursday are half done. The Jacobian part works, but singularities need a picture of the arm folded flat, add it to the week 4 lecture on kinematics."
+  },
+  {
+    "id": "T0347",
+    "lang": "en",
+    "text": "Tom queued three full runs again. We hold four of eight GPUs, so check squeue before submitting. #code/cluster-etiquette"
+  },
+  {
+    "id": "T0501",
+    "lang": "zh",
+    "text": "晚上翻了几页[[活着]]，福贵埋掉有庆那一段还是读不下去。先放着，周末心情好一点再读完。"
+  },
+  {
+    "id": "T0684",
+    "lang": "zh",
+    "text": "小时候跟爸爸去过的青城山，我想带山姆走后山，不坐缆车，春天或者秋天去，夏天太热，爸妈那次是什么季节要问问。 #travel/china"
+  },
+  {
+    "id": "T0721",
+    "lang": "zh",
+    "text": "又是周五，什么都不想做，一个人窝在沙发上刷了一下午视频。"
+  },
+  {
+    "id": "T0664",
+    "lang": "zh",
+    "text": "[[想不通 latent 为什么塌]]又多了一个可能：第二批数据的照明变了，模型靠光照就能预测下一帧。"
+  },
+  {
+    "id": "T1426",
+    "lang": "mixed",
+    "text": "#esim-and-alipay Alipay 要在出发前 24 小时验证好，Docomo eSIM 落地二十分钟就有数据，下次直接这么做。"
+  },
+  {
+    "id": "T0307",
+    "lang": "en",
+    "text": "Knee still niggles after 40 km. Check the cleat position against [the fit notes](Bike fit.md) before blaming the saddle height."
+  },
+  {
+    "id": "T0767",
+    "lang": "zh",
+    "text": "手抄了三则[[人间词话 王国维]]里讲的三种境界，写完才发现「蓦然回首」那一句我抄成了「忽然」。做研究也有这几个阶段，先看见问题，再坚持，最后忽然看清。"
+  },
+  {
+    "id": "T0766",
+    "lang": "zh",
+    "text": "[[我与地坛]]第三遍读到母亲那一段，还是读得很慢。这次注意到她话少，只是守着。想起我妈每周日电话里问的那些碎事。"
+  },
+  {
+    "id": "T0343",
+    "lang": "en",
+    "text": "NaN appeared at step 3140, turned out to be a log of zero in the encoder branch. #loss_is_NaN"
+  },
+  {
+    "id": "T1066",
+    "lang": "mixed",
+    "text": "Why do I keep forgetting 蝴蝶 and 凝? 为什么记不住 这个问题我写过好几次，抄写没用，I'm going to try making little stories for each character and put them in Anki."
+  },
+  {
+    "id": "T1123",
+    "lang": "mixed",
+    "text": "早晨的茶 是今天最好的十分钟：kettle 的声音，Sam 还在睡，我一个人坐在厨房想今天 gripper 的 test。tea went cold before I left, no regret."
+  },
+  {
+    "id": "T0866",
+    "lang": "zh",
+    "text": "沼泽那卷彩色胶卷洗出来了，三十六张九张能用，雾里的那张最好，已经贴在冰箱上。 #photography/film"
+  },
+  {
+    "id": "T1404",
+    "lang": "mixed",
+    "text": "[Compute budget](Compute%20budget.md) 重新算了一遍：18h 一个 run，4 张 A100，这个月大概还剩 14 个 run 的额度，ablation 要砍掉几个。"
+  },
+  {
+    "id": "T0053",
+    "lang": "en",
+    "text": "Ensembles of probabilistic networks keep coming up as baselines. Read the epistemic uncertainty part again. #paper"
+  },
+  {
+    "id": "T0071",
+    "lang": "en",
+    "text": "Residual correction is clipped at 0.1 and it still fixes the worst failure mode. Surprising. #residual-policy"
+  },
+  {
+    "id": "T0041",
+    "lang": "en",
+    "text": "Tom brought pastries, they were gone in ten minutes. Good start to the day."
+  },
+  {
+    "id": "T1405",
+    "lang": "mixed",
+    "text": "[[Podcasts for long runs]]：15k 以上不听音乐，节奏会被带快。Hardcore History 加围棋解说，[[audiobooks for long runs]] 里那几本不适合，太费脑。"
+  },
+  {
+    "id": "T0314",
+    "lang": "en",
+    "text": "Moved the bamboo tray a little further from the window. [[茶席|The tea corner]] gets too much afternoon sun at four."
+  },
+  {
+    "id": "T1324",
+    "lang": "mixed",
+    "text": "#sunday-reset 洗床单，擦厨房，浇 orchids，meal plan，然后打电话。Sam 泡茶，今天顺利。"
+  },
+  {
+    "id": "T0236",
+    "lang": "en",
+    "text": "Thirty-seven scripts left, ten a day. #work/teaching"
+  },
+  {
+    "id": "T0047",
+    "lang": "en",
+    "text": "Want chuanchuan on the old street and Mum's twice cooked pork. #travel/china"
+  },
+  {
+    "id": "T0641",
+    "lang": "zh",
+    "text": "春熙路那卷没有标日期，要问问爸妈是什么时候拍的。 #photography/film"
+  },
+  {
+    "id": "T1170",
+    "lang": "mixed",
+    "text": "#films/watchlist Need a film all three of us will actually sit through：爸爸要战争片，妈妈要新剧，没有交集。maybe 让子弹飞 在四川话版本 is the safe pick."
+  },
+  {
+    "id": "T0839",
+    "lang": "zh",
+    "text": "今晚花五分钟就把《鹿柴》背下来了，二十个字，比想象的短。「返景入深林」的景要记住。 #language_chinese_poems"
+  },
+  {
+    "id": "T0962",
+    "lang": "zh",
+    "text": "发票和收据扫成文件，别漏，上次缺明细账单被退了两张。这个报销流程三个星期才到账。"
+  },
+  {
+    "id": "T0044",
+    "lang": "en",
+    "text": "Gripper pitch near 90 degrees blew up the Jacobian, so switch to rotation matrices. #maths/linear-algebra"
+  },
+  {
+    "id": "T1028",
+    "lang": "mixed",
+    "text": "Pixian doubanjiang 一定要买 red label 的，other brands are a waste of money，要炒到油红才下别的料，this is the bit I always forget."
+  },
+  {
+    "id": "T0437",
+    "lang": "en",
+    "text": "More reward shaping annoyances: the push task got exploited in under an hour, so now I'm trying a sparse reward."
+  },
+  {
+    "id": "T0448",
+    "lang": "en",
+    "text": "Lab prices went up again, Peak Imaging is now 19 pounds per roll for develop and scan."
+  },
+  {
+    "id": "T1019",
+    "lang": "mixed",
+    "text": "#maths/linear-algebra 旋转矩阵的指数映射 exp(θK) 展开到二阶就是封闭形式，K 是 skew-symmetric。"
+  },
+  {
+    "id": "T0695",
+    "lang": "zh",
+    "text": "在街角的茶馆喝了二〇二〇年的寿眉，蜜香混着干草。写进[[福鼎白茶]]里：越放越好，不用再存太久。"
+  },
+  {
+    "id": "T1114",
+    "lang": "mixed",
+    "text": "Picturehouse 门口又看到只剩车架的自行车，吓死了。[[Bike lock]] 的事不能拖了，Abus Granit 今晚就下单，£90 就 £90。"
+  },
+  {
+    "id": "T0780",
+    "lang": "zh",
+    "text": "周五整理实验的时候发现，[[实验记录 workflow#每周整理]]里的清单我只做了一半。结果文件没补完，checkpoint 也没备份。"
+  },
+  {
+    "id": "T1393",
+    "lang": "mixed",
+    "text": "Camera placement 今天重测了：wrist 对最后接近好，side 更稳，两个都留着，每次 session 前要 calibrate。"
+  },
+  {
+    "id": "T1219",
+    "lang": "mixed",
+    "text": "#films 重看了一次，Heptapod writing 的那一段，circular 的 logogram 让我想起汉字的偏旁，不一样，但很迷人。"
+  },
+  {
+    "id": "T1374",
+    "lang": "mixed",
+    "text": "#nerf 对 robot loop 来说太慢了，MLP 逐点 query，除非有 distillation 的办法。"
+  },
+  {
+    "id": "T1110",
+    "lang": "mixed",
+    "text": "#project/gripper 手指放气之后没有回到零角度，tendon 摩擦和硅胶 hysteresis 都有，再加一个 first-order 的动态项试试。"
+  },
+  {
+    "id": "T0628",
+    "lang": "zh",
+    "text": "三月是妈妈生日，要提前两周寄丝巾，成都的邮费慢。当天下午视频，别忘了时差，她那边是晚上八点。 #people/family"
+  },
+  {
+    "id": "T0556",
+    "lang": "zh",
+    "text": "番茄炒蛋要加一点点糖平衡酸，这是妈妈教的。今晚做了两人份，山姆吃了三碗饭。"
+  },
+  {
+    "id": "T1422",
+    "lang": "mixed",
+    "text": "#fujian-packing-list 还差 travel gaiwan 和小茶巾，motion sickness tablets 也别忘了，山路会晕。"
+  },
+  {
+    "id": "T0656",
+    "lang": "zh",
+    "text": "动作分块的好处是每一块都从真实观察重新开始，误差不会一路累积。"
+  },
+  {
+    "id": "T0602",
+    "lang": "zh",
+    "text": "龟背竹换盆后第二周，新叶卷了一半。[[Monstera repotting|龟背竹换盆]]里说要少浇水，我就听话了。"
+  },
+  {
+    "id": "T1375",
+    "lang": "mixed",
+    "text": "#voxposer rigid-body 假设是硬伤，对 soft finger 不 work，不过 value map 的语言接口还是 nice。"
+  },
+  {
+    "id": "T0464",
+    "lang": "en",
+    "text": "Daniel brought his 13x13 board and I lost, obviously. He also wants to borrow the OM-1 for a weekend."
+  },
+  {
+    "id": "T0507",
+    "lang": "zh",
+    "text": "重读三体第二部，黑暗森林那段又抄了一遍，猜疑链这个词真的太冷了。"
+  },
+  {
+    "id": "T0949",
+    "lang": "zh",
+    "text": "摄影书单里下一本想读荒木经惟，先看看图书馆有没有。《明室》先借来，听说读完看照片的方式会变。"
+  },
+  {
+    "id": "T0970",
+    "lang": "zh",
+    "text": "唐诗三百首抄到第二十三首了，笔画多的字手容易乱。王维的字最顺手，杜甫的几首抄起来有分量。"
+  }
+]

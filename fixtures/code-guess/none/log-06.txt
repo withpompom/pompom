@@ -1,0 +1,4 @@
+LAST SEEN   TYPE      REASON      OBJECT                     MESSAGE
+18s         Normal    Scheduled   pod/tiles-7c9d4-b8v2q      Assigned to node cedar-2
+16s         Normal    Pulled      pod/tiles-7c9d4-b8v2q      Image tiles:0.4.2 already present
+15s         Normal    Started     pod/tiles-7c9d4-b8v2q      Started container renderer

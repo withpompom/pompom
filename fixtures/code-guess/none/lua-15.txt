@@ -1,0 +1,5 @@
+local module = {}
+function module.basename(path)
+    return path:match("([^/]+)/*$") or path
+end
+return module

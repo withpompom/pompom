@@ -1,0 +1,4 @@
+config = { timeout: 4, retries: 2 }.merge(overrides)
+config.freeze
+connection = Connector.new(**config)
+connection.open { |stream| stream.write(payload) }

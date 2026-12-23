@@ -1,0 +1,5 @@
+\begin{align}
+  \bar{x}_w &= \frac{\sum_{i=1}^{n} w_i x_i}{\sum_{i=1}^{n} w_i}, \\
+  r_i &= x_i - \bar{x}_w, \\
+  E &= \sum_{i=1}^{n} w_i r_i^2.
+\end{align}

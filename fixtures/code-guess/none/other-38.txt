@@ -1,0 +1,6 @@
+CXXFLAGS += -O2 -Wall -Wextra
+OBJECTS := reader.o calibration.o summary.o
+survey-summary: $(OBJECTS)
+	$(CXX) $(LDFLAGS) -o $@ $^
+%.o: %.cpp include/survey.hpp
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -c $< -o $@

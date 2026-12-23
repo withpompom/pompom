@@ -1,0 +1,3 @@
+{"id": "batch-71", "status": "已接收", "count": 18}
+{"id": "batch-72", "status": "处理中", "count": 24}
+{"id": "batch-73", "status": "等待确认", "count": 7}

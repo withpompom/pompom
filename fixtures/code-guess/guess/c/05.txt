@@ -1,0 +1,6 @@
+#define RING_MASK 255u
+static unsigned char ring[256];
+static unsigned head;
+void ring_push(unsigned char byte) {
+    ring[head++ & RING_MASK] = byte;
+}

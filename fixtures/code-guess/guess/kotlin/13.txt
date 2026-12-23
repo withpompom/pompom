@@ -1,0 +1,5 @@
+fun readLines(path: Path): List<String> = Files.newBufferedReader(path).use { reader ->
+    reader.lineSequence()
+        .filterNot { it.isBlank() || it.startsWith('#') }
+        .toList()
+}

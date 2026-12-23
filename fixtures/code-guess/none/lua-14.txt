@@ -1,0 +1,4 @@
+local packed = string.pack("<I4ff", sequence, temperature, humidity)
+local count, heat, moisture = string.unpack("<I4ff", packed)
+assert(count == sequence, "packet sequence changed")
+print(heat, moisture)

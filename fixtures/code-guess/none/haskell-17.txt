@@ -1,0 +1,5 @@
+renderStatus :: Job -> String
+renderStatus job = case jobState job of
+  Waiting -> "Queued: " ++ jobName job
+  Sending done total -> show done ++ "/" ++ show total
+  Failed reason -> "Stopped: " ++ reason

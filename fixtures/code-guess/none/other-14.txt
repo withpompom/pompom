@@ -1,0 +1,9 @@
+\begin{table}[ht]
+  \centering
+  \caption{Accepted readings by sampling window}
+  \begin{tabular}{lrr}
+    Window & Samples & Mean voltage \\
+    Morning & 48 & 1.82 \\
+    Afternoon & 46 & 1.91 \\
+  \end{tabular}
+\end{table}

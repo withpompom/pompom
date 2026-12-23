@@ -1,0 +1,5 @@
+actor ThumbnailCache {
+    private var images: [URL: Data] = [:]
+    func insert(_ image: Data, for url: URL) { images[url] = image }
+    func image(for url: URL) -> Data? { images[url] }
+}

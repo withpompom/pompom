@@ -1,0 +1,8 @@
+# 采样任务的默认参数
+sampling:
+  interval_seconds: 30
+  stations:
+    - id: west-bank
+      label: 西岸观测点
+    - id: garden-gate
+      label: 花园入口

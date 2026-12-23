@@ -1,0 +1,8 @@
+- hosts: survey_nodes
+  become: false
+  tasks:
+    - name: Create readings directory
+      ansible.builtin.file:
+        path: /srv/readings
+        state: directory
+        mode: '0750'

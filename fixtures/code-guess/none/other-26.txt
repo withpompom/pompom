@@ -1,0 +1,11 @@
+syntax = "proto3";
+package survey.telemetry;
+message ReadingBatch {
+  string station_id = 1;
+  repeated Reading readings = 2;
+  message Reading {
+    int64 timestamp_ms = 1;
+    double voltage = 2;
+    bool accepted = 3;
+  }
+}

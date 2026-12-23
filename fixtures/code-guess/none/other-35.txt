@@ -1,0 +1,7 @@
+const PacketError = error{Truncated, InvalidVersion};
+fn readVersion(bytes: []const u8) PacketError!u8 {
+    if (bytes.len < 4) return error.Truncated;
+    const version = bytes[0];
+    if (version != 2) return error.InvalidVersion;
+    return version;
+}

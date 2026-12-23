@@ -1,0 +1,5 @@
+data UploadState
+  = Waiting
+  | Sending Int Int
+  | Failed String
+  deriving (Eq, Show)

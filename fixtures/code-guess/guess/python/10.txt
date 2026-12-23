@@ -1,0 +1,5 @@
+def windows(sequence, width):
+    if width <= 0:
+        raise ValueError('window width must be positive')
+    for start in range(len(sequence) - width + 1):
+        yield sequence[start:start + width]

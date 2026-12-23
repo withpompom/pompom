@@ -1,0 +1,5 @@
+sealed interface DownloadState {
+    data object Waiting : DownloadState
+    data class Progress(val received: Long, val total: Long?) : DownloadState
+    data class Failed(val reason: String) : DownloadState
+}

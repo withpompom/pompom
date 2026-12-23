@@ -1,0 +1,5 @@
+<audio controls preload="metadata">
+  <source src="/recordings/rain.ogg" type="audio/ogg">
+  <source src="/recordings/rain.mp3" type="audio/mpeg">
+  <a href="/recordings/rain.mp3">Download the rain recording</a>
+</audio>

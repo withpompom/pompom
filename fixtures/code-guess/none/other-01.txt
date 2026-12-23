@@ -1,0 +1,8 @@
+defmodule Survey.Rollup do
+  def accepted_totals(readings) do
+    readings
+    |> Enum.filter(& &1.accepted)
+    |> Enum.group_by(& &1.station)
+    |> Map.new(fn {station, rows} -> {station, Enum.sum(Enum.map(rows, & &1.value))} end)
+  end
+end

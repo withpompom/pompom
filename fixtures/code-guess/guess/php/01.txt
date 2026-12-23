@@ -1,0 +1,5 @@
+<?php
+$rows = $pdo->query('SELECT sku, quantity FROM inventory')->fetchAll(PDO::FETCH_ASSOC);
+foreach ($rows as $row) {
+    echo htmlspecialchars($row['sku']), ': ', (int) $row['quantity'], "\n";
+}

@@ -1,0 +1,4 @@
+  PID  PPID %CPU %MEM     ELAPSED COMMAND
+  841     1  0.3  0.1    02:14:08 sensor-watch
+  918   841  3.2  0.4       12:14 image-preview
+ 1204     1  0.0  0.1       04:51 report-spool

@@ -1,0 +1,7 @@
+impl Drop for Lease {
+    fn drop(&mut self) {
+        if let Some(token) = self.token.take() {
+            self.pool.release(token);
+        }
+    }
+}

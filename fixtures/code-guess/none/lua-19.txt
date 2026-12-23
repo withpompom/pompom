@@ -1,0 +1,6 @@
+local messages = {
+    waiting = "等待采样",
+    active = "正在记录",
+    complete = "记录已经保存",
+}
+return messages[state] or "未知状态"

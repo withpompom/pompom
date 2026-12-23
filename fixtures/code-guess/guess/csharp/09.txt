@@ -1,0 +1,5 @@
+public event EventHandler<FrameEventArgs>? FrameReady;
+protected virtual void OnFrameReady(ReadOnlyMemory<byte> pixels)
+{
+    FrameReady?.Invoke(this, new FrameEventArgs(pixels));
+}

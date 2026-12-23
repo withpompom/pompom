@@ -1,0 +1,4 @@
+auto texture = std::make_unique<Texture>(width, height);
+texture->fill(Colour{20, 28, 35});
+scene.attach(std::move(texture));
+std::cout << "scene objects: " << scene.size() << '\n';

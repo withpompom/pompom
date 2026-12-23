@@ -1,0 +1,6 @@
+let worker = std::thread::spawn(move || {
+    while let Ok(batch) = receiver.recv() {
+        process_batch(batch);
+    }
+});
+worker.join().expect("index worker panicked");

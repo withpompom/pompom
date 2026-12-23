@@ -1,0 +1,5 @@
+auto by_distance = [&](const Beacon& left, const Beacon& right) {
+    return distance(origin, left.position) < distance(origin, right.position);
+};
+std::stable_sort(beacons.begin(), beacons.end(), by_distance);
+beacons.erase(std::unique(beacons.begin(), beacons.end()), beacons.end());

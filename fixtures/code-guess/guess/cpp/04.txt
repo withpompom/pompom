@@ -1,0 +1,6 @@
+std::unordered_map<std::string, unsigned> counts;
+for (const auto& event : events) {
+    ++counts[event.category];
+}
+for (const auto& [category, count] : counts)
+    std::cout << category << ':' << count << '\n';

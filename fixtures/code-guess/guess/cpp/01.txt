@@ -1,0 +1,6 @@
+#include <vector>
+#include <numeric>
+double mean(const std::vector<double>& samples) {
+    if (samples.empty()) return 0.0;
+    return std::accumulate(samples.begin(), samples.end(), 0.0) / samples.size();
+}

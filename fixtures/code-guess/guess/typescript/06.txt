@@ -1,0 +1,3 @@
+type ReadonlyFields<T> = { readonly [K in keyof T]: T[K] };
+type PublicAccount = Pick<Account, 'id' | 'displayName'>;
+const account: ReadonlyFields<PublicAccount> = { id: 'acct-17', displayName: 'Orchard group' };

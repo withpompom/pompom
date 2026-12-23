@@ -1,0 +1,37 @@
+# Node alone, checked before it runs (docs/release-workflow.md): for the release's jobs that run
+# only the repository's own Node-only scripts (the tag check, the private strings scan) and install
+# nothing. Node's archive for this runner is fetched from nodejs.org and checked against the
+# SHA-256 kept in release/node-sums.json before anything in it runs, then only bin/node is unpacked.
+# Nothing is put on PATH: the steps after call the path this gives.
+name: Checked Node
+description: Node, from an archive checked against release/node-sums.json.
+outputs:
+  node:
+    description: The checked Node's path.
+    value: ${{ steps.node.outputs.node }}
+runs:
+  using: composite
+  steps:
+    - name: Fetch Node and check it against release/node-sums.json
+      id: node
+      shell: bash
+      env:
+        NODE_VERSION: v24.21.0
+      run: |
+        set -euo pipefail
+        case "$RUNNER_OS-$RUNNER_ARCH" in
+          Linux-X64) t=linux-x64 ;;
+          Linux-ARM64) t=linux-arm64 ;;
+          *) echo "No kept Node for $RUNNER_OS $RUNNER_ARCH."; exit 1 ;;
+        esac
+        want=$(jq -er --arg v "$NODE_VERSION" --arg t "$t" '.[$v][$t]' release/node-sums.json)
+        printf '%s\n' "$want" | grep -Eqx '[0-9a-f]{64}' || { echo "release/node-sums.json keeps no sum for Node $NODE_VERSION $t."; exit 1; }
+        top="node-$NODE_VERSION-$t"
+        archive="$RUNNER_TEMP/$top.tar.xz"
+        curl --proto '=https' --tlsv1.2 -fsSL -o "$archive" "https://nodejs.org/dist/$NODE_VERSION/$top.tar.xz"
+        echo "$want  $archive" | sha256sum -c -
+        mkdir "$RUNNER_TEMP/checked-node"
+        tar -xJf "$archive" -C "$RUNNER_TEMP/checked-node" "$top/bin/node"
+        node="$RUNNER_TEMP/checked-node/$top/bin/node"
+        test "$("$node" --version)" = "$NODE_VERSION"
+        echo "node=$node" >> "$GITHUB_OUTPUT"

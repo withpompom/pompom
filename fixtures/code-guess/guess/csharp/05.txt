@@ -1,0 +1,6 @@
+internal sealed class ConnectionOptions
+{
+    public required string Endpoint { get; init; }
+    public TimeSpan Timeout { get; init; } = TimeSpan.FromSeconds(8);
+    public bool UseCompression { get; set; }
+}

@@ -1,0 +1,3 @@
+Apr 18 12:41:02 cedar cron[512]: launching scheduled cache maintenance
+Apr 18 12:41:02 cedar cache-prune[1941]: retained 84 current entries
+Apr 18 12:41:03 cedar cache-prune[1941]: removed 12 expired entries, freed 6.3 MB

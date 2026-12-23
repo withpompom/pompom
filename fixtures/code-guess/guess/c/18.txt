@@ -1,0 +1,6 @@
+#include <stdio.h>
+/* 读取传感器的原始值 */
+int read_sensor(FILE *input, float *reading) {
+    if (fscanf(input, "%f", reading) != 1) return -1;
+    return 0;
+}

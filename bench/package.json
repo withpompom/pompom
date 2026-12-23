@@ -1,0 +1,19 @@
+{
+  "name": "@pompom/bench",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@pompom/ai": "workspace:*",
+    "@pompom/core": "workspace:*",
+    "@pompom/server": "workspace:*",
+    "@pompom/testkit": "workspace:*",
+    "better-sqlite3": "^13.0.3"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "hyparquet": "1.33.0",
+    "playwright": "^1.63.0",
+    "sharp": "~0.34.5"
+  }
+}

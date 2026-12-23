@@ -1,0 +1,6 @@
+async fn read_banner(stream: &mut TcpStream) -> anyhow::Result<String> {
+    let mut bytes = vec![0u8; 256];
+    let used = stream.read(&mut bytes).await?;
+    bytes.truncate(used);
+    Ok(String::from_utf8(bytes)?)
+}

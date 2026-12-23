@@ -1,0 +1,7 @@
+-module(survey_totals).
+-export([sum_accepted/1]).
+sum_accepted(Readings) ->
+    lists:foldl(fun
+        ({accepted, Value}, Total) -> Total + Value;
+        ({rejected, _}, Total) -> Total
+    end, 0, Readings).

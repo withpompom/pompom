@@ -1,0 +1,4 @@
+require 'date'
+first_day = Date.new(2026, 5, 1)
+working_days = (first_day..first_day.next_month.prev_day).reject(&:sunday?).reject(&:saturday?)
+puts working_days.map { |day| day.strftime('%d %b') }

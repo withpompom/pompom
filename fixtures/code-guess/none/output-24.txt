@@ -1,0 +1,3 @@
+Listening on loopback address 127.0.0.1, port 8094
+Loaded 18 instrument profiles from the selected directory.
+Press Ctrl-C to stop the preview server.

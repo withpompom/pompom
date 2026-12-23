@@ -1,0 +1,7 @@
+handle_call({reserve, Name}, _From, State) ->
+    case maps:is_key(Name, State) of
+        true -> {reply, {error, already_reserved}, State};
+        false ->
+            Token = make_ref(),
+            {reply, {ok, Token}, maps:put(Name, Token, State)}
+    end.

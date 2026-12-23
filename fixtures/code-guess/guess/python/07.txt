@@ -1,0 +1,4 @@
+counts = Counter(event.category for event in events if event.accepted)
+for category, count in counts.most_common(8):
+    fraction = count / max(1, counts.total())
+    print(f'{category:18} {count:5d} {fraction:6.1%}')

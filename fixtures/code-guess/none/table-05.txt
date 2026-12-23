@@ -1,0 +1,4 @@
+ROOM          SEATS     STEP-FREE     DAYLIGHT
+Lantern       12        yes           east window
+Willow        8         yes           roof light
+Attic         6         no            north window

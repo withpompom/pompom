@@ -1,0 +1,10 @@
+[[alerts]]
+name = "pending exports"
+threshold = 500
+window = "10m"
+channels = ["local-banner"]
+
+[[alerts]]
+name = "low disk space"
+threshold = 500_000_000
+window = "1m"

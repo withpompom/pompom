@@ -1,0 +1,4 @@
+<header class="site-header">
+    <a href="/" aria-label="Orchard journal home"><img src="/mark.svg" alt="" width="32" height="32"></a>
+    <button aria-expanded="false" aria-controls="site-menu">Menu</button>
+</header>

@@ -1,0 +1,5 @@
+use std::collections::HashMap;
+let mut counts: HashMap<&str, usize> = HashMap::new();
+for event in &events {
+    *counts.entry(event.category.as_str()).or_default() += 1;
+}

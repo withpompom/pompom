@@ -1,0 +1,6 @@
+try {
+    $payload = json_decode($requestBody, true, flags: JSON_THROW_ON_ERROR);
+} catch (JsonException $error) {
+    $logger->warning('Malformed event', ['reason' => $error->getMessage()]);
+    return new Response('Invalid event', 400);
+}

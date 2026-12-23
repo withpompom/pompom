@@ -1,0 +1,5 @@
+struct Invoice {
+    std::string customer;
+    std::int64_t cents{};
+    auto operator<=>(const Invoice&) const = default;
+};

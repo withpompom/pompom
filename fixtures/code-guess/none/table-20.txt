@@ -1,0 +1,4 @@
+Method          Error mean    Error spread    Samples
+Reference       0.018         0.004           48
+Short warm-up   0.031         0.012           48
+Long warm-up    0.020         0.005           48

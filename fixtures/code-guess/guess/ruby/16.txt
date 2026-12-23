@@ -1,0 +1,6 @@
+class Vector
+  def +(other)
+    self.class.new(x: @x + other.x, y: @y + other.y)
+  end
+  def inspect = "#<Vector x=#{@x} y=#{@y}>"
+end

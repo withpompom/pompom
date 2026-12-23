@@ -1,0 +1,6 @@
+const { readFile, writeFile } = require('node:fs/promises');
+const path = require('node:path');
+async function normalise(dir) {
+  const source = await readFile(path.join(dir, 'labels.txt'), 'utf8');
+  await writeFile(path.join(dir, 'clean.txt'), source.trim().toLowerCase() + '\n');
+}

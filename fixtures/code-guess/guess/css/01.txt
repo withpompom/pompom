@@ -1,0 +1,6 @@
+.note-body {
+  max-width: 68ch;
+  margin-inline: auto;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}

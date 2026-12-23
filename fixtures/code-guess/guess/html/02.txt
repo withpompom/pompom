@@ -1,0 +1,5 @@
+<form action="/subscriptions" method="post">
+    <label for="mail">Email address</label>
+    <input id="mail" name="email" type="email" autocomplete="email" required>
+    <button type="submit">Send updates</button>
+</form>

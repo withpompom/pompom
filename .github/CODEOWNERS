@@ -1,0 +1,9 @@
+# A change to these files is a release or trust decision: main requires a code owner's
+# review for them.
+/.github/ @robonaissance
+/scripts/release/ @robonaissance
+/release/tag-signing-key.fingerprint @robonaissance
+/SECURITY.md @robonaissance
+/LICENSE @robonaissance
+/design/LICENSE @robonaissance
+/AGENTS.md @robonaissance

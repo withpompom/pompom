@@ -1,0 +1,1338 @@
+[
+ {
+  "id": "O198",
+  "text": "My partner still can't hear the puff of air that separates p from b, t from d, k from g. 今晚拿一张薄纸放在嘴前面，念“爸”的时候纸几乎不动，念“怕”的时候被吹得飘起来，他盯着纸看了半天，突然说 oh I get it now. A visual proof beat ten minutes of me explaining."
+ },
+ {
+  "id": "I164",
+  "text": "他们用一种直线式的生成方式来输出一小段动作，而不是逐个编码去猜，所以连续控制比较平滑，叠衣服这样的复杂活也演示得不错。The model itself is not open, 但技术细节够多，足以让我理解思路。想看看这种输出方式对气动手指这么慢的执行器是否合适。"
+ },
+ {
+  "id": "K166",
+  "text": "Had two days of lovely numbers and nearly announced them at the group talk. Then a colleague asked which training run my saved weights came from, and I realised the evaluation script had quietly climbed up a directory when the new folder was missing and loaded last month's model. Now every evaluation logs a fingerprint of the file it opened, and a missing folder is a hard crash instead of a silent fallback."
+ },
+ {
+  "id": "H219",
+  "text": "想试试让人负责说「抓那个」，网络自己决定手指怎么弯。 Shared control like this keeps the human in charge of the goal but lets the machine do the fiddly part。 对于行动不便的人，也许比完全遥控或完全自主都更实用。"
+ },
+ {
+  "id": "O031",
+  "text": "Noticed that when I speak English with my cousin on video calls she laughs at my pronunciation of certain words, because I stress them the way people from my city do. She's right, and it annoyed me for a minute. Then I realised it was proof I still sound like home underneath the polish."
+ },
+ {
+  "id": "N066",
+  "text": "The loaf I baked with those spotty overripe fruits came out with a gooey raw centre and a scorched crust all round the edges. Whatever the knob says, the oven clearly sits well under it. I am going to hang a little gauge inside and stop trusting the printed numbers on the door."
+ },
+ {
+  "id": "J062",
+  "text": "拍 grip trials 的支架晃得厉害，机械臂一动 dots 就在画面里漂，前后两次试验没法 overlay。要换成夹在测试架上的 aluminium rail，再加一块 diffuse 的 LED 灯板，因为天花板灯 50 Hz 闪，视频里有 banding。Frame rate 至少 60，不然 timestamp 乱掉，角度曲线会抖。"
+ },
+ {
+  "id": "O184",
+  "text": "看了一部讲黄山云海的纪录片，镜头里的松树从石缝里长出来，雾在山腰慢慢翻滚，像一幅水墨画。解说说摄影师为了拍那几秒钟，在山顶守了四十天。看完我坐了很久，想起自己遇到一点困难就想放弃，有点惭愧。"
+ },
+ {
+  "id": "H105",
+  "text": "The pharmacist recognised me from last winter and asked after my cough, which I had forgotten ever having. It is a strange small joy to be remembered by a shop. I bought plasters I did not need and walked out feeling like a regular somewhere."
+ },
+ {
+  "id": "L144",
+  "text": "窗台上的 pigeon 决定在那儿思考 life。每天早上它用一只橙色的 eye 盯着我,一动不动,像在等我解释点什么。我放了一粒 peanut 示好,它用 utter contempt 看了我一眼,然后继续 thinking, as if I were the one who had interrupted its morning."
+ },
+ {
+  "id": "L036",
+  "text": "A man in a high-vis jacket spent an hour on my road repainting the zebra crossing, line by line, with a small brush. I watched him from the window and could not look away. Nobody ever notices work done this well until it is missing."
+ },
+ {
+  "id": "O209",
+  "text": "有时会盘算要不要考个驾照，可是伦敦的路又窄又挤，停车位更是难找，花了钱可能一年也开不了几回。但每当朋友开车带我们去郊外，看窗外一片一片的田野，又觉得自己错过了一种自由。想到这儿，今天又把这件事放下了。"
+ },
+ {
+  "id": "I231",
+  "text": "Our shared bibliography file has at least thirty entries with the same paper under different keys, and half of them lack the year. Spent the evening merging duplicates and adopting a rule: first author surname, year, one word. It feels petty but every time I add a citation I lose five minutes hunting for the right key, so the saving will return within a month."
+ },
+ {
+  "id": "I171",
+  "text": "Woke up to the decision email and spent two hours drafting a furious reply about how the person obviously stopped after the abstract. Then I closed the laptop and went for a walk. Two days later the angry paragraphs looked embarrassing, but two of the complaints, a small dataset and a missing comparison, were just correct. The best answer is a calm list of what we will change, not a speech."
+ },
+ {
+  "id": "J137",
+  "text": "共享的 Overleaf 文档里，Tom 和 Priya 同时改了同一段，最后合并出来一个半英文半乱码的句子。我们约好以后每人只编辑自己负责的 section，改别人的部分用 comment。这个做法很老土，但在 deadline 前的一周，比任何 clever 的 tool 都有用。"
+ },
+ {
+  "id": "O006",
+  "text": "The smoke alarm chirped once at noon, then again at 12:20, then went silent just as I found the stepladder. Replacing the battery involved twisting it off the ceiling while holding a torch in my teeth. A tiny ritual of modern life, and somehow I felt like a person who has things under control for the rest of the afternoon."
+ },
+ {
+  "id": "M232",
+  "text": "姐姐发来一段视频，是外甥第一次自己走路。He took four steps, wobbled, sat down and looked at the camera as if nothing had happened. 我反复看了十几遍，连午饭都忘了吃，and then showed the video to the whole office."
+ },
+ {
+  "id": "N235",
+  "text": "Spent an evening bleeding the radiators with a little brass key and a towel to catch the dribble. Each one hissed for a few seconds before the water spat out, and the one in the hallway took ages. The room felt warmer within an hour. It is a pleasingly simple job that I should have done in October."
+ },
+ {
+  "id": "J239",
+  "text": "给 demo 视频选背景色：白色看起来干净，但是软材料反光，会 blow out；深灰能让硅胶的颜色更突出，却容易显得沉重。拍了三个版本放在一起比，最后选了中灰加侧光。字幕也要考虑，别让字压在手上，不然 viewer 的眼睛在字和物体之间来回跳。"
+ },
+ {
+  "id": "O119",
+  "text": "Tried the looser copybook for a week and my hand relaxes: 笔画舒展，不再咬着牙写。The tighter master looks gorgeous in the shop window, but it makes my wrist cramp after ten minutes. 先用松的这本，等能一口气写完一整行再换。"
+ },
+ {
+  "id": "I031",
+  "text": "下午去超市买酱油，在货架前面站了很久，发现有二十几种牌子，包装都差不多。最后随手拿了一瓶价格中等的，回家一尝，咸得发苦。看来下次还是得认准以前买的那个牌子，别做无谓的冒险。"
+ },
+ {
+  "id": "I145",
+  "text": "The upstairs neighbour has started practising a trumpet at seven in the evening. It is not terrible, it is just persistently slightly flat. Left a polite note under his door with a smiley face and a request for earlier or later. Half expecting him to take it badly, half hoping he will invite me round to hear a proper tune."
+ },
+ {
+  "id": "J216",
+  "text": "买的 push-in 接头装不进旧的调压阀，因为一个是 BSP 一个是 NPT 的螺纹，看着差不多，拧进去就漏。我在抽屉里翻出两个 adapter，勉强对上了，但每次都要多缠几圈 PTFE 带。以后订东西必须先看清螺纹标准，不然只是在浪费 shipping 的时间。"
+ },
+ {
+  "id": "M201",
+  "text": "Stuck in a conference hotel with a basement gym, I did forty minutes on a treadmill facing a blank wall and a television showing news with the sound off. Strange how the belt makes everything feel easier and also flatter and duller. Not something I would choose, but better than missing a day entirely."
+ },
+ {
+  "id": "O111",
+  "text": "小区的垃圾桶旁边蹲着一只很瘦的小猫，眼睛亮亮的，看见我也不跑。我回家拿了点水和一小碟猫粮放在门外，它警惕地看了我一会儿，然后低头吃了起来。我不敢养它，只想先让它吃饱，明天再问问有没有人认识。"
+ },
+ {
+  "id": "H233",
+  "text": "Dropped a ball-like object at an angle that never appeared in training and the imagined bounce was completely wrong, although every training clip had looked perfect. That is the cleanest evidence yet that the network stores answers rather than rules. For fingers that squash, I wonder whether any amount of footage from one silicone recipe can ever teach the general case."
+ },
+ {
+  "id": "L025",
+  "text": "Night shot on the tripod: the meter said four seconds, but colour negative film gets sluggish when the shutter stays open that long, so I nearly doubled it and the frame came back gloriously orange. Black-and-white stock forgives more. Without a meter, the bright-day rule of thumb, tiny aperture and a shutter speed matching the film's rating, is still my favourite party trick."
+ },
+ {
+  "id": "H125",
+  "text": "让两个人分别独立给同一批视频打分，then compared them。 一致率只有八成，分歧大多发生在东西是「勉强」卡在碗边的情形。 这意味着我们的评分本身就有大约一成的噪声，而不少论文里报告的小数点后一位根本没有意义。"
+ },
+ {
+  "id": "M012",
+  "text": "The old man at the post office wrapped my parcel in brown paper with astonishing speed, 绳子一勒、一绕、一打结，像变魔术。I asked where he learned it, 他说在村里的合作社做了四十年。I wanted to just watch him all afternoon."
+ },
+ {
+  "id": "J206",
+  "text": "泵一震，气路上的数值就跟着跳两千帕左右，做力控制根本没法看。并联一颗小电容只好了一点，后来在软件里取最近五个点的平均，抖动降到半千帕上下，代价是大概五十毫秒的延迟，手合上的时候能感觉到。以后如果嫌慢，就在气路上加一个小储气罐或者换更安静的泵，不用改别的。"
+ },
+ {
+  "id": "O130",
+  "text": "Popped into a small exhibition about old clocks at the town hall and spent longer than expected staring at a brass one with an exposed mechanism. The volunteer behind the desk let me watch her wind it with a key. I hadn't realised how rhythmic the ticking is until it stopped."
+ },
+ {
+  "id": "J141",
+  "text": "今天发现不同批次的硅胶，即使配比一模一样，做出来的软硬也不完全一致。同一天浇的两根拿手一捏就能感觉到差别。我打算每买一桶新的就先浇一块小样板，量一下压下去多深，写在盒子上，免得后面比较数据的时候把批次的差别当成设计的差别。"
+ },
+ {
+  "id": "O068",
+  "text": "Watched a film dubbed in Mandarin by mistake, 一个法国演员讲着字正腔圆的普通话，感觉特别分裂。 I couldn't decide whether to laugh or be moved. By the end I'd stopped noticing, which probably says something about how fast the ear adapts."
+ },
+ {
+  "id": "K179",
+  "text": "最近觉得开局总是被动防守，没有自己的主张。打算这个月多走星位，不用死记复杂的变化，再认真学三个稳妥的办法，来对付对方点进角里的那一手，哪怕只会三种也好。"
+ },
+ {
+  "id": "H155",
+  "text": "每周组会想把这一周的失败片段剪成一分钟的集锦放给大家看，配上一句话说明发生了什么。这样比口头描述直观得多，也逼着我在放之前先想清楚每次失败到底是怎么回事。第一版已经剪完，笑点和痛点各占一半。"
+ },
+ {
+  "id": "M221",
+  "text": "发现自己咬着牙才意识到又在紧张了：typing 的时候，开会的时候，肩膀也跟着耸起来。I catastrophise everything — one bad test and the whole project is doomed, 甚至想过当初是不是该留在工业界，那样简单得多。最糟的是明明知道自己在螺旋式往下想，却停不下来。"
+ },
+ {
+  "id": "J124",
+  "text": "超市里有人在做试吃，一小块香肠插着牙签，我吃了一块，觉得味道不错，又不好意思再拿第二块，只好买了一包。回家煮了才发现一点也不像试吃的时候那么好吃，油腻得很。以后绝对不会因为试吃而买东西了，但我知道我还会这样。"
+ },
+ {
+  "id": "M190",
+  "text": "十公里这么简单的距离，跑得像拖着一袋沙子。第一个五公里看了五次表，一次比一次绝望，索性把计时的软件关掉。可是跑到最后一公里反而顺了，比一进门就躺着强多了。那天实验室一团糟，中午一口饭没吃。"
+ },
+ {
+  "id": "H021",
+  "text": "想让机械臂在真正抓起来之前先轻轻推一下物体，看看它是滑的还是涩的，再决定用多大力气。人类做这件事几乎是本能。一次试探性的推动大概只多花半秒，但也许能让后面的抓取少失败一半。"
+ },
+ {
+  "id": "N026",
+  "text": "Finished the novel I have been reading for three weeks on the bench by the bus stop. The last chapter was quiet and left everything open, and I sat there for a while with the book closed on my knee. A woman on the other end of the bench glanced at the cover and nodded."
+ },
+ {
+  "id": "I168",
+  "text": "读到有人用一层很薄的织物做成机器人的外衣，让里面的气囊鼓起来的时候只能朝一个方向变形。这样就不需要把每个部分都做成不同的厚度了。想试试把我们手上用的旧围巾剪开做个样品，反正不贵，失败了也不心疼。"
+ },
+ {
+  "id": "H152",
+  "text": "Another paper claims ninety-one percent against the previous eighty-eight on the standard simulated tasks, and everybody nods. With fixed starting positions and almost no variation in objects, those numbers sit inside what a different random seed gives you. I would rather read one honest page about a single physical arm than a table of scores with nowhere left to go."
+ },
+ {
+  "id": "I069",
+  "text": "The funding body wants a plain-language paragraph of a hundred words that a neighbour could follow. Harder than the technical abstract. I tried explaining it as a hand that moulds itself around whatever it touches, like a bean bag, and then admitted that it must also notice when something is slipping. My neighbour, an electrician, said that sounded useful in his job, which was the best test I could have asked for."
+ },
+ {
+  "id": "K249",
+  "text": "早上写了一张待办清单，一共七条，划掉第一条就是把清单本身抄好，感觉很好笑也很满足。到傍晚只划掉了三条，剩下的一条条挪到了明天，像是往后推的一排小石子。"
+ },
+ {
+  "id": "J128",
+  "text": "抽屉里翻出一张有点褪色的 train ticket，是几年前去 Brighton 的，背面写着一个陌生的电话号码，不知道是谁的。我盯着看了好一阵，最后放回抽屉。不管那是谁，也许下一次整理的时候我会知道，也许不会，但留着总比扔掉要有趣。"
+ },
+ {
+  "id": "O092",
+  "text": "Signed up for a free trial of a language app and it now sends me notifications every four hours, 语气越来越可怜：“你的小猫头鹰在等你”。 I opened it once, did a lesson on food words, and felt guilty anyway. Turned the notifications off after dinner and the owl has gone quiet."
+ },
+ {
+  "id": "N050",
+  "text": "早上路过公园，一群老人在草地上打太极，动作慢得像在水里。有一个人总是比别人慢半拍，可是表情最认真。我站在旁边跟着比划了几下，被一位阿姨发现了，她笑着对我点了点头，那一刻我觉得很不好意思，也很高兴。"
+ },
+ {
+  "id": "N189",
+  "text": "Rather than pour the leftover broth away, I let it go cold and dunked skewers in it: 豆干, potato, winter melon, mushrooms. Soft things disintegrate so I kept to firm ones, 冻豆腐 is the best by far. The dip was just sesame oil, crushed garlic and coriander in about three, one, one."
+ },
+ {
+  "id": "M197",
+  "text": "Spent the evening trying to remember the name of an actor 我明明认识的，that face from a hundred films. 翻了半天资料都找不到，最后躺到床上才想起来，and of course nobody I texted cared. 脑子有时候像一个很顽固的小孩。"
+ },
+ {
+  "id": "I240",
+  "text": "Someone at the seminar described fingers made of water-rich gel, transparent and slightly sticky, that can pick up wet and slippery things like peeled fruit. They dry out within a day if left in open air, which sounds like a nightmare for a bench that runs for weeks. Still, nothing else I have seen hugs a wet surface so well, so I put the group's contact on my list to email."
+ },
+ {
+  "id": "J179",
+  "text": "Asked the department technician about a proper vice and a brighter lamp for my end of the workbench, since I keep squinting at tiny fasteners under the ceiling tubes. He said there is probably an old swing-arm light in the store room that nobody has claimed, and that the vice would need an approved purchase code. Promised to chase the code this week."
+ },
+ {
+  "id": "O114",
+  "text": "和家里通完话，又是一阵说不出的疲惫。母亲讲了半个钟头菜价和小区里的事，我只负责说“嗯”“好”“知道了”，临挂前她突然问我是不是瘦了。我笑着说没有，挂断才发现眼眶发热。"
+ },
+ {
+  "id": "N214",
+  "text": "Dropped a coin into the busker's case and then realised I had accidentally given a two-pound piece instead of a pound. 有点肉痛, but he nodded so warmly that I let it go. 小钱, 但是一整天都记得, which probably says something about my relationship with money."
+ },
+ {
+  "id": "H163",
+  "text": "如果让机械臂晚上自己玩，把物体推来推去，第二天早上我们就能多出几个小时的录像，for free。 当然得保证它不会把东西推下桌子，也不会撞到自己的线。 Need a hard limit on the workspace and a camera that notices when something falls off。"
+ },
+ {
+  "id": "K080",
+  "text": "Got the strongest open engine running on the laptop with the smaller of the two network weight files. Capped the number of search visits at ten thousand, because for studying my own mistakes I do not need perfect play and the fans stay quiet. Switched on territory estimates for every turn. Testing the text-protocol connection is still on my list."
+ },
+ {
+  "id": "J181",
+  "text": "Redrawing the results figure with a palette that survives colour-blindness and greyscale printing, because a reviewer last time complained they could not tell two lines apart. Using different line styles as well as hues helps a lot. It cost an afternoon, but the plot is now clearer for everyone, including me on a bad monitor."
+ },
+ {
+  "id": "K058",
+  "text": "向量的内积可以看成一个向量在另一个向量上的影子 times the length of the other，这个画面我很喜欢。 Every time a student 问我为什么要除以长度，我就把它画出来。"
+ },
+ {
+  "id": "H100",
+  "text": "There is an old man who feeds the squirrels in the park with shelled walnuts from a paper bag, and one of them now follows him halfway across the grass. Today it grabbed the entire bag and ran. He laughed so hard he had to sit down on the bench."
+ },
+ {
+  "id": "K180",
+  "text": "编译器看到的是整条展开的轨迹，所以可以跨步骤优化，this is the real win，比在 PyTorch 里去赌图能不能抓住要踏实。代价是形状一变就重新编译，所以长度不同的 rollout 要先补齐，并且在映射里面只能想一个元素会发生什么。"
+ },
+ {
+  "id": "I220",
+  "text": "Our budget meeting ended with a surprise: 经费可以多买一个相机，但不能买传感器，因为已经过了采购期。So the question is whether a third camera helps more than an extra week of pilot trials. 我倾向于先把现有设置调好，免得多一个镜头只是多一份麻烦。"
+ },
+ {
+  "id": "M092",
+  "text": "The passport photo booth in the station refused to accept my face three times because I was smiling slightly. The final picture shows a man who looks like he has just been told a very unfair rule. The clerk at the post office said it was fine, though."
+ },
+ {
+  "id": "N092",
+  "text": "Overheard two teenagers behind me arguing about whether the moon is closer to the earth in winter. One was completely confident and completely wrong, and the other kept saying no, no, that is not how it works, without explaining why. I almost turned round to help, but it seemed rude."
+ },
+ {
+  "id": "H030",
+  "text": "在加了噪声的数据分布上，每个点都有一个指向概率更高方向的箭头。网络只要学会在每种噪声强度下画出这个箭头，从纯噪声出发顺着它一点点走，就能还原出干净的样本。我之前一直把这个说得太玄，今天对着一维的例子画了图才真正看明白。"
+ },
+ {
+  "id": "O010",
+  "text": "超市收银台排队的时候，我前面的老奶奶一枚一枚地数着硬币，数了两遍才凑够。后面的人都有点不耐烦，我走上前，轻声说了句我来补，被她拒绝了。她慢慢把最后一枚找出来，抬头对我说谢谢你等我。"
+ },
+ {
+  "id": "J045",
+  "text": "同样的形状用两种 rubber 浇了，软的像 wet soap，稍微碰一下就划出 nick；硬一点的像真正的橡胶，tear strength 差不多是两倍半，只是 pot life 更短、每公斤更贵。想做 soft core 外面包 tough shell 的叠层，接触柔，耐磨也够。"
+ },
+ {
+  "id": "K207",
+  "text": "Too tired to think at seven, yet I sat down for a single game anyway and my head went quiet. The experiment was a mess today, readings scattered everywhere, but two colours on a grid have no hidden variables and each step follows from the last. After the noise of the lab it felt like drinking clean water."
+ },
+ {
+  "id": "M208",
+  "text": "每天的基础动作：单腿下蹲三组每组十二个，重心压在脚跟，别让膝盖往里塌，下去要慢。Glute bridges, three sets of fifteen, 顶端停两秒。Step-downs from a thirty-centimetre box, 控制住下降，别让它整个垮掉。"
+ },
+ {
+  "id": "K005",
+  "text": "A stranger on the platform told me my scarf was the exact colour of her late grandmother's front door, and then walked away before I could say anything. I thought about it for the rest of the evening and wore the scarf again the next day on purpose."
+ },
+ {
+  "id": "J197",
+  "text": "发现自己总是一上来就开 CAD 画，结果画到一半才发现比例不对。今天改成先在纸上用铅笔画三个角度的草图，标好尺寸，再进电脑。多花十分钟，但后面少改很多次。Sam 看到那张皱巴巴的纸说像建筑师，我说不是，只是不想再重打印第四次。"
+ },
+ {
+  "id": "J091",
+  "text": "Thinking about whether the grasp itself can tell me when an object starts to creep, without covering the palm in a skin of sensors. A held thing that begins to slide probably shimmers a little in the air line behind it, a fast ripple we currently average away. If that ripple is real, we would only need to sample the line much faster, and perhaps watch a painted dot on the digit for drift as a second opinion."
+ },
+ {
+  "id": "O178",
+  "text": "治疗师让我写下如果今晚不查邮件，最坏会发生什么，再写下最可能发生什么。写完才发现两张纸差得很远。现实里同事会自己想办法，截止日期都在共享日历上，导师在乎的是结果，而不是我半夜有没有回复。"
+ },
+ {
+  "id": "N018",
+  "text": "想在客厅墙上挂几幅画，借了电钻，量好水平线，结果打到一半发现钻头太细，膨胀螺丝塞不进去。折腾了一个小时才弄好，墙上多了两个没用的小洞，只好用牙膏填上。下次要先查清楚。"
+ },
+ {
+  "id": "M129",
+  "text": "整个月只跑了七十八公里，第一周十八公里还觉得状态不错，第二周十四公里时 the outer side of the joint flared up，只好缩到十二。Week three was mostly rest, 医生说超声没发现结构问题，但炎症很明显。很不甘心，but there was nothing else to do."
+ },
+ {
+  "id": "M224",
+  "text": "A spaniel with no lead came barrelling out of a hedge and chased me for a good fifty metres, barking with joy, while its owner shouted apologies from far behind. I laughed so much that I had to stop. Best interval of the whole week, by accident."
+ },
+ {
+  "id": "M114",
+  "text": "看了一部纪录片，讲斯里兰卡山坡上采摘红茶叶的女工，每天背着几十公斤的篓子，赚的钱却很少。Afterwards I stared at the cup in my hand for a while. 不知道怎么消化这种感觉，想着以后买东西要多看看标签。"
+ },
+ {
+  "id": "K015",
+  "text": "I dreamed that my supervisor and I were running a small bakery and that I had forgotten how to make bread. We sold paper instead and the customers were delighted. I woke with a strong sense that something important had been resolved and no idea what."
+ },
+ {
+  "id": "O120",
+  "text": "昨天下载了一个教人玩抛球的视频，决定用三个橘子练习. The first ten minutes were all dropped fruit and rolling oranges under the sofa. 最后一次居然连续抛了七下，我欢呼了一声，然后把橘子全吃了。"
+ },
+ {
+  "id": "O054",
+  "text": "Started reading a Chinese news app every morning for ten minutes as practice, 结果发现里面一半的词是我从来没学过的：政策、通报、调研. It is like reading a language that sits next to the one I speak at home. 先抄几个常见的在本子上，再慢慢往下读。"
+ },
+ {
+  "id": "L155",
+  "text": "试着认真读五线谱,看了半天音符还在跳舞,最后像小孩一样在谱子下面标上字母。三十岁出头才补别人七岁就会的东西,真是让人谦逊。"
+ },
+ {
+  "id": "M111",
+  "text": "Heard a street musician on the corner playing a tune I half knew on an accordion, slightly flat, and stood listening until it ended. I put a coin in the hat and he winked. Not sure why that small exchange stayed with me for the rest of the day."
+ },
+ {
+  "id": "J106",
+  "text": "Writing the related-work paragraph and trying to be generous to the groups we compete with, instead of listing their results as if they were obvious. Describing what each did well before saying what is different about our approach reads far better and removes the defensive tone. Still need to double-check two of the dates I quoted from memory."
+ },
+ {
+  "id": "N150",
+  "text": "今天做了一个很奇怪的梦，梦见自己在一座没有尽头的图书馆里找一本书，每一排书架都比前一排更高。醒来的时候天还没亮，我躺着回想了很久，结果一个书名也想不起来，只记得空气里有淡淡的旧纸味道。"
+ },
+ {
+  "id": "M126",
+  "text": "第一次试着打抹茶，买了一只竹制的小刷和一个陶碗。第一次打得全是疙瘩，很苦。看了教学视频才知道水太烫了。第二次降了温，居然打出一层细腻的泡沫，味道出奇地好。"
+ },
+ {
+  "id": "K103",
+  "text": "拿数据去拟合一个模型分布，目标可以拆成两块：真实分布自己的不确定性，加上模型与真实之间的差距。第一块由数据决定，怎么调模型都不会变，所以真正在动的只有第二块。这样一想，为什么这个损失能让模型去贴近我们看到的东西就清楚了。"
+ },
+ {
+  "id": "N072",
+  "text": "Stock-take 一下橱柜：always keep two tins of good 花椒, light and dark soy, toasted sesame oil, black vinegar, white pepper, star anise and dried mushrooms. 生姜我放冷冻室，比新鲜的更耐放. Rice is jasmine plus short grain, and there should be one packet of proper knife-cut noodles whenever I can find them."
+ },
+ {
+  "id": "I097",
+  "text": "A man on the pavement stopped me to ask the way to a street that is behind us, and I pointed in the wrong direction with great confidence. Realised ten steps later, ran back and found him cheerfully going the right way anyway. We shook hands for no reason. It is the most useful thing I did all day."
+ },
+ {
+  "id": "K026",
+  "text": "Hunting leaks 的时候先把峰值统计清零，跑一步前后各打印一次总结；allocated 和 reserved 差得太多，通常是碎片。还检查了优化器里的状态数是不是等于参数个数，and whether some forward hook is silently piling up activations 一步比一步多。"
+ },
+ {
+  "id": "J187",
+  "text": "在公园里看到几位老人下象棋，围了一圈看的人比下棋的还要多。我站在后面看了十几分钟，一个人一步棋悔了三次，被所有人笑话。他也不生气，嘿嘿地笑，说下次一定认真。那种热闹和松弛，让我觉得，原来这就是公园的意义。"
+ },
+ {
+  "id": "K192",
+  "text": "把一个四百行的函数拆成了七个小函数，每个只做一件事，名字尽量说清楚它干什么。拆完之后发现有两处重复的逻辑，原来的写法把它们藏得很好。代码短了，读起来也不再让人头晕。"
+ },
+ {
+  "id": "M101",
+  "text": "眼镜腿昨晚突然断了，我用一根回形针和透明胶带凑合着缠住，今天戴着去上班，同事看了半天，最后问我是不是新潮流。我说是，从现在起这就是我的标志。下班路上顺便去配了一副新的。"
+ },
+ {
+  "id": "J010",
+  "text": "系里发了新的 slide 模板，要求所有 talk 用，但我觉得字号太小、logo 太大。试着套了一次，一页上只放得下四行字。决定在 title slide 保留 logo，其余页面稍微改一下版式，反正没人会真的检查。主要是别让 audience 在后排看不清。"
+ },
+ {
+  "id": "J215",
+  "text": "傍晚发现窗台上爬着一只很小的蜗牛，背着一个透明的壳，慢吞吞地沿着花盆边走。我蹲着看了好久，它走了不到十厘米。后来天黑了，我怕它被人踩到，用一片叶子把它移到了楼下的灌木丛里，不知道算不算多管闲事。"
+ },
+ {
+  "id": "K052",
+  "text": "Explained the birthday coincidence to my partner over dinner: with only twenty-three people in a room the chance of a shared birthday is already above one half, because what counts is the number of pairs, not the number of people. He did not believe me until I drew a table of all the pairs on a napkin."
+ },
+ {
+  "id": "N099",
+  "text": "快手冷菜 for when friends come over: smash the cucumbers, toss with salt, leave them to weep fifteen minutes, then drain and add crushed garlic, vinegar and a spoon of red oil. It keeps well in the fridge so I can make it the day before."
+ },
+ {
+  "id": "H002",
+  "text": "Sam 昨天教我用 chopsticks 夹豆子，反过来他又教我他们老家的一种纸牌游戏，rules I still cannot follow。 我们都输得很惨，but he declared himself the winner anyway on the grounds that he lost more slowly。 最后用豆子当筹码，他吃了一半。"
+ },
+ {
+  "id": "N192",
+  "text": "唐人街的店铺关了不少，剩下两家超市里干货比较齐，可是那里的麻味调料放得太久，香气早没了。离家十分钟骑车的那家小店周转快，老板懂行，辣椒种类多，我现在基本都去那边。要紧的东西才网购，三天就能到。"
+ },
+ {
+  "id": "K108",
+  "text": "组里同一个项目最多四个人做，不需要那么重的配置系统，同事光是弄清覆盖的先后顺序就花了两天。我现在直接写一个带默认值的数据类，让工具从里面生成命令行，全是普通代码，能搜索，也能放进版本管理。"
+ },
+ {
+  "id": "J064",
+  "text": "Started a language app on the sofa to relearn a little Spanish before the holiday, and the first lesson taught me how to say the cat drinks milk. I do not own a cat and do not expect to meet a Spanish one, but there is something pleasingly stubborn about getting the sentence right."
+ },
+ {
+  "id": "J007",
+  "text": "又抓到自己在做同一件事：坐到我的 second-year 旁边说看一眼，半小时后已经替他 rewrite 了 loop，还把 fix 发给他。他说谢谢，然后什么都没变。他缺的是对着坏掉的东西坐一会儿、说清楚为什么坏的耐心，所以下次我先让他讲试过什么、觉得慢在哪里，手别碰键盘。"
+ },
+ {
+  "id": "M058",
+  "text": "热身两公里，然后二十分钟稳定的硬跑，每公里比五分十五略快，再放松两公里。从一开始就觉得腿平平的，大概是因为昨晚和他聊中文作业聊到太晚。以后跑步前别再聊那么久。"
+ },
+ {
+  "id": "O228",
+  "text": "价格在屏幕上列了一排，最便宜的要转机十九个小时，中间还得换航站楼. I worked it out: paying about £120 more gets me there a day earlier, and that day might be the one that matters with Grandma. Need to ask my supervisor about leave before I click anything."
+ },
+ {
+  "id": "L188",
+  "text": "门缝里塞进来一张传单,说我家的屋顶一天就能修好,价格非常优惠。我没有屋顶,住在二楼的公寓里。我还是把传单留了下来,万一这栋楼哪天有了自己的想法。"
+ },
+ {
+  "id": "H153",
+  "text": "Two of my snapshots scored almost identically on the standard video-realism number, yet one plans grasps well and the other keeps misplacing the fingertip at the moment of touch. Prettier frames did not buy better control. I am going to propose a measurement for the paper that checks whether an object's pose can be read back out of the imagined clip."
+ },
+ {
+  "id": "N148",
+  "text": "楼下的绿化带里住着一只橘色的流浪猫，每天傍晚都会准时出现在同一块石头上，不叫也不凑过来，只是看着路过的人。今天我带了一点猫粮放在远处，它隔了很久才走过去闻了闻，然后又回到石头上。大概是还不够信任吧。"
+ },
+ {
+  "id": "I236",
+  "text": "有一种传感器，手指还没碰到物体就能感觉到它靠近，靠的是电场的细微变化。如果能装在手指内侧，也许就能在接触之前减速，不会一下子撞过去。试用了样品，对金属特别敏感，对水果几乎没反应，真可惜。"
+ },
+ {
+  "id": "O122",
+  "text": "The queue at the farmers' market stall was long, and everyone was waiting for a man who sells only eggs and one kind of honey. 他一边收钱一边给每个人讲鸡的名字. By the time I reached the front I knew three hens personally, and bought a dozen eggs out of friendship."
+ },
+ {
+  "id": "K158",
+  "text": "Memory crept up every iteration until the graphics card gave up. The culprit sat in my logging code: I was appending loss tensors, still attached to the computation graph, to a list outside the loop, so each step's entire graph stayed alive. Storing plain numbers fixed it. I also compared allocated against reserved amounts before and after a single pass; a big gap hints at fragmentation."
+ },
+ {
+  "id": "J081",
+  "text": "报账表要在月底前交学校系统：机票报价、注册收据、经费号，三道签字，先Okafor，再Marta，最后财务。注册费五百八，已经晚了两周但被接受；机票大概四百二，得等签证才敢订；酒店三晚每晚九十，实验室只出两晚。算下来实验室这边一千镑左右，我自己大概掏二三百。"
+ },
+ {
+  "id": "H134",
+  "text": "她看了我 rollout 的图，说每行要放真值在最上面，色标在所有误差图里必须固定，不然读者会以为颜色变了就是误差变了。 帧数从十二帧缩到六到八帧也更好看。 今晚改完，明天早上交给她再看。"
+ },
+ {
+  "id": "K217",
+  "text": "在学一点 Rust 的所有权规则，the compiler 的每一条抱怨都有道理，但读起来像是一位严格的老师在批改作业。 I am not sure I will ship anything with it，但思路确实改变了我写 Python 的方式。"
+ },
+ {
+  "id": "K016",
+  "text": "Reading to the end of a long email from the university about the new fire-safety procedure took longer than the fire drill itself. I now know the colour of the assembly point sign and almost nothing else. It felt like homework from a very polite stranger."
+ },
+ {
+  "id": "L229",
+  "text": "夜里用三脚架拍长曝光,测光表说四秒,但彩色负片在这么长的快门下会变得迟钝,所以要多给一档左右,色调也会偏暖偏黄。黑白片宽容得多。没带测光表的时候,晴天用小光圈、快门取感光度分之一,几乎从没错过。"
+ },
+ {
+  "id": "O246",
+  "text": "Looking back at the nine days, we changed lodgings three times and it showed: repacking every other morning stole an hour of daylight each time. Two bases at most next time, a long stay in each, and a tripod in the bag so dawn light doesn't blur on slow shutter speeds. Sam already wants to go back."
+ },
+ {
+  "id": "N081",
+  "text": "The shop assistant entered the wrong price and charged me twice for the same jar; 我回到柜台才发现. They refunded it with an apology, 但队排得很长, and I nearly gave up. A reminder to check receipts before leaving, always."
+ },
+ {
+  "id": "K226",
+  "text": "Taught my partner version control through the drafts analogy: every saved version stays available and two can be merged. He mixed up saving with saving-as. Parallel universes worked for branches. What tripped him was never staging before recording, then wondering why nothing was kept, and confusing moving to a version with resetting to it. Interactive history rewriting terrifies him, so that waits."
+ },
+ {
+  "id": "N151",
+  "text": "Forgot an old friend's birthday by four days and sent a long, slightly desperate message with too many apologies. She replied with a laughing face and said she had not noticed. I was not sure whether to feel relieved or insulted. Putting every birthday in a shared calendar now, properly this time."
+ },
+ {
+  "id": "M167",
+  "text": "Painted the skirting board in the hallway a soft grey on Saturday afternoon, with masking tape carefully along the floor. Peeled it off too early and half the paint came with it. Spent the evening touching up with a tiny brush and swearing under my breath."
+ },
+ {
+  "id": "N216",
+  "text": "A woman on the train was knitting something enormous and green, 针脚一圈又一圈, and she did not look up once for thirty minutes. When she got off, she left a small ball of wool behind on the seat. I picked it up and ran after her, 她笑了笑说谢谢."
+ },
+ {
+  "id": "K082",
+  "text": "A random walk on a handful of connected states settles into the same long-run proportions no matter where it starts, as long as every state can eventually be reached from every other. I saw this clearly today with a toy chain of four rooms, and it made a half-forgotten idea from my undergraduate years finally feel real."
+ },
+ {
+  "id": "M160",
+  "text": "Watched the elite women's marathon replay on the sofa, and what struck me was how loose their shoulders looked at thirty kilometres, as if the effort belonged to somebody else. I tried dropping my own shoulders in the hallway afterwards and felt silly, but I might borrow the idea next time I am struggling."
+ },
+ {
+  "id": "N041",
+  "text": "配功夫茶的小吃要清淡：炒过的坚果、桂花糕、芒果干就很好，油腻的东西会盖住茶香。上周他随手抓了一把腰果，说比饼干好吃多了。下次多备一点，再看看有没有不甜腻的绿豆糕。"
+ },
+ {
+  "id": "I096",
+  "text": "Went to the optician for an eye test and was told my left eye has changed slightly, 度数加了二十五度。The assistant spent a long time asking whether I preferred the first lens or the second, 我始终说不清楚，最后选了第一个，因为看起来字母更黑一些。"
+ },
+ {
+  "id": "K025",
+  "text": "Sat on the stairs outside my flat for twenty minutes because 钥匙 was in the other coat. 邻居经过了三次，each time he asked if I was fine. 第三次他递给我一块饼干，and I accepted it without any shame."
+ },
+ {
+  "id": "L238",
+  "text": "那本畅销的人类简史读到一百多页就放下了。作者对每一次进化飞跃都讲得斩钉截铁,好像历史本来就该这样发生,一点不确定性都不肯承认。我宁愿去读一个会说“这里我们其实不知道”的人写的书。"
+ },
+ {
+  "id": "H205",
+  "text": "机械臂每次断电重启之后，第三个关节的零位都会偏一点点，累积起来相机和手的相对位置就对不上了。以后每次开机先走一遍回零程序，再让人确认读数，不能默认它是对的。"
+ },
+ {
+  "id": "J073",
+  "text": "纠结了好几周：折叠腔体能弯到快 90°，奇形怪状的物体也能包住，可是 casting 麻烦，上次还有 porosity；打印的柔性斜肋结构 Tom 喜欢，几天就能出 prototype，但到 45° 左右就到头，达不到 payload 目标。决定走折叠腔体，Tom 可以顺便把另一条路探一探。"
+ },
+ {
+  "id": "H169",
+  "text": "A man outside the hardware shop asked me to hold his terrier for two minutes while he went in for a single screw, and I stood there like a guard on duty. The dog leaned against my shin the whole time. When the man returned he said she never does that, and I walked home taller than I have felt in weeks."
+ },
+ {
+  "id": "N003",
+  "text": "Chicken thighs in cold water, brought to a simmer, then exactly 十八分钟. Straight into an ice bath, which keeps the meat juicy and the skin snappy. 这次的调味汁太酸了 and the pepper was dull; I need the freshly ground red variety from the hill county."
+ },
+ {
+  "id": "M133",
+  "text": "The home insurance renewal letter arrived with a price a third higher than last year, with no explanation, and a helpful phone number that leads to a menu with eleven options. I spent forty minutes comparing quotes online and saved enough for a decent dinner."
+ },
+ {
+  "id": "H183",
+  "text": "栏杆上挂着一只落单的小手套，红色的，像是谁特意放在那里等人认领。我每天路过都看一眼，今天终于有一只手把它拿走了。不知道为什么，我心里松了一口气。"
+ },
+ {
+  "id": "J138",
+  "text": "移民局要看到我们真的在 support 这位来访的研究者，所以邀请 document 里要写清楚 arrival 和 departure 的日期、monthly stipend，还有一句 lab 承担 accommodation 和生活费。Okafor 要签字，另外还要一封 supporting statement 讲他的背景和 project scope，formal 但不要吹。回程机票的日期还要再 double-check 一次。"
+ },
+ {
+  "id": "J192",
+  "text": "边叠衣服边听了一个 radio play，讲一个小镇上的邮差，每天送信，却从来没有一封信是给他的。结尾的时候有人给他寄了一张空白的明信片，他笑着收下了。我手里的衬衫叠到一半停住了，听完才继续。有时候没有什么大事，也能让一个晚上变得很完整。"
+ },
+ {
+  "id": "I202",
+  "text": "格律就像一组硬约束，五个字或七个字、平仄、对仗，你只能在合法的范围里找最好的那个词。Training a network under a penalty feels similar: 目标和限制互相拉扯，最后挤出来的答案反而更准。越是限制多，写出来的东西越有力量，我最近对这点很有体会。"
+ },
+ {
+  "id": "O014",
+  "text": "我很清楚这些事一说出口，母亲会立刻开始担心，然后天天追问，劝我回国找份稳定的工作。But if I stay silent I feel like I'm acting in a very long play. 也许等有了确定的结果再讲，到那时候我自己也想清楚了。"
+ },
+ {
+  "id": "J070",
+  "text": "Pulled the winter coats out of the back of the wardrobe to see which still fit and found a pair of gloves I thought I had lost two winters ago, one with a tiny hole in the thumb. Put them straight into my bag. It is the sort of small recovery that makes the whole week feel a bit lighter."
+ },
+ {
+  "id": "K244",
+  "text": "Found a forgotten script in my home folder that renames photographs by the date they were taken, and spent a surprisingly happy hour fixing it so it no longer stumbles on files without any date stored in them. Not related to research at all, but it left me in a good mood for the evening."
+ },
+ {
+  "id": "N201",
+  "text": "Bought a whole sea bream from the market stall and tried to fillet it myself with a YouTube video paused every ten seconds. The first side was a massacre, the second a bit tidier. I kept the bones for stock so it was not a total waste. Fishmongers clearly earn their money."
+ },
+ {
+  "id": "N171",
+  "text": "The queue at the post office was forty minutes long, and the woman in front of me carried a huge parcel wrapped in what looked like three duvet covers. She explained it was for her sister abroad and asked if I thought it was too heavy. I said I hoped not and we both laughed."
+ },
+ {
+  "id": "H033",
+  "text": "Tried asking a large vision-language model to watch each trial video and say whether the object ended up in the bowl. It agrees with my own scoring about nine times in ten, and the disagreements are interesting: it counts a pile that is balanced on the rim as success, which I do not. Not sure I would trust it for a paper, but it could save hours of watching clips."
+ },
+ {
+  "id": "N083",
+  "text": "The parcel from home got through customs and came with a handwritten note: slice the smoked pork thin, start it in cold water and steam about fifteen minutes with a dish underneath to catch the drippings. Vacuum-sealed meat keeps a couple of months in the deep freezer, never the fridge, apparently insects get in. I will fry it with spring garlic at the weekend."
+ },
+ {
+  "id": "H090",
+  "text": "Took a shirt to be dry-cleaned and the woman behind the counter asked what the stain was. I said probably soy sauce but possibly ink and she looked at me with a patience I have not earned in years. Ticket number 417, back on Thursday, if they do not lose it."
+ },
+ {
+  "id": "I226",
+  "text": "Someone pointed out after the talk that my red and green curves are indistinguishable for about one viewer in twelve. Went home and swapped them for a blue and orange pair with different line styles, and checked the figure in greyscale as well. It is a ten-minute fix I should have made years ago, and now I cannot unsee how many of my old figures rely on that red and green contrast."
+ },
+ {
+  "id": "M042",
+  "text": "Went to the market 买芒果，摊主说今天的刚到，让我先闻闻再挑。I did like a wine taster, 闻了半天，选了三个最软的。回到家切开，三个里有一个酸得龇牙，另外两个甜到发腻，and honestly that is the whole fun of it."
+ },
+ {
+  "id": "M019",
+  "text": "工作日七点前出门的话，整条河边小路几乎没人，水面安静，光线柔和，带上胶片机刚刚好。The path is well kept almost all the way. 路上想实验室的问题，有时反而想通了，不知道是不是脚下规律的节奏起了作用。"
+ },
+ {
+  "id": "H234",
+  "text": "Compared the view from the palm with the view from the ceiling on the picking task. The palm view is the better of the two but goes blind the moment the hand shades the target; the ceiling view never loses the target but misses the fine approach. Using both beats either alone, though feeding two image streams costs real time on the embedded board."
+ },
+ {
+  "id": "I111",
+  "text": "每一步预测下一个状态的时候都从分布里抽样，而不是直接取最可能的那个，so the model does not pretend to be certain where it is not. It runs on Atari with only a hundred thousand steps. 我关心的是类似的随机抽样对软物体的接触会不会更合适，毕竟同样的力每次变形都不太一样。"
+ },
+ {
+  "id": "L131",
+  "text": "Bought a battered secondhand paperback because someone had pencilled tiny arguments in the margins, and now reading it feels like sharing a bench with a stranger who disagrees with everything. By page forty I was taking sides. I am tempted to add my own notes in a different colour and leave a trail for the next owner."
+ },
+ {
+  "id": "H055",
+  "text": "抬头看见一架飞机在蓝天里拉出一条长长的白线，慢慢变粗、变淡。我站在人行道上看了很久，直到后面的人绕过去。忽然想到，我们每个人都在别人的头顶划过一条这样的线，谁也看不见。"
+ },
+ {
+  "id": "O029",
+  "text": "查了一下那座诗人故居冬天的开放时间，下午四点半就闭园，而且最好的光线大概在两点到三点之间。打算带两卷黑白胶卷，老树和溪边的青苔留到第二天早上去拍。门口附近如果有书店，想找一本小开本的诗集放进口袋。"
+ },
+ {
+  "id": "O250",
+  "text": "My mother's cousin sent me a long, rambling message full of voice clips about her new knee, and I answered in short bursts between tasks. It occurred to me that we are all more connected to relatives through small gestures than big events, and that I haven't made many lately."
+ },
+ {
+  "id": "L176",
+  "text": "There was a poetry night in the back room of a pub, ten pounds in a hat, a dozen people reading with shaking hands. One woman read about her father's allotment and I forgot to drink my pint. Makes me want to write something small and true and not show anyone for a year."
+ },
+ {
+  "id": "O045",
+  "text": "Week six of the squared notebook. My vertical strokes finally carry weight at the bottom, and the character for forever no longer looks like a startled insect. I still lose days whenever work gets heavy; the fix I'm trying is leaving the pen uncapped on the desk overnight so there is no excuse in the morning."
+ },
+ {
+  "id": "O153",
+  "text": "寺院门口排着长队，我转身走进旁边一座没人要看的小庙，几乎一个人也没有。阳光穿过红色的叶子落在青苔上，我站了二十分钟没拍照，只是看。后来翻相机，那几张最随意的反而最好。"
+ },
+ {
+  "id": "L235",
+  "text": "Planning 十月 film programme:预算 £80,roughly 五六场。Retrospective 那个 Russian director 必看,还要留一个 slot 给 something unexpected。Jess 负责 booking,Daniel 只发两个 suggestions,不然他会 overwhelmed,Sam 也许来一场 as a proper date。"
+ },
+ {
+  "id": "L170",
+  "text": "路边一个小孩一本正经地对他爸爸说,云是棉花做的,所以飞机有时会颠一下。他爸爸严肃地点头。我走过时差点撞上路灯。"
+ },
+ {
+  "id": "N143",
+  "text": "The wide converter for my little fixed-focal camera is about 180 quid. 很想要, but I will wait until the race is behind me, maybe June if the training keeps going. 现在还撑得住, and the camera is fine without it for another month or two."
+ },
+ {
+  "id": "L015",
+  "text": "Shooting 夜景 with a tripod:meter 读出 4 秒,but film 的灵敏度在 long shutter 下会掉,所以要 add 大概半档,colour 也会 shift 到 warm。黑白就好很多。没带 meter 的时候我就用 daylight 那条 rule of thumb,基本 never 错。"
+ },
+ {
+  "id": "L096",
+  "text": "Bath 里有只硬币大的 spider,我拿 glass 罩住,slide a postcard underneath,然后庄重地把它 carry 到花园,像一次 diplomatic mission。Flatmate 站在门口,像在看奇迹。"
+ },
+ {
+  "id": "M038",
+  "text": "给日常喝的分装了三个小铁罐，开封那天在盖子上写上日期，放得离灶台远一些，免得热气串味。隔一阵子对着库存翻一遍，快喝完的提前提醒自己别再多买。"
+ },
+ {
+  "id": "H074",
+  "text": "回看录下来的片段，有太多犹豫、来回试探和重复抓取。想先写个小脚本把明显不对的轨迹筛掉，比如手停在半空超过两秒的。但又怕筛得太狠，把真正困难情形的处理也一起删了。可能还得找个人手工抽查一小部分，再决定阈值。"
+ },
+ {
+  "id": "I016",
+  "text": "Went to a car boot sale and bought a brass bell for one pound, 铃声清脆得像小时候学校门口那一只。The seller told me it came from a railway station, though he could not remember which. 我把它挂在门把手上，现在每次开门都像在欢迎自己回家。"
+ },
+ {
+  "id": "N209",
+  "text": "Overheard a man on the phone say in a very calm voice, 我已经到了, I am standing exactly where you said, and then look around bewildered for a long time. 他等的人一直没出现, and I left before I found out how it ended."
+ },
+ {
+  "id": "M011",
+  "text": "出差住的酒店只有地下室的跑步机，我对着一面白墙跑了四十分钟，电视开着但没声音。履带上总觉得比外面轻松，却又单调得多。不是我会主动选的方式，但比一天都不动要好。"
+ },
+ {
+  "id": "J162",
+  "text": "去修眼镜的小店拧螺丝，老板用一把比针还细的螺丝刀十秒钟就弄好了，不收钱。我坚持要买一盒 lens cloth，他说不用，我还是放了两镑在台面上。出了门才发现，我的眼镜腿比刚才牢固得多，像是换了一副新的。"
+ },
+ {
+  "id": "L060",
+  "text": "A man was busking with a cello in the station underpass this morning, playing something slow and mournful that stopped the whole crowd for a few seconds. Nobody had planned to listen. I dropped in two pounds and realised I had been holding my breath."
+ },
+ {
+  "id": "M016",
+  "text": "Spent Saturday with Dad on a video call watching a mountain stage of a big stage race, both of us shouting at the screen when the favourite attacked. He knows more about the riders than I ever will. We agreed to do the same next weekend, a small ritual."
+ },
+ {
+  "id": "H008",
+  "text": "有一段预测画面过了三十多帧，手指已经糊成一团甚至消失了，可那个常用的清晰度分数居然还很高。因为糊一点的平均画面，比锐利但位置错了的画面更省惩罚。这种分数只看像素差，根本不关心夹爪还在不在，所以我准备换成直接看物体和手指的位置能不能读出来。"
+ },
+ {
+  "id": "H210",
+  "text": "给软手指加了一个速度上限，让它不管命令多大都只能按比较慢的节奏闭合。成功率几乎不变，但东西被捏变形的情况少了很多。有时候最有效的办法不是让网络学得更好，而是干脆限制它能做的最坏的事。"
+ },
+ {
+  "id": "L113",
+  "text": "楼下栏杆上别着一只小孩子的手套,是某个陌生人挂上去的,希望有人回来认领。已经四天了,我总是去看一眼。这只手套现在是我最不喜欢的牵挂。"
+ },
+ {
+  "id": "O094",
+  "text": "连开三周会，今天回到家把行李箱扔在门口，什么也不想收拾。下次只去真正有用的，其他的用线上参加。回想那些酒会上的寒暄，笑得脸都僵了，一半的话根本没有记住。"
+ },
+ {
+  "id": "L128",
+  "text": "Bakery 排到我时 froze 了,order 了前面那个人点的东西,明明想要别的。结果 fine,甚至 better than fine。别人的 choice 有时就是个 decent default。"
+ },
+ {
+  "id": "L233",
+  "text": "对比原著和 movie,原著 cold 得多:the planet 要逃离衰老的太阳,人类像在解一道 optimisation problem。电影加的亲情线很温暖,但我更相信 book 里那种 calculated despair。Liu 一直在重复同一个问题:what does a civilization pay to stay alive?"
+ },
+ {
+  "id": "H094",
+  "text": "如果只有一个普通摄像头，能不能估出物体离手有多远？用一个现成的单目深度网络试了一下，在桌面这种简单的场景里误差大约一两厘米，对粗略的接近阶段够用，但对最后的下压不够准。也许和手腕上的距离传感器搭配起来用。"
+ },
+ {
+  "id": "M087",
+  "text": "A stranger on the bus asked me to hold her bag while she searched for her ticket, 然后聊起她刚下班的夜班工作，how she folds napkins in a restaurant for four hours. 我听着觉得很有意思，一个陌生人突然把一整天交给我，then she got off at her stop."
+ },
+ {
+  "id": "N025",
+  "text": "房东终于回了邮件，只同意修水龙头，说下周一派人，其他两件事只字不提，还说霉斑是租客日常清洁的责任。我起草了一封强硬的回信：没有抽风机、窗缝又漏，这是结构问题，不是擦一擦能解决的。给他三周期限，不然就向市政府投诉，同时先去查清楚租客的权利。"
+ },
+ {
+  "id": "M250",
+  "text": "Visited a small family holding in the hills outside town: about two hectares of stepped fields, with haze still lying over the slopes at breakfast. The owner has worked the leaves for thirty years, but his son wants nothing to do with it, which he kept coming back to while we sat drinking. I felt oddly sad leaving."
+ },
+ {
+  "id": "M001",
+  "text": "Took a slow tumble on a wet manhole cover at a junction, no speed, just an embarrassing slide, and my helmet cracked on one side. Nothing hurt except pride. Now I have to decide whether to buy a new one or trust the crack. Obviously, buy a new one."
+ },
+ {
+  "id": "J167",
+  "text": "看了一篇讲紫外光固化树脂的文章，说那种材料几十秒就能硬，可以直接打印软的零件。我们现在浇一次硅胶要等四个小时，如果能换成光固化的东西，迭代速度快十倍。可是它的断裂伸长率差很多，拉两下就裂，完全不是同一回事，先收藏着以后再看。"
+ },
+ {
+  "id": "M002",
+  "text": "Dad opened the tightly rolled green from the mountain above the city last week, so I asked how he handles the rinse. He says the first pour is quick, ten seconds, just to wake the leaves, then proper steeping. He still keeps that old clay pot from the nineties and swears it improves everything. His talk of mountain mist made me homesick."
+ },
+ {
+  "id": "H036",
+  "text": "Learned to whistle with two fingers from a ten-year-old on the swing next to the bench, who explained it to me with the contempt of an expert. After eleven attempts I produced a single, fine, piercing note. A dog across the park looked up. I felt I had been admitted to something."
+ },
+ {
+  "id": "N054",
+  "text": "Bought a copybook for practising brush characters and a selection of Tang poems, 总共三十五镑, which is bearable. 打算每天抄一首, one poem every morning before work. The paper quality of the printed set is good, thicker than I expected."
+ },
+ {
+  "id": "O113",
+  "text": "Dad slipped into full dialect on the phone again and I realised I only half follow the newer slang he picked up from his neighbours. 妈妈在旁边笑着翻译，说他是在夸隔壁摊子的鱼“凶得很”，可那明明是个形容人的词。I'll record next week's chat so Sam can hear what my father really sounds like."
+ },
+ {
+  "id": "I229",
+  "text": "不去还原被遮住的像素，而是让网络预测这些区域在抽象空间里应该是什么样子。That seems more sensible to me, 因为像素里有太多无关紧要的纹理和光线噪声。听完讲座以后我在想，同样的办法能不能用在我们的压力曲线上，只猜发生了什么，而不是每一格的数值。"
+ },
+ {
+  "id": "N224",
+  "text": "犹豫要不要买一个高压锅，朋友们都说炖豆子和老牛肉只要原来三分之一的时间，非常省事。可是我家橱柜早就满了，而且我有个坏习惯，买来的厨房小电器用两次就闲置。先去借一个试试，再决定。"
+ },
+ {
+  "id": "I115",
+  "text": "Tried a tiny experiment with a sequence model that has no attention at all, 它把整段历史压成一个会不断更新的状态，所以长度再长，耗时也只是线性增长。For our rollouts of a few hundred steps it would be a lot cheaper than the usual approach. 还不确定它能不能记住很久以前的事，下周先在玩具任务上看看。"
+ },
+ {
+  "id": "O090",
+  "text": "帮爸爸挑了一支小巧的手电筒，三档亮度，机身是铝的，放进外套口袋也不鼓。又给妈妈选了一条深灰色羊毛围巾，想着配她那件旧大衣。回家前要先把电池拆出来放进手提行李，免得在安检被拦下。"
+ },
+ {
+  "id": "M172",
+  "text": "The rule from my therapist is never to raise two things at once. If the distance goes up, the speed stays easy; if I add something faster, the weekly total is frozen. Discomfort gets a score out of ten during the effort and again the next morning, and I only move on to the next stage if both numbers stay low."
+ },
+ {
+  "id": "J063",
+  "text": "The air gauge on the supply line twitches by a couple of kilopascals every time the pump's membrane fires, which makes the grip strength loop useless as it stands. A tiny ceramic across the supply pins helped a little, but averaging the last five samples did the real work, at the cost of about fifty milliseconds of delay that I can feel when the hand closes. If the lag starts to matter I would rather put a small buffer volume on the line than buy a gentler pump."
+ },
+ {
+  "id": "I209",
+  "text": "让一只五指的机械手在仿真里把方块转来转去，累积了相当于一万多年的练习，再原样搬到真实的手上。靠的是把摩擦、重量和颜色全都随机乱改，让网络别依赖任何一种固定设定。结果令人佩服，但我怀疑别的实验室没有这样的算力去复现。"
+ },
+ {
+  "id": "N029",
+  "text": "羊肩肉先放进冷冻室冻到半硬再下刀，才能片得薄而均匀。西北的那种香料籽要先在干锅里焙到出香，再略微压碎。炒的时候一定要分小批，锅里太挤肉就出水发灰。上次放的干辣椒偏多，伴侣吃得直吸气，下次减半。"
+ },
+ {
+  "id": "J076",
+  "text": "泵一震，air line 上的值就跳 2 kPa 左右，做 grip control 根本没法看。并一颗 ceramic 电容只好一点点，后来用软件取最近 5 个点的 mean，抖动降到半个 kPa，代价是大约 50 ms 的 lag，手合上的时候能感觉到。嫌慢的话再加个小 reservoir 或者换更安静的 pump。"
+ },
+ {
+  "id": "N020",
+  "text": "路上有个陌生人问我现在几点，我才发现自己忘了戴表，手机又在包里，翻了半天才找到。我说对不起，他说没关系，你已经比大部分人都诚实了。我不明白这句话的意思，后来想了一路，觉得他可能是在夸我。"
+ },
+ {
+  "id": "K073",
+  "text": "Bought an ergonomic keyboard 想缓解手腕的酸痛，前三天打字慢得像回到十岁。 I am told the muscle memory comes back after two weeks，现在只是想念原来的布局，并且怀疑自己是否会坚持下来。"
+ },
+ {
+  "id": "J147",
+  "text": "Marta 刚宣布九月起楼里施工，我们会少掉一半的 bench。要决定哪些东西进 storage，soft hand 的 rig 肯定要留在外面。还要问 Priya 哪些实验必须一直开着，旧的原型机大部分可以扔，再向 Marta 要标签和箱子。"
+ },
+ {
+  "id": "M235",
+  "text": "Tried the sauna at the leisure centre for the first time after a swim, and sat in the wooden heat for ten minutes with a retired man who told me his whole life story without once asking my name. I left light-headed and oddly happy, and slept like a stone."
+ },
+ {
+  "id": "N222",
+  "text": "A pigeon walked into the station hall and spent ten minutes strutting past the departure board as if checking its own train. Nobody chased it away. A man gave it a crumb from his sandwich and then looked embarrassed. I think I would like to be that pigeon for one day."
+ },
+ {
+  "id": "K174",
+  "text": "出差之前自己用硬纸板和马克笔做了一张折叠的纸棋盘，又用两种颜色的纽扣当棋子。很粗糙，但在火车上摊开来，旁边的小孩一直盯着看，还问我能不能教他。我很高兴。"
+ },
+ {
+  "id": "N215",
+  "text": "Looked at travel cover for the trip east. The cheapest policy excludes anything pre-existing and has a tiny limit for luggage, while the better one costs three times as much. I am fairly healthy but my camera gear alone would blow past the limit, so I need to read the small print carefully."
+ },
+ {
+  "id": "H172",
+  "text": "加一个很小的预测头，专门判断「这一帧手指是不是刚碰到东西」，让整个表示不要把突变的瞬间平滑掉。The idea is cheap enough to try on the old videos first，反正不需要重新采集。如果重建出来的抓取瞬间变清楚了，说明方向对，再去考虑别的传感器。"
+ },
+ {
+  "id": "M138",
+  "text": "Laid everything out the night before the event: number pinned on with both pins rather than the safety kind, three sachets of energy goo checked for use-by dates, petroleum jelly for the feet, an old hoodie to throw away at the start, travel card for the way home, and a light breakfast at seven. Ticking things off is half the calming effect."
+ },
+ {
+  "id": "H087",
+  "text": "想象训练的时候，每一步的状态要靠模型自己猜出来，不能用真实画面来纠正；只有在真机采集的序列上才可以看着真实画面更新。我上次把后者混进了策略的输入，策略看到的是作弊得来的信息，一部署就崩。以后在代码里把两条路径分成两个函数，名字写清楚。"
+ },
+ {
+  "id": "N236",
+  "text": "会议的酒店我先垫付了四个晚上，每晚大概一百四十镑，加上餐费，自己掏了六百四十镑。报销单已经交给实验室管理员两周了，她说还缺一张酒店的明细账单，对方只给了总额。我又发了邮件去催，希望下个月能拿到钱。"
+ },
+ {
+  "id": "L178",
+  "text": "把线缆抽屉整个倒进袋子里整理,发现十九个充电器,没一个能用在我现在的东西上。我没有扔掉,而是换了个顺序放回去,并把这算作进展。"
+ },
+ {
+  "id": "O107",
+  "text": "A parcel arrived with my name misspelled, 把我的姓拼成了一个完全不相干的英文词. I almost refused it, then opened it and found it was the right book anyway. 笑着签收，and decided the sender deserved a kind review for the speed, if not the spelling."
+ },
+ {
+  "id": "H174",
+  "text": "算了一下整条链路，从画面拍下来到电机真的动起来大概要 140 毫秒，which is why the arm oscillates during slow reaches，仿真里这一步几乎是零。 Either I inject the same delay into training or collect new clips under the real timing。把画面往回挪几帧只是一个权宜之计，不解决根本问题。"
+ },
+ {
+  "id": "O049",
+  "text": "A friend sent a voice message in her Sichuan dialect and I listened to it four times just for the pleasure of hearing it. It had that warm, slightly teasing swing that standard speech scrubs out. I recorded a reply in the same way, badly, and she laughed so hard she sent back a string of crying faces."
+ },
+ {
+  "id": "K020",
+  "text": "看一本老棋书的时候发现，同一个动作在不同语言里叫法完全不同，英文、日文和中文的术语各有各的来源。 It made me realise how much of a hobby 其实是一套共同语言，而不只是规则。"
+ },
+ {
+  "id": "L119",
+  "text": "The self-checkout told me there was an unexpected item in the bagging area for the fourth time. It was my own bag. A staff member came over, tapped the screen, and said, kindly, that it does that. We both stood looking at the machine as if it were a toddler."
+ },
+ {
+  "id": "N219",
+  "text": "A boy was feeding the ducks bits of bread near the pond, 他妈妈在后面小声说不要给太多, but he threw the whole slice. A goose came out of nowhere and took it, 大家都笑了. The boy looked at the goose, then at the sky, then ran off crying and laughing."
+ },
+ {
+  "id": "O123",
+  "text": "给妈妈写便条，写到“记得”两个字时笔停在半空：左边那个管说话的符号，到底该写压扁的还是完整的？想了一会儿才记起来，凡是站在字左边的就用简化的样子，只有独自成字或者在右边才写满。以后碰到“论”“谈”“语”，先看它站哪一边再落笔。"
+ },
+ {
+  "id": "N019",
+  "text": "He wants to get every sentence perfect in his head before speaking, 所以经常一句话也不说. I keep catching myself finishing his sentences, which is exactly what kills his confidence. Maybe a graded reader with pinyin would keep him motivated, 或者就让他再自己消化一个月, without new materials."
+ },
+ {
+  "id": "O221",
+  "text": "今天在家试着用旧床单做了一块餐桌布，剪刀、尺子、针线都摆了一桌子。第一条边缝得歪歪扭扭，拆了重来三次才终于直一点。虽然成品粗糙，但铺到桌上的时候发现颜色很搭，吃饭都比平常更香。"
+ },
+ {
+  "id": "I161",
+  "text": "眼镜的鼻托松了一边，戴着总是歪。去街角的眼镜店，师傅用小镊子拨了两下就好，没有收钱。我忍不住多买了一块擦镜布，算是回礼，其实家里已经有三块了。"
+ },
+ {
+  "id": "I176",
+  "text": "Saw a poster on actuators sealed inside a knitted sleeve, where the pattern of the stitches decides which way the whole thing bends when it fills with air. It is such a cheap way to steer motion without moulding anything. Could the same trick put a bit of grip texture on the inside of a finger? I would have to learn to knit first, which is a perfectly good excuse to ask my gran."
+ },
+ {
+  "id": "K075",
+  "text": "Rewrote the start-up scripts for the dual-arm rig in Python rather than XML. A declared argument picks the left or right namespace, so the same script starts either controller; clashing topic names are remapped, and parameters load from a YAML file whose layout mirrors the namespaces. Much less copy-pasting than before."
+ },
+ {
+  "id": "H109",
+  "text": "外卖小哥把筷子漏掉了，我只好用一把平时拌沙拉的叉子吃了一整盒盖浇饭，吃得出奇地认真。吃完才发现，没有筷子之后每一口都变得更慢更小，反而尝出了从来没注意过的酱汁的味道。以后也许该偶尔换一种方式吃饭。"
+ },
+ {
+  "id": "K071",
+  "text": "黑先杀白，白三个子挤在一二路，应手很窄。I stared at the corner for twenty minutes and tried four or five variations, 每次都发现白还能做出两只眼。正解的第一手是我完全没算进去的倒扑，所以关键的虎口少数了一个。Hardest puzzle in the whole set，也错得最冤。"
+ },
+ {
+  "id": "H114",
+  "text": "Spent the afternoon on why the sampler keeps choosing movement sequences that look wonderful on paper. It hunts for exactly the spots where the learned model is least sure, because that is where its predicted payoff is highest and nobody can contradict it. Subtracting a charge proportional to how much the prediction wobbles when I jiggle the input slightly keeps the optimiser on ground the model has actually seen. The size of that charge is now a knob I will have to tune on real trials."
+ },
+ {
+  "id": "N180",
+  "text": "每年一月之前都要报税: I need to dig out the interest certificates from the two banks and the Chinese account, plus the Etsy payout summary. 副业的钱其实不多, but the tax office expects it declared anyway. Registered long ago, so only the online form is left."
+ },
+ {
+  "id": "I166",
+  "text": "Run the whole generation process inside a small compressed picture instead of at full resolution, 然后最后再解码回来，算力一下子少了好几倍。The quality barely drops, because most of the pixels were redundant anyway. 我在想，我们的手指录像一帧也有几百万个像素，真正有用的信息其实只有几个手指的轮廓。"
+ },
+ {
+  "id": "O125",
+  "text": "The dining table has wobbled ever since we moved, and I finally fixed it by folding a square of cardboard four times and sliding it under the shortest leg. Embarrassingly simple. I put a glass of water on it to test and felt oddly proud watching the surface stay perfectly still."
+ },
+ {
+  "id": "H175",
+  "text": "桌面推物体的实验，五种形状：方块、圆柱、球、长方体和一个 L 形的。 Camera is a single 64 by 64 monochrome，30 帧每秒，两千个片段，推的距离十到五十厘米。光线每次保持一致，so the only variation is where the object starts。"
+ },
+ {
+  "id": "L220",
+  "text": "护照 booth 的 flash 太猛,我看上去像刚 escaped 的 convict,眼睛瞪得又圆又直。Shop assistant 看了一眼说 fine。以后十年 official 的我就是这副样子,I have made my peace,也不打算重拍了。"
+ },
+ {
+  "id": "M205",
+  "text": "条索紧结，颜色褐里透红，干闻有一股温暖的香料味，不冲鼻，还带点甜。第一泡汤色偏红，第三到第五泡最饱满，入口厚实，口水很快就出来，到第七八泡就淡了。用老紫砂壶泡，保温好，香气显得格外清楚。"
+ },
+ {
+  "id": "J101",
+  "text": "想弄一个共享的 calendar 来预约设备：printer、烘箱、plasma cleaner 都放进去，每个人只要点一个格子。现在大家靠聊天群喊，一半时间在撞车。试用了一周，唯一的问题是有人订了不取消，所以加了一条规矩，开始后十五分钟没人来就自动释放。"
+ },
+ {
+  "id": "H223",
+  "text": "Spent part of the afternoon reading about distilling a large network into a tiny one that fits on the arm's own little computer. The student only has to imitate the teacher's outputs, not solve the task, which sounds easier. What I do not know is whether it keeps the delicate moves near contact, or whether those are the first thing to be rounded away."
+ },
+ {
+  "id": "M045",
+  "text": "长跑前两个小时内不喝浓的，会把胃搅得很难受。A pot of light white afterwards is perfectly fine, 补水也顺便放松。时间表要跟周计划对着看，免得撞上。"
+ },
+ {
+  "id": "I128",
+  "text": "下班后绕路去看了那家一直路过却没进去的花店。The woman inside was repotting a cactus with bare hands and a calm face, 我看得入神。买了一小盆多肉，她叮嘱我一个月最多浇一次水，I will probably forget which month it was."
+ },
+ {
+  "id": "N024",
+  "text": "Started a thousand-piece jigsaw of a mountain village, because my aunt sent it as a present. The sky is the hardest part, a hundred shades of nearly identical blue. I have only managed the corners and part of the church. It sits on the table and quietly takes over the room."
+ },
+ {
+  "id": "O007",
+  "text": "Rented a fixed-price rail pass for a week in Europe and spent the evening plotting overnight routes on a paper map spread over the floor. The cheapest seat reservations vanish a month ahead, which no website mentions until you are halfway through paying. Might try the night service across the mountains just for the novelty of waking up in another country."
+ },
+ {
+  "id": "L010",
+  "text": "看 film 时我一直想不起那个 actor 是谁,脑子里转了一整晚,直到 credits 才发现他是几年前那部 series 里的 cheerful baker。Like finally 挠到了痒处,舒服极了,这种 tiny relief 比剧情还让我满足。"
+ },
+ {
+  "id": "O033",
+  "text": "Doing the sums on the ferry back, the lesson is plain: fill the tank before crossing the bridge, because the only station near the main town charges a premium, and self-cater at least breakfast. We also bought something from a bakery every single day without noticing. Next time I'm setting a daily cash limit in an envelope."
+ },
+ {
+  "id": "O239",
+  "text": "下周出差的行李清单：海报筒、名片、两个U盘（一个放包里一个塞在筒里）、转换插头和视频线。新买的充电宝要放进随身包，不能托运；投影仪的转接头准备两种。还得熨一件上台穿的衬衫，打印二十份论文摘要给想要的人。"
+ },
+ {
+  "id": "K141",
+  "text": "把实验室里散落的十几个小脚本整理成一个可以安装的包，加了入口命令和版本号。过程比想象的繁琐，但现在同事们装一次就能用，也不会再有人问我那个文件到底放在哪个文件夹里。"
+ },
+ {
+  "id": "K216",
+  "text": "Ate lunch on a bench and was joined by a very persistent wasp that circled my sandwich for ten minutes. I held still, it left, and I discovered I had been holding my breath. Strange how a small insect can turn an ordinary lunch break into an event."
+ },
+ {
+  "id": "M043",
+  "text": "Friday evening at the track: six hard efforts of two laps each, with a short jog between. The first three came out almost identical and felt controlled, then the clock crept up every time and the last two were a scrap. I suspect I arrived already drained from the week. Next time I will eat properly beforehand and start slightly slower."
+ },
+ {
+  "id": "H027",
+  "text": "What happens after deployment? Right now the network is frozen the moment I leave the lab, but the real arm drifts: the fingers get softer, the table gets a new scratch. A tiny amount of fine-tuning on the last ten trials could keep things on track. The risk is that a bad trial teaches it something wrong, so there needs to be a way to roll back."
+ },
+ {
+  "id": "O069",
+  "text": "Wei described our deadline scramble with the phrase about covering your own ears to steal a bell, and half the room who don't read Chinese asked him to say it twice. It's such a perfect example of how much a four-character phrase can compress. I should keep a running glossary so the group stops losing the best jokes in translation."
+ },
+ {
+  "id": "N225",
+  "text": "同事结婚，群里说要随份子钱，我不知道该给多少，问了几个人说法都不一样。最后包了一个中规中矩的红包，再附上一张手写的卡片。心里还是有点没底，因为不太清楚这边的人更看重心意还是金额。"
+ },
+ {
+  "id": "K135",
+  "text": "如果过程噪声和观测噪声都能当成正态的，整套状态估计就始终待在同一个家族里：线性变换之后还是正态，拿到观测之后后验也还是正态，所以不用请出粒子滤波那样的重武器。对软体手指的项目，这个假设合不合理，就是我首先要核对的东西。"
+ },
+ {
+  "id": "M088",
+  "text": "去花店买了一盆小小的多肉，店主叮嘱说不要天天浇水，一个月一次就够了。我连连点头，回家以后每天都忍不住去看它，担心它是不是渴了。需要学会的东西真多。"
+ },
+ {
+  "id": "K036",
+  "text": "手机相册里躺着两千多张截图，大部分是我已经想不起来的东西。花了一个晚上清理，留下了不到两百张。删到最后我停在一张写着一串电话号码的截图上，不知道是谁的，没舍得删。"
+ },
+ {
+  "id": "I024",
+  "text": "Sorted this month's bad trials into piles. By far the largest pile is the object sliding out of the fingers, then the slow loss of air pressure over half a minute, then the sensor baseline wandering once the room heats up, then a few ruptured chambers right where the tube enters. Seeing the percentages makes it obvious that the dramatic bangs are rare and the boring slow leaks are what ruin the afternoon."
+ },
+ {
+  "id": "N119",
+  "text": "她申请博士，截止日期是十二月十五号，要我写推荐信. I need her CV and a short list of what she actually built or contributed in the lab, maybe the camera calibration work. 先确认她的材料, then draft it, keeping it specific rather than generic praise."
+ },
+ {
+  "id": "L087",
+  "text": "把一周排了一遍:周六的长跑要吃掉大半天,周日要给家里打电话,所以只有工作日晚饭后那一截空档能留给琴。决定每天只练二十分钟,周末随心情,不内疚。试了一周居然没有讨厌它。"
+ },
+ {
+  "id": "K248",
+  "text": "下完一盘棋对着对手鞠一躬，是我在俱乐部学到的第一件事，比任何开局都早。这个小小的动作让输赢变得轻了一点，也让我明白，认真对待一个游戏，其实就是认真对待陪你玩的人。"
+ },
+ {
+  "id": "H247",
+  "text": "Decided to write down, before I look at the held-out results, exactly which four comparisons I intend to report. Otherwise I know myself: I will find the one that looks best and build the story around it. Putting the list in a dated file in the repository costs five minutes and makes the final tables easier to defend."
+ },
+ {
+  "id": "I052",
+  "text": "The window cleaner knocked unexpectedly and I had to pay him in coins, 凑了半天才凑够。He counted them out loud in front of me with a straight face. 我觉得有点羞愧，也有点好笑，decided to keep a note in the hallway for exactly this kind of situation."
+ },
+ {
+  "id": "H144",
+  "text": "晚上收到一个陌生号码的短信，说「Hi, is this still Tracy's number?」 I wrote back that I was sorry, wrong number，对方回了一个很长的道歉，还带着三个笑脸。 我盯着屏幕想，一个陌生人的一天里，我竟然成了一个小小的插曲。"
+ },
+ {
+  "id": "K054",
+  "text": "楼里有人在练小号，每天傍晚吹同一段，总在第三小节走调。我已经听得能在心里替他补上正确的音了。今天他居然一口气吹对了，我差点在厨房里鼓掌。"
+ },
+ {
+  "id": "M184",
+  "text": "反光背心终于买了，穿上像个工地工人，but better than being flattened by someone on a fixie. 手套还是问题：现在这双太厚，摸不到手机，最后一公里手冻得完全没用。Merino 的那件一个星期都不发臭，值。"
+ },
+ {
+  "id": "K211",
+  "text": "Training stalled, so I stopped guessing and walked the list. First suspect is always the step size, so I cut it by a factor of ten. Then I printed per-layer gradient norms and flagged anything above ten. Then I confirmed the short warm-up at the start was really running, because normalised networks hate big first steps. An oscillating curve usually means too much momentum in the optimiser."
+ },
+ {
+  "id": "H035",
+  "text": "做了一个小测试，把真实视频和模型想象出来的各十段混在一起放给组里的人看，让他们猜哪个是假的。 Priya got seven out of ten right，Wei only five，几乎是抛硬币。 好玩，但也有点吓人，因为这说明肉眼能分辨的画质对我们的任务其实没什么用。"
+ },
+ {
+  "id": "N239",
+  "text": "The shelf in the hallway has become a landing strip for junk mail, takeaway menus and letters addressed to people who moved out years ago. I spent ten minutes sorting it into three heaps: recycling, keep, shred. Tearing up a leaflet with my own name on it was oddly satisfying, and the shelf looks like furniture again."
+ },
+ {
+  "id": "I144",
+  "text": "朋友寄来一盒手工做的绿豆糕，including a hand-written note in tiny characters that I had to squint at. 里面写着她搬到了新城市，每天都会走错一次路。I ate three pieces at once and then felt guilty, so I wrapped the rest for tomorrow."
+ },
+ {
+  "id": "H224",
+  "text": "邻居晚上九点来敲门，借一把十字螺丝刀，说是要修孩子的玩具车。我翻了半天才找出来。他走了以后我才想起忘了问他叫什么名字，我们已经做了两年邻居。下次一定记得问。"
+ },
+ {
+  "id": "J011",
+  "text": "洗衣服的时候发现滤网里有一枚一英镑的硬币，不知道是什么时候掉进去的，上面已经变得有点发黑。用牙刷刷干净之后放在桌上，觉得自己捡到了一个小宝物。Sam说这是洗衣机给我的奖励，我决定把它放进储蓄罐。"
+ },
+ {
+  "id": "H017",
+  "text": "When I ordered a sandwich the girl wrote down Joe for my name, and I did not have the energy to explain, so I answered to it all lunchtime. It is the most restful I have felt in a week. Perhaps I should be called Joe more often."
+ },
+ {
+  "id": "N090",
+  "text": "冬天衣服晾在屋里总是干得很慢，现在用一个折叠晾衣架摆在暖气旁边，半夜起来能闻到一股潮潮的布料味。想想要不要买一台烘干机，可是电费和位置都是问题，还是先多开一点窗吧。"
+ },
+ {
+  "id": "I245",
+  "text": "A single regression head averages whenever there are two valid answers, so if people sometimes reach around the left and sometimes the right of an obstacle, the network learns to go straight through it. The alternative is to learn a score for every action given what is seen and then search for the best-scoring one. That lets the model hold two peaks at once. The price is an optimisation at run time for every action, which hurts at control rates."
+ },
+ {
+  "id": "I141",
+  "text": "有人做了一只带传感器的手套，戴上以后每个关节的弯曲度都能记下来。想借来让几位同学各抓一遍同样的物体，看看大家的手势有多不一样。不过手套的接线很容易松，一次录制中间断了两回，得先找个人帮忙把它固定好。"
+ },
+ {
+  "id": "L154",
+  "text": "Got a text from an unknown number saying, Hi Dan, are we still on for Friday? I replied that I was not Dan but hoped Friday went well. He sent back a thumbs-up. I feel unaccountably invested in whatever is happening on Friday."
+ },
+ {
+  "id": "I238",
+  "text": "Prettier frames do not by themselves prove the system understands anything about physics. A clip of a glass falling can look right while the glass passes through the table two frames later. For me the test is whether you could use the generator to choose between two actions and be right more often than chance. Until someone shows that, I would call the thing a very good film-maker, not a simulator."
+ },
+ {
+  "id": "O098",
+  "text": "Wandered into a church at lunchtime because a sign outside advertised a free organ recital, and ate my sandwich in the back pew while the notes rolled around the stone. The organist played something fast and slightly comic and then a slow hymn. Half the audience seemed to be retired; the other half were office workers on a break like me."
+ },
+ {
+  "id": "H117",
+  "text": "Dropped a full jar of pickled chillies on the kitchen floor，玻璃碎了一地，满屋子都是辣椒和醋的味道。 Cleaned for twenty minutes with gloves on，眼睛被熏得直流泪，Sam 在门口笑着递给我一副泳镜。 现在整个公寓都像一家川菜馆，不过我不介意。"
+ },
+ {
+  "id": "K038",
+  "text": "Added a tiny decorator that prints how long each function took, and found that the slowest part of my preprocessing is a string formatting call buried in a loop. Replaced it with a lookup table and the script went from nineteen seconds to under three. A satisfying fix for something that took five minutes to spot."
+ },
+ {
+  "id": "L084",
+  "text": "面包店排到我了,我却卡住,点了前面那个人点过的东西,明明想要的是别的。结果还不错,其实别人的选择有时是个不错的默认值。"
+ },
+ {
+  "id": "L210",
+  "text": "翻出一个旧盒子,找到了中学时读到哭的那本书,里面还夹着一张公交车票。我没有重读,但把它放回了书架最前面,而不是盒子的最底下。"
+ },
+ {
+  "id": "L095",
+  "text": "Turned up to a community choir taster night on a whim. We sang a round in four parts and for about thirty seconds the sound locked together and the hairs on my arms stood up. I am a poor singer but the feeling of being inside a chord with strangers is addictive."
+ },
+ {
+  "id": "J110",
+  "text": "进气管的倒刺那里漏气，压力从七十千帕一路往下掉。硅胶会慢慢从倒刺上爬回来，接头明显偏小，要么换口径大一点的倒刺，要么想办法把管子箍得更紧。另外这个位置本来就受力最大，如果重新设计，可能要做等离子处理，不然迟早也会开始分层。"
+ },
+ {
+  "id": "I006",
+  "text": "Our flat's boiler made a loud knocking sound at midnight, 像是有人在管道里敲门。I put a towel over my head and decided to deal with it in the morning. 早上它已经安静了，仿佛什么也没发生过，which is the most infuriating kind of problem."
+ },
+ {
+  "id": "J001",
+  "text": "After a full year of using a lid that almost fits, I found the right one for the big saucepan at the back of the cupboard, behind the biscuit tins. It sits perfectly flat with a small satisfying click. I put the old lid in the charity bag and felt a surprising pang of loyalty before closing the cupboard."
+ },
+ {
+  "id": "L130",
+  "text": "那部据说很忠实的电视版,我只看了六集就关了。节奏拖得很慢,原著里最迷人的物理推演和人物内心全被省掉了,只剩下漂亮的画面。流媒体那版还没决定要不要碰,怕又是同样的失望,不如回去翻书。"
+ },
+ {
+  "id": "O146",
+  "text": "Took a duvet and three towels to the launderette because my machine has been spluttering, and sat on a plastic chair watching the drum turn. A woman next to me folded sheets with the economy of a sailor. I read half a magazine, and the whole place smelled of warm cotton."
+ },
+ {
+  "id": "I071",
+  "text": "A neighbour brought round a plate of dumplings in return for me taking in her parcel last week, 还附了一小碟蘸料。They were slightly overcooked but I ate every one. I realised I do not even know her name, 下次见面一定要问问。"
+ },
+ {
+  "id": "K119",
+  "text": "When a script dies, I no longer squint at the last line of the traceback. I jump into the debugger after the crash, stand on the exact line that failed, walk up and down the call stack, and inspect every local variable. It is far more reliable than guessing from an error message, and the interactive prompt lets me try several expressions in a row."
+ },
+ {
+  "id": "K223",
+  "text": "My sweater came out of the wash two sizes smaller, which would be fine if I had a child. I have draped it over a chair in case it recovers. Everyone in the household has now tried it on and been disappointed in the same way."
+ },
+ {
+  "id": "O124",
+  "text": "A neighbour knocked to borrow a ladder and stayed for ten minutes on my doorstep to talk about their tomatoes. They had grown seven fruit this year, which they counted aloud with great seriousness. After they left, I stood in the hallway grinning at how ordinary and nice the whole exchange had been."
+ },
+ {
+  "id": "N038",
+  "text": "卧室窗户上方那块褐色的水渍从十月到现在大了差不多五厘米，颜色也更深了。我拍了几张照片，下午的自然光正好照在那个位置。我怀疑是屋顶或者外墙渗水，和浴室潮湿是同一个根源，房东必须找出原因，不然会一直扩散。明天把照片发给他，要求他尽快派人来看。"
+ },
+ {
+  "id": "O084",
+  "text": "Tried to return a pair of headphones to a shop and the assistant asked why, 我说声音有点闷，他戴上听了一下，点点头说确实. 退款只花了三分钟，no forms, no interrogation. 走出门我想，原来诚实地说出问题，有时候就是最简单的办法。"
+ },
+ {
+  "id": "N211",
+  "text": "Added up the energy bills for this cold season: roughly 149 for the first month, 165, then 207 in the coldest one, so we are already thirty-odd above last year with a month to go. 屋里还是冷, 我们只好穿两件毛衣. Not catastrophic, but the trend annoys me."
+ },
+ {
+  "id": "J208",
+  "text": "比了三种小芯片来读气室里的气：一个测海拔的 barometer、一个便宜的 resistive、还有 Freescale 那颗刚好 0 到 1 bar 的。Barometer 量程不对而且随温度漂，便宜那个要 conditioning 又吵；Freescale 输出跟供电成比例、很干净，所以选它。向 RS 下两个，再留时间拿 reference gauge 做十点标定。"
+ },
+ {
+  "id": "L017",
+  "text": "Spent forty minutes on hold with the broadband company to be told the problem was not with them. The hold music was a harp version of a song I like, which made me feel I was being gently insulted by someone I could not see."
+ },
+ {
+  "id": "K169",
+  "text": "Took a Fourier transform of the vibration signal from the test rig and found a sharp peak at fifty hertz with a smaller one at its double, which smells like the mains supply leaking in. Moving the power cable away from the signal wires should confirm it. Ordered some shielded cable just in case."
+ },
+ {
+  "id": "K209",
+  "text": "I play too often to keep corner sequences in my head, so I wrote down only the few I trust. Main principle: do not leave the 3-3 point open, or have a plan for the invasion. Keep an approach simple and consolidate; a single line of difference can change who has time. A couple of life-and-death puzzles beforehand also sharpen my eye for false eyes."
+ },
+ {
+  "id": "I080",
+  "text": "快递员把包裹放在了隔壁的门口，隔壁的邻居昨天刚搬走，新来的是一对年轻夫妻。敲门说明以后，他们很客气地把箱子抱出来，还问我要不要进去坐坐，说刚买了一箱橘子。我说下次吧，心里却很想去。"
+ },
+ {
+  "id": "L227",
+  "text": "有人在街角弹钢琴,没人收钱,只摆了一个小纸板写着“请随意”。我站着听完了一整首,曲子不熟,但那天的下午好像被它整理了一遍。"
+ },
+ {
+  "id": "I233",
+  "text": "Proposal for Thursday's session: whoever presents spends the time on what the article does not show, the controls that are missing, the claim the plots barely support, instead of summarising the successes. Forty minutes, no slides, and the presenter then leads the questions. I think people will study more carefully if they know they will be asked to criticise, and the polite silence we have now might finally break."
+ },
+ {
+  "id": "M165",
+  "text": "On holiday in Amsterdam I kept staring at the separate lanes, the little traffic lights just for bicycles, and grandmothers gliding along in dresses without helmets. London feels brutal by comparison. I came home resolved to write to the council, though I know it will go nowhere."
+ },
+ {
+  "id": "L159",
+  "text": "窗台上来了只鸽子,每天早晨都用一只橙色的眼睛盯着我,像是在思考人生。我放了一粒花生表示友好,它用极度轻蔑的眼神看了看我。"
+ },
+ {
+  "id": "M064",
+  "text": "The washing machine ate one sock again，每次都是一只，never a pair。我已经凑了一抽屉没有搭档的袜子，决定把它们配成不对称的搭配，从明天起穿着去上班，看有没有人注意。"
+ },
+ {
+  "id": "I093",
+  "text": "Three days on one opening paragraph, 每一版都像教科书的第一页。The real novelty is clear in my head, 可一落笔就变成空话。Maybe start from the failure in the lab and work backwards, 先把最具体的那个画面写下来，再回头补背景。"
+ },
+ {
+  "id": "K177",
+  "text": "Jacobian 要在每个新的估计点上重新算，千万别缓存，because the straight-line approximation only holds near the current point. 非线性一强，协方差的传播就开始骗人，the estimate slowly floats away while the estimator stays confident. 今天手腕的仿真里这个现象很明显。"
+ },
+ {
+  "id": "K128",
+  "text": "博物馆里展出一本手写的棋谱，墨迹已经淡了，but a few of the moves still had tiny corrections beside them. 看到有人当年在旁边修改自己的判断，我忽然觉得，我们记笔记的样子其实没怎么变。"
+ },
+ {
+  "id": "K001",
+  "text": "今天试着用左手刷牙，结果牙膏沾得满脸都是。一开始很好笑，后来变得有些沮丧：原来一件做了几十年的事，换一只手就这么陌生。我坚持了三天，现在已经有点像样了。"
+ },
+ {
+  "id": "O021",
+  "text": "A pigeon has started building a messy nest on the narrow ledge outside the bathroom window. I could shoo it away, but she looks so determined, carrying twigs one at a time with a very serious face. For now I'm leaving the blind down in that room and pretending the arrangement is mutual."
+ },
+ {
+  "id": "J034",
+  "text": "想给气路加一个消声器，把排气口那种嘶的一声压下去。实验室里有人在做别的实验，每次放气都像漏了气，大家都皱眉头。试了一小块海绵塞在出口，声音小了一半，可是放气变慢，动作也跟着拖。也许买一个现成的烧结铜消音头，价钱不贵，放气速度几乎不受影响。"
+ },
+ {
+  "id": "J117",
+  "text": "有个游客站在我们的门口拍了三分钟照片，我从窗帘后面看他，好像我家门是一个景点。后来才想起来，这栋楼的外墙有一幅 mural，大概是他想拍的对象。我却一直把它当成背景，从来没有认真抬头看过，明天出门的时候要仔细看看。"
+ },
+ {
+  "id": "N231",
+  "text": "下班路上看到一个人在路边卖手工做的木头小鸟，每一只都不一样，眼睛用一点黑漆点出来。摊主说这些是他在冬天一只一只削出来的。我挑了一只最小的，放在窗台上，它面朝外，好像也在看街。"
+ },
+ {
+  "id": "H073",
+  "text": "把要读的东西重新排了个序：那个靠大规模无标签视频学隐含动作的，听起来对我们的软手有点帮助，but I have not even opened it yet。 老的规划方法其实不用精读，只要弄懂它为什么被后来的取代。还有一篇会议论文，不确定值不值得花时间，先放到最后。"
+ },
+ {
+  "id": "N036",
+  "text": "超市收银台前，我前面的男人把十几个同样的罐头一个个放上传送带，一个牌子，一种口味，一点不乱。收银员忍不住问他是不是开店，他很认真地说，不，我只是很爱吃这个。大家都忍着笑，我也跟着低下了头。"
+ },
+ {
+  "id": "M227",
+  "text": "Finished the thousand-piece jigsaw of a harbour at dusk on the coffee table, and of course one piece was missing, right in the middle of the sky. I turned the box inside out, checked under the sofa, and found it eventually in the cat's bowl. The cat did not apologise."
+ },
+ {
+  "id": "O095",
+  "text": "Making a hit list for the first week back: spicy skewers cooked in a pot of red oil on plastic stools, sweet rice dumplings in chilli sauce, and the little egg cake that cost pennies outside our school gate. Will pester my friend 小雨 to drag me to whichever new stalls she trusts, and film everything on the old Olympus."
+ },
+ {
+  "id": "M030",
+  "text": "Debating a short event in six weeks as a fitness check before committing to the longer target. At the moment I just stack kilometres and do the weekly long one, so I do not know my real speed. Mistakes cost less over ten kilometres, and it is the right length to practise settling into a rhythm. Against: it eats a weekend and a chunk of training."
+ },
+ {
+  "id": "K132",
+  "text": "Orientation stored as three successive turns looks friendly, but when the middle angle reaches ninety degrees the first and third axes line up and a degree of freedom vanishes, which is awful for a wrist that pitches steeply while grasping. A compact form for saving and a matrix for kinematics works better."
+ },
+ {
+  "id": "N086",
+  "text": "家里的无线网络在卧室几乎没有信号，看视频总是转圈。我把路由器从书柜后面搬到客厅中间，信号一下子好了很多。原来只是被墙和书挡住了，之前还差点想换更贵的套餐。"
+ },
+ {
+  "id": "N078",
+  "text": "今天没有目的地地走了半个小时，突发奇想去数一路看到的红色东西：邮筒、消防栓、一辆双层巴士、一个小孩的雨衣、一扇门。数到第二十三个就是一个打翻的番茄酱瓶。这样走路，眼睛好像比平时更亮了一点。"
+ },
+ {
+  "id": "H095",
+  "text": "Is it possible to guess an object's mass just from how the pressure in the fingers changes as it is lifted off the table? Rough calculation says a hundred grams should shift the reading enough to see over the noise. If it works we would get a free heavy-or-light signal to condition the controller on, without adding any new hardware."
+ },
+ {
+  "id": "I152",
+  "text": "The thing I took away from the lecture-style survey is how treacherous it is to learn from a fixed pile of logged robot data. The agent trusts its own estimate for actions nobody ever tried, those estimates are wildly optimistic, and it happily steers straight toward them. So the methods all boil down to staying close to what the logs contain. For our tiny set of demonstrations that is good news, because staying close is what we can afford anyway."
+ },
+ {
+  "id": "H108",
+  "text": "Starting to think about releasing the recordings once the paper is out. Who hosts a few hundred gigabytes, what are the clips called, and do hands in the footage make anyone uncomfortable? Wei's hands are in a good third of them. I should ask him, and maybe blur the faces of anyone who walked through the background."
+ },
+ {
+  "id": "H028",
+  "text": "帮朋友搬家，整整三十箱书，每一箱都沉得像石头。电梯坏了，我们一箱一箱抬上四楼。搬完以后瘫在一堆空纸箱中间，叫了一份外卖，吃的时候谁都没说话。晚上回到家，胳膊抬不起来，却觉得很痛快。"
+ },
+ {
+  "id": "H138",
+  "text": "同一套配置跑五次，回报从 410 到 690 摆来摆去，so any single comparison is meaningless。 第三个随机初始化的 transformer 明显是离群点，where it falls to 69 percent。 现在规定最少五个种子，而且汇报的是整个范围，而不只是平均值。"
+ },
+ {
+  "id": "I077",
+  "text": "试了一下头戴式显示器，从机械臂的视角看桌面，居然很快就习惯了。如果用它来远程操作，也许可以录到更自然的示范。就是戴久了会头晕，一次最多二十分钟，我坐下去不到十分钟就想把它摘掉。"
+ },
+ {
+  "id": "K170",
+  "text": "Saddle point 的特征：二阶导矩阵的特征值有正有负，所以看上去平坦却不是极小值。Newton 的一步要解一个线性方程组，立方级的计算量，对几百万个参数来说是 completely hopeless，只好退回 SGD 或 Adam。不过 eigenvalue spectrum 能告诉我 loss surface 有多狭窄。"
+ },
+ {
+  "id": "O195",
+  "text": "A cousin on my father's side finally told me why my given name has that rare second character: my grandmother picked it from a line she liked in a book of folk tales and never explained it to anyone. I always assumed it meant something grand. Hearing it was chosen for a sound makes me like it more."
+ },
+ {
+  "id": "H023",
+  "text": "The reward predictor kept guessing 0.5 for everything because my occasional bonus of three or four made the target scale awkward. Compressing targets with a signed logarithm before regression, then undoing it afterwards, fixed it within an afternoon. What I like is that near zero the mapping is almost the identity, so the small successes do not get squashed away."
+ },
+ {
+  "id": "J054",
+  "text": "Had a dream that I was giving a lecture in an enormous empty hall and the microphone kept getting longer as I spoke. I woke up before anyone arrived. Not a particularly meaningful dream, I suspect, but the feeling of talking to rows of seats lingered through breakfast."
+ },
+ {
+  "id": "M236",
+  "text": "还没约步态分析，得抽空去店里让人看看我到底怎么落脚。Last month's ten-K came in at fifty-four minutes, bang on the speed I need，所以一小时五十五分以内这个目标不算幻想，前提是 the sore joint stays quiet through the build."
+ },
+ {
+  "id": "M145",
+  "text": "下载了一个睡前冥想的应用，跟着耳机里温柔的声音数呼吸。十分钟里我想了七件跟呼吸毫无关系的事，其中一件是明天早餐吃什么。结束时声音夸我做得很好，我有点心虚，又觉得有一点好笑。"
+ },
+ {
+  "id": "O132",
+  "text": "Trying to post a parcel of gifts to my parents and the customs form wants every item listed in English with a value. 茶叶、围巾、药膏，我一样样填，填到“药膏”时愣住了，because some medicines are restricted. Rang the post office, and a patient woman read me the whole list of banned things."
+ },
+ {
+  "id": "M242",
+  "text": "冲到第七遍，味道已经散了，像一个长长的下午走到了尾声。可手还是在重复同一个动作，把水倒进去，看汤色慢慢变清。反而是这时候，那种安静才真正沉下来。"
+ },
+ {
+  "id": "L089",
+  "text": "Booked a Saturday afternoon printing session at an enlarger bench in east London, sixty pounds, and I must bring three negatives. Still undecided: I will go back through the March contact sheets and pick frames whose shadows will not need heroic dodging. Scan everything first in case I ruin the originals."
+ },
+ {
+  "id": "N242",
+  "text": "Cooking tonight for the four days ahead: rice for the week, a big pot of braise, 卤蛋 simmered two hours (don't forget the rock sugar this time), roasted broccoli and carrots at 250. 明天腿会很酸, and my partner is travelling so the portions are smaller."
+ },
+ {
+  "id": "M200",
+  "text": "回到家坐着没事，一站起来下楼梯大腿前面就叫，鞍座那里也有点痛。倒是挺自豪的，没想到自己能撑下这么长的距离。记得今晚泡个热水澡，周末再骑个短的，别逞强。"
+ },
+ {
+  "id": "L243",
+  "text": "新买了一支笔,因为旧的写字会断水。新笔在纸上滑得像在冰面上,我开始到处找理由写点什么。完全是在纵容自己的虚荣心。"
+ },
+ {
+  "id": "I146",
+  "text": "Went to a friend's engagement party in a pub function room with a buffet of tiny sausages. I was given the job of guarding the cake from children. They were extremely polite and extremely organised in their plot. Failed once, narrowly, and nobody noticed because the icing was lovely and it was dark."
+ },
+ {
+  "id": "H112",
+  "text": "读到那篇大团队写的概览，有一句话我不同意：只要规模和数据足够，这类方法就能解决具身智能。他们用的环境几乎都是可控的，现实环境里分布变了会怎样，没人认真验证过。而且他们好像低估了样本效率的问题，我们的夹爪一天才能采五十条。"
+ },
+ {
+  "id": "J078",
+  "text": "订了五个量程五百克的小称重元件，想让每个指头同时压在各自的秤上，因为现在到底捏得多用力全靠猜，而学出来的控制器需要真实数值。支架用亚克力底板加一根竖着穿过打印导向块的铝杆，只有快换的接头和接触面才打印，全塑料的话会变形把读数搞坏。第一个焊了三次才成，焊盘总是连锡。"
+ },
+ {
+  "id": "I214",
+  "text": "Booked a table for four on a Friday and then realised only three people had said yes. 打电话改成三个人，对方说没问题，还加了一句「我们最喜欢小桌子」。I felt a little ridiculous for being so anxious about one empty chair."
+ },
+ {
+  "id": "O174",
+  "text": "听说隔壁小区有一家兴趣班在教篆刻，周末下午三个小时，一个人可以刻两方小印。我心动了很久，想刻一个自己的名字，也想刻一句诗。只是不知道手拿刀的时候稳不稳，先去看看再说吧。"
+ },
+ {
+  "id": "N049",
+  "text": "The little low table in the corner of the living room gets its best light around three or four in the afternoon, when winter sun reaches the tray. Three clay pots live in the cupboard underneath, though only the small one is used daily, plus a bamboo board and two white cups. The sockets were added specially for the boiler of water next to it."
+ },
+ {
+  "id": "H072",
+  "text": "抓起来之前能不能先判断这一抓会不会成功？ A tiny classifier on the pressure trace during the first half second could say lift or reposition。 这样可以少做很多无用的举起动作，也少掉一些东西。 Need about two hundred labelled attempts to train it。"
+ },
+ {
+  "id": "H043",
+  "text": "Never actually tested the soft hand against a plain two-finger rigid one on the same objects. Reviewers will ask. I suspect the rigid hand wins on boxes and loses on anything squashy, but a table with both columns would be a stronger argument than any amount of explaining. Borrowing the lab's spare parallel hand next week."
+ },
+ {
+  "id": "N246",
+  "text": "A child on the train asked her mother, quite loudly, why that man is so sad, and everyone around us suddenly studied their phones. 她指的是对面那个看窗外的人, who just smiled faintly. 小孩子不懂什么该问, which is probably a gift."
+ }
+]

@@ -1,0 +1,5 @@
+case class Reading(station: String, value: Double, accepted: Boolean)
+val totals: Map[String, Double] = readings
+  .filter(_.accepted)
+  .groupMapReduce(_.station)(_.value)(_ + _)
+println(totals.toSeq.sortBy(_._1).mkString("\n"))

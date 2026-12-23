@@ -1,0 +1,4 @@
+use std::sync::{Arc, Mutex};
+let shared = Arc::new(Mutex::new(Vec::<Measurement>::new()));
+let writer = Arc::clone(&shared);
+std::thread::spawn(move || writer.lock().unwrap().push(sample));

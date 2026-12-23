@@ -1,0 +1,6 @@
+@Composable
+fun StorageWarning(remainingBytes: Long) {
+    if (remainingBytes < 50_000_000L) {
+        Text(text = "Storage is running low", color = MaterialTheme.colorScheme.error)
+    }
+}

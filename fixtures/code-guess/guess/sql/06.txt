@@ -1,0 +1,4 @@
+INSERT INTO labels (slug, display_name)
+VALUES ('wetland', 'Wetland'), ('woodland', 'Woodland')
+ON CONFLICT (slug) DO UPDATE
+SET display_name = EXCLUDED.display_name;

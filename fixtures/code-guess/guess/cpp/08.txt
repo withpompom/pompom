@@ -1,0 +1,5 @@
+std::lock_guard<std::mutex> guard(queue_mutex);
+if (pending.empty()) return;
+auto task = std::move(pending.front());
+pending.pop_front();
+ready.emplace_back(std::move(task));

@@ -1,0 +1,4 @@
+def rolling_average(values, width: 5)
+  return enum_for(__method__, values, width: width) unless block_given?
+  values.each_cons(width) { |window| yield window.sum.fdiv(width) }
+end

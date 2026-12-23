@@ -1,0 +1,6 @@
+collections:
+  - slug: rivers
+    title: River surveys
+    fields:
+      - {name: depth, type: number, required: true}
+      - {name: clarity, type: enum, values: [clear, cloudy, muddy]}

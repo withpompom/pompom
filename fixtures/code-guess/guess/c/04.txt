@@ -1,0 +1,7 @@
+#include <string.h>
+int decode_header(const char *input, struct header *out) {
+  char name[24] = {0};
+  if (sscanf(input, "%23s %u", name, &out->version) != 2) return -1;
+  memcpy(out->name, name, sizeof name);
+  return 0;
+}

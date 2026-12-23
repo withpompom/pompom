@@ -1,0 +1,1 @@
+35mm for the OM-1: £14/roll + £12 dev = £26 for 36 frames. Keep it to two rolls/month max, so £52 monthly on film. Check [[Lab prices]] for cheaper options on scanning. [[Film stock shortlist]] has the ones worth shooting within budget. #money/budget

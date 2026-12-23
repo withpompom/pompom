@@ -1,0 +1,4 @@
+Searching retained snapshots...
+Matched 4 snapshots between 1 April and 18 April.
+Estimated restore size: 28.4 MB
+The current files have not been replaced.

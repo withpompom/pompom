@@ -1,0 +1,5 @@
+prices = items.filter_map do |item|
+  next unless item.available?
+  [item.sku, item.price_cents]
+end.to_h
+puts "priced #{prices.length} items"

@@ -1,0 +1,3 @@
+198.51.100.24 - editor [18/Apr/2026:11:34:18 +0000] "POST /drafts/38 HTTP/2.0" 204 0
+198.51.100.24 - editor [18/Apr/2026:11:34:20 +0000] "GET /drafts/38/preview HTTP/2.0" 200 18103
+198.51.100.24 - editor [18/Apr/2026:11:34:21 +0000] "GET /assets/preview.css HTTP/2.0" 304 0

@@ -1,0 +1,6 @@
+var label = ticket switch
+{
+    { Priority: > 8, IsOpen: true } => "urgent",
+    { IsOpen: false } => "closed",
+    _ => $"queue {ticket.QueueName}"
+};

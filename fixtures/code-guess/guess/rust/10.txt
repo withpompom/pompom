@@ -1,0 +1,5 @@
+#[test]
+fn accepts_an_empty_payload() {
+    let encoded = encode_packet(&[]).unwrap();
+    assert_eq!(decode_packet(&encoded).unwrap(), Vec::<u8>::new());
+}

@@ -1,0 +1,6 @@
+template<std::size_t N>
+std::bitset<N> occupied_slots(const std::array<bool, N>& slots) {
+    std::bitset<N> mask;
+    for (std::size_t i = 0; i < N; ++i) mask.set(i, slots[i]);
+    return mask;
+}

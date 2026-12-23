@@ -1,0 +1,5 @@
+<aside aria-labelledby="weather-heading">
+  <h2 id="weather-heading">明天的行程</h2>
+  <p>上午沿河散步，下午参观温室。</p>
+  <p><strong>请带雨衣。</strong>山路可能比较湿滑。</p>
+</aside>

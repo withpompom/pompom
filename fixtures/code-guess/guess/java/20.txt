@@ -1,0 +1,6 @@
+// 保留最早出现的标签
+Set<String> labels = new LinkedHashSet<>();
+for (String label : rawLabels) {
+    if (!label.isBlank()) labels.add(label.strip());
+}
+System.out.println("标签数量：" + labels.size());

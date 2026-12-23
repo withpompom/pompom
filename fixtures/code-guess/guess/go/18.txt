@@ -1,0 +1,6 @@
+// 读取配置文件并保留错误原因
+func readConfig(path string) ([]byte, error) {
+    content, err := os.ReadFile(path)
+    if err != nil { return nil, fmt.Errorf("读取配置失败: %w", err) }
+    return content, nil
+}

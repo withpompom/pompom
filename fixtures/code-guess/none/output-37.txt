@@ -1,0 +1,4 @@
+Interface        RX bytes      TX bytes      RX errors   TX errors
+loopback         1824108       1824108       0           0
+ethernet         91827412      2819448       0           0
+wireless         0             0             0           0

@@ -1,0 +1,5 @@
+normaliseLabel :: Text -> Text
+normaliseLabel = Text.toLower . Text.strip
+
+uniqueLabels :: [Text] -> Set Text
+uniqueLabels = Set.fromList . filter (not . Text.null) . map normaliseLabel

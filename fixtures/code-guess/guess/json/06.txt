@@ -1,0 +1,8 @@
+{
+  "invoice": "INV-0268",
+  "items": [
+    {"description": "Survey prints", "quantity": 12, "unitCents": 450},
+    {"description": "Delivery", "quantity": 1, "unitCents": 800}
+  ],
+  "paidAt": null
+}

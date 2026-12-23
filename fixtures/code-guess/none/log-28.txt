@@ -1,0 +1,5 @@
+[11:48:01] Step 1 of 4: obtain build inputs
+[11:48:04] Step 2 of 4: compile command line tools
+[11:48:23] Step 3 of 4: package platform archive
+[11:48:25] Step 4 of 4: retain checksums as an artefact
+[11:48:26] Completed; workspace will be removed after retention expires

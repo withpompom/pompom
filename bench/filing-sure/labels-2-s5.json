@@ -1,0 +1,1258 @@
+[
+  {
+    "id": "S1039",
+    "labels": ["Photography/Ektar 100 notes.md"],
+    "why": "Adds a faces observation for Ektar 100, which the note covers"
+  },
+  {
+    "id": "S0722",
+    "labels": [],
+    "why": "Parcel nuisance, no note subject"
+  },
+  {
+    "id": "S1444",
+    "labels": ["Projects/Gripper/Wei tactile idea.md"],
+    "why": "GelSight in the finger is the note idea; next step is asking Priya about optics"
+  },
+  {
+    "id": "S0917",
+    "labels": [],
+    "why": "Invitation; link alone is not enough"
+  },
+  {
+    "id": "S0724",
+    "labels": [],
+    "why": "No note on the computer"
+  },
+  {
+    "id": "S0330",
+    "labels": ["Work/Lab/Marking rubric.md"],
+    "why": "Changes rubric weights"
+  },
+  {
+    "id": "S0758",
+    "labels": ["Maths/ELBO.md"],
+    "why": "Question and next step on the ELBO derivation"
+  },
+  {
+    "id": "S1480",
+    "labels": ["Tea/龙井.md"],
+    "why": "Water temperature for this Longjing"
+  },
+  {
+    "id": "S1101",
+    "labels": ["Running/Shoes.md"],
+    "why": "Pegasus feel after return to running"
+  },
+  {
+    "id": "S0380",
+    "labels": ["Research/World models/Checkpoint selection.md"],
+    "why": "Why not to select by loss"
+  },
+  {
+    "id": "S0475",
+    "labels": ["People/妈妈生日.md"],
+    "why": "Call time and time difference for the birthday"
+  },
+  {
+    "id": "S1142",
+    "labels": ["Cooking/Miso aubergine.md"],
+    "why": "Second attempt at the dish"
+  },
+  {
+    "id": "S0103",
+    "labels": ["Photography/Scanner workflow.md"],
+    "why": "Scan resolution advice"
+  },
+  {
+    "id": "S0301",
+    "labels": ["Projects/Gripper/Noise in pressure readings.md"],
+    "why": "Moving average lag and median filter"
+  },
+  {
+    "id": "S1044",
+    "labels": ["Films/Friday film night rules.md"],
+    "why": "Pick rota and phones rule"
+  },
+  {
+    "id": "S0863",
+    "labels": [],
+    "why": "Rain diary"
+  },
+  {
+    "id": "S0414",
+    "labels": ["Papers/DDIM.md"],
+    "why": "Few steps make the 10 Hz loop feasible"
+  },
+  {
+    "id": "S0056",
+    "labels": ["Books/Library vs buying.md"],
+    "why": "Spending against borrowing"
+  },
+  {
+    "id": "S0861",
+    "labels": ["Cooking/腌菜盐度计算.md"],
+    "why": "Salt by water weight table"
+  },
+  {
+    "id": "S0697",
+    "labels": ["Chinese/月亮的诗.md"],
+    "why": "Moon poem recall"
+  },
+  {
+    "id": "S1290",
+    "labels": ["Code/matplotlib for papers.md"],
+    "why": "Colourblind palette for figures"
+  },
+  {
+    "id": "S0364",
+    "labels": ["Papers/Dreamer v1.md"],
+    "why": "Dreamer against PlaNet CEM"
+  },
+  {
+    "id": "S0499",
+    "labels": ["Research/Robot learning/Seeds.md"],
+    "why": "Seed count rule"
+  },
+  {
+    "id": "S0067",
+    "labels": [],
+    "why": "Diary mention of cluster outage only"
+  },
+  {
+    "id": "S0434",
+    "labels": ["Work/Lab/Expenses receipts.md"],
+    "why": "Itemised PDF receipts rule"
+  },
+  {
+    "id": "S0355",
+    "labels": ["Work/Lab/Expenses receipts.md"],
+    "why": "Itemised receipts for the trip"
+  },
+  {
+    "id": "S0833",
+    "labels": ["Home/家里的茶桌.md"],
+    "why": "Afternoon light at the tea table"
+  },
+  {
+    "id": "S1286",
+    "labels": ["Films/Sam 的中文电影入门.md"],
+    "why": "Documentary suggestion for Sam"
+  },
+  {
+    "id": "S1417",
+    "labels": [],
+    "why": "List of re-reads, no single subject"
+  },
+  {
+    "id": "S0509",
+    "labels": ["Travel/武夷山茶山.md"],
+    "why": "Day two lunch at the farmer home"
+  },
+  {
+    "id": "S0245",
+    "labels": [],
+    "why": "No ramen note"
+  },
+  {
+    "id": "S1260",
+    "labels": ["Projects/Gripper/Sam 问 soft robotics 是什么.md"],
+    "why": "Sam question about soft robots"
+  },
+  {
+    "id": "S0306",
+    "labels": ["Research/World models/Wrist vs overhead camera.md"],
+    "why": "Same results and compute figures"
+  },
+  {
+    "id": "S0229",
+    "labels": [],
+    "why": "Admin errand"
+  },
+  {
+    "id": "S1061",
+    "labels": ["Research/World models/周末补实验.md"],
+    "why": "Seed reruns for the weekend"
+  },
+  {
+    "id": "S0962",
+    "labels": ["Photography/摄影书单.md"],
+    "why": "Photography book list item and library first"
+  },
+  {
+    "id": "S0403",
+    "labels": ["Home/Descaling the kettle.md"],
+    "why": "Citric acid effect"
+  },
+  {
+    "id": "S0079",
+    "labels": ["Cooking/Wok hei.md"],
+    "why": "Preheating on the electric hob"
+  },
+  {
+    "id": "S1151",
+    "labels": ["Books/乡土中国.md"],
+    "why": "Reading of chapter 3"
+  },
+  {
+    "id": "S1420",
+    "labels": ["Go/黑白之间.md"],
+    "why": "Playing Go after a bad data day"
+  },
+  {
+    "id": "S0055",
+    "labels": ["People/外婆.md"],
+    "why": "Speak slowly on the phone"
+  },
+  {
+    "id": "S0342",
+    "labels": ["Maths/Jensen inequality.md"],
+    "why": "Rederiving Jensen for ELBO"
+  },
+  {
+    "id": "S0877",
+    "labels": ["Cooking/鱼香茄子.md"],
+    "why": "Microwave step reduces oil"
+  },
+  {
+    "id": "S0820",
+    "labels": ["Chinese/本周成语.md"],
+    "why": "Idiom of the week"
+  },
+  {
+    "id": "S0819",
+    "labels": ["Music/Sunday call 之后.md"],
+    "why": "Picking up the guitar after the call"
+  },
+  {
+    "id": "S0520",
+    "labels": ["Ideas/为什么做软体手爪.md"],
+    "why": "Egg story for the note"
+  },
+  {
+    "id": "S0638",
+    "labels": ["Go/每日死活题.md"],
+    "why": "Daily five problems and first moves"
+  },
+  {
+    "id": "S0852",
+    "labels": ["Cooking/蒜泥白肉.md"],
+    "why": "Cooling the pork and sauce rest"
+  },
+  {
+    "id": "S0392",
+    "labels": ["Research/World models/MPC replan frequency.md"],
+    "why": "Replan every four steps"
+  },
+  {
+    "id": "S1461",
+    "labels": ["Running/Victoria Park loop.md"],
+    "why": "Loop length and weekend crowds"
+  },
+  {
+    "id": "S0261",
+    "labels": ["Research/Robot learning/Seeds.md"],
+    "why": "Sign flipped, n=5"
+  },
+  {
+    "id": "S0795",
+    "labels": ["Home/房东又涨租了.md"],
+    "why": "Next steps repair list sent"
+  },
+  {
+    "id": "S1360",
+    "labels": ["Home/Spring balcony 计划.md"],
+    "why": "Budget overrun"
+  },
+  {
+    "id": "S0433",
+    "labels": ["Maths/KKT conditions.md"],
+    "why": "Complementary slackness"
+  },
+  {
+    "id": "S0601",
+    "labels": ["Tea/茶荷坏了.md"],
+    "why": "Damaged tea scoop"
+  },
+  {
+    "id": "S0125",
+    "labels": ["Tea/Postcard Teas.md"],
+    "why": "Sampler arrival"
+  },
+  {
+    "id": "S0198",
+    "labels": ["Running/Shoe rotation mileage.md"],
+    "why": "Mileage and retirement"
+  },
+  {
+    "id": "S1404",
+    "labels": ["Cycling/爸妈问我骑车安全吗.md"],
+    "why": "Parents asking about safety"
+  },
+  {
+    "id": "S1472",
+    "labels": ["Projects/Gripper/手指内腔 design.md"],
+    "why": "Rib spacing comparison"
+  },
+  {
+    "id": "S1456",
+    "labels": ["Cycling/Brighton ride plan.md"],
+    "why": "Date change and rebooking"
+  },
+  {
+    "id": "S0677",
+    "labels": ["Books/苏轼词摘.md"],
+    "why": "Favourite poem"
+  },
+  {
+    "id": "S1130",
+    "labels": ["Running/Tempo Tuesday.md"],
+    "why": "Tuesday threshold session"
+  },
+  {
+    "id": "S0450",
+    "labels": ["Home/Descaling the kettle.md"],
+    "why": "Citric acid not vinegar"
+  },
+  {
+    "id": "S1239",
+    "labels": ["Code/reproducibility seeds.md", "Code/world model eval harness.md"],
+    "why": "Seed handling in the harness and data loader workers"
+  },
+  {
+    "id": "S0690",
+    "labels": ["Chinese/杜甫草堂.md", "Books/杜甫与草堂.md"],
+    "why": "Plans for the visit"
+  },
+  {
+    "id": "S0943",
+    "labels": [],
+    "why": "Dream, not the book"
+  },
+  {
+    "id": "S0840",
+    "labels": ["Books/余华 vs Ishiguro.md"],
+    "why": "Comparison to extend"
+  },
+  {
+    "id": "S0610",
+    "labels": ["Cooking/东坡肉.md"],
+    "why": "Stewing result and sugar"
+  },
+  {
+    "id": "S1212",
+    "labels": ["Photography/Light in November.md"],
+    "why": "Light observation"
+  },
+  {
+    "id": "S1081",
+    "labels": ["Cooking/Hotpot night 火锅.md", "People/Hotpot 火锅 guests.md"],
+    "why": "Hotpot plan and guest diet"
+  },
+  {
+    "id": "S0418",
+    "labels": ["Maths/KKT conditions.md"],
+    "why": "Forgotten condition"
+  },
+  {
+    "id": "S1155",
+    "labels": ["Chinese/春晓.md"],
+    "why": "Explaining the poem"
+  },
+  {
+    "id": "S1066",
+    "labels": ["Books/Sam's book recs.md"],
+    "why": "Sam progress and next book"
+  },
+  {
+    "id": "S1011",
+    "labels": ["Tea/肉桂.md"],
+    "why": "Second purchase and roast"
+  },
+  {
+    "id": "S1259",
+    "labels": ["Chinese/Why 的 is hard to teach.md"],
+    "why": "Teaching difficulty"
+  },
+  {
+    "id": "S1057",
+    "labels": ["Films/饮食男女 Eat Drink Man Woman.md"],
+    "why": "Rewatch and cooking idea"
+  },
+  {
+    "id": "S0494",
+    "labels": ["Running/Fuelling.md"],
+    "why": "Oats and gels"
+  },
+  {
+    "id": "S1469",
+    "labels": ["Research/World models/Paper 2 outline.md"],
+    "why": "Core claim for intro"
+  },
+  {
+    "id": "S0508",
+    "labels": ["Travel/福建行程 (Travel).md"],
+    "why": "Xiamen stay booking"
+  },
+  {
+    "id": "S1471",
+    "labels": ["People/Why do I go quiet.md"],
+    "why": "Deadline pattern and telling Jess"
+  },
+  {
+    "id": "S1366",
+    "labels": ["Maths/Kalman filter.md", "Maths/卡尔曼增益 derivation.md"],
+    "why": "Gain as uncertainty weighting"
+  },
+  {
+    "id": "S1422",
+    "labels": ["Research/World models/为什么要预测而不是重建.md"],
+    "why": "Prediction versus reconstruction"
+  },
+  {
+    "id": "S0040",
+    "labels": ["Tea/养壶.md"],
+    "why": "Pot care routine"
+  },
+  {
+    "id": "S0925",
+    "labels": ["Research/World models/实验清单 for the submission.md"],
+    "why": "Must-have experiments"
+  },
+  {
+    "id": "S0557",
+    "labels": ["Travel/Gifts for parents.md"],
+    "why": "Gifts for parents"
+  },
+  {
+    "id": "S0549",
+    "labels": ["Chinese/Measure words cheat sheet.md"],
+    "why": "Measure word 把"
+  },
+  {
+    "id": "S0883",
+    "labels": ["Films/电影里的古诗.md"],
+    "why": "Finding full poems from films"
+  },
+  {
+    "id": "S0555",
+    "labels": ["Home/Landlord emails.md"],
+    "why": "Landlord reply"
+  },
+  {
+    "id": "S1437",
+    "labels": ["Home/Flat inventory.md"],
+    "why": "Oven entry photo"
+  },
+  {
+    "id": "S0317",
+    "labels": ["Work/Lab/报销流程.md"],
+    "why": "Claim steps and wait"
+  },
+  {
+    "id": "S0456",
+    "labels": ["Projects/Gripper/Cure time vs temperature.md"],
+    "why": "Room-temperature cast result"
+  },
+  {
+    "id": "S1126",
+    "labels": ["Books/围城 摘抄.md"],
+    "why": "Quote and talk with Sam"
+  },
+  {
+    "id": "S0994",
+    "labels": ["Projects/Gripper/Leak at finger base.md"],
+    "why": "Leak cause"
+  },
+  {
+    "id": "S1117",
+    "labels": [
+      "Research/World models/世界模型和物理直觉.md",
+      "Research/World models/Object permanence test.md"
+    ],
+    "why": "Physics intuition and test to draft"
+  },
+  {
+    "id": "S1429",
+    "labels": ["Tea/Tea log 2024.md"],
+    "why": "Tasting addendum"
+  },
+  {
+    "id": "S0603",
+    "labels": ["Home/花椒盆栽.md"],
+    "why": "Seedling leaves"
+  },
+  {
+    "id": "S0345",
+    "labels": [
+      "Research/World models/Seed variance.md",
+      "Research/World models/Results table v3.md"
+    ],
+    "why": "Seed outlier on transformer"
+  },
+  {
+    "id": "S0236",
+    "labels": [],
+    "why": "Family chat"
+  },
+  {
+    "id": "S0130",
+    "labels": ["Home/Cleaning rota.md"],
+    "why": "Swapped chores"
+  },
+  {
+    "id": "S0923",
+    "labels": ["Code/训练不收敛排查.md"],
+    "why": "Convergence checklist"
+  },
+  {
+    "id": "S1214",
+    "labels": ["Projects/Gripper/Paper deadline timeline.md"],
+    "why": "Deadline pressure"
+  },
+  {
+    "id": "S1006",
+    "labels": ["Papers/I-JEPA.md"],
+    "why": "Relevance to tactile work"
+  },
+  {
+    "id": "S0146",
+    "labels": ["Code/tmux 快捷键.md", "Code/tmux basics.md"],
+    "why": "Zoom and rename keys"
+  },
+  {
+    "id": "S0472",
+    "labels": ["Papers/颗粒阻塞抓手.md"],
+    "why": "Jamming gripper example"
+  },
+  {
+    "id": "S0623",
+    "labels": ["Chinese/提笔忘字.md"],
+    "why": "Forgotten character"
+  },
+  {
+    "id": "S0949",
+    "labels": ["Films/电影里的古诗.md"],
+    "why": "Copying film poems"
+  },
+  {
+    "id": "S0529",
+    "labels": ["Running/跑步日志 五月.md"],
+    "why": "Week three log"
+  },
+  {
+    "id": "S1150",
+    "labels": ["Books/杜甫与草堂.md", "Chinese/杜甫草堂.md"],
+    "why": "Visit plans with film"
+  },
+  {
+    "id": "S0171",
+    "labels": ["Cycling/Near miss on Mare Street.md"],
+    "why": "Another incident"
+  },
+  {
+    "id": "S0020",
+    "labels": ["Books/Ishiguro ranked.md"],
+    "why": "Ranking question"
+  },
+  {
+    "id": "S0480",
+    "labels": ["Projects/Gripper/Wei tactile idea.md"],
+    "why": "GelSight lighting limit"
+  },
+  {
+    "id": "S0967",
+    "labels": ["Running/Heart rate zones.md"],
+    "why": "Steady heart rate at pace"
+  },
+  {
+    "id": "S0087",
+    "labels": ["People/Daniel Go games.md", "Go/Game review vs Daniel.md"],
+    "why": "Rematch plan"
+  },
+  {
+    "id": "S0497",
+    "labels": ["Papers/Chinchilla.md"],
+    "why": "Applicability question"
+  },
+  {
+    "id": "S0062",
+    "labels": ["Maths/ELBO.md", "Maths/KL divergence.md"],
+    "why": "ELBO gap equals KL"
+  },
+  {
+    "id": "S0826",
+    "labels": ["Tea/晚上喝茶睡不着.md"],
+    "why": "Another late tea case"
+  },
+  {
+    "id": "S1037",
+    "labels": ["Work/Meetings/2026-04-08 Funding review prep.md"],
+    "why": "Funding review prep worry"
+  },
+  {
+    "id": "S0738",
+    "labels": ["Go/神之一手.md"],
+    "why": "Old game move"
+  },
+  {
+    "id": "S0344",
+    "labels": ["Projects/Gripper/浇注失败记录.md"],
+    "why": "Casting record"
+  },
+  {
+    "id": "S0003",
+    "labels": ["Cooking/Wok hei.md"],
+    "why": "Carbon steel and batches"
+  },
+  {
+    "id": "S1438",
+    "labels": ["Cycling/小时候在成都骑车.md"],
+    "why": "Fuzzy road memory"
+  },
+  {
+    "id": "S0464",
+    "labels": ["Projects/Gripper/Bellows vs fin ray.md"],
+    "why": "Fin ray bend limit"
+  },
+  {
+    "id": "S0893",
+    "labels": ["Projects/Gripper/Marta 订货.md"],
+    "why": "Valves and tubing order deadline"
+  },
+  {
+    "id": "S0799",
+    "labels": ["Go/棋经十三篇摘抄.md"],
+    "why": "Copying the classic"
+  },
+  {
+    "id": "S1174",
+    "labels": ["Code/git rebase panic.md"],
+    "why": "Backup branch habit"
+  },
+  {
+    "id": "S1294",
+    "labels": ["Papers/四足机器人 sim2real 读后.md"],
+    "why": "Actuator network"
+  },
+  {
+    "id": "S0078",
+    "labels": ["Running/Taper.md"],
+    "why": "Heavy legs in taper"
+  },
+  {
+    "id": "S1312",
+    "labels": ["Cycling/骑车 thinking time.md"],
+    "why": "Insight while cycling"
+  },
+  {
+    "id": "S0032",
+    "labels": ["Photography/Scanner workflow.md"],
+    "why": "Scan time and dust"
+  },
+  {
+    "id": "S1177",
+    "labels": [],
+    "why": "Weekend plan only"
+  },
+  {
+    "id": "S1135",
+    "labels": ["Running/Podcasts for long runs.md"],
+    "why": "Go commentary versus Hardcore History"
+  },
+  {
+    "id": "S0837",
+    "labels": ["Go/围棋和研究.md"],
+    "why": "Go and research parallel"
+  },
+  {
+    "id": "S0294",
+    "labels": ["Projects/Gripper/Demo prep.md"],
+    "why": "Demo preparation split"
+  },
+  {
+    "id": "S0665",
+    "labels": ["Photography/雾天的伦敦.md"],
+    "why": "Foggy London walk"
+  },
+  {
+    "id": "S0928",
+    "labels": ["Home/Sam 装书架.md", "Home/Bookshelf build.md"],
+    "why": "Shelf assembled"
+  },
+  {
+    "id": "S0422",
+    "labels": [],
+    "why": "Vague idea"
+  },
+  {
+    "id": "S0979",
+    "labels": ["Home/Leaking kitchen tap.md", "Home/Landlord emails.md"],
+    "why": "Tap repair visit"
+  },
+  {
+    "id": "S0634",
+    "labels": ["Travel/京都红叶.md"],
+    "why": "Roll of autumn leaves"
+  },
+  {
+    "id": "S1250",
+    "labels": ["Chinese/成语 in lab meeting.md"],
+    "why": "Idiom stuck through Priya"
+  },
+  {
+    "id": "S0097",
+    "labels": ["Home/Boiler pressure.md"],
+    "why": "Pressure drop top-up"
+  },
+  {
+    "id": "S1134",
+    "labels": ["Chinese/Tone pair drills.md"],
+    "why": "Sam tone progress"
+  },
+  {
+    "id": "S0022",
+    "labels": ["Tea/Gaiwan vs pot.md"],
+    "why": "Same leaf in both"
+  },
+  {
+    "id": "S0273",
+    "labels": ["Projects/Gripper/Pump noise.md"],
+    "why": "Accumulator and EPDM"
+  },
+  {
+    "id": "S1418",
+    "labels": ["Travel/出差太累了.md"],
+    "why": "Decision to travel less"
+  },
+  {
+    "id": "S1050",
+    "labels": ["Research/World models/Frozen encoder or end to end.md"],
+    "why": "Confound in the gap"
+  },
+  {
+    "id": "S0614",
+    "labels": ["Photography/胶卷日记.md"],
+    "why": "Roll exposure result"
+  },
+  {
+    "id": "S0841",
+    "labels": ["Home/房东又涨租了.md"],
+    "why": "Rent increase response"
+  },
+  {
+    "id": "S0947",
+    "labels": ["Cooking/糖醋排骨.md"],
+    "why": "Sauce tip"
+  },
+  {
+    "id": "S0684",
+    "labels": ["Travel/京都红叶.md"],
+    "why": "Go on weekdays"
+  },
+  {
+    "id": "S0182",
+    "labels": ["Home/Bathroom mould.md"],
+    "why": "Mould returned"
+  },
+  {
+    "id": "S0244",
+    "labels": [],
+    "why": "Lost library card"
+  },
+  {
+    "id": "S1107",
+    "labels": [],
+    "why": "Reading list for flight"
+  },
+  {
+    "id": "S1336",
+    "labels": [],
+    "why": "No matching note"
+  },
+  {
+    "id": "S1485",
+    "labels": [],
+    "why": "Dream and craving"
+  },
+  {
+    "id": "S1430",
+    "labels": ["Running/Tempo Tuesday.md"],
+    "why": "Tempo session"
+  },
+  {
+    "id": "S0530",
+    "labels": ["Chinese/四川话和普通话.md"],
+    "why": "Dialect word"
+  },
+  {
+    "id": "S0222",
+    "labels": [],
+    "why": "Gift errand"
+  },
+  {
+    "id": "S1205",
+    "labels": ["Work/Meetings/2026-09-16 Demo 前 prep.md"],
+    "why": "Demo packing"
+  },
+  {
+    "id": "S0827",
+    "labels": [],
+    "why": "Shop visit"
+  },
+  {
+    "id": "S0082",
+    "labels": ["Cycling/Chain wear.md"],
+    "why": "Chain wear reading"
+  },
+  {
+    "id": "S0682",
+    "labels": ["Travel/福建行程 (Travel).md", "Travel/Fujian tea trip plan.md"],
+    "why": "Xiamen stopover lodging"
+  },
+  {
+    "id": "S0351",
+    "labels": ["Ideas/Photo captions.md"],
+    "why": "Captions for the roll"
+  },
+  {
+    "id": "S0513",
+    "labels": ["Home/阳台种菜.md"],
+    "why": "Perilla sowing"
+  },
+  {
+    "id": "S0822",
+    "labels": ["Tea/Wuyishan day 2.md"],
+    "why": "Tianyou peak alone"
+  },
+  {
+    "id": "S1132",
+    "labels": ["Work/Meetings/2026-09-16 Demo 前 prep.md"],
+    "why": "Leak test and spares"
+  },
+  {
+    "id": "S0033",
+    "labels": ["Running/Taper.md"],
+    "why": "Race countdown"
+  },
+  {
+    "id": "S0117",
+    "labels": ["Travel/Isle of Skye.md"],
+    "why": "Skye light"
+  },
+  {
+    "id": "S0068",
+    "labels": ["Running/周日长跑.md"],
+    "why": "Sunday long run"
+  },
+  {
+    "id": "S0981",
+    "labels": ["Research/World models/想不通 latent 为什么塌.md"],
+    "why": "Posterior variance vanishing"
+  },
+  {
+    "id": "S1227",
+    "labels": ["Running/周日长跑.md", "Running/Sunday long run 然后打电话.md"],
+    "why": "Long run and call"
+  },
+  {
+    "id": "S1047",
+    "labels": ["Running/Intervals 6x800.md"],
+    "why": "Session result"
+  },
+  {
+    "id": "S1402",
+    "labels": ["Tea/Brewing parameters.md"],
+    "why": "Baseline parameters"
+  },
+  {
+    "id": "S0897",
+    "labels": ["Books/爸妈寄来的书.md"],
+    "why": "Mum note in book"
+  },
+  {
+    "id": "S0646",
+    "labels": ["Go/每日死活题.md"],
+    "why": "Mistakes in daily problems"
+  },
+  {
+    "id": "S1261",
+    "labels": [],
+    "why": "Pi day joke"
+  },
+  {
+    "id": "S0843",
+    "labels": ["Cooking/川北凉粉.md"],
+    "why": "Chilling overnight"
+  },
+  {
+    "id": "S1414",
+    "labels": ["Projects/Gripper/Wei tactile idea.md"],
+    "why": "Gel lifetime downside"
+  },
+  {
+    "id": "S0790",
+    "labels": ["Code/清华源 mirror.md"],
+    "why": "Mirror speeds install"
+  },
+  {
+    "id": "S0486",
+    "labels": [],
+    "why": "Noise diary"
+  },
+  {
+    "id": "S1247",
+    "labels": ["Cycling/Cycling and running load.md"],
+    "why": "Add Wednesday"
+  },
+  {
+    "id": "S1283",
+    "labels": ["Tea/Fujian trip 茶山 notes.md"],
+    "why": "Roasting detail"
+  },
+  {
+    "id": "S0573",
+    "labels": ["Home/Chilli seedlings.md"],
+    "why": "Second leaves"
+  },
+  {
+    "id": "S0850",
+    "labels": ["Projects/Gripper/手指材料选择.md", "Projects/Gripper/Ecoflex vs Dragon Skin.md"],
+    "why": "Silicone choice"
+  },
+  {
+    "id": "S0134",
+    "labels": ["Cycling/Gear ratios.md"],
+    "why": "Brighton gearing"
+  },
+  {
+    "id": "S1348",
+    "labels": [],
+    "why": "Filing instruction only"
+  },
+  {
+    "id": "S0491",
+    "labels": ["Research/Robot learning/Spacemouse vs VR teleop.md"],
+    "why": "Shake near table"
+  },
+  {
+    "id": "S0735",
+    "labels": ["Tea/茶叶清单.md"],
+    "why": "New teas registered"
+  },
+  {
+    "id": "S0691",
+    "labels": ["Books/万历十五年.md"],
+    "why": "Hai Rui chapter"
+  },
+  {
+    "id": "S1324",
+    "labels": ["Home/Sunday reset.md"],
+    "why": "Orchid step"
+  },
+  {
+    "id": "S1433",
+    "labels": ["Papers/TD-MPC2.md", "Research/World models/TD-MPC2 comparison.md"],
+    "why": "Planning horizon"
+  },
+  {
+    "id": "S0360",
+    "labels": ["Research/Robot learning/Spacemouse vs VR teleop.md"],
+    "why": "Insertion choice"
+  },
+  {
+    "id": "S0641",
+    "labels": ["Go/手筋.md"],
+    "why": "Reverse throw-in tesuji"
+  },
+  {
+    "id": "S0099",
+    "labels": ["Code/loss is NaN.md"],
+    "why": "Zero log cause"
+  },
+  {
+    "id": "S1412",
+    "labels": [],
+    "why": "Tag naming"
+  },
+  {
+    "id": "S0205",
+    "labels": ["Travel/Kyoto and Osaka itinerary.md"],
+    "why": "Itinerary order"
+  },
+  {
+    "id": "S0290",
+    "labels": ["Papers/Flow matching.md"],
+    "why": "Straight paths idea"
+  },
+  {
+    "id": "S0940",
+    "labels": [],
+    "why": "Bills"
+  },
+  {
+    "id": "S1216",
+    "labels": [],
+    "why": "No note on this dish"
+  },
+  {
+    "id": "S0299",
+    "labels": [],
+    "why": "Pigeons"
+  },
+  {
+    "id": "S0424",
+    "labels": ["People/Wei visiting student.md"],
+    "why": "Lock and intro to Marta"
+  },
+  {
+    "id": "S0926",
+    "labels": ["Cooking/豆花蘸水.md"],
+    "why": "Vinegar amount"
+  },
+  {
+    "id": "S0133",
+    "labels": ["Cycling/Tyre pressure.md"],
+    "why": "Wet pressure"
+  },
+  {
+    "id": "S0794",
+    "labels": ["Books/平凡的世界.md"],
+    "why": "Part two reading"
+  },
+  {
+    "id": "S0589",
+    "labels": ["Chinese/春望.md"],
+    "why": "Recited poem"
+  },
+  {
+    "id": "S1108",
+    "labels": [],
+    "why": "No suitable note"
+  },
+  {
+    "id": "S0522",
+    "labels": ["Chinese/提笔忘字.md"],
+    "why": "Whiteboard forgetting"
+  },
+  {
+    "id": "S1459",
+    "labels": ["Running/成都跑步 vs London.md"],
+    "why": "Pace versus effort"
+  },
+  {
+    "id": "S1394",
+    "labels": ["Cooking/水煮鱼.md"],
+    "why": "Prep list"
+  },
+  {
+    "id": "S1426",
+    "labels": ["Home/绿萝黄叶.md"],
+    "why": "Root rot suspicion"
+  },
+  {
+    "id": "S0939",
+    "labels": ["Books/The Left Hand of Darkness.md"],
+    "why": "Ice crossing scene"
+  },
+  {
+    "id": "S1095",
+    "labels": ["Tea/Anxi Tieguanyin farm.md", "Tea/铁观音 清香还是浓香.md"],
+    "why": "Roast level remark"
+  },
+  {
+    "id": "S0038",
+    "labels": ["Tea/龙井.md"],
+    "why": "Water temperature"
+  },
+  {
+    "id": "S1423",
+    "labels": ["Papers/GPT-3 few-shot.md"],
+    "why": "Prompt sensitivity"
+  },
+  {
+    "id": "S0307",
+    "labels": ["Projects/Gripper/指尖摩擦力.md"],
+    "why": "Texture samples supplier"
+  },
+  {
+    "id": "S1226",
+    "labels": [],
+    "why": "Talk remark and question for colleague"
+  },
+  {
+    "id": "S0007",
+    "labels": ["Go/London Go club.md"],
+    "why": "Room change"
+  },
+  {
+    "id": "S0688",
+    "labels": ["Books/浮生六记.md"],
+    "why": "Chapter reread"
+  },
+  {
+    "id": "S1093",
+    "labels": [],
+    "why": "Meeting diary"
+  },
+  {
+    "id": "S0920",
+    "labels": ["Home/家里的茶桌.md"],
+    "why": "Spilled tea on mat"
+  },
+  {
+    "id": "S0595",
+    "labels": ["Go/输棋之后.md"],
+    "why": "After losing games"
+  },
+  {
+    "id": "S0417",
+    "labels": ["Papers/Pneunets.md"],
+    "why": "Pneunets as starting point"
+  },
+  {
+    "id": "S0426",
+    "labels": ["Projects/Gripper/Regulator comparison.md"],
+    "why": "Choice before deadline"
+  },
+  {
+    "id": "S0612",
+    "labels": ["Cooking/口水鸡.md"],
+    "why": "Ice water and sauce"
+  },
+  {
+    "id": "S0635",
+    "labels": ["Music/F chord.md", "Music/练琴记录 五月.md"],
+    "why": "Practice week"
+  },
+  {
+    "id": "S0686",
+    "labels": ["Books/人间词话 王国维.md"],
+    "why": "Three stages"
+  },
+  {
+    "id": "S1346",
+    "labels": ["Home/Fix before spring.md"],
+    "why": "Checklist status"
+  },
+  {
+    "id": "S0383",
+    "labels": [],
+    "why": "Reading list for talk"
+  },
+  {
+    "id": "S0900",
+    "labels": ["Books/我与地坛.md"],
+    "why": "Mother passage"
+  },
+  {
+    "id": "S1465",
+    "labels": ["Work/Meetings/2026-09-18 读书会.md"],
+    "why": "Slides upload"
+  },
+  {
+    "id": "S0987",
+    "labels": [],
+    "why": "Grouping suggestion"
+  },
+  {
+    "id": "S1293",
+    "labels": ["Projects/Gripper/手指内腔 design.md"],
+    "why": "V3 chamber test"
+  },
+  {
+    "id": "S1240",
+    "labels": ["Papers/SimCLR.md"],
+    "why": "Batch size issue"
+  },
+  {
+    "id": "S0596",
+    "labels": ["People/爸爸的膝盖.md"],
+    "why": "Dad hiking"
+  },
+  {
+    "id": "S0806",
+    "labels": ["Research/Robot learning/Sim2real 焦虑.md"],
+    "why": "Sim to real worry"
+  },
+  {
+    "id": "S0723",
+    "labels": [],
+    "why": "Tired"
+  },
+  {
+    "id": "S0397",
+    "labels": [],
+    "why": "Phone battery"
+  },
+  {
+    "id": "S0978",
+    "labels": ["Maths/Jacobians.md"],
+    "why": "Linear approximation intuition"
+  },
+  {
+    "id": "S1123",
+    "labels": ["Ideas/Soft gripper naming.md"],
+    "why": "Name votes"
+  },
+  {
+    "id": "S0496",
+    "labels": ["Papers/Genie.md"],
+    "why": "Latent actions"
+  },
+  {
+    "id": "S1022",
+    "labels": ["Work/Lab/Cluster down again.md"],
+    "why": "Another outage"
+  },
+  {
+    "id": "S0600",
+    "labels": ["Tea/蒙顶甘露.md"],
+    "why": "New tea arrived"
+  },
+  {
+    "id": "S0535",
+    "labels": ["Travel/京都红叶.md"],
+    "why": "Dawn temple photos"
+  },
+  {
+    "id": "S0013",
+    "labels": ["Code/uv cheatsheet.md"],
+    "why": "uv run with"
+  },
+  {
+    "id": "S1119",
+    "labels": ["Research/Robot learning/今天的实验失败了.md"],
+    "why": "Latency hypotheses"
+  },
+  {
+    "id": "S0730",
+    "labels": [],
+    "why": "Phone decision"
+  },
+  {
+    "id": "S0109",
+    "labels": ["Go/Move 37.md"],
+    "why": "Rewatching game"
+  },
+  {
+    "id": "S0598",
+    "labels": ["People/成都老同学.md"],
+    "why": "Classmate news"
+  },
+  {
+    "id": "S1424",
+    "labels": [],
+    "why": "Vague wish"
+  },
+  {
+    "id": "S0226",
+    "labels": [],
+    "why": "Appointment"
+  },
+  {
+    "id": "S0662",
+    "labels": ["Cooking/东坡肉.md"],
+    "why": "Pork belly sourcing"
+  }
+]

@@ -1,0 +1,5 @@
+<form action="/feedback" method="post">
+  <label for="feedback">告诉我们哪里需要改进</label>
+  <textarea id="feedback" name="message" rows="5" required></textarea>
+  <button type="submit">发送反馈</button>
+</form>

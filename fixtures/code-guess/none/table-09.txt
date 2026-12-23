@@ -1,0 +1,4 @@
+name,route,comment
+"Mira Vale","Canal loop","Needs a stop near the bridge"
+"Ellis Rowan","Woodland path","Can bring two spare maps"
+"Tessa Finch","Lower ridge","Leaving before four"

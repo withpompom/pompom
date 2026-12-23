@@ -1,0 +1,1264 @@
+[
+  {
+    "id": "T0854",
+    "labels": ["Maths/凸集与凸函数.md"],
+    "why": "Second-order convexity test (PSD Hessian, strict needs PD) is the note's own content."
+  },
+  {
+    "id": "T0826",
+    "labels": ["Cooking/糖色.md", "Cooking/妈妈的红烧肉.md"],
+    "why": "Caramel colour done right and clay pot vs cast iron extend the sugar-colour and braised pork notes."
+  },
+  {
+    "id": "T1008",
+    "labels": ["Cycling/Gear ratios.md"],
+    "why": "700c 2100 mm, cadence 70, 8% climb is the gear-ratio calculation."
+  },
+  {
+    "id": "T0313",
+    "labels": ["Tea/龙井.md"],
+    "why": "New Longjing at 75 degrees in a glass, chestnut aroma: tasting of that tea."
+  },
+  {
+    "id": "T0092",
+    "labels": ["Papers/Octo.md"],
+    "why": "Octo needs camera named as in the dataset: a practical fact about Octo."
+  },
+  {
+    "id": "T0019",
+    "labels": ["Research/World models/Contrastive loss failed.md"],
+    "why": "Contrastive loss vs reconstruction result for the world model."
+  },
+  {
+    "id": "T1253",
+    "labels": ["Maths/KKT conditions.md"],
+    "why": "KKT sufficient only when convex is exactly that note's section."
+  },
+  {
+    "id": "T0649",
+    "labels": ["Projects/Gripper/气泵选型.md", "Projects/Gripper/Pump noise.md"],
+    "why": "Diaphragm pump plus reservoir tank, 80 kPa, quieter: the pump choice and its noise problem."
+  },
+  {
+    "id": "T1133",
+    "labels": ["Photography/Zine sequencing.md", "Photography/Zine idea.md"],
+    "why": "Booklet pages a multiple of 4, 24 pages, at most two blanks: zine format and sequencing."
+  },
+  {
+    "id": "T0888",
+    "labels": ["Books/我与地坛.md"],
+    "why": "Third reading, stuck at the mother passage: the book note itself."
+  },
+  {
+    "id": "T0483",
+    "labels": [],
+    "why": "Personal sleep/coffee remark; only health notes (excluded) fit."
+  },
+  {
+    "id": "T1500",
+    "labels": [],
+    "why": "Aside about a colleague called Laura and a visit; no note subject."
+  },
+  {
+    "id": "T0452",
+    "labels": ["Projects/Gripper/Object set for grasp tests.md"],
+    "why": "Soft awkward object like a sponge for bad cases: the grasp-test object set."
+  },
+  {
+    "id": "T0168",
+    "labels": ["Papers/TRPO.md"],
+    "why": "Teaching TRPO then PPO as the clipped practical version restates the TRPO note's point."
+  },
+  {
+    "id": "T1122",
+    "labels": ["Music/Wish You Were Here intro.md"],
+    "why": "Em intro two bars, bars 3-4 the hard part: that song's intro note."
+  },
+  {
+    "id": "T1336",
+    "labels": ["Go/死活 problem of the week.md"],
+    "why": "Weekly tsumego miscounted the snapback and a eye: the problem-of-the-week note."
+  },
+  {
+    "id": "T0262",
+    "labels": ["Cooking/Scallion pancakes.md"],
+    "why": "Scallion pancakes with boiling water dough, rested, too much oil."
+  },
+  {
+    "id": "T0298",
+    "labels": ["Projects/Gripper/Bellows vs fin ray.md"],
+    "why": "Choice of bellows over fin ray for bend range despite porosity."
+  },
+  {
+    "id": "T0505",
+    "labels": ["Books/余华 vs Ishiguro.md"],
+    "why": "Plan to contrast Yu Hua's hard style with a restrained writer is the comparison note."
+  },
+  {
+    "id": "T1199",
+    "labels": ["Home/Bathroom mould.md"],
+    "why": "Black mould, no extractor fan, vinegar, tell the landlord: the mould note."
+  },
+  {
+    "id": "T1356",
+    "labels": [
+      "Maths/Information gain vs KL.md",
+      "Research/World models/Uncertainty from ensembles.md"
+    ],
+    "why": "Ensemble heads learning correlated modes for probe selection is in both notes."
+  },
+  {
+    "id": "T1098",
+    "labels": ["Tea/Tieguanyin 2023 spring tasting.md", "Tea/铁观音 清香还是浓香.md"],
+    "why": "Spring Tieguanyin fading after infusion five, little roast, prefers charcoal."
+  },
+  {
+    "id": "T1182",
+    "labels": ["Code/slurm preemption.md"],
+    "why": "120 s signal window, checkpoint 30 s but optimizer state 90 s: preemption note."
+  },
+  {
+    "id": "T1045",
+    "labels": ["Music/Metronome settings.md"],
+    "why": "Slower metronome gave fewer errors: metronome practice rule."
+  },
+  {
+    "id": "T0758",
+    "labels": ["Projects/Gripper/指尖摩擦力.md", "Projects/Gripper/抓鸡蛋测试.md"],
+    "why": "Medical tape tried from the fingertip-friction list; egg test table updated."
+  },
+  {
+    "id": "T0710",
+    "labels": ["People/Sam Mandarin progress.md", "Chinese/Sam's first full sentence.md"],
+    "why": "Sam learned to say I'm hungry: progress in his Mandarin."
+  },
+  {
+    "id": "T0087",
+    "labels": ["Code/KataGo setup.md"],
+    "why": "KataGo working with the 20 block net, next GTP then SGF parser."
+  },
+  {
+    "id": "T1069",
+    "labels": ["Chinese/为什么记不住.md"],
+    "why": "Story for 凝 plus two minutes of cards a day is the memory plan."
+  },
+  {
+    "id": "T0167",
+    "labels": ["Cooking/Half marathon fuel.md", "Running/Fuelling.md"],
+    "why": "Race-morning oats and peanut butter test on a long run, nothing new in final week."
+  },
+  {
+    "id": "T1302",
+    "labels": ["Cycling/Why not the tube.md"],
+    "why": "Take the tube in heavy rain, otherwise headspace wins: that note's argument."
+  },
+  {
+    "id": "T0518",
+    "labels": ["Books/爸妈寄来的书.md", "Books/平凡的世界.md"],
+    "why": "Parents' parcel note says mum is reading part one; reply by phone after reading."
+  },
+  {
+    "id": "T0291",
+    "labels": ["Papers/TD-MPC.md"],
+    "why": "TD-MPC predicts returns, not pixels, suits the task."
+  },
+  {
+    "id": "T1291",
+    "labels": ["Papers/Chain of thought.md"],
+    "why": "Chain of thought only helps large models."
+  },
+  {
+    "id": "T1469",
+    "labels": ["Running/Shoe rotation mileage.md"],
+    "why": "Novablast and Pegasus mileage, retire at 800 km."
+  },
+  {
+    "id": "T0601",
+    "labels": ["Home/Boiler pressure.md"],
+    "why": "Valve turning direction written down under the sink matches the boiler loop valve instructions."
+  },
+  {
+    "id": "T0147",
+    "labels": ["Papers/Learning latent plans from play.md"],
+    "why": "Messy teleop data suits the play-data latent plan idea."
+  },
+  {
+    "id": "T0140",
+    "labels": ["Projects/Gripper/抓鸡蛋测试.md"],
+    "why": "Egg test round two 10/10 at half approach speed."
+  },
+  {
+    "id": "T0269",
+    "labels": ["Films/Past Lives.md"],
+    "why": "In-yun and the person on the other side of the world, Sam's reaction."
+  },
+  {
+    "id": "T1241",
+    "labels": ["Tea/茶叶罐.md"],
+    "why": "Why tea goes in a jar (humidity) is a fact about tea storage."
+  },
+  {
+    "id": "T0553",
+    "labels": ["Cooking/糖色.md", "Cooking/妈妈的红烧肉.md"],
+    "why": "Sugar colour decides half the braised pork."
+  },
+  {
+    "id": "T0293",
+    "labels": ["People/Priya.md"],
+    "why": "Priya's contact-rich rollout metrics, ask which one and whether it fits soft hands."
+  },
+  {
+    "id": "T0884",
+    "labels": [
+      "Research/Robot learning/Diffusion policy basics.md",
+      "Research/Robot learning/扩散策略笔记.md"
+    ],
+    "why": "Diffusion policy multimodality and slow sampling."
+  },
+  {
+    "id": "T1195",
+    "labels": ["Cooking/Knife sharpening.md"],
+    "why": "Cleaver on 1000 grit, strop, holder instead of folded cloth."
+  },
+  {
+    "id": "T1058",
+    "labels": ["Chinese/杜甫草堂.md"],
+    "why": "A full morning at the Du Fu cottage with 春望 and the thatched-roof poem."
+  },
+  {
+    "id": "T1273",
+    "labels": ["Photography/Strap and bag.md"],
+    "why": "Wrist strap on the X100V, tote with OM-1 and Portra."
+  },
+  {
+    "id": "T1198",
+    "labels": ["Running/Pace maths.md"],
+    "why": "Pace conversion 5:27/km to 8:46/mile for 1:55."
+  },
+  {
+    "id": "T0389",
+    "labels": ["Running/Heart rate zones.md"],
+    "why": "Zone 2 on the towpath at 142 bpm."
+  },
+  {
+    "id": "T1436",
+    "labels": ["Tea/Fujian packing list.md"],
+    "why": "Motion sickness tablets, Portra and Tri-X for the Fujian trip."
+  },
+  {
+    "id": "T1359",
+    "labels": ["Papers/DDIM.md"],
+    "why": "DDIM 10 vs 100 steps for a 10 Hz loop in Diffusion Policy."
+  },
+  {
+    "id": "T0103",
+    "labels": ["Photography/外婆家的光.md"],
+    "why": "Courtyard light at four, tripod and Superia, grandma's house light."
+  },
+  {
+    "id": "T1249",
+    "labels": [],
+    "why": "Reading about Rust, nothing to do with a Go note."
+  },
+  {
+    "id": "T1362",
+    "labels": ["Papers/VoxPoser.md"],
+    "why": "VoxPoser assumes rigid-body planner; force-aware voxel version for soft gripper."
+  },
+  {
+    "id": "T0561",
+    "labels": ["Cooking/水煮鱼.md", "Cooking/Dinner party menu June.md"],
+    "why": "Shuizhu fish for the June dinner, sea bass, bean sprouts underneath."
+  },
+  {
+    "id": "T1165",
+    "labels": ["Cooking/Sourdough failures.md"],
+    "why": "Sixth loaf tight because bulk too cold: the diagnosis note."
+  },
+  {
+    "id": "T0371",
+    "labels": ["Projects/Gripper/Shipping delays.md"],
+    "why": "Missing silicone order found: order tracking update."
+  },
+  {
+    "id": "T0810",
+    "labels": ["Music/Ruth 说 slow down.md"],
+    "why": "Ruth's slow-down advice finally sinking in."
+  },
+  {
+    "id": "T1172",
+    "labels": ["Films/Severance season 2.md"],
+    "why": "Middle episodes of Severance season 2 drag."
+  },
+  {
+    "id": "T0419",
+    "labels": ["Tea/Tea budget.md"],
+    "why": "Two more bags of aged oolong, nearly 90 pounds."
+  },
+  {
+    "id": "T0137",
+    "labels": [],
+    "why": "Mood remark; no subject in any non-private note."
+  },
+  {
+    "id": "T0229",
+    "labels": ["Photography/Gear list.md"],
+    "why": "28mm converter on order, nothing more until spring."
+  },
+  {
+    "id": "T0272",
+    "labels": ["Go/Ladder reading.md"],
+    "why": "Lost to a ladder not traced; add a line to Ladder reading."
+  },
+  {
+    "id": "T0357",
+    "labels": ["Go/Tournament day notes.md"],
+    "why": "Round-by-round tournament result."
+  },
+  {
+    "id": "T0303",
+    "labels": ["Books/The Information.md"],
+    "why": "Shannon's uncertainty framing for the intro comes from The Information."
+  },
+  {
+    "id": "T0478",
+    "labels": [
+      "Research/World models/Dreamer notes.md",
+      "Research/Robot learning/Dreamer notes (Robot learning).md"
+    ],
+    "why": "Two overlapping Dreamer notes to merge."
+  },
+  {
+    "id": "T1451",
+    "labels": ["People/Jess.md"],
+    "why": "Jess moving to Bristol, Noodle, farewell dinner."
+  },
+  {
+    "id": "T0391",
+    "labels": ["Tea/Yancha cheat sheet.md"],
+    "why": "Rou Gui and Shui Xian added with roast levels."
+  },
+  {
+    "id": "T0915",
+    "labels": ["Go/周日和爸爸下棋.md"],
+    "why": "Dad now plays quick games impatiently, childhood board in Chengdu."
+  },
+  {
+    "id": "T0621",
+    "labels": ["Papers/苦涩的教训.md"],
+    "why": "Reaction to the bitter lesson line."
+  },
+  {
+    "id": "T1454",
+    "labels": ["Research/Robot learning/Seeds.md"],
+    "why": "n=5 rule saved me again."
+  },
+  {
+    "id": "T0176",
+    "labels": ["Photography/Kodak Gold 200 expired.md"],
+    "why": "Expired Kodak Gold 200 shot at 100."
+  },
+  {
+    "id": "T0020",
+    "labels": ["Cycling/Strava.md"],
+    "why": "Strava makes the ride feel like a task."
+  },
+  {
+    "id": "T0372",
+    "labels": ["Photography/Lab prices.md"],
+    "why": "Aperture Lab price rise."
+  },
+  {
+    "id": "T0250",
+    "labels": ["Photography/Exposure maths.md"],
+    "why": "Meter underexposes in fog, add a stop: exposure rule of thumb."
+  },
+  {
+    "id": "T1095",
+    "labels": ["Cooking/番茄炒蛋.md"],
+    "why": "Tomato first or egg first question."
+  },
+  {
+    "id": "T1101",
+    "labels": ["Cooking/Chili oil.md"],
+    "why": "Fifth chilli oil batch pour temperatures."
+  },
+  {
+    "id": "T0134",
+    "labels": ["Films/Rewatch comfort films.md"],
+    "why": "Paddington 2 the one comfort film never skipped."
+  },
+  {
+    "id": "T0737",
+    "labels": ["Books/浮生六记.md"],
+    "why": "Yun's tea passage in Six Records of a Floating Life."
+  },
+  {
+    "id": "T0809",
+    "labels": ["Maths/高斯分布的性质.md"],
+    "why": "State estimator staying inside the Gaussian closed world."
+  },
+  {
+    "id": "T0402",
+    "labels": ["Chinese/守株待兔.md"],
+    "why": "Waiting for a rabbit idiom fits failed runs."
+  },
+  {
+    "id": "T0680",
+    "labels": ["Research/Robot learning/模仿学习为什么难.md"],
+    "why": "Demonstrators' styles make imitation learning hard."
+  },
+  {
+    "id": "T0586",
+    "labels": ["Go/神之一手.md"],
+    "why": "The divine move was objectively a loss, changed the nature of the fight."
+  },
+  {
+    "id": "T0009",
+    "labels": ["Research/Robot learning/Kinesthetic vs teleop.md"],
+    "why": "Kinesthetic teaching drags and is jerky for the soft gripper."
+  },
+  {
+    "id": "T1296",
+    "labels": [],
+    "why": "Phone call and early night; no subject."
+  },
+  {
+    "id": "T0619",
+    "labels": ["Music/给爸妈弹一首.md"],
+    "why": "Practise the song for parents, start with chord change, warm up before recording."
+  },
+  {
+    "id": "T0183",
+    "labels": [
+      "Research/Robot learning/Data quality over quantity.md",
+      "Research/Robot learning/Wei data collection day.md"
+    ],
+    "why": "15 of 30 demos usable, quality over quantity."
+  },
+  {
+    "id": "T0509",
+    "labels": ["Books/围城 摘抄.md"],
+    "why": "Another Fang Hongjian line under his section."
+  },
+  {
+    "id": "T0814",
+    "labels": ["People/舅舅一家.md", "People/春节回家.md"],
+    "why": "OM-1 checked for cousin, shutter fine, film still to buy."
+  },
+  {
+    "id": "T0760",
+    "labels": ["Cooking/Wok hei.md"],
+    "why": "Electric hob wok hei, preheating, smoke alarm, window and extractor."
+  },
+  {
+    "id": "T0964",
+    "labels": ["Projects/Gripper/指尖摩擦力.md", "Projects/Gripper/抓鸡蛋测试.md"],
+    "why": "Medical tape small effect, fingertip friction, egg and cup slipping."
+  },
+  {
+    "id": "T0240",
+    "labels": ["Books/Station Eleven.md"],
+    "why": "Station Eleven second half, Symphony sections, tight ending."
+  },
+  {
+    "id": "T0231",
+    "labels": [],
+    "why": "Phone upgrade question; Gear list covers cameras only and link alone is not enough."
+  },
+  {
+    "id": "T0897",
+    "labels": ["Films/Perfect Days.md"],
+    "why": "Perfect Days: same tree, same light, attention."
+  },
+  {
+    "id": "T0077",
+    "labels": [],
+    "why": "Sore quads, chain lube, a 150 km ride goal: no single note subject."
+  },
+  {
+    "id": "T0916",
+    "labels": ["Go/黑白之间.md"],
+    "why": "Go at night quiets the mind against noisy data."
+  },
+  {
+    "id": "T0976",
+    "labels": [],
+    "why": "Tired evening with noodles; the cooking tag is not a subject."
+  },
+  {
+    "id": "T1458",
+    "labels": ["Papers/Chain of thought.md"],
+    "why": "Whether chain-of-thought mechanism mattered in RT-2 echoes the CoT note."
+  },
+  {
+    "id": "T0057",
+    "labels": ["Research/Robot learning/Residual policy.md"],
+    "why": "First residual RL run on BC policy."
+  },
+  {
+    "id": "T1003",
+    "labels": ["Chinese/月亮的诗.md"],
+    "why": "Reading Moon poems, 春江花月夜 four lines a night."
+  },
+  {
+    "id": "T1004",
+    "labels": ["Home/洗衣机异响.md"],
+    "why": "Washing machine spin noise, open it up."
+  },
+  {
+    "id": "T1073",
+    "labels": ["Cooking/Half marathon fuel.md"],
+    "why": "Nothing new before the start: gel, shoes."
+  },
+  {
+    "id": "T0315",
+    "labels": ["Tea/福鼎白茶.md"],
+    "why": "Bought aged Shou Mei again, 18 pounds."
+  },
+  {
+    "id": "T1080",
+    "labels": ["Tea/Brewing parameters.md"],
+    "why": "Wait 30 s after boil, first infusion 10 s."
+  },
+  {
+    "id": "T0691",
+    "labels": ["Tea/茶具清洗.md"],
+    "why": "Baking soda for the gaiwan, no soap."
+  },
+  {
+    "id": "T0959",
+    "labels": ["Travel/回成都清单.md"],
+    "why": "Packing for Chengdu: medicine, hand cream, brush."
+  },
+  {
+    "id": "T0070",
+    "labels": [],
+    "why": "Zoo anecdote, nothing in the vault fits."
+  },
+  {
+    "id": "T0189",
+    "labels": ["Maths/Gradient descent step size.md"],
+    "why": "Contraction by 1 - lambda_i/L with eta = 1/L."
+  },
+  {
+    "id": "T0736",
+    "labels": ["Photography/胶卷日记.md"],
+    "why": "Collected two rolls, dark, one backlit frame, meter unreliable."
+  },
+  {
+    "id": "T0209",
+    "labels": ["Home/家里的茶桌.md"],
+    "why": "Sam knocks cups over; lipped tray for the tea table."
+  },
+  {
+    "id": "T1316",
+    "labels": ["Books/Braiding Sweetgrass.md"],
+    "why": "Chapter 14 still stuck, steady pace."
+  },
+  {
+    "id": "T0021",
+    "labels": ["Travel/Poster tube on planes.md"],
+    "why": "Ryanair poster tube in the hold, ask which airline."
+  },
+  {
+    "id": "T0054",
+    "labels": ["Work/Lab/Marking backlog.md"],
+    "why": "Marking backlog, 12 scripts."
+  },
+  {
+    "id": "T1166",
+    "labels": ["Tea/Yixing pot seasoning.md"],
+    "why": "First proper season of the zhuni pot."
+  },
+  {
+    "id": "T0217",
+    "labels": ["Music/Strumming patterns.md"],
+    "why": "Strumming D D U D U D D U sounds alive."
+  },
+  {
+    "id": "T0027",
+    "labels": ["Code/matplotlib for papers.md"],
+    "why": "Two-column figure size, font 8, fonttype 42."
+  },
+  {
+    "id": "T0193",
+    "labels": ["Cycling/Strava.md"],
+    "why": "Segment leaderboards off, calmer."
+  },
+  {
+    "id": "T1290",
+    "labels": ["Work/Lab/Office hours.md"],
+    "why": "Thursday office hours only Tom and Wei, drop-in or email."
+  },
+  {
+    "id": "T0521",
+    "labels": ["Books/Pachinko.md"],
+    "why": "Whether to send Pachinko to mum after not lending Huo Zhe."
+  },
+  {
+    "id": "T0451",
+    "labels": ["Projects/Gripper/Slip detection idea.md"],
+    "why": "High pass filter on chamber pressure for slip detection."
+  },
+  {
+    "id": "T0560",
+    "labels": ["Cooking/豆花蘸水.md"],
+    "why": "Dipping sauce for bean jelly, the drop of vinegar."
+  },
+  {
+    "id": "T1108",
+    "labels": ["Tea/早晨的茶.md"],
+    "why": "7 a.m. white tea at 85 degrees, calmer than coffee."
+  },
+  {
+    "id": "T0630",
+    "labels": ["People/爸爸的膝盖.md"],
+    "why": "Persuaded dad to see an orthopaedic doctor, stop climbing."
+  },
+  {
+    "id": "T0880",
+    "labels": ["Work/Lab/报销流程.md", "Work/Lab/Expenses receipts.md"],
+    "why": "Reimbursement rejected for missing itemised bills: both expense notes."
+  },
+  {
+    "id": "T0129",
+    "labels": ["Maths/Gradient descent step size.md"],
+    "why": "1/L step size and the contraction factor for a quadratic."
+  },
+  {
+    "id": "T0747",
+    "labels": ["Cycling/链条换了.md"],
+    "why": "Changed chain in 40 minutes, want a work stand."
+  },
+  {
+    "id": "T0979",
+    "labels": [],
+    "why": "Sunday chores list with unrelated links."
+  },
+  {
+    "id": "T1038",
+    "labels": ["Cycling/Torque specs.md"],
+    "why": "M5 stem bolts not over 6 Nm."
+  },
+  {
+    "id": "T0808",
+    "labels": ["Maths/蒙特卡洛 sampling.md"],
+    "why": "Error falls as 1/sqrt(N), importance weights explode."
+  },
+  {
+    "id": "T1297",
+    "labels": [],
+    "why": "Meeting complaint; no note subject."
+  },
+  {
+    "id": "T0716",
+    "labels": [],
+    "why": "Alarm anecdote; the poem title is incidental."
+  },
+  {
+    "id": "T0409",
+    "labels": ["Go/每日死活题.md"],
+    "why": "Snapbacks and throw-ins, twelve problems, missed four."
+  },
+  {
+    "id": "T0720",
+    "labels": [],
+    "why": "Laundry detergent arrived; nothing fits."
+  },
+  {
+    "id": "T0333",
+    "labels": ["Films/三体剧集.md"],
+    "why": "Gave up on the Tencent Three Body after six episodes."
+  },
+  {
+    "id": "T0136",
+    "labels": ["Tea/铁观音 清香还是浓香.md"],
+    "why": "Charcoal roast Tieguanyin deeper than green style."
+  },
+  {
+    "id": "T1261",
+    "labels": ["Projects/Gripper/Shipping delays.md", "Work/Lab/Gripper build budget.md"],
+    "why": "Valve stuck in customs, backup from Farnell, little budget left."
+  },
+  {
+    "id": "T0727",
+    "labels": [],
+    "why": "Leftover watermelon; the Pantry link is incidental."
+  },
+  {
+    "id": "T0960",
+    "labels": ["Travel/爸妈家的早饭.md"],
+    "why": "Mum's noodles at 6.30 on the first morning home."
+  },
+  {
+    "id": "T0362",
+    "labels": ["Home/Winter heating costs.md"],
+    "why": "Thermostat at 18, gas bill down to 94."
+  },
+  {
+    "id": "T0907",
+    "labels": ["Cooking/口水鸡.md", "Cooking/花椒.md"],
+    "why": "Fresh Hanyuan pepper matters for the red oil and saliva chicken."
+  },
+  {
+    "id": "T0273",
+    "labels": ["Go/Sam learning the rules.md"],
+    "why": "Sam beat me on 9x9, plays atari too early."
+  },
+  {
+    "id": "T0174",
+    "labels": ["Chinese/Pinyin 输入法 vs 手写.md"],
+    "why": "Handwriting keyboard slow but strokes coming back."
+  },
+  {
+    "id": "T0138",
+    "labels": [],
+    "why": "Wedding song chords for a friend; no note about that."
+  },
+  {
+    "id": "T1482",
+    "labels": ["People/Owe a message.md"],
+    "why": "Owe a message list cleared one."
+  },
+  {
+    "id": "T1419",
+    "labels": ["Running/Podcasts for long runs.md"],
+    "why": "Hardcore History over 20 km beats music."
+  },
+  {
+    "id": "T1094",
+    "labels": ["Go/棋力进步计划.md", "Go/London Go club.md"],
+    "why": "Monthly informal club tournament goal."
+  },
+  {
+    "id": "T0877",
+    "labels": ["Travel/回成都清单.md"],
+    "why": "Chengdu luggage: medicine, hand cream, brush, December damp cold."
+  },
+  {
+    "id": "T0997",
+    "labels": [],
+    "why": "Evening with tea; the link is only a title."
+  },
+  {
+    "id": "T0606",
+    "labels": ["Ideas/汉字手写打卡.md"],
+    "why": "Day ten, 鬱 three times, break the character apart."
+  },
+  {
+    "id": "T1014",
+    "labels": [],
+    "why": "Lab kettle broke; home descaling note does not cover it."
+  },
+  {
+    "id": "T0146",
+    "labels": ["Running/Canal lock counting.md"],
+    "why": "Lock numbers as checkpoints, legs gone by lock 8."
+  },
+  {
+    "id": "T0288",
+    "labels": ["Music/Wish You Were Here intro.md"],
+    "why": "Em intro at tempo, slow the bends."
+  },
+  {
+    "id": "T0569",
+    "labels": ["Cycling/骑车去上班.md"],
+    "why": "Cycling to the lab in light rain, at least three days a week."
+  },
+  {
+    "id": "T0171",
+    "labels": ["Papers/SAC.md"],
+    "why": "SAC alpha collapsed, turn temperature tuning back on."
+  },
+  {
+    "id": "T0358",
+    "labels": ["Films/Past Lives.md"],
+    "why": "The airport scene in Past Lives."
+  },
+  {
+    "id": "T0830",
+    "labels": ["Cooking/蛋炒饭.md"],
+    "why": "Tuesday egg fried rice method."
+  },
+  {
+    "id": "T0728",
+    "labels": [],
+    "why": "Fat cat at the station; no subject."
+  },
+  {
+    "id": "T1025",
+    "labels": [],
+    "why": "Reviewed a messy paper; Reading for work is a desk shelf note, link only."
+  },
+  {
+    "id": "T1331",
+    "labels": ["Books/Sam's book recs.md"],
+    "why": "Sam finished Mandarin Companion, next book."
+  },
+  {
+    "id": "T1179",
+    "labels": ["Travel/带给爸妈的东西.md", "People/给爸妈带的东西.md"],
+    "why": "Things to take parents: hand cream, scarf, torch, tea, chocolate."
+  },
+  {
+    "id": "T1411",
+    "labels": ["Travel/Tokyo stopover or not.md"],
+    "why": "Skip the Tokyo stopover, 9 days leave."
+  },
+  {
+    "id": "T1057",
+    "labels": ["Cooking/Pixian doubanjiang.md"],
+    "why": "Aged Pixian doubanjiang found in Chinatown, add price."
+  },
+  {
+    "id": "T1112",
+    "labels": ["Tea/Tieguanyin 2023 spring tasting.md"],
+    "why": "6 g/100 ml too much, try 5 g."
+  },
+  {
+    "id": "T1191",
+    "labels": ["Tea/Yixing pot seasoning.md", "Tea/养壶.md"],
+    "why": "White marks on the pot, seasoning steps and windowsill drying."
+  },
+  {
+    "id": "T0595",
+    "labels": ["Home/阳台种菜.md"],
+    "why": "Spring onion and perilla, soil mix 5:2:1, drainage holes."
+  },
+  {
+    "id": "T1033",
+    "labels": ["Cooking/麻辣 balance.md"],
+    "why": "Sam likes numbing more, ratio 1:1.5."
+  },
+  {
+    "id": "T0527",
+    "labels": ["Chinese/偏旁部首.md"],
+    "why": "Left narrow 讠 vs full 言."
+  },
+  {
+    "id": "T0951",
+    "labels": ["Running/配速 notes.md", "Running/Pacing.md"],
+    "why": "Went out too fast, half marathon at 5:27 by feel."
+  },
+  {
+    "id": "T1415",
+    "labels": ["Work/Lab/Lab meeting rota.md"],
+    "why": "Rota change: Tom presents Wednesday."
+  },
+  {
+    "id": "T0480",
+    "labels": ["Cooking/Mapo tofu.md"],
+    "why": "Tofu from a new shop sour and off."
+  },
+  {
+    "id": "T0295",
+    "labels": ["Projects/Gripper/Delamination.md"],
+    "why": "Finger six peeled at strain-limiting layer after 220 cycles."
+  },
+  {
+    "id": "T0440",
+    "labels": ["Research/World models/Checkpoint selection.md"],
+    "why": "Checkpoint by open-loop error at horizon 20."
+  },
+  {
+    "id": "T0280",
+    "labels": ["Ideas/Imitation vs prediction.md"],
+    "why": "BC also predicts, needs a clean example."
+  },
+  {
+    "id": "T0342",
+    "labels": ["Code/git worktree.md"],
+    "why": "Second checkout for the eval branch."
+  },
+  {
+    "id": "T0290",
+    "labels": ["Papers/RMA.md"],
+    "why": "RMA teacher-student for slip, ask Okafor."
+  },
+  {
+    "id": "T1381",
+    "labels": ["Maths/Positive definite matrices.md"],
+    "why": "PD conditions, singular covariance, check rank."
+  },
+  {
+    "id": "T1274",
+    "labels": ["Music/Metronome settings.md"],
+    "why": "60 bpm start, four clean passes before +5."
+  },
+  {
+    "id": "T1204",
+    "labels": ["Running/Pace maths.md"],
+    "why": "5:27/km is 8:46/mile, watch zone alert."
+  },
+  {
+    "id": "T1372",
+    "labels": ["Papers/DDIM.md"],
+    "why": "Ten step sampling and non-Markovian reverse process."
+  },
+  {
+    "id": "T0551",
+    "labels": ["Cooking/回锅肉.md"],
+    "why": "Slow fry doubanjiang, thin slices, boil whole piece before slicing."
+  },
+  {
+    "id": "T1491",
+    "labels": ["Go/死活 problem of the week.md"],
+    "why": "Tsumego missed the snapback again."
+  },
+  {
+    "id": "T0685",
+    "labels": ["Tea/岩茶焙火.md"],
+    "why": "Light, medium, full roast table, this brew medium."
+  },
+  {
+    "id": "T1460",
+    "labels": ["Papers/Gato.md", "Papers/Decision Transformer.md"],
+    "why": "Gato vs Decision Transformer."
+  },
+  {
+    "id": "T0111",
+    "labels": ["Cooking/Cooking after long run.md"],
+    "why": "Boiled eggs after 18 km long run."
+  },
+  {
+    "id": "T0495",
+    "labels": [],
+    "why": "Weather and shopping; no note subject."
+  },
+  {
+    "id": "T1300",
+    "labels": ["Tea/晚上喝茶睡不着.md"],
+    "why": "Too much tea, awake at night."
+  },
+  {
+    "id": "T0996",
+    "labels": [],
+    "why": "Dentist and a sweet potato; no subject."
+  },
+  {
+    "id": "T1315",
+    "labels": ["Books/Sam's book recs.md"],
+    "why": "Mandarin Companion level 2 done, next level."
+  },
+  {
+    "id": "T0381",
+    "labels": ["Research/Robot learning/Reward shaping annoyances.md"],
+    "why": "Tom exploited the shaped push reward again."
+  },
+  {
+    "id": "T1062",
+    "labels": ["Cycling/Epping Forest loop.md"],
+    "why": "High Beach to Theydon Bois hard to find, start 7:30."
+  },
+  {
+    "id": "T0567",
+    "labels": ["Go/Tsumego routine.md", "Go/每日死活题.md"],
+    "why": "Tsumego routine week ten, four of five right."
+  },
+  {
+    "id": "T0642",
+    "labels": ["Photography/外婆家的光.md"],
+    "why": "Grandma's slanting courtyard light missing in London."
+  },
+  {
+    "id": "T0901",
+    "labels": ["Cooking/妈妈的红烧肉.md"],
+    "why": "Too much rock sugar, mum says heat not sugar."
+  },
+  {
+    "id": "T0932",
+    "labels": ["Films/刺客聂隐娘.md"],
+    "why": "Rewatched Hou Hsiao-hsien film without subtitles."
+  },
+  {
+    "id": "T1237",
+    "labels": ["Books/Exhalation.md"],
+    "why": "Lifecycle of Software Objects hits hardest."
+  },
+  {
+    "id": "T0504",
+    "labels": ["Books/余华 vs Ishiguro.md"],
+    "why": "Which hurts more, Yu Hua or Ishiguro."
+  },
+  {
+    "id": "T0364",
+    "labels": ["Music/Fingertip calluses.md"],
+    "why": "Five weeks, calluses done."
+  },
+  {
+    "id": "T0095",
+    "labels": ["Running/Fuelling.md"],
+    "why": "Gel at 35 minutes, no stomach trouble."
+  },
+  {
+    "id": "T1022",
+    "labels": [],
+    "why": "Explicitly an unchosen reading list, not a note."
+  },
+  {
+    "id": "T1347",
+    "labels": [],
+    "why": "Takeaway soup too salty; no note."
+  },
+  {
+    "id": "T0562",
+    "labels": ["Cooking/水煮鱼.md"],
+    "why": "Marinate fish briefly, hot oil last."
+  },
+  {
+    "id": "T0801",
+    "labels": ["Go/黑白之间.md"],
+    "why": "Go after a failed experiment, two colours cleaner than data."
+  },
+  {
+    "id": "T0623",
+    "labels": ["Papers/批归一化 为什么有用.md"],
+    "why": "Smoother loss landscape beats covariate shift."
+  },
+  {
+    "id": "T1168",
+    "labels": ["Travel/Skye driving notes.md"],
+    "why": "Skye cottage, Portree supermarket closes at nine."
+  },
+  {
+    "id": "T0782",
+    "labels": ["Cooking/夫妻肺片.md"],
+    "why": "Beef shank and tongue instead of offal."
+  },
+  {
+    "id": "T1225",
+    "labels": ["Chinese/Tone sandhi 不 and 一.md"],
+    "why": "yí ge vs yì ge rule for Sam."
+  },
+  {
+    "id": "T1124",
+    "labels": ["Go/中盘 notes.md"],
+    "why": "Count liberties before attacking."
+  },
+  {
+    "id": "T1048",
+    "labels": ["Tea/第七泡.md"],
+    "why": "Seventh infusion of rock tea, end-of-day feeling."
+  },
+  {
+    "id": "T1065",
+    "labels": ["Projects/Gripper/Hysteresis in finger bend.md"],
+    "why": "Hysteresis compensation with delta(P), separate deflation curve."
+  },
+  {
+    "id": "T1120",
+    "labels": [],
+    "why": "Sky, podcast and takeaway; no subject."
+  },
+  {
+    "id": "T1425",
+    "labels": ["Travel/Tokyo stopover or not.md"],
+    "why": "Skip Tokyo stopover."
+  },
+  {
+    "id": "T0270",
+    "labels": ["Films/Drive My Car.md"],
+    "why": "Chekhov in several languages in Drive My Car."
+  },
+  {
+    "id": "T1410",
+    "labels": ["Travel/Long haul snacks.md"],
+    "why": "Salted plum sweets, no airline noodles."
+  },
+  {
+    "id": "T1263",
+    "labels": ["Work/Lab/Fire drill.md"],
+    "why": "Fire drill Tuesday 11, laser cutter off."
+  },
+  {
+    "id": "T0474",
+    "labels": [],
+    "why": "Lunch chat with Priya; CLIP mention incidental."
+  },
+  {
+    "id": "T1499",
+    "labels": ["People/Daniel.md"],
+    "why": "Daniel invited me to the Go club."
+  },
+  {
+    "id": "T0051",
+    "labels": ["Projects/Gripper/浇注失败记录.md", "Projects/Gripper/今天 casting 的心情.md"],
+    "why": "Cast three fingers, two with bubbles."
+  },
+  {
+    "id": "T0936",
+    "labels": ["Home/花椒盆栽.md"],
+    "why": "Pepper pot losing leaves in winter."
+  },
+  {
+    "id": "T0707",
+    "labels": ["Travel/京都红叶.md"],
+    "why": "Eikando crowded, quiet small temple at dawn."
+  },
+  {
+    "id": "T0157",
+    "labels": [],
+    "why": "Lecture slide planning; no matching note."
+  },
+  {
+    "id": "T0831",
+    "labels": ["Cooking/夫妻肺片.md"],
+    "why": "Cool and slice thin, red oil last."
+  },
+  {
+    "id": "T0043",
+    "labels": ["Projects/Gripper/Safety checklist.md"],
+    "why": "Add pump-off item to safety checklist."
+  },
+  {
+    "id": "T0416",
+    "labels": ["Films/Shogun.md"],
+    "why": "Mariko carries Shogun, Blackthorne drags."
+  },
+  {
+    "id": "T0361",
+    "labels": ["Home/Cleaning rota.md"],
+    "why": "Who did bathroom, bins, kitchen, floors."
+  },
+  {
+    "id": "T0596",
+    "labels": ["Home/阳台种菜.md"],
+    "why": "Perilla seeds soaked, ten cm spacing."
+  },
+  {
+    "id": "T0292",
+    "labels": ["People/Daniel.md", "People/Daniel Go games.md"],
+    "why": "Daniel wants 13x13 rematch, asked about OM-1."
+  },
+  {
+    "id": "T1107",
+    "labels": ["Tea/Tea budget.md", "Tea/买茶 again.md"],
+    "why": "Broke the no-new-tea rule again."
+  },
+  {
+    "id": "T0920",
+    "labels": ["Chinese/字帖选择.md"],
+    "why": "Chose Lu Zhongnan copybook."
+  },
+  {
+    "id": "T1452",
+    "labels": ["People/Owe a message.md"],
+    "why": "Cleared one reply, Jess voice note pending."
+  },
+  {
+    "id": "T0977",
+    "labels": [],
+    "why": "Sam's Rayleigh question; no subject."
+  },
+  {
+    "id": "T1339",
+    "labels": ["Cycling/Near miss on Mare Street.md"],
+    "why": "Near miss on Mare Street."
+  },
+  {
+    "id": "T0653",
+    "labels": ["Projects/Gripper/抓鸡蛋测试.md"],
+    "why": "Egg test ten more, nine succeeded, force above limit."
+  },
+  {
+    "id": "T0417",
+    "labels": ["Books/Sapiens.md"],
+    "why": "Lent copy, stuck at page 120."
+  },
+  {
+    "id": "T0396",
+    "labels": ["Travel/Quiraing again.md"],
+    "why": "Quiraing in autumn early morning, whole loop."
+  },
+  {
+    "id": "T0127",
+    "labels": ["Travel/都江堰一日.md"],
+    "why": "Guesthouse near Dujiangyan fish mouth booked."
+  },
+  {
+    "id": "T0717",
+    "labels": [],
+    "why": "Restaurant dish verdict; the Longjing tea note is about the tea."
+  },
+  {
+    "id": "T0510",
+    "labels": ["Books/围城 摘抄.md"],
+    "why": "Weighing sentence from Fortress Besieged."
+  },
+  {
+    "id": "T0228",
+    "labels": ["Papers/PETS.md", "Research/World models/Uncertainty from ensembles.md"],
+    "why": "Three-member ensemble, weak disagreement."
+  },
+  {
+    "id": "T0254",
+    "labels": ["Books/Thinking in Systems.md"],
+    "why": "Leverage points: measure over tuning geometry."
+  },
+  {
+    "id": "T0233",
+    "labels": ["Films/Why do I like slow films.md"],
+    "why": "Long takes give permission to stop checking the phone."
+  },
+  {
+    "id": "T0035",
+    "labels": ["Research/World models/Why does rollout drift.md"],
+    "why": "Drift starts around step 12, multi-step loss."
+  },
+  {
+    "id": "T1282",
+    "labels": ["Running/Garmin or phone.md"],
+    "why": "Garmin for race day, phone for easy runs."
+  },
+  {
+    "id": "T0953",
+    "labels": ["Tea/茶叶罐.md"],
+    "why": "Two jars, open date on sticker, away from stove."
+  },
+  {
+    "id": "T1388",
+    "labels": ["Photography/OM-1 light seals.md"],
+    "why": "Seals replaced, 9 pound kit."
+  },
+  {
+    "id": "T0048",
+    "labels": ["Go/官子.md"],
+    "why": "Counted endgame values, gote vs sente."
+  },
+  {
+    "id": "T0526",
+    "labels": ["Chinese/偏旁部首.md"],
+    "why": "Left 礻 vs 衤 rule."
+  },
+  {
+    "id": "T1042",
+    "labels": ["Chinese/错别字合集.md"],
+    "why": "Three more misspelt characters this month."
+  },
+  {
+    "id": "T0914",
+    "labels": ["Go/小目一间高挂.md"],
+    "why": "Fifth move: charge or clamp."
+  },
+  {
+    "id": "T0463",
+    "labels": ["Travel/Quiraing again.md"],
+    "why": "Back to Quiraing in autumn, early, whole loop."
+  },
+  {
+    "id": "T1116",
+    "labels": ["Home/Descaling the kettle.md"],
+    "why": "Descaled kettle, shower head, tap with citric acid."
+  },
+  {
+    "id": "T1373",
+    "labels": ["Papers/BERT.md"],
+    "why": "Masked LM template, read for background."
+  },
+  {
+    "id": "T0861",
+    "labels": ["People/舅舅一家.md", "People/春节回家.md"],
+    "why": "Visit uncle in Chongqing, cousin camera."
+  }
+]

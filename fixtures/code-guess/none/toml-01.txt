@@ -1,0 +1,5 @@
+[server]
+host = "127.0.0.1"
+port = 8094
+read_timeout_ms = 4500
+allowed_origins = ["http://localhost:8094"]

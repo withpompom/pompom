@@ -1,0 +1,5 @@
+<details open>
+  <summary>Shipping times</summary>
+  <p>Orders leave the studio each Tuesday.</p>
+  <p>Allow four working days for delivery.</p>
+</details>

@@ -1,0 +1,6 @@
+PASS  tests/route-labels.spec.ts
+PASS  tests/station-picker.spec.ts
+Test Suites: 2 passed, 2 total
+Tests:       19 passed, 19 total
+Snapshots:   0 total
+Time:        1.218 s

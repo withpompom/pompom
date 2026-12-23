@@ -1,0 +1,11 @@
+struct BalanceRow: View {
+    let account: Account
+    var body: some View {
+        HStack {
+            Text(account.name)
+            Spacer()
+            Text(account.balance, format: .currency(code: "EUR"))
+        }
+        .font(.body.monospacedDigit())
+    }
+}

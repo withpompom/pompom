@@ -1,0 +1,7 @@
+using var gate = new SemaphoreSlim(3);
+await Parallel.ForEachAsync(paths, async (path, token) =>
+{
+    await gate.WaitAsync(token);
+    try { await IndexFileAsync(path, token); }
+    finally { gate.Release(); }
+});

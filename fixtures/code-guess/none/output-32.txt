@@ -1,0 +1,4 @@
+Package          Current   Wanted   Latest
+plot-canvas        2.4.1    2.4.3    3.0.0
+csv-reader         1.8.0    1.8.2    1.8.2
+date-label         0.9.4    0.9.4    1.1.0

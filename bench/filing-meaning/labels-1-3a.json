@@ -1,0 +1,1976 @@
+[
+ {
+  "id": "M132",
+  "labels": [],
+  "why": "no note on blood donation"
+ },
+ {
+  "id": "N244",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "K060",
+  "labels": [
+   "Code/pressure sensor calibration.md"
+  ],
+  "why": "same sensor rig"
+ },
+ {
+  "id": "N048",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "K057",
+  "labels": [
+   "Code/makefile for experiments.md"
+  ],
+  "why": "make targets"
+ },
+ {
+  "id": "K160",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "H164",
+  "labels": [
+   "Research/World models/Why I keep rewriting the intro.md",
+   "Ideas/论文 intro 写不出来.md"
+  ],
+  "why": "intro drafting"
+ },
+ {
+  "id": "H182",
+  "labels": [
+   "Research/World models/Reviewer 2 anticipated.md"
+  ],
+  "why": "baselines reviewers ask"
+ },
+ {
+  "id": "N001",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "J201",
+  "labels": [
+   "Projects/Gripper/浇注失败记录.md"
+  ],
+  "why": "silicone casting cure"
+ },
+ {
+  "id": "I215",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "I032",
+  "labels": [
+   "Home/Landlord emails.md"
+  ],
+  "why": "landlord contractor"
+ },
+ {
+  "id": "K029",
+  "labels": [
+   "Code/neovim or vscode.md"
+  ],
+  "why": "editor trial"
+ },
+ {
+  "id": "I217",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "K150",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "O205",
+  "labels": [
+   "Travel/Trip photo editing backlog.md"
+  ],
+  "why": "photo backlog rule"
+ },
+ {
+  "id": "O186",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "H096",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "M066",
+  "labels": [
+   "Running/Autumn race shortlist.md"
+  ],
+  "why": "choosing race"
+ },
+ {
+  "id": "N249",
+  "labels": [
+   "Money/今年的钱去哪了.md",
+   "Money/钱的焦虑.md"
+  ],
+  "why": "London cost vs pay"
+ },
+ {
+  "id": "H217",
+  "labels": [
+   "Research/Robot learning/Observation history length.md",
+   "Research/Robot learning/Tactile in the policy input.md"
+  ],
+  "why": "memory of contact"
+ },
+ {
+  "id": "H015",
+  "labels": [
+   "Research/World models/Sim to real gap for the world model.md",
+   "Research/Robot learning/Sim-to-real gap.md",
+   "Work/Meetings/2026-07-16 Sim-to-real sync.md"
+  ],
+  "why": "sim real gap"
+ },
+ {
+  "id": "K083",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "H140",
+  "labels": [],
+  "why": "none"
+ },
+ {
+  "id": "I087",
+  "labels": [
+   "Papers/World Models.md"
+  ],
+  "why": "Ha Schmidhuber paper"
+ },
+ {
+  "id": "K151",
+  "labels": [
+   "Maths/Lagrange multipliers.md"
+  ],
+  "why": "constraint gradient parallel"
+ },
+ {
+  "id": "J087",
+  "labels": [
+   "Projects/Gripper/Sensor 接线.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "N016",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "M035",
+  "labels": [
+   "Tea/早晨的茶.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "J160",
+  "labels": [
+   "Ideas/给爸妈讲我的工作.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "H228",
+  "labels": [
+   "Research/World models/潜变量可视化.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "M144",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "J233",
+  "labels": [
+   "Work/Meetings/2026-06-08 Tom rollout drift.md",
+   "Research/World models/Why does rollout drift.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "O072",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "H007",
+  "labels": [
+   "Research/Robot learning/Dataset format conversion.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "N160",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "H047",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "M137",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "I073",
+  "labels": [
+   "Papers/Score SDE.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "J018",
+  "labels": [
+   "Work/Lab/Supervising Tom.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "O149",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "J069",
+  "labels": [
+   "Work/Lab/Marking rubric.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "N013",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "L062",
+  "labels": [
+   "Photography/Cycling with the camera.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "L236",
+  "labels": [
+   "Chinese/Watching films without subtitles.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "I092",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "J249",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "M039",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "H145",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "N223",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "N207",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "K157",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "N156",
+  "labels": [
+   "Money/Chengdu flights fund.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "O194",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "I212",
+  "labels": [
+   "Ideas/Gripper failure taxonomy.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "H141",
+  "labels": [
+   "Research/Robot learning/Action space choice.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "N004",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "H181",
+  "labels": [
+   "Projects/Gripper/Finger tracking camera.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "J022",
+  "labels": [
+   "Work/Meetings/2026-05-28 Offsite planning.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "L182",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "O206",
+  "labels": [
+   "Travel/Kyoto food list.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "I091",
+  "labels": [
+   "Papers/DDIM.md",
+   "Research/Robot learning/Why does DDIM work.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "O106",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "O066",
+  "labels": [
+   "Travel/Fujian tea trip debrief.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "J032",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "I234",
+  "labels": [
+   "Papers/MAE.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "J079",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "M069",
+  "labels": [
+   "Home/Leaking kitchen tap.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "N009",
+  "labels": [
+   "Home/Flat inventory.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "L073",
+  "labels": [
+   "Photography/Lab prices.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "J126",
+  "labels": [
+   "Work/Lab/Wei project check-in.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "N129",
+  "labels": [
+   "People/Owe a message.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "K218",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "M013",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "O236",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "N063",
+  "labels": [
+   "Cooking/蒜泥白肉.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "O058",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "O141",
+  "labels": [
+   "Private/给爸爸的信 不寄.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "O240",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "K167",
+  "labels": [
+   "Code/今天 debug 了一整天.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "L134",
+  "labels": [
+   "Photography/下雨天 street shots.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "N014",
+  "labels": [
+   "Money/Rent split with Sam.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "K043",
+  "labels": [
+   "Maths/Bayes 公式 and 先验.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "N181",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "H067",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "I243",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "H103",
+  "labels": [
+   "Research/World models/实验清单 for the submission.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "J042",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "H203",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "H206",
+  "labels": [
+   "Research/Robot learning/Language conditioning.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "I014",
+  "labels": [
+   "Code/apptainer on the cluster.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "I102",
+  "labels": [
+   "Papers/PETS.md",
+   "Research/World models/Uncertainty from ensembles.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "H041",
+  "labels": [
+   "Research/World models/Ablation table template.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "I204",
+  "labels": [
+   "Papers/DQN.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "L174",
+  "labels": [
+   "Photography/Framing ideas.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "K034",
+  "labels": [
+   "Maths/协方差矩阵 intuition.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "K010",
+  "labels": [
+   "Code/apptainer on the cluster.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "J002",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "H009",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "I249",
+  "labels": [
+   "Films/Cinema trips London.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "H044",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "K183",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "O183",
+  "labels": [
+   "Chinese/山居秋暝.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "N187",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "M051",
+  "labels": [
+   "Health/Deadline week body.md",
+   "Health/Gripper crunch week.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "J107",
+  "labels": [
+   "Work/Meetings/2026-07-16 Sim-to-real sync.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "K149",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "M049",
+  "labels": [
+   "Cycling/链条换了.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "J242",
+  "labels": [
+   "Research/Robot learning/recording 命名.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "J084",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "N089",
+  "labels": [
+   "Home/搬进来的第一年.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "M150",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "M005",
+  "labels": [
+   "Running/Negative splits.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "L108",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "O133",
+  "labels": [
+   "Chinese/山居秋暝.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "K228",
+  "labels": [
+   "Go/官子.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "L215",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "J014",
+  "labels": [
+   "Work/Lab/Expenses receipts.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "H080",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "J219",
+  "labels": [
+   "Work/Lab/学生反馈模板.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "H187",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "L152",
+  "labels": [
+   "Books/苏轼词摘.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "M089",
+  "labels": [
+   "Tea/爸妈寄的茶.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "K079",
+  "labels": [
+   "Maths/Positive definite matrices.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "N070",
+  "labels": [
+   "People/周日电话.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "K152",
+  "labels": [
+   "Code/KataGo setup.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "M097",
+  "labels": [
+   "Running/Victoria Park loop.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "H192",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "O093",
+  "labels": [
+   "Chinese/听写 dictation.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "O071",
+  "labels": [
+   "Private/给爸爸的信 不寄.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "H050",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "K121",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "M157",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "I040",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "H229",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "O101",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "H209",
+  "labels": [
+   "Research/World models/Contrastive loss failed.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "L247",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "K033",
+  "labels": [
+   "Code/git 提交信息.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "M211",
+  "labels": [
+   "Research/World models/跑步时想到的.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "I221",
+  "labels": [
+   "Ideas/Film scan archive.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "I175",
+  "labels": [
+   "Papers/SAC.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "K107",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "I136",
+  "labels": [
+   "Papers/UMI.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "K162",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "N097",
+  "labels": [
+   "Cooking/糖醋排骨.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "L162",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "O100",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "N114",
+  "labels": [
+   "Projects/Gripper/Sam 问 soft robotics 是什么.md",
+   "Ideas/给爸妈讲我的工作.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "H079",
+  "labels": [
+   "Research/Robot learning/动作分块的直觉.md",
+   "Research/Robot learning/ACT action chunking.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "H046",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "J193",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "O179",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "I004",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "M104",
+  "labels": [
+   "Cycling/Brighton ride plan.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "K081",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "K059",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "H178",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "M239",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "H010",
+  "labels": [
+   "Research/World models/世界模型和物理直觉.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "O150",
+  "labels": [
+   "Private/奶奶住院那周.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "O131",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "I132",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "K051",
+  "labels": [
+   "Code/gradient checkpointing.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "L033",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "K146",
+  "labels": [
+   "Code/gripper serial bug.md",
+   "Projects/Gripper/Serial protocol.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "M021",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "N139",
+  "labels": [
+   "Home/阳台种菜.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "M182",
+  "labels": [
+   "Tea/买茶 again.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "M054",
+  "labels": [
+   "Health/睡眠 notes 汇总.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "L114",
+  "labels": [
+   "Books/流浪地球.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "J071",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "L232",
+  "labels": [
+   "Photography/Framing ideas.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "N202",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "I116",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "H031",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "N034",
+  "labels": [
+   "Money/Wise 汇率 tracker.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "H122",
+  "labels": [
+   "Research/Robot learning/Success rate is not enough.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "K045",
+  "labels": [
+   "Maths/Maths to do before group meeting.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "I051",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "H121",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "H230",
+  "labels": [
+   "Research/Robot learning/Behaviour cloning compounding error.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "K039",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "N183",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "N058",
+  "labels": [
+   "Money/AA 制 with Sam.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "I163",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "M118",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "L165",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "N101",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "O219",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "K131",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "M061",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "L237",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "J086",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "J088",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "N107",
+  "labels": [
+   "Cooking/腌菜盐度计算.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "I216",
+  "labels": [
+   "Projects/Gripper/Bend angle model.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "O210",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "I088",
+  "labels": [
+   "Ideas/Negative results.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "N184",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "I017",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "O044",
+  "labels": [
+   "Private/Letter to Okafor not sending.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "O248",
+  "labels": [
+   "Travel/Fujian tea trip debrief.md",
+   "Tea/Fujian trip 茶山 notes.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "K159",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "L024",
+  "labels": [
+   "Music/Strumming patterns.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "K210",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "K143",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "J058",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "O064",
+  "labels": [
+   "Private/Salary negotiation prep.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "N032",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "L191",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "M175",
+  "labels": [
+   "Health/早睡一周.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "I090",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "M056",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "N043",
+  "labels": [
+   "Cooking/Hotpot night 火锅.md",
+   "People/Hotpot 火锅 guests.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "M117",
+  "labels": [
+   "Tea/Wei's Taiwanese oolong.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "L026",
+  "labels": [
+   "Music/Barre chords hurting.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "M119",
+  "labels": [
+   "Running/Regent's Canal towpath.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "M085",
+  "labels": [
+   "Running/Physio exercises (Running).md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "M004",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "O129",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "N110",
+  "labels": [
+   "Money/Remittance fees comparison.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "L094",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "N147",
+  "labels": [
+   "Money/Mum birthday gift.md",
+   "People/妈妈生日.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "M180",
+  "labels": [
+   "Health/Half marathon vs knee.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "K133",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "N061",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "L196",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "O037",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "H216",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "H161",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "H235",
+  "labels": [
+   "Research/Robot learning/给 Dr Okafor 讲 world model.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "K165",
+  "labels": [
+   "Code/torch.compile notes.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "O076",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "N073",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "H003",
+  "labels": [
+   "Research/Robot learning/Sim assets for soft body.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "I085",
+  "labels": [
+   "Papers/Diffuser.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "J012",
+  "labels": [
+   "Work/Meetings/2026-06-19 Seminar tactile sensing.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "H168",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "O144",
+  "labels": [
+   "Chinese/古诗背诵进度.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "N112",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "M125",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "J159",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "J139",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "H075",
+  "labels": [
+   "Research/World models/Gripper contact events dataset.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "M065",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "N106",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "O091",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "H214",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "O099",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "L240",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "I037",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "N045",
+  "labels": [
+   "People/问爸爸 list.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "L129",
+  "labels": [
+   "Music/Sam asked me to play.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "I098",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "J092",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "N021",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "M067",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "O059",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "N111",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "L204",
+  "labels": [
+   "Music/给爸妈弹一首.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "H064",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "H158",
+  "labels": [
+   "Research/Robot learning/Contact-rich tasks.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "K236",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "K012",
+  "labels": [
+   "Code/einsum reminders.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "O117",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "J188",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "K230",
+  "labels": [
+   "Code/world model eval harness.md",
+   "Research/World models/Eval protocol draft.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "K019",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "O088",
+  "labels": [
+   "Chinese/给Sam的拼音表.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "O244",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "N198",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "N197",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "N113",
+  "labels": [
+   "Cooking/年夜饭菜单计划.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "H177",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "I150",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "O237",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "M102",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "J191",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "O102",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "J057",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "L212",
+  "labels": [
+   "Films/电影里的古诗.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "K011",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "H097",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "O223",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "M128",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "M121",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "L160",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "H200",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "H062",
+  "labels": [
+   "Research/Robot learning/LIBERO results.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "J004",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "K065",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "L206",
+  "labels": [
+   "Music/Songs to learn.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "L148",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "H088",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "M015",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "H179",
+  "labels": [
+   "Research/Robot learning/Teleop data collection setup.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "K182",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "L097",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "J217",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "J130",
+  "labels": [
+   "Projects/Gripper/Valve driver code.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "I169",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "K202",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "I120",
+  "labels": [
+   "Ideas/Imitation vs prediction.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "I026",
+  "labels": [
+   "Papers/软体机器人 仿生进化.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "H156",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "L077",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "J083",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "O074",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "J072",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "H113",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "O157",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "N116",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "L009",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "I046",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "I148",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "L219",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "O207",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "O016",
+  "labels": [
+   "Travel/Kyoto trip retro.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "I178",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "K061",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "L068",
+  "labels": [
+   "Books/Library vs buying.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "K164",
+  "labels": [
+   "Code/pre-commit hooks.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "L135",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "K173",
+  "labels": [
+   "Maths/Positive definite matrices.md",
+   "Maths/协方差矩阵 intuition.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "O208",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "J210",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "H082",
+  "labels": [
+   "Research/Robot learning/Teleop data collection setup.md",
+   "Research/Robot learning/Camera placement.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "H165",
+  "labels": [
+   "Research/Robot learning/teleop 手感.md"
+  ],
+  "why": "same subject"
+ },
+ {
+  "id": "O060",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "M245",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "N056",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "O171",
+  "labels": [],
+  "why": "no matching note"
+ },
+ {
+  "id": "M127",
+  "labels": [
+   "Tea/成都茶馆.md"
+  ],
+  "why": "same subject"
+ }
+]

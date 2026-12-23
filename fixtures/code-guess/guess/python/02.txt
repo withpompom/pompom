@@ -1,0 +1,5 @@
+def weighted_mean(values, weights):
+    denominator = sum(weights)
+    if denominator == 0:
+        raise ValueError('weights sum to zero')
+    return sum(v * w for v, w in zip(values, weights, strict=True)) / denominator

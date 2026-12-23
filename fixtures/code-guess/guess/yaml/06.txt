@@ -1,0 +1,10 @@
+defaults: &worker_defaults
+  retries: 2
+  timeout_seconds: 45
+workers:
+  thumbnails:
+    <<: *worker_defaults
+    concurrency: 3
+  exports:
+    <<: *worker_defaults
+    concurrency: 1

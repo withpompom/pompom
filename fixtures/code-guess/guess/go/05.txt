@@ -1,0 +1,8 @@
+func Unique[T comparable](items []T) []T {
+    seen := make(map[T]bool)
+    result := make([]T, 0, len(items))
+    for _, item := range items {
+        if !seen[item] { result = append(result, item); seen[item] = true }
+    }
+    return result
+}

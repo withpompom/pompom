@@ -1,0 +1,5 @@
+// 合并同一账户的金额
+std::map<std::string, long long> balances;
+for (const auto& entry : ledger) balances[entry.account] += entry.cents;
+for (const auto& [account, cents] : balances)
+    std::cout << account << " 余额 " << cents << '\n';

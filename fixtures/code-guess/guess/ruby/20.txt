@@ -1,0 +1,4 @@
+# 空名称不会进入导出结果
+names = contacts.map { |contact| contact[:name].to_s.strip }.reject(&:empty?)
+File.write('names.txt', names.join("\n") + "\n")
+puts "已保存 #{names.length} 个名字"

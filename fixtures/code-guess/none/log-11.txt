@@ -1,0 +1,4 @@
+2026-04-18T10:22:00Z INFO scheduler due_jobs=3
+2026-04-18T10:22:00Z WARN scheduler skipped job=archive reason=lease-held
+2026-04-18T10:22:00Z INFO scheduler dispatched job=thumbnails worker=2
+2026-04-18T10:22:01Z INFO scheduler dispatched job=cleanup worker=1

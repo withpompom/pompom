@@ -1,0 +1,3 @@
+Apr 18 11:55:40 oak kernel: thermal zone 0 reached passive cooling threshold
+Apr 18 11:55:41 oak coolingd[388]: fan target increased to 3200 rpm
+Apr 18 11:56:02 oak coolingd[388]: temperature returned below threshold

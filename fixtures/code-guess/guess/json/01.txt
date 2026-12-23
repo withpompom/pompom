@@ -1,0 +1,6 @@
+{
+  "workspace": "marsh-survey",
+  "autosave": true,
+  "retentionDays": 21,
+  "excludedFolders": ["raw-audio", "temporary"]
+}

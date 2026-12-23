@@ -1,0 +1,2014 @@
+{
+  "status": "checked on 8 October 2026; no phrase flagged",
+  "about": "Gate 1b, check 4 (docs/phase-1-plan.md, Gates): date and time phrases as a person would type them, each with the date and time it means, or \"ask\" when it could mean two. Drafted by one Sonnet pass and answered again by a second, independent pass that never saw the first answers (scripts/gen/date-phrases.ts). Where they disagree, expected is \"disputed\" and both answers are under \"disputed\".",
+  "reference": {
+    "now": "2026-10-08T09:00:00+01:00",
+    "timeZone": "Europe/London",
+    "weekday": "Thursday"
+  },
+  "conventions": [
+    "Weeks run Monday to Sunday.",
+    "A bare weekday (\"Friday\", \"周五\") is the next one to come. \"This Friday\", \"这周五\", \"本周五\" is the Friday of this week. \"Next Friday\", \"下周五\" is the Friday of next week (16 October).",
+    "A bare weekday that is today (\"Thursday\", \"周四\") with no time could be today or a week from now: \"ask\".",
+    "A date with no year is the next time it comes round.",
+    "A part of the day with no clock time (\"tomorrow morning\", \"明天下午\", \"tonight\") has time null; say which part in the note.",
+    "A clock hour with no am/pm and no part of the day (\"at 3\", \"三点\", \"at 12\") is the next one still to come, shown before saving: at 09:00, \"at 3\" is 15:00 and 八点 is 20:00. With a date (\"tomorrow at 7\") it could be morning or evening: \"ask\". (8 October 2026)",
+    "\"Noon\", \"中午十二点\" is 12:00. \"Midnight\" is 00:00 at the start of the next day.",
+    "晚上 and 傍晚 with an hour are evening (晚上八点 is 20:00). 中午 with 1 or 2 is 13:00 or 14:00. 凌晨 is the small hours (凌晨两点 is 02:00).",
+    "\"In N hours\" or \"N minutes\" counts from 09:00 now. \"In N days\", \"N天后\" counts calendar days, time null.",
+    "\"Next week\" or \"下周\" with no day, and \"next month\" or \"下个月\" with no day: \"ask\".",
+    "\"This weekend\", \"周末\" is Saturday 10 October, time null.",
+    "\"End of the month\", \"月底\" is the last day of the month, time null.",
+    "Numeric dates such as 3/11 could be 3 November or 11 March: \"ask\".",
+    "A time already past today with no date (\"at 8am\") is tomorrow at that time.",
+    "Nothing in the past; no holidays or lunar calendar dates."
+  ],
+  "totals": {
+    "en": 100,
+    "zh": 100,
+    "ask": 12,
+    "disputed": 0,
+    "readWhenDiffers": 0
+  },
+  "readWhen": {
+    "note": "readWhen (packages/core/src/tasks/dates.ts) already reads dates in both languages without a model. Its conventions, from the code: a part of the day with no clock time gives a date only, with no time; morning, 早上 and 上午 are a.m., afternoon, evening, 下午 and 傍晚 p.m., night, tonight and 晚上 p.m. (night 12 is midnight), 凌晨 the small hours, 中午 1 to 5 is p.m.; an hour from 1 to 11 with no a.m., p.m. or part of the day gives both readings (ambiguous); \"next Friday\" and 下周五 are in next Monday-to-Sunday week, a bare weekday is the next one to come, and a bare weekday that is today is ambiguous (today or in a week) until its time has passed; \"next week\" and 下周 with no day give its Monday or the same weekday; \"next month\" the 1st or the same day; 3/11 gives both readings; a time with no date is today if still to come, else tomorrow. \"differs\" lists every phrase where readWhen, run at the reference moment on this commit, gives something else than expected: \"nothing\" means it read no date, choices means it asks. These are where the gate would fail today, or where a convention here and readWhen disagree; which is right is decided by hand.",
+    "differs": []
+  },
+  "phrases": [
+    {
+      "id": "en-001",
+      "phrase": "today",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-08",
+        "time": null
+      },
+      "note": "No clock time, so time is null"
+    },
+    {
+      "id": "en-002",
+      "phrase": "tomorrow",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-09",
+        "time": null
+      },
+      "note": ""
+    },
+    {
+      "id": "en-003",
+      "phrase": "tmrw",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-09",
+        "time": null
+      },
+      "note": "Abbreviation of tomorrow"
+    },
+    {
+      "id": "en-004",
+      "phrase": "tmrw 9am",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-09",
+        "time": "09:00"
+      },
+      "note": ""
+    },
+    {
+      "id": "en-005",
+      "phrase": "tomorrow morning",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-09",
+        "time": null
+      },
+      "note": "Part of day (morning) with no clock time, so time is null"
+    },
+    {
+      "id": "en-006",
+      "phrase": "tomorrow afternoon",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-09",
+        "time": null
+      },
+      "note": "Part of day (afternoon), time null"
+    },
+    {
+      "id": "en-007",
+      "phrase": "tomorrow evening",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-09",
+        "time": null
+      },
+      "note": "Part of day (evening), time null"
+    },
+    {
+      "id": "en-008",
+      "phrase": "tonight",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-08",
+        "time": null
+      },
+      "note": "Part of day (night), time null"
+    },
+    {
+      "id": "en-009",
+      "phrase": "this evening",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-08",
+        "time": null
+      },
+      "note": "Part of day (evening), time null"
+    },
+    {
+      "id": "en-010",
+      "phrase": "this afternoon",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-08",
+        "time": null
+      },
+      "note": "Part of day (afternoon), time null"
+    },
+    {
+      "id": "en-011",
+      "phrase": "day after tomorrow",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-10",
+        "time": null
+      },
+      "note": ""
+    },
+    {
+      "id": "en-012",
+      "phrase": "Thursday",
+      "lang": "en",
+      "expected": "ask",
+      "note": "Bare weekday that is today with no time: today or a week from now"
+    },
+    {
+      "id": "en-013",
+      "phrase": "Friday",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-09",
+        "time": null
+      },
+      "note": "Bare weekday is the next one to come"
+    },
+    {
+      "id": "en-014",
+      "phrase": "this Friday",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-09",
+        "time": null
+      },
+      "note": "Friday of this week"
+    },
+    {
+      "id": "en-015",
+      "phrase": "next Friday",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-16",
+        "time": null
+      },
+      "note": "Friday of next week"
+    },
+    {
+      "id": "en-016",
+      "phrase": "fri 3pm",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-09",
+        "time": "15:00"
+      },
+      "note": "Bare weekday is the next one to come"
+    },
+    {
+      "id": "en-017",
+      "phrase": "at 3",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "15:00"
+      },
+      "note": "Bare hour: the next one still to come today (8 October 2026)"
+    },
+    {
+      "id": "en-018",
+      "phrase": "Monday",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-12",
+        "time": null
+      },
+      "note": "Bare weekday is the next one to come"
+    },
+    {
+      "id": "en-019",
+      "phrase": "next Monday",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-12",
+        "time": null
+      },
+      "note": "Monday of next week"
+    },
+    {
+      "id": "en-020",
+      "phrase": "this Sunday",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-11",
+        "time": null
+      },
+      "note": "Sunday of this week"
+    },
+    {
+      "id": "en-021",
+      "phrase": "Sunday",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-11",
+        "time": null
+      },
+      "note": "Bare weekday is the next one to come"
+    },
+    {
+      "id": "en-022",
+      "phrase": "this weekend",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-10",
+        "time": null
+      },
+      "note": "Weekend means Saturday"
+    },
+    {
+      "id": "en-023",
+      "phrase": "next week",
+      "lang": "en",
+      "expected": "ask",
+      "note": "Next week with no day"
+    },
+    {
+      "id": "en-024",
+      "phrase": "Sat 10am",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-10",
+        "time": "10:00"
+      },
+      "note": ""
+    },
+    {
+      "id": "en-025",
+      "phrase": "next Wed",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-14",
+        "time": null
+      },
+      "note": "Wednesday of next week"
+    },
+    {
+      "id": "en-026",
+      "phrase": "this Saturday",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-10",
+        "time": null
+      },
+      "note": "Saturday of this week"
+    },
+    {
+      "id": "en-027",
+      "phrase": "next Tuesday at 2pm",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-13",
+        "time": "14:00"
+      },
+      "note": "Tuesday of next week"
+    },
+    {
+      "id": "en-028",
+      "phrase": "3pm",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "15:00"
+      },
+      "note": "Still to come today"
+    },
+    {
+      "id": "en-029",
+      "phrase": "15:00",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "15:00"
+      },
+      "note": "Still to come today"
+    },
+    {
+      "id": "en-030",
+      "phrase": "at 5pm",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "17:00"
+      },
+      "note": ""
+    },
+    {
+      "id": "en-031",
+      "phrase": "at 8am",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-09",
+        "time": "08:00"
+      },
+      "note": "Time already past today, so tomorrow"
+    },
+    {
+      "id": "en-032",
+      "phrase": "7:30am",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-09",
+        "time": "07:30"
+      },
+      "note": "Time already past today, so tomorrow"
+    },
+    {
+      "id": "en-033",
+      "phrase": "noon",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "12:00"
+      },
+      "note": "Noon is 12:00"
+    },
+    {
+      "id": "en-034",
+      "phrase": "midnight",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-09",
+        "time": "00:00"
+      },
+      "note": "Midnight is 00:00 at the start of the next day"
+    },
+    {
+      "id": "en-035",
+      "phrase": "at 12",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "12:00"
+      },
+      "note": "Bare hour: the next one still to come today (8 October 2026)"
+    },
+    {
+      "id": "en-036",
+      "phrase": "tomorrow at noon",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-09",
+        "time": "12:00"
+      },
+      "note": "Noon is 12:00"
+    },
+    {
+      "id": "en-037",
+      "phrase": "in 2 hours",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "11:00"
+      },
+      "note": "Counted from 09:00 now"
+    },
+    {
+      "id": "en-038",
+      "phrase": "in 30 mins",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "09:30"
+      },
+      "note": "Counted from 09:00 now"
+    },
+    {
+      "id": "en-039",
+      "phrase": "in an hour",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "10:00"
+      },
+      "note": "Counted from 09:00 now"
+    },
+    {
+      "id": "en-040",
+      "phrase": "in 90 minutes",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "10:30"
+      },
+      "note": "Counted from 09:00 now"
+    },
+    {
+      "id": "en-041",
+      "phrase": "in 3 days",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-11",
+        "time": null
+      },
+      "note": "In N days counts calendar days, time null"
+    },
+    {
+      "id": "en-042",
+      "phrase": "in 2 days",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-10",
+        "time": null
+      },
+      "note": "In N days, time null"
+    },
+    {
+      "id": "en-043",
+      "phrase": "in 7 days",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-15",
+        "time": null
+      },
+      "note": "In N days, time null"
+    },
+    {
+      "id": "en-044",
+      "phrase": "in 10 days",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-18",
+        "time": null
+      },
+      "note": "In N days, time null"
+    },
+    {
+      "id": "en-045",
+      "phrase": "10 Oct",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-10",
+        "time": null
+      },
+      "note": ""
+    },
+    {
+      "id": "en-046",
+      "phrase": "Oct 10th",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-10",
+        "time": null
+      },
+      "note": ""
+    },
+    {
+      "id": "en-047",
+      "phrase": "15th October",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-15",
+        "time": null
+      },
+      "note": ""
+    },
+    {
+      "id": "en-048",
+      "phrase": "the 15th",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-15",
+        "time": null
+      },
+      "note": "Next time the 15th comes round"
+    },
+    {
+      "id": "en-049",
+      "phrase": "1 November",
+      "lang": "en",
+      "expected": {
+        "date": "2026-11-01",
+        "time": null
+      },
+      "note": ""
+    },
+    {
+      "id": "en-050",
+      "phrase": "Nov 5",
+      "lang": "en",
+      "expected": {
+        "date": "2026-11-05",
+        "time": null
+      },
+      "note": ""
+    },
+    {
+      "id": "en-051",
+      "phrase": "5th Nov",
+      "lang": "en",
+      "expected": {
+        "date": "2026-11-05",
+        "time": null
+      },
+      "note": ""
+    },
+    {
+      "id": "en-052",
+      "phrase": "25 December",
+      "lang": "en",
+      "expected": {
+        "date": "2026-12-25",
+        "time": null
+      },
+      "note": "Plain date, no holiday meaning"
+    },
+    {
+      "id": "en-053",
+      "phrase": "31 Dec",
+      "lang": "en",
+      "expected": {
+        "date": "2026-12-31",
+        "time": null
+      },
+      "note": ""
+    },
+    {
+      "id": "en-054",
+      "phrase": "3 January",
+      "lang": "en",
+      "expected": {
+        "date": "2027-01-03",
+        "time": null
+      },
+      "note": "No year: next time it comes round"
+    },
+    {
+      "id": "en-055",
+      "phrase": "7 Oct",
+      "lang": "en",
+      "expected": {
+        "date": "2027-10-07",
+        "time": null
+      },
+      "note": "No year: 7 Oct 2026 has passed, so next year"
+    },
+    {
+      "id": "en-056",
+      "phrase": "3/11",
+      "lang": "en",
+      "expected": "ask",
+      "note": "Numeric date: 3 November or 11 March"
+    },
+    {
+      "id": "en-057",
+      "phrase": "4/12",
+      "lang": "en",
+      "expected": "ask",
+      "note": "Numeric date: 4 December or 12 April"
+    },
+    {
+      "id": "en-058",
+      "phrase": "end of the month",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-31",
+        "time": null
+      },
+      "note": "Last day of the month"
+    },
+    {
+      "id": "en-059",
+      "phrase": "end of month",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-31",
+        "time": null
+      },
+      "note": "Last day of the month"
+    },
+    {
+      "id": "en-060",
+      "phrase": "end of November",
+      "lang": "en",
+      "expected": {
+        "date": "2026-11-30",
+        "time": null
+      },
+      "note": "Last day of the month"
+    },
+    {
+      "id": "en-061",
+      "phrase": "next month",
+      "lang": "en",
+      "expected": "ask",
+      "note": "Next month with no day"
+    },
+    {
+      "id": "en-062",
+      "phrase": "tomorrow 15:30",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-09",
+        "time": "15:30"
+      },
+      "note": ""
+    },
+    {
+      "id": "en-063",
+      "phrase": "tomorrow 6pm",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-09",
+        "time": "18:00"
+      },
+      "note": ""
+    },
+    {
+      "id": "en-064",
+      "phrase": "tomorrow at 7",
+      "lang": "en",
+      "expected": "ask",
+      "note": "Hour 1-11 with no am/pm or part of day"
+    },
+    {
+      "id": "en-065",
+      "phrase": "tonight at 9pm",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "21:00"
+      },
+      "note": ""
+    },
+    {
+      "id": "en-066",
+      "phrase": "tonight at 8",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "20:00"
+      },
+      "note": "Tonight with an hour is evening"
+    },
+    {
+      "id": "en-067",
+      "phrase": "half past 4pm",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "16:30"
+      },
+      "note": ""
+    },
+    {
+      "id": "en-068",
+      "phrase": "half past four",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "16:30"
+      },
+      "note": "Bare hour: the next one still to come today (8 October 2026)"
+    },
+    {
+      "id": "en-069",
+      "phrase": "quarter to six pm",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "17:45"
+      },
+      "note": ""
+    },
+    {
+      "id": "en-070",
+      "phrase": "quarter to six",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "17:45"
+      },
+      "note": "Bare hour: the next one still to come today (8 October 2026)"
+    },
+    {
+      "id": "en-071",
+      "phrase": "quarter past 3pm",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "15:15"
+      },
+      "note": ""
+    },
+    {
+      "id": "en-072",
+      "phrase": "half past nine tomorrow morning",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-09",
+        "time": "09:30"
+      },
+      "note": "Morning given with the hour"
+    },
+    {
+      "id": "en-073",
+      "phrase": "twenty to eight tonight",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "19:40"
+      },
+      "note": "Tonight with an hour is evening"
+    },
+    {
+      "id": "en-074",
+      "phrase": "ten past 2 in the afternoon",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "14:10"
+      },
+      "note": "Afternoon given with the hour"
+    },
+    {
+      "id": "en-075",
+      "phrase": "5.30pm",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "17:30"
+      },
+      "note": ""
+    },
+    {
+      "id": "en-076",
+      "phrase": "0800 tomorrow",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-09",
+        "time": "08:00"
+      },
+      "note": "24-hour time"
+    },
+    {
+      "id": "en-077",
+      "phrase": "18:45",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "18:45"
+      },
+      "note": ""
+    },
+    {
+      "id": "en-078",
+      "phrase": "07:00",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-09",
+        "time": "07:00"
+      },
+      "note": "Time already past today, so tomorrow"
+    },
+    {
+      "id": "en-079",
+      "phrase": "11pm",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "23:00"
+      },
+      "note": ""
+    },
+    {
+      "id": "en-080",
+      "phrase": "12pm",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "12:00"
+      },
+      "note": "12pm is noon"
+    },
+    {
+      "id": "en-081",
+      "phrase": "12am",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-09",
+        "time": "00:00"
+      },
+      "note": "Midnight is 00:00 at the start of the next day"
+    },
+    {
+      "id": "en-082",
+      "phrase": "next Friday 4pm",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-16",
+        "time": "16:00"
+      },
+      "note": "Friday of next week"
+    },
+    {
+      "id": "en-083",
+      "phrase": "Mon 9am",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-12",
+        "time": "09:00"
+      },
+      "note": "Bare weekday is the next one to come"
+    },
+    {
+      "id": "en-084",
+      "phrase": "this Friday at 5pm",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-09",
+        "time": "17:00"
+      },
+      "note": "Friday of this week"
+    },
+    {
+      "id": "en-085",
+      "phrase": "Thursday next week",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-15",
+        "time": null
+      },
+      "note": "Thursday of next week"
+    },
+    {
+      "id": "en-086",
+      "phrase": "Friday next week",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-16",
+        "time": null
+      },
+      "note": "Friday of next week"
+    },
+    {
+      "id": "en-087",
+      "phrase": "Saturday morning",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-10",
+        "time": null
+      },
+      "note": "Part of day (morning), time null"
+    },
+    {
+      "id": "en-088",
+      "phrase": "Sunday evening",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-11",
+        "time": null
+      },
+      "note": "Part of day (evening), time null"
+    },
+    {
+      "id": "en-089",
+      "phrase": "Fri evening",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-09",
+        "time": null
+      },
+      "note": "Part of day (evening), time null"
+    },
+    {
+      "id": "en-090",
+      "phrase": "Tuesday 9:30am",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-13",
+        "time": "09:30"
+      },
+      "note": "Bare weekday is the next one to come"
+    },
+    {
+      "id": "en-091",
+      "phrase": "Wed at 2pm",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-14",
+        "time": "14:00"
+      },
+      "note": "Bare weekday is the next one to come"
+    },
+    {
+      "id": "en-092",
+      "phrase": "21 Oct 10am",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-21",
+        "time": "10:00"
+      },
+      "note": ""
+    },
+    {
+      "id": "en-093",
+      "phrase": "20th October at 14:30",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-20",
+        "time": "14:30"
+      },
+      "note": ""
+    },
+    {
+      "id": "en-094",
+      "phrase": "Nov 11 at 7pm",
+      "lang": "en",
+      "expected": {
+        "date": "2026-11-11",
+        "time": "19:00"
+      },
+      "note": ""
+    },
+    {
+      "id": "en-095",
+      "phrase": "Friday 16th Oct, 3pm",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-16",
+        "time": "15:00"
+      },
+      "note": ""
+    },
+    {
+      "id": "en-096",
+      "phrase": "tomorrow at 10:15am",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-09",
+        "time": "10:15"
+      },
+      "note": ""
+    },
+    {
+      "id": "en-097",
+      "phrase": "end of the month 5pm",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-31",
+        "time": "17:00"
+      },
+      "note": "Last day of the month"
+    },
+    {
+      "id": "en-098",
+      "phrase": "this Thursday",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-08",
+        "time": null
+      },
+      "note": "Thursday of this week is today"
+    },
+    {
+      "id": "en-099",
+      "phrase": "next Thursday",
+      "lang": "en",
+      "expected": {
+        "date": "2026-10-15",
+        "time": null
+      },
+      "note": "Thursday of next week"
+    },
+    {
+      "id": "en-100",
+      "phrase": "Wednesday week at 6pm",
+      "lang": "en",
+      "expected": "ask",
+      "note": "\"Wednesday week\" is too easily misread: ask (8 October 2026)"
+    },
+    {
+      "id": "zh-001",
+      "phrase": "今天",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-08",
+        "time": null
+      },
+      "note": "today, no time"
+    },
+    {
+      "id": "zh-002",
+      "phrase": "明天",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-09",
+        "time": null
+      },
+      "note": "tomorrow, no time"
+    },
+    {
+      "id": "zh-003",
+      "phrase": "后天",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-10",
+        "time": null
+      },
+      "note": "day after tomorrow"
+    },
+    {
+      "id": "zh-004",
+      "phrase": "大后天",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-11",
+        "time": null
+      },
+      "note": "three days from now"
+    },
+    {
+      "id": "zh-005",
+      "phrase": "明早",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-09",
+        "time": null
+      },
+      "note": "part of day: tomorrow morning, time null"
+    },
+    {
+      "id": "zh-006",
+      "phrase": "明天上午",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-09",
+        "time": null
+      },
+      "note": "part of day: morning, time null"
+    },
+    {
+      "id": "zh-007",
+      "phrase": "明天下午",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-09",
+        "time": null
+      },
+      "note": "part of day: afternoon, time null"
+    },
+    {
+      "id": "zh-008",
+      "phrase": "今晚",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-08",
+        "time": null
+      },
+      "note": "part of day: tonight, time null"
+    },
+    {
+      "id": "zh-009",
+      "phrase": "明晚",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-09",
+        "time": null
+      },
+      "note": "part of day: tomorrow evening, time null"
+    },
+    {
+      "id": "zh-010",
+      "phrase": "今天下午",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-08",
+        "time": null
+      },
+      "note": "part of day: afternoon, time null"
+    },
+    {
+      "id": "zh-011",
+      "phrase": "明天中午",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-09",
+        "time": null
+      },
+      "note": "part of day: midday with no hour, time null"
+    },
+    {
+      "id": "zh-012",
+      "phrase": "后天早上",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-10",
+        "time": null
+      },
+      "note": "part of day: morning, time null"
+    },
+    {
+      "id": "zh-013",
+      "phrase": "今天晚上八点",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "20:00"
+      },
+      "note": "晚上 with hour is evening"
+    },
+    {
+      "id": "zh-014",
+      "phrase": "明天下午3点",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-09",
+        "time": "15:00"
+      },
+      "note": "afternoon hour"
+    },
+    {
+      "id": "zh-015",
+      "phrase": "明天早上八点",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-09",
+        "time": "08:00"
+      },
+      "note": "morning hour"
+    },
+    {
+      "id": "zh-016",
+      "phrase": "后天下午两点半",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-10",
+        "time": "14:30"
+      },
+      "note": "half past two in the afternoon"
+    },
+    {
+      "id": "zh-017",
+      "phrase": "下午3点",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "15:00"
+      },
+      "note": "still ahead today"
+    },
+    {
+      "id": "zh-018",
+      "phrase": "15:00",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "15:00"
+      },
+      "note": "24-hour clock, still ahead today"
+    },
+    {
+      "id": "zh-019",
+      "phrase": "15点",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "15:00"
+      },
+      "note": "24-hour hour, today"
+    },
+    {
+      "id": "zh-020",
+      "phrase": "下午三点半",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "15:30"
+      },
+      "note": "half past three in the afternoon"
+    },
+    {
+      "id": "zh-021",
+      "phrase": "晚上八点",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "20:00"
+      },
+      "note": "晚上 with hour is evening"
+    },
+    {
+      "id": "zh-022",
+      "phrase": "晚上九点半",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "21:30"
+      },
+      "note": "evening half hour"
+    },
+    {
+      "id": "zh-023",
+      "phrase": "中午十二点",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "12:00"
+      },
+      "note": "noon"
+    },
+    {
+      "id": "zh-024",
+      "phrase": "中午十二点半",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "12:30"
+      },
+      "note": "noon with 中午 stated"
+    },
+    {
+      "id": "zh-025",
+      "phrase": "中午一点",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "13:00"
+      },
+      "note": "中午 with 1 is 13:00"
+    },
+    {
+      "id": "zh-026",
+      "phrase": "中午两点",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "14:00"
+      },
+      "note": "中午 with 2 is 14:00"
+    },
+    {
+      "id": "zh-027",
+      "phrase": "凌晨两点",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-09",
+        "time": "02:00"
+      },
+      "note": "small hours; already past today so tomorrow"
+    },
+    {
+      "id": "zh-028",
+      "phrase": "凌晨五点",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-09",
+        "time": "05:00"
+      },
+      "note": "small hours; already past today so tomorrow"
+    },
+    {
+      "id": "zh-029",
+      "phrase": "早上七点",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-09",
+        "time": "07:00"
+      },
+      "note": "time already past today, so tomorrow"
+    },
+    {
+      "id": "zh-030",
+      "phrase": "上午十点",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "10:00"
+      },
+      "note": "morning hour, still ahead today"
+    },
+    {
+      "id": "zh-031",
+      "phrase": "上午十一点",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "11:00"
+      },
+      "note": "morning hour, still ahead today"
+    },
+    {
+      "id": "zh-032",
+      "phrase": "傍晚六点",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "18:00"
+      },
+      "note": "傍晚 with hour is evening"
+    },
+    {
+      "id": "zh-033",
+      "phrase": "下午四点一刻",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "16:15"
+      },
+      "note": "quarter past four in the afternoon"
+    },
+    {
+      "id": "zh-034",
+      "phrase": "下午差一刻六点",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "17:45"
+      },
+      "note": "quarter to six in the afternoon"
+    },
+    {
+      "id": "zh-035",
+      "phrase": "晚上差一刻九点",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "20:45"
+      },
+      "note": "quarter to nine in the evening"
+    },
+    {
+      "id": "zh-036",
+      "phrase": "下午两点一刻",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "14:15"
+      },
+      "note": "quarter past two in the afternoon"
+    },
+    {
+      "id": "zh-037",
+      "phrase": "午夜",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-09",
+        "time": "00:00"
+      },
+      "note": "midnight is 00:00 at the start of the next day"
+    },
+    {
+      "id": "zh-038",
+      "phrase": "正午",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "12:00"
+      },
+      "note": "noon"
+    },
+    {
+      "id": "zh-039",
+      "phrase": "3pm",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "15:00"
+      },
+      "note": "pm given, still ahead today"
+    },
+    {
+      "id": "zh-040",
+      "phrase": "9:30pm",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "21:30"
+      },
+      "note": "pm given"
+    },
+    {
+      "id": "zh-041",
+      "phrase": "8am",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-09",
+        "time": "08:00"
+      },
+      "note": "time already past today, so tomorrow"
+    },
+    {
+      "id": "zh-042",
+      "phrase": "10:30am",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "10:30"
+      },
+      "note": "am given, still ahead today"
+    },
+    {
+      "id": "zh-043",
+      "phrase": "晚上7:30",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "19:30"
+      },
+      "note": "晚上 with hour is evening"
+    },
+    {
+      "id": "zh-044",
+      "phrase": "明天下午3:30",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-09",
+        "time": "15:30"
+      },
+      "note": "afternoon time"
+    },
+    {
+      "id": "zh-045",
+      "phrase": "18:45",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "18:45"
+      },
+      "note": "24-hour clock, still ahead today"
+    },
+    {
+      "id": "zh-046",
+      "phrase": "08:00",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-09",
+        "time": "08:00"
+      },
+      "note": "24-hour clock; already past today so tomorrow"
+    },
+    {
+      "id": "zh-047",
+      "phrase": "明天14:00",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-09",
+        "time": "14:00"
+      },
+      "note": "24-hour clock"
+    },
+    {
+      "id": "zh-048",
+      "phrase": "周五下午3点",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-09",
+        "time": "15:00"
+      },
+      "note": "bare weekday is the next one"
+    },
+    {
+      "id": "zh-049",
+      "phrase": "周五",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-09",
+        "time": null
+      },
+      "note": "bare weekday is the next one to come"
+    },
+    {
+      "id": "zh-050",
+      "phrase": "这周五",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-09",
+        "time": null
+      },
+      "note": "this week's Friday"
+    },
+    {
+      "id": "zh-051",
+      "phrase": "本周五",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-09",
+        "time": null
+      },
+      "note": "this week's Friday"
+    },
+    {
+      "id": "zh-052",
+      "phrase": "下周五",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-16",
+        "time": null
+      },
+      "note": "Friday of next week"
+    },
+    {
+      "id": "zh-053",
+      "phrase": "周六",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-10",
+        "time": null
+      },
+      "note": "bare weekday is the next one to come"
+    },
+    {
+      "id": "zh-054",
+      "phrase": "周日",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-11",
+        "time": null
+      },
+      "note": "bare weekday is the next one to come"
+    },
+    {
+      "id": "zh-055",
+      "phrase": "周一",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-12",
+        "time": null
+      },
+      "note": "bare weekday is the next one to come"
+    },
+    {
+      "id": "zh-056",
+      "phrase": "周二",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-13",
+        "time": null
+      },
+      "note": "bare weekday is the next one to come"
+    },
+    {
+      "id": "zh-057",
+      "phrase": "周三",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-14",
+        "time": null
+      },
+      "note": "bare weekday is the next one to come"
+    },
+    {
+      "id": "zh-058",
+      "phrase": "礼拜六",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-10",
+        "time": null
+      },
+      "note": "casual weekday, next one to come"
+    },
+    {
+      "id": "zh-059",
+      "phrase": "下礼拜三",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-14",
+        "time": null
+      },
+      "note": "casual next week's Wednesday"
+    },
+    {
+      "id": "zh-060",
+      "phrase": "下周一",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-12",
+        "time": null
+      },
+      "note": "Monday of next week"
+    },
+    {
+      "id": "zh-061",
+      "phrase": "下周日",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-18",
+        "time": null
+      },
+      "note": "Sunday of next week (weeks run Monday to Sunday)"
+    },
+    {
+      "id": "zh-062",
+      "phrase": "这周日",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-11",
+        "time": null
+      },
+      "note": "this week's Sunday"
+    },
+    {
+      "id": "zh-063",
+      "phrase": "星期二",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-13",
+        "time": null
+      },
+      "note": "bare weekday is the next one to come"
+    },
+    {
+      "id": "zh-064",
+      "phrase": "下星期四",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-15",
+        "time": null
+      },
+      "note": "Thursday of next week"
+    },
+    {
+      "id": "zh-065",
+      "phrase": "下周二上午十点",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-13",
+        "time": "10:00"
+      },
+      "note": "next week's Tuesday with morning hour"
+    },
+    {
+      "id": "zh-066",
+      "phrase": "周一早上九点",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-12",
+        "time": "09:00"
+      },
+      "note": "bare weekday is the next one; morning hour"
+    },
+    {
+      "id": "zh-067",
+      "phrase": "周末",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-10",
+        "time": null
+      },
+      "note": "weekend is Saturday, time null"
+    },
+    {
+      "id": "zh-068",
+      "phrase": "周日晚上七点",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-11",
+        "time": "19:00"
+      },
+      "note": "evening hour"
+    },
+    {
+      "id": "zh-069",
+      "phrase": "下周三下午两点",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-14",
+        "time": "14:00"
+      },
+      "note": "next week's Wednesday, afternoon hour"
+    },
+    {
+      "id": "zh-070",
+      "phrase": "3天后",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-11",
+        "time": null
+      },
+      "note": "N days counts calendar days, time null"
+    },
+    {
+      "id": "zh-071",
+      "phrase": "五天后",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-13",
+        "time": null
+      },
+      "note": "N days counts calendar days, time null"
+    },
+    {
+      "id": "zh-072",
+      "phrase": "十天后",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-18",
+        "time": null
+      },
+      "note": "N days counts calendar days, time null"
+    },
+    {
+      "id": "zh-073",
+      "phrase": "半小时后",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "09:30"
+      },
+      "note": "counted from 09:00 now"
+    },
+    {
+      "id": "zh-074",
+      "phrase": "两小时后",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "11:00"
+      },
+      "note": "counted from 09:00 now"
+    },
+    {
+      "id": "zh-075",
+      "phrase": "一个半小时后",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "10:30"
+      },
+      "note": "counted from 09:00 now"
+    },
+    {
+      "id": "zh-076",
+      "phrase": "45分钟后",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "09:45"
+      },
+      "note": "counted from 09:00 now"
+    },
+    {
+      "id": "zh-077",
+      "phrase": "十分钟后",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "09:10"
+      },
+      "note": "counted from 09:00 now"
+    },
+    {
+      "id": "zh-078",
+      "phrase": "月底",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-31",
+        "time": null
+      },
+      "note": "end of the month, time null"
+    },
+    {
+      "id": "zh-079",
+      "phrase": "这个月底",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-31",
+        "time": null
+      },
+      "note": "end of the month, time null"
+    },
+    {
+      "id": "zh-080",
+      "phrase": "十月二十号",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-20",
+        "time": null
+      },
+      "note": "casual date, next time it comes round"
+    },
+    {
+      "id": "zh-081",
+      "phrase": "10月15日",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-15",
+        "time": null
+      },
+      "note": "date with no year"
+    },
+    {
+      "id": "zh-082",
+      "phrase": "十一月三号",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-11-03",
+        "time": null
+      },
+      "note": "date with no year"
+    },
+    {
+      "id": "zh-083",
+      "phrase": "12月25号",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-12-25",
+        "time": null
+      },
+      "note": "date with no year"
+    },
+    {
+      "id": "zh-084",
+      "phrase": "1月5日",
+      "lang": "zh",
+      "expected": {
+        "date": "2027-01-05",
+        "time": null
+      },
+      "note": "no year; next occurrence is in 2027"
+    },
+    {
+      "id": "zh-085",
+      "phrase": "11月底",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-11-30",
+        "time": null
+      },
+      "note": "end of the month, time null"
+    },
+    {
+      "id": "zh-086",
+      "phrase": "10月20日下午3点",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-20",
+        "time": "15:00"
+      },
+      "note": "date with afternoon hour"
+    },
+    {
+      "id": "zh-087",
+      "phrase": "11月11号晚上八点",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-11-11",
+        "time": "20:00"
+      },
+      "note": "date with evening hour"
+    },
+    {
+      "id": "zh-088",
+      "phrase": "十二月一号上午十点半",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-12-01",
+        "time": "10:30"
+      },
+      "note": "date with morning half hour"
+    },
+    {
+      "id": "zh-089",
+      "phrase": "10月31日中午12点",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-31",
+        "time": "12:00"
+      },
+      "note": "noon stated with 中午"
+    },
+    {
+      "id": "zh-090",
+      "phrase": "后天晚上十点",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-10",
+        "time": "22:00"
+      },
+      "note": "evening hour"
+    },
+    {
+      "id": "zh-091",
+      "phrase": "周四",
+      "lang": "zh",
+      "expected": "ask",
+      "note": "bare weekday that is today: today or a week from now"
+    },
+    {
+      "id": "zh-092",
+      "phrase": "三点",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "15:00"
+      },
+      "note": "Bare hour: the next one still to come today (8 October 2026)"
+    },
+    {
+      "id": "zh-093",
+      "phrase": "下周",
+      "lang": "zh",
+      "expected": "ask",
+      "note": "next week with no day"
+    },
+    {
+      "id": "zh-094",
+      "phrase": "十二点",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "12:00"
+      },
+      "note": "Bare hour: the next one still to come today (8 October 2026)"
+    },
+    {
+      "id": "zh-095",
+      "phrase": "3/11",
+      "lang": "zh",
+      "expected": "ask",
+      "note": "numeric date: 3 November or 11 March"
+    },
+    {
+      "id": "zh-096",
+      "phrase": "下个月",
+      "lang": "zh",
+      "expected": "ask",
+      "note": "next month with no day"
+    },
+    {
+      "id": "zh-097",
+      "phrase": "礼拜四",
+      "lang": "zh",
+      "expected": "ask",
+      "note": "bare weekday that is today: today or a week from now"
+    },
+    {
+      "id": "zh-098",
+      "phrase": "五点半",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "17:30"
+      },
+      "note": "Bare hour: the next one still to come today (8 October 2026)"
+    },
+    {
+      "id": "zh-099",
+      "phrase": "两点一刻",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "14:15"
+      },
+      "note": "Bare hour: the next one still to come today (8 October 2026)"
+    },
+    {
+      "id": "zh-100",
+      "phrase": "八点",
+      "lang": "zh",
+      "expected": {
+        "date": "2026-10-08",
+        "time": "20:00"
+      },
+      "note": "Bare hour: the next one still to come today (8 October 2026)"
+    }
+  ],
+  "disputed": [],
+  "decisions": {
+    "by": "hand",
+    "on": "2026-10-08",
+    "next Friday": "the Friday of next week (16 October)",
+    "bare hour": "the next one still to come today",
+    "this weekend, 周末": "Saturday, no time",
+    "numeric dates such as 3/11": "always ask, in both languages",
+    "Wednesday week and the like": "ask",
+    "the reader": "fix it now, before Ask"
+  }
+}

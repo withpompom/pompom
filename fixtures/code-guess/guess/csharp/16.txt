@@ -1,0 +1,5 @@
+var threshold = DateTimeOffset.UtcNow.AddDays(-14);
+var expired = from lease in context.Leases
+              where lease.ExpiresAt < threshold && !lease.Renewed
+              select new { lease.Id, lease.Owner };
+await expired.ToListAsync(cancellationToken);

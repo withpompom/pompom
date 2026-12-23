@@ -1,0 +1,18 @@
+{
+  "title": "Market · 菜单",
+  "textContent": "Saturday\n# literal heading\n[[not a link]]",
+  "listContent": [
+    { "text": "Bread", "isChecked": false },
+    { "text": "茶\nGreen tea", "isChecked": true }
+  ],
+  "labels": [{ "name": "Shopping list" }, { "name": "中文" }],
+  "color": "YELLOW",
+  "isPinned": true,
+  "isArchived": false,
+  "isTrashed": false,
+  "createdTimestampUsec": 1760000000123456,
+  "userEditedTimestampUsec": 1760000001123456,
+  "reminders": [{ "due": "2027-01-01T09:00:00Z" }],
+  "taskAssist": { "taskId": "synthetic-task" },
+  "attachments": [{ "filePath": "picture.svg", "mimetype": "image/svg+xml" }]
+}

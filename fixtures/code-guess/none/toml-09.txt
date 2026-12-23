@@ -1,0 +1,8 @@
+[build]
+target = "aarch64-apple-darwin"
+incremental = true
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"

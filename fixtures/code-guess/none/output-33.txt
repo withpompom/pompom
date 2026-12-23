@@ -1,0 +1,5 @@
+*** 3 files could not be read ***
+  captures/old-card/frame-018.png: input/output error
+  captures/old-card/frame-019.png: input/output error
+  captures/old-card/frame-020.png: input/output error
+The remaining 184 files were copied successfully.

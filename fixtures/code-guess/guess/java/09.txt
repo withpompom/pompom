@@ -1,0 +1,6 @@
+@Test
+void cancelledOrderCannotBeShipped() {
+    Order order = new Order("sample-41");
+    order.cancel();
+    assertThrows(IllegalStateException.class, order::ship);
+}

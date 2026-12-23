@@ -1,0 +1,5 @@
+const memo = new WeakMap();
+export function measure(element) {
+  if (!memo.has(element)) memo.set(element, element.getBoundingClientRect());
+  return memo.get(element);
+}

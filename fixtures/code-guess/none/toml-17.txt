@@ -1,0 +1,9 @@
+[[routes]]
+path = "/instruments"
+methods = ["GET", "HEAD"]
+upstream = "catalog"
+
+[[routes]]
+path = "/bookings"
+methods = ["POST"]
+upstream = "reservations"

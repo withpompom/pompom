@@ -1,0 +1,7 @@
+match packet:
+    case {'kind': 'reading', 'value': float(value), 'probe': probe}:
+        measurements[probe].append(value)
+    case {'kind': 'reset'}:
+        measurements.clear()
+    case _:
+        rejected += 1

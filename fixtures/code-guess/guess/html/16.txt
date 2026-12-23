@@ -1,0 +1,5 @@
+<article itemscope itemtype="https://schema.org/Recipe">
+  <h2 itemprop="name">Roasted carrot soup</h2>
+  <p itemprop="description">A warm lunch for a wet afternoon.</p>
+  <time itemprop="cookTime" datetime="PT35M">35 minutes</time>
+</article>

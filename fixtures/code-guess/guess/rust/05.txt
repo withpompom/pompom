@@ -1,0 +1,5 @@
+impl Cache {
+    pub fn lookup(&self, key: &str) -> Option<&Entry> {
+        self.entries.get(key).filter(|entry| !entry.expired())
+    }
+}

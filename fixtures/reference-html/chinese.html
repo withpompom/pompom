@@ -1,0 +1,11 @@
+<h1 id="h-世界模型综述">世界模型综述</h1>
+<p>这是一篇读书笔记，整理最近读到的关于<a class="internal" href="/note/World%20models.md" data-path="World models.md">世界模型</a>的文章。</p>
+<h2 id="h-三种做法">三种做法</h2>
+<ol>
+<li>像素空间预测：直接预测下一帧图像，画面清楚但计算量大。</li>
+<li>潜空间预测：先把观测压缩成向量，再在向量空间里预测，速度快很多。</li>
+<li>结合语言模型：用大模型提供常识，例如“杯子掉下去会碎”。</li>
+</ol>
+<h2 id="h-我的看法">我的看法</h2>
+<p>潜空间预测最适合机器人，因为规划需要很快。机器人在真实环境里每秒要做几十次决定，没有时间生成完整的图像。</p>
+<p>相关笔记：<a class="internal" href="/note/Sim-to-real%20transfer.md" data-path="Sim-to-real transfer.md">Sim-to-real transfer</a>、<a class="internal" href="/note/%E6%9C%BA%E5%99%A8%E4%BA%BA.md" data-path="机器人.md">机器人</a>。</p>

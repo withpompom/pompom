@@ -1,0 +1,5 @@
+const onPointerMove = (event: PointerEvent): void => {
+  const target = event.currentTarget as HTMLElement | null;
+  if (!target) return;
+  target.style.setProperty('--pointer-x', `${event.offsetX}px`);
+};

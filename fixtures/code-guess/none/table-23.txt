@@ -1,0 +1,5 @@
+Part number | Description          | Shelf | Remaining
+------------+----------------------+-------+----------
+P-184       | Small brass hinge    | B2    | 14
+P-205       | Rubber foot, 12 mm   | C4    | 28
+P-311       | Cable clip, narrow   | A1    | 9

@@ -1,0 +1,6 @@
+let source = std::fs::read_to_string(&path)?;
+let labels: Vec<_> = source.lines()
+    .map(str::trim)
+    .filter(|line| !line.is_empty())
+    .collect();
+println!("loaded {} labels", labels.len());

@@ -1,0 +1,9 @@
+class RingBuffer<T> {
+  private values: T[] = [];
+  constructor(private readonly capacity: number) {}
+  push(value: T): void {
+    this.values.push(value);
+    if (this.values.length > this.capacity) this.values.shift();
+  }
+  snapshot(): readonly T[] { return [...this.values]; }
+}

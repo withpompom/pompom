@@ -1,0 +1,7 @@
+func title(for state: SyncState) -> String {
+    switch state {
+    case .idle: return "所有更改均已保存"
+    case .working: return "正在整理更改"
+    case .failed: return "保存失败，请重试"
+    }
+}

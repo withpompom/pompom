@@ -1,0 +1,4 @@
+-- 对空名称使用统一的提示
+showTitle :: Maybe String -> String
+showTitle Nothing = "未命名的笔记"
+showTitle (Just title) = if null title then "未命名的笔记" else title

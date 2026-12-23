@@ -1,0 +1,6 @@
+public string Describe(UploadState state) => state switch
+{
+    UploadState.Waiting => "等待上传",
+    UploadState.Done => "上传完成",
+    _ => "正在处理"
+};

@@ -1,0 +1,4 @@
+readings <- read.csv("greenhouse.csv", stringsAsFactors = FALSE)
+accepted <- subset(readings, quality == "accepted")
+model <- lm(temperature ~ sunlight + humidity, data = accepted)
+print(coef(summary(model)))

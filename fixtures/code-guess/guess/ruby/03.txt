@@ -1,0 +1,4 @@
+active = devices.select(&:online?)
+active.group_by(&:zone).each do |zone, members|
+  puts "#{zone}: #{members.map(&:name).join(', ')}"
+end

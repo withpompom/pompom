@@ -1,0 +1,4 @@
+DELETE FROM import_jobs
+WHERE finished_at < CURRENT_TIMESTAMP - INTERVAL '14 days'
+  AND state IN ('complete', 'cancelled')
+  AND NOT EXISTS (SELECT 1 FROM job_pins WHERE job_pins.job_id = import_jobs.id);

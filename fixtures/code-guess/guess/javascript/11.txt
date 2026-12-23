@@ -1,0 +1,5 @@
+const dateLabel = new Intl.DateTimeFormat('en-IE', {
+    day: 'numeric', month: 'short', timeZone: 'Europe/Dublin'
+});
+const labels = timestamps.map(value => dateLabel.format(new Date(value)));
+console.log(labels.join(' / '));

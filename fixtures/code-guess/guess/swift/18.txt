@@ -1,0 +1,5 @@
+// 无效的观测值不参与平均值计算
+let valid = observations.filter { $0.isValid }
+guard !valid.isEmpty else { throw AnalysisError.noSamples }
+let mean = valid.reduce(0.0) { $0 + $1.value } / Double(valid.count)
+print("平均值：\(mean)")

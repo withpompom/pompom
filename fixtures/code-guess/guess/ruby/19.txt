@@ -1,0 +1,7 @@
+def label_for(state)
+  case state
+  when :waiting then '等待处理'
+  when :complete then '已经完成'
+  else '暂时无法识别状态'
+  end
+end

@@ -1,0 +1,7 @@
+.banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, #18465c, transparent 75%);
+  pointer-events: none;
+}

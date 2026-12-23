@@ -1,0 +1,17 @@
+packages:
+  - packages/*
+  - apps/*
+  - spike
+  - bench
+allowBuilds:
+  core-js: false
+  esbuild: true
+  sharp: false
+  # Its install script only fetches GPU libraries; the files Pompom runs are in the package.
+  onnxruntime-node: false
+  # Comes with onnxruntime-web; its install script only patches old Node setups, and CI stops on any script nobody has answered.
+  protobufjs: false
+overrides:
+  'rehype-katex>katex': 0.19.0
+patchedDependencies:
+  '@codemirror/language@6.12.4': patches/@codemirror__language@6.12.4.patch

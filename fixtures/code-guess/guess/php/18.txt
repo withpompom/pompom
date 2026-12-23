@@ -1,0 +1,5 @@
+// 过滤没有标题的条目
+$visible = array_filter($entries, fn(array $entry): bool => trim($entry['title']) !== '');
+foreach ($visible as $entry) {
+    echo '条目：', htmlspecialchars($entry['title']), PHP_EOL;
+}

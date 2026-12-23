@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meet Pompom | Mascot pictures, logos and 3D prints</title>
+<meta name="description" content="Download the official Pompom logos. Choose from 18 moods as avatars, emoji, stickers and GIFs, or 3D print an 80 mm Pompom for your desk.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://withpompom.com/mascot/">
+<meta property="og:site_name" content="Pompom">
+<meta property="og:title" content="Meet Pompom | Mascot pictures, logos and 3D prints">
+<meta property="og:description" content="A little hamster for your chats and your desk. Pick a mood, take a pack or 3D print your own Pompom.">
+<meta property="og:image" content="https://withpompom.com/mascot/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pompom the white hamster holding a sunflower seed beside the words “Meet Pompom”.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Meet Pompom | Mascot pictures, logos and 3D prints">
+<meta name="twitter:description" content="A little hamster for your chats and your desk. Pick a mood, take a pack or 3D print your own Pompom.">
+<meta name="twitter:image" content="https://withpompom.com/mascot/share.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/newsreader-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Newsreader"; font-weight: 500; font-style: normal; font-display: optional; src: url(/fonts/newsreader-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Newsreader"; font-weight: 400; font-style: italic; font-display: optional; src: url(/fonts/newsreader-latin-400-italic.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-style: normal; font-display: optional; src: url(/fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 600; font-style: normal; font-display: optional; src: url(/fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2"); }
+
+/* The one-pager's colours and type, so the two read as one site */
+:root {
+  --ground: #F2F3F5; --card: #FFFFFF; --line: #D9DCE3; --ink: #16181D;
+  --muted: #3A4050; --soft: #5A6070; --blue: #2F4FD0;
+  --frame: #E4E6EB; --shadow: 0 1px 2px rgba(22,24,29,.06), 0 24px 60px -24px rgba(22,24,29,.28);
+  --serif: "Newsreader", Georgia, "Songti SC", serif;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "PingFang SC", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101216; --card: #181B21; --line: #2D323C; --ink: #E8E6E1;
+    --muted: #B6BAC4; --soft: #9CA2AE; --blue: #8FA4FF;
+    --frame: #23272F; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 30px 70px -30px rgba(0,0,0,.8);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--ground); color: var(--ink);
+  font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+.wrap { width: min(1040px, 100% - 32px); margin-inline: auto; }
+
+/* The bar, as on the one-pager */
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--ground) 78%, transparent);
+  -webkit-backdrop-filter: saturate(1.6) blur(16px); backdrop-filter: saturate(1.6) blur(16px);
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+}
+.nav-in { display: flex; align-items: center; justify-content: space-between; gap: clamp(20px, 3vw, 36px); height: 76px; }
+.brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+.brand img { width: 58px; height: 58px; transform: translateY(2px) scale(1.16); }
+.brand span { font: 500 29px/1 var(--serif); letter-spacing: -.01em; }
+
+@media (max-width: 860px) {
+  .nav-in { height: 64px; }
+  .brand { gap: 12px; }
+  .brand img { width: 50px; height: 50px; }
+  .brand span { font-size: 25px; }
+}
+
+nav { display: flex; margin-left: auto; gap: clamp(16px, 3vw, 36px); font-size: 15px; color: var(--muted); }
+nav a { padding-block: 12px; text-decoration: none; }
+nav a:hover, main p a:hover { color: var(--blue); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+button { cursor: pointer; border: 0; background: none; padding: 0; font: inherit; color: inherit; }
+p { margin: 0; color: var(--muted); text-wrap: pretty; }
+.licence { white-space: nowrap; }
+p a { text-underline-offset: 3px; }
+h1, h2 { font: 500 clamp(34px, 4vw, 46px)/1.08 var(--serif); letter-spacing: -.025em; margin: 0; text-wrap: balance; }
+section { scroll-margin-top: 100px; }
+.hero { display: flex; align-items: center; justify-content: space-evenly; gap: 20px; padding: clamp(40px, 5vw, 72px) 0; }
+h1 { font-size: clamp(54px, 6.8vw, 88px); }
+h1 em { font-weight: 400; }
+.hero p { font-size: clamp(18px, 2vw, 21px); margin-top: 12px; }
+.actions { display: flex; align-items: center; gap: 12px; margin-top: 30px; }
+.button { display: inline-flex; gap: 12px; align-items: center; justify-content: center; background: var(--ink); color: var(--ground); font: 600 16px/1 var(--sans); min-height: 46px; padding: 0 22px; border-radius: 99px; text-decoration: none; }
+.nav .go { font-size: 15px; min-height: 0; padding: 11px 20px; line-height: 1; }
+.secondary { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
+.icon { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.sun { position: relative; flex: none; width: clamp(232px, 27vw, 316px); aspect-ratio: 1; background: linear-gradient(155deg,#ffdf94,#fff1ce); border-radius: 50%; display: grid; place-items: center; }
+.sun img { width: 86%; transform-origin: 50% 95%; filter: drop-shadow(0 10px 9px #70462822); }
+.spark { position: absolute; width: 10%; aspect-ratio: .75; background: #e4a330; clip-path: polygon(50% 0,61% 32%,70% 41%,100% 50%,70% 59%,61% 68%,50% 100%,39% 68%,30% 59%,0 50%,30% 41%,39% 32%); }
+.spark:nth-child(2) { left: -7%; top: 28%; transform: rotate(-10deg); }
+.spark:nth-child(3) { right: 2%; top: 5%; width: 13%; transform: rotate(12deg); }
+.spark:nth-child(4) { right: -5%; top: 21%; width: 6%; }
+@media (prefers-color-scheme: dark) {
+  .sun { background: linear-gradient(155deg,#614831,#332925); }
+  .spark { background: #f7c867; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sun img { animation: hop 1.2s ease-out .25s; }
+  .sun:hover img { animation: greeting .65s ease-in-out; }
+  @keyframes hop { 0%, 45%, 80%, 100% { transform: none; } 24% { transform: translateY(-14px) rotate(-5deg); } 64% { transform: translateY(-6px) rotate(3deg); } }
+  @keyframes greeting { 40% { transform: rotate(-6deg); } 80% { transform: rotate(3deg); } }
+  .button, .mood button, .files a { transition: transform .18s, box-shadow .18s; }
+  .button:hover, .files a:hover, .mood button:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+}
+.title { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.title p { font-size: 16px; }
+.grid { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(6,minmax(0,1fr)); }
+.mood { --wash: #f4cb69; }
+.mood:nth-child(6n+2), .mood:nth-child(6n+6) { --wash: #95b9f1; }
+.mood:nth-child(6n+3) { --wash: #98cfb9; }
+.mood:nth-child(6n+4) { --wash: #f2a9b5; }
+.mood:nth-child(6n+5) { --wash: #c4acef; }
+.mood button { scroll-margin-block: 92px 16px; -webkit-tap-highlight-color: transparent; background: color-mix(in srgb,var(--wash) 23%,var(--card)); width: 100%; padding: 3% 6% 14px; border-radius: 20px; display: grid; justify-items: center; gap: 4px; font-size: 15px; font-weight: 600; }
+.mood img { width: 100%; max-width: 128px; }
+@media (prefers-color-scheme: dark) { .mood button { background: color-mix(in srgb,var(--wash) 12%,var(--card)); } }
+.chapter { margin-top: clamp(56px, 6vw, 84px); border-top: 1px solid var(--line); padding-top: clamp(36px, 5vw, 64px); }
+.files { display: grid; gap: 14px; margin: 24px 0; }
+#packs .files { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.files a, .formats a { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); padding: 16px 20px; text-decoration: none; font-weight: 600; }
+.files a:hover, .formats a:hover { border-color: var(--soft); }
+.files .icon { margin-left: auto; }
+.files small { display: block; color: var(--soft); font-size: 14px; font-weight: 400; }
+#packs .files span { font-weight: 400; }
+.files b { display: block; margin-bottom: 4px; font-size: 19px; font-weight: 600; }
+#packs p, .note { font-size: 16px; }
+#packs p + p { margin-top: 5px; }
+.logo-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.logo-head p { margin-top: 8px; }
+.logo-head small { font-weight: 400; }
+.logos { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin-top: 24px; }
+.logos img { width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 20px; background: #fff; }
+.logos .clear { background: #dce8fa; }
+.logos .round { background: #323948; border-radius: 20px; padding: 12%; }
+.logos .round img { border-radius: 50%; }
+.logos figcaption { text-align: center; font-weight: 600; }
+.logos a { display: inline-flex; align-items: center; justify-content: center; min-width: 52px; min-height: 44px; padding: 0 6px; border: 0; border-radius: 0; background: none; text-decoration: underline; text-underline-offset: 3px; color: var(--blue); }
+.logos a:hover { color: var(--ink); }
+@media (max-width: 740px) {
+  .logos { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+  .logos figure { gap: 8px; }
+}
+#print { display: grid; align-items: center; grid-template-columns: 1fr 1fr; gap: clamp(30px,5vw,68px); }
+figure { margin: 0; display: grid; justify-items: center; gap: 14px; }
+figure img { width: 100%; border-radius: 26px; }
+figure a { white-space: nowrap; display: flex; gap: 8px; align-items: center; text-decoration: none; font-size: 15px; font-weight: 600; border-radius: 99px; padding: 10px 18px; background: var(--card); border: 1px solid var(--line); }
+figure a:hover { color: var(--blue); }
+#print p { margin-top: 14px; }
+#print .files { gap: 10px; margin: 20px 0; }
+#print .files a { padding-block: 13px; }
+#print small { margin-left: auto; }
+#print .icon { margin: 0 0 0 6px; }
+.note { color: var(--soft); }
+.together { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px,5vw,68px); }
+.together h2 { font-size: 34px; margin-bottom: 14px; }
+#usage h3 { font: 600 17px/1.4 var(--sans); margin: 20px 0 5px; }
+.ending { text-align: center; }
+.ending img { margin: auto; width: 110px; }
+.ending p { margin: 14px auto 22px; font-size: 20px; text-wrap: balance; }
+footer { margin-top: 60px; padding: 26px 0 40px; border-top: 1px solid var(--line); color: var(--soft); text-align: center; font-size: 14px; }
+footer p { margin: 0 0 6px; font-size: inherit; color: inherit; }
+footer a { color: inherit; text-underline-offset: .2em; }
+@media (max-width: 860px) {
+  #packs .files { grid-template-columns: 1fr; gap: 10px; }
+  .files a { padding: 12px 16px; }
+  .grid { gap: 10px; }
+  .mood button { font-size: 14px; padding-bottom: 10px; }
+  #print { grid-template-columns: 42% 1fr; }
+}
+@media (max-width: 740px) {
+  .hero { flex-direction: column-reverse; text-align: center; gap: 26px; padding: 32px 0 48px; }
+  .hero p { text-wrap: balance; margin-top: 8px; }
+  .sun { width: 190px; }
+  .actions { justify-content: center; margin-top: 20px; gap: 8px; }
+  .button { font-size: 15px; padding: 0 16px; gap: 6px; }
+  .grid { grid-template-columns: repeat(3,minmax(0,1fr)); margin-top: 16px; }
+  .title { display: block; }
+  .title p { margin-top: 6px; }
+  .mood button { border-radius: 15px; }
+  #print, .together { grid-template-columns: 1fr; }
+  figure { width: min(100%,440px); margin: auto; }
+  .nav-in { gap: 8px; }
+  nav { display: none; }
+  .ending p { font-size: 18px; }
+}
+@media (max-width: 370px) {
+  h1 { font-size: 46px; }
+  .actions .button { font-size: 14px; padding: 0 12px; }
+  .mood button { font-size: 13px; }
+  .grid { gap: 6px; }
+  #print .files a { padding-inline: 12px; gap: 6px; }
+}
+body:has(dialog[open]) { overflow: hidden; }
+dialog { border: 0; border-radius: 26px; padding: 0; width: min(372px,100% - 32px); background: var(--card); color: var(--ink); box-shadow: var(--shadow); }
+dialog::backdrop { background: #0c101b80; backdrop-filter: blur(5px); }
+.panel { padding: 20px; text-align: center; }
+.close { position: absolute; right: 10px; top: 10px; width: 44px; height: 44px; font-size: 26px; border-radius: 50%; }
+.close:hover { background: var(--frame); }
+.preview { display: flex; flex-direction: column; align-items: center; margin: auto; }
+.preview img { width: min(160px,27dvh); background: radial-gradient(circle closest-side, color-mix(in srgb, var(--frame) 65%, var(--card)) 99%, transparent); margin-bottom: 8px; }
+.preview span { font-size: 14px; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; }
+dialog h2 { font-size: 34px; margin: 16px auto; }
+#copy { width: 100%; }
+.formats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.formats a { display: grid; gap: 0; padding: 9px 0; font-size: 16px; }
+.formats a:last-child:nth-child(odd) { grid-column: 1/-1; }
+.formats small { color: var(--soft); font-weight: 400; }
+#status:not(:empty) { font-size: 15px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+</svg>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/"><img src="/favicon.svg" alt="Pompom the hamster" width="40" height="40"><span>Pompom</span></a>
+    <nav aria-label="On this page">
+      <a href="#moods">Moods</a><a href="#packs">Packs</a><a href="#logos">Logos</a><a href="#print">3D print</a><a href="#share">Share</a>
+    </nav>
+    <a class="button go" href="/preview/">Install</a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Meet <em>Pompom</em></h1>
+      <p>A little hamster for your chats and your desk.</p>
+      <div class="actions">
+        <a class="button" href="#packs">Get the packs <span aria-hidden="true">↓</span></a>
+        <a class="button secondary" href="#print">3D print your own</a>
+      </div>
+    </div>
+    <div class="sun">
+      <img src="/favicon.svg" alt="Pompom the white hamster smiling, holding a sunflower seed." width="160" height="180">
+      <i class="spark"></i><i class="spark"></i><i class="spark"></i>
+    </div>
+  </div>
+
+  <section id="moods" aria-labelledby="pick">
+    <div class="title">
+      <h2 id="pick">Pick a mood</h2>
+      <p>Choose a hamster to copy or download.</p>
+    </div>
+    <ul class="grid">
+      <li class="mood">
+        <button type="button" aria-haspopup="dialog" data-related="🙂">
+          <img src="/mascot/emoji/pompom_content_v1_0.png" width="128" height="128" alt="Pompom the white hamster smiling, holding a sunflower seed." loading="lazy">
+          <span>Content</span>
+        </button>
+        <template>
+          <a href="/mascot/avatars/pompom_content_v1_0.png" download>Avatar <small>1024 px, colour</small></a>
+          <a href="/mascot/avatars/pompom_content_transparent_v1_0.png" download>Avatar <small>1024 px, transparent</small></a>
+          <a href="/mascot/emoji/pompom_content_v1_0.png" download>Emoji <small>128 px</small></a>
+          <a href="/mascot/stickers/pompom_content_v1_0.png" download>Sticker <small>320 px</small></a>
+          <a href="/mascot/animations/pompom_content_v1_1.gif" download>Animation <small>GIF</small></a>
+          <a href="/mascot/svg/pompom_content_v1_0.svg" download>Vector <small>SVG</small></a>
+        </template>
+      </li>
+      <li class="mood">
+        <button type="button" aria-haspopup="dialog" data-related="✍️">
+          <img src="/mascot/emoji/pompom_writing_v1_0.png" width="128" height="128" alt="Pompom the white hamster writing with a yellow pencil." loading="lazy">
+          <span>Writing</span>
+        </button>
+        <template>
+          <a href="/mascot/avatars/pompom_writing_v1_0.png" download>Avatar <small>1024 px, colour</small></a>
+          <a href="/mascot/avatars/pompom_writing_transparent_v1_0.png" download>Avatar <small>1024 px, transparent</small></a>
+          <a href="/mascot/emoji/pompom_writing_v1_0.png" download>Emoji <small>128 px</small></a>
+          <a href="/mascot/stickers/pompom_writing_v1_0.png" download>Sticker <small>320 px</small></a>
+          <a href="/mascot/animations/pompom_writing_v1_1.gif" download>Animation <small>GIF</small></a>
+          <a href="/mascot/svg/pompom_writing_v1_0.svg" download>Vector <small>SVG</small></a>
+        </template>
+      </li>
+      <li class="mood">
+        <button type="button" aria-haspopup="dialog" data-related="📖">
+          <img src="/mascot/emoji/pompom_reading_v1_0.png" width="128" height="128" alt="Pompom the white hamster reading an open book." loading="lazy">
+          <span>Reading</span>
+        </button>
+        <template>
+          <a href="/mascot/avatars/pompom_reading_v1_0.png" download>Avatar <small>1024 px, colour</small></a>
+          <a href="/mascot/avatars/pompom_reading_transparent_v1_0.png" download>Avatar <small>1024 px, transparent</small></a>
+          <a href="/mascot/emoji/pompom_reading_v1_0.png" download>Emoji <small>128 px</small></a>
+          <a href="/mascot/stickers/pompom_reading_v1_0.png" download>Sticker <small>320 px</small></a>
+          <a href="/mascot/animations/pompom_reading_v1_1.gif" download>Animation <small>GIF</small></a>
+          <a href="/mascot/svg/pompom_reading_v1_0.svg" download>Vector <small>SVG</small></a>
+        </template>
+      </li>
+      <li class="mood">
+        <button type="button" aria-haspopup="dialog" data-related="🤓">
+          <img src="/mascot/emoji/pompom_studying_v1_0.png" width="128" height="128" alt="Pompom the white hamster in round glasses, studying a book." loading="lazy">
+          <span>Studying</span>
+        </button>
+        <template>
+          <a href="/mascot/avatars/pompom_studying_v1_0.png" download>Avatar <small>1024 px, colour</small></a>
+          <a href="/mascot/avatars/pompom_studying_transparent_v1_0.png" download>Avatar <small>1024 px, transparent</small></a>
+          <a href="/mascot/emoji/pompom_studying_v1_0.png" download>Emoji <small>128 px</small></a>
+          <a href="/mascot/stickers/pompom_studying_v1_0.png" download>Sticker <small>320 px</small></a>
+          <a href="/mascot/animations/pompom_studying_v1_1.gif" download>Animation <small>GIF</small></a>
+          <a href="/mascot/svg/pompom_studying_v1_0.svg" download>Vector <small>SVG</small></a>
+        </template>
+      </li>
+      <li class="mood">
+        <button type="button" aria-haspopup="dialog" data-related="🤔">
+          <img src="/mascot/emoji/pompom_curious_v1_0.png" width="128" height="128" alt="Pompom the white hamster raising an eyebrow, a question mark by its head." loading="lazy">
+          <span>Curious</span>
+        </button>
+        <template>
+          <a href="/mascot/avatars/pompom_curious_v1_0.png" download>Avatar <small>1024 px, colour</small></a>
+          <a href="/mascot/avatars/pompom_curious_transparent_v1_0.png" download>Avatar <small>1024 px, transparent</small></a>
+          <a href="/mascot/emoji/pompom_curious_v1_0.png" download>Emoji <small>128 px</small></a>
+          <a href="/mascot/stickers/pompom_curious_v1_0.png" download>Sticker <small>320 px</small></a>
+          <a href="/mascot/animations/pompom_curious_v1_1.gif" download>Animation <small>GIF</small></a>
+          <a href="/mascot/svg/pompom_curious_v1_0.svg" download>Vector <small>SVG</small></a>
+        </template>
+      </li>
+      <li class="mood">
+        <button type="button" aria-haspopup="dialog" data-related="🎉">
+          <img src="/mascot/emoji/pompom_celebrating_v1_0.png" width="128" height="128" alt="Pompom the white hamster cheering, both paws up, under falling confetti." loading="lazy">
+          <span>Celebrating</span>
+        </button>
+        <template>
+          <a href="/mascot/avatars/pompom_celebrating_v1_0.png" download>Avatar <small>1024 px, colour</small></a>
+          <a href="/mascot/avatars/pompom_celebrating_transparent_v1_0.png" download>Avatar <small>1024 px, transparent</small></a>
+          <a href="/mascot/emoji/pompom_celebrating_v1_0.png" download>Emoji <small>128 px</small></a>
+          <a href="/mascot/stickers/pompom_celebrating_v1_0.png" download>Sticker <small>320 px</small></a>
+          <a href="/mascot/animations/pompom_celebrating_v1_1.gif" download>Animation <small>GIF</small></a>
+          <a href="/mascot/svg/pompom_celebrating_v1_0.svg" download>Vector <small>SVG</small></a>
+        </template>
+      </li>
+      <li class="mood">
+        <button type="button" aria-haspopup="dialog" data-related="😊">
+          <img src="/mascot/emoji/pompom_happy_v1_0.png" width="128" height="128" alt="Pompom the white hamster beaming, eyes closed in a smile, sparkles around it." loading="lazy">
+          <span>Happy</span>
+        </button>
+        <template>
+          <a href="/mascot/avatars/pompom_happy_v1_0.png" download>Avatar <small>1024 px, colour</small></a>
+          <a href="/mascot/avatars/pompom_happy_transparent_v1_0.png" download>Avatar <small>1024 px, transparent</small></a>
+          <a href="/mascot/emoji/pompom_happy_v1_0.png" download>Emoji <small>128 px</small></a>
+          <a href="/mascot/stickers/pompom_happy_v1_0.png" download>Sticker <small>320 px</small></a>
+          <a href="/mascot/animations/pompom_happy_v1_1.gif" download>Animation <small>GIF</small></a>
+          <a href="/mascot/svg/pompom_happy_v1_0.svg" download>Vector <small>SVG</small></a>
+        </template>
+      </li>
+      <li class="mood">
+        <button type="button" aria-haspopup="dialog" data-related="🥺">
+          <img src="/mascot/emoji/pompom_gentle_v1_0.png" width="128" height="128" alt="Pompom the white hamster with soft, teary eyes, keeping you company." loading="lazy">
+          <span>Gentle</span>
+        </button>
+        <template>
+          <a href="/mascot/avatars/pompom_gentle_v1_0.png" download>Avatar <small>1024 px, colour</small></a>
+          <a href="/mascot/avatars/pompom_gentle_transparent_v1_0.png" download>Avatar <small>1024 px, transparent</small></a>
+          <a href="/mascot/emoji/pompom_gentle_v1_0.png" download>Emoji <small>128 px</small></a>
+          <a href="/mascot/stickers/pompom_gentle_v1_0.png" download>Sticker <small>320 px</small></a>
+          <a href="/mascot/animations/pompom_gentle_v1_1.gif" download>Animation <small>GIF</small></a>
+          <a href="/mascot/svg/pompom_gentle_v1_0.svg" download>Vector <small>SVG</small></a>
+        </template>
+      </li>
+      <li class="mood">
+        <button type="button" aria-haspopup="dialog" data-related="🍵">
+          <img src="/mascot/emoji/pompom_tea_v1_0.png" width="128" height="128" alt="Pompom the white hamster smiling over a steaming cup of tea." loading="lazy">
+          <span>Tea</span>
+        </button>
+        <template>
+          <a href="/mascot/avatars/pompom_tea_v1_0.png" download>Avatar <small>1024 px, colour</small></a>
+          <a href="/mascot/avatars/pompom_tea_transparent_v1_0.png" download>Avatar <small>1024 px, transparent</small></a>
+          <a href="/mascot/emoji/pompom_tea_v1_0.png" download>Emoji <small>128 px</small></a>
+          <a href="/mascot/stickers/pompom_tea_v1_0.png" download>Sticker <small>320 px</small></a>
+          <a href="/mascot/animations/pompom_tea_v1_1.gif" download>Animation <small>GIF</small></a>
+          <a href="/mascot/svg/pompom_tea_v1_0.svg" download>Vector <small>SVG</small></a>
+        </template>
+      </li>
+      <li class="mood">
+        <button type="button" aria-haspopup="dialog" data-related="😴">
+          <img src="/mascot/emoji/pompom_sleepy_v1_0.png" width="128" height="128" alt="Pompom the white hamster asleep, eyes closed, with z z z above its head." loading="lazy">
+          <span>Sleepy</span>
+        </button>
+        <template>
+          <a href="/mascot/avatars/pompom_sleepy_v1_0.png" download>Avatar <small>1024 px, colour</small></a>
+          <a href="/mascot/avatars/pompom_sleepy_transparent_v1_0.png" download>Avatar <small>1024 px, transparent</small></a>
+          <a href="/mascot/emoji/pompom_sleepy_v1_0.png" download>Emoji <small>128 px</small></a>
+          <a href="/mascot/stickers/pompom_sleepy_v1_0.png" download>Sticker <small>320 px</small></a>
+          <a href="/mascot/animations/pompom_sleepy_v1_1.gif" download>Animation <small>GIF</small></a>
+          <a href="/mascot/svg/pompom_sleepy_v1_0.svg" download>Vector <small>SVG</small></a>
+        </template>
+      </li>
+      <li class="mood">
+        <button type="button" aria-haspopup="dialog" data-related="🤫">
+          <img src="/mascot/emoji/pompom_secret_v1_0.png" width="128" height="128" alt="Pompom the white hamster winking, both paws over its mouth." loading="lazy">
+          <span>Secret</span>
+        </button>
+        <template>
+          <a href="/mascot/avatars/pompom_secret_v1_0.png" download>Avatar <small>1024 px, colour</small></a>
+          <a href="/mascot/avatars/pompom_secret_transparent_v1_0.png" download>Avatar <small>1024 px, transparent</small></a>
+          <a href="/mascot/emoji/pompom_secret_v1_0.png" download>Emoji <small>128 px</small></a>
+          <a href="/mascot/stickers/pompom_secret_v1_0.png" download>Sticker <small>320 px</small></a>
+          <a href="/mascot/animations/pompom_secret_v1_1.gif" download>Animation <small>GIF</small></a>
+          <a href="/mascot/svg/pompom_secret_v1_0.svg" download>Vector <small>SVG</small></a>
+        </template>
+      </li>
+      <li class="mood">
+        <button type="button" aria-haspopup="dialog" data-related="😮">
+          <img src="/mascot/emoji/pompom_surprised_v1_0.png" width="128" height="128" alt="Pompom the white hamster wide-eyed, an exclamation mark by its head." loading="lazy">
+          <span>Surprised</span>
+        </button>
+        <template>
+          <a href="/mascot/avatars/pompom_surprised_v1_0.png" download>Avatar <small>1024 px, colour</small></a>
+          <a href="/mascot/avatars/pompom_surprised_transparent_v1_0.png" download>Avatar <small>1024 px, transparent</small></a>
+          <a href="/mascot/emoji/pompom_surprised_v1_0.png" download>Emoji <small>128 px</small></a>
+          <a href="/mascot/stickers/pompom_surprised_v1_0.png" download>Sticker <small>320 px</small></a>
+          <a href="/mascot/animations/pompom_surprised_v1_1.gif" download>Animation <small>GIF</small></a>
+          <a href="/mascot/svg/pompom_surprised_v1_0.svg" download>Vector <small>SVG</small></a>
+        </template>
+      </li>
+      <li class="mood">
+        <button type="button" aria-haspopup="dialog" data-related="😟">
+          <img src="/mascot/emoji/pompom_worried_v1_0.png" width="128" height="128" alt="Pompom the white hamster looking worried, a bead of sweat by its head." loading="lazy">
+          <span>Worried</span>
+        </button>
+        <template>
+          <a href="/mascot/avatars/pompom_worried_v1_0.png" download>Avatar <small>1024 px, colour</small></a>
+          <a href="/mascot/avatars/pompom_worried_transparent_v1_0.png" download>Avatar <small>1024 px, transparent</small></a>
+          <a href="/mascot/emoji/pompom_worried_v1_0.png" download>Emoji <small>128 px</small></a>
+          <a href="/mascot/stickers/pompom_worried_v1_0.png" download>Sticker <small>320 px</small></a>
+          <a href="/mascot/animations/pompom_worried_v1_1.gif" download>Animation <small>GIF</small></a>
+          <a href="/mascot/svg/pompom_worried_v1_0.svg" download>Vector <small>SVG</small></a>
+        </template>
+      </li>
+      <li class="mood">
+        <button type="button" aria-haspopup="dialog" data-related="🔍">
+          <img src="/mascot/emoji/pompom_searching_v1_0.png" width="128" height="128" alt="Pompom the white hamster looking through a magnifying glass." loading="lazy">
+          <span>Searching</span>
+        </button>
+        <template>
+          <a href="/mascot/avatars/pompom_searching_v1_0.png" download>Avatar <small>1024 px, colour</small></a>
+          <a href="/mascot/avatars/pompom_searching_transparent_v1_0.png" download>Avatar <small>1024 px, transparent</small></a>
+          <a href="/mascot/emoji/pompom_searching_v1_0.png" download>Emoji <small>128 px</small></a>
+          <a href="/mascot/stickers/pompom_searching_v1_0.png" download>Sticker <small>320 px</small></a>
+          <a href="/mascot/animations/pompom_searching_v1_1.gif" download>Animation <small>GIF</small></a>
+          <a href="/mascot/svg/pompom_searching_v1_0.svg" download>Vector <small>SVG</small></a>
+        </template>
+      </li>
+      <li class="mood">
+        <button type="button" aria-haspopup="dialog" data-related="🗺️">
+          <img src="/mascot/emoji/pompom_exploring_v1_0.png" width="128" height="128" alt="Pompom the white hamster holding a small card of linked dots, its graph." loading="lazy">
+          <span>Exploring</span>
+        </button>
+        <template>
+          <a href="/mascot/avatars/pompom_exploring_v1_0.png" download>Avatar <small>1024 px, colour</small></a>
+          <a href="/mascot/avatars/pompom_exploring_transparent_v1_0.png" download>Avatar <small>1024 px, transparent</small></a>
+          <a href="/mascot/emoji/pompom_exploring_v1_0.png" download>Emoji <small>128 px</small></a>
+          <a href="/mascot/stickers/pompom_exploring_v1_0.png" download>Sticker <small>320 px</small></a>
+          <a href="/mascot/animations/pompom_exploring_v1_1.gif" download>Animation <small>GIF</small></a>
+          <a href="/mascot/svg/pompom_exploring_v1_0.svg" download>Vector <small>SVG</small></a>
+        </template>
+      </li>
+      <li class="mood">
+        <button type="button" aria-haspopup="dialog" data-related="🔧">
+          <img src="/mascot/emoji/pompom_tinkering_v1_0.png" width="128" height="128" alt="Pompom the white hamster holding a spanner, a gear by its head." loading="lazy">
+          <span>Tinkering</span>
+        </button>
+        <template>
+          <a href="/mascot/avatars/pompom_tinkering_v1_0.png" download>Avatar <small>1024 px, colour</small></a>
+          <a href="/mascot/avatars/pompom_tinkering_transparent_v1_0.png" download>Avatar <small>1024 px, transparent</small></a>
+          <a href="/mascot/emoji/pompom_tinkering_v1_0.png" download>Emoji <small>128 px</small></a>
+          <a href="/mascot/stickers/pompom_tinkering_v1_0.png" download>Sticker <small>320 px</small></a>
+          <a href="/mascot/animations/pompom_tinkering_v1_1.gif" download>Animation <small>GIF</small></a>
+          <a href="/mascot/svg/pompom_tinkering_v1_0.svg" download>Vector <small>SVG</small></a>
+        </template>
+      </li>
+      <li class="mood">
+        <button type="button" aria-haspopup="dialog" data-related="🔔">
+          <img src="/mascot/emoji/pompom_alert_v1_0.png" width="128" height="128" alt="Pompom the white hamster wide-eyed, a ringing bell by its head." loading="lazy">
+          <span>Alert</span>
+        </button>
+        <template>
+          <a href="/mascot/avatars/pompom_alert_v1_0.png" download>Avatar <small>1024 px, colour</small></a>
+          <a href="/mascot/avatars/pompom_alert_transparent_v1_0.png" download>Avatar <small>1024 px, transparent</small></a>
+          <a href="/mascot/emoji/pompom_alert_v1_0.png" download>Emoji <small>128 px</small></a>
+          <a href="/mascot/stickers/pompom_alert_v1_0.png" download>Sticker <small>320 px</small></a>
+          <a href="/mascot/animations/pompom_alert_v1_1.gif" download>Animation <small>GIF</small></a>
+        </template>
+      </li>
+      <li class="mood">
+        <button type="button" aria-haspopup="dialog" data-related="🎯">
+          <img src="/mascot/emoji/pompom_focusing_v1_0.png" width="128" height="128" alt="Pompom the white hamster with eyes closed and a headband on, concentrating." loading="lazy">
+          <span>Focusing</span>
+        </button>
+        <template>
+          <a href="/mascot/avatars/pompom_focusing_v1_0.png" download>Avatar <small>1024 px, colour</small></a>
+          <a href="/mascot/avatars/pompom_focusing_transparent_v1_0.png" download>Avatar <small>1024 px, transparent</small></a>
+          <a href="/mascot/emoji/pompom_focusing_v1_0.png" download>Emoji <small>128 px</small></a>
+          <a href="/mascot/stickers/pompom_focusing_v1_0.png" download>Sticker <small>320 px</small></a>
+          <a href="/mascot/animations/pompom_focusing_v1_1.gif" download>Animation <small>GIF</small></a>
+        </template>
+      </li>
+    </ul>
+  </section>
+
+  <section id="packs" class="chapter" aria-labelledby="all">
+    <h2 id="all">Bring Pompom to your chats</h2>
+    <div class="files">
+      <a href="/mascot/pompom_avatars_v1_0.zip" download><span><b>Avatars</b>36 PNGs · 1024 × 1024<small>ZIP · 2.5 MB</small></span><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+      <a href="/mascot/pompom_emoji_v1_0.zip" download><span><b>Emoji</b>18 PNGs · 128 × 128<small>ZIP · 198 KB</small></span><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+      <a href="/mascot/pompom_stickers_v1_0.zip" download><span><b>Stickers</b>18 PNGs · 320 × 320<small>ZIP · 463 KB</small></span><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+      <a href="/mascot/pompom_animations_v1_1.zip" download><span><b>Animations</b>18 GIFs · 320 × 320<small>ZIP · 5.7 MB</small></span><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+    </div>
+    <p><b>Avatars</b> · Pick a profile picture with a soft colour behind Pompom or a transparent background.</p>
+    <p><b>Discord</b> · In Server Settings, add the emoji under Emoji. Stickers and animations both go under Stickers.</p>
+    <p><b>Slack</b> · Open the emoji menu, choose Add Emoji, then Upload Image. The emoji pack fits.</p>
+    <p><b>WhatsApp</b> · Save a sticker to your phone. In the sticker tray, choose to create one and pick the picture.</p>
+    <p><b>WeChat</b> · Save a sticker to your phone. Under Me, open Sticker Gallery, then Custom Stickers, and add the picture.</p>
+  </section>
+
+  <section id="logos" class="chapter" aria-labelledby="official">
+    <div class="logo-head">
+      <div>
+        <h2 id="official">Pompom logos</h2>
+        <p>The pack includes square, transparent and horizontal logos in PNG and SVG. <a href="#usage">How to use them</a></p>
+      </div>
+      <a href="/mascot/pompom_logo_v1_2.zip" download class="button">Download logos <small>ZIP · 464 KB</small><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+    </div>
+    <div class="logos">
+      <figure>
+        <img src="/mascot/logos/pompom_logo_v1_1.svg" width="240" height="240" loading="lazy" alt="Pompom holding a sunflower seed above the name on a cream background.">
+        <figcaption>Square<br>
+          <a href="/mascot/logos/pompom_logo_v1_1.png" download aria-label="Square PNG">PNG</a>
+          <a href="/mascot/logos/pompom_logo_v1_1.svg" download aria-label="Square SVG">SVG</a>
+        </figcaption>
+      </figure>
+      <figure>
+        <img class="clear" src="/mascot/logos/pompom_logo_transparent_v1_1.svg" width="240" height="240" loading="lazy" alt="The square logo with a transparent background, shown on blue.">
+        <figcaption>Transparent<br>
+          <a href="/mascot/logos/pompom_logo_transparent_v1_1.png" download aria-label="Transparent PNG">PNG</a>
+          <a href="/mascot/logos/pompom_logo_transparent_v1_1.svg" download aria-label="Transparent SVG">SVG</a>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="/mascot/logos/pompom_logo_horizontal_v1_1.svg" width="240" height="240" loading="lazy" alt="The hamster beside the Pompom name.">
+        <figcaption>Horizontal<br>
+          <a href="/mascot/logos/pompom_logo_horizontal_v1_1.png" download aria-label="Horizontal PNG">PNG</a>
+          <a href="/mascot/logos/pompom_logo_horizontal_v1_1.svg" download aria-label="Horizontal SVG">SVG</a>
+        </figcaption>
+      </figure>
+      <figure>
+        <div class="round"><img src="/mascot/logos/pompom_logo_v1_1.svg" width="240" height="240" loading="lazy" alt="The square Pompom logo cropped to a circle."></div>
+        <figcaption>Profile picture<br>
+          <a href="/mascot/logos/pompom_profile_circle_v1_1.png" download aria-label="Profile picture PNG">PNG</a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="print" class="chapter" aria-labelledby="desk">
+    <figure>
+      <img src="/mascot/figurine.webp" alt="A render of the ivory Pompom figurine with pink cheeks and a charcoal sunflower seed." width="1200" height="1200" loading="lazy">
+      <a href="/mascot/model/"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M8 5 4 9l4 4M4 9c10-4 18 0 18 4s-9 7-18 3"/></svg>Turn Pompom round</a>
+    </figure>
+    <div>
+      <h2 id="desk">3D print your own Pompom</h2>
+      <p>80 mm tall. Start with PLA, a 0.4 mm nozzle, 0.12 mm layers, three walls and 12 to 15% infill.</p>
+      <div class="files">
+        <a href="/mascot/Pompom_colour_v1_0.3mf" download>Four colours <small>3MF · 5.0 MB</small><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+        <a href="/mascot/Pompom_v1_0.stl" download>One colour <small>STL · 10.3 MB</small><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+        <a href="/mascot/Pompom_print_kit_v1_0_1.zip" download>Everything <small>ZIP · 19.9 MB</small><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+      </div>
+      <p class="note">The full kit includes both models, separate colour parts, print notes, a picture and a 3D viewer.</p>
+      <p class="note">We’ve checked the 3D model digitally. We haven’t printed it yet.</p>
+    </div>
+  </section>
+
+  <div class="chapter together">
+    <section id="usage" aria-labelledby="terms">
+      <h2 id="terms">Using Pompom artwork</h2>
+      <h3>Hamster pictures and 3D print files</h3>
+      <p>Feel free to use and share them under <a class="licence" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Please don’t use the Pompom name or hamster as your own project’s logo.</p>
+      <h3>Pompom logos</h3>
+      <p>You’re welcome to use the official logos when writing about Pompom, showing how it works or linking to withpompom.com. Please keep the design intact. Don’t use it as your own project’s logo or suggest that Pompom endorses you.</p>
+    </section>
+    <section id="share" aria-labelledby="show">
+      <h2 id="show">Where’s Pompom now?</h2>
+      <p>We’d love to see your 3D print, or your stickers in use. Show us in <a href="https://discord.gg/GYVYFKv8v" target="_blank" rel="noopener noreferrer">our Discord server</a> or tag <a href="https://x.com/withpompom_com" target="_blank" rel="noopener noreferrer">@withpompom_com on X</a>.</p>
+    </section>
+  </div>
+
+  <div class="chapter ending">
+    <img src="/mascot/svg/pompom_writing_v1_0.svg" width="184" height="200" loading="lazy" alt="Pompom the white hamster writing with a yellow pencil.">
+    <p>Pompom is a Markdown notebook on your computer where AI can write alongside you.</p>
+    <a class="button" href="/">Explore the notebook <span aria-hidden="true">→</span></a>
+  </div>
+  <footer>
+    <p>Pompom™. Memory, learning, and experience, in one notebook.</p>
+    <p>© 2026 <a href="https://www.robonaissance.com/" target="_blank" rel="noopener">Robonaissance</a>, the makers of Pompom.</p>
+  </footer>
+</main>
+
+<dialog aria-labelledby="name">
+  <div class="panel">
+    <button class="close" type="button" aria-label="Close">×</button>
+    <button class="preview" type="button"><img width="320" height="320" alt="Selected hamster"><span>Play animation</span></button>
+    <h2 id="name"></h2>
+    <button id="copy" type="button" class="button">Copy picture</button>
+    <p id="status" role="status"></p>
+    <div class="formats"></div>
+  </div>
+</dialog>
+<script src="/mascot/mascot.js?v=2" defer></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+The game feels slower when every gate needs a separate key.
+One shared key for the garden could let the player explore more freely.
+Save the locked workshop for a moment when opening it changes the story.

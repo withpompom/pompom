@@ -1,0 +1,4 @@
+[messages]
+empty = "还没有观测记录"
+saved = "所有更改均已保存"
+missing_location = "请确认采样位置以后再继续"

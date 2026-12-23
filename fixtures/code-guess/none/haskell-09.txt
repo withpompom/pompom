@@ -1,0 +1,6 @@
+main :: IO ()
+main = do
+  paths <- getArgs
+  forM_ paths $ \path -> do
+    size <- withFile path ReadMode hFileSize
+    putStrLn $ path ++ ": " ++ show size

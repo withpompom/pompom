@@ -1,0 +1,6 @@
+function corrected = removeBaseline(signal, windowSize)
+    baseline = movmedian(signal, windowSize, 'omitnan');
+    corrected = signal - baseline;
+    invalid = ~isfinite(signal);
+    corrected(invalid) = NaN;
+end

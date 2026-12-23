@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -e
+start=${SECONDS}
+git diff --check
+git diff --stat
+printf 'inspection took %ss\n' "$((SECONDS - start))"

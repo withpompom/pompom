@@ -1,0 +1,5 @@
+// 忽略没有坐标的观测记录
+const valid = observations.filter(({ latitude, longitude }) =>
+  Number.isFinite(latitude) && Number.isFinite(longitude)
+);
+console.info('有效观测数量', valid.length);

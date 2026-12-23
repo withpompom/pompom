@@ -1,0 +1,4 @@
+public sealed record SensorReading(string Name, decimal Value);
+var peaks = readings.Where(r => r.Value > 4.5m)
+    .OrderByDescending(r => r.Value)
+    .Select(r => new SensorReading(r.Name, r.Value));

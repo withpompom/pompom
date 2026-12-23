@@ -1,0 +1,7 @@
+@MainActor
+final class SearchModel: ObservableObject {
+    @Published private(set) var results: [Hit] = []
+    func search(_ query: String) async {
+        results = await index.matches(query)
+    }
+}

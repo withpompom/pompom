@@ -1,0 +1,3 @@
+The drawing uses too many equally dark lines around the window.
+Lighten the reflections and let the frame carry the strongest edges.
+That should make the glass feel transparent without adding more detail.

@@ -1,0 +1,6 @@
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: clamp(.5rem, 2vw, 1.5rem);
+}
+.gallery > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }

@@ -1,0 +1,4 @@
+const totals = transactions.reduce((result, { account, cents }) => {
+  result[account] = (result[account] ?? 0) + cents;
+  return result;
+}, Object.create(null));

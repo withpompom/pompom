@@ -1,0 +1,5 @@
+local Timer = {}
+Timer.__index = Timer
+function Timer.new(interval)
+    return setmetatable({ interval = interval, elapsed = 0 }, Timer)
+end

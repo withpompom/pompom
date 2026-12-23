@@ -1,0 +1,7 @@
+#!/bin/bash
+set -u
+for port in 4747 4748 4749; do
+  if lsof -nP -iTCP:"$port" -sTCP:LISTEN; then
+    printf 'port %d is occupied\n' "$port"
+  fi
+done

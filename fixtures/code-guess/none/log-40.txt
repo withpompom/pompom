@@ -1,0 +1,4 @@
+13:09:44.310 [scheduler] INFO paused new dispatches for maintenance
+13:09:44.811 [scheduler] INFO waiting for active tasks count=2
+13:09:46.040 [scheduler] INFO all active tasks finished
+13:09:46.041 [scheduler] INFO shutdown complete

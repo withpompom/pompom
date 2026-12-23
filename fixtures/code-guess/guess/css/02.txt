@@ -1,0 +1,6 @@
+@media (prefers-reduced-motion: reduce) {
+  .toast, .drawer {
+    animation-duration: 0.01ms;
+    transition: none;
+  }
+}

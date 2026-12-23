@@ -1,0 +1,6 @@
+func (c *Cache) Lookup(key string) (Entry, bool) {
+    c.mu.RLock()
+    defer c.mu.RUnlock()
+    entry, ok := c.entries[key]
+    return entry, ok
+}

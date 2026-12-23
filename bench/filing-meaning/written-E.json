@@ -1,0 +1,1227 @@
+[
+ {
+  "id": "E001",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Mum 在微信里问我最近睡得好不好, I said fine, 然后她发来一个熬夜伤身的链接. I read three lines, nodded to nobody, and put the phone face down. 她大概也知道我不会真的去看。",
+  "intended": null
+ },
+ {
+  "id": "E002",
+  "lang": "zh",
+  "kind": "near",
+  "text": "读到一首短诗，只有三行，写傍晚的一只猫。读了两遍，又抄在手边的便签上。今晚没有什么特别的事，可是因为这三行，晚饭的味道都不一样了。",
+  "intended": null
+ },
+ {
+  "id": "E003",
+  "lang": "en",
+  "kind": "none",
+  "text": "The fridge has started making a noise like a distant motorbike, and nobody in this household will admit to hearing it. I have decided to ignore it until Friday. If it is still going by then, I will call someone who knows things.",
+  "intended": null
+ },
+ {
+  "id": "E004",
+  "lang": "zh",
+  "kind": "none",
+  "text": "超市里新开了一排自助结账机，我试了半天，每次都提示“请把物品放入袋中”。最后叫来店员，他笑着说是我把袋子放反了。人生有时候就是被一台机器教训了一顿。",
+  "intended": null
+ },
+ {
+  "id": "E005",
+  "lang": "en",
+  "kind": "home",
+  "text": "Went back over the fourth game of the Lee Sedol match, the only one the machine lost. His wedge on move 78 was objectively dubious, but it dragged a won position into a real fight, and the program missed a reply at 107. What moves me isn't that he won, it's that he refused to accept the tidy ending.",
+  "intended": "Go/神之一手.md"
+ },
+ {
+  "id": "E006",
+  "lang": "zh",
+  "kind": "near",
+  "text": "想起小时候妈妈哄我睡觉时哼的那首儿歌，歌词早就忘了，调子却一直在脑子里。今天在厨房里下意识也哼了起来，被 Sam 听见，他问是什么歌。我竟然答不上来，只好说是妈妈的歌。",
+  "intended": null
+ },
+ {
+  "id": "E007",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Bought a cheap desk plant for the office, 老板娘说它不用怎么浇水. By Thursday it was leaning dramatically towards the window, 像是想要逃出去. I turned the pot around and it sighed, or maybe I did.",
+  "intended": null
+ },
+ {
+  "id": "E008",
+  "lang": "en",
+  "kind": "home",
+  "text": "Did the sums on a daylight tank and chemicals: roughly fifty pounds to start, about two per roll after, so it only pays for itself after fifteen rolls. At two rolls a month that is most of a year, and the flat has one bathroom and nowhere dust-free to hang negatives. Staying with the lab for now.",
+  "intended": "Photography/Home developing or send out.md"
+ },
+ {
+  "id": "E009",
+  "lang": "zh",
+  "kind": "none",
+  "text": "昨晚做了一个很奇怪的梦，梦见我回到了小学的教室，黑板上全是看不懂的公式，老师一直在催我上台。醒来的时候心跳得很快，躺了好一会儿才意识到那只是一个梦。窗外的天刚刚亮。",
+  "intended": null
+ },
+ {
+  "id": "E010",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "周末终于自己换了一次弦，结果最细的那根一上劲就绷断了，吓我一跳。Reading the instructions afterwards, I was winding it far too aggressively. 新买的 Elixir 据说更耐用，但要先拉伸几次，不然音一直往下掉。下次先看完视频再动手。",
+  "intended": "Music/String change.md"
+ },
+ {
+  "id": "E011",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "从七月开始记在线的段位，大多在十四到十五级之间晃，九月冲到过十二级又掉回来。Honestly the number is noise: 真正的进步是坐下来下一盘长棋时，忽然看到上个月看不见的东西。My partner asked why I bother with it at all, and fair, I just like a metric when progress feels abstract.",
+  "intended": "Go/Rank tracker.md"
+ },
+ {
+  "id": "E012",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "I still can't bring myself to write in the margins of a book, 总觉得像是在别人家的墙上涂鸦。But Jess says a pencil is reversible, 所以今天第一次在页边画了一道细线。It felt like crossing a small line, and honestly it was fine.",
+  "intended": null
+ },
+ {
+  "id": "E013",
+  "lang": "zh",
+  "kind": "none",
+  "text": "今天为了一个快递的取件码，在手机上翻了半个小时，最后发现它就躺在最上面那条短信里。我对着屏幕沉默了一会儿，然后自己笑了。这类蠢事每周总会来一两回，倒也算一种稳定的生活节奏。",
+  "intended": null
+ },
+ {
+  "id": "E014",
+  "lang": "zh",
+  "kind": "near",
+  "text": "和朋友聊起各自最喜欢的老歌，发现我们居然喜欢同一首，只是她记得歌词，我记得前奏。这样的巧合让整个下午都亮了起来。临走时约好下次一起去听现场。",
+  "intended": null
+ },
+ {
+  "id": "E015",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Took a panorama from the footbridge over the canal, 手要平稳地转一圈，结果合成后两只天鹅变成了四只. Sam said it looked like a deliberate surreal joke. 也许下次就故意这么拍，a series of impossible duplicates.",
+  "intended": null
+ },
+ {
+  "id": "E016",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "把那个小夹子夹在第二品上，嗓子终于舒服了。Clipped on the second 品 today and every open G shape I already know comes out one tone higher, so I don't have to strain for the high bits. 超过第五品琴颈就别扭，手伸不过去，所以只用到那里。",
+  "intended": "Music/Capo notes.md"
+ },
+ {
+  "id": "E017",
+  "lang": "en",
+  "kind": "near",
+  "text": "Stayed late at the darkroom open evening, watching a stranger rock a tray of paper under the red lamp. The face came up slowly out of nothing. There is no app in the world that gives you that gasp.",
+  "intended": null
+ },
+ {
+  "id": "E018",
+  "lang": "zh",
+  "kind": "home",
+  "text": "读完 Gleick 写香农的那几章，才明白信号的量不关乎意思，只关乎你之前有多不确定，熵越高，要说明状态所需的比特越多。我们做的世界模型好像也是同一件事，如果能用更少的位预测夹爪的下一步，说明它找到了结构。可是“懂”会不会只是压缩？",
+  "intended": "Books/The Information.md"
+ },
+ {
+  "id": "E019",
+  "lang": "en",
+  "kind": "near",
+  "text": "Picked up a collection of short poems by a living Scottish writer at the station kiosk and read the whole thing standing up before my train came. Six lines about a washing line shouldn't hurt this much, but here we are.",
+  "intended": null
+ },
+ {
+  "id": "E020",
+  "lang": "en",
+  "kind": "near",
+  "text": "Saw a tin of tea at the supermarket with three layers of plastic wrapping and a tiny wooden spoon. The leaves inside were dust. I put it back and felt the same small sadness I get when a good shop closes.",
+  "intended": null
+ },
+ {
+  "id": "E021",
+  "lang": "en",
+  "kind": "near",
+  "text": "Phone night mode now makes streets look brighter than they were, which sounds like progress and is not. All the shadow detail gets lifted and the mood evaporates. I miss the honest underexposed mess of a dim evening.",
+  "intended": null
+ },
+ {
+  "id": "E022",
+  "lang": "zh",
+  "kind": "home",
+  "text": "那饼三百五十七克的普洱放在卧室木盒里，冬天潮、夏天开暖气又干，我一直在凭感觉猜湿度。上个月买了个紫砂罐和一支便宜的湿度计，饼茶用竹叶包好放进去，摆在客厅书架上。目标是六七成的湿度，低于五成不会转化，高于七成五要小心发霉，也绝对不放冰箱。",
+  "intended": "Tea/Sheng puer storage.md"
+ },
+ {
+  "id": "E023",
+  "lang": "zh",
+  "kind": "near",
+  "text": "重看了宫崎骏那部关于一个小女孩去澡堂打工的动画，这次注意到背景里的食物画得有多诱人。看完饿得不行，半夜煮了一碗面。小时候看的时候只觉得害怕，现在却全是温柔。",
+  "intended": null
+ },
+ {
+  "id": "E024",
+  "lang": "en",
+  "kind": "home",
+  "text": "Spent my three minutes on the right hand again: the thumb has to sit on the low note and keep its own beat while the other three fingers climb above it. Works fine for one bar, then bar three falls apart because the thumb tags along. Going very slowly, muting the wires, just feeling the independence.",
+  "intended": "Music/Fingerpicking pattern.md"
+ },
+ {
+  "id": "E025",
+  "lang": "en",
+  "kind": "none",
+  "text": "Bought a pair of boots in the sale and walked home in them to break them in. Blisters on both heels by the second street. Apparently I am the kind of person who forgets this every winter and then writes it down so I can forget it again.",
+  "intended": null
+ },
+ {
+  "id": "E026",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Charity shop on Mare Street 在打折, so I tried on a ridiculous green coat 大得能装下两个我. The assistant said it suited me, I said it suited a tent, and we both laughed. 没买，但心情好了很多。",
+  "intended": null
+ },
+ {
+  "id": "E027",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Chinatown 的茉莉花珠子很便宜，a tin of tightly rolled pearls that unfurl in the glass like tiny hands. 泡出来的香气很浓，几乎有点甜腻，but on a grey morning it is exactly the little lift I need.",
+  "intended": null
+ },
+ {
+  "id": "E028",
+  "lang": "zh",
+  "kind": "near",
+  "text": "地铁口有个卖艺的人在拉二胡，曲子是《二泉映月》，周围的人行色匆匆，我站了整整一首。那种悲凉的颤音隔着嘈杂的人群一路钻进耳朵，让我突然很想家。往他的琴盒里放了五镑，才走。",
+  "intended": null
+ },
+ {
+  "id": "E029",
+  "lang": "zh",
+  "kind": "near",
+  "text": "周末看了一部印度歌舞片，三个小时，前排的小朋友全程跟着唱。我一开始觉得夸张，到后来连我也想站起来拍手。快乐有时不需要克制，这大概是我最近最缺的东西。",
+  "intended": null
+ },
+ {
+  "id": "E030",
+  "lang": "en",
+  "kind": "home",
+  "text": "Wandered into a Fujian shop in Hackney and the owner, born by the coast there, talked me out of the silver-needle I came for and into an aged, coarse-leafed 2020 one instead. Honey and dried hay, sweetness that arrives late on the tongue. Eighteen pounds for fifty grams, so a rainy-day kettle is affordable.",
+  "intended": "Tea/福鼎白茶.md"
+ },
+ {
+  "id": "E031",
+  "lang": "en",
+  "kind": "home",
+  "text": "Copied out a dozen passages on the idea that a poem's best quality is a complete world you can step into, with the three stages: gazing down the road, wasting away without regret, and turning to find it under the lantern light. I read it as a map for research too: see the problem, persist, and suddenly it clears.",
+  "intended": "Books/人间词话 王国维.md"
+ },
+ {
+  "id": "E032",
+  "lang": "zh",
+  "kind": "home",
+  "text": "今天换了个办法检验自己：定一个六十秒的闹钟，在 G 和 C 之间来回切，数干净利落的次数，一次都不许糊弄。这周从十七次涨到十九次，比凭感觉说“好像顺了点”靠谱多了。最卡的还是食指那个跨度，C 转 Am 倒是几乎不用想。平台期肯定会来，先把数字记着。",
+  "intended": "Music/Chord changes per minute.md"
+ },
+ {
+  "id": "E033",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "今天又在这个角部定式的第五手卡住了。Black presses, white blocks, black hanes, and then I never know whether to push up or clamp. Three reminders before the next game：先想清楚要厚还是要实地，别急着连接，对方的扳通常只是试探，还有，中间那个打入点一定要挡住。",
+  "intended": "Go/小目一间高挂.md"
+ },
+ {
+  "id": "E034",
+  "lang": "zh",
+  "kind": "none",
+  "text": "中午在楼下的小店吃了碗面，老板娘记得我上次说过不要香菜，今天什么都没问就端了过来。就这么一件小事，让我整个下午都有点开心。被人记住，原来是这样一种踏实的感觉。",
+  "intended": null
+ },
+ {
+  "id": "E035",
+  "lang": "en",
+  "kind": "home",
+  "text": "Jess's suggestion keeps nagging: my finished online games are scattered across folders so I never really study them. A tiny script could read each game file, list the date, opponent, result and number of moves, and flag the ones worth reviewing. A rating alone says nothing about where I start falling apart.",
+  "intended": "Go/棋谱 SGF tool idea.md"
+ },
+ {
+  "id": "E036",
+  "lang": "en",
+  "kind": "near",
+  "text": "Bubble tea shops have taken over the high street and I can't decide whether to be pleased or horrified. Half my childhood in Chengdu was spent with a plastic cup of the same sugary stuff, so I keep ordering it out of nostalgia, then regretting the sugar.",
+  "intended": null
+ },
+ {
+  "id": "E037",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Rereading Meadows on the shelf by my desk: 一切都是存量和流量，浴缸里的水就是存量。Our early designs assumed air pressure responds instantly, 忽略了弹性体固化的惯性。The leverage is rarely in tweaking hardness for the fifth time; 而在于重新定义目标，和测量什么。Short enough to reread every quarter.",
+  "intended": "Books/Thinking in Systems.md"
+ },
+ {
+  "id": "E038",
+  "lang": "zh",
+  "kind": "near",
+  "text": "晚上看了一部关于柯洁的纪录片，他在输给机器那一局之后的沉默，比任何解说都更有分量。我突然想，人面对一个比自己强太多的对手时，最后能守住的就是态度吧。关了电视，又坐了一会儿。",
+  "intended": null
+ },
+ {
+  "id": "E039",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "想拍月亮想了很久，今天终于借到一支长焦镜头. Set up on the roof with a tripod and waited for it to clear the chimneys. 结果拍出来是一个模糊的亮点，像一枚被咬了一口的饼干. I learned that the moon moves faster than I think.",
+  "intended": null
+ },
+ {
+  "id": "E040",
+  "lang": "en",
+  "kind": "none",
+  "text": "First frost this morning, the car windscreens white and the puddles crackling. I stood on the step with my coat open for longer than was sensible, just to feel it. Winter has arrived whether or not my radiators are ready.",
+  "intended": null
+ },
+ {
+  "id": "E041",
+  "lang": "en",
+  "kind": "none",
+  "text": "Bin collection day, and I got up at six to carry the recycling out in my dressing gown, only to find that it was bank holiday week. The street was silent. A fox watched me retreat with the bags.",
+  "intended": null
+ },
+ {
+  "id": "E042",
+  "lang": "en",
+  "kind": "none",
+  "text": "Spent the entire evening trying to get the printer to talk to the laptop. We reached an uneasy peace at ten. It prints one page of whatever I want and then jams, which I choose to regard as a sign of discipline.",
+  "intended": null
+ },
+ {
+  "id": "E043",
+  "lang": "en",
+  "kind": "none",
+  "text": "Queued forty minutes at the post office for a parcel that turned out to be a pair of socks from my aunt. Worth it, they are very good socks. The man ahead of me tried to mail a live-looking plant and nobody questioned it.",
+  "intended": null
+ },
+ {
+  "id": "E044",
+  "lang": "en",
+  "kind": "none",
+  "text": "A stranger complimented my coat on the platform and I had no idea what to say, so I said thank you and then something about the weather. The train arrived mercifully fast. Small talk is a muscle I clearly have not exercised.",
+  "intended": null
+ },
+ {
+  "id": "E045",
+  "lang": "en",
+  "kind": "home",
+  "text": "Lost another one in the closing stage because I filled a two-point gap while a ten-point one was still open. Worked out that the real worth of a move is its size plus whatever the other side loses by being forced to answer. Next game I write the list of remaining big boundary moves before I touch anything.",
+  "intended": "Go/官子.md"
+ },
+ {
+  "id": "E046",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Courier 按了三次门铃我都没听见, 结果包裹被放在了隔壁的垃圾桶旁边. Went down in my socks to rescue it, and found it was only a box of printer paper. Two hours of drama for a ream of A4.",
+  "intended": null
+ },
+ {
+  "id": "E047",
+  "lang": "en",
+  "kind": "none",
+  "text": "My sister sent a photo of her dog wearing a tiny raincoat. I looked at it eleven times between meetings. There is a case to be made that this is the best use of a phone.",
+  "intended": null
+ },
+ {
+  "id": "E048",
+  "lang": "en",
+  "kind": "home",
+  "text": "Played my father a five-minute game on a full board over the weekend, giving him four stones, and still won, though what he lost most was his patience; by the middle he was throwing down moves on instinct. It reminded me of the courtyard in Chengdu where he once crouched beside the board and taught me, much more calmly.",
+  "intended": "Go/周日和爸爸下棋.md"
+ },
+ {
+  "id": "E049",
+  "lang": "zh",
+  "kind": "near",
+  "text": "今天在直播里看职业棋手对局，中文解说一直在说“这手有味道”，我什么都没看出来，只觉得他们的手指落子的声音很好听。也许听不懂也是享受的一部分。",
+  "intended": null
+ },
+ {
+  "id": "E050",
+  "lang": "zh",
+  "kind": "home",
+  "text": "周三晚上去 Dalston 附近的社区活动室，七点到九点，进门三镑。十几个人，从零基础到五级都有。教我的那位十级的会长很耐心，指出了我开局的思路问题。冬天屋里冷，要记得带件毛衣。下个月的一日赛我打算报名，不能再临阵退缩。",
+  "intended": "Go/London Go club.md"
+ },
+ {
+  "id": "E051",
+  "lang": "zh",
+  "kind": "near",
+  "text": "看了一部讲述外卖员和独居老人的小成本电影，最后一幕只是两个人隔着门说了声谢谢。走出影院的时候，街上全是行色匆匆的人，我却忍不住对每个送餐的人点头微笑。",
+  "intended": null
+ },
+ {
+  "id": "E052",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Read online about slate and clamshell stones, 蛤碁石在手里的凉意和重量听说很特别。A good set costs more than my whole shelf of paperbacks, 所以只能先在脑子里摸一摸. Maybe one day when the grant comes through.",
+  "intended": null
+ },
+ {
+  "id": "E053",
+  "lang": "en",
+  "kind": "near",
+  "text": "Taught Priya the basics over lunch on the little magnetic set she found in a drawer. She asked why the edges matter if everything is about the middle, which is a better question than I have heard from most club players.",
+  "intended": null
+ },
+ {
+  "id": "E054",
+  "lang": "zh",
+  "kind": "none",
+  "text": "给姐姐打了一个小时电话，聊了她新换的工作、侄女的钢琴考级，还有一堆家长里短。挂掉以后忽然觉得整个人轻了一点。有些人你不需要对她说什么重要的话，只要听见她的声音就好。",
+  "intended": null
+ },
+ {
+  "id": "E055",
+  "lang": "en",
+  "kind": "home",
+  "text": "Out on the canal bridge at half six, visibility maybe twenty metres, the far bank simply gone into grey. The meter was fooled by all the pale tones so I added half a stop, sometimes a full one. Colour drained away and left only shapes and texture; even the click of the shutter sounded rude.",
+  "intended": "Photography/雾天的伦敦.md"
+ },
+ {
+  "id": "E056",
+  "lang": "en",
+  "kind": "near",
+  "text": "Tried planting a tea cutting in a pot on the kitchen windowsill, though I know it will probably die in a London winter. Sam laughed and named it Kevin. Every morning I check for a new leaf.",
+  "intended": null
+ },
+ {
+  "id": "E057",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Cleaning routine for the small stuff: 壶每天只用热水冲，never soap, 盖碗上的茶渍月底用一点小苏打轻轻擦掉，the little pitcher and cups just get rinsed with hot water. Easy to forget, so I put it on the calendar for the last Sunday of each month.",
+  "intended": "Tea/茶具清洗.md"
+ },
+ {
+  "id": "E058",
+  "lang": "en",
+  "kind": "near",
+  "text": "Borrowed a Polaroid camera at a birthday party and shot eight frames of people laughing. Watching them develop in the kitchen was like watching a tiny sunrise. Nobody cared about composition, and everyone wanted to keep theirs.",
+  "intended": null
+ },
+ {
+  "id": "E059",
+  "lang": "zh",
+  "kind": "none",
+  "text": "今天在公交车上遇到一个小女孩一直盯着我的耳机看，我摘下来让她听了一小段。她的眼睛一下子睁得好大，还回头跟妈妈说了一句什么。下车的时候，她朝我挥了挥手。",
+  "intended": null
+ },
+ {
+  "id": "E060",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Wigmore Hall 的午间音乐会只要十几镑, so I sneaked out of the lab at lunch and heard a string quartet play Haydn. 前排的老太太一直在微笑，我也不知不觉跟着松弛下来。Back at my desk with a lighter head, 下午的实验反而顺了。",
+  "intended": null
+ },
+ {
+  "id": "E061",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "十六岁那年和爸妈在成都家里一起看过，那时只觉得很难过，说不出为什么。Last week I caught the restored print at the BFI and it hit differently: 那种把自己全部交给另一个人、直到分不清戏和人生的执念，现在才真的看懂。Dad never said much, but I know it stayed with him too.",
+  "intended": "Films/霸王别姬.md"
+ },
+ {
+  "id": "E062",
+  "lang": "zh",
+  "kind": "home",
+  "text": "用手机把自己弹唱的一段录了下来，回放才发现副歌的节奏一直在偷偷抢拍，自己当时完全没察觉。声音也很薄，像隔了一堵墙。下次想试试把相机架在三脚架上，看环境收音会不会好一点，再把扫弦的节奏固定下来之后才加人声。",
+  "intended": "Music/Recording myself.md"
+ },
+ {
+  "id": "E063",
+  "lang": "en",
+  "kind": "near",
+  "text": "The old man at the cafe by the lock told me he used to develop his own prints for a newspaper. When I asked for advice, he just said: wait for the people to forget you are there. It is the best tip about portraits I have ever had.",
+  "intended": null
+ },
+ {
+  "id": "E064",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Train delayed by forty minutes, 站台上的人一起叹气，a woman next to me started handing round mints. 我们聊起了彼此的目的地，then went our separate ways. 每次延误都像一次小小的快闪。",
+  "intended": null
+ },
+ {
+  "id": "E065",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Phone bill 比上个月多了十二镑, which turned out to be a roaming charge from a single text I sent in a train tunnel. 打电话去投诉，等了二十分钟音乐，then a very kind woman wiped it off. 小小的胜利。",
+  "intended": null
+ },
+ {
+  "id": "E066",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Spent ninety minutes copying the Tang poem about drinking cups one through seven, 毛笔，墨调得太浓，第三遍笔锋就散了。The last line, about a breeze rising under both armpits, 不再是写味道，只是一种感觉。It made me think of how I keep pouring long after the leaves have gone pale, just to sit there while the afternoon passes.",
+  "intended": "Tea/卢仝七碗茶歌.md"
+ },
+ {
+  "id": "E067",
+  "lang": "zh",
+  "kind": "none",
+  "text": "去理发店剪了头发，理发师一边剪一边问我是不是在读博，我说是，他叹了口气说“那你们真不容易”。出门风一吹，后脖子凉飕飕的，才知道剪得有多短。回家照镜子，其实还不错。",
+  "intended": null
+ },
+ {
+  "id": "E068",
+  "lang": "en",
+  "kind": "home",
+  "text": "New rule for the click track: begin slow, at a pace where nothing can go wrong, and only nudge it upward after four flawless repeats in a row. If a repeat is even slightly sloppy the counter resets. Leaning harder on the first beat of each bar also stops me drifting into autopilot.",
+  "intended": "Music/Metronome settings.md"
+ },
+ {
+  "id": "E069",
+  "lang": "en",
+  "kind": "near",
+  "text": "Walked up to the Tate for a photography exhibition about water, mostly large prints of rivers at dawn. I stood at one image of ripples for so long that the guard came over to ask whether I was feeling okay. I was, I just needed a minute.",
+  "intended": null
+ },
+ {
+  "id": "E070",
+  "lang": "zh",
+  "kind": "home",
+  "text": "在中央线上读完了这本写朝鲜家族迁居日本的长篇，几代人的选择层层叠叠，哭得有点不合时宜。想起爸妈当年来英国，他们是自己选的，可那些没说出口的缘由，我其实从没问过。弹珠机那一段把运气和概率写成了人生的隐喻，一点不生硬。想寄一本给妈妈。",
+  "intended": "Books/Pachinko.md"
+ },
+ {
+  "id": "E071",
+  "lang": "zh",
+  "kind": "near",
+  "text": "把存了很久的几本旧书带到社区的交换书架，换回来一本烹饪杂志和一本侦探小说。杂志上有一页食谱被人折了角，用铅笔写着“少放盐”。陌生人的备注，竟让人觉得很亲切。",
+  "intended": null
+ },
+ {
+  "id": "E072",
+  "lang": "zh",
+  "kind": "near",
+  "text": "朋友婚礼上有一个敬茶的环节，新人给双方父母一杯杯地端上去，长辈们笑着喝，眼眶也红了。我站在后排看着，忽然明白这个仪式里的茶不是用来解渴的，是用来说谢谢的。",
+  "intended": null
+ },
+ {
+  "id": "E073",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "小雨送了一袋杭州的明前新茶, a bag of pre-rain spring green. The water went in at about seventy-five degrees, in a plain glass, and the chestnut smell was strong. 太细嫩了，Honestly it is so tender that I should probably 降到七十度, and not fuss with the proper small-cup routine.",
+  "intended": "Tea/龙井.md"
+ },
+ {
+  "id": "E074",
+  "lang": "en",
+  "kind": "home",
+  "text": "A quick trick for when the app is flat or I can't be bothered: touch the low string lightly above the fifth position, listen to the ringing overtone, and match the next open one to it. Everything lines up except the second-thinnest, which never agrees with anyone. Handy when the battery dies halfway through practice.",
+  "intended": "Music/Tuning.md"
+ },
+ {
+  "id": "E075",
+  "lang": "zh",
+  "kind": "none",
+  "text": "邻居的小孩今天第一次学会了骑自行车，在楼下的空地上骑了一圈又一圈，每一次转弯都要喊一句“你们看我”。我趴在阳台上笑了很久。傍晚的风里有一点点桂花的味道。",
+  "intended": null
+ },
+ {
+  "id": "E076",
+  "lang": "zh",
+  "kind": "near",
+  "text": "整理旧纸箱的时候翻出一摞小人书，是爷爷当年从成都的旧书摊给我买的，封面都磨毛了。里面的线条画现在看还是那么生动，尤其是三国那几本。想带两本回伦敦，放在书架最显眼的地方。",
+  "intended": null
+ },
+ {
+  "id": "E077",
+  "lang": "en",
+  "kind": "none",
+  "text": "I have been trying to remember the name of an actor for three days. It is on the tip of my brain like a sneeze that will not come. If anyone mentions it in passing, I will probably cry with relief.",
+  "intended": null
+ },
+ {
+  "id": "E078",
+  "lang": "en",
+  "kind": "none",
+  "text": "Neighbour knocked to ask if I had a spare lightbulb. I found one in the back of a cupboard, and we stood in the corridor discussing the merits of warm versus cool white for a worryingly long time. London friendship, basically.",
+  "intended": null
+ },
+ {
+  "id": "E079",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "今天把五声音阶的第一个把位弹了二十遍，指型要拱起来，食指放五品，中指七品，无名指八品。The roots are the anchors: once those three notes sit under my fingers I always know where I am. 下周再开始即兴，先别去碰第二个把位，一个练扎实比五个半懂不懂强。",
+  "intended": "Music/Pentatonic box 1.md"
+ },
+ {
+  "id": "E080",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Slept badly again, 半夜被一只狐狸的叫声吵醒, a sound exactly like a baby in distress. Lay there rehearsing an email I did not want to send, 然后早上起来发现根本没必要. Coffee, a long shower, and the day began to forgive me.",
+  "intended": null
+ },
+ {
+  "id": "E081",
+  "lang": "en",
+  "kind": "none",
+  "text": "A pigeon wandered into the lab through the loading door this morning and spent twenty minutes inspecting the soldering station. Tom tried to herd it out with a clipboard. The pigeon won. I will remember this meeting more than the actual meeting.",
+  "intended": null
+ },
+ {
+  "id": "E082",
+  "lang": "en",
+  "kind": "near",
+  "text": "Browsing a stall of secondhand cassettes, I found one with my mother's favourite singer on the cover. I have no player any more, but I paid fifty pence for it and put it in my coat pocket like a talisman.",
+  "intended": null
+ },
+ {
+  "id": "E083",
+  "lang": "en",
+  "kind": "near",
+  "text": "Argued with a friend about whether foreign films should be dubbed or subtitled. I said subtitles, obviously, but then admitted I stopped reading them after twenty minutes and just watched faces. Maybe the real issue is how much of a performance lives in the voice.",
+  "intended": null
+ },
+ {
+  "id": "E084",
+  "lang": "en",
+  "kind": "home",
+  "text": "Cracked open the batch of Wuyi rock oolong I had set aside to rest. Light roast gives orchid and a fresh, salivating finish but is fussy about humidity; medium is the dependable middle; heavy turns honeyed and soft yet can blur one cultivar into another. I'd say keep half of any new arrival for three months and compare.",
+  "intended": "Tea/岩茶焙火.md"
+ },
+ {
+  "id": "E085",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Played a casual game at a pub table in Dalston, 对面的男生十岁以下, polite, almost no talking, and he took my corner without even looking up. 输得心服口服，but also I laughed, because the pub was loud and he was totally calm.",
+  "intended": null
+ },
+ {
+  "id": "E086",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Eye test at nine: 验光师说我的左眼度数又深了一点, nothing dramatic but the puff-of-air machine made me flinch every single time. 出来的时候瞳孔还没恢复，阳光刺得我什么都看不清. Sam found me squinting at the bus timetable.",
+  "intended": null
+ },
+ {
+  "id": "E087",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Meeting moved twice and then cancelled, 我白白准备了一晚上的幻灯片. Still, a free afternoon is a free afternoon, so I walked to the park and sat watching two squirrels argue. 回来的时候心情比开会前好多了。",
+  "intended": null
+ },
+ {
+  "id": "E088",
+  "lang": "en",
+  "kind": "near",
+  "text": "A friend put a jazz record on his turntable and told me to be quiet for the whole of side one. I managed fourteen minutes before asking who the trumpeter was. It sounded warm and slightly dusty, the way I imagine a good room smells.",
+  "intended": null
+ },
+ {
+  "id": "E089",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Tried to make small talk with the neighbour in the lift, 结果两个人同时说了“你先说”, and then neither of us spoke. 到了一楼各自走开。It felt like a very British kind of friendship.",
+  "intended": null
+ },
+ {
+  "id": "E090",
+  "lang": "zh",
+  "kind": "near",
+  "text": "篝火之夜那天带了三脚架去河边，想拍烟花的轨迹。快门开了十几秒，结果天空里全是一团团白，只有水里的倒影还算好看。下次要把光圈收小，还要把手冻僵之前就回家。",
+  "intended": null
+ },
+ {
+  "id": "E091",
+  "lang": "zh",
+  "kind": "home",
+  "text": "周六下午去了 Denmark Street 试琴，预算压在三百五十镑以内。一把面板是实木云杉，琴颈握着舒服，声音亮；另一把声音更暖，可是琴颈太厚，手小的人握起来别扭。店员没有硬推销，最后选了便宜一点、手感顺的那把，下周到货。",
+  "intended": "Music/Buying a guitar.md"
+ },
+ {
+  "id": "E092",
+  "lang": "zh",
+  "kind": "near",
+  "text": "周日赶火车，在站台上喝着保温杯里的茶，旁边一个外国老太太好奇地盯着我看，最后忍不住问杯子里是什么。我给她看了看茶叶，她说像一朵小花。一杯茶，就换来了一路好心情。",
+  "intended": null
+ },
+ {
+  "id": "E093",
+  "lang": "en",
+  "kind": "near",
+  "text": "Took a Saturday workshop in bookbinding and stitched my first signatures with waxed thread. My spine came out slightly crooked and the glue smelled awful, but there is a quiet pleasure in making a thing you will actually open. I want to bind a blank journal for the lab.",
+  "intended": null
+ },
+ {
+  "id": "E094",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "The foam around the back door of the Olympus has crumbled again, 又出现那种橘色的漏雾条纹, same as the ruined first roll. 订了一套九镑的换新材料，周五到，周六下午动手。要小心别弄丢那几个小弹簧，然后马上跑一卷测试。",
+  "intended": "Photography/OM-1 light seals.md"
+ },
+ {
+  "id": "E095",
+  "lang": "zh",
+  "kind": "near",
+  "text": "想学几首乐器伴奏的歌，却发现自己连拍子都数不准。今天跟着节拍打了一首短曲，手总是比脑子快一点，像是在追赶一个看不见的人。慢慢来，不能急。",
+  "intended": null
+ },
+ {
+  "id": "E096",
+  "lang": "zh",
+  "kind": "home",
+  "text": "平板那台爱普生用起来比想象的好：先用酒精擦玻璃，底片药膜面朝下放进夹具，盖子轻轻合上，不然会出牛顿环。我存十六位的 TIFF，分辨率开到四千八。要更高画质的单张，就把负片贴在亚克力和 LED 板前，用数码相机一比一翻拍。",
+  "intended": "Photography/Scanner workflow.md"
+ },
+ {
+  "id": "E097",
+  "lang": "en",
+  "kind": "home",
+  "text": "Reread Lu Xun's first story collection, many years after school. The tale of the childhood friend turned stooped peasant hurts far more now: the moon-golden image, the gap that can't be crossed. The madman's diary is suffocating too. Back then teachers made it all about social criticism; I'd missed that it's really about despair.",
+  "intended": "Books/呐喊.md"
+ },
+ {
+  "id": "E098",
+  "lang": "zh",
+  "kind": "near",
+  "text": "有些书读完以后什么都写不出来，不是不好，而是话已经被作者说尽了，剩下的只有安静。今晚合上最后一页，在沙发上坐了很久，把灯也没有关。这种时候强行写读后感反而是一种打扰。",
+  "intended": null
+ },
+ {
+  "id": "E099",
+  "lang": "en",
+  "kind": "none",
+  "text": "Put the clocks back last weekend and I am still jet-lagged by one hour. It is dark at half past four, and the evenings feel like a long, quiet corridor. I made soup out of what was left in the fridge and went to bed early.",
+  "intended": null
+ },
+ {
+  "id": "E100",
+  "lang": "zh",
+  "kind": "none",
+  "text": "下班后在街角的花店看了很久，最后买了一小束雏菊，放在桌上。花不贵，但家里一下子有了生气。这个周末什么计划也没有，就想看着它们慢慢打开。",
+  "intended": null
+ },
+ {
+  "id": "E101",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Watched a documentary about a three-star chef last night, 全程几乎没有旁白, just hands, steam and long silences. 看完特别想去厨房摆弄点什么, but it was nearly midnight so I only washed the rice for tomorrow. 有时候看别人认真做事就够治愈了。",
+  "intended": null
+ },
+ {
+  "id": "E102",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "想早点睡，结果躺在床上刷了一小时的手机，now it's half midnight and my eyes hurt. 明天一定要在十一点前关灯, I say that every night. 窗外有警车经过，红蓝色的光一下一下扫过天花板。",
+  "intended": null
+ },
+ {
+  "id": "E103",
+  "lang": "zh",
+  "kind": "none",
+  "text": "周五晚上和同学在小馆子吃饭，聊到毕业后各自的变化，笑到肚子疼。散场的时候一个人走回家，路灯拉出长长的影子。突然觉得，所谓长大，就是越来越珍惜这种平平淡淡的聚会。",
+  "intended": null
+ },
+ {
+  "id": "E104",
+  "lang": "en",
+  "kind": "none",
+  "text": "The washing machine finished mid-sentence of a phone call and played its little tune, which made the person on the other end ask whether I was in a nursery. I said it was a very musical flat. We moved on.",
+  "intended": null
+ },
+ {
+  "id": "E105",
+  "lang": "zh",
+  "kind": "home",
+  "text": "Hackney 的自来水太硬了，用电导率仪测出来三百多 ppm，把铁观音的兰花香都压成了粉笔味。过滤壶只能降到一百八左右，超市里卖的低矿物质纯净水大概六十，泡出来干净、有回甜。决定功夫茶这种正经场合用瓶装的，平时烧水还是用滤过的，水壶每月用柠檬酸除一次垢。",
+  "intended": "Tea/Water for tea.md"
+ },
+ {
+  "id": "E106",
+  "lang": "en",
+  "kind": "near",
+  "text": "Found a second-hand shop on Hackney Road with a pencilled dedication inside a poetry paperback: for Anna, with all my love, Christmas 1987. I felt oddly like a trespasser, but I bought it anyway. Somebody ought to keep reading it.",
+  "intended": null
+ },
+ {
+  "id": "E107",
+  "lang": "zh",
+  "kind": "near",
+  "text": "晚饭后给自己立了个规矩：睡前读纸质书二十分钟，手机放到客厅充电。今天是第一晚，结果读了四十分钟，还把书压在脸上睡着了。看来问题不在毅力，而在于手边有什么。",
+  "intended": null
+ },
+ {
+  "id": "E108",
+  "lang": "en",
+  "kind": "near",
+  "text": "Ran a finger across the keys of a friend's piano and played the three notes I remember from childhood lessons. Hardly a performance, but my chest felt strangely warm. I might ask to come back once a week.",
+  "intended": null
+ },
+ {
+  "id": "E109",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Lab dinner ended in karaoke and somehow I ended up singing a 王菲 song, badly, with Tom doing the harmonies even worse. 大家笑得东倒西歪。It was the first time in months nobody mentioned gripper deadlines, and I think that was the whole point of the evening.",
+  "intended": null
+ },
+ {
+  "id": "E110",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Rewatched the Hamaguchi film last night and what stayed with me was the table-read scenes：演员们用中文、韩语、日语还有手语念同一出契诃夫，彼此听不懂却又好像对上了。Three hours and I still wanted another hour of rehearsal. 重复念台词，台词就长进了身体里。",
+  "intended": "Films/Drive My Car.md"
+ },
+ {
+  "id": "E111",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Sat on the bus behind two students arguing in Mandarin about which Wong Kar-wai film is the saddest, 争得特别认真. I wanted to join in, 但又怕被当成偷听的怪人. Settled for smiling at the window instead.",
+  "intended": null
+ },
+ {
+  "id": "E112",
+  "lang": "en",
+  "kind": "none",
+  "text": "Rain all day, and the washing is still draped over every radiator in the flat. I spent the evening reorganising a drawer of cables I will never use and finding things I forgot I owned, including a spare passport photo from 2019 where I look alarmed.",
+  "intended": null
+ },
+ {
+  "id": "E113",
+  "lang": "en",
+  "kind": "near",
+  "text": "Saw a hand-turned wooden board at a craft stall, with a thick grain and a slight smell of oil. The seller said it should stay on the table for years before the stones really sing on it. I did not buy it, but I have been thinking about that for days.",
+  "intended": null
+ },
+ {
+  "id": "E114",
+  "lang": "zh",
+  "kind": "none",
+  "text": "下午去药店买了感冒药，药师特别耐心地讲了每种的区别，还提醒我别和咖啡一起吃。回家煮了一碗姜汤，盖着被子看了一会儿窗外的云。生病的时候，世界好像会变得特别慢。",
+  "intended": null
+ },
+ {
+  "id": "E115",
+  "lang": "en",
+  "kind": "none",
+  "text": "The heating pipes knocked like a ghost all night. I lay listening and, for some reason, thought about every school I have ever attended. By morning I had a strange nostalgia and a stiff neck.",
+  "intended": null
+ },
+ {
+  "id": "E116",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Sunday evening, 窗外起了雾, the streetlamps looking like little moons. 洗了衣服，把冰箱里剩的蔬菜都煮成了一锅汤, ate it with the radio on. Not a productive day but a gentle one.",
+  "intended": null
+ },
+ {
+  "id": "E117",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "晚饭后洗碗的时候，radio 里在放一首很老的粤语歌, 我完全听不懂歌词，却跟着哼完了整首. Dried my hands, stood there for a moment, then sat down to answer emails as if nothing had happened.",
+  "intended": null
+ },
+ {
+  "id": "E118",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "周末大扫除，把衣柜里三年没穿的外套整理出来, packed two bags for the charity shop. 在一件旧毛衣口袋里翻出一张地铁票，date stamped from Dad's last visit. 站在那里愣了几秒才继续叠衣服。",
+  "intended": null
+ },
+ {
+  "id": "E119",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Lent Kidder's book about the minicomputer team to Tom, 他拿走快三个星期了，肯定压在桌上的论文下面。It describes our crunch exactly: 半夜还没走、周末随时可以加班。I want it back, 提醒自己好的工程不是靠熬夜换来的。I should ask him directly instead of hinting.",
+  "intended": "Books/The Soul of a New Machine.md"
+ },
+ {
+  "id": "E120",
+  "lang": "zh",
+  "kind": "none",
+  "text": "早上出门才发现雨伞落在办公室了，淋着雨一路小跑去公交站。到了才想起手机也忘在家里。今天大概是那种什么都慢半拍的日子，好在傍晚终于放晴，买了个烤红薯边走边吃。",
+  "intended": null
+ },
+ {
+  "id": "E121",
+  "lang": "en",
+  "kind": "none",
+  "text": "Tried to fix the wobbly leg of the kitchen table with a folded beer mat and some optimism. It lasted an hour. Now I have a table that wobbles slightly in the other direction, which I suppose counts as progress.",
+  "intended": null
+ },
+ {
+  "id": "E122",
+  "lang": "en",
+  "kind": "near",
+  "text": "Read a picture book aloud to my friend's three-year-old this afternoon, doing all the voices, and he made me start again twice. I had forgotten how much rhythm matters when the audience is that small. Adult novels never ask you to perform like that.",
+  "intended": null
+ },
+ {
+  "id": "E123",
+  "lang": "en",
+  "kind": "home",
+  "text": "Mum posted a bag of the Sichuan spring green from Ya'an, tight dark-jade needles with a natural sweetness. Eighty degrees in a glass so I can watch the buds unfold; any hotter and the freshness is scalded. It tastes exactly like what Grandad kept in his cup in that old Chengdu teahouse, between mahjong turns.",
+  "intended": "Tea/蒙顶甘露.md"
+ },
+ {
+  "id": "E124",
+  "lang": "zh",
+  "kind": "near",
+  "text": "实验室的茶水间只有廉价的袋泡茶，水一冲就是一股涩味。我偷偷带了个小滤杯，中午泡一点自己的，同事们闻到香气都凑过来。茶好像天生就是用来让人坐下来说话的。",
+  "intended": null
+ },
+ {
+  "id": "E125",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "He called me 小同学 at the departmental coffee morning, 我愣了一下才反应过来是在叫我. Still the youngest in the room, 虽然头发已经开始有一两根白了. Everyone laughed kindly and the biscuits were good.",
+  "intended": null
+ },
+ {
+  "id": "E126",
+  "lang": "en",
+  "kind": "near",
+  "text": "A colleague pressed an old mountaineering memoir into my hands and said it was about patience more than climbing. I am only fifty pages in and already it is making me think about how slowly good work gets done at altitude, so to speak.",
+  "intended": null
+ },
+ {
+  "id": "E127",
+  "lang": "en",
+  "kind": "near",
+  "text": "Installed a Go app on my phone and played a few nine-by-nine games with a bot on the bus. It beats me politely every time. I wonder whether short, constant defeats are better teachers than the long evenings of agonising over one big loss.",
+  "intended": null
+ },
+ {
+  "id": "E128",
+  "lang": "zh",
+  "kind": "none",
+  "text": "周三下午的会议开得特别长，到后来每个人都在盯着窗外的塔吊发呆。最后散会的时候天已经黑了，大家迫不及待地各自散去。我走在回家的路上，才发现自己一整天都没有喝水。",
+  "intended": null
+ },
+ {
+  "id": "E129",
+  "lang": "en",
+  "kind": "home",
+  "text": "Finished the Qian Zhongshu novel and kept stopping to copy lines: the one about being too busy to grieve or celebrate wholeheartedly, and the barbed jokes about jealousy. The hapless protagonist returns from Europe with a fake diploma, and I couldn't help wondering how much of my own doctorate has been process rather than learning. Might copy them out with a brush.",
+  "intended": "Books/围城 摘抄.md"
+ },
+ {
+  "id": "E130",
+  "lang": "en",
+  "kind": "none",
+  "text": "Lunch was a sandwich eaten on a bench in the drizzle, and I felt oddly content. Nothing happened. A dog stole a crust from a child. A man in a suit read a paperback in the wet without noticing.",
+  "intended": null
+ },
+ {
+  "id": "E131",
+  "lang": "en",
+  "kind": "home",
+  "text": "Rewatching the Hou Hsiao-hsien martial-arts picture without subtitles this weekend. There is hardly any dialogue and what there is sounds like classical verse, half of it lost on me. Every frame looks like an ink painting, and the slowness made me sleepy the first time but oddly calm afterwards, as if I had finished a long run.",
+  "intended": "Films/刺客聂隐娘.md"
+ },
+ {
+  "id": "E132",
+  "lang": "en",
+  "kind": "none",
+  "text": "A long evening of nothing. Washed up, wiped the counters, watered the plant, answered two messages that could have waited. Sat in the dark with the window cracked open and listened to the neighbours' radio drift down the street.",
+  "intended": null
+ },
+ {
+  "id": "E133",
+  "lang": "en",
+  "kind": "near",
+  "text": "Put the first gripper results aside to try milk in my tea at a colleague's insistence. It tasted fine, sweet and round, like a hug from someone else's grandmother. I will not be switching, but I understand a little better why half the country does.",
+  "intended": null
+ },
+ {
+  "id": "E134",
+  "lang": "zh",
+  "kind": "home",
+  "text": "两个晚上就读完了那本小说，真正的主角是那座无穷无尽的大宅子：满是雕像的长厅，涨落的潮水，主人公一遍遍计数来理解这个封闭的世界。读起来像在冥想。书里有句话说世界的美有两部分，世界本身，和认识它的美。像一个思想实验，很想再回去那些大厅里坐坐。",
+  "intended": "Books/Piranesi.md"
+ },
+ {
+  "id": "E135",
+  "lang": "en",
+  "kind": "home",
+  "text": "I keep trying to recreate the courtyard of my grandmother's house in Chengdu, where the afternoon sun comes in at a steep slant and makes the blue-grey flagstones glow. London's skies are too soft and the buildings are all wrong. Maybe next trip I should go and shoot a proper series there for comparison.",
+  "intended": "Photography/外婆家的光.md"
+ },
+ {
+  "id": "E136",
+  "lang": "en",
+  "kind": "home",
+  "text": "Foolish again: a colleague brought a heavily roasted Wuyi oolong at four, we sat drinking until eight, and I lay staring at the ceiling until two, thinking about pacing for the half marathon. New deadline is six in the evening, after that only ripe puer, barley or plain water. Sleep matters more than any leaf.",
+  "intended": "Tea/晚上喝茶睡不着.md"
+ },
+ {
+  "id": "E137",
+  "lang": "en",
+  "kind": "near",
+  "text": "I keep humming the score from last week's film long after I forgot the plot. Half a dozen notes on a cello, repeated and slowly bent. A good composer is a person who gets inside your commute without asking.",
+  "intended": null
+ },
+ {
+  "id": "E138",
+  "lang": "en",
+  "kind": "home",
+  "text": "Weird overlap I noticed while practising brush characters: the right half of one stroke-heavy word keeps coming out wider than the left, the same hurried feeling I get when I drop a stone too quickly and regret it. Both want patience. Slowing down is the whole lesson, not speed.",
+  "intended": "Go/围棋与书法.md"
+ },
+ {
+  "id": "E139",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Single-session event in a cold church hall, four rounds starting at ten. 前两盘赢了，感觉读得很清楚；third round I dropped a slack move at forty-seven and spiralled; 第四盘对一个十一级的新手，被自己的慌张拖垮，输了六目。Next time: a proper lunch, more water, and check every threat before playing.",
+  "intended": "Go/Tournament day notes.md"
+ },
+ {
+  "id": "E140",
+  "lang": "zh",
+  "kind": "none",
+  "text": "晚上停电了半小时，整栋楼一下子安静下来。我点了一根蜡烛，坐在窗边听楼下有人弹吉他，断断续续的，也不知道是谁。电来的时候，我竟有一点点失落。",
+  "intended": null
+ },
+ {
+  "id": "E141",
+  "lang": "en",
+  "kind": "near",
+  "text": "Downloaded an ear-training app and discovered I can't reliably tell a fourth from a fifth. Humbling. Ten minutes a day for a fortnight, and then we will see whether my ears have anything to say.",
+  "intended": null
+ },
+ {
+  "id": "E142",
+  "lang": "zh",
+  "kind": "home",
+  "text": "上周二在 Hackney 输给了老对手，本来第九十手时我多出十五目左右。第九十四手下了一步松懈的推，让他重新有了机会，后来又贪心去抢右下角，不去补左边那块弱棋，最后差三目。他下得很扎实，下次再碰到，领先的时候也要冷静读棋，别松手。",
+  "intended": "Go/Game review vs Daniel.md"
+ },
+ {
+  "id": "E143",
+  "lang": "zh",
+  "kind": "none",
+  "text": "今天下班路上看到一棵银杏树，叶子全黄了，风一吹哗啦啦落满一地。我站在树下拍了几张照片，又觉得拍不出那种金色的重量，只好把手机放回口袋，慢慢走回家。",
+  "intended": null
+ },
+ {
+  "id": "E144",
+  "lang": "en",
+  "kind": "home",
+  "text": "Got to the end of the samurai-era series over two weeks. The sets and the way daylight falls through paper screens are gorgeous, and I liked that long stretches of Japanese are left without subtitles. The English sailor's chapters drag a bit for me; Lady Mariko is the one who pulls the story along.",
+  "intended": "Films/Shogun.md"
+ },
+ {
+  "id": "E145",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Started Fei Xiaotong's sociology of rural society, 前三章里那个像水波一样一圈圈向外推的人际结构，终于把老家那些复杂的人情说清楚了。Told Mum about it on the phone and she agreed. 等读完再和爸妈好好聊聊，想理解他们那一代人的逻辑。",
+  "intended": "Books/乡土中国.md"
+ },
+ {
+  "id": "E146",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "周日一个人去超市，bought far too many tangerines 因为打折, and now the whole kitchen smells like childhood winter. 剥了一个，酸得眯起眼睛，still ate three more. 大概这就是冬天开始的感觉。",
+  "intended": null
+ },
+ {
+  "id": "E147",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Bus 55 今天特别挤, I stood the whole way with my bag between my feet and someone's elbow in my ribs. 下车才发现鞋带散了, tied it on a wall outside the chemist, and a woman smiled at me like she knew exactly how my morning had gone.",
+  "intended": null
+ },
+ {
+  "id": "E148",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Got an email 说我的门禁卡要到期了, which I have apparently been ignoring for a month. 去前台办理的时候，the receptionist laughed and said everyone does this. 新卡的照片比旧的还难看，哈哈。",
+  "intended": null
+ },
+ {
+  "id": "E149",
+  "lang": "zh",
+  "kind": "none",
+  "text": "妈妈发来一条语音，说今天在菜市场买到了特别好的豆角，要给我寄一点干的。我回她说邮费比豆角贵，她说那也要寄。我笑着把语音听了三遍。被唠叨的感觉，其实一点也不坏。",
+  "intended": null
+ },
+ {
+  "id": "E150",
+  "lang": "en",
+  "kind": "home",
+  "text": "Picked up the long novel Mum has been mentioning for years, the one she loved as a girl. Got to the part where the poor young man reads by candle in a cave dwelling, and it took me straight back to reading English sci-fi in my school dorm: the world inside the book more real than the room. We are reading the same pages, years apart.",
+  "intended": "Books/平凡的世界.md"
+ },
+ {
+  "id": "E151",
+  "lang": "zh",
+  "kind": "home",
+  "text": "上个礼拜拿出九路小棋盘，给我家那位讲了一遍吃子和围地，二十分钟他就上手了。结果下到后面，我一松懈留了一块棋没管，被他吃掉了。他笑得特别开心，我有点丢脸，也许是我亲手养出了一个对手。大概他在这上面会比弹琴更有天赋。",
+  "intended": "Go/Sam learning the rules.md"
+ },
+ {
+  "id": "E152",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "周六早上在 Broadway Market 买了一袋苹果和一块面包，the stallholder insisted I try a slice of cheese, 结果我又带了半块回家. Spent the afternoon on the sofa with nothing planned, which was the plan.",
+  "intended": null
+ },
+ {
+  "id": "E153",
+  "lang": "en",
+  "kind": "home",
+  "text": "Saw the Tokyo film on a Sunday evening straight after phoning Mum. A man who cleans public toilets chooses the same small rituals every morning, the cassettes, the tree-shadow snapshots, and none of it is sad. It made me wonder whether my own habits are a rut or a chosen shape, and I think the difference is whether you picked them.",
+  "intended": "Films/Perfect Days.md"
+ },
+ {
+  "id": "E154",
+  "lang": "en",
+  "kind": "near",
+  "text": "Watched a short film about an old projectionist closing his cinema. Not a single line of dialogue, only dust in the beam and a reel being threaded one last time. I stayed in my seat until the credits finished, the only one.",
+  "intended": null
+ },
+ {
+  "id": "E155",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "At the bank to sort out a standing order, 柜员问我有没有身份证明, I handed over everything except the one letter she needed. 回家取了一趟，两小时后再回去. Adulthood in this country runs on envelopes.",
+  "intended": null
+ },
+ {
+  "id": "E156",
+  "lang": "en",
+  "kind": "home",
+  "text": "My unwritten rules for shooting strangers: never rough sleepers, never a child's face that a parent hasn't okayed, smile if someone catches my eye, and erase the frame on request, no arguments. The grey zone is people in tears on the train. If it would humiliate them to know, I leave the camera down, though I'm not always honest with myself.",
+  "intended": "Photography/Street photography ethics.md"
+ },
+ {
+  "id": "E157",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "I borrowed Priya's e-ink reader for a week and it's lighter than I expected, 躺着看也不会手酸。Still, 纸张的味道和翻页的手感是屏幕替代不了的，so I keep going back to the paperbacks on the shelf. Maybe the answer is one of each for different moods.",
+  "intended": null
+ },
+ {
+  "id": "E158",
+  "lang": "zh",
+  "kind": "home",
+  "text": "天快黑了，口袋里只有一卷黑白胶卷，三脚架又落在家里，于是干脆把感光度硬拉高两档，光圈开到最大、快门六十分之一。回家用显影液试了九分钟，反差凶但还能放大，暗部有层次没有死黑。结论是八百度才是它的舒服区间。",
+  "intended": "Photography/HP5 pushed to 1600.md"
+ },
+ {
+  "id": "E159",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "想学着把一首老歌的和声自己编出来，tried humming the second line over a simple bass note, 听起来既陌生又顺耳. Ruth would probably say the intervals are off, but it felt like discovering a tiny new room in a familiar house.",
+  "intended": null
+ },
+ {
+  "id": "E160",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Reading the same Chinese poem in two translations tonight, 一个很押韵、一个很直白. I honestly prefer the plain one, 虽然少了音乐感，却更像原作者会说的话. Sam read both aloud and picked the rhyming one, so we are tied.",
+  "intended": null
+ },
+ {
+  "id": "E161",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Found a 2014 roll in the drawer and shot it at half its rating, 以为这样能补偿老化。结果底片自己就带绿黄色的偏色，冲出来颗粒糙、肤色发蜡，几张窗边的勉强救得回来。Never again with old colour stock: 扫描和冲洗的钱不值得赌。",
+  "intended": "Photography/Kodak Gold 200 expired.md"
+ },
+ {
+  "id": "E162",
+  "lang": "zh",
+  "kind": "home",
+  "text": "在 BFI 看了五十年代那部日本家庭片，镜头压得很低，像是人坐在榻榻米上看出去的高度。老两口从乡下来到东京，儿女都忙，谁也不把真话说出口。散场的时候我一直在想爸妈，那些电话里没说完的话，也许沉默本身就是话。",
+  "intended": "Films/Ozu notes.md"
+ },
+ {
+  "id": "E163",
+  "lang": "en",
+  "kind": "home",
+  "text": "Huang Ren-yu stops on a single year in the Ming and asks why. Nothing dramatic happens in 1587, yet the empire's stiffness is visible in every official and in the emperor who is more captive than tyrant. The lesson I took is that capable individuals can't rescue a system that can't absorb change. More restrained than the sweeping history I abandoned recently.",
+  "intended": "Books/万历十五年.md"
+ },
+ {
+  "id": "E164",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "今天是 Priya 的生日, so a few of us chipped in for a cake and sang in the corridor, 声音很小，怕吵到隔壁的组. She blushed and cut the first slice for the cleaner. 这种小事让整栋楼暖和了一点。",
+  "intended": null
+ },
+ {
+  "id": "E165",
+  "lang": "zh",
+  "kind": "home",
+  "text": "终于补看了那部法庭片。最喜欢庭审那几场，法语和英语来回切换，连语言本身都成了紧张感的一部分，女主角从克制到突然崩裂，演得太好了。那条狗抢了半部电影的戏，同时也承担了很重的叙事。名不虚传。",
+  "intended": "Films/Anatomy of a Fall.md"
+ },
+ {
+  "id": "E166",
+  "lang": "zh",
+  "kind": "none",
+  "text": "今天终于把攒了两个月的报销单提交了，会计回复说表格格式不对，要重新填。我盯着屏幕看了足足一分钟，最后还是认命地重新做。这类琐事总是比真正的工作更消耗人。",
+  "intended": null
+ },
+ {
+  "id": "E167",
+  "lang": "zh",
+  "kind": "near",
+  "text": "有人问我围棋和国际象棋哪个更难，我想了半天，只说围棋更像是一场漫长的谈判，而象棋更像一场短促的辩论。回家的路上又觉得这个比喻不太准，下次想到更好的再说。",
+  "intended": null
+ },
+ {
+  "id": "E168",
+  "lang": "zh",
+  "kind": "home",
+  "text": "上周二把镜头前面那个小盖子落在了 55 路公交上，真是粗心。网上订了一个金属夹式的替代品，十二镑不到，昨天到了。这几天先拿保护滤镜顶着，不太理想但够用。以后这类小零件要多留意，别再丢了。",
+  "intended": "Photography/Lost the X100V lens cap.md"
+ },
+ {
+  "id": "E169",
+  "lang": "en",
+  "kind": "none",
+  "text": "Missed my stop reading something on the bus and ended up two miles away in a part of town I have never visited. Walked back through a quiet estate with a very loud fox. Not unpleasant, just a different route home.",
+  "intended": null
+ },
+ {
+  "id": "E170",
+  "lang": "en",
+  "kind": "home",
+  "text": "This slide-like Kodak negative stock makes everything look hyper-real: red buses, burning autumn leaves, painted narrowboats on the canal. Faces turn orange and waxy though, so I keep it for objects and bright direct sun. On a flat grey afternoon it just looks muddy and sad. Meter for the shadows and be bold.",
+  "intended": "Photography/Ektar 100 notes.md"
+ },
+ {
+  "id": "E171",
+  "lang": "en",
+  "kind": "home",
+  "text": "Dad's favourite comedy again. The version dubbed in the Chengdu dialect is the funniest, because the slang and rhythm just don't survive in standard Mandarin. Plan for next visit: put it on for him and jot down the lines that make us both laugh, so I can quote them back on Sundays.",
+  "intended": "Films/让子弹飞.md"
+ },
+ {
+  "id": "E172",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Called the council about the broken streetlamp outside, 对方让我提供编号, which of course I did not have. 站在雨里数了数，lamp number 4471, and now I feel strangely official. Maybe it gets fixed by Christmas.",
+  "intended": null
+ },
+ {
+  "id": "E173",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Left a jar of loose tea steeping in the fridge overnight, 冷泡的绿茶特别清甜，几乎没有涩味. Honestly, this is the first time I have drunk something cold in November and enjoyed it. 也许冬天也可以试试。",
+  "intended": null
+ },
+ {
+  "id": "E174",
+  "lang": "en",
+  "kind": "home",
+  "text": "Dropped and cracked the little bamboo scoop I use for putting dry leaves into the vessel, which is a shame. Next time I'll find a lighter replacement, since the metal one I looked at is far too heavy. I should also stop putting things down so close to the table edge.",
+  "intended": "Tea/茶荷坏了.md"
+ },
+ {
+  "id": "E175",
+  "lang": "zh",
+  "kind": "near",
+  "text": "想把过去一年里最满意的十二张照片冲洗出来，装进同样大小的白色相框，挂在客厅那面空墙上。选片比拍摄难多了，每删一张都像在和一段日子说再见。周末再试着把它们摊在地板上看看。",
+  "intended": null
+ }
+]

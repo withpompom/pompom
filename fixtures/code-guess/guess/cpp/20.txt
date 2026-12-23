@@ -1,0 +1,8 @@
+class CalibrationError : public std::runtime_error {
+public:
+    explicit CalibrationError(double offset)
+      : std::runtime_error("校准偏移超出范围"), offset_(offset) {}
+    double offset() const noexcept { return offset_; }
+private:
+    double offset_;
+};

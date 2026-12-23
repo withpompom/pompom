@@ -1,0 +1,13 @@
+section .text
+global sum_voltages
+sum_voltages:
+    xor rax, rax
+    test rsi, rsi
+    jz .done
+.loop:
+    add eax, dword [rdi]
+    add rdi, 4
+    dec rsi
+    jnz .loop
+.done:
+    ret

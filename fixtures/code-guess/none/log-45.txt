@@ -1,0 +1,4 @@
+2026-04-18 13:42:04 NOTICE audit rotation started segment=00018
+2026-04-18 13:42:04 NOTICE audit sealed segment=00018 records=8401
+2026-04-18 13:42:04 NOTICE audit opened segment=00019
+2026-04-18 13:42:05 NOTICE audit retention check removed_segments=0

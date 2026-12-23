@@ -1,0 +1,4 @@
+public Optional<Station> nearest(double latitude, double longitude) {
+    return stations.stream().min(Comparator.comparingDouble(station ->
+        station.distanceTo(latitude, longitude)));
+}

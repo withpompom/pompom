@@ -1,0 +1,5 @@
+-- 仅保留已经确认的观测
+confirmedValues :: [Observation] -> [Double]
+confirmedValues = map observedValue . filter confirmed
+
+reportCount values = putStrLn ("样本数量：" ++ show (length values))

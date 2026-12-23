@@ -1,0 +1,5 @@
+// 将所有金额累加为整数分
+let total: i64 = payments.iter().map(|payment| payment.cents).sum();
+if total < 0 {
+    eprintln!("余额不足：{} 分", total);
+}

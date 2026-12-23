@@ -1,0 +1,3 @@
+data Vector = Vector { vx :: Double, vy :: Double } deriving Show
+scaled :: Double -> Vector -> Vector
+scaled factor (Vector x y) = Vector (factor * x) (factor * y)

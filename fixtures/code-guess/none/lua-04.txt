@@ -1,0 +1,5 @@
+local function split_pair(line)
+  local name, value = line:match("^([^=]+)=(.*)$")
+  if not name then return nil, "missing separator" end
+  return name, tonumber(value) or value
+end

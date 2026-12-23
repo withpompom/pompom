@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Pompom · 3D print preview</title>
+<style>
+:root{--ink:#302a28;--secondary:#756a62;--paper:#f6f1eb;--gutter:clamp(20px,4vw,60px);font:15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}
+body{margin:0;overscroll-behavior:none;overflow:hidden}
+main{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;background:radial-gradient(ellipse at 42% 28%,#fbf7f1 0%,#f3ede7 54%,#e8e0d9 100%);isolation:isolate}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline:none}
+canvas:active{cursor:grabbing}
+header,footer{position:absolute;left:var(--gutter);right:var(--gutter);display:flex;align-items:center;justify-content:space-between;pointer-events:none;user-select:none;-webkit-user-select:none}
+header{top:max(env(safe-area-inset-top),clamp(22px,4.8vh,52px));align-items:flex-start}
+h1{font:500 clamp(38px,4.2vw,64px)/1 Georgia,"Times New Roman",serif;margin:0 0 9px;letter-spacing:-.047em}
+p{margin:0;color:var(--secondary);font-size:13px;font-variant-numeric:tabular-nums;letter-spacing:.015em}
+footer{bottom:max(env(safe-area-inset-bottom),clamp(20px,4.2vh,50px));flex-direction:column;gap:14px}
+nav,.group{display:flex;align-items:center}
+nav{gap:10px;justify-content:center}
+.group{gap:1px;padding:4px;background:rgba(255,255,255,.82);border-radius:999px;box-shadow:0 1px 3px #4e32270b,0 5px 16px #6748320b,inset 0 0 0 1px #5a392010;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);pointer-events:auto}
+button{color:inherit;border:0;background:transparent;font-family:inherit;font-size:14px;font-weight:500;line-height:1;letter-spacing:-.01em;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;border-radius:999px;padding:0 17px;min-height:40px;touch-action:manipulation;transition:background .15s,color .15s;-webkit-tap-highlight-color:transparent}
+button:hover{background:#f4efe9}
+button[aria-pressed=true]{color:white;background:var(--ink)}
+button:focus-visible,canvas:focus-visible{outline:2px solid #ba6248;outline-offset:3px}
+canvas:focus-visible{outline-offset:-3px}
+button:active{transform:scale(.97)}
+button.icon{width:40px;padding:0}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.dots{display:flex;margin-right:1px}
+.dots i{flex:none;width:14px;height:14px;border:1px solid #87797355;background:#fff9f2;border-radius:50%}
+.dots i+i{margin-left:-5px;background:#f5acbb}
+.dots i:nth-child(3){background:#b59a89}
+.dots i:nth-child(4){background:#262734;border-color:#fff9f275}
+#hint{font-size:12px}
+#touch{display:none}
+#message{position:absolute;inset:50% 20px auto;transform:translateY(-50%);text-align:center;pointer-events:none}
+@media (pointer:coarse){#touch{display:inline}#mouse{display:none}}
+@media (max-width:570px){
+ :root{--gutter:18px}
+ h1{font-size:37px;margin-bottom:8px}
+ header p{font-size:12px}
+ button{padding:0 13px;font-size:13px;gap:6px;min-height:38px}
+ .dots i{width:12px;height:12px}
+ .dots i+i{margin-left:-5px}
+ button.icon{width:36px}
+ nav{gap:6px}
+ .group{padding:3px}
+}
+@media(max-width:425px){header button{padding:0 11px}.dots i:nth-child(3){display:none}}
+@media(max-width:376px){:root{--gutter:12px}.dots{display:none}button{padding:0 10px}button.icon{width:32px}h1{font-size:33px}}
+@media(max-height:550px){
+ :root{--gutter:16px}
+ header{top:max(env(safe-area-inset-top),15px)}
+ h1{font-size:35px;margin-bottom:5px}
+ header p{font-size:12px}
+ footer{bottom:max(env(safe-area-inset-bottom),12px)}
+ #hint{display:none}
+ button{min-height:34px;padding:0 12px;font-size:13px}
+ button.icon{width:34px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+header a{display:inline-block;padding:8px 0;color:inherit;pointer-events:auto;font-weight:500;text-underline-offset:3px}
+@media(max-height:550px){h1,header p{display:none}}
+@media(prefers-color-scheme:dark){
+ :root{color-scheme:dark;--ink:#e8e6e1;--secondary:#b6bac4;--paper:#101216}
+ main{background:radial-gradient(ellipse at 42% 28%,#373338,#16181d 80%)}
+ .group{background:#242730}button:hover{background:#343742}button[aria-pressed=true]{color:#16181d}
+}
+</style>
+</head>
+<body>
+<main>
+<canvas tabindex="0" role="img" aria-label="Pompom holding a sunflower seed. Use arrow keys to rotate, plus and minus to zoom, or Home to reset."></canvas>
+<header>
+<div><a href="/mascot/#print">← Mascot</a><h1>Pompom</h1><p title="Width × depth × height">73.8 × 69.8 × 80 mm</p></div>
+<div class="group" role="group" aria-label="Finish">
+<button id="colour" aria-pressed="true" title="Four colours"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Colour</button>
+<button id="single" aria-pressed="false" title="One ivory filament"><span class="dots" aria-hidden="true"><i></i></span>Single</button>
+</div>
+</header>
+<footer>
+<nav aria-label="View controls">
+<div class="group" role="group" aria-label="Viewpoint">
+<button data-view="front" aria-pressed="false">Front</button>
+<button data-view="angle" aria-pressed="true">¾ view</button>
+<button data-view="back" aria-pressed="false">Back</button>
+</div>
+<div class="group" role="group" aria-label="Camera">
+<button class="icon" id="minus" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<button class="icon" id="plus" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+<button class="icon" id="reset" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24"><path d="M4.5 9.5A8 8 0 1 1 5 16M4 4v6h6"/></svg></button>
+</div>
+</nav>
+<p id="hint">Drag to rotate &nbsp;·&nbsp; <span id="mouse">Scroll to zoom</span><span id="touch">Pinch to zoom</span></p>
+</footer>
+<p id="message" role="status">Preparing the model…</p>
+<noscript><p>Open this page in a browser with JavaScript enabled.</p></noscript>
+</main>
+<script src="/mascot/model/geometry.js?v=1" defer></script>
+<script src="/mascot/model/viewer.js?v=1" defer></script>
+</body>
+</html>

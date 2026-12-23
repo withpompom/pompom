@@ -1,0 +1,5 @@
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddSingleton<StockRoom>();
+var app = builder.Build();
+app.MapGet("/stock/{sku}", (string sku, StockRoom room) => room.Find(sku));
+app.Run();

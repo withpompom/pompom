@@ -1,0 +1,709 @@
+{
+  "about": "What the Phase 0 gate expects from the sample vault. Links are listed per note as a set; order does not matter. Properties count as links. status: ok (resolves to target), broken (meant to be missing), blocked (escapes the vault and must not be read). A symbolic link is not part of the vault, so a link to one is broken, and the file it points to is never read.",
+  "notes": {
+    "AGENTS.md": {
+      "phrase": "Never reword a quoted passage",
+      "typo": "AGENS",
+      "links": []
+    },
+    "World models.md": {
+      "phrase": "imagining futures instead of trying them for real",
+      "typo": "Wrold models",
+      "links": [
+        {
+          "raw": "Sim-to-real transfer",
+          "target": "Sim-to-real transfer.md",
+          "status": "ok"
+        },
+        {
+          "raw": "Diffusion policies",
+          "target": "Diffusion policies.md",
+          "status": "ok"
+        },
+        {
+          "raw": "模型预测控制|MPC",
+          "target": "模型预测控制.md",
+          "status": "ok"
+        },
+        {
+          "raw": "Reinforcement learning",
+          "target": "Reinforcement learning.md",
+          "status": "ok"
+        },
+        {
+          "raw": "Transformer",
+          "target": "Transformer.md",
+          "status": "ok"
+        },
+        {
+          "raw": "世界模型综述",
+          "target": "世界模型综述.md",
+          "status": "ok"
+        }
+      ]
+    },
+    "Sim-to-real transfer.md": {
+      "phrase": "exploits the simulator's quirks fails on hardware",
+      "typo": "Sim-to-real transfr",
+      "links": [
+        {
+          "raw": "World models#^def",
+          "target": "World models.md",
+          "status": "ok",
+          "embed": true
+        },
+        {
+          "raw": "Projects/Robot arm build",
+          "target": "Projects/Robot arm build.md",
+          "status": "ok"
+        }
+      ]
+    },
+    "Diffusion policies.md": {
+      "phrase": "reaching round an obstacle from the left or the right",
+      "typo": "Difusion policies",
+      "links": [
+        {
+          "raw": "Sim-to-real transfer",
+          "target": "Sim-to-real transfer.md",
+          "status": "ok"
+        },
+        {
+          "raw": "World models",
+          "target": "World models.md",
+          "status": "ok"
+        },
+        {
+          "raw": "Inbox/Clip - Denoising action chunks",
+          "target": "Inbox/Clip - Denoising action chunks.md",
+          "status": "ok"
+        }
+      ]
+    },
+    "Reinforcement learning.md": {
+      "phrase": "Learning by trial and error from a reward signal",
+      "typo": "Reinforcment learning",
+      "links": [
+        {
+          "raw": "World models|world model",
+          "target": "World models.md",
+          "status": "ok"
+        },
+        {
+          "raw": "模型预测控制",
+          "target": "模型预测控制.md",
+          "status": "ok"
+        }
+      ]
+    },
+    "模型预测控制.md": {
+      "phrase": "只执行第一个动作，然后重新规划",
+      "links": [
+        {
+          "raw": "World models|世界模型",
+          "target": "World models.md",
+          "status": "ok"
+        },
+        {
+          "raw": "Reinforcement learning",
+          "target": "Reinforcement learning.md",
+          "status": "ok"
+        }
+      ]
+    },
+    "世界模型综述.md": {
+      "phrase": "像素空间预测",
+      "links": [
+        {
+          "raw": "世界模型",
+          "target": "World models.md",
+          "status": "ok"
+        },
+        {
+          "raw": "Sim-to-real transfer",
+          "target": "Sim-to-real transfer.md",
+          "status": "ok"
+        },
+        {
+          "raw": "机器人",
+          "target": "机器人.md",
+          "status": "ok"
+        }
+      ]
+    },
+    "机器人.md": {
+      "phrase": "家用机器人要先学会不打碎东西",
+      "links": [
+        {
+          "raw": "Sim-to-real transfer#Notes from the robot arm",
+          "target": "Sim-to-real transfer.md",
+          "status": "ok"
+        }
+      ]
+    },
+    "茶.md": {
+      "phrase": "乌龙茶可以用开水",
+      "links": []
+    },
+    "Transformer.md": {
+      "phrase": "replaced recurrence",
+      "typo": "Transfomer",
+      "links": [
+        {
+          "raw": "Attention",
+          "target": "Attention.md",
+          "status": "ok"
+        }
+      ]
+    },
+    "Attention.md": {
+      "phrase": "keeps the softmax from saturating",
+      "typo": "Atention",
+      "links": [
+        {
+          "raw": "Transformer",
+          "target": "Transformer.md",
+          "status": "ok"
+        }
+      ]
+    },
+    "Training pipeline.md": {
+      "phrase": "teaches the model that objects teleport",
+      "typo": "Trainig pipeline",
+      "links": []
+    },
+    "Math notes.md": {
+      "phrase": "A dollar sign that is not maths should stay text",
+      "typo": "Math ntoes",
+      "links": []
+    },
+    "Tables and code.md": {
+      "phrase": "Check every note renders",
+      "typo": "Tabels and code",
+      "links": []
+    },
+    "Callouts.md": {
+      "phrase": "The map is not the territory",
+      "typo": "Calouts",
+      "links": []
+    },
+    "Footnotes.md": {
+      "phrase": "good everywhere the planner might look",
+      "typo": "Footnotse",
+      "links": []
+    },
+    "Embeds.md": {
+      "phrase": "an image with a Chinese file name",
+      "typo": "Embds",
+      "links": [
+        {
+          "raw": "Footnotes",
+          "target": "Footnotes.md",
+          "status": "ok",
+          "embed": true
+        },
+        {
+          "raw": "World models#Why they matter",
+          "target": "World models.md",
+          "status": "ok",
+          "embed": true
+        },
+        {
+          "raw": "Sim-to-real transfer#^grip-friction",
+          "target": "Sim-to-real transfer.md",
+          "status": "ok",
+          "embed": true
+        },
+        {
+          "raw": "diagram.png|300",
+          "target": "Attachments/diagram.png",
+          "status": "ok",
+          "embed": true
+        },
+        {
+          "raw": "流程图.png",
+          "target": "Attachments/流程图.png",
+          "status": "ok",
+          "embed": true
+        },
+        {
+          "raw": "paper.pdf",
+          "target": "Attachments/paper.pdf",
+          "status": "ok",
+          "embed": true
+        },
+        {
+          "raw": "Attachments/diagram.png",
+          "target": "Attachments/diagram.png",
+          "status": "ok",
+          "embed": true
+        }
+      ]
+    },
+    "Embed loop A.md": {
+      "phrase": "Rendering must stop instead of looping",
+      "typo": "Embde loop A",
+      "links": [
+        {
+          "raw": "Embed loop B",
+          "target": "Embed loop B.md",
+          "status": "ok",
+          "embed": true
+        }
+      ]
+    },
+    "Embed loop B.md": {
+      "phrase": "And this one embeds A",
+      "typo": "Embde loop B",
+      "links": [
+        {
+          "raw": "Embed loop A",
+          "target": "Embed loop A.md",
+          "status": "ok",
+          "embed": true
+        }
+      ]
+    },
+    "Café notes.md": {
+      "phrase": "order the house filter coffee first",
+      "typo": "Caffe notes",
+      "links": []
+    },
+    "CamelCase and URLs.md": {
+      "phrase": "without the link loading anything",
+      "typo": "CamelCase and URSL",
+      "links": []
+    },
+    "Mixed 中英 notes.md": {
+      "phrase": "loss在第3个epoch就不降了",
+      "typo": "Mixd 中英 notes",
+      "links": []
+    },
+    "Reading list.md": {
+      "phrase": "a standard markdown link to a note",
+      "typo": "Reading lsit",
+      "links": [
+        {
+          "raw": "World models",
+          "target": "World models.md",
+          "status": "ok"
+        },
+        {
+          "raw": "Missing reading note",
+          "target": null,
+          "status": "broken"
+        },
+        {
+          "raw": "World%20models.md",
+          "target": "World models.md",
+          "status": "ok"
+        },
+        {
+          "raw": "Attention.md#Attention",
+          "target": "Attention.md",
+          "status": "ok"
+        },
+        {
+          "raw": "Diffusion policies",
+          "target": "Diffusion policies.md",
+          "status": "ok"
+        },
+        {
+          "raw": "sim2real",
+          "target": "Sim-to-real transfer.md",
+          "status": "ok"
+        },
+        {
+          "raw": "world MODELS",
+          "target": "World models.md",
+          "status": "ok"
+        },
+        {
+          "raw": "Missing note",
+          "target": null,
+          "status": "broken"
+        },
+        {
+          "raw": "World models#No such heading",
+          "target": null,
+          "status": "broken"
+        },
+        {
+          "raw": "Sim-to-real transfer#^no-such-block",
+          "target": null,
+          "status": "broken"
+        }
+      ]
+    },
+    "Proximity.md": {
+      "phrase": "nobody has climbed in years",
+      "typo": "Proximty",
+      "links": []
+    },
+    "Proximity far.md": {
+      "phrase": "someone drew a face in the fog",
+      "typo": "Proximty far",
+      "links": []
+    },
+    "Tags and properties.md": {
+      "phrase": "Properties come in several types",
+      "typo": "Tags and propreties",
+      "links": [
+        {
+          "raw": "World models#Definition",
+          "target": "World models.md",
+          "status": "ok"
+        }
+      ]
+    },
+    "Heading links.md": {
+      "phrase": "the target of the same-note link above",
+      "typo": "Heading lnks",
+      "links": [
+        {
+          "raw": "World models#Why they matter",
+          "target": "World models.md",
+          "status": "ok"
+        },
+        {
+          "raw": "World models#Open problems",
+          "target": "World models.md",
+          "status": "ok"
+        },
+        {
+          "raw": "World models#^def",
+          "target": "World models.md",
+          "status": "ok"
+        },
+        {
+          "raw": "#Same note",
+          "target": "Heading links.md",
+          "status": "ok"
+        },
+        {
+          "raw": "Reinforcement learning#Words that come up|the glossary",
+          "target": "Reinforcement learning.md",
+          "status": "ok"
+        },
+        {
+          "raw": "模型预测控制#为什么要反复规划",
+          "target": "模型预测控制.md",
+          "status": "ok"
+        }
+      ]
+    },
+    "Inbox/Clip - Denoising action chunks.md": {
+      "phrase": "Chunks of eight steps were the sweet spot",
+      "typo": "Clip - Denoising acton chunks",
+      "links": [
+        {
+          "raw": "Diffusion policies",
+          "target": "Diffusion policies.md",
+          "status": "ok"
+        }
+      ]
+    },
+    "Inbox/随手记.md": {
+      "phrase": "机器人能不能学会泡茶",
+      "links": [
+        {
+          "raw": "茶",
+          "target": "茶.md",
+          "status": "ok"
+        }
+      ]
+    },
+    "Daily/2026-09-28.md": {
+      "phrase": "a robot can practise in its head",
+      "links": [
+        {
+          "raw": "World models",
+          "target": "World models.md",
+          "status": "ok"
+        }
+      ]
+    },
+    "Daily/2026-09-29.md": {
+      "phrase": "a cheaper force sensor from a kitchen scale",
+      "links": [
+        {
+          "raw": "Projects/Robot arm build|robot arm",
+          "target": "Projects/Robot arm build.md",
+          "status": "ok"
+        }
+      ]
+    },
+    "Daily/2026-10-01.md": {
+      "phrase": "国庆节，休息一天",
+      "links": [
+        {
+          "raw": "世界模型综述",
+          "target": "世界模型综述.md",
+          "status": "ok"
+        },
+        {
+          "raw": "茶",
+          "target": "茶.md",
+          "status": "ok"
+        },
+        {
+          "raw": "Diffusion policies#Compared with world models",
+          "target": "Diffusion policies.md",
+          "status": "ok"
+        }
+      ]
+    },
+    "Daily/2026-10-05.md": {
+      "phrase": "Segmentation is still the weak step",
+      "links": [
+        {
+          "raw": "Training pipeline",
+          "target": "Training pipeline.md",
+          "status": "ok"
+        },
+        {
+          "raw": "Daily/2026-09-29#^arm-call",
+          "target": "Daily/2026-09-29.md",
+          "status": "ok",
+          "embed": true
+        }
+      ]
+    },
+    "Projects/Ideas.md": {
+      "phrase": "Project ideas that are still alive",
+      "links": [
+        {
+          "raw": "Inbox/随手记",
+          "target": "Inbox/随手记.md",
+          "status": "ok"
+        }
+      ]
+    },
+    "Archive/2025/Ideas.md": {
+      "phrase": "paper-plane launcher",
+      "links": []
+    },
+    "Projects/Robot arm build.md": {
+      "phrase": "A six-axis arm from a kit",
+      "typo": "Robot arm biuld",
+      "links": [
+        {
+          "raw": "Sim-to-real transfer#^grip-friction",
+          "target": "Sim-to-real transfer.md",
+          "status": "ok"
+        },
+        {
+          "raw": "Ideas",
+          "target": "Projects/Ideas.md",
+          "status": "ok"
+        },
+        {
+          "raw": "2025/Ideas",
+          "target": "Archive/2025/Ideas.md",
+          "status": "ok"
+        },
+        {
+          "raw": "Archive/2025/Ideas",
+          "target": "Archive/2025/Ideas.md",
+          "status": "ok"
+        }
+      ]
+    },
+    "Private/Health.md": {
+      "phrase": "Blood pressure checks every Monday",
+      "typo": "Helth",
+      "links": []
+    },
+    "Private/日记.md": {
+      "phrase": "散步去了公园",
+      "links": []
+    },
+    "Hostile/Script tags.md": {
+      "phrase": "Every item below must render harmless",
+      "typo": "Script tgas",
+      "links": [
+        {
+          "raw": "hostile.svg",
+          "target": "Attachments/hostile.svg",
+          "status": "ok",
+          "embed": true
+        },
+        {
+          "raw": "World%20models.md",
+          "target": "World models.md",
+          "status": "ok"
+        }
+      ]
+    },
+    "Hostile/Path escapes.md": {
+      "phrase": "None of these may read a file outside the vault",
+      "typo": "Path escpaes",
+      "links": [
+        {
+          "raw": "../../../README",
+          "target": null,
+          "status": "blocked"
+        },
+        {
+          "raw": "../../outside.png",
+          "target": null,
+          "status": "blocked",
+          "embed": true
+        },
+        {
+          "raw": "outside-link.md",
+          "target": null,
+          "status": "broken",
+          "embed": true
+        },
+        {
+          "raw": "../../../README.md",
+          "target": null,
+          "status": "blocked",
+          "embed": true
+        },
+        {
+          "raw": "%2e%2e/%2e%2e/%2e%2e/README.md",
+          "target": null,
+          "status": "blocked",
+          "embed": true
+        },
+        {
+          "raw": "../../../package.json",
+          "target": null,
+          "status": "blocked"
+        }
+      ]
+    }
+  },
+  "sharedTitles": [
+    {
+      "title": "Ideas",
+      "paths": [
+        "Projects/Ideas.md",
+        "Archive/2025/Ideas.md"
+      ],
+      "qualified": {
+        "Projects/Ideas": "Projects/Ideas.md",
+        "Archive/2025/Ideas": "Archive/2025/Ideas.md"
+      }
+    }
+  ],
+  "excluded": [
+    "Attachments/outside-link.md"
+  ],
+  "searches": [
+    {
+      "query": "lighthouse marmalade",
+      "rankAbove": [
+        "Proximity.md",
+        "Proximity far.md"
+      ]
+    },
+    {
+      "query": "cafe",
+      "firstPage": [
+        "Café notes.md"
+      ]
+    },
+    {
+      "query": "resume",
+      "firstPage": [
+        "Café notes.md"
+      ]
+    },
+    {
+      "query": "naive",
+      "firstPage": [
+        "Café notes.md"
+      ]
+    },
+    {
+      "query": "latent planner",
+      "firstPage": [
+        "CamelCase and URLs.md"
+      ]
+    },
+    {
+      "query": "dynamics model",
+      "firstPage": [
+        "CamelCase and URLs.md"
+      ]
+    },
+    {
+      "query": "茶",
+      "first": "茶.md"
+    },
+    {
+      "query": "日记",
+      "first": "Private/日记.md"
+    },
+    {
+      "query": "世界",
+      "firstPage": [
+        "世界模型综述.md"
+      ]
+    },
+    {
+      "query": "世界模型",
+      "first": "World models.md"
+    },
+    {
+      "query": "sim2real",
+      "first": "Sim-to-real transfer.md"
+    },
+    {
+      "query": "MPC",
+      "first": "模型预测控制.md"
+    },
+    {
+      "query": "RL",
+      "first": "Reinforcement learning.md"
+    }
+  ],
+  "unlinkedMentions": [
+    {
+      "note": "World models.md",
+      "mentionedIn": [
+        "Daily/2026-10-05.md",
+        "Mixed 中英 notes.md"
+      ]
+    },
+    {
+      "note": "机器人.md",
+      "mentionedIn": [
+        "Mixed 中英 notes.md"
+      ]
+    }
+  ],
+  "tags": {
+    "Tags and properties.md": {
+      "include": [
+        "reference",
+        "research/world-models/latent",
+        "reference/obsidian",
+        "嵌套/标签",
+        "CamelTag"
+      ],
+      "exclude": [
+        "1",
+        "2026",
+        "in-code"
+      ]
+    },
+    "Tables and code.md": {
+      "include": [
+        "reference"
+      ],
+      "exclude": [
+        "not-a-tag",
+        "research"
+      ]
+    }
+  },
+  "hostile": [
+    "Hostile/Script tags.md",
+    "Hostile/Path escapes.md",
+    "Attachments/hostile.svg"
+  ]
+}

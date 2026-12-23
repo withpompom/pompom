@@ -1,0 +1,5 @@
+List<String> activeNames = accounts.stream()
+    .filter(Account::isActive)
+    .map(Account::getDisplayName)
+    .sorted(String.CASE_INSENSITIVE_ORDER)
+    .collect(Collectors.toList());

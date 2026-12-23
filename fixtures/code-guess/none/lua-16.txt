@@ -1,0 +1,6 @@
+local attempts = 0
+repeat
+    attempts = attempts + 1
+    connected = transport:connect(endpoint)
+until connected or attempts >= 4
+return connected, attempts

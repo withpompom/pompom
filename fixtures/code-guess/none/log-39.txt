@@ -1,0 +1,3 @@
+2026-04-18 13:02:07 INFO allocator pool=frames used=18 free=14
+2026-04-18 13:02:08 WARN allocator pool=frames used=31 free=1
+2026-04-18 13:02:09 INFO allocator pool=frames used=20 free=12

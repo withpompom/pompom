@@ -1,0 +1,6 @@
+RSpec.describe Discount do
+  it 'keeps a zero balance at zero' do
+    result = described_class.new(rate: 0.12).apply(0)
+    expect(result).to eq(0)
+  end
+end

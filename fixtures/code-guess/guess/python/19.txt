@@ -1,0 +1,5 @@
+def display_title(metadata):
+    title = metadata.get('title', '').strip()
+    if not title:
+        return '尚未命名的实验记录'
+    return title

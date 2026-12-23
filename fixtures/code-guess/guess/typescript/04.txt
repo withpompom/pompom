@@ -1,0 +1,6 @@
+const routes = {
+  home: '/',
+  archive: '/archive',
+  settings: '/settings',
+} as const satisfies Record<string, `/${string}`>;
+type RouteName = keyof typeof routes;

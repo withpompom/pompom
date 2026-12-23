@@ -1,0 +1,4 @@
+private static final Pattern RUN_ID = Pattern.compile("run-(\\d{4})-(\\w+)");
+Matcher matcher = RUN_ID.matcher(directory.getFileName().toString());
+if (!matcher.matches()) throw new IOException("invalid run folder");
+int year = Integer.parseInt(matcher.group(1));

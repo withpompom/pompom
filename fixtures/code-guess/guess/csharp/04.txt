@@ -1,0 +1,5 @@
+public decimal DiscountedTotal(IEnumerable<LineItem> lines)
+{
+    var subtotal = lines.Sum(line => line.Price * line.Quantity);
+    return decimal.Round(subtotal * 0.97m, 2, MidpointRounding.ToEven);
+}

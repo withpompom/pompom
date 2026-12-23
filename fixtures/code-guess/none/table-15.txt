@@ -1,0 +1,4 @@
+probe,offset_volts,calibrated_on
+thermal-east,-0.018,2026-04-10
+thermal-west,0.024,2026-04-10
+reference,0.000,2026-04-11

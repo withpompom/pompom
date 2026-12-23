@@ -1,0 +1,4 @@
+// 将重复的城市名合并
+const cities = [...new Set(records.map(record => record.city.trim()))];
+cities.sort((left, right) => left.localeCompare(right, 'zh-CN'));
+console.log(`共有 ${cities.length} 个城市`);

@@ -1,0 +1,1752 @@
+[
+  {
+    "id": "S0251",
+    "lang": "en",
+    "text": "Marta says everybody's first batches look like mine. Still adding a line to [[浇注失败记录|the failed pours]] about never skipping release agent!",
+    "homes": ["Projects/Gripper/浇注失败记录.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0252",
+    "lang": "en",
+    "text": "Looked at train times for the weekend, everything cancelled for engineering works.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0253",
+    "lang": "en",
+    "text": "Camera poses saved with every recording from now on, the side camera moved between sessions again #research/camera-placement",
+    "homes": ["Research/Robot learning/Camera placement.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0254",
+    "lang": "en",
+    "text": "Sam wants to repaint the hallway green, I want grey. Will see the paint samples on Saturday.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0255",
+    "lang": "en",
+    "text": "Eight GPUs, Tom has four of them for the sweeps. Ask nicely for the overnight queue #gpu-quota",
+    "homes": ["Work/Lab/GPU quota.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0256",
+    "lang": "en",
+    "text": "Look for a printed portfolio of the photographer Xiaoyu likes, her birthday is in October. Ideas in [[小雨|Xiaoyu]] already.",
+    "homes": ["People/小雨.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0257",
+    "lang": "en",
+    "text": "Lost another afternoon to action stats computed over the whole dataset, not just the train split! Splitting first, always #normalisation-bug",
+    "homes": ["Research/Robot learning/Normalisation bug.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0258",
+    "lang": "en",
+    "text": "Replanning every four steps in sim only costs about 3 percent #mpc-replan-frequency",
+    "homes": ["Research/World models/MPC replan frequency.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0259",
+    "lang": "en",
+    "text": "No one came to office hours, again. Might as well keep a book at the desk.",
+    "homes": ["Work/Lab/Office hours.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0260",
+    "lang": "en",
+    "text": "ACT action chunking with 100-step chunks is probably too long for our gripper, thinking 40.",
+    "homes": ["Research/Robot learning/ACT action chunking.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0261",
+    "lang": "en",
+    "text": "Ran five seeds on the new action space and the sign flipped on seed 4 again. See [[Seeds]] - nothing below n=5 from now.",
+    "homes": ["Research/Robot learning/Seeds.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0262",
+    "lang": "en",
+    "text": "Backprop through imagined latent rollouts, no CEM needed any more. #dreamer-v1",
+    "homes": ["Papers/Dreamer v1.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0263",
+    "lang": "en",
+    "text": "Fibreglass cloth edges still fray, going to try a hot knife to seal them ([layer notes](Strain%20limiting%20layer.md)).",
+    "homes": ["Projects/Gripper/Strain limiting layer.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0264",
+    "lang": "en",
+    "text": "Predicting only value, reward and policy and still mastering Go is such a flex. Do we really need pixels? #muzero",
+    "homes": ["Papers/MuZero.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0265",
+    "lang": "en",
+    "text": "Roughly 20 tokens per parameter, still wild that this flipped everyone's intuition about size #chinchilla",
+    "homes": ["Papers/Chinchilla.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0266",
+    "lang": "en",
+    "text": "Fire drill is Tuesday at 11. Make sure Tom turns off the laser cutter before leaving.",
+    "homes": ["Work/Lab/Fire drill.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0267",
+    "lang": "en",
+    "text": "Contact timing breaks above repeat 2, below that it's too jittery. Stuck with 2 #Action_Repeat",
+    "homes": ["Research/World models/Action repeat.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0268",
+    "lang": "en",
+    "text": "Thousand steps of linear warmup killed the early spikes #learning-rate-warmup",
+    "homes": ["Research/World models/Learning rate warmup.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0269",
+    "lang": "en",
+    "text": "Don't pick the lowest training loss, pick open-loop error at horizon 20 on val. Obvious in hindsight #checkpoint-selection",
+    "homes": ["Research/World models/Checkpoint selection.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0270",
+    "lang": "en",
+    "text": "MuZero predicting only reward, value and policy is a nice counterweight to the pixel-prediction people.",
+    "homes": ["Papers/MuZero.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0271",
+    "lang": "en",
+    "text": "Worried CLIP is overfitted to web images and won't survive our gripper footage #clip",
+    "homes": ["Papers/CLIP.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0272",
+    "lang": "en",
+    "text": "Ordered the cheap diaphragm pump after all, £45, plus the little 0.5 L tank. Reasoning is in [[气泵选型|pump choice]].",
+    "homes": ["Projects/Gripper/气泵选型.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0273",
+    "lang": "en",
+    "text": "Ask Marta whether the pump accumulator exists in the stores, otherwise order EPDM #Pump_Noise",
+    "homes": ["Projects/Gripper/Pump noise.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0274",
+    "lang": "en",
+    "text": "Sensor jitters about 2 kPa when the pump runs, capacitor helped but not enough #noise-in-pressure-readings",
+    "homes": ["Projects/Gripper/Noise in pressure readings.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0275",
+    "lang": "en",
+    "text": "GPU quota is 8 and Tom is using half. Will ask Marta about the compute budget this week.",
+    "homes": ["Work/Lab/GPU quota.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0276",
+    "lang": "en",
+    "text": "Chamber pressure oscillation as slip signal, need a faster sampling rate #slip-detection-idea",
+    "homes": ["Projects/Gripper/Slip detection idea.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0277",
+    "lang": "en",
+    "text": "Tom's cross-attention conditioning is faster than I feared, I still think it's over-engineered. Earlier comparison is in [[扩散策略笔记|my diffusion policy notes]].",
+    "homes": ["Research/Robot learning/扩散策略笔记.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0278",
+    "lang": "en",
+    "text": "Pick up dry cleaning, call the plumber about the tap, and email nobody. A very slow Saturday",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0279",
+    "lang": "en",
+    "text": "Thinking I should learn to cook proper dumplings from scratch some day, the wrappers always tear.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0280",
+    "lang": "en",
+    "text": "Second round of egg grabs, 10 out of 10 with lower proportional gain though the approach is slower. [[抓鸡蛋测试|egg test]] needs a new row.",
+    "homes": ["Projects/Gripper/抓鸡蛋测试.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0281",
+    "lang": "en",
+    "text": "num_workers=8 hung at epoch 3, num_workers=2 never does. h5py handles suspected #dataloader-workers-hang",
+    "homes": ["Code/DataLoader workers hang.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0282",
+    "lang": "en",
+    "text": "Not doing DAgger on the real arm, can't have someone relabel live. [[DAgger]] has the long version of my complaint",
+    "homes": ["Research/Robot learning/DAgger.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0283",
+    "lang": "en",
+    "text": "Asked Tom which Shore value he'd use on the outer layer, he said stay with A20 for the tear strength. Should go in [[硅胶硬度|silicone hardness]].",
+    "homes": ["Projects/Gripper/硅胶硬度.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0284",
+    "lang": "en",
+    "text": "Gift for the neighbour who took in the parcels: a small plant. Don't overthink it.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0285",
+    "lang": "en",
+    "text": "Cold again this morning, scraped ice off the windscreen of the neighbour's car by accident. Brain not awake yet.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0286",
+    "lang": "en",
+    "text": "Imagination rollout length 50 gives better returns but the latent drifts after step 35. Staying with 30.",
+    "homes": ["Research/World models/Imagination rollout length.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0287",
+    "lang": "en",
+    "text": "Fibreglass frays, PET film slips, paper degrades. Pick your poison #strain-limiting-layer",
+    "homes": ["Projects/Gripper/Strain limiting layer.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0288",
+    "lang": "en",
+    "text": "Genie learns latent actions from unlabelled video. Fun, but with no contact it's far from our setting.",
+    "homes": ["Papers/Genie.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0289",
+    "lang": "en",
+    "text": "Re-read the burst pressure test results: 109.7 kPa mean, all three at the barb. Thicker base next time.",
+    "homes": ["Projects/Gripper/Burst pressure test.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0290",
+    "lang": "en",
+    "text": "Straight paths, ten solver steps, and the action head is happier. [[Flow matching#Idea]] is the bit I keep rereading",
+    "homes": ["Papers/Flow matching.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0291",
+    "lang": "en",
+    "text": "Coloured the t-SNE by grasp phase instead of episode and it already looks less random. Pictures go in [[潜变量可视化|latent plots]]",
+    "homes": ["Research/World models/潜变量可视化.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0292",
+    "lang": "en",
+    "text": "Reread Sutton's essay on the bus. Still torn about my hand-tuned link lengths. [[苦涩的教训|bitter lesson notes]] needs another paragraph.",
+    "homes": ["Papers/苦涩的教训.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0293",
+    "lang": "en",
+    "text": "Spent the evening trying to fix my sleeping pattern. [[Priya]] says earplugs, [[Marta]] says no screens. Doing both.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0294",
+    "lang": "en",
+    "text": "Demo prep split: pump and tank ([[Pump noise]]), sensor filtering ([[Noise in pressure readings]]), moulds ([[Mould release]]), egg trials ([[Safety checklist]]) - nobody has the regulator yet.",
+    "homes": [],
+    "kind": "link"
+  },
+  {
+    "id": "S0295",
+    "lang": "en",
+    "text": "Bumped into an old classmate on the platform, couldn't remember her name for the entire conversation.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0296",
+    "lang": "en",
+    "text": "Sam can't get the time off so I'll tell my parents this week. Thoughts are under [[春节回家#Sam要不要一起去|should Sam come]].",
+    "homes": ["People/春节回家.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0297",
+    "lang": "en",
+    "text": "Serial protocol question for Wei: should the sensor dump come back as one line or one line per channel?",
+    "homes": ["Projects/Gripper/Serial protocol.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0298",
+    "lang": "en",
+    "text": "Low pressure channels in silicone, simple idea, still the baseline I compare everything to #pneunets",
+    "homes": ["Papers/Pneunets.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0299",
+    "lang": "en",
+    "text": "Bought sunflower seeds for the balcony, the pigeons will love them. Hope the squirrel doesn't get there first.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0300",
+    "lang": "en",
+    "text": "Prints from the X100V roll are back, posting to Chengdu before 10 December #christmas-cards",
+    "homes": ["People/Christmas cards.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0301",
+    "lang": "en",
+    "text": "Moving average of 5 samples is fine, but the 50 ms lag makes closing feel sluggish. Try a median filter instead? [[Noise in pressure readings]]",
+    "homes": ["Projects/Gripper/Noise in pressure readings.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0302",
+    "lang": "en",
+    "text": "Supervising Tom: managed not to touch his code for a whole week. It went worse and then better.",
+    "homes": ["Work/Lab/Supervising Tom.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0303",
+    "lang": "en",
+    "text": "Diffusion Policy's receding horizon of 8 steps is the detail I forgot. Replan every 8, execute 8.",
+    "homes": ["Papers/Diffusion Policy.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0304",
+    "lang": "en",
+    "text": "Contact-event accuracy is the number I trust most for the gripper model; length of the open-loop horizon second. Sketching the table for [[评测指标|eval metrics]].",
+    "homes": ["Research/World models/评测指标.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0305",
+    "lang": "en",
+    "text": "Tuesday 11am, car park. Laser cutter off before we leave #fire-drill",
+    "homes": ["Work/Lab/Fire drill.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0306",
+    "lang": "en",
+    "text": "Wrist vs overhead camera: both together gets 78 percent but costs 29 A100-hours instead of 18.",
+    "homes": ["Research/World models/Wrist vs overhead camera.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0307",
+    "lang": "en",
+    "text": "Need silica or carbon black samples for the fingertip texture idea. Asked Priya for a supplier, see [[指尖摩擦力|fingertip friction]]",
+    "homes": ["Projects/Gripper/指尖摩擦力.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0308",
+    "lang": "en",
+    "text": "Logged the wrist and side camera poses before today's session, finally. Wrist drifts, side is steady #camera-placement",
+    "homes": ["Research/Robot learning/Camera placement.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0309",
+    "lang": "en",
+    "text": "Averaged weights again look smoother than the raw ones, should check at 0.9995 too #EMA_weights",
+    "homes": ["Research/Robot learning/EMA weights.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0310",
+    "lang": "en",
+    "text": "Always two hours early, flat white, charge everything before security #airport-rituals",
+    "homes": ["Travel/Airport rituals.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0311",
+    "lang": "en",
+    "text": "A handheld gripper with a GoPro might be enough for our demos, much cheaper than a full teleop rig #umi",
+    "homes": ["Papers/UMI.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0312",
+    "lang": "en",
+    "text": "Three applications for two TA jobs, decision this week #ta-hiring",
+    "homes": ["Work/Lab/TA hiring.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0313",
+    "lang": "en",
+    "text": "FVD is not enough, three models with the same score and 68 to 88 percent planning success. Need a control-relevant metric.",
+    "homes": ["Research/World models/FVD is not enough.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0314",
+    "lang": "en",
+    "text": "KataGo's playout cap randomisation is such a simple trick, annoyed I didn't think of it.",
+    "homes": ["Papers/KataGo.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0315",
+    "lang": "en",
+    "text": "Tom's TPU fin ray from this week is stiffer than the Festo picture suggests. Comment for [[Fin Ray gripper]] and the [[Bellows vs fin ray]] debate",
+    "homes": ["Papers/Fin Ray gripper.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0316",
+    "lang": "en",
+    "text": "Lag from the moving average annoys me. The noise in pressure readings is still about 1 kPa after filtering.",
+    "homes": ["Projects/Gripper/Noise in pressure readings.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0317",
+    "lang": "en",
+    "text": "Marta checked the form and passed it to finance, three weeks to wait. Steps are in [[报销流程|reimbursement steps]]",
+    "homes": ["Work/Lab/报销流程.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0318",
+    "lang": "en",
+    "text": "Posted the scarf today, a full two weeks early because Chengdu post crawls. [[妈妈生日|Mum's birthday]].",
+    "homes": ["People/妈妈生日.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0319",
+    "lang": "en",
+    "text": "Christmas cards: prints are back from the X100V roll. Need stamps for Chengdu.",
+    "homes": ["People/Christmas cards.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0320",
+    "lang": "en",
+    "text": "PETG releases silicone beautifully, PLA warps less on the big base #petg-or-pla",
+    "homes": ["Projects/Gripper/PETG or PLA.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0321",
+    "lang": "en",
+    "text": "Dropped the teleop share in the replay buffer composition to 10 percent, overfitting is less sharp but still there.",
+    "homes": ["Research/World models/Replay buffer composition.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0322",
+    "lang": "en",
+    "text": "Wei project check-in at 3pm, ask about logging at 100 Hz and whether he understands the protocol.",
+    "homes": ["Work/Lab/Wei project check-in.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0323",
+    "lang": "en",
+    "text": "Passive compliance is the selling point, less control than bellows though #Fin_Ray_Gripper",
+    "homes": ["Papers/Fin Ray gripper.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0324",
+    "lang": "en",
+    "text": "Loquats are ripe at home apparently, Mum sounded so happy about them. Two weeks there would be nice, see [[想家|homesick note]].",
+    "homes": ["Ideas/想家.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0325",
+    "lang": "en",
+    "text": "Missed the 8:12 and had to wait for the next train, which was cancelled. #commute #grumpy",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0326",
+    "lang": "en",
+    "text": "Same config, five seeds, returns between 410 and 690. The spread is the result #seed-variance",
+    "homes": ["Research/World models/Seed variance.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0327",
+    "lang": "en",
+    "text": "Sampling the MPX5100 at 1 kHz showed a nice burst when the cup slid. Maybe the pressure trick from [[Slip detection idea]] works without markers",
+    "homes": ["Projects/Gripper/Slip detection idea.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0328",
+    "lang": "en",
+    "text": "Citric acid again this weekend, the kettle element was properly crusty. See [[Descaling the kettle]] for the quantities.",
+    "homes": ["Home/Descaling the kettle.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0329",
+    "lang": "en",
+    "text": "Played through the paper's ownership target idea, makes sense why it trains faster than AlphaZero. #katago",
+    "homes": ["Papers/KataGo.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0330",
+    "lang": "en",
+    "text": "Marking rubric tweak: report clarity up to 30, code quality down to 15.",
+    "homes": ["Work/Lab/Marking rubric.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0331",
+    "lang": "en",
+    "text": "Marta bounced the Tuesday train receipt again - not itemised. Adding it to [[Expenses receipts]] as another cautionary tale",
+    "homes": ["Work/Lab/Expenses receipts.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0332",
+    "lang": "en",
+    "text": "Action repeat of 2 again for the pushing set, 1 is jittery. Going to ask Tom what he used.",
+    "homes": ["Research/World models/Action repeat.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0333",
+    "lang": "en",
+    "text": "Explained chunking to Sam with the 'copy the demo video one frame at a time' picture and it landed. [[动作分块的直觉|chunking intuition]] has the version I used",
+    "homes": ["Research/Robot learning/动作分块的直觉.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0334",
+    "lang": "en",
+    "text": "Festo's fin ray effect is simple enough to print in TPU this week #fin-ray-gripper",
+    "homes": ["Papers/Fin Ray gripper.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0335",
+    "lang": "en",
+    "text": "Tried categorical latents 32x32 on the pushing task, rollouts are visibly sharper than the Gaussian latent.",
+    "homes": ["Research/World models/Categorical latents 32x32.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0336",
+    "lang": "en",
+    "text": "Cinema trip with Sam, popcorn too salty, film fine. Nothing to write about.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0337",
+    "lang": "en",
+    "text": "Priya suggested a learned initialisation instead of pure noise for the sampler. Parking it in [[扩散策略笔记|diffusion policy notes]] to try after the eval week.",
+    "homes": ["Research/Robot learning/扩散策略笔记.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0338",
+    "lang": "en",
+    "text": "Slow pour from height and tapping the mould sides every thirty seconds, then a pass with the heat gun. Degassing without a chamber gets maybe 70 percent of bubbles.",
+    "homes": ["Projects/Gripper/Degassing without a chamber.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0339",
+    "lang": "en",
+    "text": "Benchmark dataset is now 9 weeks late, not 8. Put the new date in [[Grant milestones#Late items]].",
+    "homes": ["Work/Lab/Grant milestones.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0340",
+    "lang": "en",
+    "text": "Zero point reads 0.495 V again, same as the first session. Table lives in [[传感器标定#数据|calibration data]].",
+    "homes": ["Projects/Gripper/传感器标定.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0341",
+    "lang": "en",
+    "text": "Pump arrived. 82 dB is no joke, the shared lab is going to hate me until the tank is on. [[气泵选型|pump shortlist]] was right about the noise at least.",
+    "homes": ["Projects/Gripper/气泵选型.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0342",
+    "lang": "en",
+    "text": "Jensen inequality comes up in every ELBO derivation and I keep rederiving it. Stop.",
+    "homes": ["Maths/Jensen inequality.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0343",
+    "lang": "en",
+    "text": "Chunk length 40 helped the peg insertion a bit with late-horizon errors, 20 was too short like I guessed. Update [[动作分块的直觉|chunking intuition]].",
+    "homes": ["Research/Robot learning/动作分块的直觉.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0344",
+    "lang": "en",
+    "text": "Fourth casting went fine: 100:2.5, five minutes of degassing, release agent twice. Writing it under [[浇注失败记录|casting failures]] so the pattern is visible.",
+    "homes": ["Projects/Gripper/浇注失败记录.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0345",
+    "lang": "en",
+    "text": "Looked at seed variance on the transformer dynamics and one outlier moves the mean by 40 points.",
+    "homes": ["Research/World models/Seed variance.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0346",
+    "lang": "en",
+    "text": "Halved the batch size and turned on bf16, OOM gone. Still unticked on [[CUDA OOM checklist]] though - didn't verify optimizer state.",
+    "homes": ["Code/CUDA OOM checklist.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0347",
+    "lang": "en",
+    "text": "Need to decide before v3: bend range or simple printing #bellows-vs-fin-ray",
+    "homes": ["Projects/Gripper/Bellows vs fin ray.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0348",
+    "lang": "en",
+    "text": "Wrote up an eval protocol for the egg grasp trials: ten eggs, same shelf, same approach speed.",
+    "homes": ["Research/Robot learning/Eval protocol.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0349",
+    "lang": "en",
+    "text": "Two coats, five minutes apart, or the finger tears on demoulding #mould-release",
+    "homes": ["Projects/Gripper/Mould release.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0350",
+    "lang": "en",
+    "text": "CEM planner settings stay at 512 samples, six iterations, horizon 12. More samples did nothing.",
+    "homes": ["Research/World models/CEM planner settings.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0351",
+    "lang": "en",
+    "text": "One-line captions for the Primrose Hill roll, written the same evening so the light is still fresh #photo-captions",
+    "homes": ["Ideas/Photo captions.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0352",
+    "lang": "en",
+    "text": "Bought a box of eggs from the same shelf, will pick the most uniform ones before the next run. For [[抓鸡蛋测试|the egg grasps]].",
+    "homes": ["Projects/Gripper/抓鸡蛋测试.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0353",
+    "lang": "en",
+    "text": "Camera under a gel layer sounds great, lighting is the hard part though #gelsight",
+    "homes": ["Papers/GelSight.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0354",
+    "lang": "en",
+    "text": "Repeat 2 is still the sweet spot for pushing, 4 overshoots grasp timing #action-repeat",
+    "homes": ["Research/World models/Action repeat.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0355",
+    "lang": "en",
+    "text": "Expenses receipts for the ICRA trip: hotel, train, and the conference fee. All itemised, finally.",
+    "homes": ["Work/Lab/Expenses receipts.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0356",
+    "lang": "en",
+    "text": "Thursday slot again, nobody apart from two students asking about deadlines #office-hours",
+    "homes": ["Work/Lab/Office hours.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0357",
+    "lang": "en",
+    "text": "Sixteen hours on, the ones cured at room temperature are exactly as hard as the oven ones. Cure time vs temperature is mostly about patience.",
+    "homes": ["Projects/Gripper/Cure time vs temperature.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0358",
+    "lang": "en",
+    "text": "Soft gripper reading group order: start with [[Pneunets]], then [[Fin Ray gripper]], then [[GelSight]] for the tactile side, finish on [[UMI]]. Add [[OpenVLA]] if there's time.",
+    "homes": [],
+    "kind": "link"
+  },
+  {
+    "id": "S0359",
+    "lang": "en",
+    "text": "Four hours at room temperature, 90 minutes in the oven but the bubbles come back #cure-time-vs-temperature",
+    "homes": ["Projects/Gripper/Cure time vs temperature.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0360",
+    "lang": "en",
+    "text": "The VR controllers shake near the table, spacemouse doesn't. Probably use spacemouse for insertion and VR for the rest ([[Spacemouse vs VR teleop]], not [[Teleop data collection setup]])",
+    "homes": ["Research/Robot learning/Spacemouse vs VR teleop.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0361",
+    "lang": "en",
+    "text": "Airport rituals before the CoRL flight: boarding pass printed, camera batteries charged, flat white in hand.",
+    "homes": ["Travel/Airport rituals.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0362",
+    "lang": "en",
+    "text": "Reused one key across the vmap and got identical noise in every rollout. Split first #jax-random-keys",
+    "homes": ["Code/JAX random keys.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0363",
+    "lang": "en",
+    "text": "Fire drill at the cinema last night, whole screening evacuated at the best bit of the film. Waited in the cold for 20 minutes",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0364",
+    "lang": "en",
+    "text": "Dreamer v1 does the differentiable imagination thing, which is why PlaNet's CEM looks clunky next to it.",
+    "homes": ["Papers/Dreamer v1.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0365",
+    "lang": "en",
+    "text": "UMAP on the grasp latents, contact frames are still one blob. Adding a contact prediction head next, see [[潜变量可视化|latent visualisation]].",
+    "homes": ["Research/World models/潜变量可视化.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0366",
+    "lang": "en",
+    "text": "Cluster cheat list for Wei: [[SLURM basics]], [[GPU quota]], [[Conda env on cluster]], [[Expenses receipts]] (for the travel, not the cluster!).",
+    "homes": [],
+    "kind": "link"
+  },
+  {
+    "id": "S0367",
+    "lang": "en",
+    "text": "Festo regulator quote came back at £340. Regulator comparison now has a clear loser.",
+    "homes": ["Projects/Gripper/Regulator comparison.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0368",
+    "lang": "en",
+    "text": "Rank-8 adapters on OpenVLA fit on one GPU, which is what the gripper project can actually afford #lora",
+    "homes": ["Papers/LoRA.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0369",
+    "lang": "en",
+    "text": "Reread the shapes derivation. Dividing by sqrt(d_k) finally makes sense to me #attention-is-all-you-need",
+    "homes": ["Papers/Attention Is All You Need.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0370",
+    "lang": "en",
+    "text": "Checked the config: restart skipped warmup, so run 14 diverged from a bad lr, not numerics. Closing [[Run 14 diverged]].",
+    "homes": ["Research/World models/Run 14 diverged.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0371",
+    "lang": "en",
+    "text": "Dad's thermos is finally replaced. Mum's scarf is sorted, Grandma's socks too - check [[Gift ideas bank]], [[Birthdays]], [[Christmas cards]] and [[Priya baby gift]] so nothing is double booked.",
+    "homes": ["People/Gift ideas bank.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0372",
+    "lang": "en",
+    "text": "Remember to buy stamps, a birthday card and a charger cable at the post office. Not in that order.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0373",
+    "lang": "en",
+    "text": "Maybe the joseki trainer is the better place to talk about Go and learning-based planning. Back-link to [[围棋与规划|Go and planning]] there.",
+    "homes": ["Ideas/围棋与规划.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0374",
+    "lang": "en",
+    "text": "Landlord's builders are drilling in the stairwell again, much louder than any pump noise I've dealt with. Wearing headphones all day.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0375",
+    "lang": "en",
+    "text": "Tom queued his sweep overnight like I asked, got our 4 GPUs back by 9am. Marking it in [[GPU quota]].",
+    "homes": ["Work/Lab/GPU quota.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0376",
+    "lang": "en",
+    "text": "Voice note to Jess about marathon training still unsent #owe-a-message",
+    "homes": ["People/Owe a message.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0377",
+    "lang": "en",
+    "text": "Updated the soft gripper risk assessment with the fume ventilation point. Needs Okafor's signature.",
+    "homes": ["Work/Lab/Soft gripper risk assessment.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0378",
+    "lang": "en",
+    "text": "Replay buffer plus target network, simple and it worked on Atari #dqn",
+    "homes": ["Papers/DQN.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0379",
+    "lang": "en",
+    "text": "The Go and planning analogy is still too thin for a blog post, maybe the information theory angle rescues it. See [[围棋与规划|Go and planning]].",
+    "homes": ["Ideas/围棋与规划.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0380",
+    "lang": "en",
+    "text": "Why I won't select by loss any more: PSNR lies ([[Why I distrust PSNR]]), FVD lies ([[FVD is not enough]]), seeds lie ([[Seeds]]), and the horizon-20 error in [[Checkpoint selection]] is the only number that tracks planning.",
+    "homes": ["Research/World models/Checkpoint selection.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0381",
+    "lang": "en",
+    "text": "Booked the dentist for Thursday at 4. Hope it's just a checkup. #errands",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0382",
+    "lang": "en",
+    "text": "Tweaked the hotpot base ratio, committing the diff so I remember tomorrow #recipe-repo",
+    "homes": ["Ideas/Recipe repo.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0383",
+    "lang": "en",
+    "text": "Things I read for the diffusion talk: [[Diffusion Policy]], [[DDIM]], [[Flow matching]], [[ACT action chunking]] and [[EMA weights]]. Not all of it makes the slides.",
+    "homes": [],
+    "kind": "link"
+  },
+  {
+    "id": "S0384",
+    "lang": "en",
+    "text": "Sam squeezed both again and still prefers the squishy Ecoflex, but I'm going with Dragon Skin for the outer shell. [[Ecoflex vs Dragon Skin|Material comparison]] updated.",
+    "homes": ["Projects/Gripper/Ecoflex vs Dragon Skin.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0385",
+    "lang": "en",
+    "text": "Draft the letter once the CV arrives, deadline 15 Dec #reference-letter-for-wei",
+    "homes": ["People/Reference letter for Wei.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0386",
+    "lang": "en",
+    "text": "Twenty percent teleop demos in the replay buffer speeds early learning but the model overfits to demo states #replay-buffer-composition",
+    "homes": ["Research/World models/Replay buffer composition.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0387",
+    "lang": "en",
+    "text": "Ceramic microbeads might be gentler than coffee grounds for jamming, though still not our main route. Noted in [[颗粒阻塞抓手|the jamming gripper note]].",
+    "homes": ["Papers/颗粒阻塞抓手.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0388",
+    "lang": "en",
+    "text": "The strain limiting layer decision drags on, fibreglass cloth or PET film. Cloth bonds better but frays everywhere.",
+    "homes": ["Projects/Gripper/Strain limiting layer.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0389",
+    "lang": "en",
+    "text": "Switched inference to the averaged weights and the action chunks stopped twitching. Decay 0.999 #ema-weights",
+    "homes": ["Research/Robot learning/EMA weights.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0390",
+    "lang": "en",
+    "text": "Weather forecast says rain until Thursday. Bring the umbrella, wear the good boots.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0391",
+    "lang": "en",
+    "text": "Put the EPDM bladder accumulator upstream of the regulator and the pulsing dropped a lot. Still louder than I'd like but the signal is calmer. Write it up in [[Pump noise]].",
+    "homes": ["Projects/Gripper/Pump noise.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0392",
+    "lang": "en",
+    "text": "MPC replan frequency every four steps cost about 3 percent in sim. Same test on the real arm next.",
+    "homes": ["Research/World models/MPC replan frequency.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0393",
+    "lang": "en",
+    "text": "Listen first on the next call with Xiaoyu, no advice until she's finished talking. Questions are written in [[小雨|Xiaoyu]].",
+    "homes": ["People/小雨.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0394",
+    "lang": "en",
+    "text": "Random thought on the bus: nobody tells you how much of adult life is filling in forms. #life",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0395",
+    "lang": "en",
+    "text": "Scanned all the hotel invoices as PDFs. Reimbursement takes about three weeks, so claim now. [[报销流程|expenses process]].",
+    "homes": ["Work/Lab/报销流程.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0396",
+    "lang": "en",
+    "text": "Why I distrust PSNR in one sentence: it rewards smooth blur over a sharp prediction with the wrong contact.",
+    "homes": ["Research/World models/Why I distrust PSNR.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0397",
+    "lang": "en",
+    "text": "Phone battery died on the train and I sat in silence for forty minutes. Weirdly nice.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0398",
+    "lang": "en",
+    "text": "A workshop paper on what failed in the first gripper might get more reads than the success story #negative-results",
+    "homes": ["Ideas/Negative results.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0399",
+    "lang": "en",
+    "text": "Plan for tomorrow: contact head, UMAP, separate plots for gripper state and object state. Same as [[潜变量可视化|latent visualisation]] already says, just re-ordered.",
+    "homes": ["Research/World models/潜变量可视化.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0400",
+    "lang": "en",
+    "text": "Fuelling matters more than the shoes. Four gels in 21 km, none upset the stomach.",
+    "homes": ["Running/Fuelling.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0401",
+    "lang": "en",
+    "text": "LoRA on a single GPU is the only way we fine-tune OpenVLA on our data. No budget for more.",
+    "homes": ["Papers/LoRA.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0402",
+    "lang": "en",
+    "text": "Log is concave so E[log X] sits below log E[X]. Hence the ELBO #jensen-inequality",
+    "homes": ["Maths/Jensen inequality.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0403",
+    "lang": "en",
+    "text": "Descaling the kettle with citric acid made the first brew taste different, cleaner.",
+    "homes": ["Home/Descaling the kettle.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0404",
+    "lang": "en",
+    "text": "No mould release on the new PETG mould and it still came out clean. Might be able to drop a coat for PETG.",
+    "homes": ["Projects/Gripper/Mould release.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0405",
+    "lang": "en",
+    "text": "Priya baby gift: soft cloth book plus a little red envelope. Ask Tom about splitting the cost.",
+    "homes": ["People/Priya baby gift.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0406",
+    "lang": "en",
+    "text": "Run name format MMDD-model-latent-sX, please stick to it #weights-and-biases-naming",
+    "homes": ["Research/World models/Weights and biases naming.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0407",
+    "lang": "en",
+    "text": "Bend angle on the way down is clearly behind the way up. Hysteresis in finger bend again, same 3-5 degrees as last week.",
+    "homes": ["Projects/Gripper/Hysteresis in finger bend.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0408",
+    "lang": "en",
+    "text": "Tried a new ramen place near work. Soup was great, noodles overcooked. #lunch #ramen",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0409",
+    "lang": "en",
+    "text": "Tom wants to try relabelling with the teleop rig mid-rollout. Cute, not convinced it works on the real arm #dagger",
+    "homes": ["Research/Robot learning/DAgger.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0410",
+    "lang": "en",
+    "text": "125 hours minimum this term, something has to give #teaching-workload",
+    "homes": ["Work/Lab/Teaching workload.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0411",
+    "lang": "en",
+    "text": "Thinking of flying back on the eighth day of New Year so Tom isn't alone with the gripper tests for three weeks. [[春节回家|New Year trip]]",
+    "homes": ["People/春节回家.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0412",
+    "lang": "en",
+    "text": "Flights booked for mid-February, Lufthansa via Munich, early start to Stansted. Details in [[春节回家|going home for New Year]].",
+    "homes": ["People/春节回家.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0413",
+    "lang": "en",
+    "text": "Forgot the learning rate warmup on a debug run and got the usual spike in the first thousand steps.",
+    "homes": ["Research/World models/Learning rate warmup.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0414",
+    "lang": "en",
+    "text": "Ten steps instead of a hundred is the whole reason the 10 Hz control loop is feasible #ddim",
+    "homes": ["Papers/DDIM.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0415",
+    "lang": "en",
+    "text": "Cycling route generator idea again: 40 km loops from Hackney, filter out A roads with Overpass.",
+    "homes": ["Ideas/Cycling route generator.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0416",
+    "lang": "en",
+    "text": "Replan every 6 steps on the real arm now, still fine. [[MPC replan frequency]] says 4 in sim, I'll update",
+    "homes": ["Research/World models/MPC replan frequency.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0417",
+    "lang": "en",
+    "text": "Read Ilievski again and the pneunets look like the right starting point for a gripper on a budget.",
+    "homes": ["Papers/Pneunets.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0418",
+    "lang": "en",
+    "text": "Four conditions, always forget complementary slackness #kkt-conditions",
+    "homes": ["Maths/KKT conditions.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0419",
+    "lang": "en",
+    "text": "The bank wants a new set of receipts for the mortgage form. Need to dig out last year's statements tonight",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0420",
+    "lang": "en",
+    "text": "Added a checksum byte to the Arduino commands, newline framing alone wasn't enough on the long cable. [[Serial protocol]] to be updated.",
+    "homes": ["Projects/Gripper/Serial protocol.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0421",
+    "lang": "en",
+    "text": "Load cuda 12.2 first, then recreate the env from yaml. Exception to the uv rule #conda-env-on-cluster",
+    "homes": ["Work/Lab/Conda env on cluster.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0422",
+    "lang": "en",
+    "text": "Idea for later: take a day off just to wander round the city without a destination. Maybe in spring.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0423",
+    "lang": "en",
+    "text": "Dentist's receptionist said office hours are 9 to 5 but nobody picked up all morning. Will try again tomorrow.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0424",
+    "lang": "en",
+    "text": "Needs a better bike lock and an intro to Marta #wei-visiting-student",
+    "homes": ["People/Wei visiting student.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0425",
+    "lang": "en",
+    "text": "TA hiring done, Wei and Tom both accepted. They start week 3.",
+    "homes": ["Work/Lab/TA hiring.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0426",
+    "lang": "en",
+    "text": "Three regulator options on the table, need to decide before the v3 deadline #regulator-comparison",
+    "homes": ["Projects/Gripper/Regulator comparison.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0427",
+    "lang": "en",
+    "text": "Six weeks of presenters pencilled in, two weeks left for paper reading #lab-meeting-rota",
+    "homes": ["Work/Lab/Lab meeting rota.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0428",
+    "lang": "en",
+    "text": "Tidying: [[Fire drill]] on Tuesday, [[Office hours]] move to drop-in, [[Lab meeting rota]] needs a refresh, and [[Teaching workload]] still too high.",
+    "homes": [],
+    "kind": "link"
+  },
+  {
+    "id": "S0429",
+    "lang": "en",
+    "text": "Correctness 40, report 25, code 20, extension 15. Keep the extension bit generous #marking-rubric",
+    "homes": ["Work/Lab/Marking rubric.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0430",
+    "lang": "en",
+    "text": "Redid the pressure sensor check against the Wika gauge this morning, still inside 1.5%. Steps are in [[传感器标定#步骤|the calibration steps]] if Wei needs them.",
+    "homes": ["Projects/Gripper/传感器标定.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0431",
+    "lang": "en",
+    "text": "Sam asked again what a world model is. Used the push-the-cup example and he got it faster than from my written definition in [[世界模型是什么|what is a world model]].",
+    "homes": ["Research/World models/世界模型是什么.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0432",
+    "lang": "en",
+    "text": "Strain layer peeled at the tip after 200 cycles again #delamination",
+    "homes": ["Projects/Gripper/Delamination.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0433",
+    "lang": "en",
+    "text": "Finally remembered complementary slackness without looking: constraint inactive means multiplier zero. Checked against [[KKT conditions]].",
+    "homes": ["Maths/KKT conditions.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0434",
+    "lang": "en",
+    "text": "Every receipt a PDF, itemised, in one folder. Marta is strict #expenses-receipts",
+    "homes": ["Work/Lab/Expenses receipts.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0435",
+    "lang": "en",
+    "text": "Lab meeting rota is empty after week 6, who volunteers?",
+    "homes": ["Work/Lab/Lab meeting rota.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0436",
+    "lang": "en",
+    "text": "Tried rank 16 as well, no better than 8 on our tiny dataset #LoRA",
+    "homes": ["Papers/LoRA.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0437",
+    "lang": "en",
+    "text": "Four failure modes so far: slip, burst ([[Burst pressure test]]), delamination ([[Delamination]]) and base leaks ([[Leak at finger base]]). Wrote them down in [[Gripper failure taxonomy]] with photos.",
+    "homes": ["Ideas/Gripper failure taxonomy.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0438",
+    "lang": "en",
+    "text": "Picked the checkpoint by open-loop error at horizon 20 and it was not the one with the lowest loss. [[Checkpoint selection]]",
+    "homes": ["Research/World models/Checkpoint selection.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0439",
+    "lang": "en",
+    "text": "Medical tape on the fingertips made an obvious difference to slip, wasn't expecting that. Add it to [[指尖摩擦力|fingertip friction]] with a photo.",
+    "homes": ["Projects/Gripper/指尖摩擦力.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0440",
+    "lang": "en",
+    "text": "Pump noise is back after we changed the tubing. The accumulator helps but I can still hear the diaphragm through the wall.",
+    "homes": ["Projects/Gripper/Pump noise.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0441",
+    "lang": "en",
+    "text": "Why do all my plants wilt in January? Moving them away from the radiator. #balcony #plants",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0442",
+    "lang": "en",
+    "text": "Ran through the CUDA OOM checklist, it was a list in a hook all along holding activations.",
+    "homes": ["Code/CUDA OOM checklist.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0443",
+    "lang": "en",
+    "text": "Wei visiting student settling in: got him a spare lab key, a bike lock next.",
+    "homes": ["People/Wei visiting student.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0444",
+    "lang": "en",
+    "text": "Inflation path sits a few degrees ahead of deflation, most obvious around 50 kPa #hysteresis-in-finger-bend",
+    "homes": ["Projects/Gripper/Hysteresis in finger bend.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0445",
+    "lang": "en",
+    "text": "Conda env on cluster broke after the cuda module update, recreate from the yaml with cuda 12.2.",
+    "homes": ["Work/Lab/Conda env on cluster.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0446",
+    "lang": "en",
+    "text": "Office hours on Thursday: two students, both about the deadline. Moving to drop-in and email.",
+    "homes": ["Work/Lab/Office hours.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0447",
+    "lang": "en",
+    "text": "Slip detection idea: maybe 100 Hz of chamber pressure is already enough, no tactile skin. Need to sample faster first.",
+    "homes": ["Projects/Gripper/Slip detection idea.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0448",
+    "lang": "en",
+    "text": "Go joseki trainer might not help my reading at all. Studying pro games probably wins.",
+    "homes": ["Ideas/Go joseki trainer.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0449",
+    "lang": "en",
+    "text": "Cast two hardness coupons today, 00-series inside and A20 outside, labelled them properly this time. Compare with [[硅胶硬度|hardness]] tomorrow.",
+    "homes": ["Projects/Gripper/硅胶硬度.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0450",
+    "lang": "en",
+    "text": "Citric acid not vinegar, because vinegar leaves a smell in the tea #descaling-the-kettle",
+    "homes": ["Home/Descaling the kettle.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0451",
+    "lang": "en",
+    "text": "Pump at the petrol station on the corner was broken so I cycled to the next one, wasted ten minutes.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0452",
+    "lang": "en",
+    "text": "Lunch was a tuna sandwich at the desk, again. Resolve to make something better tomorrow.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0453",
+    "lang": "en",
+    "text": "Festo is out, too expensive for what we need. Leaning to the cheap electronic one, see [[Regulator comparison#Candidates]] for the three options",
+    "homes": ["Projects/Gripper/Regulator comparison.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0454",
+    "lang": "en",
+    "text": "Marta restarted the cluster, and run 14 diverged exactly like the one before with a corrupted warmup schedule.",
+    "homes": ["Research/World models/Run 14 diverged.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0455",
+    "lang": "en",
+    "text": "Success rate is not enough, I need regrasp count and failure mode for each trial too.",
+    "homes": ["Research/Robot learning/Success rate is not enough.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0456",
+    "lang": "en",
+    "text": "Another room-temperature cast peeled clean after four hours, no tack. Never putting these in the oven again. [[Cure time vs temperature]]",
+    "homes": ["Projects/Gripper/Cure time vs temperature.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0457",
+    "lang": "en",
+    "text": "Shorter definition: a learned f(s, a) that predicts what happens next, in a latent that keeps what matters for the task. Replace the long one in [[世界模型是什么|world model definition]]?",
+    "homes": ["Research/World models/世界模型是什么.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0458",
+    "lang": "en",
+    "text": "Ran out of Ease Release 200 halfway through batch 5. Switching brand means redoing the whole test, see [[Mould release]].",
+    "homes": ["Projects/Gripper/Mould release.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0459",
+    "lang": "en",
+    "text": "Newsletter for lab: asked Marta what she'd write first, she said a 'thing that broke' column.",
+    "homes": ["Ideas/Newsletter for lab.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0460",
+    "lang": "en",
+    "text": "sbatch flags I always forget: time, mem, gres. #SLURM_basics",
+    "homes": ["Work/Lab/SLURM basics.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0461",
+    "lang": "en",
+    "text": "Ran the 0-80 kPa step test again, loop is still 3-5 degrees wide. Number goes into [[Hysteresis in finger bend]].",
+    "homes": ["Projects/Gripper/Hysteresis in finger bend.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0462",
+    "lang": "en",
+    "text": "Cleaning the kettle only to discover the new filter is the wrong size. Another trip to the shop.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0463",
+    "lang": "en",
+    "text": "Decided: long-horizon error, planning success and contact-event accuracy in the table, no PSNR at all. Linked from [[评测指标|eval metrics]].",
+    "homes": ["Research/World models/评测指标.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0464",
+    "lang": "en",
+    "text": "Tom printed the TPU fin ray, bends about 45 degrees and then just stops. For the payload we want, bellows still wins. [[Bellows vs fin ray]]",
+    "homes": ["Projects/Gripper/Bellows vs fin ray.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0465",
+    "lang": "en",
+    "text": "Ecoflex vs Dragon Skin, round three: Dragon Skin survives my clumsy handling, Ecoflex doesn't. Pot life is the cost.",
+    "homes": ["Projects/Gripper/Ecoflex vs Dragon Skin.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0466",
+    "lang": "en",
+    "text": "Need SLURM basics for Wei's first week: sbatch, squeue, scancel, and the gres flag.",
+    "homes": ["Work/Lab/SLURM basics.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0467",
+    "lang": "en",
+    "text": "The Reviewer 2 post is now two paragraphs shorter and much less angry.",
+    "homes": ["Ideas/Reviewer 2 post.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0468",
+    "lang": "en",
+    "text": "Spent most of the afternoon waiting for a delivery that never came. Rescheduled to Monday.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0469",
+    "lang": "en",
+    "text": "Swapped weeks 3 and 4 because Wei has the visa appointment. [[Lab meeting rota]] updated, tell Priya about the slide format.",
+    "homes": ["Work/Lab/Lab meeting rota.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0470",
+    "lang": "en",
+    "text": "Thermometer for the calibration bench is still missing, borrowing one from Marta. Tick it off in [[传感器标定|sensor calibration]] later",
+    "homes": ["Projects/Gripper/传感器标定.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0471",
+    "lang": "en",
+    "text": "Blurry mush that lost the fingers still scored 0.89. PSNR is not telling me anything #why-i-distrust-psnr",
+    "homes": ["Research/World models/Why I distrust PSNR.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0472",
+    "lang": "en",
+    "text": "Coffee-grounds jamming gripper crushed a raspberry in the demo. Put that example into [[颗粒阻塞抓手|jamming gripper]].",
+    "homes": ["Papers/颗粒阻塞抓手.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0473",
+    "lang": "en",
+    "text": "Explained to Wei why deterministic sampling still hits the same objective, think he followed #why-does-ddim-work",
+    "homes": ["Research/Robot learning/Why does DDIM work.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0474",
+    "lang": "en",
+    "text": "Planted tomato seeds on the windowsill, fingers crossed they actually come up this time. #gardening #seeds",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0475",
+    "lang": "en",
+    "text": "Video call with Mum is at 8pm her time, set two alarms so I don't mess up the time difference again. Plan is in [[妈妈生日|Mum's birthday]]",
+    "homes": ["People/妈妈生日.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0476",
+    "lang": "en",
+    "text": "DDPM needs about a thousand steps and DDIM does the same in ten. That alone justifies the switch.",
+    "homes": ["Papers/DDPM.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0477",
+    "lang": "en",
+    "text": "Lost both 9x9 games to Daniel again, counting the endgame is my weak spot #daniel-go-games",
+    "homes": ["People/Daniel Go games.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0478",
+    "lang": "en",
+    "text": "Reran the ablation with five seeds, spread is huge, as always. #seeds",
+    "homes": ["Research/Robot learning/Seeds.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0479",
+    "lang": "en",
+    "text": "Fourth batch with primer on the strain layer lasted 400 cycles before the edges lifted. Better, not solved. Adding the count to [[Delamination]]",
+    "homes": ["Projects/Gripper/Delamination.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0480",
+    "lang": "en",
+    "text": "Tactile idea: a GelSight style sensor would tell contact geometry but needs consistent lighting, which our fingers can't give.",
+    "homes": ["Papers/GelSight.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0481",
+    "lang": "en",
+    "text": "Delamination showed up again at the tip, around cycle 230. I now suspect the primer step, not the silicone itself.",
+    "homes": ["Projects/Gripper/Delamination.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0482",
+    "lang": "en",
+    "text": "Laptop to Arduino commands: P channel kPa, S for the sensor dump #serial-protocol",
+    "homes": ["Projects/Gripper/Serial protocol.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0483",
+    "lang": "en",
+    "text": "Okafor agreed on Wei and Tom as TAs, so [[TA hiring]] is done. Need to tell them before Friday.",
+    "homes": ["Work/Lab/TA hiring.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0484",
+    "lang": "en",
+    "text": "Velocity field regression, ten solver steps, why did I wait so long to read this #flow-matching",
+    "homes": ["Papers/Flow matching.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0485",
+    "lang": "en",
+    "text": "Dreamed I was late for an exam I'd already passed. Woke up tired.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0486",
+    "lang": "en",
+    "text": "Landlord's builders are drilling again, far worse than [[Pump noise]] ever was. Going to the library until six.",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S0487",
+    "lang": "en",
+    "text": "Printed the v3 base in PETG with a brim and 15 mm/s first layer, no curling this time! See [[PETG or PLA]] for the earlier warping",
+    "homes": ["Projects/Gripper/PETG or PLA.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0488",
+    "lang": "en",
+    "text": "Added a fifth failure mode: a seam peel that is not delamination and not burst. Needs naming, see [[Gripper failure taxonomy]]",
+    "homes": ["Ideas/Gripper failure taxonomy.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0489",
+    "lang": "en",
+    "text": "Okafor liked the 'my data budget is tiny' argument against the bitter lesson. Will write a proper paragraph in [[苦涩的教训|my notes on it]].",
+    "homes": ["Papers/苦涩的教训.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0490",
+    "lang": "en",
+    "text": "Merino socks for Grandma, silk scarf for Mum, new thermos for Dad. Almost done #gift-ideas-bank",
+    "homes": ["People/Gift ideas bank.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0491",
+    "lang": "en",
+    "text": "Spacemouse vs VR teleop for the insertion task: the spacemouse is slower but my hands don't shake near the table.",
+    "homes": ["Research/Robot learning/Spacemouse vs VR teleop.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0492",
+    "lang": "en",
+    "text": "Forgot --gres again and the job sat in the queue for two hours. Cheat sheet please #slurm-basics",
+    "homes": ["Work/Lab/SLURM basics.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0493",
+    "lang": "en",
+    "text": "Tried the lemon gels on the 18 km, no stomach trouble at all. Keeping them in [[Fuelling]] as the new default",
+    "homes": ["Running/Fuelling.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S0494",
+    "lang": "en",
+    "text": "Oats and banana two hours before, gels every 40 min after the first hour. Boring and it works #fuelling",
+    "homes": ["Running/Fuelling.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0495",
+    "lang": "en",
+    "text": "Stop rescuing Tom's scripts, let him sit with the bug #supervising-tom",
+    "homes": ["Work/Lab/Supervising Tom.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0496",
+    "lang": "en",
+    "text": "Latent actions discovered from raw video. Playability is not physics, I'm fairly sure #genie",
+    "homes": ["Papers/Genie.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0497",
+    "lang": "en",
+    "text": "Chinchilla's 20 tokens per parameter rule is wrong for tiny robot datasets, isn't it? Or maybe the right frame is different.",
+    "homes": ["Papers/Chinchilla.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0498",
+    "lang": "en",
+    "text": "Clipped surrogate objective, boring and robust. Copying the hyperparameters again #ppo #research/robot-learning",
+    "homes": ["Papers/PPO.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S0499",
+    "lang": "en",
+    "text": "Seeds matter more than I wanted them to. Five runs minimum, and put the spread in the table.",
+    "homes": ["Research/Robot learning/Seeds.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S0500",
+    "lang": "en",
+    "text": "Late policy is one mark per day, capped at five days, and I will actually enforce it #Marking_rubric",
+    "homes": ["Work/Lab/Marking rubric.md"],
+    "kind": "tag"
+  }
+]

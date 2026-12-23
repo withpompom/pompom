@@ -1,0 +1,5 @@
+export type CacheOptions = {
+  ttlMs?: number;
+  maxEntries?: number;
+};
+const defaults: Required<CacheOptions> = { ttlMs: 30_000, maxEntries: 250 };

@@ -1,0 +1,5 @@
+public static T Require<T>(T? value, string name) where T : class
+{
+    ArgumentNullException.ThrowIfNull(value, name);
+    return value;
+}

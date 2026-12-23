@@ -1,0 +1,9 @@
+server:
+  listen: 127.0.0.1
+  port: 8094
+  timeouts:
+    read: 5s
+    write: 20s
+logging:
+  level: warning
+  destinations: [stderr]

@@ -1,0 +1,4 @@
+question_id,response,count
+q01,"More time outdoors",18
+q01,"More time comparing notes",12
+q01,"Keep the current balance",24

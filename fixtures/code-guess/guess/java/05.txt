@@ -1,0 +1,4 @@
+public static <T extends Comparable<? super T>> T maximum(List<T> values) {
+    if (values.isEmpty()) throw new NoSuchElementException("empty window");
+    return Collections.max(values);
+}

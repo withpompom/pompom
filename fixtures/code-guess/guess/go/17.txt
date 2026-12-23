@@ -1,0 +1,5 @@
+func bucketFor(name string, count uint32) uint32 {
+    hash := fnv.New32a()
+    _, _ = hash.Write([]byte(name))
+    return hash.Sum32() % count
+}

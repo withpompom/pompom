@@ -1,0 +1,5 @@
+// 只保留有坐标的站点
+function located(stations: readonly Station[]): Station[] {
+  return stations.filter(station => station.latitude !== null);
+}
+console.info('有效站点数量', located(stations).length);

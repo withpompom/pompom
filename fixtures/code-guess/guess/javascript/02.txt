@@ -1,0 +1,5 @@
+async function fetchSummary(day) {
+    const response = await fetch(`/api/summary?day=${encodeURIComponent(day)}`);
+    if (!response.ok) throw new Error(`Summary failed: ${response.status}`);
+    return response.json();
+}

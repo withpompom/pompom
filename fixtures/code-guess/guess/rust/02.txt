@@ -1,0 +1,6 @@
+#[derive(Debug, Clone, PartialEq)]
+struct Reading {
+    probe: String,
+    voltage: f32,
+    sequence: u64,
+}

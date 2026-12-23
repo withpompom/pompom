@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pompom: Folio, the librarian</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#16181D}a:hover{color:#2F4FD0}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F2F3F5; color: #16181D; font-family: 'IBM Plex Sans', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif; font-size: 15px; line-height: 1.5">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 10px 24px; background: #FFFFFF; border-bottom: 1px solid #D9DCE3">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 8px; font: 600 24px 'Newsreader', Georgia, serif; color: #16181D; text-decoration: none; letter-spacing: -0.01em"><img src="/_blob/d0c74d94d0e81c566af5b4e49e5067f5" alt="" style="display: block; width: 32px; height: 36px"><span>Pompom</span></a>
+<nav aria-label="Screens" style="display: flex; gap: 4px">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; color: #4A5060; font-weight: 500; text-decoration: none">Today</a>
+<a href="Graph.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; color: #4A5060; font-weight: 500; text-decoration: none">Graph</a>
+<a href="Agents.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; background: #ECEEF2; color: #16181D; font-weight: 600; text-decoration: none">Agents</a>
+</nav>
+<a href="Ask.dc.html" style="flex: 1 1 280px; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 14px; border: 1px solid #8A90A0; border-radius: 10px; background: #FFFFFF; color: #4A5060; text-decoration: none">
+<span>Ask, search, or tell Pompom what to do</span>
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; color: #4A5060">Cmd K</span>
+</a>
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; color: #4A5060">3 model calls today</span>
+</header>
+
+<main style="max-width: 1240px; margin: 0 auto; padding: 32px 24px 72px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+
+<aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+
+<a href="Agents.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 600">All agents</a>
+
+<div style="display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 36px 28px 28px; background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 18px">
+<img src="/_blob/bbaad1b696629fb5616693faf53dae87" alt="Folio, an owl in spectacles" style="display: block; width: 100%; max-width: 248px; aspect-ratio: 160 / 180">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center">
+<h1 style="margin: 0; font: 500 56px/1 'Newsreader', Georgia, serif; letter-spacing: -0.02em">Folio</h1>
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #2F4FD0">Librarian, level 3</span>
+<span style="max-width: 30ch; color: #3A4050">Titles, tags and links what you capture, then files it where it belongs.</span>
+</div>
+<div style="display: flex; gap: 8px; width: 100%">
+<button type="button" style="flex: 1; min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #8A90A0; background: #FFFFFF; color: #16181D; font: 500 14px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer">Rename</button>
+<button type="button" style="flex: 1; min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #8A90A0; background: #FFFFFF; color: #16181D; font: 500 14px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer">Pause</button>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 20px 22px; background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 18px">
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #4A5060">Look</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<button type="button" aria-pressed="true" style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 6px 10px; border-radius: 12px; border: 2px solid #16181D; background: #FFFFFF; color: #16181D; font: 600 13px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer">
+<img src="/_blob/bbaad1b696629fb5616693faf53dae87" alt="" style="display: block; width: 100%; max-width: 64px; aspect-ratio: 160 / 180">
+<span>Ink</span>
+</button>
+<button type="button" aria-pressed="false" style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 6px 10px; border-radius: 12px; border: 1px solid #8A90A0; background: #FFFFFF; color: #16181D; font: 500 13px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer">
+<img src="/_blob/4192abd6307512505d9b1e4a8e5729e1" alt="" style="display: block; width: 100%; max-width: 64px; aspect-ratio: 160 / 180">
+<span>Woodcut</span>
+</button>
+<button type="button" aria-pressed="false" style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 6px 10px; border-radius: 12px; border: 1px solid #8A90A0; background: #FFFFFF; color: #16181D; font: 500 13px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer">
+<img src="/_blob/c86bf194db638a5c10d5a55ac4fe90e2" alt="" style="display: block; width: 100%; max-width: 64px; aspect-ratio: 160 / 180">
+<span>Gilded</span>
+</button>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 20px 22px; background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 18px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #4A5060">Energy this month</span>
+<span style="font: 600 26px/1.2 'Newsreader', Georgia, serif">€1.84 of €5.00</span>
+</div>
+<div style="height: 10px; border-radius: 999px; background: #E3E6EC; overflow: hidden">
+<div style="width: 37%; height: 100%; border-radius: 999px; background: #2F4FD0"></div>
+</div>
+<span style="color: #3A4050">Real spend on your own Claude key, against the cap you set. A local model runs free.</span>
+</div>
+
+</aside>
+
+<div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+
+<section style="display: flex; flex-direction: column; gap: 18px; padding: 26px 28px; background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 18px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h2 style="margin: 0; font: 600 30px/1.2 'Newsreader', Georgia, serif">Level 3, Trusted</h2>
+<span style="color: #3A4050">A level is earned from your accept and reject decisions. Each one lets Folio do one more thing without asking.</span>
+</div>
+<label for="hold" style="display: flex; align-items: center; gap: 10px; min-height: 44px">
+<input id="hold" type="checkbox" style="width: 20px; height: 20px; margin: 0">
+<span>Hold at this level</span>
+</label>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 14px; border-radius: 12px; background: #EEF1FC">
+<span style="display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: #2F4FD0; color: #FFFFFF; font: 600 13px 'IBM Plex Mono', ui-monospace, monospace">1</span>
+<span style="font-weight: 600">Newcomer</span>
+<span style="color: #3A4050">Proposes everything</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 14px; border-radius: 12px; background: #EEF1FC">
+<span style="display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: #2F4FD0; color: #FFFFFF; font: 600 13px 'IBM Plex Mono', ui-monospace, monospace">2</span>
+<span style="font-weight: 600">Apprentice</span>
+<span style="color: #3A4050">Adds tags on its own</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: 12px; background: #FFFFFF; border: 2px solid #2F4FD0">
+<span style="display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: #2F4FD0; color: #FFFFFF; font: 600 13px 'IBM Plex Mono', ui-monospace, monospace">3</span>
+<span style="font-weight: 600">Trusted</span>
+<span style="color: #3A4050">Links exact title matches on its own</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 13px; border-radius: 12px; border: 1px dashed #8A90A0">
+<span style="display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid #4A5060; box-sizing: border-box; color: #3A4050; font: 600 13px 'IBM Plex Mono', ui-monospace, monospace">4</span>
+<span style="font-weight: 600">Steward</span>
+<span style="color: #3A4050">Files the inbox on its own</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 13px; border-radius: 12px; border: 1px dashed #8A90A0">
+<span style="display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid #4A5060; box-sizing: border-box; color: #3A4050; font: 600 13px 'IBM Plex Mono', ui-monospace, monospace">5</span>
+<span style="font-weight: 600">Keeper</span>
+<span style="color: #3A4050">Merges duplicate tags on its own</span>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px">
+<span style="font-weight: 600">Next: Steward</span>
+<span style="color: #3A4050">34 of 50 filing proposals accepted</span>
+</div>
+<div style="height: 10px; border-radius: 999px; background: #E3E6EC; overflow: hidden">
+<div style="width: 68%; height: 100%; border-radius: 999px; background: #2F4FD0"></div>
+</div>
+<span style="color: #3A4050">Rewording or merging your notes always asks, at every level.</span>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px; padding: 26px 28px; background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 18px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h2 style="margin: 0; font: 600 30px/1.2 'Newsreader', Georgia, serif">Loadout</h2>
+<span style="color: #3A4050">What Folio thinks with, what it can see, and what it can touch. Take an item away and the ability goes with it.</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 12px">
+
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1.5px solid #16181D; border-radius: 12px">
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="width: 12px; height: 12px; border-radius: 50%; background: #2F4FD0"></span>
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #4A5060">Mind</span>
+</div>
+<span style="font: 600 19px/1.25 'Newsreader', Georgia, serif">Small cloud model</span>
+<span style="color: #3A4050">Fast and cheap. Swap in a local model at any time.</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1.5px solid #16181D; border-radius: 12px">
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="width: 12px; height: 12px; border-radius: 50%; border: 3px solid #2F4FD0; box-sizing: border-box"></span>
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #4A5060">Sight</span>
+</div>
+<span style="font: 600 19px/1.25 'Newsreader', Georgia, serif">All notes except Private</span>
+<span style="color: #3A4050">Never opens the Private folder.</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1.5px solid #16181D; border-radius: 12px">
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="width: 12px; height: 12px; border-radius: 3px; background: #2F4FD0"></span>
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #4A5060">Hands</span>
+</div>
+<span style="font: 600 19px/1.25 'Newsreader', Georgia, serif">Properties and proposals</span>
+<span style="color: #3A4050">Cannot change your text directly.</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1.5px solid #16181D; border-radius: 12px">
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="width: 11px; height: 11px; background: #2F4FD0; transform: rotate(45deg)"></span>
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #4A5060">Tool</span>
+</div>
+<span style="font: 600 19px/1.25 'Newsreader', Georgia, serif">Link finder</span>
+<span style="color: #3A4050">Matches titles and aliases, then similar notes.</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1.5px solid #16181D; border-radius: 12px">
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="width: 11px; height: 11px; background: #2F4FD0; transform: rotate(45deg)"></span>
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #4A5060">Tool</span>
+</div>
+<span style="font: 600 19px/1.25 'Newsreader', Georgia, serif">Tag vocabulary</span>
+<span style="color: #3A4050">Reaches for your existing tags before inventing one.</span>
+</div>
+
+<button type="button" style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px; border: 1.5px dashed #8A90A0; border-radius: 12px; background: transparent; color: #16181D; text-align: left; font: 400 15px/1.5 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer">
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #4A5060">Empty slot</span>
+<span style="font: 600 19px/1.25 'Newsreader', Georgia, serif">Add a tool</span>
+<span style="color: #3A4050">Web lookup, a reading app, or any MCP server you connect.</span>
+</button>
+
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 18px 20px; background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px">
+<span style="font: 500 40px/1.1 'Newsreader', Georgia, serif">46</span>
+<span style="color: #3A4050">jobs this week</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 18px 20px; background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px">
+<span style="font: 500 40px/1.1 'Newsreader', Georgia, serif">91%</span>
+<span style="color: #3A4050">proposals accepted</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 18px 20px; background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px">
+<span style="font: 500 40px/1.1 'Newsreader', Georgia, serif">2</span>
+<span style="color: #3A4050">changes you reverted</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 18px 20px; background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px">
+<span style="font: 500 40px/1.1 'Newsreader', Georgia, serif">4 s</span>
+<span style="color: #3A4050">typical job</span>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; padding: 26px 28px 12px; background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 18px">
+<h2 style="margin: 0 0 12px; font: 600 30px/1.2 'Newsreader', Georgia, serif">Journal</h2>
+
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding: 14px 0; border-top: 1px solid #D9DCE3">
+<span style="flex: none; width: 48px; font: 500 13px 'IBM Plex Mono', ui-monospace, monospace; color: #4A5060">11:58</span>
+<span style="flex: 1 1 320px">Claimed the job to file 2 captures from the inbox</span>
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; color: #2F4FD0">In progress</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding: 14px 0; border-top: 1px solid #D9DCE3">
+<span style="flex: none; width: 48px; font: 500 13px 'IBM Plex Mono', ui-monospace, monospace; color: #4A5060">11:02</span>
+<span style="flex: 1 1 320px">Filed <a href="Note.dc.html">Why robots still struggle outside the lab</a> under Robotics / Sim-to-real</span>
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; color: #3A4050">Accepted</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding: 14px 0; border-top: 1px solid #D9DCE3">
+<span style="flex: none; width: 48px; font: 500 13px 'IBM Plex Mono', ui-monospace, monospace; color: #4A5060">10:41</span>
+<span style="flex: 1 1 320px">Proposed a link to <a href="Note.dc.html">World models</a> inside Sim-to-real transfer</span>
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; color: #2F4FD0">Waiting for you</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding: 14px 0; border-top: 1px solid #D9DCE3">
+<span style="flex: none; width: 48px; font: 500 13px 'IBM Plex Mono', ui-monospace, monospace; color: #4A5060">09:41</span>
+<span style="flex: 1 1 320px">Handed Gloss a job: find a second source for the sim-to-real section</span>
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; color: #9A4A0C">Handoff</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding: 14px 0; border-top: 1px solid #D9DCE3">
+<span style="flex: none; width: 48px; font: 500 13px 'IBM Plex Mono', ui-monospace, monospace; color: #4A5060">09:40</span>
+<span style="flex: 1 1 320px">Titled and summarised <a href="Note.dc.html" lang="zh">世界模型论文笔记</a></span>
+<span style="font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; color: #3A4050">Done</span>
+</div>
+</section>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":1620}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

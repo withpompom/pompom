@@ -1,0 +1,5 @@
+// 跳过没有通过校验的样本
+let accepted: Vec<_> = samples.into_iter()
+    .filter(|sample| sample.valid)
+    .collect();
+println!("有效样本数量：{}", accepted.len());

@@ -1,0 +1,6 @@
+# 计算每个目录的大小
+for directory in ./实验/*/; do
+    [[ -d "$directory" ]] || continue
+    du -sh "$directory"
+done
+printf '统计完成\n'

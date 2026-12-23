@@ -1,0 +1,8 @@
+.section .text
+.global scale_sample
+scale_sample:
+    ldr s0, [x0]
+    fmul s0, s0, s1
+    str s0, [x0]
+    add x0, x0, #4
+    ret

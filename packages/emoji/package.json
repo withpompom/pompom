@@ -1,0 +1,21 @@
+{
+  "name": "@pompom/emoji",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./now": {
+      "source": "./src/now.ts",
+      "types": "./dist/now.d.ts",
+      "default": "./dist/now.js"
+    }
+  },
+  "devDependencies": {
+    "emojibase-data": "18.0.0"
+  }
+}

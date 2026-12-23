@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE en-export SYSTEM "http://xml.evernote.com/pub/evernote-export4.dtd">
+<en-export export-date="20261025T120000Z" application="Evernote" version="10">
+  <note>
+    <title>Plan 中文</title><guid>11111111-1111-1111-1111-111111111111</guid>
+    <content><![CDATA[<?xml version="1.0"?><!DOCTYPE en-note SYSTEM "http://xml.evernote.com/pub/enml2.dtd"><en-note><h1>A calm page</h1><div>English 与中文 &amp; words.</div><ul><li>First<ul><li>Nested</li></ul></li><li><en-todo checked="true"/>Done</li></ul><div><en-todo/>Call tomorrow</div><table><tr><th>Name</th><th>State</th></tr><tr><td>Paper</td><td><en-todo/>Read</td></tr></table><div><en-media type="image/png" hash="3DB8AE6A47C1B66D60E8C0B2F03E3D87" width="300" height="600"/></div><div><a href="evernote:///view/1/s1/22222222-2222-2222-2222-222222222222/22222222-2222-2222-2222-222222222222/">Other</a></div></en-note>]]></content>
+    <created>20260102T030405Z</created><updated>20261025T101112Z</updated>
+    <tag>研究</tag><tag>two words</tag>
+    <note-attributes><source-url>https://example.com/article</source-url><reminder-time>20310101T090000Z</reminder-time></note-attributes>
+    <resource><data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAAAIAAAAECAIAAAArjXluAAAAEElEQVR4nGPoWHUGiBiwUQDdHA/xTDod2AAAAABJRU5ErkJggg==</data><mime>image/png</mime><resource-attributes><file-name>picture.png</file-name></resource-attributes></resource>
+  </note>
+</en-export>

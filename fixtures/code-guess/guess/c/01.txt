@@ -1,0 +1,5 @@
+#include <stdio.h>
+#include <stdint.h>
+int write_tick(FILE *out, uint32_t tick) {
+    return fprintf(out, "%08u\n", tick) < 0 ? -1 : 0;
+}

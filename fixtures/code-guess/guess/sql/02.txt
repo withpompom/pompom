@@ -1,0 +1,7 @@
+WITH daily AS (
+    SELECT CAST(observed_at AS DATE) AS day, AVG(temperature) AS mean_temp
+    FROM readings WHERE quality = 'accepted'
+    GROUP BY CAST(observed_at AS DATE)
+)
+SELECT day, mean_temp, mean_temp - LAG(mean_temp) OVER (ORDER BY day) AS change
+FROM daily ORDER BY day;

@@ -1,0 +1,6 @@
+local file = assert(io.open("measurements.tsv", "r"))
+for line in file:lines() do
+    local station, raw = line:match("([^\t]+)\t(.+)")
+    if station then values[station] = tonumber(raw) end
+end
+file:close()

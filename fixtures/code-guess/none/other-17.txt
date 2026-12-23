@@ -1,0 +1,6 @@
+reachable(From, To) :- path(From, To, _).
+reachable(From, To) :- path(From, Via, _), reachable(Via, To).
+
+short_walk(From, To) :- path(From, To, Minutes), Minutes =< 20.
+path(harbour, old_mill, 18).
+path(old_mill, garden_gate, 12).

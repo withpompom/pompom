@@ -1,0 +1,6 @@
+{
+  "query": "title:orchard",
+  "matches": [],
+  "pagination": {"cursor": null, "hasMore": false},
+  "elapsedMs": 6.7
+}

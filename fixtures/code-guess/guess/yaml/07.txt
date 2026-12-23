@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: survey-settings
+data:
+  station: east-bank
+  calibration.csv: |
+    probe,offset
+    thermal-1,-0.12
+    thermal-2,0.08

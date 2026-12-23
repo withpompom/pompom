@@ -1,0 +1,5 @@
+# Compare generated manifests without touching either tree.
+diff -u \
+  <(cd baseline && find . -type f | sort) \
+  <(cd candidate && find . -type f | sort)
+printf 'comparison complete\n'

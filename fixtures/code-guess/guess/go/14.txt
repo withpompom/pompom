@@ -1,0 +1,6 @@
+heap.Init(&queue)
+heap.Push(&queue, &Task{Priority: 8, Name: "mesh bake"})
+for queue.Len() > 0 {
+    task := heap.Pop(&queue).(*Task)
+    fmt.Printf("dispatch %s\n", task.Name)
+}

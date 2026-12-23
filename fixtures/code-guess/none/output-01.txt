@@ -1,0 +1,4 @@
+total 48
+drwxr-xr-x  5 mira  staff   160 Apr 18 09:14 photographs
+-rw-r--r--  1 mira  staff  8421 Apr 17 18:22 survey-notes.md
+-rw-r--r--  1 mira  staff  1948 Apr 18 09:11 readings.csv

@@ -1,0 +1,6 @@
+#include <stdlib.h>
+int compare_cents(const void *left, const void *right) {
+    const long a = *(const long *)left;
+    const long b = *(const long *)right;
+    return (a > b) - (a < b);
+}

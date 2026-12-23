@@ -1,0 +1,5 @@
+fun costOf(order: Order): BigDecimal = when (order.delivery) {
+    Delivery.Collect -> BigDecimal.ZERO
+    Delivery.Standard -> BigDecimal("4.50")
+    Delivery.Express -> BigDecimal("9.25")
+}

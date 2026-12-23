@@ -1,0 +1,6 @@
+enum TicketState: string
+{
+    case Open = 'open';
+    case Waiting = 'waiting';
+    case Resolved = 'resolved';
+}

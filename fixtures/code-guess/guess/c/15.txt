@@ -1,0 +1,9 @@
+#include <stdio.h>
+int copy_page(FILE *source, FILE *target) {
+    unsigned char page[4096];
+    size_t used;
+    while ((used = fread(page, 1, sizeof page, source)) != 0) {
+        if (fwrite(page, 1, used, target) != used) return -1;
+    }
+    return ferror(source) ? -1 : 0;
+}

@@ -1,0 +1,5 @@
+function sprite:update(dt)
+    self.age = self.age + dt
+    self.y = self.y + self.velocity * dt
+    if self.age > self.lifetime then self.active = false end
+end

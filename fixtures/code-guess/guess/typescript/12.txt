@@ -1,0 +1,5 @@
+type AccountId = string & { readonly __brand: 'AccountId' };
+function accountId(raw: string): AccountId {
+  if (!raw.startsWith('acct_')) throw new Error('Invalid account id');
+  return raw as AccountId;
+}

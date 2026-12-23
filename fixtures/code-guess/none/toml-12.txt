@@ -1,0 +1,7 @@
+[currency.EUR]
+decimal_places = 2
+rounding = "half-even"
+
+[currency.JPY]
+decimal_places = 0
+rounding = "half-even"

@@ -1,0 +1,3 @@
+2026-04-18T13:28:01Z INFO export started collection=春季调查
+2026-04-18T13:28:02Z WARN 缺少两张缩略图，将使用原图生成预览
+2026-04-18T13:28:04Z INFO export complete pages=28 output=survey.pdf

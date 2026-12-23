@@ -1,0 +1,3 @@
+2026-04-18 10:02:17,881 DEBUG connection pool checkout active=3 idle=5
+2026-04-18 10:02:17,884 DEBUG query completed rows=12 duration=2.7ms
+2026-04-18 10:02:17,885 DEBUG connection pool return active=2 idle=6

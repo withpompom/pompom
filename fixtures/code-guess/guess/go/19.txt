@@ -1,0 +1,6 @@
+// 计算已经确认的金额
+var total int64
+for _, payment := range payments {
+    if payment.Confirmed { total += payment.Cents }
+}
+fmt.Printf("已确认金额: %d 分\n", total)

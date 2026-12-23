@@ -1,0 +1,7 @@
+messages:
+  empty_results:
+    title: 没有找到记录
+    body: 请调整日期范围，或者换一个关键词。
+  export_ready:
+    title: 导出已完成
+    body: 文件已经保存到所选文件夹。

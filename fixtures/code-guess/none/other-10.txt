@@ -1,0 +1,8 @@
+REPORTS := $(patsubst data/%.csv,reports/%.pdf,$(wildcard data/*.csv))
+.PHONY: reports clean
+reports: $(REPORTS)
+reports/%.pdf: data/%.csv scripts/render-report
+	@mkdir -p $(@D)
+	./scripts/render-report $< --output $@
+clean:
+	rm -f $(REPORTS)

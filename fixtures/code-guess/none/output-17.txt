@@ -1,0 +1,4 @@
+E   AssertionError: expected four visible stations, found three
+E   Missing station: east-bank
+FAILED test_map_labels.py::test_all_station_labels_visible
+1 failed, 18 passed in 0.42s

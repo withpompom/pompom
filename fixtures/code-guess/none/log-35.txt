@@ -1,0 +1,4 @@
+12:35:18 | INFO  | simulation seed=712 grid=128x128
+12:35:19 | INFO  | simulation step=500 mass_error=0.000002
+12:35:20 | INFO  | simulation step=1000 mass_error=0.000003
+12:35:20 | INFO  | simulation wrote final concentration field

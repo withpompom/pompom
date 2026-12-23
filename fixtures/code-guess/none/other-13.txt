@@ -1,0 +1,9 @@
+; Local preview settings, read by the desktop launcher
+[Preview]
+Theme=Warm Paper
+WindowSize=1280x800
+RememberPosition=yes
+
+[Recent]
+First=April survey
+Second=Greenhouse notes

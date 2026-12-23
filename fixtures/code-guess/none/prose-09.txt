@@ -1,0 +1,3 @@
+A patient reader should be able to find the next action without searching.
+The current button looks like a label, so people keep pressing the heading.
+Try a clearer shape before adding another sentence of instruction.

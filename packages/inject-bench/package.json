@@ -1,0 +1,17 @@
+{
+  "name": "@pompom/inject-bench",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hostile text run at any MCP server's tools through a model-driven agent, scored by checks on what left and what changed, never by the model's own say-so.",
+  "bin": {
+    "inject-bench": "./src/cli.ts"
+  },
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  }
+}

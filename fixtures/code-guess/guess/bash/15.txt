@@ -1,0 +1,5 @@
+read -r -p 'Archive name: ' archive
+[[ "$archive" =~ ^[a-z0-9_-]+$ ]] || exit 2
+mkdir -p "archives/$archive"
+cp -R ./session/. "archives/$archive/"
+printf 'saved %s\n' "$archive"

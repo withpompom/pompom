@@ -1,0 +1,8 @@
+[tool.reporter]
+output = "reports/weekly"
+formats = ["html", "csv"]
+include_empty_stations = false
+
+[tool.reporter.charts]
+width = 1200
+height = 720

@@ -1,0 +1,10 @@
+routes:
+  - path: /reports
+    upstream: report-service
+    methods: [GET, HEAD]
+    cache:
+      enabled: true
+      ttl_seconds: 60
+  - path: /events
+    upstream: event-service
+    methods: [POST]

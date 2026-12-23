@@ -1,0 +1,481 @@
+# The phrasing list (docs/reminders-review-plan.md, section 5): ways people write reminders and
+# repeats, each with the reading it should give, so the reader's rules are grown from a measured
+# list. Read against Monday 19 October 2026, 10:00 in London, by phrasings.test.ts, which counts
+# how many are read as they should be.
+#
+# Written by hand: no line comes from anyone's vault or notes. To be read again before the
+# repository is published (section 5).
+#
+# Each line: the words of a task, a tab, then what they should be read as:
+#   2026-10-20 15:00                           a day and a time
+#   2026-10-23                                 a day with no time
+#   remind 2026-10-22 15:00 due 2026-10-23 15:00   a reminder before the task
+#   every Monday 09:00 from 2026-10-26         a repeat (its rule as Pompom says it in full), its
+#                                              time, a notice after a comma, and its first day
+#   —                                          nothing to read: no reminder, no day
+#   ? 2026-10-20 15:00                         either this, or Pompom asks (it is not certain)
+#
+# Sections: Claude's lines (C), Apple Reminders and Todoist style (A), Chinese (Z), words that are
+# not a time (N). Lines written by hand go in their section at the end when written.
+
+## C: a day and a time
+call the vet tomorrow 3pm	2026-10-20 15:00
+call the vet tomorrow at 3pm	2026-10-20 15:00
+call the vet tomorrow at 3 pm	2026-10-20 15:00
+call the vet tomorrow at 15:00	2026-10-20 15:00
+call the vet tomorrow 15:00	2026-10-20 15:00
+call the vet at 3pm tomorrow	2026-10-20 15:00
+tomorrow 3pm call the vet	2026-10-20 15:00
+tomorrow, call the vet at 3pm	2026-10-20 15:00
+call the vet tomorrow at 3	? 2026-10-20 15:00
+call the vet tomorrow afternoon at 3	2026-10-20 15:00
+call the vet at 3 tomorrow afternoon	2026-10-20 15:00
+call the vet tomorrow at 3 in the afternoon	2026-10-20 15:00
+call the vet tomorrow at 3.30pm	2026-10-20 15:30
+call the vet tomorrow at 3:30pm	2026-10-20 15:30
+call the vet tomorrow at half past three	? 2026-10-20 15:30
+call the vet tomorrow at half past three pm	2026-10-20 15:30
+call the vet tomorrow at quarter to four pm	2026-10-20 15:45
+call the vet tomorrow at quarter past 2 in the afternoon	2026-10-20 14:15
+call the vet tomorrow at noon	2026-10-20 12:00
+call the vet tomorrow at midday	2026-10-20 12:00
+call the vet tomorrow at 12 noon	2026-10-20 12:00
+call the vet tomorrow at 9am	2026-10-20 09:00
+call the vet tomorrow at 9 am	2026-10-20 09:00
+call the vet tomorrow at 9 in the morning	2026-10-20 09:00
+call the vet tomorrow morning at 9	2026-10-20 09:00
+call the vet tomorrow 0930	2026-10-20 09:30
+call the vet tomorrow at 09:30	2026-10-20 09:30
+call the vet tomorrow evening at 7	2026-10-20 19:00
+call the vet tomorrow at 7pm	2026-10-20 19:00
+call the vet tomorrow night at 8	2026-10-20 20:00
+call the vet tomorrow at 8 in the evening	2026-10-20 20:00
+call the vet tmrw 3pm	2026-10-20 15:00
+call the vet tmr at 3pm	2026-10-20 15:00
+call the vet 2moro at 3pm	? 2026-10-20 15:00
+call the vet day after tomorrow at 10am	2026-10-21 10:00
+call the vet the day after tomorrow at 10am	2026-10-21 10:00
+call the vet today at 4pm	2026-10-19 16:00
+call the vet at 4pm today	2026-10-19 16:00
+call the vet at 4pm	2026-10-19 16:00
+call the vet 4pm	2026-10-19 16:00
+call the vet at 16:00	2026-10-19 16:00
+call the vet this afternoon at 2	2026-10-19 14:00
+call the vet this afternoon at 2pm	2026-10-19 14:00
+call the vet this evening at 6	2026-10-19 18:00
+call the vet tonight at 9	2026-10-19 21:00
+call the vet tonight at 9pm	2026-10-19 21:00
+call the vet at 9 tonight	2026-10-19 21:00
+call the vet at 11:30	? 2026-10-19 11:30
+call the vet at 11.30am	2026-10-19 11:30
+send the draft on Friday at 5pm	2026-10-23 17:00
+send the draft Friday 5pm	2026-10-23 17:00
+send the draft Fri 5pm	2026-10-23 17:00
+send the draft on Friday afternoon at 4	2026-10-23 16:00
+send the draft this Friday at 5pm	2026-10-23 17:00
+send the draft next Friday at 5pm	2026-10-30 17:00
+send the draft Friday next week at 5pm	2026-10-30 17:00
+send the draft on Wednesday at 10am	2026-10-21 10:00
+send the draft Wednesday morning at 10	2026-10-21 10:00
+send the draft on Thursday at 2:30pm	2026-10-22 14:30
+send the draft on Saturday at 11am	2026-10-24 11:00
+send the draft on Sunday at 6pm	2026-10-25 18:00
+send the draft next Tuesday at 9am	2026-10-27 09:00
+send the draft next Monday at 9am	2026-10-26 09:00
+send the draft on 30 October at 9am	2026-10-30 09:00
+send the draft on 30 Oct at 9am	2026-10-30 09:00
+send the draft on October 30 at 9am	2026-10-30 09:00
+send the draft on Oct 30th at 9am	2026-10-30 09:00
+send the draft on the 30th at 9am	2026-10-30 09:00
+send the draft 30 Oct 9am	2026-10-30 09:00
+send the draft on 2 November at 14:00	2026-11-02 14:00
+send the draft on 2 Nov 2pm	2026-11-02 14:00
+send the draft on November 2nd at 2pm	2026-11-02 14:00
+send the draft on 2026-11-02 at 14:00	2026-11-02 14:00
+send the draft on 25 December at 10am	2026-12-25 10:00
+send the draft on Christmas Day at 10am	? 2026-12-25 10:00
+send the draft on 2 January at 9am	2027-01-02 09:00
+send the draft on 2 January 2027 at 9am	2027-01-02 09:00
+send the draft on 14 Feb 2027 at 8pm	2027-02-14 20:00
+remind me tomorrow at 9am to call the supplier	2026-10-20 09:00
+remind me at 9am tomorrow to call the supplier	2026-10-20 09:00
+remind me Thursday at 9am to call the supplier	2026-10-22 09:00
+remind me to call the supplier tomorrow at 9am	2026-10-20 09:00
+remind me to call the supplier on Thursday at 9	? 2026-10-22 09:00
+call the supplier, remind me tomorrow 9am	2026-10-20 09:00
+call the supplier remind me tomorrow at 9am	2026-10-20 09:00
+call the supplier at 9am on Thursday	2026-10-22 09:00
+call the supplier on Thursday, 9am	2026-10-22 09:00
+call the supplier Thursday 9:00	2026-10-22 09:00
+call the supplier at 9am Thursday about the invoice	2026-10-22 09:00
+Thursday 9am: call the supplier	2026-10-22 09:00
+call mum in 2 hours	2026-10-19 12:00
+call mum in two hours	2026-10-19 12:00
+call mum in 30 minutes	2026-10-19 10:30
+call mum in half an hour	2026-10-19 10:30
+call mum in an hour	2026-10-19 11:00
+remind me in 45 minutes to take the bread out	2026-10-19 10:45
+
+## C: a day with no time
+send the draft on Friday	2026-10-23
+send the draft Friday	2026-10-23
+send the draft by Friday	2026-10-23
+send the draft this Friday	2026-10-23
+order the new laptop on 27 Nov. - Black Friday voucher	2026-11-27
+send the draft next Friday	2026-10-30
+send the draft Friday next week	2026-10-30
+send the draft on Wednesday	2026-10-21
+send the draft Weds	2026-10-21
+send the draft Thurs	2026-10-22
+send the draft on Saturday	2026-10-24
+send the draft this Sunday	2026-10-25
+send the draft next Monday	2026-10-26
+send the draft next Wednesday	2026-10-28
+send the draft tomorrow	2026-10-20
+send the draft tomorrow morning	2026-10-20
+send the draft tomorrow evening	2026-10-20
+send the draft the day after tomorrow	2026-10-21
+send the draft in 3 days	2026-10-22
+send the draft in three days	2026-10-22
+send the draft in a week	2026-10-26
+send the draft in 2 weeks	2026-11-02
+send the draft in two weeks	2026-11-02
+send the draft in 10 days	2026-10-29
+send the draft 3 days from now	2026-10-22
+send the draft on 30 October	2026-10-30
+send the draft 30 Oct	2026-10-30
+send the draft on Oct 30	2026-10-30
+send the draft on the 30th	2026-10-30
+send the draft on the 25th	2026-10-25
+send the draft on the 5th	2026-11-05
+send the draft on 1 November	2026-11-01
+send the draft on November 1st	2026-11-01
+send the draft 1st Nov	2026-11-01
+send the draft on 2026-11-20	2026-11-20
+send the draft on 13 December	2026-12-13
+send the draft on Dec 13	2026-12-13
+send the draft on 25 December	2026-12-25
+send the draft on 6 January	2027-01-06
+send the draft on 6 Jan 2027	2027-01-06
+send the draft on 1 March 2027	2027-03-01
+send the draft by the end of the month	2026-10-31
+send the draft at the end of the month	2026-10-31
+send the draft end of month	2026-10-31
+send the draft by end of October	2026-10-31
+send the draft by the end of November	2026-11-30
+send the draft on Saturday morning	2026-10-24
+send the draft on Friday afternoon	2026-10-23
+send the draft tonight	2026-10-19
+send the draft this evening	2026-10-19
+send the draft today	2026-10-19
+due Friday: send the draft	2026-10-23
+deadline 30 Oct send the draft	2026-10-30
+send the draft (due Friday)	2026-10-23
+send the draft before Friday	? 2026-10-23
+send the draft no later than 30 Oct	2026-10-30
+
+## C: a reminder before the task
+dentist Friday 3pm, remind me the day before	remind 2026-10-22 15:00 due 2026-10-23 15:00
+dentist on Friday at 3pm remind me the day before	remind 2026-10-22 15:00 due 2026-10-23 15:00
+dentist Friday 3pm, remind me an hour before	remind 2026-10-23 14:00 due 2026-10-23 15:00
+dentist Friday 3pm, remind me 1 hour before	remind 2026-10-23 14:00 due 2026-10-23 15:00
+dentist Friday 3pm, remind me 2 hours before	remind 2026-10-23 13:00 due 2026-10-23 15:00
+dentist Friday 3pm, remind me 30 minutes before	remind 2026-10-23 14:30 due 2026-10-23 15:00
+dentist Friday 3pm, remind me 2 days before	remind 2026-10-21 15:00 due 2026-10-23 15:00
+dentist Friday 3pm, remind me the day before at 9am	remind 2026-10-22 09:00 due 2026-10-23 15:00
+dentist Friday 3pm, remind me Thursday at 6pm	remind 2026-10-22 18:00 due 2026-10-23 15:00
+dentist Friday 3pm, remind me that morning at 9	? remind 2026-10-23 09:00 due 2026-10-23 15:00
+dentist Friday 3pm, remind 1 day before	remind 2026-10-22 15:00 due 2026-10-23 15:00
+dentist Friday 3pm, remind me a day early	? remind 2026-10-22 15:00 due 2026-10-23 15:00
+dentist Friday at 3pm - remind me the night before at 8pm	remind 2026-10-22 20:00 due 2026-10-23 15:00
+flight Thursday 7am, remind me the day before at 6pm	remind 2026-10-21 18:00 due 2026-10-22 07:00
+interview Wednesday 2pm, remind me tomorrow at 10am	remind 2026-10-20 10:00 due 2026-10-21 14:00
+interview Wednesday 2pm, remind me 3 hours before	remind 2026-10-21 11:00 due 2026-10-21 14:00
+interview Wednesday 2pm, remind me 1 day before	remind 2026-10-20 14:00 due 2026-10-21 14:00
+call the bank tomorrow 3pm, remind me an hour before	remind 2026-10-20 14:00 due 2026-10-20 15:00
+call the bank tomorrow 3pm, remind me 15 minutes before	remind 2026-10-20 14:45 due 2026-10-20 15:00
+meeting at 4pm, remind me 10 minutes before	remind 2026-10-19 15:50 due 2026-10-19 16:00
+meeting at 4pm today, remind me an hour before	remind 2026-10-19 15:00 due 2026-10-19 16:00
+
+## C: repeats
+water the plants every Monday	every Monday from 2026-10-19
+water the plants every Monday at 9am	every Monday 09:00 from 2026-10-26
+water the plants every Monday 9am	every Monday 09:00 from 2026-10-26
+water the plants every Tuesday at 3pm	every Tuesday 15:00 from 2026-10-20
+water the plants every Tuesday	every Tuesday from 2026-10-20
+water the plants each Tuesday	every Tuesday from 2026-10-20
+water the plants on Tuesdays	? every Tuesday from 2026-10-20
+water the plants weekly on Tuesday	every Tuesday from 2026-10-20
+water the plants every week on Tuesday	every Tuesday from 2026-10-20
+water the plants every Friday at 6pm	every Friday 18:00 from 2026-10-23
+water the plants every Sunday	every Sunday from 2026-10-25
+water the plants every day	every day from 2026-10-19
+water the plants daily	every day from 2026-10-19
+water the plants every day at 8am	every day 08:00 from 2026-10-20
+water the plants every day at 6pm	every day 18:00 from 2026-10-19
+water the plants daily at 6pm	every day 18:00 from 2026-10-19
+water the plants every morning at 8	every day 08:00 from 2026-10-20
+water the plants every evening at 7	every day 19:00 from 2026-10-19
+water the plants every night at 10pm	every day 22:00 from 2026-10-19
+water the plants every 2 days	every 2 days from 2026-10-19
+water the plants every other day	every 2 days from 2026-10-19
+water the plants every 3 days	every 3 days from 2026-10-19
+water the plants every three days	every 3 days from 2026-10-19
+water the plants every weekday	every weekday from 2026-10-19
+water the plants every weekday at 9am	every weekday 09:00 from 2026-10-20
+water the plants on weekdays at 5pm	? every weekday 17:00 from 2026-10-19
+water the plants every weekend	every weekend from 2026-10-24
+water the plants every Saturday and Sunday	every weekend from 2026-10-24
+water the plants every Monday and Thursday	every Monday and Thursday from 2026-10-19
+water the plants every Mon and Thu	every Monday and Thursday from 2026-10-19
+water the plants every Tuesday and Friday at 7pm	every Tuesday and Friday 19:00 from 2026-10-20
+water the plants every 2 weeks on Friday	every 2 weeks on Friday from 2026-10-23
+water the plants every two weeks on Friday	every 2 weeks on Friday from 2026-10-23
+water the plants every other Friday	every 2 weeks on Friday from 2026-10-23
+water the plants fortnightly on Friday	every 2 weeks on Friday from 2026-10-23
+water the plants every other Thursday at 9am	every 2 weeks on Thursday 09:00 from 2026-10-22
+water the plants every 3 weeks on Monday	every 3 weeks on Monday from 2026-10-19
+pay the rent every month on the 1st	every month on the 1st from 2026-11-01
+pay the rent on the 1st of every month	every month on the 1st from 2026-11-01
+pay the rent monthly on the 1st	every month on the 1st from 2026-11-01
+pay the rent every month on the 15th	every month on the 15th from 2026-11-15
+pay the rent every month on the 19th	every month on the 19th from 2026-10-19
+pay the rent every month on the 28th at 9am	every month on the 28th 09:00 from 2026-10-28
+pay the rent on the last day of every month	every month on the last day from 2026-10-31
+pay the rent every month on the last day	every month on the last day from 2026-10-31
+pay the rent at the end of every month	? every month on the last day from 2026-10-31
+pay the rent every 3 months on the 1st	every 3 months on the 1st from 2026-11-01
+pay the rent every quarter on the 1st	? every 3 months on the 1st from 2026-11-01
+pay the rent every 2 months on the 10th	every 2 months on the 10th from 2026-11-10
+book club on the first Monday of every month	the first Monday of every month from 2026-11-02
+book club every first Monday	the first Monday of every month from 2026-11-02
+book club first Monday of the month	the first Monday of every month from 2026-11-02
+book club on the second Tuesday of every month	the second Tuesday of every month from 2026-11-10
+book club on the third Thursday of each month	the third Thursday of every month from 2026-11-19
+book club on the last Friday of every month	the last Friday of every month from 2026-10-30
+book club every last Friday	the last Friday of every month from 2026-10-30
+book club on the last Friday of the month at 7pm	the last Friday of every month 19:00 from 2026-10-30
+renew the insurance every year on 13 Dec	every year on 13 Dec from 2026-12-13
+renew the insurance every year on 13 December	every year on 13 Dec from 2026-12-13
+renew the insurance every year on December 13	every year on 13 Dec from 2026-12-13
+renew the insurance yearly on 13 Dec	every year on 13 Dec from 2026-12-13
+renew the insurance annually on 13 Dec	every year on 13 Dec from 2026-12-13
+renew the insurance every 13 Dec	? every year on 13 Dec from 2026-12-13
+renew the insurance every year on 13 Dec, 20 days before	every year on 13 Dec, 20 days before from 2026-12-13
+renew the insurance every year on 13 Dec, remind me 20 days before	every year on 13 Dec, 20 days before from 2026-12-13
+renew the insurance every year on 13 Dec, remind me a week before	every year on 13 Dec, 7 days before from 2026-12-13
+renew the insurance every 2 years on 13 Dec	every 2 years on 13 Dec from 2026-12-13
+Sam's birthday every year on 1 March	every year on 1 Mar from 2027-03-01
+Sam's birthday every year on 19 Oct	every year on 19 Oct from 2026-10-19
+Sam's birthday every year on 29 February	every year on 29 Feb from 2027-02-28
+standup every weekday until 31 Mar	every weekday until 31 Mar 2027 from 2026-10-19
+standup every weekday until 31 March 2027	every weekday until 31 Mar 2027 from 2026-10-19
+standup every Monday until 30 Nov	every Monday until 30 Nov 2026 from 2026-10-19
+stretch every day at 3pm	every day 15:00 from 2026-10-19
+take the bins out every Thursday at 8pm	every Thursday 20:00 from 2026-10-22
+take the bins out every Thursday night	every Thursday from 2026-10-22
+team call every Wednesday at 10am, remind me an hour before	every Wednesday 10:00, 1 hour before from 2026-10-21
+team call every Wednesday at 10:00, 1 hour before	every Wednesday 10:00, 1 hour before from 2026-10-21
+council tax every month on the 1st, 2 days before	every month on the 1st, 2 days before from 2026-11-01
+
+## A: Apple Reminders and Todoist style
+Pick up dry cleaning tomorrow at 5pm	2026-10-20 17:00
+Pick up dry cleaning at 5pm tomorrow	2026-10-20 17:00
+Call Mom on Sunday	2026-10-25
+Call Mom Sunday at 11am	2026-10-25 11:00
+Submit expense report by Friday	2026-10-23
+Submit expense report Friday 5 PM	2026-10-23 17:00
+Buy milk today at 6pm	2026-10-19 18:00
+Buy milk tonight	2026-10-19
+Doctor appointment Nov 4 at 10:15 AM	2026-11-04 10:15
+Doctor appointment November 4, 10:15am	2026-11-04 10:15
+Pay electricity bill on the 28th	2026-10-28
+Pay electricity bill every month on the 28th	every month on the 28th from 2026-10-28
+Pay credit card every 1st	? every month on the 1st from 2026-11-01
+Take vitamins every day at 8 AM	every day 08:00 from 2026-10-20
+Take vitamins every morning	every day from 2026-10-19
+Gym every Mon, Wed and Fri at 7am	every Monday and Wednesday and Friday 07:00 from 2026-10-21
+Gym every Monday, Wednesday and Friday	every Monday and Wednesday and Friday from 2026-10-19
+Clean the fridge every other week	? every 2 weeks on Monday from 2026-10-19
+Mortgage payment every month on the 5th	every month on the 5th from 2026-11-05
+Anniversary every year on June 12	every year on 12 Jun from 2027-06-12
+Change smoke alarm batteries every 6 months on the 1st	every 6 months on the 1st from 2026-11-01
+Send weekly report every Friday at 4pm	every Friday 16:00 from 2026-10-23
+Review goals every Sunday evening	every Sunday from 2026-10-25
+Water the garden every 3 days at 7am	every 3 days 07:00 from 2026-10-20
+Haircut in 4 weeks	2026-11-16
+Renew passport in 6 months	? 2027-04-19
+Call the plumber next Thursday at noon	2026-10-29 12:00
+Book flights next Saturday	2026-10-31
+Lunch with Ana Wednesday 12:30	2026-10-21 12:30
+Lunch with Ana Wed 12:30pm	2026-10-21 12:30
+Call Ana at 2	? 2026-10-19 14:00
+Call Ana at 2pm	2026-10-19 14:00
+Email Ana in 3 hours	2026-10-19 13:00
+Follow up with Ana in 2 days	2026-10-21
+Follow up with Ana in a fortnight	2026-11-02
+Follow up with Ana on Monday	? 2026-10-26
+Follow up with Ana next week	—
+Follow up with Ana next month	—
+Follow up with Ana this week	—
+Follow up with Ana Friday week	—
+Follow up with Ana soon	—
+Follow up with Ana later	—
+Follow up with Ana someday	—
+
+## Z: Chinese
+明天下午三点给兽医打电话	2026-10-20 15:00
+明天下午3点给兽医打电话	2026-10-20 15:00
+明天15:00给兽医打电话	2026-10-20 15:00
+明天下午3点半给兽医打电话	2026-10-20 15:30
+明天下午三点半给兽医打电话	2026-10-20 15:30
+给兽医打电话，明天下午三点	2026-10-20 15:00
+明早九点给兽医打电话	2026-10-20 09:00
+明天早上九点给兽医打电话	2026-10-20 09:00
+明天上午十点给兽医打电话	2026-10-20 10:00
+# Bare 中午 is a part of the day with no clock time, as decided at gate 1b (test/gates, zh-011).
+明天中午给兽医打电话	2026-10-20
+明天中午12点给兽医打电话	2026-10-20 12:00
+明天晚上八点给兽医打电话	2026-10-20 20:00
+今晚八点给兽医打电话	2026-10-19 20:00
+今天晚上8点给兽医打电话	2026-10-19 20:00
+今天下午四点给兽医打电话	2026-10-19 16:00
+下午四点给兽医打电话	2026-10-19 16:00
+晚上九点给兽医打电话	2026-10-19 21:00
+后天上午十点给兽医打电话	2026-10-21 10:00
+后天给兽医打电话	2026-10-21
+明天给兽医打电话	2026-10-20
+今天给兽医打电话	2026-10-19
+周五交稿	2026-10-23
+星期五交稿	2026-10-23
+礼拜五交稿	2026-10-23
+这周五交稿	2026-10-23
+本周五交稿	2026-10-23
+下周五交稿	2026-10-30
+下星期五交稿	2026-10-30
+下周一交稿	2026-10-26
+周五下午五点交稿	2026-10-23 17:00
+星期三上午十点交稿	2026-10-21 10:00
+下周二上午9点交稿	2026-10-27 09:00
+10月30日交稿	2026-10-30
+10月30号交稿	2026-10-30
+十月三十日交稿	2026-10-30
+11月5日交稿	2026-11-05
+11月5号下午两点交稿	2026-11-05 14:00
+十一月五日交稿	2026-11-05
+12月25日交稿	2026-12-25
+十二月二十五日交稿	2026-12-25
+2027年1月6日交稿	2027-01-06
+30号交稿	2026-10-30
+5号交稿	2026-11-05
+三天后交稿	2026-10-22
+3天后交稿	2026-10-22
+两周后交稿	2026-11-02
+一周后交稿	2026-10-26
+两小时后给妈妈打电话	2026-10-19 12:00
+半小时后给妈妈打电话	2026-10-19 10:30
+30分钟后给妈妈打电话	2026-10-19 10:30
+月底交稿	2026-10-31
+这个月底交稿	2026-10-31
+11月底交稿	2026-11-30
+下个月1号交稿	2026-11-01
+提醒我明天上午九点给供应商打电话	2026-10-20 09:00
+明天上午九点提醒我给供应商打电话	2026-10-20 09:00
+给供应商打电话，明天九点提醒我	? 2026-10-20 09:00
+周五下午三点看牙医，提前一天提醒我	remind 2026-10-22 15:00 due 2026-10-23 15:00
+周五下午三点看牙医，提前一小时提醒我	remind 2026-10-23 14:00 due 2026-10-23 15:00
+周五下午三点看牙医，提前两小时提醒	remind 2026-10-23 13:00 due 2026-10-23 15:00
+周五下午三点看牙医，前一天晚上八点提醒我	remind 2026-10-22 20:00 due 2026-10-23 15:00
+周五下午三点看牙医，提前2天提醒	remind 2026-10-21 15:00 due 2026-10-23 15:00
+周三下午两点面试，提前三小时提醒	remind 2026-10-21 11:00 due 2026-10-21 14:00
+每天浇花	every day from 2026-10-19
+每天早上八点浇花	every day 08:00 from 2026-10-20
+每天晚上七点浇花	every day 19:00 from 2026-10-19
+每天18:00浇花	every day 18:00 from 2026-10-19
+每两天浇花	every 2 days from 2026-10-19
+每隔一天浇花	every 2 days from 2026-10-19
+每三天浇花	every 3 days from 2026-10-19
+每周一浇花	every Monday from 2026-10-19
+每周二下午三点浇花	every Tuesday 15:00 from 2026-10-20
+每星期五浇花	every Friday from 2026-10-23
+每个星期五晚上六点浇花	every Friday 18:00 from 2026-10-23
+每周一和周四浇花	every Monday and Thursday from 2026-10-19
+每个工作日浇花	every weekday from 2026-10-19
+每个工作日早上九点开站会	every weekday 09:00 from 2026-10-20
+工作日每天九点开站会	? every weekday 09:00 from 2026-10-20
+每周末浇花	every weekend from 2026-10-24
+隔周周五浇花	every 2 weeks on Friday from 2026-10-23
+每两周周五浇花	every 2 weeks on Friday from 2026-10-23
+每两周的周五浇花	every 2 weeks on Friday from 2026-10-23
+每月1号交房租	every month on the 1st from 2026-11-01
+每月1日交房租	every month on the 1st from 2026-11-01
+每个月15号交房租	every month on the 15th from 2026-11-15
+每月最后一天交房租	every month on the last day from 2026-10-31
+每月月底交房租	? every month on the last day from 2026-10-31
+每三个月1号交房租	every 3 months on the 1st from 2026-11-01
+每月第一个周一读书会	the first Monday of every month from 2026-11-02
+每月最后一个周五读书会	the last Friday of every month from 2026-10-30
+每年12月13日续保	every year on 13 Dec from 2026-12-13
+每年12月13号续保	every year on 13 Dec from 2026-12-13
+每年十二月十三日续保	every year on 13 Dec from 2026-12-13
+每年12月13日续保，提前20天	every year on 13 Dec, 20 days before from 2026-12-13
+每年12月13日续保，提前20天提醒我	every year on 13 Dec, 20 days before from 2026-12-13
+每两年12月13日续保	every 2 years on 13 Dec from 2026-12-13
+每年3月1日小明生日	every year on 1 Mar from 2027-03-01
+每周三上午十点开会，提前一小时	every Wednesday 10:00, 1 hour before from 2026-10-21
+每个工作日开站会，直到3月31日	every weekday until 31 Mar 2027 from 2026-10-19
+明天下午3点 call the vet	2026-10-20 15:00
+call the vet 明天下午三点	2026-10-20 15:00
+周五 send the draft	2026-10-23
+every Monday 浇花	every Monday from 2026-10-19
+
+## N: words that are not a time
+call Bob	—
+remind Sam about the report	—
+remind Sam tomorrow	2026-10-20
+read chapter 3	—
+read chapters 3 to 5	—
+buy 2 to 3 bags of soil	—
+stretch for 5 to 10 minutes	—
+two hours of reading	—
+fix bug 404	—
+pay the £15 fee	—
+version 2.30 release notes	—
+1:1 with Ana	—
+the 1990s playlist	—
+watch the 9/11 documentary	—
+review May's numbers	—
+email March about the invoice	—
+call April about the lease	—
+sat on the report too long	—
+the sun was out	—
+mon ami Pierre	—
+Q4 plan	—
+plan for 2027	—
+notes from last Friday	—
+call mum yesterday	—
+Friday or Saturday	—
+call the vet Friday or Saturday	—
+call at 3 or 4pm	—
+周五或周六去看展	—
+三点或者四点打电话	—
+下周找时间聊	—
+有空给妈妈打电话	—
+第三章读书笔记	—
+买2到3袋土	—
+every time I log in, check the queue	—
+everyday items to pack	—
+every now and then tidy the desk	—
+don't remind me about the newsletter	—
+remind me later	—
+remind me sometime	—
+every so often call Ana	—
+`tomorrow 3pm` in the code sample	—
+see [[Friday notes]]	—
+#friday review	—
+list the Black Friday deals	—
+book the trip for Easter Monday	—
+https://example.com/2026/10/30	—
+
+## H: lines written by hand
+# (to be written; read against the same day as the rest)

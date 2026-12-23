@@ -1,0 +1,7 @@
+CREATE VIEW available_rooms AS
+SELECT r.id, r.name, r.capacity
+FROM rooms r
+WHERE NOT EXISTS (
+    SELECT 1 FROM bookings b
+    WHERE b.room_id = r.id AND CURRENT_TIMESTAMP BETWEEN b.starts_at AND b.ends_at
+);

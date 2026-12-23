@@ -1,0 +1,3 @@
+2026-04-18T12:16:32Z WARN watcher event queue overflowed root=photographs
+2026-04-18T12:16:32Z INFO watcher scheduling reconciliation scan
+2026-04-18T12:16:35Z INFO watcher reconciled added=6 changed=0 removed=0

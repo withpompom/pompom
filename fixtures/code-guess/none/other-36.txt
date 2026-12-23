@@ -1,0 +1,6 @@
+let rec take_until stop = function
+  | [] -> []
+  | item :: rest when stop item -> []
+  | item :: rest -> item :: take_until stop rest
+
+let recent = take_until (fun entry -> entry.age_days > 7) entries

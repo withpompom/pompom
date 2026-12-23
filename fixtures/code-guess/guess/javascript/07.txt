@@ -1,0 +1,6 @@
+function* chunks(items, size) {
+  if (size < 1) throw new RangeError('chunk size must be positive');
+  for (let offset = 0; offset < items.length; offset += size) {
+    yield items.slice(offset, offset + size);
+  }
+}

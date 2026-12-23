@@ -1,0 +1,3 @@
+lookupRate :: Currency -> Map Currency Rational -> Either String Rational
+lookupRate currency rates =
+  maybe (Left "rate unavailable") Right (Map.lookup currency rates)

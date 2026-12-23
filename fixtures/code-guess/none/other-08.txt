@@ -1,0 +1,5 @@
+type reading = { station : string; value : float; accepted : bool }
+let accepted_values readings =
+  readings
+  |> List.filter (fun reading -> reading.accepted)
+  |> List.map (fun reading -> reading.value)

@@ -1,0 +1,4 @@
+fun String.toSlug(): String = trim()
+    .lowercase()
+    .replace(Regex("[^a-z0-9]+"), "-")
+    .trim('-')

@@ -1,0 +1,1299 @@
+[
+ {
+  "id": "M001",
+  "labels": [],
+  "why": "helmet crack after a fall; no note on that"
+ },
+ {
+  "id": "M019",
+  "labels": [
+   "Cycling/Lea Valley towpath.md"
+  ],
+  "why": "early weekday towpath ride"
+ },
+ {
+  "id": "M022",
+  "labels": [
+   "Cooking/Dinner party that went wrong.md"
+  ],
+  "why": "the dinner that went wrong"
+ },
+ {
+  "id": "M026",
+  "labels": [
+   "Money/Subscriptions audit.md"
+  ],
+  "why": "cancelling a forgotten subscription"
+ },
+ {
+  "id": "M052",
+  "labels": [
+   "Home/Leaking kitchen tap.md"
+  ],
+  "why": "dripping tap noise at night"
+ },
+ {
+  "id": "M058",
+  "labels": [
+   "Running/Tempo Tuesday.md"
+  ],
+  "why": "the tempo session, flat legs"
+ },
+ {
+  "id": "M073",
+  "labels": [],
+  "why": "stair repeats at work; no such note"
+ },
+ {
+  "id": "M104",
+  "labels": [],
+  "why": "bike space on a train; no note on that"
+ },
+ {
+  "id": "M108",
+  "labels": [],
+  "why": "watch died, ran by feel; Garmin note is device choice"
+ },
+ {
+  "id": "M113",
+  "labels": [
+   "Tea/大红袍.md"
+  ],
+  "why": "the poor 大红袍 bought at a corner shop"
+ },
+ {
+  "id": "M135",
+  "labels": [
+   "Running/Hackney Half.md"
+  ],
+  "why": "race morning logistics"
+ },
+ {
+  "id": "M168",
+  "labels": [],
+  "why": "tea ceremony video; Kyoto note is a visit"
+ },
+ {
+  "id": "M170",
+  "labels": [],
+  "why": "standing desk trial at work; no such note"
+ },
+ {
+  "id": "M179",
+  "labels": [
+   "Home/Fuse box 和灯泡.md"
+  ],
+  "why": "changing the hallway ceiling bulb"
+ },
+ {
+  "id": "M189",
+  "labels": [
+   "Tea/福建行程.md"
+  ],
+  "why": "the October Fujian itinerary itself"
+ },
+ {
+  "id": "M211",
+  "labels": [
+   "Running/Why I run.md"
+  ],
+  "why": "running clears the lab loop"
+ },
+ {
+  "id": "M221",
+  "labels": [
+   "Health/Stress.md"
+  ],
+  "why": "jaw clenching and catastrophising, its Signs and Triggers"
+ },
+ {
+  "id": "M241",
+  "labels": [],
+  "why": "bike on a crowded train; tube note is about choosing to cycle"
+ },
+ {
+  "id": "L005",
+  "labels": [],
+  "why": "prints pinned above desk; no note on that"
+ },
+ {
+  "id": "L014",
+  "labels": [],
+  "why": "photo backup drives; scan archive is naming"
+ },
+ {
+  "id": "L020",
+  "labels": [],
+  "why": "new pen for everyday writing; notes are calligraphy practice"
+ },
+ {
+  "id": "L021",
+  "labels": [
+   "Photography/Exposure maths.md"
+  ],
+  "why": "exposing for moon versus night sky"
+ },
+ {
+  "id": "L042",
+  "labels": [
+   "Photography/Framing ideas.md"
+  ],
+  "why": "a crop that taught framing"
+ },
+ {
+  "id": "L047",
+  "labels": [],
+  "why": "octopus documentary; paper is a soft-robot review"
+ },
+ {
+  "id": "L057",
+  "labels": [
+   "Photography/拍照的理由.md"
+  ],
+  "why": "photographing what will not repeat"
+ },
+ {
+  "id": "L087",
+  "labels": [
+   "Music/Guitar vs running time.md"
+  ],
+  "why": "fitting guitar around runs and calls"
+ },
+ {
+  "id": "L107",
+  "labels": [
+   "Films/电影里的古诗.md"
+  ],
+  "why": "copying classical film lines daily"
+ },
+ {
+  "id": "L109",
+  "labels": [],
+  "why": "alarm test anecdote; drill note is next week's logistics"
+ },
+ {
+  "id": "L115",
+  "labels": [],
+  "why": "octopus documentary; paper is a soft-robot review"
+ },
+ {
+  "id": "L167",
+  "labels": [],
+  "why": "octopus documentary; paper is a soft-robot review"
+ },
+ {
+  "id": "L174",
+  "labels": [
+   "Photography/Framing ideas.md"
+  ],
+  "why": "its Rules I keep breaking"
+ },
+ {
+  "id": "L181",
+  "labels": [
+   "Photography/Exposure maths.md"
+  ],
+  "why": "exposing for moon versus night sky"
+ },
+ {
+  "id": "L226",
+  "labels": [],
+  "why": "prints pinned above desk; no note on that"
+ },
+ {
+  "id": "L228",
+  "labels": [
+   "Books/Foyles 逛书店.md"
+  ],
+  "why": "the Foyles visit and its Chinese shelf"
+ },
+ {
+  "id": "L232",
+  "labels": [
+   "Photography/Framing ideas.md"
+  ],
+  "why": "a crop that taught framing"
+ },
+ {
+  "id": "L238",
+  "labels": [
+   "Books/Sapiens.md"
+  ],
+  "why": "dropping Sapiens at p.120"
+ },
+ {
+  "id": "K004",
+  "labels": [],
+  "why": "position-count trivia; AlphaGo note only cites it"
+ },
+ {
+  "id": "K016",
+  "labels": [],
+  "why": "fire-safety email; drill note is a to-do for one drill"
+ },
+ {
+  "id": "K029",
+  "labels": [],
+  "why": "trying org mode; note is neovim versus VS Code"
+ },
+ {
+  "id": "K031",
+  "labels": [],
+  "why": "damped spring model of wobble; no such note"
+ },
+ {
+  "id": "K032",
+  "labels": [],
+  "why": "expected maximum of N samples; seed note is spread"
+ },
+ {
+  "id": "K050",
+  "labels": [
+   "Code/cluster etiquette.md"
+  ],
+  "why": "the group's GPU rules"
+ },
+ {
+  "id": "K053",
+  "labels": [
+   "Go/Tournament day notes.md"
+  ],
+  "why": "byo-yomi time pressure, its own lesson and to-do"
+ },
+ {
+  "id": "K060",
+  "labels": [
+   "Code/pressure sensor calibration.md"
+  ],
+  "why": "the same 1 MPa sensor rig"
+ },
+ {
+  "id": "K090",
+  "labels": [],
+  "why": "regex lookbehind fix; no note on that"
+ },
+ {
+  "id": "K103",
+  "labels": [
+   "Maths/Cross entropy and NLL.md"
+  ],
+  "why": "cross entropy as entropy plus KL"
+ },
+ {
+  "id": "K117",
+  "labels": [
+   "Go/Tournament day notes.md"
+  ],
+  "why": "byo-yomi time pressure, its own lesson and to-do"
+ },
+ {
+  "id": "K134",
+  "labels": [
+   "Code/matplotlib for papers.md"
+  ],
+  "why": "restyling a figure's colours and lines"
+ },
+ {
+  "id": "K136",
+  "labels": [],
+  "why": "the ear-reddening game story; no note on it"
+ },
+ {
+  "id": "K152",
+  "labels": [
+   "Code/KataGo setup.md"
+  ],
+  "why": "capping visits at 10k"
+ },
+ {
+  "id": "K169",
+  "labels": [],
+  "why": "mains hum on a vibration signal; pressure noise note is a different signal and cause"
+ },
+ {
+  "id": "K203",
+  "labels": [
+   "Go/和Tom的一盘棋复盘.md"
+  ],
+  "why": "the same game with Tom"
+ },
+ {
+  "id": "K207",
+  "labels": [
+   "Go/黑白之间.md"
+  ],
+  "why": "the same evening game"
+ },
+ {
+  "id": "K222",
+  "labels": [
+   "Code/reproducibility seeds.md"
+  ],
+  "why": "seeded pseudo-random numbers"
+ },
+ {
+  "id": "K235",
+  "labels": [],
+  "why": "shared-drive permissions; cluster rules are GPU and scratch"
+ },
+ {
+  "id": "K244",
+  "labels": [
+   "Ideas/Film scan archive.md"
+  ],
+  "why": "script renaming photos by date"
+ },
+ {
+  "id": "K248",
+  "labels": [],
+  "why": "bowing etiquette; club note is logistics and people"
+ },
+ {
+  "id": "J005",
+  "labels": [
+   "Work/Lab/Robotics course plan 2025.md"
+  ],
+  "why": "hands-on kinematics practical for the course"
+ },
+ {
+  "id": "J012",
+  "labels": [
+   "Work/Meetings/2026-06-19 Seminar tactile sensing.md"
+  ],
+  "why": "the same gel sensor talk"
+ },
+ {
+  "id": "J014",
+  "labels": [
+   "Work/Lab/Expenses receipts.md"
+  ],
+  "why": "itemised receipts for reimbursement"
+ },
+ {
+  "id": "J020",
+  "labels": [
+   "People/周日电话.md"
+  ],
+  "why": "the call with Dad"
+ },
+ {
+  "id": "J027",
+  "labels": [],
+  "why": "school open day; Demo prep is a different demo"
+ },
+ {
+  "id": "J038",
+  "labels": [],
+  "why": "moisture in air line; pump noise is about ripple and loudness"
+ },
+ {
+  "id": "J041",
+  "labels": [
+   "Work/Meetings/2026-04-22 Reading group JEPA.md"
+  ],
+  "why": "the same reading group talk"
+ },
+ {
+  "id": "J043",
+  "labels": [
+   "Projects/Gripper/Paper outline.md"
+  ],
+  "why": "photos for the paper's figures"
+ },
+ {
+  "id": "J049",
+  "labels": [
+   "Projects/Gripper/Silicone casting recipe.md"
+  ],
+  "why": "demoulding and trimming in the recipe"
+ },
+ {
+  "id": "J050",
+  "labels": [],
+  "why": "a done oven clean; rota and repair list are other subjects"
+ },
+ {
+  "id": "J053",
+  "labels": [
+   "Research/World models/Loss curves fine but rollouts bad.md",
+   "Research/World models/Why does rollout drift.md"
+  ],
+  "why": "good one-step, drifting rollouts"
+ },
+ {
+  "id": "J065",
+  "labels": [
+   "Projects/Gripper/指尖摩擦力.md"
+  ],
+  "why": "grip friction lost on wet objects"
+ },
+ {
+  "id": "J069",
+  "labels": [
+   "Work/Lab/Marking rubric.md"
+  ],
+  "why": "calibrating markers against the rubric"
+ },
+ {
+  "id": "J074",
+  "labels": [
+   "Work/Lab/组会 notes.md"
+  ],
+  "why": "the same group meeting"
+ },
+ {
+  "id": "J079",
+  "labels": [
+   "Code/实验记录 workflow.md"
+  ],
+  "why": "keeping experiment records for reproducibility"
+ },
+ {
+  "id": "J081",
+  "labels": [
+   "Work/Lab/ICRA travel form.md"
+  ],
+  "why": "the same travel form and costs"
+ },
+ {
+  "id": "J083",
+  "labels": [],
+  "why": "lab visitors page; newsletter is a different idea"
+ },
+ {
+  "id": "J086",
+  "labels": [
+   "Projects/Gripper/Mould print settings.md"
+  ],
+  "why": "printed mould design and tolerances"
+ },
+ {
+  "id": "J095",
+  "labels": [],
+  "why": "magnetic tip sensor; camera tactile idea is another approach"
+ },
+ {
+  "id": "J098",
+  "labels": [
+   "Projects/Gripper/Silicone casting recipe.md"
+  ],
+  "why": "after-demoulding cure and surface care"
+ },
+ {
+  "id": "J099",
+  "labels": [
+   "Projects/Gripper/Leak at finger base.md"
+  ],
+  "why": "air port in the silicone tearing"
+ },
+ {
+  "id": "J107",
+  "labels": [
+   "Work/Meetings/2026-07-16 Sim-to-real sync.md",
+   "Research/World models/Sim to real gap for the world model.md"
+  ],
+  "why": "the same 82 to 51 sim-to-real gap"
+ },
+ {
+  "id": "J132",
+  "labels": [],
+  "why": "a failure show-and-tell event; no note on it"
+ },
+ {
+  "id": "J134",
+  "labels": [
+   "Work/Meetings/2026-03-11 Reading group Dreamer.md"
+  ],
+  "why": "the same reading group discussion"
+ },
+ {
+  "id": "J143",
+  "labels": [
+   "Home/厨房收纳.md"
+  ],
+  "why": "reorganising the spice jars"
+ },
+ {
+  "id": "J166",
+  "labels": [
+   "Work/Lab/组会 notes.md"
+  ],
+  "why": "the same group meeting on Tom's ablation"
+ },
+ {
+  "id": "J167",
+  "labels": [
+   "Projects/Gripper/手指材料选择.md"
+  ],
+  "why": "finger material choice, elongation"
+ },
+ {
+  "id": "J184",
+  "labels": [],
+  "why": "buying calipers; no note on measuring walls"
+ },
+ {
+  "id": "J186",
+  "labels": [
+   "Work/Lab/Marking rubric.md"
+  ],
+  "why": "the course's late policy section"
+ },
+ {
+  "id": "J196",
+  "labels": [],
+  "why": "a school friend's visit; Chengdu friends note is other people"
+ },
+ {
+  "id": "J198",
+  "labels": [
+   "Work/Lab/组会 notes.md"
+  ],
+  "why": "the same group meeting"
+ },
+ {
+  "id": "J201",
+  "labels": [
+   "Projects/Gripper/Cure time vs temperature.md"
+  ],
+  "why": "judging when the cure is done"
+ },
+ {
+  "id": "J216",
+  "labels": [
+   "Projects/Gripper/Tubing and fittings.md"
+  ],
+  "why": "push-in fittings and their threads"
+ },
+ {
+  "id": "J235",
+  "labels": [
+   "Research/World models/Loss curves fine but rollouts bad.md",
+   "Research/World models/Why does rollout drift.md"
+  ],
+  "why": "good one-step, drifting rollouts"
+ },
+ {
+  "id": "J244",
+  "labels": [
+   "Work/Meetings/2026-03-11 Reading group Dreamer.md"
+  ],
+  "why": "the same reading group discussion"
+ },
+ {
+  "id": "I009",
+  "labels": [
+   "Home/Fuse box 和灯泡.md"
+  ],
+  "why": "the flickering hallway light"
+ },
+ {
+  "id": "I010",
+  "labels": [],
+  "why": "a user test idea; Sam note is one conversation"
+ },
+ {
+  "id": "I033",
+  "labels": [],
+  "why": "origami finger idea; v3 note is other ideas"
+ },
+ {
+  "id": "I034",
+  "labels": [
+   "Projects/Gripper/Slip detection idea.md"
+  ],
+  "why": "sensing slip at the fingertip"
+ },
+ {
+  "id": "I047",
+  "labels": [
+   "Projects/Gripper/Finger geometry sketch.md"
+  ],
+  "why": "choosing wall thickness and chamber spacing"
+ },
+ {
+  "id": "I055",
+  "labels": [],
+  "why": "a chat with a neighbour; balcony plan only same area"
+ },
+ {
+  "id": "I057",
+  "labels": [],
+  "why": "tap-and-listen idea; not slip detection"
+ },
+ {
+  "id": "I058",
+  "labels": [],
+  "why": "another paper; the review is only the same area"
+ },
+ {
+  "id": "I060",
+  "labels": [
+   "Code/pressure sensor calibration.md"
+  ],
+  "why": "calibration fit with uncertainty"
+ },
+ {
+  "id": "I064",
+  "labels": [
+   "People/Birthdays.md"
+  ],
+  "why": "the birthday list"
+ },
+ {
+  "id": "I069",
+  "labels": [],
+  "why": "funding lay summary; parents note is other subject"
+ },
+ {
+  "id": "I101",
+  "labels": [
+   "Ideas/为什么做软体手爪.md"
+  ],
+  "why": "compliance over correction: why soft"
+ },
+ {
+  "id": "I108",
+  "labels": [],
+  "why": "school outreach, not the lab demo"
+ },
+ {
+  "id": "I110",
+  "labels": [
+   "Papers/Making sense of vision and touch.md"
+  ],
+  "why": "this exact paper"
+ },
+ {
+  "id": "I122",
+  "labels": [],
+  "why": "hand motion capture idea; teleop note is other subject"
+ },
+ {
+  "id": "I132",
+  "labels": [
+   "Research/Robot learning/teleop 手感.md"
+  ],
+  "why": "haptic feedback to the operator"
+ },
+ {
+  "id": "I138",
+  "labels": [
+   "Ideas/为什么做软体手爪.md"
+  ],
+  "why": "the egg origin story of going soft"
+ },
+ {
+  "id": "I168",
+  "labels": [
+   "Projects/Gripper/Strain limiting layer.md"
+  ],
+  "why": "fabric strain-limiting layer"
+ },
+ {
+  "id": "I177",
+  "labels": [
+   "Projects/Gripper/液态金属 strain sensor.md"
+  ],
+  "why": "choosing a bend sensor for the finger"
+ },
+ {
+  "id": "I179",
+  "labels": [],
+  "why": "evolutionary design search; review is bio-inspiration"
+ },
+ {
+  "id": "I194",
+  "labels": [
+   "Health/Stress.md"
+  ],
+  "why": "stress plan: no meetings Thu, no email Sun"
+ },
+ {
+  "id": "I196",
+  "labels": [
+   "Home/洗衣机异响.md"
+  ],
+  "why": "the washing machine noise, solved"
+ },
+ {
+  "id": "I201",
+  "labels": [
+   "Research/Robot learning/Contact-rich tasks.md"
+  ],
+  "why": "wrist signal for detecting contact"
+ },
+ {
+  "id": "I203",
+  "labels": [
+   "Research/Robot learning/Teleop data collection setup.md"
+  ],
+  "why": "per-episode notes on usable recordings"
+ },
+ {
+  "id": "I212",
+  "labels": [
+   "Ideas/Failure log.md"
+  ],
+  "why": "keeping a failure log"
+ },
+ {
+  "id": "I216",
+  "labels": [
+   "Projects/Gripper/Bend angle model.md"
+  ],
+  "why": "fitting geometry-to-bend relation"
+ },
+ {
+  "id": "I220",
+  "labels": [
+   "Money/Soft gripper project budget.md"
+  ],
+  "why": "project budget for equipment"
+ },
+ {
+  "id": "I225",
+  "labels": [
+   "Papers/DIGIT.md"
+  ],
+  "why": "cheap compact camera-in-pad sensor"
+ },
+ {
+  "id": "I227",
+  "labels": [
+   "Ideas/Talk outline for ICRA.md"
+  ],
+  "why": "opening image for the talk"
+ },
+ {
+  "id": "I232",
+  "labels": [
+   "Work/Lab/Supervising Tom.md"
+  ],
+  "why": "supervising by staying quiet"
+ },
+ {
+  "id": "I238",
+  "labels": [
+   "Papers/Is Sora a world model.md",
+   "Ideas/Blog draft - what a world model is not.md"
+  ],
+  "why": "video realism is not a world model"
+ },
+ {
+  "id": "I240",
+  "labels": [],
+  "why": "hydrogel fingers; seminar note is a different talk"
+ },
+ {
+  "id": "I241",
+  "labels": [
+   "Ideas/Why I stopped reading papers on the tube.md"
+  ],
+  "why": "that exact note"
+ },
+ {
+  "id": "I249",
+  "labels": [
+   "Films/Cinema trips London.md"
+  ],
+  "why": "small London cinema trip"
+ },
+ {
+  "id": "H012",
+  "labels": [
+   "Research/Robot learning/Wei data collection day.md",
+   "Research/Robot learning/Teleop data collection setup.md"
+  ],
+  "why": "Wei's height problem and operator rules"
+ },
+ {
+  "id": "H014",
+  "labels": [
+   "Research/Robot learning/Real robot failure log.md"
+  ],
+  "why": "glare on reflective objects fix"
+ },
+ {
+  "id": "H021",
+  "labels": [],
+  "why": "probing push before grasp; no note on it"
+ },
+ {
+  "id": "H024",
+  "labels": [
+   "Research/World models/Slurm 又挂了.md"
+  ],
+  "why": "same OOM node, 32G, ask Marta"
+ },
+ {
+  "id": "H035",
+  "labels": [
+   "Research/World models/FVD is not enough.md"
+  ],
+  "why": "visual realism not what control needs"
+ },
+ {
+  "id": "H037",
+  "labels": [
+   "Private/Chengdu 的雨.md"
+  ],
+  "why": "memory of Chengdu rain"
+ },
+ {
+  "id": "H038",
+  "labels": [
+   "Projects/Gripper/Bench layout.md"
+  ],
+  "why": "bench arrangement drifting"
+ },
+ {
+  "id": "H042",
+  "labels": [
+   "Research/World models/Sim to real gap for the world model.md",
+   "Research/Robot learning/Domain randomisation.md"
+  ],
+  "why": "sim images too clean; add noise"
+ },
+ {
+  "id": "H043",
+  "labels": [
+   "Projects/Gripper/Paper outline.md",
+   "Projects/Gripper/Grasp success table.md"
+  ],
+  "why": "rigid baseline in the gripper paper's table"
+ },
+ {
+  "id": "H058",
+  "labels": [],
+  "why": "eye-tracking the operator; camera note is other subject"
+ },
+ {
+  "id": "H062",
+  "labels": [
+   "Research/Robot learning/LIBERO results.md"
+  ],
+  "why": "the LIBERO 82/61 results"
+ },
+ {
+  "id": "H069",
+  "labels": [],
+  "why": "own-footage contrastive pretraining; no note"
+ },
+ {
+  "id": "H099",
+  "labels": [],
+  "why": "dataset README; naming note is other subject"
+ },
+ {
+  "id": "H104",
+  "labels": [
+   "Research/Robot learning/Why does the policy hesitate.md"
+  ],
+  "why": "multimodal demo averaging"
+ },
+ {
+  "id": "H106",
+  "labels": [
+   "Research/Robot learning/Eval protocol.md"
+  ],
+  "why": "per-trial record to spot failures"
+ },
+ {
+  "id": "H120",
+  "labels": [
+   "Research/World models/跑步时想到的.md"
+  ],
+  "why": "train only on failures, from a run"
+ },
+ {
+  "id": "H122",
+  "labels": [
+   "Research/Robot learning/Success rate is not enough.md"
+  ],
+  "why": "scoring beyond pass/fail"
+ },
+ {
+  "id": "H123",
+  "labels": [
+   "Research/Robot learning/Behaviour cloning compounding error.md"
+  ],
+  "why": "noise injection to learn recovery"
+ },
+ {
+  "id": "H129",
+  "labels": [
+   "Research/Robot learning/周日电话后的 idea.md"
+  ],
+  "why": "the Sunday-call operator variety idea"
+ },
+ {
+  "id": "H148",
+  "labels": [
+   "Research/World models/Gripper deformation as latent state.md"
+  ],
+  "why": "finger bend as an explicit state variable"
+ },
+ {
+  "id": "H155",
+  "labels": [],
+  "why": "failure video reel; log note is other practice"
+ },
+ {
+  "id": "H166",
+  "labels": [
+   "Research/Robot learning/Reading Chen et al 笔记.md"
+  ],
+  "why": "this paper: 200 demos, action augmentation"
+ },
+ {
+  "id": "H168",
+  "labels": [],
+  "why": "symmetry ambiguity; object set is other subject"
+ },
+ {
+  "id": "H172",
+  "labels": [
+   "Research/World models/Contact-aware latent.md"
+  ],
+  "why": "small contact head on old videos"
+ },
+ {
+  "id": "H182",
+  "labels": [
+   "Research/World models/Reviewer 2 anticipated.md"
+  ],
+  "why": "baselines reviewers will ask for"
+ },
+ {
+  "id": "H186",
+  "labels": [
+   "Research/World models/Wrist vs overhead camera.md"
+  ],
+  "why": "one camera vs both"
+ },
+ {
+  "id": "H202",
+  "labels": [
+   "Research/Robot learning/Soft gripper data idea.md"
+  ],
+  "why": "same logging plan: pressure, dots, sync"
+ },
+ {
+  "id": "H212",
+  "labels": [
+   "Research/Robot learning/周三读论文.md"
+  ],
+  "why": "the same week of three papers"
+ },
+ {
+  "id": "H216",
+  "labels": [],
+  "why": "grasp position heatmap; no note on it"
+ },
+ {
+  "id": "H220",
+  "labels": [
+   "Research/World models/Priya figure feedback.md"
+  ],
+  "why": "choosing rollouts for paper figures"
+ },
+ {
+  "id": "H226",
+  "labels": [
+   "Research/Robot learning/Real robot failure log.md"
+  ],
+  "why": "environment-caused real failures and fix"
+ },
+ {
+  "id": "H227",
+  "labels": [
+   "Research/Robot learning/Teleop data collection setup.md"
+  ],
+  "why": "problems during recording sessions"
+ },
+ {
+  "id": "H229",
+  "labels": [
+   "Research/World models/Tactile in the world model.md"
+  ],
+  "why": "8 tactile sensors drifting with heat"
+ },
+ {
+  "id": "H232",
+  "labels": [
+   "Research/Robot learning/Observation history length.md"
+  ],
+  "why": "how many frames as input"
+ },
+ {
+  "id": "H233",
+  "labels": [
+   "Research/World models/世界模型和物理直觉.md"
+  ],
+  "why": "memorising vs learning physics"
+ },
+ {
+  "id": "H247",
+  "labels": [
+   "Research/World models/Eval protocol draft.md",
+   "Research/Robot learning/Eval protocol.md"
+  ],
+  "why": "fixing what is reported before results"
+ },
+ {
+  "id": "O014",
+  "labels": [
+   "Private/Things I can't tell Mum.md"
+  ],
+  "why": "what she keeps from Mum"
+ },
+ {
+  "id": "O018",
+  "labels": [
+   "Private/Priya said something.md"
+  ],
+  "why": "colleague leaving for industry, envy"
+ },
+ {
+  "id": "O034",
+  "labels": [
+   "Chinese/Sunday call vocabulary.md"
+  ],
+  "why": "UK words Mum asks about"
+ },
+ {
+  "id": "O044",
+  "labels": [
+   "Private/Letter to Okafor not sending.md"
+  ],
+  "why": "unsent and sent versions"
+ },
+ {
+  "id": "O051",
+  "labels": [
+   "Private/Things I can't tell Mum.md"
+  ],
+  "why": "list kept from Mum"
+ },
+ {
+  "id": "O053",
+  "labels": [
+   "Chinese/提笔忘字.md",
+   "Chinese/Pinyin 输入法 vs 手写.md"
+  ],
+  "why": "recognising vs writing; Priya's view"
+ },
+ {
+  "id": "O058",
+  "labels": [],
+  "why": "picture book vocabulary; only same area"
+ },
+ {
+  "id": "O076",
+  "labels": [
+   "Chinese/半马 idioms.md"
+  ],
+  "why": "idiom mantras for the race"
+ },
+ {
+  "id": "O079",
+  "labels": [
+   "Travel/Chengdu 回家日记.md"
+  ],
+  "why": "a day of the Chengdu trip diary"
+ },
+ {
+  "id": "O080",
+  "labels": [],
+  "why": "idiom game; no note on it"
+ },
+ {
+  "id": "O081",
+  "labels": [
+   "Private/Run feelings.md",
+   "Running/Why I run.md"
+  ],
+  "why": "crying while running; running clears"
+ },
+ {
+  "id": "O088",
+  "labels": [
+   "Chinese/给Sam的拼音表.md"
+  ],
+  "why": "Sam's nasal finals in/ing"
+ },
+ {
+  "id": "O110",
+  "labels": [
+   "People/Jess.md"
+  ],
+  "why": "dinner plan for Jess"
+ },
+ {
+  "id": "O113",
+  "labels": [
+   "Chinese/电话里爸爸的口音.md"
+  ],
+  "why": "Dad's dialect on the phone, record for Sam"
+ },
+ {
+  "id": "O114",
+  "labels": [
+   "Health/周日 call 之后.md"
+  ],
+  "why": "feelings after the call"
+ },
+ {
+  "id": "O116",
+  "labels": [
+   "Chinese/偏旁部首.md"
+  ],
+  "why": "礻 vs 衤 confusion"
+ },
+ {
+  "id": "O146",
+  "labels": [],
+  "why": "launderette visit; machine note is repairs"
+ },
+ {
+  "id": "O176",
+  "labels": [],
+  "why": "overdue books; no note on it"
+ },
+ {
+  "id": "O178",
+  "labels": [
+   "Private/Therapy session 4.md"
+  ],
+  "why": "the same worst/realistic email exercise"
+ },
+ {
+  "id": "O187",
+  "labels": [
+   "Private/咨询第二次.md"
+  ],
+  "why": "rest feels like cheating, childhood classes"
+ },
+ {
+  "id": "O192",
+  "labels": [
+   "Private/Sam and the Mandarin thing.md"
+  ],
+  "why": "my own wincing at Sam's tones"
+ },
+ {
+  "id": "O196",
+  "labels": [],
+  "why": "envy of friends' flats; deposit note is numbers"
+ },
+ {
+  "id": "O198",
+  "labels": [
+   "Chinese/给Sam的拼音表.md"
+  ],
+  "why": "aspirated vs unaspirated for Sam"
+ },
+ {
+  "id": "O203",
+  "labels": [],
+  "why": "aunt on what I eat; no note on it"
+ },
+ {
+  "id": "O220",
+  "labels": [
+   "Travel/ICRA lessons learned.md"
+  ],
+  "why": "same demo failure and lesson"
+ },
+ {
+  "id": "O222",
+  "labels": [
+   "Chinese/成语 in lab meeting.md",
+   "Chinese/成语整理.md"
+  ],
+  "why": "Wei's idiom in meeting; mistakes idioms"
+ },
+ {
+  "id": "O237",
+  "labels": [
+   "Travel/Sam in Chengdu.md"
+  ],
+  "why": "Sam meeting my parents"
+ },
+ {
+  "id": "N005",
+  "labels": [
+   "Cooking/Sunday call 记下来的.md"
+  ],
+  "why": "Mum's oil temperature tip"
+ },
+ {
+  "id": "N006",
+  "labels": [
+   "Cooking/Equipment wishlist.md"
+  ],
+  "why": "kitchen gadget to buy or not"
+ },
+ {
+  "id": "N007",
+  "labels": [
+   "Money/Monthly budget.md"
+  ],
+  "why": "same budget figures"
+ },
+ {
+  "id": "N023",
+  "labels": [
+   "People/Christmas cards.md"
+  ],
+  "why": "same cards plan"
+ },
+ {
+  "id": "N027",
+  "labels": [
+   "Money/Chengdu flights fund.md"
+  ],
+  "why": "same timing and saving for two"
+ },
+ {
+  "id": "N037",
+  "labels": [
+   "People/Daniel Go games.md"
+  ],
+  "why": "the two 9x9 losses"
+ },
+ {
+  "id": "N038",
+  "labels": [
+   "Home/Bedroom ceiling damp patch.md"
+  ],
+  "why": "same damp patch"
+ },
+ {
+  "id": "N145",
+  "labels": [
+   "Cycling/Bike lock.md"
+  ],
+  "why": "protecting the bike from theft"
+ },
+ {
+  "id": "N153",
+  "labels": [
+   "Home/Upstairs neighbours.md"
+  ],
+  "why": "sound from the flat above"
+ },
+ {
+  "id": "N165",
+  "labels": [],
+  "why": "vinegar quick pickle, not paocai"
+ },
+ {
+  "id": "N184",
+  "labels": [
+   "People/春节回家.md"
+  ],
+  "why": "same flights and Sam staying"
+ }
+]

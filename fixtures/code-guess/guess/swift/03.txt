@@ -1,0 +1,5 @@
+let accepted = samples.compactMap { sample -> Double? in
+    guard sample.quality == .accepted else { return nil }
+    return sample.value
+}
+print("Accepted readings: \(accepted.count)")

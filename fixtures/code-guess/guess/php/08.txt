@@ -1,0 +1,4 @@
+$names = array_map(static fn(User $user): string => $user->displayName, $users);
+$names = array_unique($names);
+sort($names, SORT_NATURAL | SORT_FLAG_CASE);
+echo implode(PHP_EOL, $names);

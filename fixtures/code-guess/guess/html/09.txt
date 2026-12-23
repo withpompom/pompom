@@ -1,0 +1,5 @@
+<dl class="invoice-summary">
+  <dt>Invoice date</dt><dd><time datetime="2026-04-17">17 April 2026</time></dd>
+  <dt>Currency</dt><dd>EUR</dd>
+  <dt>Balance due</dt><dd><data value="182.40">€182.40</data></dd>
+</dl>

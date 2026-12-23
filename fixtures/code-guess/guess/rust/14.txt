@@ -1,0 +1,5 @@
+let correction = match sensor.kind {
+    SensorKind::Thermal { offset } => offset,
+    SensorKind::Optical => 0.0,
+    SensorKind::Disabled => return Err(Error::Disabled),
+};

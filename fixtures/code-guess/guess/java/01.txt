@@ -1,0 +1,6 @@
+public record Price(String currency, BigDecimal amount) {
+    public Price {
+        Objects.requireNonNull(currency);
+        if (amount.signum() < 0) throw new IllegalArgumentException("negative price");
+    }
+}

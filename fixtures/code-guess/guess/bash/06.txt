@@ -1,0 +1,5 @@
+cat > release-mail.txt <<'MAIL'
+The map export is ready for review.
+Please check labels near the river before Friday.
+MAIL
+wc -c < release-mail.txt

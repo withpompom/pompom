@@ -1,0 +1,2036 @@
+[
+ {
+  "id": "E109",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G049",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F056",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F088",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F005",
+  "labels": [
+   "Health/HRV script.md"
+  ],
+  "why": "hrv script"
+ },
+ {
+  "id": "D166",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E075",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G170",
+  "labels": [
+   "People/Why do I go quiet.md"
+  ],
+  "why": "disappearing pattern"
+ },
+ {
+  "id": "G133",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G109",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G151",
+  "labels": [
+   "Chinese/四川话和普通话.md"
+  ],
+  "why": "two languages fading"
+ },
+ {
+  "id": "F106",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E035",
+  "labels": [
+   "Go/棋谱 SGF tool idea.md",
+   "Code/SGF parser.md"
+  ],
+  "why": "game script"
+ },
+ {
+  "id": "D078",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E154",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G111",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D066",
+  "labels": [
+   "Work/Lab/TA hiring.md"
+  ],
+  "why": "demonstrators"
+ },
+ {
+  "id": "F083",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F010",
+  "labels": [
+   "Running/Missed sessions rule.md"
+  ],
+  "why": "skip missed runs"
+ },
+ {
+  "id": "D025",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D092",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D004",
+  "labels": [
+   "Home/Upstairs neighbours.md"
+  ],
+  "why": "neighbour noise"
+ },
+ {
+  "id": "E087",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D047",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D114",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G175",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E045",
+  "labels": [
+   "Go/官子.md"
+  ],
+  "why": "endgame sizes"
+ },
+ {
+  "id": "E005",
+  "labels": [
+   "Go/神之一手.md"
+  ],
+  "why": "Lee Sedol game 4"
+ },
+ {
+  "id": "F065",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E094",
+  "labels": [
+   "Photography/OM-1 light seals.md"
+  ],
+  "why": "foam seals"
+ },
+ {
+  "id": "F115",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G164",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D011",
+  "labels": [
+   "Papers/AdamW.md"
+  ],
+  "why": "decoupled weight decay"
+ },
+ {
+  "id": "G022",
+  "labels": [
+   "Travel/Tokyo stopover or not.md"
+  ],
+  "why": "layover"
+ },
+ {
+  "id": "F139",
+  "labels": [
+   "Cooking/Chili oil.md"
+  ],
+  "why": "chili oil temps"
+ },
+ {
+  "id": "D133",
+  "labels": [
+   "Ideas/论文 intro 写不出来.md"
+  ],
+  "why": "intro writing"
+ },
+ {
+  "id": "F153",
+  "labels": [
+   "Cycling/Gear ratios.md"
+  ],
+  "why": "gear inches"
+ },
+ {
+  "id": "G030",
+  "labels": [
+   "Travel/Dotonbori night.md"
+  ],
+  "why": "Osaka night"
+ },
+ {
+  "id": "G159",
+  "labels": [
+   "Money/Monthly budget.md"
+  ],
+  "why": "gym membership"
+ },
+ {
+  "id": "F076",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E043",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E110",
+  "labels": [
+   "Films/Drive My Car.md"
+  ],
+  "why": "Hamaguchi"
+ },
+ {
+  "id": "G168",
+  "labels": [
+   "People/Sam's parents visit.md"
+  ],
+  "why": "parents visit"
+ },
+ {
+  "id": "F035",
+  "labels": [
+   "Cooking/Knife sharpening.md"
+  ],
+  "why": "sharpening"
+ },
+ {
+  "id": "F175",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G099",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G137",
+  "labels": [
+   "Money/Monthly budget.md"
+  ],
+  "why": "gym membership"
+ },
+ {
+  "id": "E132",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E066",
+  "labels": [
+   "Tea/卢仝七碗茶歌.md"
+  ],
+  "why": "Lu Tong poem"
+ },
+ {
+  "id": "G042",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D087",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G160",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G148",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E106",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G098",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D038",
+  "labels": [
+   "Projects/Gripper/Finger tracking camera.md"
+  ],
+  "why": "camera fps"
+ },
+ {
+  "id": "D141",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D154",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F018",
+  "labels": [
+   "Home/Leaking kitchen tap.md"
+  ],
+  "why": "tap drip"
+ },
+ {
+  "id": "E138",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F117",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E128",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D138",
+  "labels": [
+   "Papers/批归一化 为什么有用.md"
+  ],
+  "why": "batchnorm"
+ },
+ {
+  "id": "F084",
+  "labels": [
+   "Cooking/东坡肉.md"
+  ],
+  "why": "pork belly braise"
+ },
+ {
+  "id": "E119",
+  "labels": [
+   "Books/The Soul of a New Machine.md"
+  ],
+  "why": "Kidder book"
+ },
+ {
+  "id": "E139",
+  "labels": [
+   "Go/Tournament day notes.md"
+  ],
+  "why": "tournament"
+ },
+ {
+  "id": "F154",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D050",
+  "labels": [
+   "Papers/苦涩的教训.md"
+  ],
+  "why": "bitter lesson"
+ },
+ {
+  "id": "D171",
+  "labels": [
+   "Code/JAX random keys.md"
+  ],
+  "why": "seeds in vmap"
+ },
+ {
+  "id": "E004",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F036",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E012",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F085",
+  "labels": [
+   "Home/Fix before spring.md"
+  ],
+  "why": "wardrobe sort"
+ },
+ {
+  "id": "D153",
+  "labels": [
+   "Code/slurm preemption.md"
+  ],
+  "why": "preempt checkpoint"
+ },
+ {
+  "id": "F046",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F047",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G157",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G172",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D085",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F081",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G051",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F132",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F166",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E151",
+  "labels": [
+   "Go/Sam learning the rules.md"
+  ],
+  "why": "teaching Sam go"
+ },
+ {
+  "id": "E058",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G136",
+  "labels": [
+   "Travel/青城山.md"
+  ],
+  "why": "mountain with Sam"
+ },
+ {
+  "id": "E104",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G100",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F082",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F040",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D076",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F095",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E099",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D028",
+  "labels": [
+   "Projects/Gripper/Slip detection idea.md"
+  ],
+  "why": "optical flow slip"
+ },
+ {
+  "id": "D026",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E107",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F168",
+  "labels": [
+   "Health/Magnesium trial.md"
+  ],
+  "why": "supplement sleep"
+ },
+ {
+  "id": "E135",
+  "labels": [
+   "Photography/外婆家的光.md"
+  ],
+  "why": "courtyard light"
+ },
+ {
+  "id": "E053",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D125",
+  "labels": [
+   "Home/洗衣机异响.md"
+  ],
+  "why": "washer noise"
+ },
+ {
+  "id": "G011",
+  "labels": [
+   "Chinese/Measure words cheat sheet.md"
+  ],
+  "why": "measure words"
+ },
+ {
+  "id": "F048",
+  "labels": [
+   "Health/饮食笔记 少油少辣.md",
+   "Health/体检报告.md"
+  ],
+  "why": "diet iron"
+ },
+ {
+  "id": "E003",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F120",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G003",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G078",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D118",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F119",
+  "labels": [
+   "Home/Fuse box 和灯泡.md"
+  ],
+  "why": "lamp trips circuit"
+ },
+ {
+  "id": "G101",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F162",
+  "labels": [
+   "Running/早起跑步还是下班跑.md"
+  ],
+  "why": "morning vs evening run"
+ },
+ {
+  "id": "F008",
+  "labels": [
+   "Cycling/Epping cafe stops.md"
+  ],
+  "why": "cafes"
+ },
+ {
+  "id": "G024",
+  "labels": [
+   "Money/Subscriptions audit.md"
+  ],
+  "why": "subscriptions"
+ },
+ {
+  "id": "G097",
+  "labels": [
+   "Private/ILR countdown.md"
+  ],
+  "why": "ILR days outside UK"
+ },
+ {
+  "id": "D086",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E076",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E092",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D017",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F125",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E118",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G110",
+  "labels": [
+   "Money/New bike decision.md"
+  ],
+  "why": "repair vs new bike"
+ },
+ {
+  "id": "E013",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E060",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E062",
+  "labels": [
+   "Music/Recording myself.md"
+  ],
+  "why": "recorded playing"
+ },
+ {
+  "id": "G076",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G147",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F014",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E071",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D071",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G107",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D110",
+  "labels": [
+   "Maths/凸集与凸函数.md",
+   "Maths/Convex optimisation.md"
+  ],
+  "why": "convexity"
+ },
+ {
+  "id": "G035",
+  "labels": [
+   "Travel/Long haul snacks.md"
+  ],
+  "why": "flight snacks"
+ },
+ {
+  "id": "E009",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F142",
+  "labels": [
+   "Health/银耳汤.md"
+  ],
+  "why": "tremella soup"
+ },
+ {
+  "id": "F023",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D081",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G108",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D147",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G135",
+  "labels": [
+   "Chinese/Sam 的 tone 练习.md",
+   "Chinese/Teaching Sam tones.md"
+  ],
+  "why": "tone practice with Sam"
+ },
+ {
+  "id": "E044",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F092",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F122",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F078",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G120",
+  "labels": [
+   "Home/Upstairs neighbours.md"
+  ],
+  "why": "drilling upstairs"
+ },
+ {
+  "id": "D100",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F149",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F039",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D057",
+  "labels": [
+   "Work/Lab/Marking rubric.md"
+  ],
+  "why": "scoring split"
+ },
+ {
+  "id": "E096",
+  "labels": [
+   "Photography/Scanner workflow.md"
+  ],
+  "why": "flatbed scanning"
+ },
+ {
+  "id": "G054",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F068",
+  "labels": [
+   "Running/Podcasts for long runs.md"
+  ],
+  "why": "long-run listening"
+ },
+ {
+  "id": "F163",
+  "labels": [
+   "Home/绿萝黄叶.md"
+  ],
+  "why": "pothos yellow"
+ },
+ {
+  "id": "D156",
+  "labels": [
+   "Code/profiling a training step.md"
+  ],
+  "why": "data loading bottleneck"
+ },
+ {
+  "id": "D055",
+  "labels": [
+   "Papers/GelSight.md"
+  ],
+  "why": "camera tactile skin"
+ },
+ {
+  "id": "E108",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D039",
+  "labels": [
+   "Papers/RT-2.md",
+   "Research/Robot learning/Action space choice.md"
+  ],
+  "why": "action tokens"
+ },
+ {
+  "id": "E146",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D109",
+  "labels": [
+   "Research/Robot learning/recording 命名.md"
+  ],
+  "why": "rename recordings"
+ },
+ {
+  "id": "E172",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G029",
+  "labels": [
+   "Money/Salary and pay scale.md"
+  ],
+  "why": "salary compare"
+ },
+ {
+  "id": "G095",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F071",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G092",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D001",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F155",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D093",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F053",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F121",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F150",
+  "labels": [
+   "Home/Frost plan.md"
+  ],
+  "why": "fig frost"
+ },
+ {
+  "id": "F011",
+  "labels": [
+   "Health/Ice or heat.md"
+  ],
+  "why": "physio ice heat"
+ },
+ {
+  "id": "G066",
+  "labels": [
+   "Travel/厦门转机.md"
+  ],
+  "why": "noodles layover"
+ },
+ {
+  "id": "F135",
+  "labels": [
+   "Health/Lab chair 腰疼.md"
+  ],
+  "why": "back pain chair"
+ },
+ {
+  "id": "E085",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D059",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E164",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E064",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G142",
+  "labels": [
+   "Chinese/李白和杜甫的区别.md"
+  ],
+  "why": "Li Bai vs Du Fu"
+ },
+ {
+  "id": "E097",
+  "labels": [
+   "Books/呐喊.md"
+  ],
+  "why": "Lu Xun"
+ },
+ {
+  "id": "D045",
+  "labels": [
+   "Papers/颗粒阻塞抓手.md"
+  ],
+  "why": "jamming gripper"
+ },
+ {
+  "id": "G112",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D164",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D122",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G167",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D096",
+  "labels": [
+   "Research/Robot learning/Teleop data collection setup.md"
+  ],
+  "why": "timestamp sync"
+ },
+ {
+  "id": "D072",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D034",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F101",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G165",
+  "labels": [
+   "People/Priya baby gift.md"
+  ],
+  "why": "baby gift"
+ },
+ {
+  "id": "F169",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F173",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D161",
+  "labels": [
+   "Code/pytest fixtures.md"
+  ],
+  "why": "parametrize tmp_path"
+ },
+ {
+  "id": "E126",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G027",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D049",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F097",
+  "labels": [
+   "Home/洗衣机异响.md"
+  ],
+  "why": "washer clatter"
+ },
+ {
+  "id": "D172",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D094",
+  "labels": [
+   "Code/清华源 mirror.md"
+  ],
+  "why": "pip mirror"
+ },
+ {
+  "id": "G119",
+  "labels": [
+   "Private/Salary negotiation outcome.md"
+  ],
+  "why": "salary outcome"
+ },
+ {
+  "id": "D174",
+  "labels": [
+   "Projects/Gripper/PETG or PLA.md"
+  ],
+  "why": "warping brim"
+ },
+ {
+  "id": "D139",
+  "labels": [
+   "Projects/Gripper/Strain limiting layer.md"
+  ],
+  "why": "strain layer"
+ },
+ {
+  "id": "E001",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D107",
+  "labels": [
+   "Code/wandb sweeps.md"
+  ],
+  "why": "bayes sweep"
+ },
+ {
+  "id": "F017",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D043",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E063",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E011",
+  "labels": [
+   "Go/Rank tracker.md",
+   "Go/棋力进步计划.md"
+  ],
+  "why": "rating tracking"
+ },
+ {
+  "id": "E021",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G143",
+  "labels": [
+   "Home/Upstairs neighbours.md"
+  ],
+  "why": "drilling upstairs"
+ },
+ {
+  "id": "D170",
+  "labels": [
+   "Code/jq recipes.md"
+  ],
+  "why": "json filters"
+ },
+ {
+  "id": "D115",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E100",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D041",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E008",
+  "labels": [
+   "Photography/Home developing or send out.md"
+  ],
+  "why": "darkroom costs"
+ },
+ {
+  "id": "F066",
+  "labels": [
+   "Cooking/四川泡菜.md",
+   "Cooking/腌菜盐度计算.md"
+  ],
+  "why": "pickle salt"
+ },
+ {
+  "id": "F041",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D003",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G154",
+  "labels": [
+   "Money/Salary and pay scale.md"
+  ],
+  "why": "salary compare"
+ },
+ {
+  "id": "D010",
+  "labels": [
+   "Maths/Reparameterisation trick.md"
+  ],
+  "why": "reparam"
+ },
+ {
+  "id": "G008",
+  "labels": [
+   "People/爸爸的膝盖.md"
+  ],
+  "why": "dad limp"
+ },
+ {
+  "id": "F089",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F107",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F064",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E175",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E047",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E163",
+  "labels": [
+   "Books/万历十五年.md"
+  ],
+  "why": "1587"
+ },
+ {
+  "id": "D044",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G017",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E046",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G162",
+  "labels": [
+   "Money/Salary and pay scale.md"
+  ],
+  "why": "pay step"
+ },
+ {
+  "id": "G014",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G002",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G153",
+  "labels": [
+   "People/Okafor one to one prep.md"
+  ],
+  "why": "supervisor check-in"
+ },
+ {
+  "id": "F103",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D036",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F145",
+  "labels": [
+   "Home/晒被子 duvet.md"
+  ],
+  "why": "airing bedding"
+ },
+ {
+  "id": "G025",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G036",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D158",
+  "labels": [
+   "Code/git bisect.md"
+  ],
+  "why": "bisect"
+ },
+ {
+  "id": "D008",
+  "labels": [
+   "Code/汉字练习表 script.md"
+  ],
+  "why": "tracing sheets script"
+ },
+ {
+  "id": "F099",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D095",
+  "labels": [
+   "Projects/Gripper/Noise in pressure readings.md"
+  ],
+  "why": "low-pass filter"
+ },
+ {
+  "id": "D035",
+  "labels": [
+   "Projects/Gripper/Cure time vs temperature.md"
+  ],
+  "why": "oven cure"
+ },
+ {
+  "id": "D074",
+  "labels": [
+   "Maths/SVD for the gripper data.md"
+  ],
+  "why": "low-rank PCA"
+ },
+ {
+  "id": "D105",
+  "labels": [
+   "Work/Lab/期中监考.md"
+  ],
+  "why": "invigilation"
+ },
+ {
+  "id": "F127",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D006",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F038",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G010",
+  "labels": [
+   "Money/记账方法.md"
+  ],
+  "why": "sunday spreadsheet"
+ },
+ {
+  "id": "D108",
+  "labels": [
+   "Research/Robot learning/强化学习名词表.md",
+   "Research/Robot learning/RL 入门 notes.md"
+  ],
+  "why": "policy gradient baseline"
+ },
+ {
+  "id": "E115",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D061",
+  "labels": [
+   "Code/ROS 2 QoS mismatch.md"
+  ],
+  "why": "qos"
+ },
+ {
+  "id": "E024",
+  "labels": [
+   "Music/Fingerpicking pattern.md"
+  ],
+  "why": "thumb independence"
+ },
+ {
+  "id": "G132",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F161",
+  "labels": [
+   "Cycling/骑车 thinking time.md"
+  ],
+  "why": "ideas while cycling"
+ },
+ {
+  "id": "D063",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D064",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D073",
+  "labels": [
+   "Projects/Gripper/Burst pressure test.md"
+  ],
+  "why": "burst test"
+ },
+ {
+  "id": "G161",
+  "labels": [
+   "People/舅舅一家.md"
+  ],
+  "why": "uncle visit"
+ },
+ {
+  "id": "D135",
+  "labels": [
+   "Papers/Hindsight replay.md"
+  ],
+  "why": "HER"
+ },
+ {
+  "id": "G001",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F021",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D046",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E114",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D032",
+  "labels": [
+   "Maths/Gradient of log det.md"
+  ],
+  "why": "log det"
+ },
+ {
+  "id": "E121",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E031",
+  "labels": [
+   "Books/人间词话 王国维.md"
+  ],
+  "why": "three realms"
+ },
+ {
+  "id": "D068",
+  "labels": [
+   "Maths/Cholesky and sampling.md"
+  ],
+  "why": "correlated noise"
+ },
+ {
+  "id": "D129",
+  "labels": [
+   "Ideas/Newsletter for lab.md"
+  ],
+  "why": "lab newsletter"
+ },
+ {
+  "id": "F072",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E173",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D121",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F133",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E144",
+  "labels": [
+   "Films/Shogun.md"
+  ],
+  "why": "Shogun"
+ },
+ {
+  "id": "G056",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F001",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D143",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F025",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G094",
+  "labels": [
+   "People/外婆.md"
+  ],
+  "why": "grandmother hearing, poems"
+ },
+ {
+  "id": "E083",
+  "labels": [
+   "Chinese/Watching films without subtitles.md"
+  ],
+  "why": "subtitles"
+ },
+ {
+  "id": "E041",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F165",
+  "labels": [
+   "Cycling/Bike lock.md"
+  ],
+  "why": "lock choice"
+ },
+ {
+  "id": "G052",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G079",
+  "labels": [
+   "Money/爸妈的医保和养老.md"
+  ],
+  "why": "parents insurance"
+ },
+ {
+  "id": "E078",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F024",
+  "labels": [
+   "Running/Parkrun Hackney Marshes.md"
+  ],
+  "why": "parkrun"
+ },
+ {
+  "id": "E169",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F146",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F016",
+  "labels": [
+   "Running/Garmin or phone.md"
+  ],
+  "why": "watch for race"
+ },
+ {
+  "id": "F009",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D119",
+  "labels": [
+   "Research/Robot learning/Gripper state in action vector.md"
+  ],
+  "why": "gripper bit loss"
+ },
+ {
+  "id": "E059",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D163",
+  "labels": [
+   "Research/World models/Action repeat.md"
+  ],
+  "why": "frames per command"
+ },
+ {
+  "id": "G138",
+  "labels": [
+   "Chinese/平仄入门.md"
+  ],
+  "why": "ping ze"
+ },
+ {
+  "id": "E148",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D062",
+  "labels": [
+   "Maths/Wasserstein vs KL.md"
+  ],
+  "why": "wasserstein"
+ },
+ {
+  "id": "D005",
+  "labels": [
+   "Papers/Go AIs can be beaten.md"
+  ],
+  "why": "adversarial go"
+ },
+ {
+  "id": "G113",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D024",
+  "labels": [
+   "Maths/trace trick.md"
+  ],
+  "why": "trace trick"
+ },
+ {
+  "id": "D111",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D080",
+  "labels": [
+   "Health/Health admin.md"
+  ],
+  "why": "dentist"
+ },
+ {
+  "id": "G122",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E030",
+  "labels": [
+   "Tea/福鼎白茶.md"
+  ],
+  "why": "aged white tea shop"
+ },
+ {
+  "id": "F075",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F052",
+  "labels": [
+   "Home/Winter heating costs.md"
+  ],
+  "why": "draught excluder"
+ },
+ {
+  "id": "G015",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D067",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F126",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G155",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G134",
+  "labels": [
+   "Travel/京都的茶室.md"
+  ],
+  "why": "matcha room"
+ },
+ {
+  "id": "E038",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G173",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E048",
+  "labels": [
+   "Go/周日和爸爸下棋.md"
+  ],
+  "why": "game with dad"
+ },
+ {
+  "id": "E095",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E113",
+  "labels": [
+   "Money/买围棋棋盘.md"
+  ],
+  "why": "wooden board"
+ },
+ {
+  "id": "E088",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F152",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D117",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D131",
+  "labels": [
+   "Code/bf16 vs fp16.md"
+  ],
+  "why": "bf16 NaN"
+ },
+ {
+  "id": "F058",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D167",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F060",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G115",
+  "labels": [
+   "Home/Fuse box 和灯泡.md"
+  ],
+  "why": "power cut fuse box"
+ },
+ {
+  "id": "D137",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F158",
+  "labels": [
+   "Cycling/Puncture repair.md"
+  ],
+  "why": "puncture steps"
+ },
+ {
+  "id": "F026",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D031",
+  "labels": [
+   "Research/Robot learning/EMA weights.md"
+  ],
+  "why": "EMA"
+ },
+ {
+  "id": "F112",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F151",
+  "labels": [
+   "Health/Sleep debt maths.md"
+  ],
+  "why": "sleep hours"
+ },
+ {
+  "id": "F098",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E101",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E117",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "D168",
+  "labels": [
+   "Papers/Chinchilla.md"
+  ],
+  "why": "compute scaling"
+ },
+ {
+  "id": "G083",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G163",
+  "labels": [
+   "Private/Therapy session 1.md"
+  ],
+  "why": "first counselling"
+ },
+ {
+  "id": "E089",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E167",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F012",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F091",
+  "labels": [
+   "Running/Taper.md"
+  ],
+  "why": "taper"
+ },
+ {
+  "id": "F069",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G117",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E073",
+  "labels": [
+   "Tea/龙井.md"
+  ],
+  "why": "Longjing"
+ },
+ {
+  "id": "D021",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F093",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F172",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G082",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "G139",
+  "labels": [
+   "Health/Jet lag after Chengdu.md"
+  ],
+  "why": "jet lag"
+ },
+ {
+  "id": "G087",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F109",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "F113",
+  "labels": [],
+  "why": "no note about this"
+ },
+ {
+  "id": "E084",
+  "labels": [
+   "Tea/岩茶焙火.md"
+  ],
+  "why": "roast levels"
+ },
+ {
+  "id": "G018",
+  "labels": [
+   "Travel/Fushimi Inari at dawn.md"
+  ],
+  "why": "torii at dawn"
+ }
+]

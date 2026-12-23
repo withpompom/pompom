@@ -1,0 +1,4 @@
+worker-1  | 09:31:04 INFO claimed export batch=exp-71
+worker-1  | 09:31:05 INFO rendered pages=18 images=6
+worker-1  | 09:31:05 INFO uploaded archive bytes=841913
+worker-1  | 09:31:06 INFO released lease batch=exp-71

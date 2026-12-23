@@ -1,0 +1,6 @@
+import strutils, tables
+proc countStations(lines: seq[string]): CountTable[string] =
+  for line in lines:
+    let fields = line.split('\t')
+    if fields.len >= 2:
+      result.inc(fields[0])

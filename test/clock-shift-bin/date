@@ -1,0 +1,17 @@
+#!/bin/sh
+# The shell's half of test/clock-shift.mjs: `date` with no time of its own given shows the shifted
+# clock (POMPOM_TEST_OFFSET_S seconds from the real one), so a script a test runs agrees with Node.
+# BSD date (macOS) takes -r <seconds>, GNU date (Linux) -d @<seconds>. Tests only.
+real=/bin/date
+[ -x "$real" ] || real=/usr/bin/date
+# A time of its own: -d, -r, -f, -j or -s, alone or among other short options (-ud), or a long one.
+for a in "$@"; do
+  case $a in
+    --date* | --file* | --reference* | --set*) exec "$real" "$@" ;;
+    --*) ;;
+    -*[drfjs]*) exec "$real" "$@" ;;
+  esac
+done
+now=$(( $("$real" +%s) + ${POMPOM_TEST_OFFSET_S:-0} ))
+if [ "$(uname)" != Linux ]; then exec "$real" -r "$now" "$@"; fi
+exec "$real" -d "@$now" "$@"

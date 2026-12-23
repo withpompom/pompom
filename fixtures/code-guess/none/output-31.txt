@@ -1,0 +1,7 @@
+./reports
+├── april
+│   ├── stations.csv
+│   └── summary.pdf
+└── may
+    └── pending.md
+2 directories, 3 files

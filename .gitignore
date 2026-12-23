@@ -1,0 +1,21 @@
+node_modules/
+dist/
+build/
+coverage/
+.pompom/
+.DS_Store
+*.log
+.env
+.env.*
+*.tsbuildinfo
+.claude/worktrees/
+scripts/gen/.spend.json
+scripts/gen/.cache/
+design/screens/out/
+design/screens/history/
+
+.out/
+# Local previews of the mascot downloads. The deploy copy gets its own files.
+/site/public/mascot/*.zip
+/site/public/mascot/*.3mf
+/site/public/mascot/*.stl

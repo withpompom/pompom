@@ -1,0 +1,6 @@
+type Status = 'waiting' | 'running' | 'done';
+const labels: Record<Status, string> = {
+  waiting: '等待开始',
+  running: '正在处理',
+  done: '已经完成',
+};

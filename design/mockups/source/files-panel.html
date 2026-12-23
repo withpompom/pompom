@@ -1,0 +1,159 @@
+<title>Pompom Files Panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: the page frames two renderings of Pompom's Note screen (light, then dark) with the Files panel open at the left. The frames keep Pompom's own fixed palettes; the page around them follows the viewer's theme. */
+:root { --pg:#E9EBEF; --pg-ink:#16181D; --pg-muted:#4A5060; --pg-line:#D2D6DE;
+  --serif:"Newsreader", Georgia, serif; --sans:"IBM Plex Sans", -apple-system, "Helvetica Neue", Arial, sans-serif; --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --pg:#0B0D11; --pg-ink:#E8E6E1; --pg-muted:#9CA2AE; --pg-line:#2D323C; color-scheme:dark; } }
+:root[data-theme="dark"] { --pg:#0B0D11; --pg-ink:#E8E6E1; --pg-muted:#9CA2AE; --pg-line:#2D323C; color-scheme:dark; }
+* { box-sizing:border-box; }
+body { background:var(--pg); color:var(--pg-ink); font-family:var(--sans); margin:0; }
+.wrap { max-width:1240px; margin:0 auto; padding-inline:16px; padding-block:36px 64px; display:flex; flex-direction:column; gap:28px; }
+.intro { display:flex; flex-direction:column; gap:8px; max-width:70ch; }
+.intro .eyebrow { font-family:var(--mono); font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--pg-muted); }
+.intro h1 { font-family:var(--serif); font-weight:500; font-size:clamp(28px,4.5vw,38px); margin:0; line-height:1.1; }
+.intro p { margin:0; color:var(--pg-muted); line-height:1.55; }
+.label { font-family:var(--mono); font-size:12px; color:var(--pg-muted); letter-spacing:.05em; text-transform:uppercase; }
+.scroll { overflow-x:auto; border-radius:12px; border:1px solid var(--pg-line); }
+
+/* The app frame: Pompom's own tokens, fixed per frame. */
+.app { --ground:#F2F3F5; --card:#FFFFFF; --line:#D9DCE3; --ink:#16181D; --muted:#4A5060; --muted2:#6B7180; --agent:#2F4FD0; --agent-soft:#EEF1FC; --hover:#E8EAEE; --sel:#E2E5EB; --lock:#6B7180;
+  width:1180px; background:var(--ground); color:var(--ink); font-family:var(--sans); }
+.app.dark { --ground:#101216; --card:#181B21; --line:#2D323C; --ink:#E8E6E1; --muted:#B6BAC4; --muted2:#9CA2AE; --agent:#8FA4FF; --agent-soft:#1D2338; --hover:#1F232B; --sel:#262B34; --lock:#9CA2AE; }
+.top { height:60px; display:flex; align-items:center; gap:28px; padding:0 24px; border-bottom:1px solid var(--line); background:var(--card); }
+.brand { display:flex; align-items:center; gap:10px; font-family:var(--serif); font-size:22px; font-weight:600; }
+.brand i { width:28px; height:28px; border-radius:50%; background:var(--ground); border:1px solid var(--line); display:block; }
+.nav { display:flex; gap:22px; font-size:15px; color:var(--muted); }
+.bar { flex:1; height:40px; border:1px solid var(--line); border-radius:8px; display:flex; align-items:center; justify-content:space-between; padding:0 14px; color:var(--muted2); font-size:14px; }
+.bar kbd { font-family:var(--mono); font-size:11px; }
+.body { display:grid; grid-template-columns:268px 1fr; gap:0; min-height:820px; }
+
+/* The Files column. */
+.col { border-right:1px solid var(--line); padding:18px 12px 18px 16px; display:flex; flex-direction:column; gap:10px; font-size:14px; }
+.tabs { display:flex; gap:4px; background:var(--hover); padding:3px; border-radius:8px; }
+.tabs span { flex:1; text-align:center; padding:6px 0; border-radius:6px; color:var(--muted); font-size:13.5px; font-weight:500; }
+.tabs span.on { background:var(--card); color:var(--ink); box-shadow:0 1px 2px rgba(0,0,0,.08); }
+.filter { height:34px; border:1px solid var(--line); border-radius:7px; display:flex; align-items:center; padding:0 10px; color:var(--muted2); font-size:13.5px; background:var(--card); }
+.grp { font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted2); margin:8px 0 2px 6px; }
+.tree { display:flex; flex-direction:column; }
+.row { display:flex; align-items:center; gap:6px; min-height:30px; padding:0 6px; border-radius:6px; white-space:nowrap; }
+.row:hover { background:var(--hover); }
+.row.cur { background:var(--sel); font-weight:500; }
+.row.cur::before { content:""; width:3px; height:16px; border-radius:2px; background:var(--ink); margin-left:-4px; margin-right:1px; }
+.ind1 { padding-left:22px; } .ind2 { padding-left:38px; } .ind3 { padding-left:54px; }
+.chev { width:12px; color:var(--muted2); font-size:10px; flex:none; text-align:center; }
+.fold { width:15px; height:12px; flex:none; border:1.4px solid var(--muted2); border-radius:2px 3px 3px 3px; position:relative; }
+.fold::before { content:""; position:absolute; left:-1.4px; top:-4px; width:6px; height:3px; border:1.4px solid var(--muted2); border-bottom:none; border-radius:2px 2px 0 0; }
+.name { overflow:hidden; text-overflow:ellipsis; flex:1; min-width:0; }
+.meta { font-family:var(--mono); font-size:11px; color:var(--muted2); font-variant-numeric:tabular-nums; }
+.dot { width:5px; height:5px; border-radius:50%; background:var(--muted2); flex:none; opacity:.8; }
+.lock { width:9px; height:7px; border:1.4px solid var(--lock); border-radius:2px; position:relative; flex:none; margin-top:3px; }
+.lock::before { content:""; position:absolute; left:0.5px; top:-5px; width:5px; height:5px; border:1.4px solid var(--lock); border-bottom:none; border-radius:4px 4px 0 0; }
+.file { color:var(--muted); font-size:13px; }
+.file .name::before { content:"↳ "; color:var(--muted2); }
+.agent { color:var(--agent); }
+.agent .name { text-decoration:underline dashed var(--agent); text-underline-offset:3px; }
+.quiet { color:var(--muted2); font-size:13px; }
+.made { font-family:var(--mono); font-size:10px; color:var(--muted2); border:1px solid var(--line); border-radius:4px; padding:0 4px; }
+.undo { margin-top:auto; font-size:13px; color:var(--muted); display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--line); padding-top:12px; }
+.undo b { font-weight:500; color:var(--ink); text-decoration:underline; text-underline-offset:3px; }
+
+/* The note. */
+.main { padding:28px 40px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:44px 64px 56px; max-width:760px; }
+.path { font-family:var(--mono); font-size:12px; color:var(--muted); letter-spacing:.04em; }
+.card h2 { font-family:var(--serif); font-weight:500; font-size:44px; margin:10px 0 12px; line-height:1.05; }
+.facts { display:flex; gap:14px; color:var(--muted); font-size:14.5px; margin-bottom:26px; }
+.card p { font-family:var(--serif); font-size:20px; line-height:1.7; margin:0 0 18px; max-width:66ch; }
+.card h3 { font-family:var(--serif); font-weight:600; font-size:26px; margin:30px 0 12px; }
+.card a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
+.card ol { font-family:var(--serif); font-size:20px; line-height:1.7; margin:0; padding-left:28px; }
+
+.notes { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+.notes div { background:var(--pg); border:1px solid var(--pg-line); border-radius:10px; padding:14px 16px; display:flex; flex-direction:column; gap:4px; min-width:0; }
+.notes b { font-weight:600; font-size:14.5px; }
+.notes span { color:var(--pg-muted); font-size:14px; line-height:1.5; }
+</style>
+
+<div class="wrap">
+  <div class="intro">
+    <span class="eyebrow">Pompom · Files panel · mockup on 14 October 2026</span>
+    <h1>Files, beside the note</h1>
+    <p>The Note screen with the Files panel open, in light and then dark. It follows <code>docs/files-panel-plan.md</code> (draft 5). Say what to change before the screen is built.</p>
+  </div>
+
+  <div class="notes">
+    <div><b>One column, two tabs</b><span>Files and Contents share the column. It remembers the last tab you used and opens at the note you are in, marked in ink.</span></div>
+    <div><b>Quiet signs</b><span>A faint dot means changed in the last day. Numbers count open tasks. Private has a lock and Inbox a count. An agent's note is blue dashed until you write in it.</span></div>
+    <div><b>Files under their notes</b><span>A picture shows under the note that uses it. Other files are one quiet row. Pompom's own folders say so instead of offering Rename.</span></div>
+    <div><b>Every action undoes</b><span>After a move the line at the bottom says what happened and offers Undo. It never takes the focus from your writing.</span></div>
+  </div>
+
+  <span class="label">Light</span>
+  <div class="scroll">
+    <div class="app" id="light"></div>
+  </div>
+  <span class="label">Dark</span>
+  <div class="scroll">
+    <div class="app dark" id="dark"></div>
+  </div>
+</div>
+
+<template id="screen">
+  <div class="top">
+    <span class="brand"><i></i>Pompom</span>
+    <span class="nav"><span>Today</span><span>Graph</span></span>
+    <span class="bar">Ask, search, or tell Pompom what to do <kbd>Cmd K</kbd></span>
+  </div>
+  <div class="body">
+    <aside class="col" aria-label="Files">
+      <div class="tabs"><span class="on">Files</span><span>Contents</span></div>
+      <div class="filter">Filter notes and folders</div>
+      <div class="grp">Pinned</div>
+      <div class="tree">
+        <div class="row"><span class="chev"></span><span class="name">World models</span></div>
+        <div class="row"><span class="chev"></span><span class="name">Reading list 2026</span><span class="meta">3</span></div>
+      </div>
+      <div class="grp">Vault</div>
+      <div class="tree">
+        <div class="row"><span class="chev">▸</span><span class="fold"></span><span class="name">Daily</span><span class="made">Pompom</span></div>
+        <div class="row"><span class="chev">▸</span><span class="fold"></span><span class="name">Inbox</span><span class="meta">3 new</span></div>
+        <div class="row"><span class="chev">▸</span><span class="fold"></span><span class="name">Private</span><span class="lock"></span></div>
+        <div class="row"><span class="chev">▾</span><span class="fold"></span><span class="name">Robotics</span><span class="meta">2</span></div>
+        <div class="row ind1"><span class="chev">▾</span><span class="fold"></span><span class="name">World models</span><span class="dot"></span></div>
+        <div class="row ind2 cur"><span class="chev"></span><span class="name">World models</span><span class="dot"></span></div>
+        <div class="row ind2"><span class="chev"></span><span class="name">Planning in imagination</span></div>
+        <div class="row ind3 file"><span class="name">planner-diagram.png</span></div>
+        <div class="row ind2"><span class="chev"></span><span class="name">Sim-to-real transfer</span><span class="meta">1</span></div>
+        <div class="row ind2 agent"><span class="chev"></span><span class="name">Weekly digest, 12 Oct</span></div>
+        <div class="row ind2 quiet"><span class="chev"></span><span class="name">4 pictures, 1 PDF</span></div>
+        <div class="row ind1"><span class="chev">▸</span><span class="fold"></span><span class="name">Hardware</span><span class="meta">1</span></div>
+        <div class="row ind1"><span class="chev"></span><span class="name">世界模型论文笔记</span></div>
+        <div class="row"><span class="chev">▸</span><span class="fold"></span><span class="name">Research</span></div>
+        <div class="row"><span class="chev">▸</span><span class="fold"></span><span class="name">Attachments</span><span class="made">Pompom</span></div>
+      </div>
+      <div class="grp">Pompom's own</div>
+      <div class="tree">
+        <div class="row quiet"><span class="chev"></span><span class="name">AGENTS.md · pompom.yaml</span></div>
+        <div class="row quiet"><span class="chev"></span><span class="name">Trash</span><span class="meta">6</span></div>
+      </div>
+      <div class="undo"><span>Moved 2 notes to Robotics</span><b>Undo</b></div>
+    </aside>
+    <main class="main">
+      <article class="card">
+        <div class="path">ROBOTICS / WORLD MODELS</div>
+        <h2>World models</h2>
+        <div class="facts"><span>Edited today</span><span>3 backlinks</span></div>
+        <p>A world model is a learned simulator. Given the current state and an action, it predicts what happens next, so an agent can try plans inside the model before trying them in the world.</p>
+        <h3>Why it matters for robots</h3>
+        <p>Real trials are slow and break hardware. Planning in a model is cheap, which is why it pairs so naturally with <a>Sim-to-real transfer</a>.</p>
+        <ol><li>Learn the model</li><li>Plan inside it</li></ol>
+      </article>
+    </main>
+  </div>
+</template>
+<script>
+const t = document.getElementById("screen");
+for (const id of ["light", "dark"]) document.getElementById(id).append(t.content.cloneNode(true));
+</script>

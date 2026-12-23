@@ -1,0 +1,7 @@
+import sequtils, strformat
+type Reading = object
+  station: string
+  voltage: float
+  accepted: bool
+let valid = readings.filterIt(it.accepted)
+echo &"accepted {valid.len} readings from the current batch"

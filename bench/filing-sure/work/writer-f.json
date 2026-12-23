@@ -1,0 +1,1752 @@
+[
+  {
+    "id": "S1251",
+    "lang": "mixed",
+    "text": "Twenty minute routine 其实 not working：我 total 弹了 12 分钟，剩下八分钟刷手机。得 restructure。",
+    "homes": ["Music/Twenty minute routine.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1252",
+    "lang": "mixed",
+    "text": "手机屏幕坏了一角，£89 repair，决定 live with it。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S1253",
+    "lang": "mixed",
+    "text": "[[Robot films rant#What films get wrong]] 补一条：Ex Machina 的手其实还行，at least 有 compliance 的样子，但 Ava 走路太 smooth。",
+    "homes": ["Films/Robot films rant.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1254",
+    "lang": "mixed",
+    "text": "Watering schedule 要更新：orchids 周日，snake plant 两周一次，绿萝 weekly，薄荷 every 3 days in summer。",
+    "homes": ["Home/Watering schedule.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1255",
+    "lang": "mixed",
+    "text": "新实验 folder 命名：experiment_YYYYMMDD_desc，已经和 Tom 统一了。 #code/python #code/tools",
+    "homes": ["Code/实验记录 workflow.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1256",
+    "lang": "mixed",
+    "text": "[[Reading list soft grippers#Classics]] 又加了一篇：Shepherd 的 untethered soft robot，还是 combustion 驱动的，very different from PneuNets。",
+    "homes": ["Projects/Gripper/Reading list soft grippers.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1257",
+    "lang": "mixed",
+    "text": "今天 Tom 说 \"你看起来 tired\"，我 say 没事。其实 slept 5 小时，but 不想 explain。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S1258",
+    "lang": "mixed",
+    "text": "实验室安全检查要提交的表格在 Marta 那里，周五前签字。 #work/meeting",
+    "homes": ["Work/Meetings/2026-08-25 实验室安全.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1259",
+    "lang": "mixed",
+    "text": "给 Sam 讲的 的，他还是 confused。回头想想，Why 的 is hard to teach 的原因可能是我也说不清楚。",
+    "homes": ["Chinese/Why 的 is hard to teach.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1260",
+    "lang": "mixed",
+    "text": "Sam 今天问\"robot 会不会疼\"，我一时答不上来。soft 是不是就 less painful？有意思。 #project/gripper",
+    "homes": ["Projects/Gripper/Sam 问 soft robotics 是什么.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1261",
+    "lang": "mixed",
+    "text": "今天 pi 日，Sam 买了个 apple pie 庆祝，我说 π 才不是 pie。他 ignore 我。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S1262",
+    "lang": "mixed",
+    "text": "[[回家前 to-do]] 的 flights seat 订好了，窗边；机场 pickup 舅舅可以，所以爸爸不用来了，省得他 worry。",
+    "homes": ["Travel/回家前 to-do.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1263",
+    "lang": "mixed",
+    "text": "GPT-3 few-shot 那篇我 only 读了 abstract 和 figure 1，要找时间 read properly，especially 附录。",
+    "homes": ["Papers/GPT-3 few-shot.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1264",
+    "lang": "mixed",
+    "text": "四足机器人 sim2real 读后 之后，我 cc 了 Tom：他 doing 类似 thing for soft fingers。",
+    "homes": ["Papers/四足机器人 sim2real 读后.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1265",
+    "lang": "mixed",
+    "text": "行李要记得带绿茶送舅舅，and 药，上次差点忘。 #travel/china",
+    "homes": ["Travel/回家前 to-do.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1266",
+    "lang": "mixed",
+    "text": "昨晚终于把 GPT-3 few-shot 读完，附录里 sample 的 failure cases 才是最 interesting 的部分。",
+    "homes": ["Papers/GPT-3 few-shot.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1267",
+    "lang": "mixed",
+    "text": "Pinyin 输入法 vs 手写 这个 experiment 第 10 天，手写 slower，but 我 remember 笔画 better。",
+    "homes": ["Chinese/Pinyin 输入法 vs 手写.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1268",
+    "lang": "mixed",
+    "text": "Wei 的 PR 里 magic numbers 太多，想让他理解为什么要有 constants 文件。 #code/python",
+    "homes": ["Code/Wei 的 code review.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1269",
+    "lang": "mixed",
+    "text": "#pacing 这个词最近出现太多：跑步、写 paper、甚至 meetings。我是不是该先自己 slow down？",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S1270",
+    "lang": "mixed",
+    "text": "Am pentatonic box 2 今天开始，和 box 1 的连接点在第七品，要画个 fretboard 图。 #music/guitar #music/practice",
+    "homes": ["Music/Pentatonic box 1.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1271",
+    "lang": "mixed",
+    "text": "中学课本里选了呐喊里的几篇，现在 re-read 全本，才 realise 老师当年没讲 \"白光\" 那篇，I wonder why they skipped it。",
+    "homes": ["Books/呐喊.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1272",
+    "lang": "mixed",
+    "text": "X100V 的 Fuji 色彩模拟 recipes 里，我最常用的是 Classic Neg，but 今天试了 Kodachrome 配方，warm。",
+    "homes": ["Photography/Fuji 色彩模拟 recipes.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1273",
+    "lang": "mixed",
+    "text": "这周又想家了，每次 Sunday call 之后都这样，I just sit there for a while。 #writing",
+    "homes": ["Ideas/想家.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1274",
+    "lang": "mixed",
+    "text": "ELBO 的两项一个 reconstruction，一个 KL，这次记住了不要反过来。 #maths #maths/probability",
+    "homes": ["Maths/變分推斷 notes.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1275",
+    "lang": "mixed",
+    "text": "Sam 问 soft robotics 是什么 那次，其实我说 wrong 了一个 point：silicone 不是 \"rubber\"。",
+    "homes": ["Projects/Gripper/Sam 问 soft robotics 是什么.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1276",
+    "lang": "mixed",
+    "text": "[[Spring balcony 计划]]：紫苏 seeds 买到了，£3，比预算低。泥炭土 还是要 Sam 帮忙搬，周末 on Saturday。",
+    "homes": ["Home/Spring balcony 计划.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1277",
+    "lang": "mixed",
+    "text": "Prince Charles 今晚放 Stalker？没看过，maybe 周五去 late show。 #films",
+    "homes": ["Films/Cinema trips London.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1278",
+    "lang": "mixed",
+    "text": "更新 [[matplotlib for papers]]：submission 的 figure 要 vector PDF，且 font size 至少 8pt，不然 reviewer 看不清。",
+    "homes": ["Code/matplotlib for papers.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1279",
+    "lang": "mixed",
+    "text": "周六的 dinner 想把鱼片腌制时间缩短到 10 分钟，因为上次太久，肉变 mushy 了。试试蛋清加淀粉 1:1。 #cooking/sichuan",
+    "homes": ["Cooking/水煮鱼.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1280",
+    "lang": "mixed",
+    "text": "Spent two hours on the OPT form and I still don't know whether to tick yes or no. 明天问 Marta。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S1281",
+    "lang": "mixed",
+    "text": "昨天路过一家新开的 bubble tea 店，排队十个人，不想排。Sam 说 \"tea is tea\"，我 sneer 一下。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S1282",
+    "lang": "mixed",
+    "text": "Mum 的 mapo 其实不用高汤，just water 加豆瓣酱炒出红油，味道比我的 cleaner。下次照做。 #cooking/recipe #cooking/sichuan",
+    "homes": ["Cooking/Mum 的比例 vs mine.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1283",
+    "lang": "mixed",
+    "text": "[[Fujian trip 茶山 notes]] 里炭火焙的部分我想补一个 detail：师傅说 \"三分做青，七分焙火\"，but I am not sure 是不是这个顺序，要 check 一下。",
+    "homes": ["Tea/Fujian trip 茶山 notes.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1284",
+    "lang": "mixed",
+    "text": "对局里又被牵着走了。回头看 [[Sente 先手#Exercise]]：pause for three seconds 再应，结果这盘真的 worked，对方一个 threat 我直接 ignore 了，won by half a point。",
+    "homes": ["Go/Sente 先手.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1285",
+    "lang": "mixed",
+    "text": "Dad 的 Mengding，[[周日 tea with 爸妈]] 里记过：first rinse 只要 10 秒。今天我照着做，真的 clearer，爸说\"你学会了\"，开心。",
+    "homes": ["Tea/周日 tea with 爸妈.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1286",
+    "lang": "mixed",
+    "text": "Sam 的中文电影入门 还缺 documentary，推荐 maybe《舌尖上的中国》，but 太快。",
+    "homes": ["Films/Sam 的中文电影入门.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1287",
+    "lang": "mixed",
+    "text": "写 rebuttal 时发现 [[Rebuttal draft 思路]] 里 Reviewer 1 那段太 defensive 了，改成先 concede sample size，再 show variance across seeds。",
+    "homes": ["Research/Robot learning/Rebuttal draft 思路.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1288",
+    "lang": "mixed",
+    "text": "和 Sam 喝了一壶老白茶，他说像\"干草加蜂蜜\"，actually 不错的描述。 #tea",
+    "homes": ["Tea/和 Sam 喝茶.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1289",
+    "lang": "mixed",
+    "text": "买了本新笔记本，A5，点阵，用来记 random thoughts。不要 organize，就 write。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S1290",
+    "lang": "mixed",
+    "text": "matplotlib 的 colour cycle 改成 Okabe-Ito，colourblind 友好，draft 里每张图都要改。 #code #code/python",
+    "homes": ["Code/matplotlib for papers.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1291",
+    "lang": "mixed",
+    "text": "对比了一下，Mum 的比例 vs mine 差别最大的是油：她 150ml，我只放 80。下次 follow 她。",
+    "homes": ["Cooking/Mum 的比例 vs mine.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1292",
+    "lang": "mixed",
+    "text": "SVD 的第二个 singular vector 看起来像 finger 之间的差，有点意思。 #maths #maths/linear-algebra",
+    "homes": ["Maths/SVD for the gripper data.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1293",
+    "lang": "mixed",
+    "text": "[[手指内腔 design]] V3：tapered chamber 打印出来了，but 根部壁太薄，加压到 40 kPa 就鼓。下一版 wall 加到 2.5 mm。",
+    "homes": ["Projects/Gripper/手指内腔 design.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1294",
+    "lang": "mixed",
+    "text": "ANYmal 的 actuator network 只有两层，居然就够了。 #paper #research/robot-learning",
+    "homes": ["Papers/四足机器人 sim2real 读后.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1295",
+    "lang": "mixed",
+    "text": "[[洗衣机异响]]：昨天打开看，筒里有个 coin，不是 spring。取出来以后 spin cycle 安静多了，终于 solved。",
+    "homes": ["Home/洗衣机异响.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1296",
+    "lang": "mixed",
+    "text": "[[BYOL 不用负样本]] 里有个点我之前没想通：为什么 target network 用 EMA 就不会 collapse？看了 stop-gradient 的解释，还是 not fully convinced。",
+    "homes": ["Papers/BYOL 不用负样本.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1297",
+    "lang": "mixed",
+    "text": "晚饭：简单的西红柿炒蛋，and rice。别 overthink。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S1298",
+    "lang": "mixed",
+    "text": "The pacing 比喻不止 half marathon，[[Half marathon as research metaphor]] 里的 week 8 那次，and [[Pacing]] 笔记 都说 the same：感觉好的时候 slow down。我老忘记。",
+    "homes": ["Ideas/Half marathon as research metaphor.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1299",
+    "lang": "mixed",
+    "text": "Gripper 相关的 notes 太散：[[Bench layout]]、[[Sensor 接线]]、[[手指内腔 design]]、[[Wei tactile idea]]、[[Reading list soft grippers]]。周末整理一个 index，不然 Wei 问起来我自己都找不到。",
+    "homes": ["Projects/Gripper/Bench layout.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1300",
+    "lang": "mixed",
+    "text": "[[Sam 的中文电影入门]] 加一条：《饮食男女》他看完以后 wants to learn 做饺子，所以下周 Sam 来做 dumplings，then we watch 《喜宴》 together。",
+    "homes": ["Films/Sam 的中文电影入门.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1301",
+    "lang": "mixed",
+    "text": "给 Sam 的 q/x 练习：他今天终于分出 qu 和 xu 了！加进 [[给Sam的拼音表]]，还差 zh/ch/sh 那组，要 drill 一周。",
+    "homes": ["Chinese/给Sam的拼音表.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1302",
+    "lang": "mixed",
+    "text": "rosbag2 转 parquet 之后，data loader 速度从 40 到 400 samples/s，nice。 #code/python #code/tools",
+    "homes": ["Code/rosbag2 to parquet.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1303",
+    "lang": "mixed",
+    "text": "\"柔顺性\"这个词最好，but\"阻抗\"还是要解释半天。 #idea #writing",
+    "homes": ["Ideas/翻译 robot terms.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1304",
+    "lang": "mixed",
+    "text": "words I forgot 这周 又加了一个：游标卡尺，vernier caliper，在车间用，but 妈听不懂。",
+    "homes": ["Chinese/words I forgot 这周.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1305",
+    "lang": "mixed",
+    "text": "B&W 里 contrast 提高一点反而更好看，HP5 push 到 1600 试试？ #Photography",
+    "homes": ["Photography/Colour vs black and white.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1306",
+    "lang": "mixed",
+    "text": "Ishiguro 那本放到 June 的 Reading log 2024 里，评分 3.5，ending 我觉得 gentle but 有点 flat。",
+    "homes": ["Books/Reading log 2024.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1307",
+    "lang": "mixed",
+    "text": "[[SVD for the gripper data]] 的结果：前两个 singular value 占了 90% 的 variance，所以 16 个 sensor 其实 effectively 只有两个 dimension？有点奇怪。",
+    "homes": ["Maths/SVD for the gripper data.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1308",
+    "lang": "mixed",
+    "text": "Bad day. 看了 Paddington 2 第三遍，好多了。 #films",
+    "homes": ["Films/Rewatch comfort films.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1309",
+    "lang": "mixed",
+    "text": "2026-08-25 实验室安全 之后 Marta 要 followup，我 got 邮件，deadline 周五。",
+    "homes": ["Work/Meetings/2026-08-25 实验室安全.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1310",
+    "lang": "mixed",
+    "text": "[[汉字练习表 script]] 加了个 flag：--random，随机抽 30 个字，Sam 说想要\"带拼音的\"版本，下次做。",
+    "homes": ["Code/汉字练习表 script.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1311",
+    "lang": "mixed",
+    "text": "Lab 的 coffee machine 又坏了，Priya 说 order 新的，£200。没人想 pay，so 我们 vote 买 filter。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S1312",
+    "lang": "mixed",
+    "text": "骑车回家路上想通了 contact 的问题，to write down：先 predict force，再 plan grasp。 #cycling",
+    "homes": ["Cycling/骑车 thinking time.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1313",
+    "lang": "mixed",
+    "text": "The new Overground timetable 有变，我的 usual train 取消了，要 take 下一班，晚十分钟。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S1314",
+    "lang": "mixed",
+    "text": "[[成都街拍计划]] 里的胶卷分配要改：Portra 400 带 10 卷，HP5 减到 1 卷，因为茶馆里光线其实不够 black and white。",
+    "homes": ["Photography/成都街拍计划.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1315",
+    "lang": "mixed",
+    "text": "Robot films rant 之后 Sam 说 \"那你给我推荐一部 realistic 的\"，我 realise 没有。",
+    "homes": ["Films/Robot films rant.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1316",
+    "lang": "mixed",
+    "text": "[[让子弹飞]] 的四川话版里\"站着把钱挣了\"这句，爸爸 laughed the loudest。I should record it，下次回成都 play 给他听。",
+    "homes": ["Films/让子弹飞.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1317",
+    "lang": "mixed",
+    "text": "Why 的 is hard to teach 这件事我想 test 一个 idea：让 Sam 自己 record 说话，听 where he drops 的。",
+    "homes": ["Chinese/Why 的 is hard to teach.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1318",
+    "lang": "mixed",
+    "text": "ICRA 那周的 packing + to-do：\n- [[ICRA visa and hotel]]：ESTA 周一前申请\n  - [[出差太累了]] 里写的 social 规则要执行\n  - [[Places to go back to]] 查一下有没有顺路的地方\n  - [[回家前 to-do]] 的 seat 经验：aisle 比 window 好",
+    "homes": ["Travel/出差太累了.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1319",
+    "lang": "mixed",
+    "text": "蒸完腊肉，味道 right，but 比起 Mum's 腊肉 package 里写的，我蒸得久了一点，下次 12 分钟。",
+    "homes": ["Cooking/Mum's 腊肉 package.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1320",
+    "lang": "mixed",
+    "text": "想家 的时候就 call 妈，但 time zone 差 7 小时，她睡了。",
+    "homes": ["Ideas/想家.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1321",
+    "lang": "mixed",
+    "text": "四月总里程 68 公里，比三月多一点，but 周三膝盖又 flared，要 back off。 #running",
+    "homes": ["Running/Run log April.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1322",
+    "lang": "mixed",
+    "text": "ESTA 批准了！hotel 订在 conference center 隔壁，步行 5 分钟，赞。 #travel/conference",
+    "homes": ["Travel/ICRA visa and hotel.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1323",
+    "lang": "mixed",
+    "text": "Surrey Hills 那天其实没那么难，Box Hill 反而轻松，since we 骑得 steady。 #cycling #cycling/routes",
+    "homes": ["Cycling/Brighton ride debrief.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1324",
+    "lang": "mixed",
+    "text": "[[Sunday reset]] 今天加了一个 step：给 orchids 换水，原来的根都有点 slimy。40 分钟 still 够。",
+    "homes": ["Home/Sunday reset.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1325",
+    "lang": "mixed",
+    "text": "Thinking about [[pi0]] again，他们用 flow matching 做 action head，这个选择其实比 diffusion 更 elegant，inference 步数也少很多，值得试一下。",
+    "homes": ["Papers/pi0.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1326",
+    "lang": "mixed",
+    "text": "指尖疼 的老问题：新弦太 tight，换 light gauge 吧，Ruth 同意。",
+    "homes": ["Music/指尖疼.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1327",
+    "lang": "mixed",
+    "text": "Kyoto 回来才发现带的胶卷不够，next time 多带 5 卷。 #travel/japan #travel",
+    "homes": ["Travel/Kyoto trip retro.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1328",
+    "lang": "mixed",
+    "text": "骑车 thinking time 其实 is 我的 best 时间，下周 Tue Thu 都 cycle 到 lab。",
+    "homes": ["Cycling/骑车 thinking time.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1329",
+    "lang": "mixed",
+    "text": "重读《故乡》那一章，[[呐喊#故乡]] 的笔记里要补一句：when 闰土 叫\"老爷\"，书里没多写，but that is the line that hurts most。",
+    "homes": ["Books/呐喊.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1330",
+    "lang": "mixed",
+    "text": "今天又抄了 [[静夜思]]，handwriting 好了一点，\"举头望明月\" 那句的 structure finally 对了，not leaning left any more。",
+    "homes": ["Chinese/静夜思.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1331",
+    "lang": "mixed",
+    "text": "Teleop 数据里有 30% 是 operator 犹豫，要不要过滤掉？ #research/robot_learning",
+    "homes": ["Research/Robot learning/Teleop data collection setup.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1332",
+    "lang": "mixed",
+    "text": "特征值为负说明什么？对 covariance 来说其实不应该出现。 #maths/linear-algebra",
+    "homes": ["Maths/特征值与特征向量.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1333",
+    "lang": "mixed",
+    "text": "Reviewer 2 的 comment 我觉得是对的：ablation 少了一个 seed。 #research #research/robot-learning",
+    "homes": ["Research/Robot learning/Rebuttal draft 思路.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1334",
+    "lang": "mixed",
+    "text": "晚上 Tom 问我 BYOL 不用负样本 为什么不 collapse，我现场画图，but 讲不清 stop-gradient 的作用。",
+    "homes": ["Papers/BYOL 不用负样本.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1335",
+    "lang": "mixed",
+    "text": "给Sam的拼音表 要再加一栏 \"声调\"，他 tone 比声母更 weak。周末做 PDF 版 print 出来。",
+    "homes": ["Chinese/给Sam的拼音表.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1336",
+    "lang": "mixed",
+    "text": "Sam 说\"Octopus card\"的 Octo 是 eight 的意思，我才知道。Words 里藏着的 etymology 好有意思。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S1337",
+    "lang": "mixed",
+    "text": "Tempo Tuesday 今天 5 公里 @ 4:55，feel hard but OK。明天腿会 sore，Wednesday 休息。",
+    "homes": ["Running/Tempo Tuesday.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1338",
+    "lang": "mixed",
+    "text": "Tom 的 viva 问题里最难的一个：为什么 silicone，不是 TPE？ #work/meeting",
+    "homes": ["Work/Meetings/2026-08-31 Tom viva mock.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1339",
+    "lang": "mixed",
+    "text": "周六火锅人数变化：Hotpot 火锅 guests 里 Daniel 划掉，Jess 加 partner，现在 7 人。",
+    "homes": ["People/Hotpot 火锅 guests.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1340",
+    "lang": "mixed",
+    "text": "Saturday 8am 去 Broadway Market 其实没那么 crowded，拍到 flower stall 的 reflection。 #photography",
+    "homes": ["Photography/Photo walk Broadway Market.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1341",
+    "lang": "mixed",
+    "text": "诗和 loss function 这个 analogy 想 expand 成一篇 essay，but 怕 too nerdy。",
+    "homes": ["Ideas/诗和 loss function.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1342",
+    "lang": "mixed",
+    "text": "白板上重写了 ELBO，终于不看笔记也能推出来，gap = KL，记住。 #ELBO",
+    "homes": ["Maths/ELBO.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1343",
+    "lang": "mixed",
+    "text": "CLIPort 只能 top-down，对我们的 side-grasp 没用，skip。 #paper",
+    "homes": ["Papers/CLIPort.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1344",
+    "lang": "mixed",
+    "text": "Sam 今天又把\"的\"放错地方：说成\"我的去学校\"。Add to [[Why 的 is hard to teach]]：他以为 的 = 's 在任何地方都能用。",
+    "homes": ["Chinese/Why 的 is hard to teach.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1345",
+    "lang": "mixed",
+    "text": "左手指尖终于不疼了，开始加练 barre chords，too early？Ruth 说慢慢来。 #music/guitar",
+    "homes": ["Music/指尖疼.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1346",
+    "lang": "mixed",
+    "text": "Fix before spring 里有 8 项，已经 done 5 项，剩 damp patch 在卧室，要 call landlord。",
+    "homes": ["Home/Fix before spring.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1347",
+    "lang": "mixed",
+    "text": "成都跑步 vs London：同样 10k，成都慢 4 分钟，because humidity。我昨天 calculate 过。",
+    "homes": ["Running/成都跑步 vs London.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1348",
+    "lang": "mixed",
+    "text": "Wei 的 PR 需要两种 feedback：技术上的写进 [[Wei 的 code review]]，but 关于 [[Wei visiting student]] 的 mentoring 部分另起。别把 code 问题和 personality 混在一起。",
+    "homes": ["Code/Wei 的 code review.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1349",
+    "lang": "mixed",
+    "text": "PD 的快速 check：所有 leading principal minors 大于零，记在 notes 里。 #maths/linear-algebra",
+    "homes": ["Maths/Positive definite matrices.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1350",
+    "lang": "mixed",
+    "text": "昨天 10k 前 5 公里太快，pacing 又 failed。手表 ignore，靠感觉，我的感觉 clearly 不 reliable。",
+    "homes": ["Running/Pacing.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1351",
+    "lang": "mixed",
+    "text": "Pentatonic box 1 终于不看谱了，[[Pentatonic box 1]] 里的 table 我自己默写了一遍 —— fret 5, 7, 8 都对，still 慢。",
+    "homes": ["Music/Pentatonic box 1.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1352",
+    "lang": "mixed",
+    "text": "[[Brighton ride debrief]]：回来 legs 还是很重，but 心情好。Daniel 说下次试试 audax，我说 let me recover first。",
+    "homes": ["Cycling/Brighton ride debrief.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1353",
+    "lang": "mixed",
+    "text": "给 pressure sensor 重新接线之后，A0 读数 flat 了。见 [[Sensor 接线]] 的 pinout，我怀疑 yellow wire 虚接，要 re-solder。",
+    "homes": ["Projects/Gripper/Sensor 接线.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1354",
+    "lang": "mixed",
+    "text": "flow matching 里 conditional vector field 这块没看懂，下次 reread 时重点看。 #paper/to-reread #flow-matching",
+    "homes": ["Papers/Flow matching.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1355",
+    "lang": "mixed",
+    "text": "最近 pacing 的 insight 又回到 research：earlier 的 experiment 太 aggressive。Half marathon as research metaphor 那篇可以 extend。",
+    "homes": ["Ideas/Half marathon as research metaphor.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1356",
+    "lang": "mixed",
+    "text": "最近在 Characters I forgot how to write 这个 list 里加了第 12 个字：\"蠡\"。看了半天，hand 就是动不了。",
+    "homes": ["Chinese/Characters I forgot how to write.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1357",
+    "lang": "mixed",
+    "text": "Sunday 晚上 emails 又来了，Okafor 回得好快，我觉得 pressure。明天 reply，不要今晚。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S1358",
+    "lang": "mixed",
+    "text": "[[Teleop data collection setup]]：foot pedal 终于修好，Sam 如果知道一定会说\"比声调还难\"。接下来 collect 50 个 episode。",
+    "homes": ["Research/Robot learning/Teleop data collection setup.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1359",
+    "lang": "mixed",
+    "text": "2024 的最后一款茶：Da Hong Pao，焙火轻，meh，不如去年的。 #Tea",
+    "homes": ["Tea/Tea log 2024.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1360",
+    "lang": "mixed",
+    "text": "Spring balcony 计划 的 budget 超了 £15，因为买了 trellis，but plants 状态 good。",
+    "homes": ["Home/Spring balcony 计划.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1361",
+    "lang": "mixed",
+    "text": "周五 film night 想选一部：[[Rewatch comfort films]] 的 rotation 里 Spirited Away 最安全，[[让子弹飞]] 爸妈来的时候再放，[[霸王别姬]] 太重，[[Cinema trips London]] 里的 Prince Charles 周五有 late show，好像在放 Chungking Express。",
+    "homes": ["Films/Rewatch comfort films.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1362",
+    "lang": "mixed",
+    "text": "给 Sam 的生日：[[Sam gift ideas]] 里的 kettle 买了，另外想起 [[Sam 的中文电影入门]] 里那部《你的名字》他还没看，也许 print 一张 poster。",
+    "homes": ["People/Sam gift ideas.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1363",
+    "lang": "mixed",
+    "text": "Metric 定义统一：success rate 是 per-episode，不是 per-trial，写进 shared doc。 #work/meeting",
+    "homes": ["Work/Meetings/2026-04-02 组会.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1364",
+    "lang": "mixed",
+    "text": "Metronome 调到 56，painfully slow。Ruth 说得对，手指要先记住，才能快。 #music/practice",
+    "homes": ["Music/Ruth 说 slow down.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1365",
+    "lang": "mixed",
+    "text": "早起跑步还是下班跑 这个争论我 settle 了：周二周四 morning，其他 evening。",
+    "homes": ["Running/早起跑步还是下班跑.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1366",
+    "lang": "mixed",
+    "text": "终于看懂了 Kalman filter 的 gain：it's 对 uncertainty 的加权，不是 magic。明天 implement 一个 1D 版本再 check 一下 Kalman filter 在 noise 大时的 behaviour。",
+    "homes": ["Maths/Kalman filter.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1367",
+    "lang": "mixed",
+    "text": "今天 long run 16 公里，后半段配速掉了，need to eat earlier。膝盖 OK。 #Running/Training",
+    "homes": ["Running/周日长跑.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1368",
+    "lang": "mixed",
+    "text": "为什么要预测而不是重建 这个 question 在 Slack 上 discuss 了一晚，Okafor 站 reconstruction 一边，funny。",
+    "homes": ["Research/World models/为什么要预测而不是重建.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1369",
+    "lang": "mixed",
+    "text": "[[旋转矩阵 vs 欧拉角]] 补一句：quaternion 其实是第三条路，4 个数字 only，没有 gimbal lock，但 interpolation 要用 slerp，记得查。",
+    "homes": ["Maths/旋转矩阵 vs 欧拉角.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1370",
+    "lang": "mixed",
+    "text": "Mum's 腊肉 package 到了第二个，这次附了一包花椒，加海关表格，就是 customs 那个问题还是 painful。",
+    "homes": ["Cooking/Mum's 腊肉 package.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1371",
+    "lang": "mixed",
+    "text": "Octo 的 diffusion head 比 pi0 的 flow matching 慢多少？要查 inference latency，I'd guess 3x。",
+    "homes": ["Papers/Octo.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1372",
+    "lang": "mixed",
+    "text": "结果证明在 Overground 上读论文真的没用，[[Why I stopped reading papers on the tube]] 里应该补一句：改成 Go puzzles 以后 sleep 也好一点。",
+    "homes": ["Ideas/Why I stopped reading papers on the tube.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1373",
+    "lang": "mixed",
+    "text": "今天 review 棋谱：我又在 sente 上 lose 了，对方一个 hane 我就 reply，典型 Sente 先手 的反例。",
+    "homes": ["Go/Sente 先手.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1374",
+    "lang": "mixed",
+    "text": "武夷山的师傅说\"水是茶的母亲\"，有点 cliché，但我记住了。 #tea/oolong",
+    "homes": ["Tea/Fujian trip 茶山 notes.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1375",
+    "lang": "mixed",
+    "text": "明天 dentist 十点，别 forget。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S1376",
+    "lang": "mixed",
+    "text": "Jess 周末说 Bristol 的 job 拿到了，开心也 sad。要送一个 goodbye 的 gift，想起她喜欢 Yunnan 红茶。",
+    "homes": ["People/Jess.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1377",
+    "lang": "mixed",
+    "text": "网络慢，router 重启三次。ISP 说 outage in area，等。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S1378",
+    "lang": "mixed",
+    "text": "Portra 400 扫描结果不错，茶馆里 skin tone 很 natural，but 暗部有 grain。 #photography/film",
+    "homes": ["Photography/成都街拍计划.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1379",
+    "lang": "mixed",
+    "text": "Regulator 挪到左边 rail 之后管子终于不缠了，tidy。 #project_gripper",
+    "homes": ["Projects/Gripper/Bench layout.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1380",
+    "lang": "mixed",
+    "text": "Podcast 里讲到 \"stoicism\"，我 half-listen，but 有一句 stuck：control what you can。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S1381",
+    "lang": "mixed",
+    "text": "浮生六记 我想 re-read 一遍，but 这次用 Sam 的 English translation 对着读，我想看 how they 翻 \"闲情\"。",
+    "homes": ["Books/浮生六记.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1382",
+    "lang": "mixed",
+    "text": "[[2026-10-05 Lab meeting 小结#Demo 回顾]] 里提到的 pump 故障，今天查 pressure log 发现是 regulator 漏气，不是 pump 本身，更新一下结论。",
+    "homes": ["Work/Meetings/2026-10-05 Lab meeting 小结.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1383",
+    "lang": "mixed",
+    "text": "爷爷的盖碗还在老家柜子里，next time 回去一定 bring it back with me。 #tea",
+    "homes": ["Tea/成都茶馆.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1384",
+    "lang": "mixed",
+    "text": "\"你给我站着别动\"那句，四川话版本 so funny，爸 laughed until he coughed。 #films/chinese",
+    "homes": ["Films/让子弹飞.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1385",
+    "lang": "mixed",
+    "text": "[[Brighton ride plan]] 改了：Daniel 说 Surrey Hills 那段 climb 他想换成 Ditchling Beacon 之前的 route，我同意，但 not before 我腿恢复。",
+    "homes": ["Cycling/Brighton ride plan.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1386",
+    "lang": "mixed",
+    "text": "需要新 headphones，我的 left channel 开始 crackle。Check Sony 还是 Bose，预算 £100。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S1387",
+    "lang": "mixed",
+    "text": "周日回来 legs 很重，但 Brighton ride debrief 这几行我想先写下来：下次 start 要 earlier，6:30。",
+    "homes": ["Cycling/Brighton ride debrief.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1388",
+    "lang": "mixed",
+    "text": "Ruth 说 slow down 又一次：这周的 lesson 她 only 让我 play 4 小节，一个小时。",
+    "homes": ["Music/Ruth 说 slow down.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1389",
+    "lang": "mixed",
+    "text": "Characters I forgot how to write 里面的字一多，我就想：是不是该 stop typing 了？Sam 说那是 inevitable。",
+    "homes": ["Chinese/Characters I forgot how to write.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1390",
+    "lang": "mixed",
+    "text": "读到 Chiang 说 digients 的时候又想到 [[Ted Chiang 与 world models]]：如果 grounding 来自 interaction，那 simulation 里学的 world model 算不算 grounded？",
+    "homes": ["Books/Ted Chiang 与 world models.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1391",
+    "lang": "mixed",
+    "text": "Jessica 从 Bristol 寄来明信片，海边的 photo，没写什么，just \"thinking of you\"。贴在冰箱上。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S1392",
+    "lang": "mixed",
+    "text": "昨天跟 Sam 说起 Ted Chiang 与 world models 的联系，他居然读过 Exhalation，聊了一个小时 digients。",
+    "homes": ["Books/Ted Chiang 与 world models.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1393",
+    "lang": "mixed",
+    "text": "爸妈问我骑车安全吗 这个 question 我 answer 了三遍，still 担心。",
+    "homes": ["Cycling/爸妈问我骑车安全吗.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1394",
+    "lang": "mixed",
+    "text": "- 水煮鱼 prep list，周六要用到：\n  - [[花椒]]：金阳青花椒，现磨\n  - [[Dinner party menu June]]：check 人数 = 8\n  - [[Mapo tofu]]：不要同一天做，too much 麻辣\n  - 鲈鱼先问鱼档能不能片，see [[水煮鱼 做法]]",
+    "homes": ["Cooking/水煮鱼.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1395",
+    "lang": "mixed",
+    "text": "写 \"鬱\" 又写不出来了，加到 [[Characters I forgot how to write]]，那个 㐭 的部件还是我的 blind spot。",
+    "homes": ["Chinese/Characters I forgot how to write.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1396",
+    "lang": "mixed",
+    "text": "《浮生六记》里芸娘用荷花熏茶那段，[[浮生六记]] 的笔记里还没写。下次 wrap 个 lotus 试试，maybe 在 [[Brewing parameters]] 里 compare。",
+    "homes": ["Books/浮生六记.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1397",
+    "lang": "mixed",
+    "text": "[[Hotpot 火锅 guests]] 更新：Priya 说她那天来不了，改成 Daniel 带女朋友；汤底 mild 的那个 pot 要多买一个。",
+    "homes": ["People/Hotpot 火锅 guests.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1398",
+    "lang": "mixed",
+    "text": "腊肉 steamed 了，按 [[Mum's 腊肉 package]] 里妈妈的纸条：冷水下锅，上汽 15 minutes。结果 much better than last time，肥肉 translucent，not dry。",
+    "homes": ["Cooking/Mum's 腊肉 package.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1399",
+    "lang": "mixed",
+    "text": "Rotation matrix 的行列式 = 1 加正交，这两个条件够了吗？ #maths #maths/linear-algebra",
+    "homes": ["Maths/旋转矩阵 vs 欧拉角.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1400",
+    "lang": "mixed",
+    "text": "Reading list soft grippers 里有 12 篇，我 finish 了 4 篇，其余 weekend 读。",
+    "homes": ["Projects/Gripper/Reading list soft grippers.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1401",
+    "lang": "mixed",
+    "text": "GPX 里有些点漂移，distance 多算了 200 米，把 speed < 1 m/s 的 trackpoints filter 掉就对了。 #cycling",
+    "homes": ["Cycling/Ride log analysis.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1402",
+    "lang": "mixed",
+    "text": "岩茶 baseline：5g/100ml，95 度，第一泡 15 秒，每泡加 5 秒。 #tea #brewing_parameters",
+    "homes": ["Tea/Brewing parameters.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1403",
+    "lang": "mixed",
+    "text": "重新翻了 Kidder 写 deadline 的那几章，想起我们 review 之前那一周。[[The Soul of a New Machine]] 里那种\"不睡觉也觉得值\"的感觉，dangerous but 熟悉。",
+    "homes": ["Books/The Soul of a New Machine.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1404",
+    "lang": "mixed",
+    "text": "妈妈又问骑车 safe 不，I sent her 前后灯的照片，希望她放心。 #cycling",
+    "homes": ["Cycling/爸妈问我骑车安全吗.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1405",
+    "lang": "mixed",
+    "text": "[[Fix before spring]] 里 radiator 那一项 done 了：bleed 过之后 right side 终于热了，boiler pressure 回到 1.2 bar。",
+    "homes": ["Home/Fix before spring.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1406",
+    "lang": "mixed",
+    "text": "给 Sam 买的礼物最后选了 kettle，其实 Sam gift ideas 里 listed 了三个，他自己说想要 pour-over 的。",
+    "homes": ["People/Sam gift ideas.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1407",
+    "lang": "mixed",
+    "text": "Tenju-ji 那个小寺庙一定要再去，加到 Japan 的 list 里。 #travel #travel/japan",
+    "homes": ["Travel/Places to go back to.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1408",
+    "lang": "mixed",
+    "text": "[[Reading log 2024]] 要补一下：这个月读完了《三体》第二本的 ebook，rating 先给 3.5/5，翻译还是有点 awkward。",
+    "homes": ["Books/Reading log 2024.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1409",
+    "lang": "mixed",
+    "text": "五言绝句的平仄像 constraint optimisation，想把它写成一篇 blog。 #idea #writing",
+    "homes": ["Ideas/诗和 loss function.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1410",
+    "lang": "mixed",
+    "text": "每次开新 project 我都 copy 实验记录 workflow，目录结构一模一样，要不要 make 一个 template repo？",
+    "homes": ["Code/实验记录 workflow.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1411",
+    "lang": "mixed",
+    "text": "读书会下周轮到我，选一篇 tactile 的 paper 还是 world model 的？ #work/meeting #work/reading",
+    "homes": ["Work/Meetings/2026-09-18 读书会.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1412",
+    "lang": "mixed",
+    "text": "#cooking/sichuan 的标签我想 rename 成 #cooking/川菜，但 then 所有旧 notes 要改。算了，保持原样。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S1413",
+    "lang": "mixed",
+    "text": "[[Should I do a 10k first]] 还是 [[Half marathon plan]]？决定：先报 Hackney 10k，作为 benchmark，再按 result 调整 plan。",
+    "homes": ["Running/Should I do a 10k first.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1414",
+    "lang": "mixed",
+    "text": "Wei 的想法其实不错，[[Wei tactile idea]] 里我只写了 downside。今天加了一条：GelSight 的 gel 寿命 only 两周，replacement 成本 要算进去。",
+    "homes": ["Projects/Gripper/Wei tactile idea.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1415",
+    "lang": "mixed",
+    "text": "[[TD-MPC2 comparison]] 里的 decoder-free 优势要和 [[为什么要预测而不是重建]] 连起来看，同一个论点，不同的 evidence。",
+    "homes": ["Research/World models/TD-MPC2 comparison.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1416",
+    "lang": "mixed",
+    "text": "Saturday 的计划：\n- 早起跑 [[Victoria Park loop]]\n  - 回来 [[Sunday reset]]\n  - 下午 [[成都街拍计划]] 的胶卷 check\n  - 晚上 [[水煮鱼]] 试做，invite Sam",
+    "homes": [],
+    "kind": "link"
+  },
+  {
+    "id": "S1417",
+    "lang": "mixed",
+    "text": "Things I keep re-reading: [[Pacing]], [[Eval protocol]], [[Pentatonic box 1]], [[手指内腔 design]], and 偶尔 [[静夜思]]。其实 nothing in common，就是 comfort 阅读。",
+    "homes": [],
+    "kind": "link"
+  },
+  {
+    "id": "S1418",
+    "lang": "mixed",
+    "text": "连续三周会议，总算回家了。decision：下半年只去一个 conference。 #travel/conference",
+    "homes": ["Travel/出差太累了.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1419",
+    "lang": "mixed",
+    "text": "Hydra override 又把 Tom 搞晕了，我以后全用 dataclass，终于。 #code/python",
+    "homes": ["Code/hydra or dataclasses.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1420",
+    "lang": "mixed",
+    "text": "[[黑白之间]]：下了一盘 9 路，反而 refreshing。the data did not work out，没关系，棋盘不会骗人。",
+    "homes": ["Go/黑白之间.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1421",
+    "lang": "mixed",
+    "text": "京都茶室里，一碗抹茶就是一个 moment，没有\"更好喝\"的问题。 #travel/japan",
+    "homes": ["Travel/京都的茶室.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1422",
+    "lang": "mixed",
+    "text": "预测 vs 重建：Dreamer 的 reward head 其实就是一种 task-specific prediction。 #research/world-models/latent",
+    "homes": ["Research/World models/为什么要预测而不是重建.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1423",
+    "lang": "mixed",
+    "text": "Skimmed [[GPT-3 few-shot]] 的 appendix，他们 few-shot 的 prompt 其实 sensitive 得离谱，换个 example 顺序 accuracy 就差好几个点，原来 hype 里没人说这个。",
+    "homes": ["Papers/GPT-3 few-shot.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1424",
+    "lang": "mixed",
+    "text": "I keep 想 about 去 Lisbon，no reason，只是 photos 看起来 warm。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S1425",
+    "lang": "mixed",
+    "text": "妈妈说豆瓣酱不要炒太久，我之前 always overcook it。记在 [[Mum 的比例 vs mine]] 里：fry on low heat，出红油就 stop，别等到发黑。",
+    "homes": ["Cooking/Mum 的比例 vs mine.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1426",
+    "lang": "mixed",
+    "text": "绿萝黄叶 又 became 一个 recurring issue，这次可能是 root rot，周末要 repot，找 Sam 帮忙。",
+    "homes": ["Home/绿萝黄叶.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1427",
+    "lang": "mixed",
+    "text": "[[围棋与书法]]：今天写\"围\"字，frame 总是歪；下棋时也是，if the outside is not set up first，里面再努力也 cramped。",
+    "homes": ["Go/围棋与书法.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1428",
+    "lang": "mixed",
+    "text": "Priya 说 pi0 的 demo video 是 cherry-picked，我不确定，要看 paper 里的 success rate 表。",
+    "homes": ["Papers/pi0.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1429",
+    "lang": "mixed",
+    "text": "[[Tea log 2024]] 补记：二月那款 Tieguanyin 焙火太重，yes，but 第三泡之后回甘出来了，还是值得留着。",
+    "homes": ["Tea/Tea log 2024.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1430",
+    "lang": "mixed",
+    "text": "Tempo 日：热身 2 公里，5 公里 @ 4:55，冷身 1 公里，感觉 comfortable hard。 #running/training #Tempo-Tuesday",
+    "homes": ["Running/Tempo Tuesday.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1431",
+    "lang": "mixed",
+    "text": "[[霸王别姬]] 的字幕在 BFI 版本里把\"不疯魔不成活\"翻成 \"mad to be alive\"，wait, 这不对啊，应该是 \"not mad, not alive\"。写下来。",
+    "homes": ["Films/霸王别姬.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1432",
+    "lang": "mixed",
+    "text": "练习表 PDF 的字体要用楷体，不然看起来像印刷，不像手写。 #code/python",
+    "homes": ["Code/汉字练习表 script.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1433",
+    "lang": "mixed",
+    "text": "TD-MPC2 的 planning horizon 才 3 步，比我想的短，hmm。 #research #research/world-models/latent",
+    "homes": ["Research/World models/TD-MPC2 comparison.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1434",
+    "lang": "mixed",
+    "text": "Gym 会员续费 £39，我才去了三次。cancel 掉？or commit to 周二周四。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S1435",
+    "lang": "mixed",
+    "text": "UniPi 的 inverse dynamics 部分其实才是关键，视频生成只是 plan。 #paper #research/world-models",
+    "homes": ["Papers/UniPi.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1436",
+    "lang": "mixed",
+    "text": "[[words I forgot 这周]] 又来了：扭矩 torque、 公差 tolerance、 垫圈 washer。跟妈妈讲 lab 的事时，一个都想不起来。",
+    "homes": ["Chinese/words I forgot 这周.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1437",
+    "lang": "mixed",
+    "text": "Flat inventory 里 oven 那条我想 add photo，but 没 old photo 做 comparison。",
+    "homes": ["Home/Flat inventory.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1438",
+    "lang": "mixed",
+    "text": "小时候在成都骑车 的记忆越来越 fuzzy，I want to ask 爸 那条路 what it was called。",
+    "homes": ["Cycling/小时候在成都骑车.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1439",
+    "lang": "mixed",
+    "text": "周四 [[2026-04-02 组会]] 之后：Priya 要求统一 baseline 的 metric，我负责 write up 一页 definitions，周一前 send 给大家。",
+    "homes": ["Work/Meetings/2026-04-02 组会.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1440",
+    "lang": "mixed",
+    "text": "爸说蒙顶要先洗茶十秒，I did，居然真的更清。 #tea",
+    "homes": ["Tea/周日 tea with 爸妈.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1441",
+    "lang": "mixed",
+    "text": "本周读的东西 and 想继续的：[[pi0]]、[[UniPi]]、[[CLIPort]]、[[TD-MPC2 comparison]]，都是 VLA 或者 world model 线，周五 group meeting 前要 compare 一下 pros and cons。",
+    "homes": [],
+    "kind": "link"
+  },
+  {
+    "id": "S1442",
+    "lang": "mixed",
+    "text": "看到一个 [[Pi0 clone]] 的 GitHub repo，star 才 12，but readme 写得认真，bookmark。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S1443",
+    "lang": "mixed",
+    "text": "开头 5 公里要 hold 住：感觉太好就是 warning sign。我又忘了。 #pacing",
+    "homes": ["Running/Pacing.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1444",
+    "lang": "mixed",
+    "text": "GelSight 放进 finger 的想法，要先问 Priya 光学怎么布置，我不懂 optics。 #project/gripper",
+    "homes": ["Projects/Gripper/Wei tactile idea.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1445",
+    "lang": "mixed",
+    "text": "[[Places to go back to]] 又加一条：Nanzenji 旁边那个小寺庙，下次一定 spend 一小时，不要 rush，still 想去。",
+    "homes": ["Travel/Places to go back to.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1446",
+    "lang": "mixed",
+    "text": "Weather 预报下周全是雨。心情有点 low，打算买一件新的 raincoat，or just 一个更大的 umbrella。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S1447",
+    "lang": "mixed",
+    "text": "按 [[Twenty minute routine#The plan]] 弹了一周，最大的收获是 chord changes 那 7 分钟：G 到 C 现在不 buzz 了。",
+    "homes": ["Music/Twenty minute routine.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1448",
+    "lang": "mixed",
+    "text": "手写\"床前明月光\"第三遍，还是把\"床\"的点写错位置，Sam 看了说像\"麻\"，哈哈。 #language/chinese/poems",
+    "homes": ["Chinese/静夜思.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1449",
+    "lang": "mixed",
+    "text": "周六 writing mornings 又 skip 了，因为前晚 stay up。要不要换成周日？or just accept。",
+    "homes": ["Ideas/Writing mornings.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1450",
+    "lang": "mixed",
+    "text": "五点半起来跑了 3 次，周三睡眠 only 5 小时，所以改回下班跑。别 force。 #running/training",
+    "homes": ["Running/早起跑步还是下班跑.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1451",
+    "lang": "mixed",
+    "text": "周日下午去超市，买了牛奶、鸡蛋、一点 broccoli。then I remembered Sam 说他想学做饭，maybe I should teach him 炒蛋？",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S1452",
+    "lang": "mixed",
+    "text": "Priya 推荐我看 The Soul of a New Machine，说 reads like our lab in 2019。想读，先放进 reading list。",
+    "homes": ["Books/The Soul of a New Machine.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1453",
+    "lang": "mixed",
+    "text": "房子的 to-do 在三个 note 里：[[Flat inventory]]、[[Fix before spring]]、[[洗衣机异响]]、[[Spring balcony 计划]]。想合并成一个，but 不确定，maybe 保持分开，因为 landlord 的要单独 keep。",
+    "homes": ["Home/Flat inventory.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1454",
+    "lang": "mixed",
+    "text": "Finished the Ishiguro 昨晚，ending 比想象的 gentle，rating 3.5，下个月换 Chinese SF 口味。 #Reading/Books",
+    "homes": ["Books/Reading log 2024.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1455",
+    "lang": "mixed",
+    "text": "从 [[京都的茶室]] 想到的：功夫茶是 conversation，抹茶是 meditation，我 still 不知道自己更喜欢哪个，maybe 看 mood。",
+    "homes": ["Travel/京都的茶室.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1456",
+    "lang": "mixed",
+    "text": "Daniel 提议改成周日，所以要 update Brighton ride plan：火车票 re-book，£12 差价。",
+    "homes": ["Cycling/Brighton ride plan.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1457",
+    "lang": "mixed",
+    "text": "Tom's mock viva 之后的 follow-ups — [[2026-08-31 Tom viva mock]]：silicone vs TPE 的 answer 我帮他写了 outline，参考 [[Reading list soft grippers]]，他 next week 再练一次。",
+    "homes": ["Work/Meetings/2026-08-31 Tom viva mock.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1458",
+    "lang": "mixed",
+    "text": "[[实验记录 workflow]] 和 [[hydra or dataclasses]] 其实是一件事的两面：config 要 reproducible。统一一下：以后所有 experiment 用 dataclass + tyro。",
+    "homes": ["Code/实验记录 workflow.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1459",
+    "lang": "mixed",
+    "text": "[[成都跑步 vs London]] 和 [[Run log April]] 放在一起看：成都 pace 慢但 effort 高，London 反过来。or maybe 只是 sleep 不同。",
+    "homes": ["Running/成都跑步 vs London.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1460",
+    "lang": "mixed",
+    "text": "买了 12 个 clementines，一天吃两个，一周就没了。Vitamin C，if 我记得 take 的话。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S1461",
+    "lang": "mixed",
+    "text": "Victoria Park 一圈 4.3 公里，but 周末人太多。想法：改成周三晚跑，参考 [[Hackney Half]]、[[Regent's Canal towpath]]、[[Tempo Tuesday]] 和 [[Run log April]]，那几周的配速 trend 都说 early evening 最稳。",
+    "homes": ["Running/Victoria Park loop.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1462",
+    "lang": "mixed",
+    "text": "BFI 重映的 restored 版本画面好干净，色彩比小时候电视上饱和，but 声音还是老版本有味道。 #films #films/chinese",
+    "homes": ["Films/霸王别姬.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1463",
+    "lang": "mixed",
+    "text": "绿萝又黄了一片叶子，改成每周一次浇水之后 still happening，checking [[绿萝黄叶]]：maybe 不是水的问题，是窗台太 cold。",
+    "homes": ["Home/绿萝黄叶.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1464",
+    "lang": "mixed",
+    "text": "Classic Neg 配方 on X100V：Highlight +1，Shadow +2，Color +4，Hackney 的砖墙很 work。 #photography/recipes",
+    "homes": ["Photography/Fuji 色彩模拟 recipes.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1465",
+    "lang": "mixed",
+    "text": "2026-09-18 读书会 的 slides 我 upload 到 shared drive，Priya 的 notes 更 detailed。",
+    "homes": ["Work/Meetings/2026-09-18 读书会.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1466",
+    "lang": "mixed",
+    "text": "Priya 借了我 The Soul of a New Machine，说看完会懂我们为什么熬夜。才读了 30 页，already 有 flashback。",
+    "homes": ["Books/The Soul of a New Machine.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1467",
+    "lang": "mixed",
+    "text": "新到的龙井，75 度水冲第一泡，鲜 but 有点苦，下次 70 度。 #tea/green #tea",
+    "homes": ["Tea/龙井.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1468",
+    "lang": "mixed",
+    "text": "Rebuttal draft 思路 的 version 2 写好了，Reviewer 2 的 points 我 concede 了一半，Okafor 说 okay。",
+    "homes": ["Research/Robot learning/Rebuttal draft 思路.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1469",
+    "lang": "mixed",
+    "text": "Paper 2 的 claim：contact 是 discontinuity，pixel 重建把它抹平了，写进 intro 第一段。 #research #idea",
+    "homes": ["Research/World models/Paper 2 outline.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1470",
+    "lang": "mixed",
+    "text": "pi0 的 cross-embodiment 数据配比论文里没写清楚，要 email 作者，or 看 supplementary。 #paper #research/robot-learning",
+    "homes": ["Papers/pi0.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1471",
+    "lang": "mixed",
+    "text": "too tired. 最近三个 notes 都在讲同一件事：[[Notes to self about burnout]]、[[Why do I go quiet]]、[[出差太累了]]。写得越多越清楚：deadline 周我就消失。要提前 tell Jess。",
+    "homes": ["Ideas/Notes to self about burnout.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1472",
+    "lang": "mixed",
+    "text": "Rib spacing 4mm vs 6mm 对比：6mm 弯曲更大，but 指尖不稳定。 #project/gripper",
+    "homes": ["Projects/Gripper/手指内腔 design.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1473",
+    "lang": "mixed",
+    "text": "Lab meeting 小结：pump 故障原因是 regulator，not pump。Okafor 说先修再 demo。 #work/meeting",
+    "homes": ["Work/Meetings/2026-10-05 Lab meeting 小结.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1474",
+    "lang": "mixed",
+    "text": "今天 gaiwan 5g 茶 100ml，95 度，first steep 15 秒。这是我现在的 brewing parameters，岩茶 baseline。",
+    "homes": ["Tea/Brewing parameters.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1475",
+    "lang": "mixed",
+    "text": "Sam 问我 what's the point of 看 old films，我 said \"因为 times 在里面\"，不知道他懂不懂。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S1476",
+    "lang": "mixed",
+    "text": "做 ELBO 推导时又卡住了，[[變分推斷 notes]] 里缺一步：为什么 Jensen 不等式的 gap 恰好等于 KL。明天补上，别再 skip。",
+    "homes": ["Maths/變分推斷 notes.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1477",
+    "lang": "mixed",
+    "text": "试了 Classic Chrome 的 recipe，[Fuji 色彩模拟 recipes](Photography/Fuji%20色彩模拟%20recipes.md) 里要加一行：overcast 下 shadow 偏蓝，WB shift 往 red +2。",
+    "homes": ["Photography/Fuji 色彩模拟 recipes.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1478",
+    "lang": "mixed",
+    "text": "Hackney Half 前一周减量，只跑 3 次，每次 5 公里 easy，别 stress。 #hackney-half",
+    "homes": ["Running/Hackney Half.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1479",
+    "lang": "mixed",
+    "text": "CLIP 的 zero-shot 到底有多强？Sam 的问题。我答 \"它不是 understand，是 match\"，maybe too harsh。",
+    "homes": ["Papers/CLIP.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1480",
+    "lang": "mixed",
+    "text": "小雨送的 [[龙井]] 开了一包，70 度水温真的比 75 度好，鲜味 comes out，一点 bitterness 都没有。",
+    "homes": ["Tea/龙井.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1481",
+    "lang": "mixed",
+    "text": "整理了 2026-10-05 Lab meeting 小结，发现 demo 当天 pump 的 pressure curve 其实 5 分钟前就开始漂了。",
+    "homes": ["Work/Meetings/2026-10-05 Lab meeting 小结.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1482",
+    "lang": "mixed",
+    "text": "洗衣机异响 的原因 finally found：排水泵里有一个 hair clip。取出来就好了，£0，开心。",
+    "homes": ["Home/洗衣机异响.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1483",
+    "lang": "mixed",
+    "text": "L2B 之前要加练两次 climb，周六去 Box Hill 试试，Daniel 说 6 点 meet。 #cycling/routes",
+    "homes": ["Cycling/Brighton ride plan.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1484",
+    "lang": "mixed",
+    "text": "ADC 采样范围 0 到 5V，但 Arduino 参考电压好像只有 3.3V？check 一下板子，不然 saturate。 #project/gripper #hardware",
+    "homes": ["Projects/Gripper/Sensor 接线.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1485",
+    "lang": "mixed",
+    "text": "昨天梦到自己在水煮鱼里游泳，haha，am I that hungry。周末可以去 Chinatown 找一家，don't cook it myself。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S1486",
+    "lang": "mixed",
+    "text": "想不通为什么 coffee 越来越 bitter，是 beans 的问题还是我的 grinder 钝了？check 一下 burr。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S1487",
+    "lang": "mixed",
+    "text": "这个月的 Sunday resets 连着 skip 了三次，周一早上 chaos，床单还没换。 maybe 把它缩短到 25 分钟，不要拖。",
+    "homes": ["Home/Sunday reset.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1488",
+    "lang": "mixed",
+    "text": "[[成都茶馆]] 那篇想再写几句：爷爷的盖碗是青花的，there was a chip on the rim，他从来不换，说\"补了就不是他的碗了\"。",
+    "homes": ["Tea/成都茶馆.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1489",
+    "lang": "mixed",
+    "text": "[[周日长跑]]：今天 13 公里，much easier，膝盖没事。listened to 妈妈，早点睡了 for once。",
+    "homes": ["Running/周日长跑.md"],
+    "kind": "link"
+  },
+  {
+    "id": "S1490",
+    "lang": "mixed",
+    "text": "读完 Chiang 那篇之后一直在想，world model 到底 knows what。fiction 有时候比 papers 诚实。 #reading/fiction #reading/books",
+    "homes": ["Books/Ted Chiang 与 world models.md"],
+    "kind": "tag"
+  },
+  {
+    "id": "S1491",
+    "lang": "mixed",
+    "text": "围棋与书法 有一个 common thing：都讲 \"起笔\" 和 \"起手\"，the opening decides everything。",
+    "homes": ["Go/围棋与书法.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1492",
+    "lang": "mixed",
+    "text": "Bike chain 又 squeaks 了，去 Hackney Cycles 问了价格，£15 oil and adjust。周末 go。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S1493",
+    "lang": "mixed",
+    "text": "Half marathon as research metaphor 我可以发成 blog，but 又怕 too cute。Sam 说 post it anyway。",
+    "homes": ["Ideas/Half marathon as research metaphor.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1494",
+    "lang": "mixed",
+    "text": "Tube 又 delay 了二十分钟，到实验室已经十点。今天 only 做了两件事：开会和回邮件。明天一定 earlier。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S1495",
+    "lang": "mixed",
+    "text": "在 tube 上读 paper 是 mistake：Why I stopped reading papers on the tube 里的结论，下周 Priya 来 visit 我要 tell 她。",
+    "homes": ["Ideas/Why I stopped reading papers on the tube.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1496",
+    "lang": "mixed",
+    "text": "周四开完 2026-04-02 组会 才发现我没记 Tom 的 augmentation 参数，I will ask him tomorrow，maybe 在 Slack 上。",
+    "homes": ["Work/Meetings/2026-04-02 组会.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1497",
+    "lang": "mixed",
+    "text": "黑白之间 这个标题 I like，但 it's not 关于 Go 本身，更像日记。",
+    "homes": ["Go/黑白之间.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1498",
+    "lang": "mixed",
+    "text": "最近在想要不要学法语，Duolingo 开了两周，streak 14 days，but 脑子还是 Chinese + English。",
+    "homes": [],
+    "kind": "nowhere"
+  },
+  {
+    "id": "S1499",
+    "lang": "mixed",
+    "text": "特征值与特征向量 的几何 picture：ellipse 的 axes，这样 intuitive，写到 notes。",
+    "homes": ["Maths/特征值与特征向量.md"],
+    "kind": "name"
+  },
+  {
+    "id": "S1500",
+    "lang": "mixed",
+    "text": "Cleaning rota 要重排：浴室轮到 Sam，我这周 kitchen。他说 fine，but 我 suspect 他 forgets。",
+    "homes": ["Home/Cleaning rota.md"],
+    "kind": "name"
+  }
+]

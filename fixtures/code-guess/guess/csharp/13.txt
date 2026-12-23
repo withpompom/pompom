@@ -1,0 +1,5 @@
+IEnumerable<int> ActiveSlots(BitArray occupied)
+{
+    for (int i = 0; i < occupied.Length; i++)
+        if (occupied[i]) yield return i;
+}

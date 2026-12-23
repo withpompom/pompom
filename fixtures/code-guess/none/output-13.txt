@@ -1,0 +1,6 @@
+● sensor-collector.service - Garden sensor collector
+     Loaded: loaded (enabled)
+     Active: active (running) since Sat 2026-04-18 09:40:12 UTC; 8min ago
+   Main PID: 2841 (sensor-collector)
+      Tasks: 4
+     Memory: 18.2M

@@ -1,0 +1,5 @@
+<table>
+  <caption>Instrument availability</caption>
+  <thead><tr><th scope="col">Bench</th><th scope="col">Status</th></tr></thead>
+  <tbody><tr><th scope="row">Optics</th><td>Available after 14:00</td></tr></tbody>
+</table>

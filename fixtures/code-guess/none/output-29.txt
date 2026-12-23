@@ -1,0 +1,4 @@
+Checking formatting...
+[warn] src/report-layout.ts
+[warn] src/axis-labels.ts
+Code style issues found in 2 files. No files were modified.

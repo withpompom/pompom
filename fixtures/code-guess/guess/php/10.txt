@@ -1,0 +1,4 @@
+$expires = (new DateTimeImmutable('now', new DateTimeZone('UTC')))
+    ->add(new DateInterval('PT45M'));
+$cache->set($key, $payload, $expires);
+error_log(sprintf('cached %s until %s', $key, $expires->format(DATE_ATOM)));

@@ -1,0 +1,6 @@
+type UploadState = Waiting | Sending of int64 | Failed of string
+let describe state =
+    match state with
+    | Waiting -> "Waiting for a worker"
+    | Sending bytes -> sprintf "Sent %d bytes" bytes
+    | Failed reason -> sprintf "Stopped: %s" reason

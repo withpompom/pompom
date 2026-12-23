@@ -1,0 +1,3 @@
+The finance meeting ran over because the totals used different cut-off dates.
+For the next round, put the reporting period directly above each figure.
+We can discuss the forecast only after the actual payments reconcile.

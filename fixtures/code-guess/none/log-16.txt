@@ -1,0 +1,3 @@
+Apr 18 10:44:09 lab-mac backupd[634]: snapshot started for volume Research
+Apr 18 10:44:12 lab-mac backupd[634]: copied 27 changed files, 8.4 MB
+Apr 18 10:44:13 lab-mac backupd[634]: snapshot completed without errors

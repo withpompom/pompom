@@ -1,0 +1,4 @@
+- Introduction to the instrument and its limits
+- A supervised measurement using the reference sample
+- Independent readings with the order shuffled
+- Discussion of differences without averaging them away

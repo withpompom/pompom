@@ -1,0 +1,7 @@
+/* 打印时保留表格的边框 */
+@media print {
+  .budget-table th, .budget-table td {
+    border: 1px solid #777;
+    padding: 4pt 6pt;
+  }
+}

@@ -1,0 +1,5 @@
+export LC_ALL=C
+join -t , -1 1 -2 1 \
+  <(sort -t , -k1,1 accounts.csv) \
+  <(sort -t , -k1,1 balances.csv) > ledger.csv
+printf 'joined rows: '; wc -l < ledger.csv

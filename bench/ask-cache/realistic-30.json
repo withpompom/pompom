@@ -1,0 +1,12 @@
+[
+ ["What did the reading group say about Dreamer?", "How does that compare with PlaNet?", "What did Wei's ablation find?"],
+ ["What is on the gripper parts list?", "What is still left on the calibration todo?", "Which objects do we use for grasp tests?"],
+ ["我的围棋棋力进步计划是什么？", "官子方面我记了什么？", "Go AIs can be beaten 这篇讲了什么？"],
+ ["What is my Classic Neg recipe?", "What did the last contact sheet review say?", "Which lens am I thinking of buying next?"],
+ ["泡茶水温应该多少？", "What did I note about the Fujian tea trip?", "卢仝七碗茶歌讲的是什么？"],
+ ["How should I pace a half marathon?", "What did my May running log say?", "What helps when I feel run down?"],
+ ["Why do DataLoader workers hang?", "How did I fix it?", "What do I know about pytest fixtures?"],
+ ["What is the plan for the Brighton ride?", "What should I pack for it?", "Is there a route along Regent's canal I wanted to try?"],
+ ["怎么做蒜泥白肉？", "What is my Sunday meal prep?", "What did I write about Eat Drink Man Woman?"],
+ ["What is the trace trick?", "How does Gaussian conditioning work, from my notes?", "What did I write about why batch normalisation helps?"]
+]

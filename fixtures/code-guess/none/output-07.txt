@@ -1,0 +1,4 @@
+4.8M    ./captures/april
+18M     ./captures/may
+612K    ./captures/previews
+24M     ./captures

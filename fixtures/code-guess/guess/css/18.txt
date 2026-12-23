@@ -1,0 +1,6 @@
+/* 中文段落采用较宽的行距 */
+:lang(zh) .reading-pane {
+  line-height: 1.85;
+  letter-spacing: .02em;
+  text-align: start;
+}

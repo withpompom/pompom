@@ -1,0 +1,5 @@
+let grouped = Dictionary(grouping: transactions, by: \.accountID)
+let totals = grouped.mapValues { entries in
+    entries.reduce(Int64.zero) { $0 + $1.cents }
+}
+print(totals.sorted { $0.key < $1.key })

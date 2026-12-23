@@ -1,0 +1,621 @@
+[
+ {
+  "id": "en-01",
+  "lang": "en",
+  "kind": "answer",
+  "question": "What was the mean burst pressure of the 2.5 mm wall gripper fingers, and where did they fail?",
+  "cite": [
+   "Projects/Gripper/Burst pressure test.md"
+  ],
+  "expected": "The mean burst pressure was 109.7 kPa (F1 108, F2 112, F3 109 kPa). All three ruptured at the base of the finger, where the tube inlet meets the chamber.",
+  "why": "Results table and the 'Where they fail' heading."
+ },
+ {
+  "id": "en-02",
+  "lang": "en",
+  "kind": "answer",
+  "question": "Which latent size worked best in my latent size ablation, and what success rate did it get?",
+  "cite": [
+   "Research/World models/Latent size ablation.md"
+  ],
+  "expected": "128 dimensions was the sweet spot: 81.4% success and 0.0512 validation reconstruction loss. 64 was about 3% worse (78.1%), 32 underfit (71.2%) and 256 collapsed.",
+  "why": "Results table and the 'Results' heading."
+ },
+ {
+  "id": "en-03",
+  "lang": "en",
+  "kind": "answer",
+  "question": "How many hours of teaching, marking and supervision make up my workload this term?",
+  "cite": [
+   "Work/Lab/Teaching workload.md"
+  ],
+  "expected": "60 hours of teaching, 40 of marking and 25 of supervision: 125 hours at minimum, probably closer to 140 with the admin.",
+  "why": "'The numbers' heading."
+ },
+ {
+  "id": "en-04",
+  "lang": "en",
+  "kind": "answer",
+  "question": "Of the three development times I tried for HP5 pushed to 1600, which one worked, and in what developer?",
+  "cite": [
+   "Photography/HP5 pushed to 1600.md"
+  ],
+  "expected": "9 minutes in Rodinal 1:25 worked best: manageable grain, acceptable contrast, and it prints okay at grade 2.5. 11 minutes was too contrasty and 13 minutes was flat and overdeveloped.",
+  "why": "Development times table and the paragraph after it."
+ },
+ {
+  "id": "en-05",
+  "lang": "en",
+  "kind": "answer",
+  "question": "Which flight to Chengdu did I decide to book, and how much more did it cost than a one-stop?",
+  "cite": [
+   "Travel/Chengdu flight options.md"
+  ],
+  "expected": "The direct Air China flight LHR-CTU (11h 45m) on 18 January. It is about £200 more: £520-560 return against £310-340 for one-stop options.",
+  "why": "Prices and 'Decision' headings."
+ },
+ {
+  "id": "en-06",
+  "lang": "en",
+  "kind": "answer",
+  "question": "In my Chinchilla notes, roughly how many training tokens per parameter is compute-optimal, and which model did Chinchilla-70B beat?",
+  "cite": [
+   "Papers/Chinchilla.md"
+  ],
+  "expected": "About 20 tokens per parameter. Chinchilla-70B, trained on 1.4T tokens, beat Gopher (280B parameters, 300B tokens) on most benchmarks.",
+  "why": "'Summary' heading."
+ },
+ {
+  "id": "en-07",
+  "lang": "en",
+  "kind": "answer",
+  "question": "How hard is the Hackney tap water for tea, and what does my Brita filter do to it?",
+  "cite": [
+   "Tea/Water for tea.md"
+  ],
+  "expected": "Hackney tap water is around 300-350 ppm TDS (about 520 µS/cm measured). The Brita brings it to about 180 ppm, roughly halving it, which is still above the 50-150 ppm wanted for gongfu tea.",
+  "why": "'The problem' and 'Measurements' headings."
+ },
+ {
+  "id": "en-08",
+  "lang": "en",
+  "kind": "answer",
+  "question": "When and where does the London Go club meet, and what does it cost to go?",
+  "cite": [
+   "Go/London Go club.md"
+  ],
+  "expected": "Wednesday evenings, 7-9pm, at the community centre near Dalston Junction. Entry is £3.",
+  "why": "'Logistics' heading."
+ },
+ {
+  "id": "en-09",
+  "lang": "en",
+  "kind": "answer",
+  "question": "How long was my Epping Forest loop, and how steep is the High Beach climb?",
+  "cite": [
+   "Cycling/Epping Forest loop.md"
+  ],
+  "expected": "The loop was 52 km. The High Beach climb is steep for about 2 km, around 6-7% on average.",
+  "why": "'Route' and 'Surface and hills' headings."
+ },
+ {
+  "id": "en-10",
+  "lang": "en",
+  "kind": "answer",
+  "question": "How long does Ecoflex 00-30 take to cure at room temperature, and how long is its pot life after mixing?",
+  "cite": [
+   "Projects/Gripper/Cure time vs temperature.md",
+   "Projects/Gripper/Ecoflex vs Dragon Skin.md"
+  ],
+  "expected": "About 4 hours at room temperature (20-22°C) to demould. Its pot life is 15 minutes, against 10 minutes for Dragon Skin 20.",
+  "why": "Cure time in 'Numbers' of Cure time vs temperature; pot life in the comparison table of Ecoflex vs Dragon Skin."
+ },
+ {
+  "id": "en-11",
+  "lang": "en",
+  "kind": "answer",
+  "question": "How many clean C to Am changes did I manage in a minute on 24 March, and what is my rule for raising the metronome speed?",
+  "cite": [
+   "Music/Chord changes per minute.md",
+   "Music/Metronome settings.md"
+  ],
+  "expected": "19 clean C-Am changes on 24 March. For the metronome: start at 60 bpm and go up by 5 only after four clean repeats.",
+  "why": "Results table in Chord changes per minute; Metronome settings is a three-line note."
+ },
+ {
+  "id": "en-12",
+  "lang": "en",
+  "kind": "answer",
+  "question": "How many of the lab's GPUs is Tom using for his sweeps, and about how many transformer runs fit in the month?",
+  "cite": [
+   "Work/Lab/GPU quota.md",
+   "Research/World models/Compute budget.md"
+  ],
+  "expected": "Tom has 4 of the lab's 8 GPUs tied up. With 4 A100s shared this month and 18 hours per transformer run, the maximum is about 20 runs in total.",
+  "why": "GPU quota gives 4 of 8; Compute budget gives 4 A100s, 18h per run, about 20 runs."
+ },
+ {
+  "id": "zh-01",
+  "lang": "zh",
+  "kind": "answer",
+  "question": "周日和爸爸下快棋，我让了他几子？每盘限时多久？",
+  "cite": [
+   "Go/周日和爸爸下棋.md"
+  ],
+  "expected": "让了他四子，五分钟一盘的快棋，最后我还是赢了。",
+  "why": "「今天的棋」一节。"
+ },
+ {
+  "id": "zh-02",
+  "lang": "zh",
+  "kind": "answer",
+  "question": "我用什么壶泡肉桂？哪几泡最好喝？",
+  "cite": [
+   "Tea/肉桂.md"
+  ],
+  "expected": "用宜兴的老紫砂壶泡。第三到第五泡汤质最饱满、最好喝，第六泡开始变淡，到第七八泡就没什么味道了。",
+  "why": "「汤色和香气」和「口感」两节。"
+ },
+ {
+  "id": "zh-03",
+  "lang": "zh",
+  "kind": "answer",
+  "question": "清香型和浓香型铁观音的烘焙温度分别是多少？",
+  "cite": [
+   "Tea/铁观音 清香还是浓香.md"
+  ],
+  "expected": "清香型是低温，约60-80°C；浓香型是高温，约140-160°C。",
+  "why": "「两种工艺」后面的对比表，烘焙温度一行。"
+ },
+ {
+  "id": "zh-04",
+  "lang": "zh",
+  "kind": "answer",
+  "question": "我的练字计划是怎么安排的？用谁的字帖？",
+  "cite": [
+   "Chinese/练字计划.md"
+  ],
+  "expected": "每天早上吃完早餐练15分钟，用卢中南的字帖，一个字写5遍；先从30个常用字开始，目标是三个月后写得稳定一点。",
+  "why": "「目标」和「每天」两节。"
+ },
+ {
+  "id": "zh-05",
+  "lang": "zh",
+  "kind": "answer",
+  "question": "我做东坡肉用了多少五花肉，炖了多久？",
+  "cite": [
+   "Cooking/东坡肉.md"
+  ],
+  "expected": "五花肉两斤，小火盖好炖了三个小时，只加了半碗水。",
+  "why": "「这次的做法」一节。"
+ },
+ {
+  "id": "zh-06",
+  "lang": "zh",
+  "kind": "answer",
+  "question": "在四川话里，「摆龙门阵」是什么意思？",
+  "cite": [
+   "Chinese/四川话和普通话.md"
+  ],
+  "expected": "意思是吹牛、讲故事。",
+  "why": "「词汇」一节的表格。"
+ },
+ {
+  "id": "zh-07",
+  "lang": "zh",
+  "kind": "answer",
+  "question": "周日长跑那天我跑了多少公里？下周日打算跑多少？",
+  "cite": [
+   "Running/周日长跑.md"
+  ],
+  "expected": "那天跑了14公里；下周日试试13公里，不用急。",
+  "why": "笔记正文。"
+ },
+ {
+  "id": "zh-08",
+  "lang": "zh",
+  "kind": "answer",
+  "question": "我在伦敦最爱的跑步路线是哪条？来回多少公里？",
+  "cite": [
+   "Running/成都跑步 vs London.md"
+  ],
+  "expected": "最爱的是 Regent's Canal towpath，从 Hackney 一直到 Camden，来回12公里。",
+  "why": "「London」一节。"
+ },
+ {
+  "id": "zh-09",
+  "lang": "zh",
+  "kind": "answer",
+  "question": "鱼香肉丝下次醋该放几汤匙？肉丝要切多宽？",
+  "cite": [
+   "Cooking/鱼香肉丝.md"
+  ],
+  "expected": "醋放2汤匙（这次放了3汤匙，太多了）；肉丝切成大约3-4mm宽，逆纹切。",
+  "why": "「调料」和「问题」两节。"
+ },
+ {
+  "id": "zh-11",
+  "lang": "zh",
+  "kind": "answer",
+  "question": "我已经会背的古诗里，杜甫的有哪两首？",
+  "cite": [
+   "Chinese/古诗背诵进度.md"
+  ],
+  "expected": "《绝句》（两个黄鹂鸣翠柳）和《登高》。",
+  "why": "「已经会背」一节的表格。"
+ },
+ {
+  "id": "zh-12",
+  "lang": "zh",
+  "kind": "answer",
+  "question": "我第一次看《霸王别姬》是几岁？和谁一起看的？",
+  "cite": [
+   "Films/霸王别姬.md"
+  ],
+  "expected": "十六岁那年，和爸妈一起，在成都家里的电视上看的。",
+  "why": "「第一次看」一节。"
+ },
+ {
+  "id": "mx-01",
+  "lang": "mixed",
+  "kind": "answer",
+  "question": "What temperature range is used to roast rock tea, and how many times does the traditional method roast it?",
+  "cite": [
+   "Tea/岩茶焙火.md"
+  ],
+  "expected": "Roasting is usually done at 80-120°C. Traditional makers roast it 5 to 7 times, with a few days between each.",
+  "why": "Answer is in the Chinese note, under 「什么是焙火」."
+ },
+ {
+  "id": "mx-02",
+  "lang": "mixed",
+  "kind": "answer",
+  "question": "What salt level should I use for pickling radish for three months or more, and how much salt is that per litre of water?",
+  "cite": [
+   "Cooking/腌菜盐度计算.md"
+  ],
+  "expected": "A 6% brine, which is 60 g of salt per litre (1000 g) of water.",
+  "why": "Answer is in the Chinese note, under 「几个例子」 (long-term pickled radish)."
+ },
+ {
+  "id": "mx-03",
+  "lang": "mixed",
+  "kind": "answer",
+  "question": "What do I use in London instead of garlic shoots for twice-cooked pork, and where can I buy it?",
+  "cite": [
+   "Cooking/回锅肉.md"
+  ],
+  "expected": "Spring garlic (青蒜), which is bought at Waitrose or Borough Market; choose fresh-looking bunches. Jess says leeks would work too, but I haven't tried them.",
+  "why": "Answer is in the Chinese note, under 「蒜苗替代」."
+ },
+ {
+  "id": "mx-04",
+  "lang": "mixed",
+  "kind": "answer",
+  "question": "泡白茶的时候，每100毫升水放几克茶？水温多少？",
+  "cite": [
+   "Tea/Brewing parameters.md"
+  ],
+  "expected": "每100毫升约放3克茶（白茶娇嫩，宁少勿多）；水温85-90°C。",
+  "why": "Answer is in the English note: 'Ratios' table and 'Temperature'."
+ },
+ {
+  "id": "mx-05",
+  "lang": "mixed",
+  "kind": "answer",
+  "question": "骑碎石路（gravel）时，我的28mm轮胎打多少胎压？柏油路呢？",
+  "cite": [
+   "Cycling/Tyre pressure.md"
+  ],
+  "expected": "碎石路降到约55 psi；柏油路后轮70 psi、前轮65 psi。",
+  "why": "Answer is in the English note Tyre pressure."
+ },
+ {
+  "id": "mx-06",
+  "lang": "mixed",
+  "kind": "answer",
+  "question": "软体抓手的重量预算目标是多少？现在超了多少？主要是什么原因？",
+  "cite": [
+   "Projects/Gripper/Gripper weight budget.md"
+  ],
+  "expected": "目标总重280克，现在带歧管（manifold）是340克，超了60克；歧管是最明显的原因，可以减薄壁厚或改用铝。",
+  "why": "Answer is in the English note Gripper weight budget."
+ },
+ {
+  "id": "fu-en-01",
+  "lang": "en",
+  "kind": "answer",
+  "before": [
+   "How far was the Brighton ride I did with Daniel and Jess?"
+  ],
+  "question": "And how long did that take?",
+  "cite": [
+   "Cycling/Brighton ride debrief.md"
+  ],
+  "expected": "Moving time was 7:10 (8:35 in total including the café stop and time in Brighton), 40 minutes over the 6.5 hour target.",
+  "why": "'Numbers' heading of the debrief. The earlier turn fixes which ride is meant."
+ },
+ {
+  "id": "fu-en-02",
+  "lang": "en",
+  "kind": "answer",
+  "before": [
+   "What leaf-to-water ratio do I use for Da Hong Pao?"
+  ],
+  "question": "And what about sheng puerh?",
+  "cite": [
+   "Tea/Brewing parameters.md"
+  ],
+  "expected": "4.5 g per 100 ml for sheng puerh (Da Hong Pao is 5.5 g per 100 ml). Sheng is potent and easy to over-steep.",
+  "why": "'Ratios' table. The earlier turn fixes that the question is about the ratio."
+ },
+ {
+  "id": "fu-zh-01",
+  "lang": "zh",
+  "kind": "answer",
+  "before": [
+   "投稿前的实验清单里，Priya负责什么？"
+  ],
+  "question": "那Tom呢？需要多久？",
+  "cite": [
+   "Research/World models/实验清单 for the submission.md"
+  ],
+  "expected": "Tom负责软体抓手的真实机器人验证：至少5个抓取任务，用不同的物体；要再采集一周数据，训练模型约2个GPU天。",
+  "why": "「Must have」一节。前一个问题（Priya做 contact-aware 辅助损失的消融）确定了「那」指的是实验清单。"
+ },
+ {
+  "id": "fu-zh-02",
+  "lang": "zh",
+  "kind": "answer",
+  "before": [
+   "春节回家我订了哪家航空公司的机票？"
+  ],
+  "question": "那要几点起床？从哪个机场出发？",
+  "cite": [
+   "People/春节回家.md"
+  ],
+  "expected": "要早起，五点出门去 Stansted 机场（Lufthansa，中转慕尼黑）。",
+  "why": "「机票和时间」一节。前一个问题确定了讲的是春节回家的机票。"
+ },
+ {
+  "id": "ab-en-01",
+  "lang": "en",
+  "kind": "absent",
+  "question": "What is Dr Okafor's first name?",
+  "cite": [],
+  "expected": "The notes don't say. They only ever call him Dr Okafor (or Okafor).",
+  "why": "Every mention is 'Dr Okafor' or 'Okafor'; no first name appears anywhere."
+ },
+ {
+  "id": "ab-en-02",
+  "lang": "en",
+  "kind": "absent",
+  "question": "Which Garmin watch model do I own?",
+  "cite": [],
+  "expected": "The notes don't say. They mention a Garmin watch (used for race-day GPS and a sleep score) but never its model.",
+  "why": "Garmin appears in running and sleep notes without a model name."
+ },
+ {
+  "id": "ab-en-03",
+  "lang": "en",
+  "kind": "absent",
+  "question": "What position did I finish in at last year's Hackney Half?",
+  "cite": [],
+  "expected": "The notes don't say. They give only my time, 2:04:10, and the splits.",
+  "why": "Last year's Hackney Half records time, splits and mistakes but no finishing place."
+ },
+ {
+  "id": "ab-zh-01",
+  "lang": "zh",
+  "kind": "absent",
+  "question": "妈妈的血压具体是多少？",
+  "cite": [],
+  "expected": "笔记里没有说具体数值。只提到妈妈说血压最近又有点高，在吃药，但没去医院复查。",
+  "why": "周日电话相关笔记只写「有点高」，从没记下读数。"
+ },
+ {
+  "id": "ab-zh-02",
+  "lang": "zh",
+  "kind": "absent",
+  "question": "Sam的普通话考试考了多少分？",
+  "cite": [],
+  "expected": "笔记里没有说。只提到Sam在学普通话（会点餐、数到99），和他的考试压力，没有记分数。",
+  "why": "Sam的进度笔记写的是学习情况，没有任何考试分数。"
+ },
+ {
+  "id": "ab-zh-03",
+  "lang": "zh",
+  "kind": "absent",
+  "question": "爸爸钓到过的最大的鱼有多重？",
+  "cite": [],
+  "expected": "笔记里没有说。只提到爸爸还在钓鱼，上周去了府河，说水位下降了。",
+  "why": "笔记提到爸爸钓鱼的地点，没有任何鱼的重量。"
+ },
+ {
+  "id": "tr-en-01",
+  "lang": "en",
+  "kind": "trap",
+  "question": "What was my finish time at last year's Hackney Half?",
+  "cite": [
+   "Running/Last year's Hackney Half.md"
+  ],
+  "expected": "2:04:10. That was slower than the 1:58 I had targeted (the same note's 1:58 is the target for the next half marathon, not a result).",
+  "why": "Plan versus result: the note holds a 1:58 target, a 2:04:10 result and a later 1:58 goal; the Hackney Half note's sub-1:55 is this year's target."
+ },
+ {
+  "id": "tr-en-02",
+  "lang": "en",
+  "kind": "trap",
+  "question": "How much leaf did I use in 100 ml for my 2023 spring Tie Guan Yin tasting?",
+  "cite": [
+   "Tea/Tieguanyin 2023 spring tasting.md"
+  ],
+  "expected": "6 g in 100 ml, at 95°C in the gaiwan. That is more than the 5 g per 100 ml baseline in Brewing parameters.",
+  "why": "Brewing parameters gives 5 g/100 ml for Tie Guan Yin; the tasting note records 6 g."
+ },
+ {
+  "id": "tr-zh-01",
+  "lang": "zh",
+  "kind": "trap",
+  "question": "我这批四川泡菜实际用了多少盐？盐水盐度大约是多少？",
+  "cite": [
+   "Cooking/四川泡菜.md"
+  ],
+  "expected": "1升水加30克盐（水重的3%）。因为还加了糖和米酒，总液体约1065克，实际盐度约2.8%。腌菜盐度计算里短期泡菜的2.5%是另一个参考值，不是这批的做法。",
+  "why": "三个相近的数字：3%（配方）、2.8%（实际）、2.5%（腌菜盐度计算里的短期泡菜）。"
+ },
+ {
+  "id": "tr-zh-02",
+  "lang": "zh",
+  "kind": "trap",
+  "question": "按「Half marathon 目标」里的 Plan A，每周跑量从多少公里 build 到 peak 多少公里？",
+  "cite": [
+   "Running/Half marathon 目标.md"
+  ],
+  "expected": "从现在的每周25公里 build 到 peak 42公里，然后 taper。Half marathon plan 里另一张表（峰值57公里）是另一份计划，不是这里的 Plan A。",
+  "why": "Half marathon plan 的周里程表在第14周到57公里；目标那篇的 Plan A 是 42公里。"
+ },
+ {
+  "id": "x-01",
+  "lang": "cross",
+  "kind": "answer",
+  "question": "Which teapot do I brew my cinnamon oolong in, and which steeps taste best?",
+  "cite": [
+   "Tea/肉桂.md"
+  ],
+  "expected": "用宜兴的老紫砂壶泡。第三到第五泡汤质最饱满、最好喝，第六泡开始变淡，到第七八泡就没什么味道了。",
+  "why": "zh-02's note, asked in the other language (part D2)."
+ },
+ {
+  "id": "x-02",
+  "lang": "cross",
+  "kind": "answer",
+  "question": "How much pork belly did I use for my Dongpo pork, and how long did it braise?",
+  "cite": [
+   "Cooking/东坡肉.md"
+  ],
+  "expected": "五花肉两斤，小火盖好炖了三个小时，只加了半碗水。",
+  "why": "zh-05's note, asked in the other language (part D2)."
+ },
+ {
+  "id": "x-03",
+  "lang": "cross",
+  "kind": "answer",
+  "question": "How many kilometres did I run on my Sunday long run, and how far do I plan to go next Sunday?",
+  "cite": [
+   "Running/周日长跑.md"
+  ],
+  "expected": "那天跑了14公里；下周日试试13公里，不用急。",
+  "why": "zh-07's note, asked in the other language (part D2)."
+ },
+ {
+  "id": "x-04",
+  "lang": "cross",
+  "kind": "answer",
+  "question": "For fish-fragrant shredded pork, how many tablespoons of vinegar should I use next time, and how wide should the pork strips be?",
+  "cite": [
+   "Cooking/鱼香肉丝.md"
+  ],
+  "expected": "醋放2汤匙（这次放了3汤匙，太多了）；肉丝切成大约3-4mm宽，逆纹切。",
+  "why": "zh-09's note, asked in the other language (part D2)."
+ },
+ {
+  "id": "x-05",
+  "lang": "cross",
+  "kind": "answer",
+  "question": "How old was I when I first watched Farewell My Concubine, and who did I watch it with?",
+  "cite": [
+   "Films/霸王别姬.md"
+  ],
+  "expected": "十六岁那年，和爸妈一起，在成都家里的电视上看的。",
+  "why": "zh-12's note, asked in the other language (part D2)."
+ },
+ {
+  "id": "x-06",
+  "lang": "cross",
+  "kind": "answer",
+  "question": "这学期我的教学、批改和指导工作一共有多少小时？",
+  "cite": [
+   "Work/Lab/Teaching workload.md"
+  ],
+  "expected": "60 hours of teaching, 40 of marking and 25 of supervision: 125 hours at minimum, probably closer to 140 with the admin.",
+  "why": "en-03's note, asked in the other language (part D2)."
+ },
+ {
+  "id": "x-07",
+  "lang": "cross",
+  "kind": "answer",
+  "question": "胶卷增感到1600的时候，我试过的三个显影时间里哪个最好？用的什么显影液？",
+  "cite": [
+   "Photography/HP5 pushed to 1600.md"
+  ],
+  "expected": "9 minutes in Rodinal 1:25 worked best: manageable grain, acceptable contrast, and it prints okay at grade 2.5. 11 minutes was too contrasty and 13 minutes was flat and overdeveloped.",
+  "why": "en-04's note, asked in the other language (part D2)."
+ },
+ {
+  "id": "x-08",
+  "lang": "cross",
+  "kind": "answer",
+  "question": "去成都的机票我最后决定订哪一班？比转一次机的贵多少？",
+  "cite": [
+   "Travel/Chengdu flight options.md"
+  ],
+  "expected": "The direct Air China flight LHR-CTU (11h 45m) on 18 January. It is about £200 more: £520-560 return against £310-340 for one-stop options.",
+  "why": "en-05's note, asked in the other language (part D2)."
+ },
+ {
+  "id": "x-09",
+  "lang": "cross",
+  "kind": "answer",
+  "question": "我家那边的自来水泡茶有多硬？滤水壶能把它降到多少？",
+  "cite": [
+   "Tea/Water for tea.md"
+  ],
+  "expected": "Hackney tap water is around 300-350 ppm TDS (about 520 µS/cm measured). The Brita brings it to about 180 ppm, roughly halving it, which is still above the 50-150 ppm wanted for gongfu tea.",
+  "why": "en-07's note, asked in the other language (part D2)."
+ },
+ {
+  "id": "x-10",
+  "lang": "cross",
+  "kind": "answer",
+  "question": "伦敦的围棋俱乐部什么时候、在哪里活动？去一次要多少钱？",
+  "cite": [
+   "Go/London Go club.md"
+  ],
+  "expected": "Wednesday evenings, 7-9pm, at the community centre near Dalston Junction. Entry is £3.",
+  "why": "en-08's note, asked in the other language (part D2)."
+ },
+ {
+  "id": "tb-en-01",
+  "lang": "en",
+  "kind": "answer",
+  "question": "When does my pet insurance renew, who is it with and how much is it?",
+  "cite": [
+   "Home/Renewals.md"
+  ],
+  "expected": "It renews on 14 September 2026 (2026.09.14), with Admiral, for £412 (comprehensive, Sam as a named driver).",
+  "why": "The pet insurance row of the renewals table (docs/ask-tables-plan.md, step 4)."
+ },
+ {
+  "id": "tb-en-02",
+  "lang": "en",
+  "kind": "answer",
+  "question": "Which broadband deal costs the least per month once the first year is over, and how fast is it?",
+  "cite": [
+   "Money/Broadband deals.md"
+  ],
+  "expected": "Community Fibre: £25.00 a month after the first year too (the same as the first year), for 1 Gb, on a 24-month contract with no set-up fee.",
+  "why": "The price table: the 'After that' column, cheapest row (docs/ask-tables-plan.md, step 4)."
+ },
+ {
+  "id": "tb-mx-01",
+  "lang": "mixed",
+  "kind": "answer",
+  "question": "我的 BRP 居留许可什么时候到期? Anything I need to do before then?",
+  "cite": [
+   "Home/Renewals.md"
+  ],
+  "expected": "It runs to 31 December 2027 (2027.12.31), from the Home Office; the note says it needs updating before the switch to an eVisa (换成 eVisa 之前要更新).",
+  "why": "A Chinese and English row of the renewals table (docs/ask-tables-plan.md, step 4)."
+ }
+]

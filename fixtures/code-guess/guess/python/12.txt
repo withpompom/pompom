@@ -1,0 +1,4 @@
+@pytest.mark.parametrize('raw, expected', [('2.50', 250), ('0.09', 9)])
+def test_price_in_cents(raw, expected):
+    assert parse_price(raw) == expected
+    assert isinstance(parse_price(raw), int)

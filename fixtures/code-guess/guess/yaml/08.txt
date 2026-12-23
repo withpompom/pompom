@@ -1,0 +1,8 @@
+steps:
+  - label: Check package
+    command: ./scripts/check-package
+    agents:
+      queue: small-linux
+  - wait
+  - label: Assemble archive
+    command: ./scripts/archive

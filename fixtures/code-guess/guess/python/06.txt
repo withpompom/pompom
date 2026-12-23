@@ -1,0 +1,9 @@
+class RetryBudget:
+    def __init__(self, maximum):
+        self.remaining = maximum
+
+    def consume(self):
+        if self.remaining <= 0:
+            return False
+        self.remaining -= 1
+        return True

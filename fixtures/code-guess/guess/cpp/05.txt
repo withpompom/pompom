@@ -1,0 +1,5 @@
+std::optional<Quote> best_quote(std::span<const Quote> quotes) {
+    if (quotes.empty()) return std::nullopt;
+    return *std::min_element(quotes.begin(), quotes.end(),
+        [](const Quote& a, const Quote& b) { return a.price < b.price; });
+}

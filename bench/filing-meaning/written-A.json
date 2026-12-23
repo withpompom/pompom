@@ -1,0 +1,702 @@
+[
+ {
+  "id": "A001",
+  "lang": "en",
+  "kind": "near",
+  "text": "Curious whether sounds from the gripper during a slip could be a useful extra channel. Fabric rubbing on plastic makes a distinct hiss, and the signal is almost free to record.",
+  "intended": null
+ },
+ {
+  "id": "A002",
+  "lang": "en",
+  "kind": "none",
+  "text": "Quiet evening. Ironed shirts while listening to the radio, drank tea, went to bed early. Sometimes that is exactly the right amount of day.",
+  "intended": null
+ },
+ {
+  "id": "A003",
+  "lang": "en",
+  "kind": "home",
+  "text": "Four hundred negatives and the files are a mess. Decided on a name made of date, camera, stock, roll number and frame, so every scan sorts itself chronologically. Spent the evening renaming the first thirty from the Olympus rolls.",
+  "intended": "Ideas/Film scan archive.md"
+ },
+ {
+  "id": "A004",
+  "lang": "zh",
+  "kind": "home",
+  "text": "要从一个多元高斯里采样，先抽一个标准正态向量，再乘上协方差矩阵的下三角分解因子，加上均值就行。这个做法比直接开方更便宜，而且数值上稳定。",
+  "intended": "Maths/Cholesky and sampling.md"
+ },
+ {
+  "id": "A005",
+  "lang": "en",
+  "kind": "near",
+  "text": "An idea for the long term: a benchmark of fragile objects, like eggs, grapes and paper cups, scored by damage rather than success. Everybody reports success rates and nobody reports how bruised the fruit was.",
+  "intended": null
+ },
+ {
+  "id": "A006",
+  "lang": "en",
+  "kind": "home",
+  "text": "Wrote a little command-line filter that walks the exported experiment JSON and keeps only the runs whose final loss is under a threshold, printing id and config for each. Saves opening the dashboard every time I want a shortlist.",
+  "intended": "Code/jq recipes.md"
+ },
+ {
+  "id": "A007",
+  "lang": "zh",
+  "kind": "near",
+  "text": "在想怎样把物理仿真里的材料参数学出来，而不是手动调。比如让优化器去匹配真实录像里的变形量，听起来可行，但需要很多对齐的数据。",
+  "intended": null
+ },
+ {
+  "id": "A008",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "晚上读到一篇讲 language model 做 task planning 的文章，里面的 failure cases 很有趣。想整理一下什么时候 planner 会 hallucinate 一个不存在的 object。",
+  "intended": null
+ },
+ {
+  "id": "A009",
+  "lang": "en",
+  "kind": "near",
+  "text": "I keep wondering whether household robots and lab robots should be judged by completely different standards. A failure in a kitchen is an annoyance, but a failure on an expensive rig can mean a broken part and a six week wait for a replacement.",
+  "intended": null
+ },
+ {
+  "id": "A010",
+  "lang": "en",
+  "kind": "home",
+  "text": "No vacuum pot again this week, so I poured the silicone slowly from a height, knocked the mould edges every half minute and waved the hot air gun over the top. Roughly two thirds of the bubbles went away. Not great, still some voids near the tip.",
+  "intended": "Projects/Gripper/Degassing without a chamber.md"
+ },
+ {
+  "id": "A011",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Because the logarithm bends downward，期望的对数永远不会超过对数的期望。变分推导里对数似然的那个下界，就是从这一行来的。这么短的一个事实干了这么多活，真让人佩服。",
+  "intended": "Maths/Jensen inequality.md"
+ },
+ {
+  "id": "A012",
+  "lang": "zh",
+  "kind": "home",
+  "text": "给气压传感器标定的时候，把它接到一个已知的参考表上，从零加到最大量程，每隔一点记录读数。拟合出一条直线，偏移量比我预期的大，以后每次开机都要先归零。",
+  "intended": "Code/pressure sensor calibration.md"
+ },
+ {
+  "id": "A013",
+  "lang": "en",
+  "kind": "none",
+  "text": "Rained all morning, so I took the long way to the station under the umbrella and still arrived soaked. The coffee on the platform was terrible but hot, which was enough.",
+  "intended": null
+ },
+ {
+  "id": "A014",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Somebody left a lovely bouquet outside my door with no note。问了一圈邻居没人承认，我就把它放在餐桌上，every time I walk past it makes me smile。",
+  "intended": null
+ },
+ {
+  "id": "A015",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "晚上给妈妈打了个 video call，她问我有没有吃饱。我说吃了，其实只是随便煮了点面。她还是不放心，说下次寄点香肠过来。",
+  "intended": null
+ },
+ {
+  "id": "A016",
+  "lang": "zh",
+  "kind": "none",
+  "text": "晚上和朋友去吃了火锅，辣得出了一身汗。回家的路上风很凉，突然觉得很满足，也有一点想成都。这些只是今天的一点零碎想法，先记在这里，以后有空再慢慢看。",
+  "intended": null
+ },
+ {
+  "id": "A017",
+  "lang": "en",
+  "kind": "home",
+  "text": "Two coursework reports from the vision module had nearly identical controller code, same variable names and comments. One repository shows days of commits, the other a single dump three days before the deadline. Need to write it up factually and send it to the integrity panel.",
+  "intended": "Work/Lab/Plagiarism case.md"
+ },
+ {
+  "id": "A018",
+  "lang": "zh",
+  "kind": "none",
+  "text": "楼下的邻居今天搬走了，我帮他们抬了一个很重的箱子，腰有点酸。他们送了我一盆小多肉，放在窗台上。",
+  "intended": null
+ },
+ {
+  "id": "A019",
+  "lang": "en",
+  "kind": "home",
+  "text": "Gave the mask generator a single click on the fingertip image and got a clean outline straight away. It falters on the clear gel layers, though, since there is almost no edge contrast. Might pair it with self-supervised features for the transparent parts.",
+  "intended": "Papers/Segment Anything.md"
+ },
+ {
+  "id": "A020",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "想研究一下 multi-finger hand 的 grasp synthesis 能不能直接用 diffusion 生成，而不是先 sample 再 filter。这个方向好像还有空间。",
+  "intended": null
+ },
+ {
+  "id": "A021",
+  "lang": "en",
+  "kind": "home",
+  "text": "Remembered why weight decay should be applied to the parameters directly instead of being folded into the gradient. In the adaptive optimiser the folded version gets rescaled by the running second moment, so regularisation quietly varies per weight.",
+  "intended": "Papers/AdamW.md"
+ },
+ {
+  "id": "A022",
+  "lang": "en",
+  "kind": "near",
+  "text": "Wondering whether a neural net could learn to predict how a tendon-driven hand will wear out over a month of use. Nobody in the lab has logged wear systematically, and I suspect the pattern matters more than the number.",
+  "intended": null
+ },
+ {
+  "id": "A023",
+  "lang": "en",
+  "kind": "none",
+  "text": "The heating came on at six this morning with a loud clank and woke the whole building. Lay there smiling anyway, because it means winter is properly here.",
+  "intended": null
+ },
+ {
+  "id": "A024",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "昨天用十个 Tesco 买的生鸡蛋测了 v3，gripper 从上方慢慢靠近，压力由控制器管。目标是不压碎蛋壳还能提起来，每个蛋只试一次，失败的要写清楚原因。",
+  "intended": "Projects/Gripper/抓鸡蛋测试.md"
+ },
+ {
+  "id": "A025",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Washing machine broke again，房东说周五来修。This is the third time this year，我有点想直接换一台了。 Anyway, just noting it down for now，以后有空再慢慢想想。",
+  "intended": null
+ },
+ {
+  "id": "A026",
+  "lang": "en",
+  "kind": "none",
+  "text": "Spent forty minutes on hold with the council about a bin collection that never happened. Eventually a very kind man promised it would be sorted by Thursday. We shall see.",
+  "intended": null
+ },
+ {
+  "id": "A027",
+  "lang": "zh",
+  "kind": "home",
+  "text": "隔膜泵的声音实在太吵，同一个房间的人都在抱怨，而且压力曲线上能看到一抖一抖的脉动。想在泵后面接一个小储气罐把波动抹平，但要确认控制回路不会因为响应变慢而出问题。",
+  "intended": "Projects/Gripper/Pump noise.md"
+ },
+ {
+  "id": "A028",
+  "lang": "en",
+  "kind": "home",
+  "text": "Tried weighting the two divergence terms in the latent loss differently, pulling the posterior toward the learned prior harder than the prior toward the posterior. It stopped the representation from washing out, at least on the first three seeds.",
+  "intended": "Research/World models/KL balancing.md"
+ },
+ {
+  "id": "A029",
+  "lang": "zh",
+  "kind": "near",
+  "text": "如果机器人学习的数据集像图书馆一样分类，会不会更容易找到可复用的演示？我想象有一个按任务和物体索引的目录。",
+  "intended": null
+ },
+ {
+  "id": "A030",
+  "lang": "zh",
+  "kind": "none",
+  "text": "今天心情有点低落，说不上为什么，可能是天气一直阴着。傍晚出去跑了五公里，回来之后好了一点。这些只是今天的一点零碎想法，先记在这里，以后有空再慢慢看。",
+  "intended": null
+ },
+ {
+  "id": "A031",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "今天 demould 的时候又撕掉了一小块 finger，原因是 spray 喷得太薄。第二层要等几分钟再喷，这个步骤要写进 casting 的流程里，不然下次还是会粘在 PLA 上。",
+  "intended": "Projects/Gripper/Mould release.md"
+ },
+ {
+  "id": "A032",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "从 cluster 往本地拉 checkpoint 之前一定要先加 dry run，看一眼会传什么。还要把 cache 目录和 .git 排除掉，不然带宽全浪费在没用的文件上，中断了也能接着传。",
+  "intended": "Code/rsync flags.md"
+ },
+ {
+  "id": "A033",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Jess texted to ask if we are still on for Saturday。我说当然，不过要先去 Foyles 看一下，她笑我又要买书。",
+  "intended": null
+ },
+ {
+  "id": "A034",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Finally replied to the landlord's email。他问我要不要续租，我说想想，其实已经决定留下来了，只是想再砍一点价。 Anyway, just noting it down for now，以后有空再慢慢想想。",
+  "intended": null
+ },
+ {
+  "id": "A035",
+  "lang": "zh",
+  "kind": "none",
+  "text": "晚上停电了二十分钟，点了蜡烛，什么都做不了，就坐在窗边看街上的灯一盏一盏亮起来。很安静。这些只是今天的一点零碎想法，先记在这里，以后有空再慢慢看。",
+  "intended": null
+ },
+ {
+  "id": "A036",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "今天想了一下，如果两个分布的 support 几乎不重叠，KL 会爆炸，梯度也没有意义。换成 optimal transport 的距离会更平滑，不过计算成本高很多，对 world model 的 loss 值不值得还没想清楚。",
+  "intended": "Maths/Wasserstein vs KL.md"
+ },
+ {
+  "id": "A037",
+  "lang": "zh",
+  "kind": "home",
+  "text": "每周只读一章，慢慢来。讲采摘野果的那一章让我很有感触，只取你需要的一半，并且对大地心存感谢。读到第十四章卡住了，下周再回来。",
+  "intended": "Books/Braiding Sweetgrass.md"
+ },
+ {
+  "id": "A038",
+  "lang": "zh",
+  "kind": "none",
+  "text": "今天做了一个番茄炒蛋，盐放多了，咸得有点过分。就着白米饭勉强吃完，下次一定要先尝一下。这些只是今天的一点零碎想法，先记在这里，以后有空再慢慢看。",
+  "intended": null
+ },
+ {
+  "id": "A039",
+  "lang": "en",
+  "kind": "near",
+  "text": "Thinking about writing a short survey of how people compare optimisers on small robotics datasets. Most papers copy a recipe from vision and never question it, which seems like a gap.",
+  "intended": null
+ },
+ {
+  "id": "A040",
+  "lang": "zh",
+  "kind": "near",
+  "text": "突然想到，是不是可以用一个小型语言模型把每天的实验日志自动分类，比如分成失败、成功、待查。至少能省下周末整理的时间。",
+  "intended": null
+ },
+ {
+  "id": "A041",
+  "lang": "en",
+  "kind": "near",
+  "text": "Sketching a lecture on probabilistic robotics for next year, starting from a robot that is lost in a corridor. The corridor example makes particle filters click for undergraduates much faster than the formal derivation.",
+  "intended": null
+ },
+ {
+  "id": "A042",
+  "lang": "zh",
+  "kind": "home",
+  "text": "下周二上午十一点消防演习，大家要去停车场集合。走之前一定要关掉激光切割机，我得提醒一下 Tom 和 Wei，再确认所有人都知道集合点在哪。",
+  "intended": "Work/Lab/Fire drill.md"
+ },
+ {
+  "id": "A043",
+  "lang": "en",
+  "kind": "near",
+  "text": "Wondering whether soft robots could be recycled at end of life more easily if the silicone were swapped for a biodegradable elastomer. Strength would suffer, but the sustainability angle might be fundable.",
+  "intended": null
+ },
+ {
+  "id": "A044",
+  "lang": "en",
+  "kind": "near",
+  "text": "Idea: wrap a loop of optical fibre around a soft finger and read the bend from how much light leaks out. It would sit closer to the true shape than a pressure reading ever could, but I have not checked how fragile or how expensive the fibre is.",
+  "intended": null
+ },
+ {
+  "id": "A045",
+  "lang": "en",
+  "kind": "home",
+  "text": "Switched evaluation of the denoising policy to a slowly drifting copy of the parameters, decay 0.999, rather than the raw ones from the last step. The motion is visibly smoother on the arm and the jitter in the wrist has mostly gone.",
+  "intended": "Research/Robot learning/EMA weights.md"
+ },
+ {
+  "id": "A046",
+  "lang": "zh",
+  "kind": "none",
+  "text": "去图书馆还书，结果发现过期了两天，罚了一块多。管理员很友好，说下次提前提醒我。这些只是今天的一点零碎想法，先记在这里，以后有空再慢慢看。",
+  "intended": null
+ },
+ {
+  "id": "A047",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Queued twenty minutes at the post office to send a card to my cousin。她下个月结婚，我挑了一张有熊猫的，希望她喜欢。",
+  "intended": null
+ },
+ {
+  "id": "A048",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "今天想到可以用 simulated annealing 去搜 finger 的几何参数，目标函数用 bend angle 和 stiffness 的组合。不过 simulation 的 accuracy 够不够是个问题。",
+  "intended": null
+ },
+ {
+  "id": "A049",
+  "lang": "zh",
+  "kind": "near",
+  "text": "打算以后试试用强化学习去调 PID 参数，而不是手动凑。传统的方法可能更稳，但自动调参至少能省掉许多重复劳动。",
+  "intended": null
+ },
+ {
+  "id": "A050",
+  "lang": "en",
+  "kind": "none",
+  "text": "The bus was forty minutes late and then two came at once, as is traditional. Read half a chapter on my phone standing up, which is somehow harder than it sounds.",
+  "intended": null
+ },
+ {
+  "id": "A051",
+  "lang": "zh",
+  "kind": "none",
+  "text": "今天去超市买菜，发现小白菜涨价了。最后还是买了，想晚上炒个蒜蓉小白菜配米饭。这些只是今天的一点零碎想法，先记在这里，以后有空再慢慢看。",
+  "intended": null
+ },
+ {
+  "id": "A052",
+  "lang": "zh",
+  "kind": "home",
+  "text": "今天又看了那篇咖啡粉装在气球里的抓取论文。把里面的空气抽掉，颗粒就卡紧变硬，能包住形状不规则的东西。想法太巧了，不需要知道物体长什么样就能抓住它。",
+  "intended": "Papers/颗粒阻塞抓手.md"
+ },
+ {
+  "id": "A053",
+  "lang": "zh",
+  "kind": "none",
+  "text": "周末打算去爬山，天气预报说会晴。提前准备了水和一点点心，希望这次不要像上回那样迷路。这些只是今天的一点零碎想法，先记在这里，以后有空再慢慢看。",
+  "intended": null
+ },
+ {
+  "id": "A054",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Maybe I should write a short note on how to pick the batch size when GPU memory is the bottleneck but the dataset is tiny。感觉大家都靠直觉，没有人认真比较过。",
+  "intended": null
+ },
+ {
+  "id": "A055",
+  "lang": "en",
+  "kind": "home",
+  "text": "Reread the original paper on soft fingers made of silicone with moulded air chambers. Gentle inflation, a few tens of kilopascals, and the whole digit curls like a caterpillar. It is still the cleanest starting point for what we are building, and the chamber walls are thinner than I remembered.",
+  "intended": "Papers/Pneunets.md"
+ },
+ {
+  "id": "A056",
+  "lang": "en",
+  "kind": "home",
+  "text": "Lost another overnight run when a higher priority job pushed mine off the node. Asking the scheduler to send a warning signal two minutes ahead gives my training loop time to dump a checkpoint to disk, which takes about half a minute. Added the handler to the launch script.",
+  "intended": "Code/slurm preemption.md"
+ },
+ {
+  "id": "A057",
+  "lang": "zh",
+  "kind": "home",
+  "text": "把旋转轴和旋转角变成三乘三矩阵的闭式写下来：单位阵，加上正弦乘以叉乘矩阵，再加上一减余弦乘以叉乘矩阵的平方。我总是忘记最后那个平方项，结果得到的矩阵就不再是正交的了。",
+  "intended": "Maths/Rodrigues formula.md"
+ },
+ {
+  "id": "A058",
+  "lang": "zh",
+  "kind": "home",
+  "text": "用了一个星期的六自由度鼠标做遥操作，动作确实很顺，一点抖动都没有，坐几个小时也不累。但是太慢了，要收集每个任务五十条演示的话会很拖时间。",
+  "intended": "Research/Robot learning/Spacemouse vs VR teleop.md"
+ },
+ {
+  "id": "A059",
+  "lang": "en",
+  "kind": "none",
+  "text": "Mum's parcel arrived with dried mushrooms and two jars of chilli oil. The whole kitchen smells wonderful now. I should call her tonight and tell her it got here safely.",
+  "intended": null
+ },
+ {
+  "id": "A060",
+  "lang": "en",
+  "kind": "home",
+  "text": "Sunday sixteen kilometre runs go better with a novel in my ears. Anything dense or philosophical slips straight past because my head is busy with pace and breathing, but a story with simple momentum keeps my legs steady.",
+  "intended": "Books/audiobooks for long runs.md"
+ },
+ {
+  "id": "A061",
+  "lang": "zh",
+  "kind": "home",
+  "text": "这篇论文的结论是模型大小和训练 token 数应该差不多同比例增长，大概一个参数配二十个 token。以前大家都把模型越做越大，数据却喂得太少。",
+  "intended": "Papers/Chinchilla.md"
+ },
+ {
+  "id": "A062",
+  "lang": "zh",
+  "kind": "near",
+  "text": "想写一篇短文，讲讲为什么很多机器人论文里的失败案例被藏在附录里。其实失败的视频往往比成功的更能说明问题。",
+  "intended": null
+ },
+ {
+  "id": "A063",
+  "lang": "en",
+  "kind": "near",
+  "text": "A thought for the group: keep a shared glossary of every acronym we use, because new students spend weeks decoding them. It would take an afternoon to start and pay off for years.",
+  "intended": null
+ },
+ {
+  "id": "A064",
+  "lang": "en",
+  "kind": "none",
+  "text": "Overslept and missed my usual bus, so I walked to work instead. Passed a bakery on the way and the smell was too much, so I bought a croissant and ate it on a bench.",
+  "intended": null
+ },
+ {
+  "id": "A065",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "大概两百次弯曲之后，那层不能拉伸的织物从边缘开始翘起，到两百五十次左右整层都剥落了。Need to look at how the layers are bonded，也许在中间加一层底漆或者薄薄的湿胶会有帮助。",
+  "intended": "Projects/Gripper/Delamination.md"
+ },
+ {
+  "id": "A066",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "今天去 barber 剪了头发，剪得有点短。Barber 问我在哪里工作，我说大学，他说那你一定很聪明，我哈哈大笑。",
+  "intended": null
+ },
+ {
+  "id": "A067",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "今晚把一批硅胶放进了温箱，想看看加热以后固化会快多少。室温要等好几个小时，如果升温几十度的话缩到一两个小时，但可能影响 finger 的 stiffness，要对比一下。",
+  "intended": "Projects/Gripper/Cure time vs temperature.md"
+ },
+ {
+  "id": "A068",
+  "lang": "en",
+  "kind": "home",
+  "text": "The Festo-style finger that wraps itself around whatever pushes on it is such a neat trick. No motor in the fingertip, just a triangular lattice of ribs that deflects toward the load. I keep wondering how much of it we could copy in cast silicone.",
+  "intended": "Papers/Fin Ray gripper.md"
+ },
+ {
+  "id": "A069",
+  "lang": "zh",
+  "kind": "home",
+  "text": "换成脑浮点格式之后训练里的 NaN 就消失了。半精度的动态范围太窄，激活值一大就溢出，而这种格式指数位和单精度一样多，只是尾数更粗，对这个模型刚好够用。",
+  "intended": "Code/bf16 vs fp16.md"
+ },
+ {
+  "id": "A070",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Bought a new pair of trainers 因为旧的鞋底已经磨平了。店员说我的 pronation 有点问题，我听不懂，反正试穿很舒服就买了。",
+  "intended": null
+ },
+ {
+  "id": "A071",
+  "lang": "en",
+  "kind": "home",
+  "text": "Had a regression somewhere in the last forty commits and no idea where. Marked the current state bad and an old tag good, then let the tool halve the range with a test script. Found the culprit in six steps, a careless change to the data loader.",
+  "intended": "Code/git bisect.md"
+ },
+ {
+  "id": "A072",
+  "lang": "en",
+  "kind": "none",
+  "text": "Walked past the old cinema on the high street and it is a vape shop now. A bit sad. I remember watching a terrible film there with friends in my first month in the country.",
+  "intended": null
+ },
+ {
+  "id": "A073",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Cycled home along the canal at sunset。水面是橙色的，有一只天鹅慢慢游过，心情一下子好了很多。 Anyway, just noting it down for now，以后有空再慢慢想想。",
+  "intended": null
+ },
+ {
+  "id": "A074",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "Pushing 任务里试了几个重复步数。每个动作只执行一次的话 rollout 很抖，模型学不好接触；重复四次又会错过抓取瞬间的细节。现在先固定用两次，以后追求速度再说。",
+  "intended": "Research/World models/Action repeat.md"
+ },
+ {
+  "id": "A075",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "What if we use audio instead of vision as the main input for a blind pick-and-place task? 听起来很奇怪，但在黑暗或者烟雾的环境里也许有用。",
+  "intended": null
+ },
+ {
+  "id": "A076",
+  "lang": "en",
+  "kind": "near",
+  "text": "A possible side project is a small tool that listens to the pump through a cheap microphone and flags when the rhythm changes, a bit like a stethoscope for a compressor. Probably two weekends of work.",
+  "intended": null
+ },
+ {
+  "id": "A077",
+  "lang": "en",
+  "kind": "none",
+  "text": "Friend from school visited for the weekend. We walked around the park for hours, talked about nothing in particular, and ate far too many chips.",
+  "intended": null
+ },
+ {
+  "id": "A078",
+  "lang": "en",
+  "kind": "none",
+  "text": "Dentist at ten. Nothing wrong, thankfully, but the hygienist lectured me about flossing for ten minutes. I promised to do better and meant it, mostly.",
+  "intended": null
+ },
+ {
+  "id": "A079",
+  "lang": "en",
+  "kind": "home",
+  "text": "Finished the novel about the man who lives alone in an enormous house of marble halls, tides and statues. He keeps meticulous journals and slowly realises his world is smaller than he thought. Gave it five stars, wonderfully quiet and strange.",
+  "intended": "Books/Piranesi.md"
+ },
+ {
+  "id": "A080",
+  "lang": "zh",
+  "kind": "none",
+  "text": "晚饭后和室友聊了很久，说起各自小时候的事情。她小时候在海边长大，我在盆地里，我们都觉得对方的童年很新鲜。",
+  "intended": null
+ },
+ {
+  "id": "A081",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "想看看 curriculum 的顺序对 sim-to-real 有没有影响，比如先 randomise lighting 再 randomise 摩擦。一个小实验就能回答，只是没人做过。",
+  "intended": null
+ },
+ {
+  "id": "A082",
+  "lang": "zh",
+  "kind": "near",
+  "text": "如果能给每个实验自动生成一张一页纸的摘要，包括配置、曲线和几张截图，那周会前的准备时间会少很多。可以考虑做成脚本。",
+  "intended": null
+ },
+ {
+  "id": "A083",
+  "lang": "en",
+  "kind": "near",
+  "text": "I want to work out how much the choice of camera lens distortion affects a learned policy. We never calibrate the cheap webcams properly, and it could be a hidden source of error.",
+  "intended": null
+ },
+ {
+  "id": "A084",
+  "lang": "mixed",
+  "kind": "none",
+  "text": "Went to Sainsbury's for oat milk and came back with a bag of things I did not need。排队的时候前面的阿姨一直在跟收银员聊天气。",
+  "intended": null
+ },
+ {
+  "id": "A085",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "读到一个新的 tokeniser 方法，把 continuous action 离散化。我在想这样会不会损失 fine-grained 的力控信息，尤其是 grasping 的最后几毫米。",
+  "intended": null
+ },
+ {
+  "id": "A086",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Sketched a diagram of how haptic feedback could be added to our teleop rig。用一个小的 vibration motor 就够了，关键是延迟要小于五十毫秒。",
+  "intended": null
+ },
+ {
+  "id": "A087",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "今天 pour 硅胶的时候味道真的很冲，头都有点晕。下次要站在 fume hood 旁边做，窗户打开，手套戴好，顺便问问 Marta 能不能在通风柜旁边给我一张桌子。",
+  "intended": "Projects/Gripper/硅胶气味和通风.md"
+ },
+ {
+  "id": "A088",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Idea：把 teleoperation 的 data 做成一个小型 curated dataset 发出去，附上详细的 collection protocol。社区好像很缺这种 clean 的小数据。",
+  "intended": null
+ },
+ {
+  "id": "A089",
+  "lang": "en",
+  "kind": "near",
+  "text": "Is it worth building a tiny wind tunnel for testing how air flow disturbs a hovering drone's grasp of a light object? Probably not for my thesis, but it nags at me.",
+  "intended": null
+ },
+ {
+  "id": "A090",
+  "lang": "en",
+  "kind": "none",
+  "text": "Broke a mug this morning and cut my thumb picking up the pieces. Not deep. Put a plaster on, swept the floor twice, and moved on with the day.",
+  "intended": null
+ },
+ {
+  "id": "A091",
+  "lang": "en",
+  "kind": "none",
+  "text": "Tired today. Slept badly, woke at four and lay there listening to the radiator tick. Made porridge, burnt it slightly, ate it anyway.",
+  "intended": null
+ },
+ {
+  "id": "A092",
+  "lang": "zh",
+  "kind": "near",
+  "text": "如果把机器人关节的温度也当作观测，也许策略能学会在电机过热之前主动放慢速度。这个想法很朴素，但我没见过谁这么做。",
+  "intended": null
+ },
+ {
+  "id": "A093",
+  "lang": "en",
+  "kind": "none",
+  "text": "Called my brother in the evening and we talked about nothing for an hour, mostly his new puppy chewing the sofa. It was the best part of an otherwise grey Tuesday.",
+  "intended": null
+ },
+ {
+  "id": "A094",
+  "lang": "zh",
+  "kind": "near",
+  "text": "如果用音乐的节拍来训练机器人的节奏感，它在周期性任务（比如搅拌）上会不会更稳？听起来像玩笑，但也许有点道理。",
+  "intended": null
+ },
+ {
+  "id": "A095",
+  "lang": "mixed",
+  "kind": "near",
+  "text": "Might propose a workshop paper about 'what to log' during robot experiments。我们现在记很多东西，但真正回头看的只有三四个指标。",
+  "intended": null
+ },
+ {
+  "id": "A096",
+  "lang": "zh",
+  "kind": "near",
+  "text": "想试试用图神经网络表示多个物体之间的接触关系，然后让机器人推理哪个物体该先拿。目前只有一个模糊的草图。",
+  "intended": null
+ },
+ {
+  "id": "A097",
+  "lang": "zh",
+  "kind": "none",
+  "text": "今天发现钥匙不见了，翻遍了所有口袋，最后在冰箱里找到。不知道自己什么时候放进去的，真是服了。这些只是今天的一点零碎想法，先记在这里，以后有空再慢慢看。",
+  "intended": null
+ },
+ {
+  "id": "A098",
+  "lang": "en",
+  "kind": "near",
+  "text": "Reading about neuromorphic hardware for robotics. The promise is microwatt vision, but I have no idea whether the toolchain is mature enough for a lab like ours to try.",
+  "intended": null
+ },
+ {
+  "id": "A099",
+  "lang": "mixed",
+  "kind": "home",
+  "text": "想做一个泡茶计时器，用 ESP32 加一块很小的屏幕。第一泡按基础时间，之后每泡自动加五秒，不用再靠手机数秒了。预设几种茶就够，界面越简单越好。",
+  "intended": "Ideas/Tea timer.md"
+ },
+ {
+  "id": "A100",
+  "lang": "zh",
+  "kind": "near",
+  "text": "突然好奇，人类婴儿学抓东西的过程是否可以直接映射为机器人的课程学习。先抓大的，再抓小的，先用整只手再用指尖。",
+  "intended": null
+ }
+]

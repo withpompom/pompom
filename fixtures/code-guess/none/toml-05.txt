@@ -1,0 +1,8 @@
+[backup.retention]
+daily = 7
+weekly = 4
+monthly = 6
+
+[backup.storage]
+directory = "/Volumes/FieldArchive/snapshots"
+compress = true

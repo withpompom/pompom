@@ -1,0 +1,7 @@
+const routes = new Map([
+  ['/help', showHelp],
+  ['/settings', showSettings],
+]);
+window.addEventListener('popstate', () => {
+  (routes.get(location.pathname) ?? showMissing)();
+});

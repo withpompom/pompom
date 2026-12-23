@@ -1,0 +1,6 @@
+class Session(private val clock: Clock) {
+    var lastSeen: Instant = clock.instant()
+        private set
+    fun touch() { lastSeen = clock.instant() }
+    val idleSeconds: Long get() = Duration.between(lastSeen, clock.instant()).seconds
+}

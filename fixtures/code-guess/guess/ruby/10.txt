@@ -1,0 +1,9 @@
+retries = 0
+begin
+  transport.deliver(batch)
+rescue TemporaryFailure => error
+  retries += 1
+  raise if retries > 3
+  sleep(0.25 * retries)
+  retry
+end

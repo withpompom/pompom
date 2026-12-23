@@ -1,0 +1,6 @@
+(defn station-totals [readings]
+  (->> readings
+       (filter :accepted?)
+       (group-by :station)
+       (reduce-kv (fn [result station rows]
+                    (assoc result station (reduce + (map :value rows)))) {})))

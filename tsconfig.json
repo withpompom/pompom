@@ -1,0 +1,26 @@
+{
+  "files": [],
+  "references": [
+    {
+      "path": "packages/emoji"
+    },
+    {
+      "path": "packages/inject-bench"
+    },
+    {
+      "path": "packages/core"
+    },
+    {
+      "path": "packages/ai"
+    },
+    {
+      "path": "packages/server"
+    },
+    {
+      "path": "apps/cli"
+    },
+    {
+      "path": "packages/testkit"
+    }
+  ]
+}

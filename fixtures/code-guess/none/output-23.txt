@@ -1,0 +1,5 @@
+  Id    Name                    State
+-------------------------------------------
+  7     survey-worker-east      running
+  8     survey-worker-west      running
+  -     archive-preview         shut off
