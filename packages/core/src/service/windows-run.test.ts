@@ -209,6 +209,8 @@ describe("the keeper", () => {
   it("stops when its value is removed or Pompom stopped cleanly, removes the service when Pompom is gone, and slows its restarts", () => {
     expect(script).toContain("If code = 0 Then WScript.Quit 0");
     expect(script).toContain("If Not StillInstalled() Then WScript.Quit 0");
+    // Only "not found" is a value taken away; a read that failed another way is not (24 December 2026).
+    expect(script).toContain("StillInstalled = (Err.Number <> &H80070002)");
     expect(script).toContain(
       "If Not fso.FileExists(Through(program, VersionDir(), False)) And Not fso.FolderExists(",
     );
@@ -271,8 +273,11 @@ describe("a restart asked of the keeper's server (the move to HTTPS)", () => {
       definition: "C:\\d.json",
     });
     // The one test of the exit: 0 stops for good; anything else starts Pompom again.
-    expect(k.match(/code = /g)).toEqual(["code = ", "code = "]);
-    expect(k).toContain("code = sh.Run(");
+    expect(k.match(/code = /g)).toEqual(["code = ", "code = ", "code = "]);
+    // A start Windows refuses raises an error instead of giving a code: it counts as a failed one.
+    expect(k).toMatch(
+      /code = 1\n {4}On Error Resume Next\n {4}code = sh\.Run\(.*\n {4}If Err\.Number <> 0 Then\n {6}SayRefused Err\.Number\n {4}Else\n {6}refused = False\n {4}End If\n {4}Err\.Clear\n {4}On Error GoTo 0\n/,
+    );
     expect(k).toContain("If code = 0 Then WScript.Quit 0");
     expect(k).not.toMatch(/code\s*=\s*75|code\s*<>/);
   });

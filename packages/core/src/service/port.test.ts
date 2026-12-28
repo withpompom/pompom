@@ -1,6 +1,7 @@
 // A computer shared by two people (part 4 finding 12, docs/shared-mac-port-plan.md): the first
 // Pompom keeps 4747, another person's gets the next free port, kept for them; a port is this
 // person's only once their own Pompom serves it.
+
 import {
   chmodSync,
   existsSync,
@@ -21,7 +22,6 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { Context, type ShellPowers } from "../commands/context.ts";
 import { PlainError } from "../commands/registry.ts";
 import {
-  KEY_WAIT,
   STARTING_SLOWLY,
   STILL_STARTING,
   STILL_STOPPING,
@@ -29,6 +29,7 @@ import {
   startCommand,
   stopCommand,
 } from "../commands/service-commands.ts";
+import { KEY_WAIT, type KeyWait, STORE_WAIT } from "../https/waiting.ts";
 import { addressOf } from "../settings/show.ts";
 import { serviceLabel } from "./launchd.ts";
 import { portArgument } from "./launcher.ts";
@@ -251,7 +252,7 @@ describe.skipIf(!mac)("choosing the port at install", { timeout: 60_000 }, () =>
   let probed: number[];
   let alive: (pid: number) => boolean;
   let said: string[];
-  let keyWait: boolean;
+  let keyWait: KeyWait | undefined;
 
   beforeEach(() => {
     vault = join(dir, "vault");
@@ -284,7 +285,7 @@ esac
     probed = [];
     alive = () => false;
     said = [];
-    keyWait = false;
+    keyWait = undefined;
   });
 
   /** The port the installed agent gives Pompom, or null when none is installed. */
@@ -524,7 +525,7 @@ esac
     writeMyPort(4747, machine);
     writeFileSync(join(dir, "pid-now"), "4242");
     serves = () => false;
-    keyWait = true;
+    keyWait = "key";
     const o = await start();
     expect(o).toMatchObject({ port: 4747, serving: false, keyWait: true, installed: true });
     const words = startCommand.format?.(o) ?? "";
@@ -532,6 +533,12 @@ esac
     expect(words).not.toContain(STILL_STARTING);
     expect(installedPort()).toBe(4747);
     expect(readFileSync(join(dir, "calls"), "utf8")).not.toMatch(/^bootout /m);
+    // The keyring locked: unlocking it is the way, and doctor --fix, which cannot help, is not named.
+    keyWait = "unanswered";
+    const locked = await start();
+    expect(locked).toMatchObject({ serving: false, keyWait: true, storeWait: true });
+    expect(startCommand.format?.(locked)).toContain(STORE_WAIT);
+    expect(startCommand.format?.(locked)).not.toContain("doctor --fix");
   });
 
   it("--new-port keeps the new port's service waiting for its HTTPS key, never putting the taken old one back (Codex review)", async () => {
@@ -540,7 +547,7 @@ esac
     serves = () => false;
     taken = (port) => port === 4747;
     writeFileSync(join(dir, "pid-now"), "4242");
-    keyWait = true;
+    keyWait = "key";
     const o = await start(true);
     expect(o).toMatchObject({ port: 4748, serving: false, keyWait: true });
     expect(installedPort()).toBe(4748);

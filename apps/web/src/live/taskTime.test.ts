@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bracketMoment, timeInLine } from "./taskTime.ts";
+import { bracketMoment, timeInLine, timeSpanInLine } from "./taskTime.ts";
 
 describe("a task line's time, as the editor reads it", () => {
   it("at the start, or in the words, English and Chinese; a bracket is not one", () => {
@@ -28,6 +28,16 @@ describe("a task line's time, as the editor reads it", () => {
     expect(timeInLine("下午3:30开会")).toBe("15:30");
     expect(timeInLine("vet 8:00 in the evening")).toBe("20:00");
     expect(timeInLine("vet at 8")).toBeUndefined();
+  });
+  it("a time at the start with a space after its colon, as core reads it (18 December 2026)", () => {
+    expect(timeSpanInLine(" 15: 25 test the bell for Monday")).toEqual({
+      time: "15:25",
+      from: 1,
+      to: 7,
+      lead: true,
+    });
+    expect(timeInLine(" 1: 10 press-ups")).toBeUndefined();
+    expect(timeInLine(" read Chapter 15: 25 pages")).toBeUndefined();
   });
   it("a bracket's moment only when it is a real day and time", () => {
     expect(bracketMoment("2026-10-20")).toEqual({ day: "2026-10-20", time: "09:00" });

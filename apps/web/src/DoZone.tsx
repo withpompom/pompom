@@ -132,7 +132,25 @@ function noteTasksLit(zone: HTMLElement | null, still: boolean): HTMLElement[] {
  * number never reads as part of the date (28 November 2026).
  */
 export function laterDayLabel(day: string, tasks: number): string {
-  return tasks > 1 ? `${shortDay(day)} · ${tasks} tasks` : shortDay(day);
+  const { date, count } = laterDayParts(day, tasks);
+  return count ? `${date} · ${count}` : date;
+}
+
+/** The same heading in its parts, so the count alone carries its K1 marker (countMark). */
+export function laterDayParts(day: string, tasks: number): { date: string; count?: string } {
+  return tasks > 1 ? { date: shortDay(day), count: `${tasks} tasks` } : { date: shortDay(day) };
+}
+
+/**
+ * The overdue fold's words: tasks and a table's dates each named, "1 overdue task, 2 overdue
+ * dates", never a table's date counted as a task (bug hunt r8, 4 December 2026). Each part is its
+ * own count site (countMark "overdue-tasks" and "overdue-dates"), checked by K1 against today --json.
+ */
+export function overdueParts(tasks: number, dates: number): { tasks?: string; dates?: string } {
+  return {
+    ...(tasks ? { tasks: `${tasks} overdue task${tasks === 1 ? "" : "s"}` } : {}),
+    ...(dates ? { dates: `${dates} overdue date${dates === 1 ? "" : "s"}` } : {}),
+  };
 }
 
 /** Asked from the morning notice's card: today's Do card shows the tasks it counted. */
@@ -546,6 +564,7 @@ export function DoZone({
     ahead.length;
   // The heading counts tasks; a table's date is not one, though Overdue's fold counts it.
   const tasks = total - overdueDates.length;
+  const overdueWords = overdueParts(overdue.length, overdueDates.length);
   if (
     total === 0 &&
     later.length === 0 &&
@@ -786,12 +805,13 @@ export function DoZone({
               aria-expanded={openOverdue}
               onClick={() => setOpenOverdue((o) => !o)}
             >
-              <span {...countMark("overdue-tasks")}>{overdue.length + overdueDates.length}</span>{" "}
-              {overdueDates.length
-                ? "overdue"
-                : overdue.length === 1
-                  ? "overdue task"
-                  : "overdue tasks"}
+              {overdueWords.tasks ? (
+                <span {...countMark("overdue-tasks")}>{overdueWords.tasks}</span>
+              ) : null}
+              {overdueWords.tasks && overdueWords.dates ? ", " : null}
+              {overdueWords.dates ? (
+                <span {...countMark("overdue-dates")}>{overdueWords.dates}</span>
+              ) : null}
             </button>
             {/* A table's date is changed in its table, never moved: Move all is for tasks. */}
             {openOverdue && overdue.length ? (
@@ -911,7 +931,17 @@ export function DoZone({
           {openLater
             ? laterDays.map(([on, tasks]) => (
                 <div key={on} className="do-later-day">
-                  <h4 className="do-later-date">{laterDayLabel(on, tasks.length)}</h4>
+                  <h4 className="do-later-date">
+                    {shortDay(on)}
+                    {laterDayParts(on, tasks.length).count ? (
+                      <>
+                        {" · "}
+                        <span {...countMark("later-day-tasks")}>
+                          {laterDayParts(on, tasks.length).count}
+                        </span>
+                      </>
+                    ) : null}
+                  </h4>
                   <ul className="do-list" aria-label={`Later, ${shortDay(on)}`}>
                     {tasks.map((t) => row(t, t.notice === true, t.notice === true, true))}
                   </ul>
@@ -929,7 +959,10 @@ export function DoZone({
               aria-expanded={openUndated}
               onClick={() => setOpenUndated((o) => !o)}
             >
-              Not dated · {undatedTotal === 1 ? "1 task" : `${undatedTotal} tasks`}
+              Not dated ·{" "}
+              <span {...countMark("undated-tasks")}>
+                {undatedTotal === 1 ? "1 task" : `${undatedTotal} tasks`}
+              </span>
             </button>
           </h3>
           {openUndated ? (

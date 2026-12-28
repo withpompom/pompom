@@ -1,6 +1,14 @@
 import { describe, expect, test } from "vitest";
 import { GUIDELINES_TRASH as CORE_TRASH } from "../../../packages/core/src/vault/guidelines.ts";
-import { distinct, groupName, type Picked, pickedGroup } from "./filesGroup.ts";
+import { inPrivateFolder } from "../../../packages/core/src/vault/private.ts";
+import {
+  distinct,
+  groupName,
+  inPrivate,
+  type Picked,
+  pickedGroup,
+  samePath,
+} from "./filesGroup.ts";
 import { GUIDELINES_TRASH } from "./guidelines.ts";
 
 const note = (path: string): Picked => ({
@@ -13,6 +21,26 @@ const folder = (path: string, more: Partial<Picked> = {}): Picked => ({
   folder: true,
   title: path.slice(path.lastIndexOf("/") + 1),
   ...more,
+});
+
+test("two paths are the same one in any letter case or Unicode form", () => {
+  expect(samePath("Trips/Café.md", "trips/Cafe\u0301.md")).toBe(true);
+  expect(samePath("Trips/Café.md", "Café.md")).toBe(false);
+});
+
+test("a folder is in Private on the screen exactly where core judges it so", () => {
+  const names = [
+    "Private",
+    "PRIVATE",
+    "Pr\u0131vate",
+    "Pr\u0130vate",
+    "Pri\u200dvate",
+    "\ufeffprivate",
+  ];
+  for (const name of [...names, "Privateer", "Privat", "Work", "", "可以"])
+    for (const path of [name, `${name}/Deep/A.md`, `Work/${name}`])
+      expect(inPrivate(path), JSON.stringify(path)).toBe(inPrivateFolder(path));
+  for (const name of names.filter((n) => n !== "Pr\u0130vate")) expect(inPrivate(name)).toBe(true);
 });
 
 describe("several picked in Files (docs/files-many-plan.md, The group)", () => {

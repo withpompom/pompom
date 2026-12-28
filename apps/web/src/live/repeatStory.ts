@@ -1,5 +1,6 @@
 // What the story card says about a repeating task (docs/recurring-tasks-plan.md, section 7), in
 // plain words: read from the line and the note in the browser, with the same rules core uses.
+import { ADDRESS_IN_LINE } from "@pompom/core/address-end";
 import { describeLong, describeNotice } from "../../../../packages/core/src/tasks/repeat.ts";
 import {
   CHECKBOX,
@@ -12,8 +13,10 @@ export const REPEAT_WORDS =
   /\b(every|each (day|week|month|year)|daily|weekly|monthly|yearly|annually)\b|每(?:天|日|周|星期|礼拜|两周|月|年)|隔周/i;
 
 /** A link ("[[Daily/2026-12-27|…]]"), an address and code: their words are not the task's own. */
-const NOT_OWN_WORDS =
-  /\[\[[^[\]\n]*\]\]|\]\([^()\n]*\)|https?:\/\/\S+|[\w.+-]{1,64}@[\w-]|(`{1,3})[^`\n]*\1/g;
+const NOT_OWN_WORDS = new RegExp(
+  String.raw`\[\[[^[\]\n]*\]\]|\]\([^()\n]*\)|${ADDRESS_IN_LINE}|[\w.+-]{1,64}@[\w-]|(\x60{1,3})[^\x60\n]*\1`,
+  "g",
+);
 const asksRepeat = (text: string) => REPEAT_WORDS.test(text.replace(NOT_OWN_WORDS, " "));
 
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];

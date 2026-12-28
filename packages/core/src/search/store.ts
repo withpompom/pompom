@@ -8,6 +8,7 @@ import { featuresAtStart } from "../features.ts";
 import { zonedTime } from "../graph/period.ts";
 import { LinkResolver, linkKeyOf, type NoteNames, type PublicNames } from "../links/resolve.ts";
 import { type ParsedNote, parseNote, privacyTags } from "../markdown/parse.ts";
+import { DamagedDatabase, isDamage } from "../platform/damaged-database.ts";
 import { privateDatabase, readableDatabase } from "../platform/private.ts";
 import { answerOf } from "../privacy/answers.ts";
 import {
@@ -121,6 +122,13 @@ const ANSWER_TABLE = `
   create index if not exists notes_answer on notes(path_key) where answer is not null;
   create index if not exists files_path_key on files(path_key);
 `;
+
+/**
+ * Cites marked broken before this index was built again, owed to their answers until each is read.
+ * Made only by a build from nothing, so an index that never had one has none to owe.
+ */
+const OWED_CITES =
+  "create table owed_cites(path text not null, cite text not null, primary key (path, cite)) without rowid;";
 
 /**
  * The emoji names table (docs/emoji-plan.md, section 7): for each note holding emoji, `emoji` (every
@@ -473,7 +481,12 @@ export const FOLDER_SEEN_COMPLETE = "(pub_notes > 0 or pub_files > 0 or free_fil
 // "8" (12 December 2026): a note an earlier version damaged (its own properties left among the words by
 // a block put before them) is private by the tags of that block (markdown/parse.ts, hiddenBlocks), so
 // every note is read again once and none stays public from before.
-export const PARSER_VERSION = "8";
+// "9" (19 December 2026): a bare address ends at Chinese punctuation (markdown/address-end.ts), so a
+// link, a tag (after （ or “) or words straight after one are read, a private tag among them; every
+// note is read again once.
+// "10" (25 December 2026): a file a note draws is kept though another link there has the same last
+// name, so a private note's file is not public for want of its row; every note is read again once.
+export const PARSER_VERSION = "10";
 
 /** Column order of the ranking table, and the weight of each. */
 export const DOC_COLUMNS = [
@@ -779,27 +792,43 @@ export class SearchIndex {
       return;
     }
     this.db = new Database(privateDatabase(file));
-    this.#functions();
-    this.db.pragma("journal_mode = WAL");
-    this.db.pragma("synchronous = NORMAL");
-    this.db.pragma("busy_timeout = 5000");
-    this.db.pragma("case_sensitive_like = ON");
-    this.#ensureSchema();
-    // Again: an older Pompom opening the same new cache may have made the table a moment before.
-    this.#readThirdColumn();
-    this.#emojiState();
-    this.#ensureFacts();
-    // Notes by their id: the privacy checks of Ask's follow-ups look up every note a thread used by
-    // its id, and without this each lookup read the whole table (bench/ask.ts). Made on any open,
-    // at any schema, so an index built before it gains it without a rebuild.
-    this.db.exec(
-      "create index if not exists notes_note_id on notes(note_id) where note_id is not null",
-    );
-    // A note's names by the note: each note read again deletes its names, and without this each
-    // delete read the whole table, a cost that grew with the vault (Part C2). Made on any open too.
-    this.db.exec("create index if not exists names_note on names(note)");
-    // Notes whose authorship could not be read from Pompom's records when indexed (`#recordsMissed`).
-    this.db.exec("create table if not exists records_missed(path text primary key) without rowid");
+    // A damaged index (not a database, or cut short) is said in plain words naming it, and its
+    // handle closed, rather than "Something went wrong" (v0.1.0).
+    try {
+      this.#functions();
+      this.db.pragma("journal_mode = WAL");
+      this.db.pragma("synchronous = NORMAL");
+      this.db.pragma("busy_timeout = 5000");
+      this.db.pragma("case_sensitive_like = ON");
+      this.#ensureSchema();
+      // Again: an older Pompom opening the same new cache may have made the table a moment before.
+      this.#readThirdColumn();
+      this.#emojiState();
+      this.#ensureFacts();
+      // Notes by their id: the privacy checks of Ask's follow-ups look up every note a thread used by
+      // its id, and without this each lookup read the whole table (bench/ask.ts). Made on any open,
+      // at any schema, so an index built before it gains it without a rebuild.
+      this.db.exec(
+        "create index if not exists notes_note_id on notes(note_id) where note_id is not null",
+      );
+      // A note's names by the note: each note read again deletes its names, and without this each
+      // delete read the whole table, a cost that grew with the vault (Part C2). Made on any open too.
+      this.db.exec("create index if not exists names_note on names(note)");
+      // Notes whose authorship could not be read from Pompom's records when indexed (`#recordsMissed`).
+      this.db.exec(
+        "create table if not exists records_missed(path text primary key) without rowid",
+      );
+    } catch (error) {
+      // Only a damaged file's handle is closed here: on any other error the handle stays as it
+      // was before (a migration cut short is looked at through it).
+      if (!isDamage(error)) throw error;
+      try {
+        this.db.close();
+      } catch {
+        // Closing a damaged handle can fail too; the damage is the one to say.
+      }
+      throw new DamagedDatabase(file, "cache", { cause: error });
+    }
   }
 
   /**
@@ -1254,9 +1283,37 @@ export class SearchIndex {
     if (third !== undefined && /^[a-z_]+$/.test(third)) this.#byYou = third;
   }
 
+  /**
+   * The saved answers' cites marked broken, by path, with those an earlier build still owes. The vault
+   * cannot say them again: a note made later where a source was would stand in for it, and an answer
+   * quoting a private note could read as public.
+   */
+  #readBrokenCites(): { path: string; cite: string }[] {
+    // Asked of the tables themselves, never of a failed read: a mark that could not be read stops
+    // the build, and the index stays as it was. A table from before cites were kept as written
+    // (`#repairCites`) has nothing to name them by, so it is not read.
+    const rows = (table: string, columns: string[], sql: string) => {
+      const there = new Set(
+        (this.db.prepare(`pragma table_info(${table})`).all() as { name: string }[]).map(
+          (c) => c.name,
+        ),
+      );
+      return columns.every((c) => there.has(c))
+        ? (this.db.prepare(sql).all() as { path: string; cite: string }[])
+        : [];
+    };
+    return [
+      ...rows(
+        "answer_cites",
+        ["broken", "cite"],
+        "select n.path, c.cite from answer_cites c join notes n on n.id = c.note where c.broken = 1 and c.cite <> ''",
+      ),
+      ...rows("owed_cites", ["cite"], "select path, cite from owed_cites"),
+    ];
+  }
+
   #ensureSchema() {
     this.#readThirdColumn();
-    let kept: { path: string; creator: string | null; byYou: number }[] = [];
     const meta = this.db
       .prepare("select name from sqlite_master where type = 'table' and name = 'meta'")
       .get();
@@ -1628,13 +1685,15 @@ export class SearchIndex {
         );
         if (after.schema === SCHEMA_VERSION && after.parser === PARSER_VERSION) return;
       }
-      // Who made a note and whether you wrote in it is kept past the records' seven days, and is
-      // not rebuilt from the vault: it goes through a rebuild of the index.
-      kept = this.#readOrigins();
     }
     // One transaction: the old tables go, the new ones come and the origins return together, so
     // an interruption leaves the old index as it was, to be rebuilt next time (Codex, 14 October 2026).
-    this.db.transaction(() => {
+    // Under the write lock from its start: what another connection marks meanwhile is read too.
+    const rebuild = this.db.transaction(() => {
+      // Who made a note and whether you wrote in it is kept past the records' seven days, and is
+      // not rebuilt from the vault: it goes through a rebuild of the index.
+      const kept = meta ? this.#readOrigins() : [];
+      const brokenCites = meta ? this.#readBrokenCites() : [];
       if (meta) this.#dropAll();
       const cols = DOC_COLUMNS.join(", ");
       this.db.exec(`
@@ -1691,13 +1750,17 @@ export class SearchIndex {
       ${EMOJI_TABLE}
       ${NOTE_TABLES}
       ${ANSWER_TABLE}
+      ${OWED_CITES}
     `);
       this.db
         .prepare("insert into meta values ('schema', ?), ('parser', ?), ('emoji', ?)")
         .run(SCHEMA_VERSION, PARSER_VERSION, this.emoji ? "1" : "0");
       const put = this.db.prepare("insert or replace into origins values (?, ?, ?)");
       for (const o of kept) put.run(o.path, o.creator, o.byYou);
-    })();
+      const owe = this.db.prepare("insert or ignore into owed_cites values (?, ?)");
+      for (const c of brokenCites) owe.run(c.path, c.cite);
+    });
+    rebuild.immediate();
   }
 
   /**
@@ -2372,46 +2435,50 @@ export class SearchIndex {
    * again from its stored tags, in one transaction, so no note is ever judged by old settings.
    */
   #refreshPolicy() {
-    const policy = readPolicy(this.vault);
-    this.#policy = policy;
-    const stored = (
-      this.#sql("select v from meta where k = 'privacy'").get() as { v: string } | undefined
-    )?.v;
-    if (stored === policy.revision) return;
-    const rows = this.#sql(
-      "select id, path, tags, held, tags_sure, own as private from notes",
-    ).all() as {
-      id: number;
-      path: string;
-      tags: string;
-      held: string | null;
-      tags_sure: number;
-      private: number;
-    }[];
-    this.db.transaction(() => {
-      // Each note's code under the new tags, worked out first: it depends on the note's own tags
-      // and path alone, never on another note's code, so the order the notes are moved in is free.
-      const codes = rows.map((r) => {
-        return this.#privacyCode(r.path, storedPrivacyTags(r), policy);
-      });
-      const moving = rows.filter((r, i) => r.private !== codes[i]).length;
-      if (moving < reclassify.manyFrom || moving * 10 < rows.length)
-        for (const [i, r] of rows.entries()) this.#setOwn(r.id, codes[i] as number);
-      else {
-        // Many notes: each note's own row and folders as ever, then every moved note's `pub` rows
-        // in one pass. Moved one at a time, the two public-only spelling indexes were written at a
-        // random place for every word of every note, which grew faster than the vault: over
-        // twenty minutes at 100,000 notes (10 November 2026).
-        const moved: number[] = [];
-        for (const [i, r] of rows.entries())
-          if (this.#setOwn(r.id, codes[i] as number, false)) moved.push(r.id);
-        this.#notePubMany(moved);
-      }
-      // The folders of the notes that changed side are counted again, from their notes.
-      this.#flushDirty();
-      this.#sql("insert or replace into meta values ('privacy', ?)").run(policy.revision);
-      this.#bumpRev();
-    })();
+    this.#policy = readPolicy(this.vault);
+    if (this.policyRevision() === this.#policy.revision) return;
+    // The write lock before the settings and the notes are read: another index of this vault may
+    // take in a tag just made private meanwhile, and must not be put back to the older one (Codex,
+    // 22 December 2026).
+    this.db
+      .transaction(() => {
+        const policy = readPolicy(this.vault);
+        this.#policy = policy;
+        if (this.policyRevision() === policy.revision) return;
+        const rows = this.#sql(
+          "select id, path, tags, held, tags_sure, own as private from notes",
+        ).all() as {
+          id: number;
+          path: string;
+          tags: string;
+          held: string | null;
+          tags_sure: number;
+          private: number;
+        }[];
+        // Each note's code under the new tags, worked out first: it depends on the note's own tags
+        // and path alone, never on another note's code, so the order the notes are moved in is free.
+        const codes = rows.map((r) => {
+          return this.#privacyCode(r.path, storedPrivacyTags(r), policy);
+        });
+        const moving = rows.filter((r, i) => r.private !== codes[i]).length;
+        if (moving < reclassify.manyFrom || moving * 10 < rows.length)
+          for (const [i, r] of rows.entries()) this.#setOwn(r.id, codes[i] as number);
+        else {
+          // Many notes: each note's own row and folders as ever, then every moved note's `pub` rows
+          // in one pass. Moved one at a time, the two public-only spelling indexes were written at a
+          // random place for every word of every note, which grew faster than the vault: over
+          // twenty minutes at 100,000 notes (10 November 2026).
+          const moved: number[] = [];
+          for (const [i, r] of rows.entries())
+            if (this.#setOwn(r.id, codes[i] as number, false)) moved.push(r.id);
+          this.#notePubMany(moved);
+        }
+        // The folders of the notes that changed side are counted again, from their notes.
+        this.#flushDirty();
+        this.#sql("insert or replace into meta values ('privacy', ?)").run(policy.revision);
+        this.#bumpRev();
+      })
+      .immediate();
   }
 
   /**
@@ -3133,7 +3200,10 @@ export class SearchIndex {
     return v === "1" && !this.#sql("select 1 from failed limit 1").get();
   }
 
-  /** The private tags the index last classified its notes under, as `policyRevision` gives them. */
+  /**
+   * The private tags, and the test for the Private folder, the index last classified its notes
+   * under, as `policyRevision` gives them.
+   */
   policyRevision(): string | undefined {
     return (this.#sql("select v from meta where k = 'privacy'").get() as { v: string } | undefined)
       ?.v;
@@ -3600,8 +3670,6 @@ export class SearchIndex {
           this.#bumpRev();
         })();
       if (run.bulk || run.visOwed) this.#visDue = true;
-      if (!stopped && result.unreadable.length === 0)
-        this.#sql("insert or replace into meta values ('complete', '1')").run();
       // The emoji piece switched on since the emoji table was last whole, here or by a process with
       // it off that has written a note holding emoji since: it is filled now.
       if (!stopped && this.emoji) {
@@ -3619,6 +3687,10 @@ export class SearchIndex {
           this.#bumpRev();
         })();
       }
+      // Last, once the links are resolved: said before, another connection could take a file whose
+      // private note's link had not been resolved yet for one no note refers to, which is public.
+      if (!stopped && result.unreadable.length === 0)
+        this.#sql("insert or replace into meta values ('complete', '1')").run();
     } catch (e) {
       this.#visDue = false;
       throw e;
@@ -4250,6 +4322,26 @@ export class SearchIndex {
       id,
     ) as { cite: string }[];
     return rows.length === 0 ? undefined : new Set(rows.map((r) => r.cite).filter(Boolean));
+  }
+
+  /** Cites marked broken before a build from nothing, handed over once, in the note's own savepoint. */
+  #owedCites(path: string): string[] {
+    if (!this.#owes()) return [];
+    const rows = this.#sql("select cite from owed_cites where path = ?").all(path) as {
+      cite: string;
+    }[];
+    if (rows.length > 0) this.#sql("delete from owed_cites where path = ?").run(path);
+    return rows.map((r) => r.cite);
+  }
+
+  /** Kept only once true: another connection may build the index again and make the table. */
+  #owesTable = false;
+  #owes(): boolean {
+    this.#owesTable ||=
+      this.#sql(
+        "select 1 from sqlite_master where type = 'table' and name = 'owed_cites'",
+      ).get() !== undefined;
+    return this.#owesTable;
   }
 
   #noteRow(path: string) {
@@ -5014,6 +5106,8 @@ export class SearchIndex {
       for (const c of answerOf(note)?.cites ?? [])
         if (c && (this.#goneKeys.has(pathKey(c)) || this.#goneKeys.has(pathKey(`${c}.md`))))
           broken = new Set([...(broken ?? []), c]);
+    const owed = this.#owedCites(f.path);
+    if (owed.length > 0) broken = new Set([...(broken ?? []), ...owed]);
     if (old) this.#removeNoteRows(old.id, true);
     const carried = this.#movedOrigins.get(f.path);
     if (carried)
@@ -5229,8 +5323,10 @@ export class SearchIndex {
     // among them. The renderer itself says which (render.ts, drawnFiles); its Markdown links are
     // already rows.
     if (note.drawsMore && source) {
+      // By the whole address as the resolver reads it, never the last name alone: `A/p.csv` and
+      // `B/p.csv` are two files, and one left out would be a file no note refers to, which is public.
       const key = (target: string, embed: boolean) =>
-        `${embed ? 1 : 0} ${LinkResolver.keyOf(decodeUrlPath(target))}`;
+        `${embed ? 1 : 0} ${decodeUrlPath(target).trim()}`;
       const rows = new Set(
         note.links.filter((l) => l.source === "markdown").map((l) => key(l.target, l.embed)),
       );

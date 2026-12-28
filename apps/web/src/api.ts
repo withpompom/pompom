@@ -161,7 +161,9 @@ async function pathKeyer(): Promise<(path: string) => Promise<string>> {
  */
 const signedIcons = new Map<string, string>();
 let signedWith = "";
+let iconLoads = 0;
 export async function loadSiteIcons(): Promise<void> {
+  const mine = ++iconLoads;
   if (!(await pieces())["link-titles"]) return;
   try {
     const { sites } = await call<{ sites: { host: string; name: string }[] }>("link icons", {});
@@ -187,8 +189,8 @@ export async function loadSiteIcons(): Promise<void> {
           return { host, address };
         }),
     );
-    // A newer load, with the newer secret, sets the icons instead.
-    if (signedWith !== secret) return;
+    // A newer load sets the icons instead.
+    if (signedWith !== secret || mine !== iconLoads) return;
     setSiteIcons(list);
     window.dispatchEvent(new CustomEvent("pompom-site-icons"));
   } catch {
@@ -268,6 +270,7 @@ async function send<T>(
     // Pompom is restarting, or not running: said in plain words, and known to pass.
     throw new CommandFailed({ code: "unavailable", message: "Pompom is not answering just now" });
   }
+  answered(res.headers.get("x-pompom-told"));
   // An answer cut short or not Pompom's (a restart mid-way, something between): never shown as a
   // parser's error, and known to pass, so what asked can try again (agent users, K0001 and K0003).
   let body: T & { error?: ApiError };
@@ -319,6 +322,8 @@ let moving = false;
  */
 function followMove() {
   if (moving) return;
+  // The signed-out page has the only copy of words: it stays until they are copied (check R05).
+  if (signedOut && holding.size > 0) return;
   moving = true;
   location.replace(location.pathname.startsWith("//") ? "/" : location.pathname);
 }
@@ -409,6 +414,8 @@ export interface RenderLink {
   reference?: boolean;
   /** The folder of the note it reaches, when another note has the same name. */
   folder?: string;
+  /** In a task's line: the day core reads this link as, or null when it looks like one and is none. */
+  day?: string | null;
 }
 
 export interface Links {
@@ -426,6 +433,8 @@ export interface Links {
   backlinkCount: number;
   /** Backlinks left out because this note shows them as echoes. */
   echoed?: number;
+  /** A day's backlinks left out because its To do card lists them. */
+  inTodo?: number;
   echoes?: number;
   unlinked: {
     from: string;
@@ -456,7 +465,14 @@ export interface SearchResult {
   folder: string;
   /** Private, or its privacy not known: only ever true on Pompom's own screens. */
   private?: boolean;
-  passage: { text: string; highlights: [number, number][]; headingPath: string[]; line: number };
+  /** Its words as the note has them, found again by them, and as shown where that differs. */
+  passage: {
+    text: string;
+    highlights: [number, number][];
+    shown?: { text: string; highlights: [number, number][] };
+    headingPath: string[];
+    line: number;
+  };
   matches: number;
   why: "title" | "heading" | "text" | "typo" | "day" | "pdf" | "picture" | "meaning";
   /** A daily passage night filing shows in other notes: "Also in Gripper" under it. */
@@ -607,7 +623,10 @@ export type Piece =
   | "graph-print"
   | "note-files"
   | "dock-app"
-  | "find-replace";
+  | "find-replace"
+  | "trash"
+  | "examples"
+  | "examples-remove";
 let piecesAsked: Promise<Partial<Record<Piece, boolean>>> | undefined;
 /** The server's answer once it has come, for what must be drawn right the first time. */
 let piecesKnown: Partial<Record<Piece, boolean>> | undefined;
@@ -655,23 +674,16 @@ export async function indexProgress(): Promise<
 }
 
 /**
- * Whether Pompom Capture runs for this page (a Mac, the default vault's server, the capture piece
- * on): the Captures tray's Capture the screen and the bar's command show only then. Asked again
- * each time, as Capture starts a moment after the server.
- */
-export async function screenCaptureAvailable(): Promise<boolean> {
-  return (await screenCaptureState()).available;
-}
-
-/**
  * Whether Pompom Capture runs here, and Pompom's own key for it as macOS's glyphs ("⌘⇧7"), or
- * undefined when the key is off (2 December 2026: shown by the button, so it can be found).
+ * undefined when the key is off (2 December 2026: shown in the Captures tray, so it can be found).
  */
 export async function screenCaptureState(): Promise<{
   available: boolean;
   key?: string;
   keyName?: string;
   held?: boolean;
+  /** Set once a capture was tried and macOS had not let Pompom record the screen: the setting's name. */
+  allowIn?: string;
 }> {
   try {
     const res = await fetch("/page/capture-screen", {
@@ -679,14 +691,24 @@ export async function screenCaptureState(): Promise<{
     });
     if (res.status === 401) markSignedOut();
     if (!res.ok) return { available: false };
-    const body = (await res.json()) as { available?: unknown; key?: unknown; held?: unknown };
+    const body = (await res.json()) as {
+      available?: unknown;
+      key?: unknown;
+      held?: unknown;
+      allowIn?: unknown;
+    };
     const available = body.available === true;
     const key = available && typeof body.key === "string" ? keyGlyphs(body.key) : undefined;
-    if (!key) return { available };
+    const allowIn = typeof body.allowIn === "string" ? { allowIn: body.allowIn } : {};
+    if (!key) return { available, ...allowIn };
     // held is left out when Capture did not answer: then the key is shown as it is set.
-    return typeof body.held === "boolean"
-      ? { available, key, keyName: body.key as string, held: body.held }
-      : { available, key, keyName: body.key as string };
+    return {
+      available,
+      key,
+      keyName: body.key as string,
+      ...(typeof body.held === "boolean" ? { held: body.held } : {}),
+      ...allowIn,
+    };
   } catch {
     return { available: false };
   }
@@ -715,51 +737,6 @@ export function keyGlyphs(name: string): string | undefined {
     mods.add(g);
   }
   return order.filter((g) => mods.has(g)).join("") + last.toUpperCase();
-}
-
-/** Seconds the page's Capture the screen waits before the crosshair, to switch to what to take. */
-export const SCREEN_WAIT_SECONDS = 5;
-
-/** Sent by the bar's Capture the screen; the tray runs it, so a refusal is said in one place. */
-export const CAPTURE_SCREEN_EVENT = "pompom-capture-screen";
-
-export type ScreenCaptured =
-  | { id: string }
-  | { cancelled: true }
-  | { refused: string; message?: string };
-
-/**
- * macOS's crosshair, from Pompom's own page (24 November 2026): waits for the user's drag,
- * click or Escape, then the capture's id. Only while the page is in front; one at a time.
- */
-export async function captureScreen(delay = 0): Promise<ScreenCaptured> {
-  let res: Response;
-  // Whether the page is in front is read now, as the user clicked; the wait comes after it.
-  const focused = document.hasFocus();
-  try {
-    res = await fetch("/page/capture-screen", {
-      method: "POST",
-      headers: { "content-type": "application/json", "x-pompom-session": part("header") },
-      body: JSON.stringify(delay > 0 ? { focused, delay } : { focused }),
-    });
-  } catch {
-    return { refused: "unavailable", message: "Pompom is not answering just now" };
-  }
-  if (res.status === 401) markSignedOut();
-  try {
-    const body = (await res.json()) as {
-      id?: unknown;
-      cancelled?: unknown;
-      refused?: unknown;
-      error?: ApiError;
-    };
-    if (typeof body.id === "string") return { id: body.id };
-    if (body.cancelled === true) return { cancelled: true };
-    if (body.error) return { refused: body.error.code, message: body.error.message };
-    return { refused: typeof body.refused === "string" ? body.refused : "failed" };
-  } catch {
-    return { refused: "unavailable", message: "Pompom's answer was cut short. Try again." };
-  }
 }
 
 /**
@@ -869,8 +846,6 @@ const inField = (butEditor = false) => {
  * The user is writing here: an input method's word is being chosen, or a key came in the last five
  * seconds. A `show` then never moves the page (rule 15); it offers a line to click instead.
  */
-/** Whether anything was typed, or an input method used, since `since` (ms). */
-export const typedSince = (since: number) => composing || lastKey > since;
 export const writingHere = () => composing || Date.now() - lastKey < 5000;
 /**
  * The page is at rest for a quiet sign to come or change (Needs you's dot and Today's card,
@@ -1084,6 +1059,8 @@ export function reloadKeepsWords() {
 let reloadAskedAt = 0;
 const ASKED_FOR = 3000;
 const askedNow = () => Date.now() - reloadAskedAt < ASKED_FOR;
+/** Whether Reload was pressed on the page a moment ago, and still counts. */
+export const reloadAskedFor = askedNow;
 /**
  * The press of Reload being looked at or counting now: one at a time, so a key takes back every
  * press there is (Claude's review: a second press must not keep the first alive).
@@ -1091,7 +1068,7 @@ const askedNow = () => Date.now() - reloadAskedAt < ASKED_FOR;
 type Press = { takenBack: boolean; stop: () => void; timer?: ReturnType<typeof setTimeout> };
 let press: Press | undefined;
 /** A Reload pressed on the page no longer counts: its buttons are pressed again by hand. */
-const askOver = () => {
+export const askOver = () => {
   if (press) {
     press.takenBack = true;
     press.stop();
@@ -1235,6 +1212,8 @@ if (typeof window !== "undefined" && typeof sessionStorage !== "undefined")
 let generation = 0;
 /** A reload has been started (`location.reload()`) and not given back. */
 let onItsWay = false;
+/** Whether the page is being loaded again by Pompom itself. */
+export const reloadOnItsWay = () => onItsWay;
 /** The quiet's own chain of looks: one at a time, a newer one ends the older. */
 let restChain = 0;
 /** Keys held down now, by code: the key that made a move, still held, never gives its load back. */
@@ -1759,6 +1738,42 @@ if (typeof window !== "undefined")
   });
 
 /**
+ * How far the server had got in telling pages of changes: its run and a count (server.ts). Every
+ * answer says it as it was when the request began, every feed as it was when the feed opened. What
+ * changed after a page's first data and before its feed opened was told to no feed of its own, so a
+ * feed that opens further on than the data fetches everything again; level with it, nothing.
+ */
+interface Told {
+  run: string;
+  count: number;
+}
+function toldIn(text: unknown): Told | undefined {
+  const m = typeof text === "string" ? /^([0-9a-f]+)\.(\d+)$/.exec(text) : null;
+  return m ? { run: m[1] as string, count: Number(m[2]) } : undefined;
+}
+/** Whether something was told after `data` was asked for and before `feed` opened. */
+const missedSome = (data: Told, feed: Told) => data.run !== feed.run || data.count < feed.count;
+/** The page's oldest answer, until a feed first opens, and its newest. */
+let oldestAnswer: Told | undefined;
+let newestAnswer: Told | undefined;
+let feedHasOpened = false;
+/** The feeds that hear each answer's count: those not open yet, and those that have not asked again. */
+const answerHeard = new Set<(answer: Told) => void>();
+/** The older of two. Of two runs of the server neither can be told: behind every feed, then. */
+const olderOf = (a: Told | undefined, b: Told): Told => {
+  if (!a) return b;
+  if (a.run !== b.run) return { run: "", count: 0 };
+  return b.count < a.count ? b : a;
+};
+function answered(text: string | null) {
+  const told = toldIn(text);
+  if (!told) return;
+  if (!feedHasOpened) oldestAnswer = olderOf(oldestAnswer, told);
+  if (newestAnswer?.run !== told.run || told.count > newestAnswer.count) newestAnswer = told;
+  for (const f of [...answerHeard]) f(told);
+}
+
+/**
  * One Ask's answer as it is written (part L): a connection of its own, which asks the server for
  * this stream alone, so no other tab hears it. `ready` settles once it is asked for, or after a
  * moment if the connection cannot open (the Ask goes ahead and its answer comes whole).
@@ -1818,6 +1833,31 @@ export function onChange(listener: (c: Change) => void): () => void {
   let lastTry = 0;
   /** The next try, while one waits: one at a time. */
   let retry: ReturnType<typeof setTimeout> | undefined;
+  /**
+   * The oldest data this feed's listener may show: the page's oldest answer, or its newest once
+   * another feed has opened, then any older answer that comes while this one opens.
+   */
+  let data = feedHasOpened ? newestAnswer : oldestAnswer;
+  /** Where the feed opened, until everything is asked for again. */
+  let opened: Told | undefined;
+  const hears = (answer: Told) => {
+    if (!opened) data = olderOf(data, answer);
+    // Asked for before the feed opened, and come after it: from before a change it never heard.
+    else if (missedSome(answer, opened)) askAgain();
+  };
+  const askAgain = () => {
+    answerHeard.delete(hears);
+    listener({ type: "changed", all: true });
+  };
+  answerHeard.add(hears);
+  const opensAt = (feed: Told | undefined) => {
+    if (!feed) return;
+    feedHasOpened = true;
+    opened = feed;
+    // A feed that is back has had everything asked for again: only a late answer is watched for.
+    if (dropped) answerHeard.add(hears);
+    else if (data && missedSome(data, feed)) askAgain();
+  };
   feeds++;
   const tryAgain = () => {
     retry = undefined;
@@ -1850,9 +1890,11 @@ export function onChange(listener: (c: Change) => void): () => void {
       return;
     lastTry = Date.now();
     // A browser cannot add headers to a WebSocket, so the session's part goes as a subprotocol.
+    // "told": this page knows the feed's first message, where it opens (opensAt).
     ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws`, [
       "pompom",
       part("header") || "none",
+      "told",
     ]);
     // Changes made while the connection was down were missed, so everything is fetched again.
     const open = ws;
@@ -1883,11 +1925,18 @@ export function onChange(listener: (c: Change) => void): () => void {
     };
     ws.onmessage = (e) => {
       const said = JSON.parse(String(e.data)) as unknown;
+      const { type, told } = said as { type?: unknown; told?: unknown };
+      if (type === "feed") {
+        // Come after its listener left: nothing more is heard for it (Gemini's review).
+        if (!stopped && ws === open) opensAt(toldIn(told));
+        return;
+      }
       if (!tookShow(said)) listener(said as Change);
     };
     ws.onclose = () => {
       sockets.delete(open);
       if (stopped || ws !== open) return;
+      answerHeard.delete(hears);
       // A drop of an open feed; an attempt to reconnect that never opened changes nothing more.
       if (live) {
         live = false;
@@ -1914,6 +1963,7 @@ export function onChange(listener: (c: Change) => void): () => void {
   connect();
   return () => {
     stopped = true;
+    answerHeard.delete(hears);
     clearTimeout(retry);
     retry = undefined;
     document.removeEventListener("visibilitychange", seen);

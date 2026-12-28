@@ -33,6 +33,8 @@ beforeEach(() => {
 });
 // No test shows a real system dialog (a folder or file chooser) on the Mac's screen.
 process.env.POMPOM_NO_DIALOGS = "1";
+// No test's new vault gets the example notes unless it asks (commands/init.ts, `examples`).
+process.env.POMPOM_NO_EXAMPLES = "1";
 // A run on another day (scripts/test-on-day.sh): the browsers' pages share the shifted clock.
 if (process.env.POMPOM_TEST_NOW) await import("./clock-shift-pages.ts");
 // On Windows, every folder's access list is its owner's alone, given with no PowerShell: a real

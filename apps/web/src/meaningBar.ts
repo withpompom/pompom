@@ -5,6 +5,7 @@
 // or the keys, is the bar's.
 
 import { useEffect, useRef, useState } from "react";
+import { shownWords } from "../../../packages/core/src/tasks/shown-words.ts";
 import { call, type SearchResult } from "./api.ts";
 import { usePiece } from "./usePiece.ts";
 
@@ -103,7 +104,13 @@ function asRow(f: Found): SearchResult {
     title: f.title,
     folder: folderOf(f.path),
     private: f.private,
-    passage: { text: f.words, highlights: [], headingPath: [], line: f.line },
+    passage: {
+      text: f.words,
+      highlights: [],
+      shown: { text: shownWords(f.words), highlights: [] },
+      headingPath: [],
+      line: f.line,
+    },
     matches: 1,
     why: "meaning",
   };

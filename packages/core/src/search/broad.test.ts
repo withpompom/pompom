@@ -120,7 +120,8 @@ describe("a word in most notes", () => {
         search(index, q, { limit: 60 }).map((r) => r.path),
       );
     other.close();
-  });
+    // A second index of thousands of notes: fixture work, not a search budget.
+  }, 90_000);
 
   test("a word the counts cannot hold is counted: the", () => {
     const seen = statements(index.db, () => search(index, "the"));

@@ -453,3 +453,15 @@ describe("hiding a note's lines", () => {
     ).toBe(0);
   });
 });
+
+it("a past read by an older reader of notes is as if never read, for a route that only reads", () => {
+  const cache = join(dir, "older");
+  mkdirSync(cache);
+  const old = new PastGraph(cache);
+  const now = PastGraph.peek(cache);
+  expect(now).not.toBeNull();
+  now?.close();
+  old.db.pragma("user_version = 2");
+  old.close();
+  expect(PastGraph.peek(cache)).toBeNull();
+});

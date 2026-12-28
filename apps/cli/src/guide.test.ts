@@ -96,3 +96,16 @@ test("plain help keeps the usage, with the agents line first", async () => {
   expect((await run(["help", "--help"])).text).toContain("Usage: pompom help [options]");
   expect((await run(["help", "-h"])).text).toContain("--json");
 });
+
+test("off a Mac, help never calls the computer a Mac: what only a Mac does says so first", () => {
+  const said = commandsOn()
+    .filter((c) => c.clients.includes("cli") && /\b(this|the) Mac\b|macOS/.test(c.summary))
+    .filter((c) => !c.summary.startsWith("On a Mac"))
+    .map((c) => `${c.name}: ${c.summary}`);
+  expect(said).toEqual([]);
+  const summary = (name: string) => commandsOn().find((c) => c.name === name)?.summary;
+  expect(summary("notifier status")).toMatch(/^On a Mac: /);
+  expect(summary("ask list")).toBe(
+    "Your recent conversations with Claude, kept 7 days on this computer",
+  );
+});

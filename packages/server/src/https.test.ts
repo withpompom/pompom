@@ -58,6 +58,7 @@ import {
   holdCancelling,
   requestClient,
 } from "../../core/src/privacy/clients.ts";
+import { KeyringError, LOCKED } from "../../core/src/secrets/secret-service.ts";
 import { type RunningServer, startServer } from "./server.ts";
 
 /**
@@ -621,6 +622,37 @@ describe("the certificate", () => {
     const s = await starting;
     expect(s.secure).toBe(true);
     expect(notices).toHaveLength(1);
+  }, 60_000);
+
+  test("a moved server whose keyring is locked says to unlock it, never doctor --fix, and serves once it is (Fedora, 19 December 2026)", async () => {
+    let locked = true;
+    let told = false;
+    const vault = vaultCopy("locked-moved");
+    const starting = start("locked-moved", {
+      vault,
+      keyRetryMs: 50,
+      keychain: {
+        ...secrets,
+        get: async (a) => {
+          if (locked) throw new KeyringError(LOCKED);
+          return secrets.get(a);
+        },
+      },
+      notifyMac: async () => {
+        told = true;
+      },
+    });
+    const terminal = new VaultWriter(new Vault(vault), join(work, "cache-locked-moved-terminal"));
+    try {
+      await until(() => told, 30_000);
+      expect(() =>
+        terminal.write({ path: "W.md", content: "x", expected: null, author: "you", reason: "" }),
+      ).toThrow(/waits to start: the system's secrets store does not answer\. Unlock it/);
+    } finally {
+      terminal.close();
+      locked = false;
+    }
+    expect((await starting).secure).toBe(true);
   }, 60_000);
 });
 

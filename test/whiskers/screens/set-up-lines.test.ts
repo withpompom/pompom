@@ -9,6 +9,7 @@ import * as ts from "typescript/unstable/ast";
 import { API, type Program } from "typescript/unstable/sync";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { restoredLine } from "../../../apps/web/src/defaultAppWords.ts";
+import { keysHere } from "../../../apps/web/src/keysHere.ts";
 import { pictureNotReadWords } from "../../../packages/core/src/capture/read/picture-capture.ts";
 import { noReaderWords } from "../../../packages/core/src/capture/read/picture-reader.ts";
 import { setUpStep } from "../../../packages/core/src/commands/set-up-step.ts";
@@ -462,8 +463,9 @@ describe("K2: every set-up and help line uses this system's own way", () => {
           for (const entry of expected) {
             const row = page.locator(`.settings-item[data-setting-id="${entry.id}"]`);
             const description = clean(await row.locator(".settings-item-line").innerText());
+            // Keys as this system names them: Cmd and Option on a Mac, Ctrl and Alt elsewhere.
             expect(description, `${here}/${entry.id}: description present`).toBe(
-              lineOf(entry, here === "mac"),
+              keysHere(lineOf(entry, here === "mac"), here === "mac"),
             );
             // A sentence true on a Mac alone is never read on Windows or Linux.
             if (entry.onMac)
@@ -561,6 +563,30 @@ describe("K2: every set-up and help line uses this system's own way", () => {
                 await defaultRow.getByRole("button", { name: "Use Pompom", exact: true }).count(),
               ).toBe(1);
           }
+          // A clean Mac gives Pompom .md and .markdown by itself, and not .mdown and .mkd: the row
+          // names what is left, so Use Pompom beside it does not contradict it (18 December 2026).
+          status = {
+            types: ["md", "markdown", "mdown", "mkd"].map((ext, i) => ({
+              ext,
+              type: `kind.${ext}`,
+              pompom: i < 2,
+              ...(i < 2 ? {} : { app: "Text Editor" }),
+            })),
+          };
+          await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+          await expect
+            .poll(() => defaultRow.locator(".settings-item-state").textContent())
+            .toBe(
+              `Pompom opens .md and .markdown files now. .mdown and .mkd files ${here === "windows" ? "do not open in Pompom yet" : "open in Text Editor"}.`,
+            );
+          const some = await setUpWords(defaultRow);
+          checkWords(some, here, "Settings/default-app/some-kinds");
+          // Nothing in the row speaks as if every kind were Pompom's.
+          expect(some).not.toMatch(/No app opened them before|To use another app/);
+          if (here !== "windows")
+            expect(
+              await defaultRow.getByRole("button", { name: "Use Pompom", exact: true }).count(),
+            ).toBe(1);
           if (process.env.K2_SHOTS)
             for (const pompom of [false, true]) {
               status = {

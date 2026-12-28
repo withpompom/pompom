@@ -37,6 +37,7 @@ import { MIN_GIT } from "../packages/core/src/history/git.ts";
 import { ALIAS_SOURCE } from "../packages/core/src/macapp/applications-entry.ts";
 import { GIT_DIRS } from "../packages/core/src/platform/linux.ts";
 import { unitWord } from "../packages/core/src/service/systemd.ts";
+import { copyShared } from "../scripts/bundle/shared.ts";
 import { stampInstallScript } from "../scripts/install/stamp.ts";
 
 const TEMPLATE = readFileSync(join(import.meta.dirname, "../release/install.sh"), "utf8");
@@ -59,7 +60,10 @@ function tar(entries: Entry[]): Buffer {
     const put = (s: string, at: number, len: number) => h.write(s, at, len, "utf8");
     const octal = (n: number, at: number, len: number) =>
       put(`${n.toString(8).padStart(len - 1, "0")}\0`, at, len);
-    put(e.name, 0, 100);
+    // A name over 100 bytes goes in two fields, parted at a slash, as the format has it.
+    const cut = Buffer.byteLength(e.name) > 100 ? e.name.lastIndexOf("/", e.name.length - 2) : -1;
+    put(e.name.slice(cut + 1), 0, 100);
+    if (cut > 0) put(e.name.slice(0, cut), 345, 155);
     const type = e.type ?? "file";
     octal(e.mode ?? (type === "dir" ? 0o755 : 0o644), 100, 8);
     octal(0, 108, 8);
@@ -273,8 +277,15 @@ function osRelease(id: string, version: string): string {
 function install(
   version: string,
   archive: Buffer,
-  o: { sum?: string; args?: string[]; env?: Record<string, string>; mac?: boolean } = {},
+  o: {
+    sum?: string;
+    args?: string[];
+    env?: Record<string, string>;
+    mac?: boolean;
+    notBuilt?: boolean;
+  } = {},
 ) {
+  const built = o.notBuilt ? {} : { [ARCH]: o.sum ?? sha(archive) };
   const os = o.mac ? "darwin" : "linux";
   writeFileSync(join(source, `pompom-${version}-${os}-${ARCH}.tar.gz`), archive);
   const script = join(dir, `install-${version}.sh`);
@@ -283,9 +294,7 @@ function install(
     stampInstallScript(TEMPLATE, {
       version,
       repo: "withpompom/pompom",
-      ...(o.mac
-        ? { sums: {}, darwin: { [ARCH]: o.sum ?? sha(archive) }, mac: true }
-        : { sums: { [ARCH]: o.sum ?? sha(archive) } }),
+      ...(o.mac ? { sums: {}, darwin: built, mac: true } : { sums: built }),
       test: true,
     }),
   );
@@ -891,7 +900,7 @@ describe.skipIf(process.platform === "win32")("the Linux install script", () => 
     const old = install("0.1.0-alpha.9", Buffer.from("never fetched"), { sum: "0".repeat(64) });
     expect(old.status).not.toBe(0);
     expect(old.stderr).toMatch(
-      /Pompom 0\.1\.0-alpha\.10 is installed, newer than this installer's 0\.1\.0-alpha\.9\. Nothing was changed\. To go back to 0\.1\.0-alpha\.9 on purpose, run this installer again with --rollback\./,
+      /Pompom 0\.1\.0-alpha\.10 is installed, newer than this installer's 0\.1\.0-alpha\.9\. Nothing was changed\. To go back to 0\.1\.0-alpha\.9 on purpose, run this installer again with --rollback\. If you pasted one line ending in \| sh, end it with \| sh -s -- --rollback instead\./,
     );
     expect(old.stderr).not.toMatch(/checksum|SHA-256|could not fetch/);
     expect(current()).toBe("versions/0.1.0-alpha.10");
@@ -957,7 +966,7 @@ ${pairs.map(([a, b]) => `if version_before '${a}' '${b}'; then echo yes; else ec
         writeFileSync(
           command,
           `#!/bin/sh
-printf '%s\\n' "$*" >> '${calls}'
+printf '%s\\n' "$* in $POMPOM_HOME" >> '${calls}'
 [ -d '${data()}/versions' ] && [ -e '${inventory}' ] || exit 9
 exit ${outcome === "failure" ? 1 : 0}
 `,
@@ -970,12 +979,23 @@ exit ${outcome === "failure" ? 1 : 0}
       writeFileSync(join(tools, "ps"), "#!/bin/sh\nexit 0\n", { mode: 0o700 });
       const removed = install("0.1.0", bundle("0.1.0"), {
         args: ["--uninstall"],
-        env: { POMPOM_INSTALL_TEST_ANSWER: "yes", PATH: `${tools}:/usr/bin:/bin:/usr/sbin:/sbin` },
+        env: {
+          POMPOM_INSTALL_TEST_ANSWER: "yes",
+          PATH: `${tools}:/usr/bin:/bin:/usr/sbin:/sbin`,
+          POMPOM_HOME: join(dir, "another install"),
+        },
       });
       expect(removed.status, removed.stderr).toBe(0);
       if (outcome === "success" || outcome === "failure")
-        expect(readFileSync(calls, "utf8")).toBe("https remove\n");
+        expect(readFileSync(calls, "utf8")).toBe(`https remove in ${data()}\n`);
       else expect(existsSync(calls)).toBe(false);
+      // What may be left is said, with the way to take it out.
+      const left = /certificate or its key may still be on this computer.*install Pompom again/;
+      if (outcome === "success") expect(removed.stdout).not.toMatch(left);
+      else {
+        expect(removed.stdout).toMatch(left);
+        expect(removed.stdout).toContain(`Keep ${data()} until then`);
+      }
       expect(existsSync(join(data(), "versions"))).toBe(false);
       expect(existsSync(inventory)).toBe(outcome !== "success");
       expect(existsSync(certs)).toBe(outcome !== "success");
@@ -1037,6 +1057,9 @@ exit ${outcome === "failure" ? 1 : 0}
     expect(readlinkSync(join(data(), "current"))).toBe("versions/0.1.0");
     expect(readlinkSync(join(home, ".local/bin/pompom"))).toBe(join(data(), "current/bin/pompom"));
     expect(first.stdout).toMatch(/is not on your PATH/);
+    // A new terminal does not find it on Ubuntu until the next sign-in, so the whole path is said.
+    expect(first.stdout).toMatch(/Sign out and in again/);
+    expect(first.stdout).toMatch(/To set up your notebook, run: ~\/\.local\/bin\/pompom init\n/);
     // Only you can read or run it.
     expect(lstatSync(join(data(), "versions/0.1.0/bin/pompom")).mode & 0o777).toBe(0o700);
     expect(lstatSync(data()).mode & 0o777).toBe(0o700);
@@ -1051,6 +1074,60 @@ exit ${outcome === "failure" ? 1 : 0}
     expect(versions()).toEqual(["0.2.0", "0.3.0"]);
     // Nothing of the install's own work is left behind.
     expect(readdirSync(data()).sort()).toEqual(["current", "update.json", "versions"]);
+  });
+
+  // docs/auto-update-plan.md: the link is replaced in one step, so it always leads to a whole version.
+  it("stopped just as it moves current, leaves the version before in use, and the next run finishes", () => {
+    expect(install("0.1.0", bundle("0.1.0")).status).toBe(0);
+    const mv = join(dir, "programs", "mv");
+    // Ctrl-C's moment: the first try at the move stops the script itself, and moves nothing.
+    writeFileSync(
+      mv,
+      '#!/bin/sh\nif [ "$1" = -T ]; then kill -TERM "$PPID"; exit 1; fi\nexec /bin/mv "$@"\n',
+      { mode: 0o755 },
+    );
+    const stopped = install("0.2.0", bundle("0.2.0"));
+    expect(stopped.status, stopped.stderr).toBe(130);
+    const current = join(data(), "current");
+    expect(readlinkSync(current)).toBe("versions/0.1.0");
+    expect(spawnSync(join(current, "bin", "pompom"), ["--help"]).status).toBe(0);
+    expect(readdirSync(data()).filter((n) => n.startsWith(".install"))).toEqual([]);
+    rmSync(mv);
+    const again = install("0.2.0", bundle("0.2.0"));
+    expect(again.status, again.stderr).toBe(0);
+    expect(readlinkSync(current)).toBe("versions/0.2.0");
+    expect(versions()).toEqual(["0.1.0", "0.2.0"]);
+  });
+
+  it("where mv cannot replace a link (a Mac's), the new version's Node does, and current is never taken away first", () => {
+    const withNode = (v: string) =>
+      bundle(v, [
+        { name: `pompom-${v}-linux-${ARCH}/libexec/`, type: "dir" },
+        {
+          name: `pompom-${v}-linux-${ARCH}/libexec/node`,
+          body: `#!/bin/sh\nexec '${process.execPath}' "$@"\n`,
+          mode: 0o755,
+        },
+      ]);
+    const log = join(dir, "removed.log");
+    writeFileSync(
+      join(dir, "programs", "mv"),
+      '#!/bin/sh\n[ "$1" != -T ] || exit 1\nexec /bin/mv "$@"\n',
+      { mode: 0o755 },
+    );
+    writeFileSync(
+      join(dir, "programs", "rm"),
+      `#!/bin/sh\nprintf '%s\\n' "$@" >> '${log}'\nexec /bin/rm "$@"\n`,
+      { mode: 0o755 },
+    );
+    for (const v of ["0.1.0", "0.2.0"]) {
+      const r = install(v, withNode(v));
+      expect(r.status, r.stderr).toBe(0);
+      expect(readlinkSync(join(data(), "current"))).toBe(`versions/${v}`);
+    }
+    const removed = readFileSync(log, "utf8").split("\n");
+    expect(removed.length).toBeGreaterThan(1);
+    expect(removed).not.toContain(join(data(), "current"));
   });
 
   it("keeps a public install up to date by default, says so plainly, and keeps a choice made in Settings", () => {
@@ -1141,6 +1218,50 @@ exit ${outcome === "failure" ? 1 : 0}
     expect(r.status, r.stderr).toBe(0);
     expect(existsSync(join(data(), "versions"))).toBe(false);
     expect(r.stdout).not.toMatch(/Kept, because they hold notes/);
+  });
+
+  it("takes no version for one that holds notes because of the example notes it ships: installed again, tidied, uninstalled", () => {
+    // The files as the package's build lays them out, with their names and folders.
+    const laid = join(dir, "laid");
+    copyShared(join(import.meta.dirname, ".."), laid, ["packages/core/examples"]);
+    const withExamples = (v: string) => {
+      const top = `pompom-${v}-linux-${ARCH}`;
+      const found = readdirSync(laid, { recursive: true, encoding: "utf8" }).sort();
+      expect(found.filter((f) => f.includes("/Examples/")).length).toBeGreaterThan(30);
+      return bundle(
+        v,
+        found.map((f): Entry => {
+          const name = `${top}/${f}`;
+          return statSync(join(laid, f)).isDirectory()
+            ? { name: `${name}/`, type: "dir" }
+            : { name, body: readFileSync(join(laid, f), "utf8") };
+        }),
+      );
+    };
+    const run = (v: string, args: string[] = []) => {
+      const r = install(v, withExamples(v), { args });
+      expect(r.status, r.stderr).toBe(0);
+      expect(r.stdout).not.toMatch(/Kept, because they hold notes/);
+    };
+    run("0.1.0");
+    // The same version again: replaced, never set aside.
+    run("0.1.0");
+    expect(readdirSync(data()).filter((n) => n.startsWith("kept-"))).toEqual([]);
+    run("0.2.0");
+    run("0.3.0");
+    expect(versions()).toEqual(["0.2.0", "0.3.0"]);
+    // A note of the person's beside the examples still keeps its version.
+    const mine = join(
+      data(),
+      "versions/0.2.0/share/packages/core/examples/Examples/My own note.md",
+    );
+    writeFileSync(mine, "my words");
+    const r = install("0.4.0", withExamples("0.4.0"));
+    expect(r.stdout).toMatch(/Kept, because they hold notes/);
+    expect(readFileSync(mine, "utf8")).toBe("my words");
+    rmSync(mine);
+    run("0.4.0", ["--uninstall"]);
+    expect(existsSync(join(data(), "versions"))).toBe(false);
   });
 
   it("moves a version installed again aside, and keeps it, when it holds notes", () => {
@@ -1463,7 +1584,10 @@ exit 0
       const env = setUp("nobus");
       const r = install("0.1.0", bundle("0.1.0"), { args: ["--uninstall"], env });
       nothingRemoved(r, /cannot reach your systemd user session/);
-      expect(r.stderr).toMatch(/XDG_RUNTIME_DIR=\/run\/user\/\d+ sh install\.sh --uninstall/);
+      expect(r.stderr).toMatch(
+        /then the same uninstall again:\n {2}export XDG_RUNTIME_DIR=\/run\/user\/\d+\n/,
+      );
+      expect(r.stderr).not.toMatch(/sh install\.sh/);
     });
 
     it("removes nothing, the units included, when there is no ps, and says what is missing (Codex)", () => {
@@ -2014,6 +2138,32 @@ exec /bin/cat "$@"
     expect(none.stdout).toMatch(/git is not installed here/);
     expect(none.stdout).toContain("sudo dnf install git");
 
+    // Going on to set up a notebook: said here, and init told not to say it again (seen on Fedora).
+    const heard = join(dir, "git-said");
+    const listening = (version: string) =>
+      bundle(version, [
+        {
+          name: `pompom-${version}-linux-${ARCH}/bin/pompom`,
+          body: `#!/bin/sh\n[ "$1" != init ] || printf '%s' "$POMPOM_GIT_SAID" > '${heard}'\nexit 0\n`,
+          mode: 0o755,
+        },
+      ]);
+    const setUp = install("0.2.1", listening("0.2.1"), {
+      args: ["--init"],
+      env: { POMPOM_INSTALL_TEST_GIT_DIRS: fakeGit(null) },
+    });
+    expect(setUp.status, setUp.stderr).toBe(0);
+    expect(setUp.stdout.match(/git is not installed here/g)).toHaveLength(1);
+    expect(readFileSync(heard, "utf8")).toBe("1");
+    // Nothing said here: init is left to say what it finds, whatever the terminal had set.
+    const quiet = install("0.2.2", listening("0.2.2"), {
+      args: ["--init"],
+      env: { POMPOM_GIT_SAID: "1" },
+    });
+    expect(quiet.status, quiet.stderr).toBe(0);
+    expect(quiet.stdout).not.toMatch(/git/);
+    expect(readFileSync(heard, "utf8")).toBe("");
+
     // A recent one: nothing said.
     const fine = install("0.3.0", bundle("0.3.0"));
     expect(fine.stdout).not.toMatch(/git/);
@@ -2030,6 +2180,9 @@ exec /bin/cat "$@"
     const r = install("0.1.0", bundle("0.1.0"));
     expect(r.status, r.stderr).toBe(0);
     expect(r.stdout).toMatch(/Left .* as it is/);
+    // Told to run this install's own, never the file that was there.
+    expect(r.stdout).toContain(`run: '${join(data(), "current/bin/pompom")}' init\n`);
+    expect(r.stdout).not.toContain("~/.local/bin/pompom");
     expect(readFileSync(join(home, ".local/bin/pompom"), "utf8")).toBe("someone else's");
   });
 });
@@ -2115,6 +2268,16 @@ describe.skipIf(process.platform !== "darwin")(
       expect(r.stdout).not.toMatch(/git is not installed/);
     });
 
+    it("says a release has no build for this Mac before anything is fetched", () => {
+      const r = install("0.1.0", mac("0.1.0"), { mac: true, notBuilt: true });
+      expect(r.status).toBe(1);
+      expect(r.stderr).toMatch(
+        /this release has no build for (an Intel Mac|a Mac with Apple silicon)\. Nothing was changed\./,
+      );
+      expect(r.stdout).not.toMatch(/Fetching/);
+      expect(existsSync(macData())).toBe(false);
+    });
+
     it("offers the notebook when the line is run again with the tools there and no notebook yet", () => {
       const first = install("0.1.0", mac("0.1.0"), {
         mac: true,
@@ -2124,7 +2287,12 @@ describe.skipIf(process.platform !== "darwin")(
       const again = install("0.1.0", mac("0.1.0"), { mac: true });
       expect(again.status, again.stderr).toBe(0);
       // These runs pass --no-init, so the offer shows as the line saying how.
-      expect(again.stdout).toMatch(/To set up your notebook, run: pompom init/);
+      expect(again.stdout).toMatch(/To set up your notebook, run: ~\/\.local\/bin\/pompom init\n/);
+      const found = install("0.1.0", mac("0.1.0"), {
+        mac: true,
+        env: { PATH: `${join(home, ".local/bin")}:/usr/bin:/bin:/usr/sbin:/sbin` },
+      });
+      expect(found.stdout).toMatch(/To set up your notebook, run: pompom init\n/);
       const update = install("0.2.0", mac("0.2.0"), { mac: true });
       expect(update.stdout).not.toMatch(/To set up your notebook/);
     });
@@ -2692,7 +2860,7 @@ describe.skipIf(process.platform === "win32")("the release's copy of the script"
     expect(text).toMatch(/^VERSION='0\.1\.0'$/m);
     expect(text).toMatch(/^SHA256_LINUX_ARM64='b{64}'$/m);
     // The source is always GitHub's.
-    expect(text).toMatch(/^TEST_SOURCE='' TEST_ANSWER=''$/m);
+    expect(text).toMatch(/^TEST_SOURCE='' TEST_ANSWER='' TEST_WIDTH=''$/m);
     expect(text.match(/TEST_SOURCE=/g)).toHaveLength(1);
   });
 
@@ -2884,6 +3052,38 @@ describe.skipIf(process.platform === "win32")(
         "Search by meaning: let Pompom understand what your notes mean, not just their words, in any language. One-time download of a 585 MB model file; it runs on this computer. Download it? (suggested) [Y/n] yes",
       );
       expect(said()).toEqual(["meaning offer --json", "meaning offer --answer yes"]);
+      expect(r.stdout).toContain(
+        "The download starts when Pompom first opens. Settings, under Search by meaning, shows how far it is.",
+      );
+    });
+
+    it("breaks its lines between words to fit the window, and keeps a line to copy whole", () => {
+      const r = install("0.1.0", asking("0.1.0"), {
+        env: env({ POMPOM_INSTALL_TEST_ANSWER: "yes", POMPOM_INSTALL_TEST_WIDTH: "40" }),
+      });
+      expect(r.status, r.stderr).toBe(0);
+      const lines = r.stdout.split("\n");
+      const from = lines.findIndex((l) => l.startsWith("Search by meaning:"));
+      const to = lines.findIndex((l) => l.endsWith("[Y/n] yes"));
+      const question = lines.slice(from, to + 1);
+      expect(question.length).toBeGreaterThan(4);
+      expect(question.every((l) => l.length <= 40)).toBe(true);
+      expect(question.join(" ")).toContain("One-time download of a 585 MB model file; it runs on");
+      // A line to copy is never broken, however long.
+      const from2 = TEMPLATE.indexOf("wrapped() {");
+      const fn = TEMPLATE.slice(from2, TEMPLATE.indexOf("\n}\n", from2) + 3);
+      for (const copy of [
+        "  sudo add-apt-repository ppa:git-core/ppa and more",
+        "To install it, run: sudo dnf install git",
+        'run pompom serve "/Users/me/My notes" in a window',
+        "run pompom serve --port 0 in a window of its own",
+        "Kept /Users/me/Library/Application Support/Pompom/x",
+      ])
+        expect(
+          execFileSync("/bin/sh", ["-c", `WIDTH=30\n${fn}\nwrapped "$1"`, "sh", copy], {
+            encoding: "utf8",
+          }),
+        ).toBe(`${copy}\n`);
     });
 
     it("a no is kept too, so the bar waits a week", () => {
@@ -2892,6 +3092,7 @@ describe.skipIf(process.platform === "win32")(
       });
       expect(r.status, r.stderr).toBe(0);
       expect(said()).toEqual(["meaning offer --json", "meaning offer --answer no"]);
+      expect(r.stdout).not.toContain("The download starts");
     });
 
     it("not asked when the command says it was answered, on an update, or with nobody to ask", () => {

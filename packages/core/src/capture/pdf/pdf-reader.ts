@@ -159,35 +159,61 @@ export function launch(
   o: { heapMb?: number; cpuSeconds?: number } = {},
 ): { command: string; args: string[] } {
   const p = places();
+  const drawing = script === "pdf-picture";
+  return launchWalled(join(here, `${script}.${ext}`), {
+    reads: [p.pdfjsDir, pdf, ...(drawing ? p.canvasDirs : [])],
+    addons: drawing,
+    // As when the whole server was (docs/heavy-work-priority-plan.md).
+    background: true,
+    args: [...(drawing ? [p.pdfjsUrl, p.canvasUrl] : [p.pdfjsUrl]), ...args],
+    heapMb: o.heapMb ?? LIMITS.heapMb,
+    cpuSeconds: o.cpuSeconds ?? cpuFor(LIMITS.pdfMs),
+  });
+}
+
+/**
+ * How one of Pompom's own scripts is started in a process that reads only its own code and the
+ * places given (`reads`), under the guard, Node's permissions and, on a Mac, the system's sandbox:
+ * the PDF processes, and the clipper's page reader (capture/extract.ts).
+ */
+export function launchWalled(
+  script: string,
+  o: {
+    reads: string[];
+    args: string[];
+    heapMb: number;
+    cpuSeconds: number;
+    addons?: boolean;
+    /** In the Mac's background band: for work no one is waiting for. */
+    background?: boolean;
+  },
+): { command: string; args: string[] } {
   const root = packageRoot();
-  const reads = [root, p.pdfjsDir, pdf, ...(script === "pdf-picture" ? p.canvasDirs : [])];
+  const reads = [root, ...o.reads];
   const node = [
-    `--max-old-space-size=${o.heapMb ?? LIMITS.heapMb}`,
+    `--max-old-space-size=${o.heapMb}`,
     "--disallow-code-generation-from-strings",
     "--permission",
     ...reads.map((r) => `--allow-fs-read=${r}`),
-    ...(script === "pdf-picture" ? ["--allow-addons"] : []),
+    ...(o.addons ? ["--allow-addons"] : []),
     // A file address, never a path: on Windows Node takes "C:\..." as an address with the scheme
     // "c:" and refuses it, so every PDF there was unreadable (the bundle's smoke on the Windows 11 test machine).
     "--import",
     pathToFileURL(join(here, `guard.${ext}`)).href,
-    join(here, `${script}.${ext}`),
-    ...(script === "pdf-picture" ? [p.pdfjsUrl, p.canvasUrl] : [p.pdfjsUrl]),
-    ...args,
+    script,
+    ...o.args,
   ];
-  const cpu = o.cpuSeconds ?? cpuFor(LIMITS.pdfMs);
-  // In the Mac's background band, as when the whole server was (docs/heavy-work-priority-plan.md).
+  const band = o.background ? inBackgroundBand : (how: { command: string; args: string[] }) => how;
   if (!systemSandbox())
-    return withCpuLimit(inBackgroundBand({ command: process.execPath, args: node }), cpu);
+    return withCpuLimit(band({ command: process.execPath, args: node }), o.cpuSeconds);
   // Node's own folder only: one above it may be the whole home folder (Node at ~/bin/node).
-  const sandboxReads = [root, p.pdfjsDir, pdf, dirname(process.execPath)];
-  if (script === "pdf-picture") sandboxReads.push(...p.canvasDirs);
+  const sandboxReads = [...reads, dirname(process.execPath)];
   return withCpuLimit(
-    inBackgroundBand({
+    band({
       command: "/usr/bin/sandbox-exec",
       args: ["-p", sandboxProfile(sandboxReads), process.execPath, ...node],
     }),
-    cpu,
+    o.cpuSeconds,
   );
 }
 
@@ -255,9 +281,11 @@ type Ended = "end" | "time" | "memory" | "frames" | "crash" | "stopped";
  * passes (`deadline()` is asked again after every frame), memory passes the limit, the frames break
  * a limit, or `stop()` says so after a frame. The process is always ended before this resolves.
  */
-function run(
+export function run(
   how: { command: string; args: string[] },
   o: {
+    /** What the process is given on its input; none for a PDF process, which is given a path. */
+    input?: Buffer;
     frameBytes: number;
     totalBytes: number;
     deadline: () => number;
@@ -274,12 +302,15 @@ function run(
       return;
     }
     const child = spawn(how.command, how.args, {
-      stdio: ["ignore", "pipe", "ignore"],
+      stdio: [o.input ? "pipe" : "ignore", "pipe", "ignore"],
       // Nothing of the server's own: only the memory limit, which the guard holds from inside.
       env: { POMPOM_PDF_RSS: String(o.rssBytes) },
       windowsHide: true,
     });
     running.add(child);
+    // A process gone before it read its input: its end is what says so, never a broken pipe here.
+    child.stdin?.on("error", () => {});
+    child.stdin?.end(o.input);
     const reader = new FrameReader(o.frameBytes, o.totalBytes);
     let ended: Ended | null = null;
     const end = (why: Ended) => {

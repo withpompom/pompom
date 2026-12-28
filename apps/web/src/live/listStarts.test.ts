@@ -1,15 +1,15 @@
 import { markdown, markdownLanguage } from "@codemirror/lang-markdown";
-import { ensureSyntaxTree } from "@codemirror/language";
 import { EditorState } from "@codemirror/state";
 import { describe, expect, it } from "vitest";
 import { startingForm } from "./listStarts.ts";
+import { parsed } from "./parsedForTests.ts";
 
 /** The line as it would read with a space typed at `|` (null: the space stays a space). */
 function space(marked: string): string | null {
   const at = marked.indexOf("|");
   const doc = marked.replace("|", "");
-  const state = EditorState.create({ doc, extensions: [markdown({ base: markdownLanguage })] });
-  ensureSyntaxTree(state, state.doc.length, 5000);
+  let state = EditorState.create({ doc, extensions: [markdown({ base: markdownLanguage })] });
+  state = parsed(state);
   const form = startingForm(state, at);
   if (!form) return null;
   return `${doc.slice(0, form.from)}${form.insert} ${doc.slice(at)}`;

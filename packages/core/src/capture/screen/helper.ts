@@ -8,6 +8,7 @@
 // switched on, and macOS's own relaunch of it starts it bare, which ends at once), after a pause
 // that grows while it keeps ending soon after a start, and given up after six such ends in a row.
 import { type ChildProcess, spawn } from "node:child_process";
+import { release } from "node:os";
 import { encodeFrame, FRAME_VERSION, FrameError, FrameReader } from "../../helper/frames.ts";
 import type { HeldKey } from "./key.ts";
 
@@ -34,6 +35,13 @@ export const SCREEN_FILE = /^[0-9a-f]{32}\.png$/;
 /** Why a capture made no picture: the user pressed Escape, Screen Recording is off, or it failed. */
 export type ScreenRefusal = "cancelled" | "no-permission" | "failed" | "busy" | "gone";
 const REFUSALS = new Set<string>(["cancelled", "no-permission", "failed", "busy"]);
+
+/**
+ * What System Settings calls the permission: macOS 15 (Darwin 24) renamed it, and Pompom runs on
+ * macOS 14 (Darwin 23) and later.
+ */
+export const screenSettingName = (darwin = release()): string =>
+  Number.parseInt(darwin, 10) === 23 ? "Screen Recording" : "Screen & System Audio Recording";
 
 /** A picture Capture made, and whether it is on the clipboard now (the key with Control, or Control at the finish). */
 export type ScreenResult = { file: string; copied: boolean } | { refused: ScreenRefusal };
@@ -270,29 +278,12 @@ export class CaptureHelper {
     return a.ok && a.fields.held === (key !== null);
   }
 
-  /** Waits before a crosshair, each ended early when this helper closes. */
-  #waits = new Set<() => void>();
-  #wait(ms: number): Promise<void> {
-    return new Promise((resolve) => {
-      const done = () => {
-        clearTimeout(timer);
-        this.#waits.delete(done);
-        resolve();
-      };
-      const timer = setTimeout(done, ms);
-      this.#waits.add(done);
-    });
-  }
-
   /**
    * The crosshair now, for the Dock menu: waits for the user's choice. Never called for anyone
    * but the user at this Mac (the Dock menu, never a route or a tool). Started at once first if it
-   * is not running (given up, or waiting to start again). `delay` seconds are waited here, with
-   * nothing on screen, and only then is the crosshair asked for: `screencapture -i -T` took the
-   * mouse at once, so nobody could switch windows or open a menu meanwhile (8 December 2026).
+   * is not running (given up, or waiting to start again).
    */
-  async screen(delay = 0): Promise<ScreenResult> {
-    if (delay > 0 && !this.#closed) await this.#wait(delay * 1000);
+  async screen(): Promise<ScreenResult> {
     if (this.#closed) return { refused: "gone" };
     if (!this.#child) {
       if (this.#again) clearTimeout(this.#again);
@@ -327,7 +318,6 @@ export class CaptureHelper {
 
   close(): void {
     this.#closed = true;
-    for (const done of [...this.#waits]) done();
     this.#keyOpen = false;
     if (this.#again) clearTimeout(this.#again);
     this.#again = undefined;

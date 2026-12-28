@@ -33,3 +33,23 @@ test("a folder and a file only a note marked private by #3d holds or uses stay p
   expect(pinSide(view, "secret.pdf")).toBe("private");
   index.close();
 });
+
+test("a private note about to draw a folder's file by raw HTML or a reference makes its pin private", () => {
+  put("pompom.yaml", "version: 1\nprivate_tags: [health]\n");
+  put("Sums/Plan.csv", "1,2");
+  put("Kept.md", "Nothing yet. #health\n");
+  const vault = new Vault(join(dir, "vault"));
+  const index = new SearchIndex(vault, join(dir, ".cache"));
+  index.sync();
+  expect(pinSide({ index, vault }, "Sums")).toBe("public");
+  for (const drawn of [
+    '<a href="Sums/Plan.csv">it</a>',
+    '<img src="Sums/Plan.csv">',
+    "[it][r]\n\n[r]: Sums/Plan.csv",
+    "![it][r]\n\n[r]: Sums/Plan.csv",
+  ]) {
+    const texts = new Map([["Kept.md", `${drawn}\n\nKept. #health\n`]]);
+    expect([drawn, pinSide({ index, vault, texts }, "Sums")]).toEqual([drawn, "private"]);
+  }
+  index.close();
+});

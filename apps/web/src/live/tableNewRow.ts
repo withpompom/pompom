@@ -19,9 +19,11 @@ import {
   columnValues,
   dateLike,
   readTable,
+  type Table,
 } from "../../../../packages/core/src/tables/index.ts";
 import { call } from "../api.ts";
 import { announce } from "./assist.ts";
+import { type RowsWatched, watchRows } from "./newRowWatch.ts";
 import { control, focusOwner, isResting } from "./resting.ts";
 import { spellNote } from "./spelling.ts";
 import { fromCell } from "./stay.ts";
@@ -65,6 +67,10 @@ export interface RowHost {
   submit(cells: string[]): Promise<string | undefined>;
   /** Escape or Cancel: the row of fields taken away, nothing written. */
   cancelled(): void;
+  /** Words typed or a box ticked. */
+  typed?(): void;
+  /** An input method has finished a word: a drawing that waited for it can go on. */
+  composed?(): void;
   /** Placed in the page. */
   mount(el: HTMLElement): void;
   /** The table drawn above the fields, so each field is as wide as its column; none in the bar. */
@@ -75,8 +81,214 @@ export interface RowHost {
 interface Open extends RowState {
   from: number;
   panel: NewRow | null;
+  /** The table's text its fields were made for, and its columns, so words go on with their column. */
+  source: string;
+  columns: Column[];
+  /** Words whose column was taken out, until it comes back (Cmd-Z). */
+  dropped: { name: string; words: string; tick: boolean }[];
+  /** Cancelled, or its table gone: an Add still under way writes nothing. */
+  over?: boolean;
+  /** Its table was taken out: the header's line, for when a table with it is back (Cmd-Z, a paste). */
+  away?: string;
+  /** That table's text, as it was taken out: of two with one header, its own is known by it. */
+  awayText?: string;
+  /** Opened again for its words to be seen (showNewRow), not by hand: it takes no focus. */
+  quiet?: boolean;
 }
 const opened = new WeakMap<EditorView, Open>();
+/** Rows begun under other tables of the note, their words waiting until + New row there again. */
+const begun = new WeakMap<EditorView, Open[]>();
+const CHANGED = "The row changed; press Add again";
+
+const typedIn = (r: RowState) => r.words.some((w) => w.trim()) || r.ticks.some(Boolean);
+
+/** An editor's rows with words in them, watched for the note's leaving (newRowWatch.ts). */
+interface Watched extends RowsWatched {
+  /** The words as they were when it was asked, in the note as it was: the next leave goes. */
+  asked?: { doc: Text; words: string; at: number };
+  /** Words typed, added or let go. */
+  changed: () => void;
+}
+const watched = new WeakMap<EditorView, Watched>();
+/** The words of the rows begun, "" for none. Not of one whose table went: its fields are not there. */
+function wordsIn(view: EditorView): string {
+  const open = opened.get(view);
+  const rows = [...(begun.get(view) ?? []), ...(open ? [open] : [])];
+  const typed = rows.filter((o) => !o.over && typedIn(o));
+  return typed.length ? JSON.stringify(typed.map((o) => [o.words, o.ticks])) : "";
+}
+/** A leave this soon after the question is the same act (a double click, a key held), no answer. */
+const SAME_ACT_MS = 1000;
+/** An editor's rows watched from here on; called back with each change of them. Returns the end. */
+export function watchNewRows(view: EditorView, changed: () => void): () => void {
+  const w: Watched = {
+    typed: () => wordsIn(view) !== "",
+    show: () => showNewRow(view),
+    changed,
+  };
+  watched.set(view, w);
+  return watchRows(w);
+}
+const rowsChanged = (view: EditorView) => watched.get(view)?.changed();
+/** Whether a row begun in this note has words in it that are not added. */
+export function newRowTyped(view: EditorView): boolean {
+  const w = watched.get(view);
+  return !!w && !w.gone && w.typed();
+}
+/**
+ * Whether the note may be left, by the rows begun in it: false once for the words as they are, for
+ * the editor to say so; asked again with nothing changed, they go. `waited`: the same leave, after
+ * its save, which may have written in the note (a picture's link).
+ */
+export function newRowLetsGo(view: EditorView, waited = false): boolean {
+  const w = watched.get(view);
+  if (!w || !newRowTyped(view)) return true;
+  const words = wordsIn(view);
+  const { doc } = view.state;
+  const now = performance.now();
+  if (
+    w.asked?.words === words &&
+    (waited || (w.asked.doc === doc && now - w.asked.at > SAME_ACT_MS))
+  )
+    return true;
+  w.asked = { doc, words, at: now };
+  return false;
+}
+/**
+ * A row with words not added, in sight for the question about it: its fields open again if another
+ * table's took their place. The focus stays where it is, so a key pressed again never adds it.
+ */
+export function showNewRow(view: EditorView) {
+  const open = opened.get(view);
+  if (!open || open.over || !typedIn(open)) {
+    const hidden = (begun.get(view) ?? []).findLast((o) => !o.over && typedIn(o));
+    if (!hidden) return;
+    openNewRow(view, boxFrom(view, hidden.from), hidden.from, true);
+  }
+  const shown = opened.get(view);
+  if (!shown) return;
+  if (shown.panel?.el.isConnected) shown.panel.el.scrollIntoView({ block: "center" });
+  else view.dispatch({ effects: EditorView.scrollIntoView(shown.from, { y: "center" }) });
+}
+const boxFrom = (view: EditorView, from: number) =>
+  view.contentDOM.querySelector<HTMLElement>(`.cm-lp-drawn-table[data-from="${from}"]`);
+
+/** A column as the fields know it: its name, and its cells' words, which part two of one name. */
+export interface Column {
+  name: string;
+  cells: string;
+}
+/** Enough rows to tell two columns of one name apart, in a table of any length. */
+const TELLING = 200;
+const columnsOf = (state: EditorState, table: Table): Column[] =>
+  table.header.cells.slice(0, table.columns).map((c, i) => ({
+    name: state.sliceDoc(c.textFrom, c.textTo),
+    cells: JSON.stringify(
+      table.body.slice(0, TELLING).map((row) => {
+        const cell = row.cells[i];
+        return cell ? state.sliceDoc(cell.textFrom, cell.textTo) : "";
+      }),
+    ),
+  }));
+
+/**
+ * For each column now, the place it had before, or -1 for a new one. A column change writes the
+ * whole table again, so a column is known by its name and cells; then, with as many columns as
+ * before and one of them known, by its place (it was renamed, or a cell in it changed); then by its
+ * name alone, the first of two alike to the first; then by its cells alone. Never by its place when
+ * none is known: that is another table, put over this one.
+ */
+export function carryColumns(was: readonly Column[], now: readonly Column[]): number[] {
+  const free = new Set(was.keys());
+  const out: number[] = now.map(() => -1);
+  const match = (same: (a: Column, b: Column) => boolean) => {
+    now.forEach((c, at) => {
+      if (out[at] !== -1) return;
+      for (const i of free)
+        if (same(was[i] as Column, c)) {
+          free.delete(i);
+          out[at] = i;
+          return;
+        }
+    });
+  };
+  const byPlace = () => {
+    if (was.length !== now.length) return;
+    out.forEach((i, at) => {
+      if (i === -1 && free.delete(at)) out[at] = at;
+    });
+  };
+  match((a, b) => a.name === b.name && a.cells === b.cells);
+  if (free.size < was.length) byPlace();
+  match((a, b) => a.name === b.name);
+  match((a, b) => a.cells === b.cells && /[^[\]",]/.test(a.cells));
+  return out;
+}
+
+/** The table's columns, when they are others, or others' names, than the fields are for; else null. */
+function otherColumns(state: EditorState, table: Table, open: Open) {
+  const source = state.sliceDoc(table.from, table.to);
+  if (source === open.source) return null;
+  const columns = columnsOf(state, table);
+  const from = carryColumns(open.columns, columns);
+  const others =
+    columns.length !== open.columns.length ||
+    columns.some((c, i) => c.name !== open.columns[i]?.name) ||
+    from.some((i, at) => i !== at);
+  if (others) return { source, columns, from };
+  // The same columns, a cell of theirs changed: known from here on as they are now.
+  open.source = source;
+  open.columns = columns;
+  return null;
+}
+
+/** The open row's words put under their own columns, when the table's columns are others now. */
+function followColumns(state: EditorState, table: Table, open: Open): boolean {
+  const next = otherColumns(state, table, open);
+  if (!next) return false;
+  const was = open.columns;
+  const { from } = next;
+  open.source = next.source;
+  open.columns = next.columns;
+  const { words, ticks } = open;
+  was.forEach((c, i) => {
+    if (!from.includes(i) && (words[i]?.trim() || ticks[i]))
+      open.dropped.push({ name: c.name, words: words[i] ?? "", tick: ticks[i] ?? false });
+  });
+  const back = from.map((i, at) => {
+    if (i !== -1) return undefined;
+    const k = open.dropped.findLastIndex((d) => d.name === open.columns[at]?.name);
+    return k < 0 ? undefined : open.dropped.splice(k, 1)[0];
+  });
+  open.words = from.map((i, at) => words[i] ?? back[at]?.words ?? "");
+  open.ticks = from.map((i, at) => ticks[i] ?? back[at]?.tick ?? false);
+  open.focus = from.indexOf(open.focus);
+  return true;
+}
+
+/**
+ * Where the open row's table is after a change, or null when it was taken out: never the table
+ * that came up into its place. Taken out and put in elsewhere by the one change (a block moved), it
+ * is there.
+ */
+export function tableAfter(
+  before: EditorState["doc"],
+  changes: ChangeSet,
+  from: number,
+): number | null {
+  const header = before.lineAt(Math.min(from, before.length));
+  let taken = false;
+  let there: number | null = null;
+  changes.iterChanges((fromA, toA, fromB, _toB, inserted) => {
+    if (fromA <= header.from && toA >= header.to && inserted.length === 0) taken = true;
+    for (let n = 1, at = fromB; n <= inserted.lines; n++) {
+      const { text } = inserted.line(n);
+      if (there === null && text === header.text) there = at;
+      at += text.length + 1;
+    }
+  });
+  return taken ? there : changes.mapPos(from, 1);
+}
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const isoOf = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -101,7 +313,7 @@ function tickWords(on: boolean, style: ColumnKind["tickStyle"]): string {
  * + New row on the table starting at `from`: the row of fields opened under it. Without its box
  * (the table being drawn afresh, as after its menu closed a cell), the row opens when it is drawn.
  */
-export function openNewRow(view: EditorView, box: HTMLElement | null, from: number) {
+export function openNewRow(view: EditorView, box: HTMLElement | null, from: number, quiet = false) {
   const state = view.state;
   const table = readTable(state.doc, state.doc.lineAt(Math.min(from, state.doc.length)).number);
   if (!table || table.depth !== 0) return;
@@ -116,17 +328,46 @@ export function openNewRow(view: EditorView, box: HTMLElement | null, from: numb
     return;
   }
   was?.panel?.close(false);
-  const open: Open = {
+  const waiting = (begun.get(view) ?? []).filter((o) => o !== was);
+  // What was typed under another table stays, for when + New row is pressed there again.
+  if (was) {
+    was.panel = null;
+    if (typedIn(was)) waiting.push(was);
+  }
+  const header = state.doc.lineAt(table.from).text;
+  const text = state.sliceDoc(table.from, table.to);
+  const back =
+    waiting.find((o) => o.away === undefined && o.from === from) ??
+    waiting.findLast((o) => o.away === header && o.awayText === text) ??
+    waiting.findLast((o) => o.away === header);
+  if (back) {
+    back.from = from;
+    back.away = undefined;
+    back.awayText = undefined;
+    back.over = false;
+  }
+  begun.set(
+    view,
+    waiting.filter((o) => o !== back),
+  );
+  const open: Open = back ?? {
     from,
     words: Array(table.columns).fill(""),
     ticks: Array(table.columns).fill(false),
     focus: 0,
     panel: null,
+    source: text,
+    columns: columnsOf(state, table),
+    dropped: [],
   };
+  followColumns(state, table, open);
+  // By hand, it takes the focus, whatever an earlier question left.
+  open.quiet = quiet;
   opened.set(view, open);
   if (!box?.isConnected) return;
   open.panel = new NewRow(noteHost(view, box, open), table.columns, open);
-  open.panel.focusField(0);
+  if (!open.quiet) open.panel.focusField(0);
+  open.quiet = false;
 }
 
 /** The note's editor's part: the open row follows its table through changes, and is drawn again. */
@@ -144,8 +385,26 @@ export function newRowParts() {
       });
     }
     const open = opened.get(u.view);
-    if (!open) return;
-    if (u.docChanged) open.from = u.changes.mapPos(open.from, 1);
+    const waiting = begun.get(u.view);
+    if (u.docChanged)
+      for (const o of [...(waiting ?? []), ...(open ? [open] : [])]) {
+        if (o.away !== undefined) continue;
+        const was = u.startState.doc;
+        const at = tableAfter(was, u.changes, o.from);
+        // Letters typed before the header's first pipe are in its line, which starts where it did.
+        if (at !== null) o.from = u.state.doc.lineAt(at).from;
+        else {
+          const line = was.lineAt(Math.min(o.from, was.length));
+          const table = readTable(was, line.number);
+          o.away = line.text;
+          o.awayText = table ? was.sliceString(table.from, table.to) : "";
+          o.over = true;
+        }
+      }
+    if (!open) {
+      if (u.docChanged && waiting?.length) rowsChanged(u.view);
+      return;
+    }
     const box = u.view.contentDOM.querySelector<HTMLElement>(
       `.cm-lp-drawn-table[data-from="${open.from}"]`,
     );
@@ -155,9 +414,14 @@ export function newRowParts() {
       u.state.doc,
       u.state.doc.lineAt(Math.min(open.from, u.state.doc.length)).number,
     );
-    if (!table || table.from !== open.from) {
+    if (open.over || !table || table.from !== open.from) {
+      open.over = true;
       open.panel?.close(false);
+      open.panel = null;
       opened.delete(u.view);
+      // Its words wait for the table to be put back, or to be a table again.
+      if (typedIn(open)) begun.set(u.view, [...(waiting ?? []), open]);
+      rowsChanged(u.view);
       return;
     }
     if (box) newRowDrawn(u.view, box);
@@ -181,12 +445,10 @@ export function newRowDrawn(view: EditorView, box: HTMLElement) {
       state.doc.lineAt(Math.min(open.from, state.doc.length)).number,
     );
     if (!table || table.from !== open.from) return;
+    followColumns(state, table, open);
     open.panel = new NewRow(noteHost(view, box, open), table.columns, open);
-    open.panel.focusField(open.focus);
-    return;
-  }
-  if (open.panel.el.parentElement === box) {
-    open.panel.place();
+    if (!open.quiet) open.panel.focusField(open.focus);
+    open.quiet = false;
     return;
   }
   const state = view.state;
@@ -194,11 +456,33 @@ export function newRowDrawn(view: EditorView, box: HTMLElement) {
     state.doc,
     state.doc.lineAt(Math.min(open.from, state.doc.length)).number,
   );
-  if (!table || table.from !== open.from) return;
-  const focused = open.panel.focusedField();
+  if (!table || table.from !== open.from) {
+    if (open.panel.el.parentElement === box) open.panel.place();
+    return;
+  }
+  // A word an input method is in is finished before its field is made again.
+  if (
+    open.panel.el.parentElement === box &&
+    open.panel.isComposing() &&
+    otherColumns(state, table, open)
+  ) {
+    open.panel.place();
+    return;
+  }
+  const had = open.panel.focusedField();
+  const inPanel = had >= 0 || document.activeElement === open.panel.el;
+  if (inPanel) open.focus = had;
+  const moved = followColumns(state, table, open);
+  if (!moved && open.panel.el.parentElement === box) {
+    open.panel.place();
+    return;
+  }
   open.panel.close(false, true);
   open.panel = new NewRow(noteHost(view, box, open), table.columns, open);
-  if (focused >= 0) open.panel.focusField(focused);
+  if (!inPanel) return;
+  // The column being typed in has gone: the next keys go into no other column, nor the page.
+  if (open.focus < 0) open.panel.el.focus({ preventScroll: true });
+  else open.panel.focusField(open.focus);
 }
 
 /** A row of fields, one per column, with Add and Cancel: the same under a table and under the bar. */
@@ -225,6 +509,7 @@ export class NewRow {
     el.setAttribute("aria-label", "New row");
     // Its keys are its own: the note's keys at rest (restKeys.ts) leave them alone.
     el.dataset.ownKeys = "";
+    el.tabIndex = -1;
     // Presses here belong to the row of fields, never to the note's editor beneath.
     el.addEventListener("mousedown", (e) => e.stopPropagation());
     const strip = document.createElement("div");
@@ -294,7 +579,10 @@ export class NewRow {
         tick.setAttribute("aria-checked", String(on));
       };
       set(this.open.ticks[col] ?? false);
-      tick.addEventListener("click", () => set(!this.open.ticks[col]));
+      tick.addEventListener("click", () => {
+        set(!this.open.ticks[col]);
+        this.host.typed?.();
+      });
       tick.addEventListener("keydown", (e) => this.fieldKey(e, f));
       tick.addEventListener("focus", () => {
         this.open.focus = col;
@@ -336,7 +624,10 @@ export class NewRow {
           keymap.of(this.keys(f)),
           keymap.of([...defaultKeymap, ...historyKeymap]),
           EditorView.updateListener.of((u) => {
-            if (u.docChanged) this.open.words[col] = u.state.doc.toString();
+            if (u.docChanged) {
+              this.open.words[col] = u.state.doc.toString();
+              this.host.typed?.();
+            }
             if (u.docChanged || u.selectionSet) f.values?.refresh(u.docChanged);
           }),
           EditorView.domEventHandlers({
@@ -353,7 +644,10 @@ export class NewRow {
             },
             compositionend: () => {
               this.composing = false;
-              setTimeout(() => f.values?.refresh(false), 0);
+              setTimeout(() => {
+                f.values?.refresh(false);
+                this.host.composed?.();
+              }, 0);
               return false;
             },
             blur: () => {
@@ -487,6 +781,11 @@ export class NewRow {
     if (f.editor) f.editor.focus();
     else f.tick?.focus();
     f.wrap.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }
+
+  /** An input method is in the middle of a word in a field. */
+  isComposing(): boolean {
+    return this.composing;
   }
 
   focusedField(): number {
@@ -652,7 +951,105 @@ function noteHost(view: EditorView, box: HTMLElement, open: Open): RowHost {
     const doc = view.state.doc;
     return readTable(doc, doc.lineAt(Math.min(open.from, doc.length)).number);
   };
+  /** The fields made again for the table's columns as they are now, if its drawing is there. */
+  const again = () => {
+    const now = view.contentDOM.querySelector<HTMLElement>(
+      `.cm-lp-drawn-table[data-from="${open.from}"]`,
+    );
+    if (now && opened.get(view) === open) newRowDrawn(view, now);
+  };
+  /** The row written into the note; what to say if it was not. */
+  const write = async (cells: string[]): Promise<string | undefined> => {
+    const state = view.state;
+    if (state.readOnly && !isResting(state)) return HELD;
+    const doc = state.doc;
+    const table = tableNow();
+    if (!table || table.depth !== 0) return undefined;
+    // The table's columns changed and the fields are not made again for them yet: first that.
+    if (otherColumns(state, table, open)) {
+      again();
+      if (opened.get(view) === open) open.panel?.sayHere(CHANGED);
+      return undefined;
+    }
+    const words = () => JSON.stringify([open.words.map((w) => w.trim()), open.ticks]);
+    const asked = words();
+    const r = await call<{
+      changes: { from: number; to: number; insert: string }[];
+      row?: number;
+      placed?: "in order" | "at the foot";
+      by?: string;
+    }>("table row add", {
+      note: state.facet(spellNote)(),
+      line: doc.lineAt(table.from).number,
+      text: doc.toString(),
+      cells,
+    });
+    // Cancelled meanwhile, or its table gone: nothing is written. Another table's row opened
+    // since leaves this one asked for, so it goes in.
+    if (open.over) return undefined;
+    const now = view.state;
+    // The note changed while core worked: nothing written, the words kept to Add again.
+    if (now.doc !== doc) return "The table changed; press Add again";
+    if (now.readOnly && !isResting(now)) return HELD;
+    // A field put right meanwhile: the row asked for is no longer the one wanted.
+    if (words() !== asked) return CHANGED;
+    if (!r.changes.length) return undefined;
+    // Core's changes on the note's text with "\n" breaks, as tableCell.ts's coreChanges.
+    const changes = ChangeSet.of(
+      r.changes.map((c) => ({ from: c.from, to: c.to, insert: Text.of(c.insert.split("\n")) })),
+      doc.length,
+    );
+    // Let go first, so the table drawn again for the row does not make these fields again.
+    const current = opened.get(view) === open;
+    if (current) opened.delete(view);
+    // The table's drawing held until the fresh one comes, as a cell editor's action holds it,
+    // rather than its source shown meanwhile (rules 13 and 15).
+    const html = (box as HTMLElement & { drawnHtml?: string }).drawnHtml;
+    const hold =
+      now.field(heldTable, false) || html === undefined || !box.isConnected
+        ? []
+        : [
+            holdTable.of({
+              from: changes.mapPos(table.from, -1),
+              to: changes.mapPos(table.to, 1),
+              html,
+              shift: Number(box.dataset.shift),
+              composing: false,
+              editing: false,
+            }),
+          ];
+    view.dispatch({
+      changes,
+      effects: hold,
+      annotations: [fromCell.of(true), control.of(true), isolateHistory.of("full")],
+      userEvent: "input",
+      scrollIntoView: false,
+    });
+    if (view.state.doc === now.doc) {
+      if (current) opened.set(view, open);
+      return HELD;
+    }
+    open.over = true;
+    begun.set(
+      view,
+      (begun.get(view) ?? []).filter((o) => o !== open),
+    );
+    drawingInStep(
+      view,
+      box,
+      [table.header, ...table.body].map((r) => state.sliceDoc(r.from, r.to)),
+    );
+    const from = changes.mapPos(table.from, -1);
+    open.panel?.close(false);
+    // The focus stays in another table's fields, if those are open now.
+    if (current) giveBack(view);
+    sayAdded(view, from, addedWords(r), r.row ?? 0);
+    rowsChanged(view);
+    return undefined;
+  };
   return {
+    typed: () => rowsChanged(view),
+    composed: again,
     kinds: () => kindsSource.get?.(view.state, open.from) ?? [],
     ask: (col) => {
       const state = view.state;
@@ -673,75 +1070,21 @@ function noteHost(view: EditorView, box: HTMLElement, open: Open): RowHost {
     },
     table: () => box.querySelector("table"),
     cancelled: () => {
+      open.over = true;
       if (opened.get(view) === open) opened.delete(view);
+      rowsChanged(view);
       giveBack(view);
     },
     submit: async (cells) => {
-      const state = view.state;
-      if (state.readOnly && !isResting(state)) return HELD;
-      const doc = state.doc;
-      const table = tableNow();
-      if (!table || table.depth !== 0) return undefined;
-      const r = await call<{
-        changes: { from: number; to: number; insert: string }[];
-        row?: number;
-        placed?: "in order" | "at the foot";
-        by?: string;
-      }>("table row add", {
-        note: state.facet(spellNote)(),
-        line: doc.lineAt(table.from).number,
-        text: doc.toString(),
-        cells,
-      });
-      const now = view.state;
-      // The note changed while core worked: nothing written, the words kept to Add again.
-      if (now.doc !== doc) return "The table changed; press Add again";
-      if (now.readOnly && !isResting(now)) return HELD;
-      if (!r.changes.length) return undefined;
-      // Core's changes on the note's text with "\n" breaks, as tableCell.ts's coreChanges.
-      const changes = ChangeSet.of(
-        r.changes.map((c) => ({ from: c.from, to: c.to, insert: Text.of(c.insert.split("\n")) })),
-        doc.length,
-      );
-      // Let go first, so the table drawn again for the row does not make these fields again.
-      if (opened.get(view) === open) opened.delete(view);
-      // The table's drawing held until the fresh one comes, as a cell editor's action holds it,
-      // rather than its source shown meanwhile (rules 13 and 15).
-      const html = (box as HTMLElement & { drawnHtml?: string }).drawnHtml;
-      const hold =
-        now.field(heldTable, false) || html === undefined || !box.isConnected
-          ? []
-          : [
-              holdTable.of({
-                from: changes.mapPos(table.from, -1),
-                to: changes.mapPos(table.to, 1),
-                html,
-                shift: Number(box.dataset.shift),
-                composing: false,
-                editing: false,
-              }),
-            ];
-      view.dispatch({
-        changes,
-        effects: hold,
-        annotations: [fromCell.of(true), control.of(true), isolateHistory.of("full")],
-        userEvent: "input",
-        scrollIntoView: false,
-      });
-      if (view.state.doc === now.doc) {
-        opened.set(view, open);
-        return HELD;
+      const problem = await write(cells);
+      // Another table's fields are open since, and these gone: said under their own table.
+      if (problem && opened.get(view) !== open && !open.over) {
+        const now = view.contentDOM.querySelector<HTMLElement>(
+          `.cm-lp-drawn-table[data-from="${open.from}"]`,
+        );
+        if (now) sayUnder(now, problem);
       }
-      drawingInStep(
-        view,
-        box,
-        [table.header, ...table.body].map((r) => state.sliceDoc(r.from, r.to)),
-      );
-      const from = changes.mapPos(table.from, -1);
-      open.panel?.close(false);
-      giveBack(view);
-      sayAdded(view, from, addedWords(r), r.row ?? 0);
-      return undefined;
+      return problem;
     },
   };
 }

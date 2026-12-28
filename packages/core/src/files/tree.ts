@@ -20,6 +20,7 @@ import {
   type SearchIndex,
   withinRead,
 } from "../search/store.ts";
+import { shownWords } from "../tasks/shown-words.ts";
 import { GUIDELINES_PATH } from "../vault/guidelines.ts";
 import { inPrivateFolder } from "../vault/private.ts";
 import type { Vault } from "../vault/vault.ts";
@@ -981,7 +982,7 @@ function viewFolderIndexed(
       path: r.path,
       title: r.title,
       ...(r.icon ? { icon: r.icon } : {}),
-      firstLine: (r.first ?? "").split("\n")[0]?.slice(0, 160) ?? "",
+      firstLine: shownWords((r.first ?? "").split("\n")[0] ?? "").slice(0, 160),
       modified: r.mtime,
     })),
     noteCount,

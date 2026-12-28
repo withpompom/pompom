@@ -110,10 +110,12 @@ describe("a click on a picture of a row", () => {
           ).toEqual([0, 1, 2].map((i) => i === nth));
           await page.keyboard.press(key);
           await settled(page);
-          // A picture deleted leaves its place; a letter goes in just after the picture.
-          const past = pastPicture(above, nth);
+          // A picture deleted leaves its place. A letter goes after the row, past a blank line, as
+          // after a picture alone and as an input method's word does; in a list, just after the picture.
+          const letter = name === "in a list" ? "x" : "\n\nx";
+          const past = pastPicture(above, key === "x" && name !== "in a list" ? 2 : nth);
           const from = key === "x" ? past : past - (ROW[nth] as string).length;
-          const want = `${text.slice(0, from)}${key === "x" ? "x" : ""}${text.slice(past)}`;
+          const want = `${text.slice(0, from)}${key === "x" ? letter : ""}${text.slice(past)}`;
           expect(await editorText(page), said).toBe(want);
           await expect.poll(() => readFileSync(join(h.vault, path), "utf8")).toBe(want);
           await page.keyboard.press("ControlOrMeta+z");
@@ -122,7 +124,7 @@ describe("a click on a picture of a row", () => {
           // Redone, the next letter lands at the change.
           await page.keyboard.press("ControlOrMeta+Shift+z");
           await settled(page);
-          const at = key === "x" ? from + 1 : from;
+          const at = key === "x" ? from + letter.length : from;
           await page.keyboard.press("y");
           await settled(page);
           const places = key === "x" ? [at] : besideDeleted(want, at, nth, name === "in a list");
@@ -201,6 +203,12 @@ test("the arrow keys pass a row of pictures step by step, never to the note's st
       const typed = (await editorText(page)) ?? "";
       let place = 0;
       while (place < text.length && typed[place] === text[place]) place++;
+      // Left from the first is the cursor above the row: a paragraph of its own there. The row's two
+      // ways of writing a picture hid it (17 December 2026), and the letter joined the row.
+      if (nth === 0 && key === "ArrowLeft") {
+        expect(typed, said).toBe(`${above}x\n\n${text.slice(above.length)}`);
+        continue;
+      }
       expect(typed, said).toBe(`${text.slice(0, place)}x${text.slice(place)}`);
       // At an edge of a picture on the arrow's side, no further than the next one; Right from the
       // last picture may reach the line below.
@@ -253,6 +261,84 @@ test("a single picture is selected as before, the cursor just after it", async (
   await settled(page);
   expect((await editorText(page))?.startsWith(above)).toBe(true);
   expect(await editorText(page)).not.toContain("one.png");
+  expect(problems).toEqual([]);
+  await page.close();
+}, 60_000);
+
+describe("the last picture above a table, selected by a click (found in review, 17 December 2026)", () => {
+  const TABLE = "| Colour | Mood |\n| --- | --- |\n| Red | Calm |";
+  // Delete selected the table under the picture, and a second Delete took the table.
+  for (const key of ["Delete", "Alt+Delete", "Meta+Delete"])
+    test(`${key} takes the picture, and the table stays`, async (t) => {
+      // Option and Cmd with Delete are a Mac's keys.
+      if (key !== "Delete" && process.platform !== "darwin") t.skip();
+      const { page, problems } = await watchedPage(h);
+      const above = `First line of ${key}.\n\n`;
+      const kept = ROW.slice(0, 2).join(" ");
+      const below = `\n\n${TABLE}\n\nEnd of ${key}.\n`;
+      await opened(page, `Row above a table ${key}.md`, `${above}${ROW.join(" ")}${below}`);
+      await pictures(page).nth(2).click();
+      await settled(page);
+      await page.waitForTimeout(150);
+      await page.keyboard.press(key);
+      await settled(page);
+      expect(await editorText(page)).toBe(`${above}${kept} ${below}`);
+      await page.keyboard.press("ControlOrMeta+z");
+      await settled(page);
+      expect(await editorText(page)).toBe(`${above}${ROW.join(" ")}${below}`);
+      expect(problems).toEqual([]);
+      await page.close();
+    }, 60_000);
+});
+
+test.skipIf(process.platform !== "darwin")(
+  "Option-Delete and Cmd-Delete take the picture selected at the note's end, and before a link",
+  async () => {
+    const { page, problems } = await watchedPage(h);
+    for (const key of ["Alt+Delete", "Meta+Delete"])
+      for (const [where, below] of [
+        ["end", ""],
+        ["link", "[Tea](https://example.com)"],
+      ] as const) {
+        const said = `${key} ${where}`;
+        const above = `First line of ${said}.\n\n`;
+        const text = `${above}${WIKI}${below}`;
+        await openNote(h, page, `Picture ${said}.md`, text);
+        await placeCursor(page, 3);
+        const drawn = page.locator(".live-editor .cm-lp-picture img");
+        await expect.poll(() => drawn.count(), said).toBe(1);
+        await drawn.click();
+        await settled(page);
+        await page.waitForTimeout(150);
+        await page.keyboard.press(key);
+        await settled(page);
+        expect(await editorText(page), said).toBe(`${above}${below}`);
+      }
+    expect(problems).toEqual([]);
+    await page.close();
+  },
+  60_000,
+);
+
+test("Show the source on a row's first picture: what is typed goes in there, never above the row", async () => {
+  const { page, problems } = await watchedPage(h);
+  const above = "First line of the source.\n\n";
+  const row = "![[one.png]] ![[two.png]] ![[three.png]]";
+  const below = "\n\nEnd of the source.\n";
+  await opened(page, "Row source.md", `${above}${row}${below}`);
+  // From the cursor above the row, the hardest: the source starts where it stands.
+  await pictures(page).first().click();
+  await settled(page);
+  await page.keyboard.press("ArrowLeft");
+  await expect.poll(() => page.locator(".live-editor .cm-lp-gap-on").count()).toBe(1);
+  await pictures(page).first().hover();
+  await page.locator(".live-editor .cm-lp-picture-source").first().click();
+  await settled(page);
+  // The editor's own caret shows there again.
+  expect(await page.locator(".live-editor .cm-lp-gap-on").count()).toBe(0);
+  await page.keyboard.press("x");
+  await settled(page);
+  expect(await editorText(page)).toBe(`${above}x${row}${below}`);
   expect(problems).toEqual([]);
   await page.close();
 }, 60_000);

@@ -52,5 +52,5 @@ test("a piece's command is served only while the piece is on", async () => {
   const on = await serverWith(true, "on");
   const ok = await askServer(on.socket, "POST", "/api/probe", {});
   expect(ok.status).toBe(200);
-  expect((ok.json as { pieces: unknown[] }).pieces.length).toBe(24); // links-drawn the twenty-fourth
+  expect((ok.json as { pieces: unknown[] }).pieces.length).toBe(26); // examples the twenty-fifth, examples-remove the twenty-sixth
 }, 60_000);

@@ -3,12 +3,13 @@
 // the entries the filing added, and a date heading or the section only when nothing else is in
 // them; and an anchor only if this filing put it there and nothing else uses it now. An entry that
 // was edited around or moved is left, and named, rather than guessed at.
-import { isUtf8 } from "node:buffer";
+
 import { CommandError } from "../commands/registry.ts";
 import { parseNote } from "../markdown/parse.ts";
 import type { SearchIndex } from "../search/store.ts";
 import type { ChangeOp } from "../write/journal.ts";
 import { sha256 } from "../write/records.ts";
+import { savedAsUtf8 } from "../write/saved-as-utf8.ts";
 import { TRASH, type VaultWriter, WriteConflict } from "../write/writer.ts";
 import { removeAnchor } from "./anchors.ts";
 import { passagesOf } from "./passages.ts";
@@ -300,7 +301,7 @@ export function undoFiling(
     }
     // One not saved as UTF-8 by now keeps its entries, and the rest are undone: writing to it would
     // damage its letters, so the writer would refuse the whole undo.
-    const r = isUtf8(original.get(path) as Buffer)
+    const r = savedAsUtf8(original.get(path) as Buffer)
       ? withoutEntries(path, text, list.map(entryOf))
       : { text, removed: [], left: list.map(entryOf) };
     texts.set(path, r.text);
@@ -387,7 +388,7 @@ export function undoFiling(
     }
     const dayText = read(p.day);
     if (dayText === undefined) continue;
-    if (!isUtf8(original.get(p.day) as Buffer)) {
+    if (!savedAsUtf8(original.get(p.day) as Buffer)) {
       anchorsKept.push(`${p.day}#^${id}`);
       continue;
     }

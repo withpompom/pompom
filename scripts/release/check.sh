@@ -35,4 +35,5 @@ if command -v shellcheck >/dev/null 2>&1; then
 fi
 
 pnpm exec vitest run test/release-workflow.test.ts test/release-tag.test.ts \
-  test/release-private-strings.test.ts test/release-take-bundle.test.ts
+  test/release-private-strings.test.ts test/release-take-bundle.test.ts \
+  test/release-draft-guard.test.ts test/friends-macho.test.ts

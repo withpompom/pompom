@@ -5,10 +5,10 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { classifyNote, type PrivacyPolicy } from "../privacy/classify.ts";
 import { runForClient } from "../privacy/egress.ts";
-import { sha256 } from "../write/records.ts";
+import { OVERWRITTEN, sha256 } from "../write/records.ts";
 import { COMMANDS } from "./all.ts";
 import { Context } from "./context.ts";
 import { historyBursts, historyReverse, wholeEdit } from "./history-commands.ts";
@@ -16,6 +16,13 @@ import { historyBursts, historyReverse, wholeEdit } from "./history-commands.ts"
 let dir: string;
 let vault: string;
 const NOW = Date.UTC(2026, 9, 10, 14, 0);
+/** Minutes after NOW that are still recent today: saves held by a save point expire after 7 days. */
+const LATE = Math.floor((Date.now() - NOW) / 60_000) - 1000;
+/** The clock at that many minutes after NOW: a save point takes its own time from it. */
+const clock = (minutes: number) => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(NOW + minutes * 60_000);
+};
 
 const put = (path: string, text: string) => {
   mkdirSync(dirname(join(vault, path)), { recursive: true });
@@ -37,8 +44,10 @@ async function session<T>(
     run: (name: string, input: Record<string, unknown>) => Promise<Record<string, unknown>>;
     save: (path: string, from: string, to: string, minutes: number) => void;
   }) => Promise<T>,
+  minutes = 0,
 ): Promise<T> {
-  const ctx = new Context({ vault, cacheDir: join(dir, "cache"), now: NOW });
+  const now = NOW + minutes * 60_000;
+  const ctx = new Context({ vault, cacheDir: join(dir, "cache"), now });
   try {
     const run = async (name: string, input: Record<string, unknown>) => {
       const command = COMMANDS.find((c) => c.name === name);
@@ -54,12 +63,18 @@ async function session<T>(
         author: "you",
         reason: "Edited",
         mayOpen: "typed",
+        // The editor gives the whole text the person typed.
+        whole: true,
       });
       const id = (w.records.db.prepare("select max(id) as n from versions").get() as { n: number })
         .n;
       w.records.db
         .prepare("update versions set at = ? where id = ?")
         .run(NOW + minutes * 60_000, id);
+      // What another app wrote over is kept with the save that then replaced it, at its moment.
+      w.records.db
+        .prepare("update versions set at = ? where id = ? and path = ? and reason = ?")
+        .run(NOW + minutes * 60_000, id - 1, path, OVERWRITTEN);
     };
     const out = await fn({ run, save });
     await ctx.finish();
@@ -98,7 +113,10 @@ beforeEach(async () => {
   put("Gripper.md", V1);
   await run("history checkpoint", {});
 });
-afterEach(() => rmSync(dir, { recursive: true, force: true }));
+afterEach(() => {
+  vi.useRealTimers();
+  rmSync(dir, { recursive: true, force: true });
+});
 
 describe("history reverse", { timeout: 30000 }, () => {
   it("A reported case: Editing now shows one burst, and its deletions come back together in one change", async () => {
@@ -440,6 +458,23 @@ describe("problems 5 and 11", { timeout: 30000 }, () => {
     expect(wholeEdit("same", "same")).toEqual({ from: 4, to: 4, insert: "" });
   });
 
+  it("a list whose values also moved in the change is shown before it is written", async () => {
+    const list = (people: string) => `---\npeople: [${people}]\n---\n# Trip\n\nWords.\n`;
+    const was = list("Amy, Bob, Cal");
+    const now = list("Cal, Amy");
+    put("Trip.md", was);
+    await run("history checkpoint", {});
+    await session(async ({ run, save }) => {
+      save("Trip.md", was, now, 1);
+      const r = await run("history reverse", { note: "Trip", entry: "now" });
+      expect(r).toMatchObject({ exact: false, written: false });
+      expect(read("Trip.md")).toBe(now);
+      const done = await run("history reverse", { note: "Trip", entry: "now", base: r.base });
+      expect(done.written).toBe(true);
+      expect(read("Trip.md")).toContain("Bob");
+    });
+  });
+
   it("a save named by its reason can become a checkpoint of its own", async () => {
     await session(async ({ run, save }) => {
       save("Gripper.md", V1, V2, 1);
@@ -625,6 +660,135 @@ describe("findings from the Codex review", { timeout: 30000 }, () => {
     expect(out.written).toBe(false);
     expect(out.refused).toMatch(/written while the note was private/);
     expect(read("Health.md")).toBe(S2);
+  });
+
+  it.each([
+    [
+      "inside a line, which reads as another line of the note",
+      "Door code: 314159",
+      "Door code: 319",
+      "415",
+    ],
+    ["inside a line, which reads as no other line", "Door code: 314159", "Door code: 319", "Other"],
+    ["at a line's end, which reads as another line of the note", "Witness: Mei", "Witness:", "Mei"],
+  ])("1e: a piece put back %s, stays out once its tag was retired", async (_, was, is, line) => {
+    put("pompom.yaml", "version: 1\nprivate_tags: [sealed]\n");
+    const note = (said: string) => `# Door\n\n#sealed\n\n${said}\n\n${line}\n`;
+    put("Door.md", note(was));
+    await run("history checkpoint", {});
+    await session(async ({ save }) => save("Door.md", note(was), note(is), 1));
+    put("pompom.yaml", "version: 1\nprivate_tags: []\n");
+    const entry = spawnSync("git", ["log", "-1", "--format=%H", "main", "--", "Door.md"], {
+      cwd: vault,
+      encoding: "utf8",
+    }).stdout.trim();
+    const ask = { note: "Door", entry, parts: "all" };
+    const seen = (await run("history reverse", { ...ask, preview: true })) as { base: string };
+    const out = await run("history reverse", { ...ask, base: seen.base });
+    expect(out).toMatchObject({
+      written: false,
+      refused: expect.stringMatching(/written while the note was private/),
+    });
+    expect(read("Door.md")).toBe(note(is));
+  });
+
+  it("1f: a piece put back under properties whose length changes too is looked for in its own line", async () => {
+    put("pompom.yaml", "version: 1\nprivate_tags: [sealed]\n");
+    // The blank lines are where the piece would be looked for if the first edit's length were not counted.
+    const note = (front: string, code: string) =>
+      `---\n${front}s: a\n---\n#sealed\n\nDoor code: ${code}${"\n".repeat(60)}415\n`;
+    const was = note("", "314159");
+    const is = note("# a comment written since, thirty or more long\n", "319");
+    put("Door.md", was);
+    await run("history checkpoint", {});
+    await session(async ({ save }) => save("Door.md", was, is, 1));
+    put("pompom.yaml", "version: 1\nprivate_tags: []\n");
+    const entry = spawnSync("git", ["log", "-1", "--format=%H", "main", "--", "Door.md"], {
+      cwd: vault,
+      encoding: "utf8",
+    }).stdout.trim();
+    const ask = { note: "Door", entry, parts: "all" };
+    const seen = (await run("history reverse", { ...ask, preview: true })) as { base: string };
+    const out = await run("history reverse", { ...ask, base: seen.base });
+    expect(out.refused).toMatch(/written while the note was private/);
+    expect(read("Door.md")).toBe(is);
+  });
+
+  it.each(["all", "deleted"])(
+    "1g: a piece private only in the middle of the change, inside another line, stays out: %s",
+    async (parts) => {
+      const was = "Door code: 314159\n\n415\n";
+      const hidden = "Entry code: 314159\n\n415\n#staff\n";
+      const is = "Door code: 319\n\n415\n";
+      put("pompom.yaml", "version: 1\nprivate_tags: [staff]\n");
+      put("Door.md", was);
+      await run("history checkpoint", {});
+      const out = await session(async ({ run, save }) => {
+        save("Door.md", was, hidden, 10);
+        save("Door.md", hidden, is, 10.1);
+        return run("history reverse", { note: "Door", entry: "now", parts, preview: true });
+      });
+      expect(out.refused).toMatch(/written while the note was private/);
+    },
+  );
+
+  it.each(["all", "deleted"])(
+    "1h: a line a put-back only cuts in two was in the note all along, and refuses nothing: %s",
+    async (parts) => {
+      const sealed = "# N\n\n#sealed\n\nCall Sam\n";
+      const was = "# N\n\n#sealed\n\nBuy milk today\nCall Sam\n";
+      const is = "# N\n\n#sealed\n\nBuy milk Call Sam\n";
+      put("pompom.yaml", "version: 1\nprivate_tags: [sealed]\n");
+      put("Door.md", sealed);
+      await run("history checkpoint", {});
+      put("pompom.yaml", "version: 1\nprivate_tags: []\n");
+      const out = await session(async ({ run, save }) => {
+        save("Door.md", sealed, was, 1);
+        save("Door.md", was, is, 20);
+        const { bursts } = (await run("history bursts", { note: "Door" })) as {
+          bursts: { id: number }[];
+        };
+        expect(bursts).toHaveLength(2);
+        const ask = { note: "Door", entry: "now", parts, bursts: String(bursts[1]?.id) };
+        return run("history reverse", { ...ask, preview: true });
+      });
+      expect(out.refused).toBeUndefined();
+      expect((out.edits as unknown[]).length).toBeGreaterThan(0);
+    },
+  );
+
+  it.each([
+    ["the word in other code points", "Ask Jos\u00e9\n", "Call Jose\u0301\n", "Ask\n"],
+    ["an accent put back by itself", "Ask Jose\u0301\n", "Call Jose\u0301\n", "Ask Jose\n"],
+  ])(
+    "1i: a version private only in the middle of the change, which holds %s, is asked",
+    async (_, was, middle, is) => {
+      const hidden = `${middle}#staff\n`;
+      put("pompom.yaml", "version: 1\nprivate_tags: [staff]\n");
+      put("Door.md", was);
+      await run("history checkpoint", {});
+      const out = await session(async ({ run, save }) => {
+        save("Door.md", was, hidden, 10);
+        save("Door.md", hidden, is, 10.1);
+        return run("history reverse", { note: "Door", entry: "now", parts: "all", preview: true });
+      });
+      expect(out.refused).toMatch(/written while the note was private/);
+    },
+  );
+
+  it("1j: a private line whose words the public text over it also has, in order, stays out", async () => {
+    const note = (said: string) => `# N\n\n#sealed\n\n${said}\n\nEnd\n`;
+    const was = note("Anna is not ill");
+    const is = note("Anna wrote: the plan is good, not bad, and nobody is ill today");
+    put("pompom.yaml", "version: 1\nprivate_tags: [sealed]\n");
+    put("Door.md", was);
+    await run("history checkpoint", {});
+    put("pompom.yaml", "version: 1\nprivate_tags: []\n");
+    const out = await session(async ({ run, save }) => {
+      save("Door.md", was, is, 1);
+      return run("history reverse", { note: "Door", entry: "now", parts: "all", preview: true });
+    });
+    expect(out.refused).toMatch(/written while the note was private/);
   });
 
   it("1d: a whole version put back passes the same Private check: a retired private tag cannot bring it back into a public note", async () => {
@@ -931,6 +1095,898 @@ describe("putting back properties (docs/history-props-plan.md, section 2)", {
     expect(out.exact).toBe(true);
     expect(out.edits).toHaveLength(2);
     expect(out.parts.filter((p) => p.field).length).toBe(2);
+  });
+
+  // Only a space, or an indent, goes back: it has no words to quote, but it does go back
+  // (18 December 2026: said "Nothing to put back" while it wrote).
+  it.each([
+    ["Call at 15: 25 today\n", "Call at 15:25 today\n"],
+    ["- a\n  - b\n", "- a\n- b\n"],
+    ["今天 天气很好\n", "今天天气很好\n"],
+  ])("a put-back of a space alone says so: %j", async (was, now) => {
+    put("Space.md", was);
+    await run("history checkpoint", {});
+    const out = (await session(async ({ run, save }) => {
+      save("Space.md", was, now, 1);
+      return run("history reverse", { note: "Space", entry: "now" });
+    })) as { written: boolean; words: string; reason: string };
+    expect(out.written).toBe(true);
+    expect(read("Space.md")).toBe(was);
+    expect(out.words).toBe("Put back some text");
+    expect(out.reason).toBe("Put back some text");
+  });
+
+  it("undoing a property and the first words, a rule among them, is never taken for words joining the properties", async () => {
+    const was = "---\nstatus: a\nsize: 2\n---\n---\nRest.\n";
+    const now = "---\nstatus: b\nsize: 2\n---\nAdded.\n\n---\nRest.\n";
+    put("TCD.md", was);
+    await run("history checkpoint", {});
+    const out = (await session(async ({ run, save }) => {
+      save("TCD.md", was, now, 1);
+      const seen = (await run("history reverse", {
+        note: "TCD",
+        entry: "now",
+        parts: "all",
+        preview: true,
+      })) as { base: string; refused?: string };
+      expect(seen.refused).toBeUndefined();
+      return run("history reverse", { note: "TCD", entry: "now", parts: "all", base: seen.base });
+    })) as { written: boolean };
+    expect(out.written).toBe(true);
+    expect(read("TCD.md")).toBe(was);
+  });
+
+  // Found by the property-block work (19 December 2026): the words stayed, and "Undid the change" was said.
+  it.each([
+    ["words alone", "Added.\n\n"],
+    ["words over a rule", "Added.\n\n---\n\n"],
+    ["a rule over words", "---\n\nAdded.\n\n"],
+    ["words that read as a property", "key: words\n\n---\n\n"],
+  ])(
+    "undoing a whole change takes out what it added right under a property it changed: %s",
+    async (_, added) => {
+      for (const [a, b] of [
+        ["status: a\n", "status: b\n"],
+        ["status: a\nsize: 2\n", "status: b\nsize: 2\n"],
+        ["status: a\nsize: 2\n", "size: 2\n"],
+        ["status: a\n", "status: a\nsize: 2\n"],
+      ]) {
+        const was = `---\n${a}---\n\nRest of it.\n\nMore here.\n`;
+        put("TCD.md", was);
+        await run("history checkpoint", {});
+        const now = `---\n${b}---\n\n${added}Rest of it.\n\nMore here.\n`;
+        const out = (await session(async ({ run, save }) => {
+          save("TCD.md", was, now, 1);
+          return run("history reverse", { note: "TCD", entry: "now", parts: "all" });
+        })) as { written: boolean };
+        expect(out.written).toBe(true);
+        expect(read("TCD.md")).toBe(was);
+      }
+    },
+    60_000,
+  );
+
+  // Codex's and Claude's reads of the mend above (19 December 2026): most were on main before it too.
+  it.each([
+    ["a block added, the first line rewritten", "Old\nTail\n", "---\ns: x\n---\nNew\nTail\n"],
+    ["the same after a byte order mark", "\uFEFFOld\nTail\n", "\uFEFF---\ns: x\n---\nNew\nTail\n"],
+    ["a block added to one line", "Old", "---\ns: x\n---\nNew"],
+    ["a block added, the first paragraph cut", "Old\n\nTail\n", "---\ns: x\n---\nTail\n"],
+    ["a block taken away, the first line rewritten", "---\ns: x\n---\nOld\nTail\n", "New\nTail\n"],
+    [
+      "only the two closing lines taken away",
+      "---\nIntro words\n---\nOld\nTail\n",
+      "Intro words\nNew\nTail\n",
+    ],
+    [
+      "a line put between two lines, a property now",
+      "s: a\nOld\nTail\n",
+      "---\ns: a\n---\nNew\nTail\n",
+    ],
+    ["everything under the properties cut", "---\r\ns: a\r\n---\r\nHello", "---\r\ns: a\r\n---"],
+    ["the same, after a blank line", "---\ns: a\n---\n\nHello.\n", "---\ns: a\n---"],
+    ["all of it rewritten", "One two three.\n\nFour five.\n", "---\nq: 1\n---\n\nNothing alike.\n"],
+  ])("undoing a whole change gives the note back as it was: %s", async (_, was, now) => {
+    put("TCE.md", was);
+    await run("history checkpoint", {});
+    const out = (await session(async ({ run, save }) => {
+      save("TCE.md", was, now, 1);
+      return run("history reverse", { note: "TCE", entry: "now", parts: "all" });
+    })) as { written: boolean };
+    expect(out.written).toBe(true);
+    expect(read("TCE.md")).toBe(was);
+  });
+
+  it("words put between two lines are properties nobody can read: undone whole, it is refused as one that could make a private note public", async () => {
+    const was = "Intro words\nOld\nTail\n";
+    const now = "---\nIntro words\n---\nNew\nTail\n";
+    put("TCG.md", was);
+    await run("history checkpoint", {});
+    const out = (await session(async ({ run, save }) => {
+      save("TCG.md", was, now, 1);
+      return run("history reverse", { note: "TCG", entry: "now", parts: "all" });
+    })) as { written: boolean; refused?: string };
+    expect(out.written).toBe(false);
+    expect(out.refused).toMatch(/its properties cannot be read, and this would make it public/);
+    expect(read("TCG.md")).toBe(now);
+  });
+
+  it("a note written in since keeps every line the undone change did not touch", async () => {
+    const was = "Old\n\nTail\n";
+    const then = "---\ns: x\n---\nTail\n";
+    put("TCF.md", was);
+    await run("history checkpoint", {});
+    const out = await session(async ({ run, save }) => {
+      save("TCF.md", was, then, 1);
+      save("TCF.md", then, `${then}\nWritten since.\n`, 400);
+      const { bursts } = (await run("history bursts", { note: "TCF", entry: "now" })) as {
+        bursts: { id: number }[];
+      };
+      return run("history reverse", {
+        note: "TCF",
+        entry: "now",
+        parts: "all",
+        bursts: String(Math.min(...bursts.map((b) => b.id))),
+      });
+    });
+    // The words and the properties meet: neither is written, and Restore is offered.
+    expect(out).toMatchObject({ written: false, edits: [], offer: "restore" });
+    expect(read("TCF.md")).toBe(`${then}\nWritten since.\n`);
+  });
+
+  it("where the words and the properties meet, a copy elsewhere asks for no choice that would do nothing", async () => {
+    const rest = "Tail\n\n## A\n\nPut me back, all of these words.\n\n## B\n\nEnd.\n";
+    const was = `Old\n\n${rest}`;
+    const then = `---\ns: x\n---\n${rest.replace("Put me back, all of these words.\n\n", "")}`;
+    const now = `${then}\nPut me back, all of these words.\n`;
+    put("TCH.md", was);
+    await run("history checkpoint", {});
+    const out = await session(async ({ run, save }) => {
+      save("TCH.md", was, then, 1);
+      save("TCH.md", then, now, 400);
+      const { bursts } = (await run("history bursts", { note: "TCH" })) as {
+        bursts: { id: number }[];
+      };
+      const ask = { note: "TCH", entry: "now", parts: "all", bursts: String(bursts[0]?.id) };
+      return run("history reverse", { ...ask, preview: true });
+    });
+    expect(out).toMatchObject({ edits: [], offer: "restore" });
+    expect((out.parts as { flag?: string }[]).some((p) => p.flag)).toBe(false);
+  });
+
+  it("changes that only look next to each other are not undone as one: a value set again between them stays", async () => {
+    const T = (v: string) => `---\nstatus: ${v}\n---\nMemo\n`;
+    const steps = ["draft", "done", "review", "done", "sent"].map(T);
+    put("TCI.md", steps[0] as string);
+    await run("history checkpoint", {});
+    await session(async ({ run, save }) => {
+      const ids = async () =>
+        ((await run("history bursts", { note: "TCI" })) as { bursts: { id: number }[] }).bursts.map(
+          (b) => b.id,
+        );
+      for (let k = 1; k < 4; k++)
+        save("TCI.md", steps[k - 1] as string, steps[k] as string, k * 10);
+      // The first left "done", as the note has it now, but it was set again since.
+      const one = await ids();
+      await run("history reverse", {
+        note: "TCI",
+        entry: "now",
+        parts: "all",
+        bursts: `${one[0]}`,
+      });
+      expect(read("TCI.md")).toBe(T("done"));
+      save("TCI.md", T("done"), T("sent"), 40);
+      const all = await ids();
+      await run("history reverse", {
+        note: "TCI",
+        entry: "now",
+        parts: "all",
+        bursts: `${all[0]},${all[3]}`,
+      });
+      expect(read("TCI.md")).not.toContain("draft");
+    });
+  });
+
+  it("words of a private save point never come back by a save's number either, once its tag is unmarked", async () => {
+    const was = "---\ntags: [staff]\n---\nMemo\n\nFriday appointment at noon.\n";
+    const now = "---\ntags: [staff]\n---\nMemo\n";
+    put("pompom.yaml", "version: 1\nprivate_tags: [staff]\n");
+    put("TCJ.md", was);
+    await run("history checkpoint", {});
+    put("pompom.yaml", "version: 1\nprivate_tags: []\n");
+    const outs = await session(async ({ run, save }) => {
+      save("TCJ.md", was, now, 1);
+      const { bursts } = (await run("history bursts", { note: "TCJ" })) as {
+        bursts: { id: number }[];
+      };
+      const only = String(bursts[0]?.id);
+      const said = [];
+      for (const parts of ["all", "deleted"]) {
+        const ask = { note: "TCJ", entry: "now", parts };
+        said.push(await run("history reverse", ask));
+        said.push(await run("history reverse", { ...ask, bursts: only }));
+      }
+      return said;
+    });
+    for (const out of outs) {
+      expect(out.written).toBe(false);
+      expect(out.refused).toMatch(/written while the note was private/);
+    }
+    expect(read("TCJ.md")).toBe(now);
+  });
+
+  it.each([
+    ["private at the save point", "[staff]", "[]", "[]"],
+    ["private only while the first change was made", "[]", "[staff]", "[]"],
+  ])(
+    "words private in any version of the entry stay out, by the entry and by the later change alone: %s",
+    async (_, first, then, last) => {
+      const A = "Memo\n\nFriday appointment at noon.\n";
+      const front = "---\ntags: [staff]\n---\n";
+      const tags = (t: string) => put("pompom.yaml", `version: 1\nprivate_tags: ${t}\n`);
+      tags(first);
+      put("TCL.md", front + A);
+      await run("history checkpoint", {});
+      const outs = await session(async ({ run, save }) => {
+        tags(then);
+        save("TCL.md", front + A, front + A.replace("Memo", "Memo more"), 1);
+        tags(last);
+        save("TCL.md", front + A.replace("Memo", "Memo more"), `${front}Memo more\n`, 11);
+        const { bursts } = (await run("history bursts", { note: "TCL" })) as {
+          bursts: { id: number }[];
+        };
+        expect(bursts).toHaveLength(2);
+        const said = [];
+        for (const parts of ["all", "deleted"]) {
+          const ask = { note: "TCL", entry: "now", parts, preview: true };
+          said.push(await run("history reverse", ask));
+          said.push(await run("history reverse", { ...ask, bursts: String(bursts[1]?.id) }));
+        }
+        return said;
+      });
+      for (const out of outs) expect(out.refused).toMatch(/written while the note was private/);
+    },
+  );
+
+  it.each([
+    ["in properties that cannot be read", "---\ntags: [staff]\ns: [\n---\nMemo\n\nPlan B.\n"],
+    ["in the words, under such properties", "---\ns: [\n---\nMemo #staff\n\nPlan B.\n"],
+  ])("words once saved under a private tag stay out: the tag %s", async (_, hidden) => {
+    const steps = ["Memo\n", hidden, "Memo\n\nPlan B.\n", "Memo\n"];
+    put("pompom.yaml", "version: 1\nprivate_tags: [staff]\n");
+    put("TCR.md", steps[0] as string);
+    await run("history checkpoint", {});
+    const outs = await session(async ({ run, save }) => {
+      for (const k of [1, 2, 3]) save("TCR.md", steps[k - 1] as string, steps[k] as string, k * 10);
+      const { bursts } = (await run("history bursts", { note: "TCR" })) as {
+        bursts: { id: number }[];
+      };
+      const said = [];
+      for (const parts of ["all", "deleted"])
+        said.push(
+          await run("history reverse", {
+            note: "TCR",
+            entry: "now",
+            parts,
+            bursts: String(bursts[bursts.length - 1]?.id),
+            preview: true,
+          }),
+        );
+      return said;
+    });
+    for (const out of outs) expect(out.refused).toMatch(/written while the note was private/);
+  });
+
+  it("words once saved under a private tag for a moment, inside one change, stay out", async () => {
+    const shown = "Memo\n\nPlan B.\n";
+    put("pompom.yaml", "version: 1\nprivate_tags: [staff]\n");
+    put("TCS.md", "Memo\n");
+    await run("history checkpoint", {});
+    const out = await session(async ({ run, save }) => {
+      save("TCS.md", "Memo\n", `${shown}#staff\n`, 10);
+      save("TCS.md", `${shown}#staff\n`, shown, 10.1);
+      save("TCS.md", shown, "Memo\n", 20);
+      const { bursts } = (await run("history bursts", { note: "TCS" })) as {
+        bursts: { id: number }[];
+      };
+      expect(bursts).toHaveLength(2);
+      const ask = { note: "TCS", entry: "now", parts: "deleted", bursts: String(bursts[1]?.id) };
+      return run("history reverse", { ...ask, preview: true });
+    });
+    expect(out.refused).toMatch(/written while the note was private/);
+  });
+
+  it("a save point whose properties could not be read, with no private tag in it, keeps nothing out", async () => {
+    const old = "---\ns: [\n---\nMemo\n\nPlan B.\n";
+    const mended = "---\ns: a\n---\nMemo\n\nPlan B.\n";
+    const now = "---\ns: a\n---\nMemo\n";
+    put("pompom.yaml", "version: 1\nprivate_tags: [staff]\n");
+    put("TCT.md", old);
+    await run("history checkpoint", {});
+    await session(async ({ run, save }) => {
+      save("TCT.md", old, mended, 1);
+      save("TCT.md", mended, now, 11);
+      const { bursts } = (await run("history bursts", { note: "TCT" })) as {
+        bursts: { id: number }[];
+      };
+      const ask = { note: "TCT", entry: "now", parts: "deleted", bursts: String(bursts[1]?.id) };
+      const out = await run("history reverse", ask);
+      expect(out.refused).toBeUndefined();
+    });
+    expect(read("TCT.md")).toBe(mended);
+  });
+
+  it("words private at a save point stay out though its properties cannot be read and its tag was retired since", async () => {
+    const A = "Memo\n";
+    const hidden = "---\ns: [\n---\nMemo #staff\n\nPlan B.\n";
+    const shown = "Memo\n\nPlan B.\n";
+    const tags = (t: string) => put("pompom.yaml", `version: 1\nprivate_tags: ${t}\n`);
+    tags("[staff]");
+    put("TDA.md", A);
+    await run("history checkpoint", {});
+    await session(async ({ save }) => {
+      save("TDA.md", A, hidden, 1);
+      save("TDA.md", hidden, `${hidden}More\n`, 2);
+      tags("[]");
+    });
+    const out = await session(async ({ run, save }) => {
+      save("TDA.md", `${hidden}More\n`, shown, 10);
+      save("TDA.md", shown, A, 20);
+      const { bursts } = (await run("history bursts", { note: "TDA" })) as {
+        bursts: { id: number }[];
+      };
+      const ask = { note: "TDA", entry: "now", parts: "deleted", bursts: String(bursts[1]?.id) };
+      return run("history reverse", { ...ask, preview: true });
+    });
+    expect(out.refused).toMatch(/written while the note was private/);
+  });
+
+  it("where a choice would put words into the properties being undone, no choice is asked and nothing is written", async () => {
+    const was = "Put me back, please.\n\nTail\n";
+    const then = "---\nstatus: done\n---\nTail\n";
+    const now = `${then}\nPut me back, please.\n`;
+    put("TCM.md", was);
+    await run("history checkpoint", {});
+    const out = await session(async ({ run, save }) => {
+      save("TCM.md", was, then, 1);
+      save("TCM.md", then, now, 400);
+      const { bursts } = (await run("history bursts", { note: "TCM" })) as {
+        bursts: { id: number }[];
+      };
+      const ask = { note: "TCM", entry: "now", parts: "all", bursts: String(bursts[0]?.id) };
+      return run("history reverse", { ...ask, preview: true });
+    });
+    expect(out).toMatchObject({ edits: [], offer: "restore" });
+    expect((out.parts as { flag?: string }[]).some((p) => p.flag)).toBe(false);
+  });
+
+  it("an older save point whose text the note has again is not undone whole: what was set since stays", async () => {
+    const T = (v: string) => `---\nstatus: ${v}\n---\nMemo\n`;
+    put("TCN.md", T("draft"));
+    await run("history checkpoint", {});
+    put("TCN.md", T("done"));
+    await run("history checkpoint", {});
+    const { checkpoints } = (await run("history list", { note: "TCN" })) as {
+      checkpoints: { commit: string }[];
+    };
+    const ask = { note: "TCN", entry: checkpoints[0]?.commit as string, parts: "all" };
+    // Saves with no save point yet.
+    await session(async ({ run, save }) => {
+      save("TCN.md", T("done"), T("review"), 1);
+      save("TCN.md", T("review"), T("done"), 11);
+      await run("history reverse", ask);
+      expect(read("TCN.md")).toBe(T("done"));
+    });
+    // And with save points since.
+    for (const v of ["review", "done"]) {
+      put("TCN.md", T(v));
+      await run("history checkpoint", {});
+    }
+    await run("history reverse", ask);
+    expect(read("TCN.md")).toBe(T("done"));
+  });
+
+  it("a change no part tells of, such as a comment in the properties, is left as it is", async () => {
+    const now = "---\ns: a\n---\nMemo\n";
+    put("TCP.md", "---\ns: a # a note to self\n---\nMemo\n");
+    await run("history checkpoint", {});
+    const out = await session(async ({ run, save }) => {
+      save("TCP.md", "---\ns: a # a note to self\n---\nMemo\n", now, 1);
+      return run("history reverse", { note: "TCP", entry: "now", parts: "all" });
+    });
+    expect(out).toMatchObject({ written: false, edits: [], parts: [] });
+    expect(read("TCP.md")).toBe(now);
+  });
+
+  it("a change too large to tell in parts is undone whole, once it was shown", async () => {
+    const lines = (w: string) => Array.from({ length: 3200 }, (_, k) => `${w} ${k}\n`).join("");
+    put("TCQ.md", lines("Before"));
+    await run("history checkpoint", {});
+    await session(async ({ run, save }) => {
+      save("TCQ.md", lines("Before"), lines("After"), 1);
+      const ask = { note: "TCQ", entry: "now", parts: "all" };
+      const seen = await run("history reverse", ask);
+      expect(seen).toMatchObject({ written: false, exact: false, rough: true, offer: "putBack" });
+      await run("history reverse", { ...ask, base: seen.base });
+    });
+    expect(read("TCQ.md")).toBe(lines("Before"));
+  });
+
+  it.each([
+    ["a line", "#staff\nMemo\nAdded.\n"],
+    ["words inside a line", "#staff\nMemo and more\n"],
+  ])(
+    "taking out only what was added is never refused for words that stay in the note: %s",
+    async (_, now) => {
+      const was = "#staff\nMemo\n";
+      put("pompom.yaml", "version: 1\nprivate_tags: [staff]\n");
+      put("TCK.md", was);
+      await run("history checkpoint", {});
+      put("pompom.yaml", "version: 1\nprivate_tags: []\n");
+      const out = await session(async ({ run, save }) => {
+        save("TCK.md", was, now, 1);
+        return run("history reverse", { note: "TCK", entry: "now", parts: "all" });
+      });
+      expect(out.refused).toBeUndefined();
+      expect(read("TCK.md")).toBe(was);
+    },
+  );
+
+  const burstsIn = async (
+    run: (name: string, input: Record<string, unknown>) => Promise<Record<string, unknown>>,
+    note: string,
+  ) =>
+    ((await run("history bursts", { note })) as { bursts: { id: number; words: string }[] }).bursts;
+
+  it.each(["all", "deleted"])(
+    "words another app wrote after the last save are a change of their own, and stay: %s",
+    async (parts) => {
+      const was = "Old words here.\n\nTail\n";
+      const mine = "Tail\n";
+      const now = `${mine}\nFrom elsewhere.\n`;
+      put("TCU.md", was);
+      await run("history checkpoint", {});
+      await session(async ({ run, save }) => {
+        save("TCU.md", was, mine, 1);
+        put("TCU.md", now);
+        const list = await burstsIn(run, "TCU");
+        expect(list).toHaveLength(2);
+        expect(list[1]?.id).toBe(0);
+        const out = await run("history reverse", { note: "TCU", entry: `${list[0]?.id}`, parts });
+        expect(out.written).toBe(true);
+      });
+      expect(read("TCU.md")).toBe(`${was}\nFrom elsewhere.\n`);
+    },
+  );
+
+  it("what another app changed between two saves close together is a change of its own", async () => {
+    const A = "One\n";
+    const B = "One\n\nTwo\n";
+    const X = "One\n\nTwo\n\nElsewhere\n";
+    const C = "One\n\nTwo\n\nElsewhere\n\nThree\n";
+    put("TCV.md", A);
+    await run("history checkpoint", {});
+    await session(async ({ run, save }) => {
+      save("TCV.md", A, B, 1);
+      put("TCV.md", X);
+      save("TCV.md", X, C, 1.1);
+      const list = await burstsIn(run, "TCV");
+      expect(list).toHaveLength(3);
+      const ask = { note: "TCV", entry: "now", parts: "all" };
+      const out = await run("history reverse", { ...ask, bursts: `${list[0]?.id},${list[2]?.id}` });
+      expect(out.written).toBe(true);
+    });
+    expect(read("TCV.md")).toBe("One\n\nElsewhere\n");
+    // Kept for good, it is no step of a later session.
+    await session(async ({ run, save }) => {
+      save("TCV.md", "One\n\nElsewhere\n", "One\n\nElsewhere\n\nLater\n", 60);
+      expect(await burstsIn(run, "TCV")).toHaveLength(1);
+      await run("history reverse", { note: "TCV", entry: "now", parts: "all" });
+    });
+    expect(read("TCV.md")).toBe("One\n\nElsewhere\n");
+  });
+
+  it("another app writing over the same text of Pompom's a second time is told apart too", async () => {
+    const A = "One\n";
+    const B = "One\n\nTwo\n";
+    const X = `${B}\nElsewhere\n`;
+    const Y = `${B}\nAgain\n`;
+    put("TDB.md", A);
+    await run("history checkpoint", {});
+    await session(async ({ run, save }) => {
+      save("TDB.md", A, B, 1);
+      put("TDB.md", X);
+      save("TDB.md", X, B, 10);
+      put("TDB.md", Y);
+      save("TDB.md", Y, `${Y}\nThree\n`, 20);
+      const words = (await burstsIn(run, "TDB")).length;
+      // One, Elsewhere, its taking out, Again, Three.
+      expect(words).toBe(5);
+    });
+    // The earlier rows go: the saves that wrote over them have expired by now.
+    await session(async ({ run, save }) => {
+      save("TDB.md", `${Y}\nThree\n`, B, 60);
+      put("TDB.md", X);
+      save("TDB.md", X, A, 70);
+      expect(await burstsIn(run, "TDB")).toHaveLength(3);
+      const { versions } = (await run("history list", { note: "TDB" })) as {
+        versions: { reason: string }[];
+      };
+      expect(versions.filter((v) => v.reason === OVERWRITTEN)).toHaveLength(1);
+    });
+  });
+
+  it("a version another app wrote over goes once the save that followed it has, its privacy kept", async () => {
+    const tags = (t: string) => put("pompom.yaml", `version: 1\nprivate_tags: ${t}\n`);
+    const A = "Memo #staff\n";
+    const B = "Memo #staff\n\nPlan B.\n";
+    const X = "Memo #staff\n\nElsewhere\n";
+    tags("[staff]");
+    put("TDC.md", A);
+    await run("history checkpoint", {});
+    const rows = (ctx: Context) =>
+      ctx
+        .writer()
+        .records.db.prepare("select id, privacy from versions where path = ? and reason = ?")
+        .all("TDC.md", OVERWRITTEN) as { id: number; privacy: string }[];
+    const again = async (from: string, at: number) =>
+      session(async ({ save }) => {
+        save("TDC.md", from, B, at);
+        put("TDC.md", X);
+        save("TDC.md", X, A, at + 10);
+        save("TDC.md", A, B, at + 20);
+        put("TDC.md", X);
+        save("TDC.md", X, A, at + 30);
+      }, at + 40);
+    const look = async <R>(fn: (ctx: Context) => R): Promise<R> => {
+      const ctx = new Context({ vault, cacheDir: join(dir, "cache"), now: NOW });
+      try {
+        return fn(ctx);
+      } finally {
+        ctx.close();
+      }
+    };
+    await again(A, LATE + 1);
+    tags("[]");
+    await again(A, LATE + 100);
+    // Four times, each with its own row; the private ones' mark is on every later one.
+    const four = await look(rows);
+    expect(four).toHaveLength(4);
+    expect(four.map((x) => x.privacy)).toEqual(Array(4).fill("private"));
+    await look((ctx) =>
+      ctx
+        .writer()
+        .records.db.prepare("delete from versions where path = ? and reason <> ?")
+        .run("TDC.md", OVERWRITTEN),
+    );
+    await again(A, LATE + 200);
+    const left = await look(rows);
+    expect(left).toHaveLength(2);
+    expect(left.map((x) => x.privacy)).toEqual(["private", "private"]);
+  });
+
+  it("an earlier session's save still undoes only itself after the same thing happens again", async () => {
+    const A = "One\n";
+    const B = "One\n\nMine\n";
+    const X = `${B}\nElsewhere\n`;
+    const C = `${X}\nLast\n`;
+    put("TDE.md", A);
+    clock(LATE);
+    await run("history checkpoint", {});
+    const first = await session(async ({ run, save }) => {
+      save("TDE.md", A, B, LATE + 1);
+      put("TDE.md", X);
+      save("TDE.md", X, C, LATE + 10);
+      clock(LATE + 20);
+      return (await burstsIn(run, "TDE"))[0]?.id;
+    }, LATE + 20);
+    await session(async ({ save }) => {
+      save("TDE.md", C, B, LATE + 60);
+      put("TDE.md", `${B}\nOther\n`);
+      save("TDE.md", `${B}\nOther\n`, C, LATE + 70);
+      clock(LATE + 80);
+    }, LATE + 80);
+    await session(
+      ({ run }) =>
+        run("history reverse", { note: "TDE", entry: `${first}`, parts: "all", base: h(C) }),
+      LATE + 90,
+    );
+    expect(read("TDE.md")).toBe("One\n\nElsewhere\n\nLast\n");
+  });
+
+  it("an approval writes only what was shown, though the note reads the same again", async () => {
+    const was = "Heading\n";
+    put("TDF.md", was);
+    await run("history checkpoint", {});
+    await session(async ({ run, save }) => {
+      const ask = { note: "TDF", entry: "now", bursts: "0" };
+      save("TDF.md", was, `${was}\nAlice\n`, 1);
+      put("TDF.md", was);
+      const seen = await run("history reverse", { ...ask, preview: true });
+      expect(JSON.stringify(seen.edits)).toContain("Alice");
+      save("TDF.md", was, `${was}\nBob\n`, 10);
+      put("TDF.md", was);
+      const out = await run("history reverse", { ...ask, base: seen.base, shown: seen.shown });
+      expect(out).toMatchObject({ written: false, changed: true });
+      expect(read("TDF.md")).toBe(was);
+      const yes = await run("history reverse", { ...ask, base: out.base, shown: out.shown });
+      expect(yes.written).toBe(true);
+    });
+    expect(read("TDF.md")).toBe(`${was}\nBob\n`);
+  });
+
+  it("words in a public save point and in a private last save come back by the last save", async () => {
+    const tags = (t: string) => put("pompom.yaml", `version: 1\nprivate_tags: ${t}\n`);
+    const full = "Memo #staff\n\nPlan B.\n";
+    const now = "Memo #staff\n";
+    tags("[]");
+    put("TDG.md", full);
+    await run("history checkpoint", {});
+    const out = await session(async ({ run, save }) => {
+      save("TDG.md", full, now, 1);
+      tags("[staff]");
+      save("TDG.md", now, full, 1.1);
+      tags("[]");
+      put("TDG.md", now);
+      return run("history reverse", { note: "TDG", entry: "now", bursts: "0", preview: true });
+    });
+    expect(out.refused).toMatch(/written while the note was private/);
+  });
+
+  it("a tag marked private while a put-back waits: versions left out before are asked too", async () => {
+    const tags = (t: string) => put("pompom.yaml", `version: 1\nprivate_tags: ${t}\n`);
+    const broken = "---\ntags: [staff]\ns: [\n---\nMemo\n\nPlan B.\n";
+    const mended = "---\ns: a\n---\nMemo\n\nPlan B.\n";
+    const now = "---\ns: a\n---\nMemo\n";
+    tags("[]");
+    put("TDH.md", broken);
+    await run("history checkpoint", {});
+    const settle = Context.prototype.settleHistory;
+    const spy = vi.spyOn(Context.prototype, "settleHistory").mockImplementation(async function (
+      this: Context,
+      paths: string[],
+    ) {
+      await settle.call(this, paths);
+      tags("[staff]");
+    });
+    try {
+      const out = await session(async ({ run, save }) => {
+        save("TDH.md", broken, mended, LATE + 1);
+        save("TDH.md", mended, now, LATE + 11);
+        const last = (await burstsIn(run, "TDH"))[1]?.id;
+        return run("history reverse", { note: "TDH", entry: "now", bursts: `${last}` });
+      }, LATE + 20);
+      expect(spy).toHaveBeenCalled();
+      expect(out.written).toBe(false);
+      expect(out.refused).toMatch(/written while the note was private/);
+    } finally {
+      spy.mockRestore();
+    }
+    expect(read("TDH.md")).toBe(now);
+  });
+
+  it("a save whose reason reads as another app's change is a save like any other", async () => {
+    put("TDI.md", "One\n");
+    await run("history checkpoint", {});
+    await session(async ({ run }) => {
+      const ask = { note: "TDI", text: "One\n\nTwo\n", expected: h("One\n") };
+      await run("note write", { ...ask, reason: OVERWRITTEN });
+      const list = await burstsIn(run, "TDI");
+      expect(list).toHaveLength(1);
+      await run("history reverse", { note: "TDI", entry: `${list[0]?.id}`, parts: "all" });
+    });
+    expect(read("TDI.md")).toBe("One\n");
+  });
+
+  it.each(["\n", "\r\n"])(
+    "undoing words at a note's end leaves another app's line under them its own (%j)",
+    async (eol) => {
+      const mine = `Header${eol}Mine${eol}`;
+      put("TDJ.md", "Header");
+      await run("history checkpoint", {});
+      await session(async ({ run, save }) => {
+        save("TDJ.md", "Header", mine, 1);
+        put("TDJ.md", `${mine}Theirs${eol}`);
+        const entry = `${(await burstsIn(run, "TDJ"))[0]?.id}`;
+        const ask = { note: "TDJ", entry, parts: "all" };
+        const seen = await run("history reverse", { ...ask, preview: true });
+        await run("history reverse", { ...ask, base: seen.base, shown: seen.shown });
+      });
+      expect(read("TDJ.md")).toBe(`Header${eol}Theirs${eol}`);
+    },
+  );
+
+  it("undoing a rewritten last line leaves another app's line under it its own", async () => {
+    put("TDM.md", "Old header");
+    await run("history checkpoint", {});
+    await session(async ({ run, save }) => {
+      save("TDM.md", "Old header", "New title\n", 1);
+      put("TDM.md", "New title\nTheirs\n");
+      const entry = `${(await burstsIn(run, "TDM"))[0]?.id}`;
+      const ask = { note: "TDM", entry, parts: "all" };
+      const seen = await run("history reverse", { ...ask, preview: true });
+      await run("history reverse", { ...ask, base: seen.base, shown: seen.shown });
+    });
+    expect(read("TDM.md")).toBe("Old header\nTheirs\n");
+  });
+
+  it("the terminal says to run it again with what was shown", () => {
+    const o = {
+      words: "Put back a paragraph",
+      base: h("a"),
+      shown: h("b"),
+      edits: [{}],
+      parts: [],
+    };
+    expect(historyReverse.format?.(o as never)).toContain(`--base ${h("a")} --shown ${h("b")}`);
+  });
+
+  it("a recent save made public offers no Restore for a last save that was private", async () => {
+    const tags = (t: string) => put("pompom.yaml", `version: 1\nprivate_tags: ${t}\n`);
+    const A = "One #staff\n";
+    const B = `${A}\nTwo\n`;
+    const C = `${B}\nThree\n`;
+    tags("[]");
+    put("TDN.md", A);
+    await run("history checkpoint", {});
+    await session(async ({ run, save }) => {
+      save("TDN.md", A, B, 1);
+      save("TDN.md", B, C, 11);
+      tags("[staff]");
+      save("TDN.md", C, B, 21);
+      tags("[]");
+      put("TDN.md", `${B}\nElsewhere\n`);
+      const ask = { note: "TDN", entry: "now", bursts: "0", preview: true };
+      expect((await run("history reverse", ask)).restore).toBeUndefined();
+    });
+  });
+
+  it("another app's change that deleted nothing offers the last save, from a recent save of the same words", async () => {
+    const [A, B, C] = ["One\n", "One\n\nTwo\n", "One\n\nTwo\n\nThree\n"];
+    put("TDK.md", A);
+    await run("history checkpoint", {});
+    const out = await session(async ({ run, save }) => {
+      save("TDK.md", A, B, 1);
+      save("TDK.md", B, C, 11);
+      save("TDK.md", C, B, 21);
+      put("TDK.md", `${B}\nElsewhere\n`);
+      const held = (await burstsIn(run, "TDK"))[1]?.id;
+      const r = await run("history reverse", {
+        note: "TDK",
+        entry: "now",
+        bursts: "0",
+        preview: true,
+      });
+      expect(r.restore).toEqual({ id: held });
+      return r;
+    });
+    expect(out.offer).toBe("restore");
+  });
+
+  it("a save after coming back early to what the save point ends with is still undone", async () => {
+    const [A, B, X] = ["One\n", "One\n\nTwo\n", "One\n\nTwo\n\nElsewhere\n"];
+    put("TDL.md", A);
+    clock(LATE);
+    await run("history checkpoint", {});
+    const last = await session(async ({ run, save }) => {
+      save("TDL.md", A, B, LATE + 1);
+      put("TDL.md", X);
+      save("TDL.md", X, B, LATE + 10);
+      clock(LATE + 20);
+      return (await burstsIn(run, "TDL")).at(-1)?.id;
+    }, LATE + 20);
+    await session(
+      ({ run }) =>
+        run("history reverse", { note: "TDL", entry: `${last}`, parts: "all", base: h(B) }),
+      LATE + 30,
+    );
+    expect(read("TDL.md")).toBe(X);
+  });
+
+  it("a save of Pompom's alone that comes back to the save point's end early is undone too", async () => {
+    const A = "One\n";
+    const B = `${A}\nTwo\n`;
+    const C = `${B}\nThree\n`;
+    clock(LATE);
+    put("TDO.md", A);
+    await run("history checkpoint", {});
+    const last = await session(async ({ run, save }) => {
+      save("TDO.md", A, B, LATE + 1);
+      save("TDO.md", B, C, LATE + 5);
+      save("TDO.md", C, B, LATE + 10);
+      clock(LATE + 20);
+      return (await burstsIn(run, "TDO")).at(-1)?.id;
+    }, LATE + 20);
+    await session(
+      ({ run }) =>
+        run("history reverse", { note: "TDO", entry: `${last}`, parts: "all", base: h(B) }),
+      LATE + 30,
+    );
+    expect(read("TDO.md")).toBe(C);
+  });
+
+  it.each([
+    ["public", "[]", undefined],
+    ["private", "[staff]", /written while the note was private/],
+  ])(
+    "words another app took out after the last save come back by that save's privacy: %s",
+    async (_, then, refused) => {
+      const now = "---\ntags: [staff]\n---\nMemo\n";
+      const tags = (t: string) => put("pompom.yaml", `version: 1\nprivate_tags: ${t}\n`);
+      tags(then);
+      put("TCW.md", now);
+      await run("history checkpoint", {});
+      const out = await session(async ({ run, save }) => {
+        save("TCW.md", now, `${now}\nPlan B.\n`, 1);
+        tags("[]");
+        put("TCW.md", now);
+        return run("history reverse", { note: "TCW", entry: "now", bursts: "0", preview: true });
+      });
+      if (refused) expect(out.refused).toMatch(refused);
+      else {
+        expect(out.refused).toBeUndefined();
+        expect(out).toMatchObject({ offer: "putBack", parts: [{ text: "\nPlan B.\n" }] });
+      }
+    },
+  );
+
+  it("a tag unmarked private while a put-back waits for history: refused, not written", async () => {
+    const was = "---\ntags: [staff]\n---\nMemo\n\nPlan B.\n";
+    const now = "---\ntags: [staff]\n---\nMemo\n";
+    put("pompom.yaml", "version: 1\nprivate_tags: [staff]\n");
+    put("TCX.md", was);
+    await run("history checkpoint", {});
+    const settle = Context.prototype.settleHistory;
+    const spy = vi.spyOn(Context.prototype, "settleHistory").mockImplementation(async function (
+      this: Context,
+      paths: string[],
+    ) {
+      await settle.call(this, paths);
+      put("pompom.yaml", "version: 1\nprivate_tags: []\n");
+    });
+    try {
+      const out = await session(async ({ run, save }) => {
+        save("TCX.md", was, now, 1);
+        return run("history reverse", { note: "TCX", entry: "now" });
+      });
+      expect(spy).toHaveBeenCalled();
+      expect(out.written).toBe(false);
+      expect(out.refused).toMatch(/written while the note was private/);
+    } finally {
+      spy.mockRestore();
+    }
+    expect(read("TCX.md")).toBe(now);
+  });
+
+  it("a note emptied and written again is not its first version: each change is undone", async () => {
+    put("TCY.md", "A\n");
+    await run("history checkpoint", {});
+    await session(async ({ run, save }) => {
+      save("TCY.md", "A\n", "", 1);
+      save("TCY.md", "", "B\n", 11);
+      const list = await burstsIn(run, "TCY");
+      expect(list).toHaveLength(2);
+      const ask = { note: "TCY", entry: "now", parts: "all", preview: true };
+      const last = await run("history reverse", { ...ask, bursts: `${list[1]?.id}` });
+      expect(last).toMatchObject({ exact: true, edits: [{ from: 0, to: 2, insert: "" }] });
+      await run("history reverse", {
+        ...ask,
+        preview: false,
+        bursts: list.map((b) => b.id).join(),
+      });
+    });
+    expect(read("TCY.md")).toBe("A\n");
+  });
+
+  it("a note's making, properties and all, is said to be its first version", async () => {
+    put("TCZ.md", "---\ns: x\n---\nBody\n");
+    await run("history checkpoint", {});
+    const { checkpoints } = (await run("history list", { note: "TCZ" })) as {
+      checkpoints: { commit: string }[];
+    };
+    await expect(
+      run("history reverse", { note: "TCZ", entry: checkpoints[0]?.commit, parts: "all" }),
+    ).rejects.toThrow(/first version/);
   });
 
   it("a value set again since is left, and said; nothing is written", async () => {

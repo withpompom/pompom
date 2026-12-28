@@ -390,11 +390,11 @@ async function drawn(page: Page) {
       const r = e.getBoundingClientRect();
       if (!r.width || !r.height || getComputedStyle(e).visibility === "hidden") return [];
       const row = e.closest(".files-row");
-      const rowIndex = e.closest(".trash-list > li");
+      // A deletion's row says its place in trash list's answer (the sheet's day headings sit
+      // between rows, so the place among its siblings is not it).
+      const rowIndex = e.closest(".trash-row[data-index]");
       const item = {
-        deletionIndex: rowIndex
-          ? [...(rowIndex.parentElement?.children ?? [])].indexOf(rowIndex)
-          : -1,
+        deletionIndex: rowIndex ? Number(rowIndex.getAttribute("data-index")) : -1,
         id,
         index,
         text: e.textContent ?? "",
@@ -444,9 +444,11 @@ const fixed = (
   steady: Source["steady"],
   input: Site["input"] = () => ({}),
 ): Site => ({ command, zero, steady, input, field: () => field });
-const noteInput: Site["input"] = (_, scene) => ({
-  note: routePath(scene.hash, "note") || `Daily/${day}.md`,
-});
+// Today and a day's page have the To do card, so their Backlinks leave out the tasks it lists.
+const noteInput: Site["input"] = (_, scene) => {
+  const note = routePath(scene.hash, "note");
+  return note ? { note } : { note: `Daily/${day}.md`, withoutTodo: true };
+};
 const folderInput: Site["input"] = (_, scene) => ({ folder: routePath(scene.hash, "folder") });
 const todayInput: Site["input"] = (p) => ({ date: p.date, ahead: 14 });
 const todaySite = (kind: string, zero: Source["zero"] = "hidden"): Site => ({
@@ -500,6 +502,7 @@ const sites: Record<string, Site> = {
   })),
   tasks: todaySite("tasks"),
   "overdue-tasks": todaySite("overdue"),
+  "overdue-dates": fixed("today", "overdueDates.length", "hidden", "line", todayInput),
   "later-tasks": fixed("today", "later.length", "hidden", "line", todayInput),
   "later-day-tasks": {
     ...fixed("today", "", "hidden", "line", todayInput),
@@ -515,6 +518,9 @@ const sites: Record<string, Site> = {
       return `laterOn:${dates[0]}`;
     },
   },
+  // Not dated's fold: every open task with no day in ordinary notes, counted though only the first
+  // are sent (bug hunt r8, 4 December 2026; Files' task counts went with it).
+  "undated-tasks": fixed("today", "undatedTotal", "hidden", "line", todayInput),
 };
 async function source(p: Drawn, scene: Scene): Promise<Source> {
   const site = sites[p.id];
@@ -605,6 +611,8 @@ beforeAll(async () => {
       "Counts/Tasks.md": `# Tasks 任务\n\n- [ ] ${words[0]} [[${day}]]\n`,
       [`Daily/${day}.md`]: `# Today\n\n- [ ] 00:01 ${words[1]}\n`,
       "Counts/Sub/Note.md": "# Sub note\n",
+      // An open task with no day: To do's Not dated counts it.
+      "Counts/Undated.md": `# Undated\n\n- [ ] ${words[2]}\n`,
       // A day link counts only when the day's note exists.
       "Daily/2020-01-01.md": "# 2020-01-01\n",
       [`Daily/${laterDay}.md`]: `# ${laterDay}\n`,
@@ -613,7 +621,12 @@ beforeAll(async () => {
       "K1 trash.md": "# Temporary deletion\n",
       "K1 other trash.md": "# Another temporary deletion\n",
       "Discarded/Words.md": "# Discarded words\n",
-      "Counts/Later.md": `# Later\n\n- [ ] ${words[2]} [[${laterDay}]]\n`,
+      // Two on one day: a Later day with one task shows its date alone, so its count needs two.
+      "Counts/Later.md": `# Later\n\n- [ ] ${words[2]} [[${laterDay}]]\n- [ ] ${words[0]} [[${laterDay}]]\n`,
+      // An overdue table date beside the overdue task: the fold names both, each its own count. A
+      // column is read as dates from three filled cells on, so two far ones stand with it.
+      "Counts/Dates.md":
+        "# Dates\n\n| Name | Renewal date |\n| --- | --- |\n| Cover | 2020-01-02 |\n| Lease | 2099-01-02 |\n| Permit | 2099-02-03 |\n",
       "Counts/Overdue.md": `# Overdue\n\n- [ ] ${words[1]} [[2020-01-01]]\n`,
     },
     prepare(vault) {

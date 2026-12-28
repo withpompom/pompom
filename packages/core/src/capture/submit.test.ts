@@ -249,6 +249,30 @@ describe("the checker", () => {
     q.close();
   });
 
+  test.each([
+    ["24 MB of open paragraphs", "<p>a".repeat(6 * 1024 * 1024)],
+    [
+      "400 open tags that every paragraph opens again",
+      `<p>${Array.from({ length: 400 }, (_, i) => `<b a${i}>`).join("")}${"<p>a".repeat(25_000)}`,
+    ],
+  ])(
+    "a saved page made to take memory is named by its start, and checked: %s (25 December 2026)",
+    async (_, body) => {
+      const q = open();
+      const html = `<!doctype html><title>Wheel sizes</title>${body}`;
+      const { id } = submitCapture(
+        q,
+        { kind: "file", name: "huge.html", data: Buffer.from(html).toString("base64") },
+        { route: "browser" },
+      );
+      await checkCapture(q, id);
+      expect(q.get(id)?.title).toBe("Wheel sizes");
+      expect(q.get(id)?.privacy).toBe("clear");
+      q.close();
+    },
+    30_000,
+  );
+
   test("a Markdown file that begins with markup keeps its own first heading (Claude review)", async () => {
     const q = open();
     const md = '<div class="x"></div>\n\n# Real heading\n\nWords.';

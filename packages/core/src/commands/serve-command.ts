@@ -1,4 +1,10 @@
 import { z } from "zod";
+import {
+  clearDamagedStart,
+  DamagedDatabase,
+  recordDamagedStart,
+  schemaWords,
+} from "../platform/damaged-database.ts";
 import { platform } from "../platform/platform.ts";
 import { portForServe } from "../service/port.ts";
 import { notTheVersions, SETTLED_AFTER_MS, StartCount, takeBackStart } from "../update/trial.ts";
@@ -79,9 +85,17 @@ export const serve = defineCommand({
         log: (m) => ctx.progress(stamped(m)),
       });
     } catch (error) {
-      if (notTheVersions(error)) count?.takeBack();
+      // A damaged database of Pompom's own is not the version's fault (going back to an older one
+      // would not mend it), and is kept for doctor and open to say (docs/records-damaged-plan.md).
+      if (error instanceof DamagedDatabase) {
+        recordDamagedStart(ctx.cacheDir(), error);
+        // "Malformed database schema" can be a schema this version cannot read that the one before
+        // could, so it still counts towards going back (Codex recheck).
+        if (!schemaWords(error)) count?.takeBack();
+      } else if (notTheVersions(error)) count?.takeBack();
       throw error;
     }
+    clearDamagedStart(ctx.cacheDir());
     // On Windows only, serving for a minute takes the start back for now: a session ended by
     // signing out or shutting down stops the server with no signal, and is not the version's fault.
     // An end with an error after that counts it again. Elsewhere the system's stop at log out is a

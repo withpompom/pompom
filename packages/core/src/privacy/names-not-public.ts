@@ -28,16 +28,19 @@ export function netNames(names: Iterable<string>): Set<string> {
   return new Set([...names].map(even).filter((n) => n !== ""));
 }
 
+/** The names a link's target may give: the last part of its path as read, with and without ending. */
+export function targetNames(target: string): string[] {
+  return [plainly(target), even(target)].flatMap((t) => {
+    const last = t.split("/").at(-1)?.trim() ?? "";
+    return last === "" ? [] : [last, last.replace(/\.[a-z0-9]{1,5}$/, "").trim()];
+  });
+}
+
 /**
  * Whether the target of a link that reaches nothing is one of these names all the same: the last part
  * of its path, with or without a file's ending. A note moved into Private by another program leaves
  * the links to its old place behind. As written too, since a name may hold a percent sign of its own.
  */
 export function targetNamed(target: string, names: ReadonlySet<string>): boolean {
-  return [plainly(target), even(target)].some((t) => {
-    const last = t.split("/").at(-1)?.trim() ?? "";
-    return (
-      last !== "" && (names.has(last) || names.has(last.replace(/\.[a-z0-9]{1,5}$/, "").trim()))
-    );
-  });
+  return targetNames(target).some((n) => names.has(n));
 }

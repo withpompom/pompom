@@ -17,7 +17,8 @@
       "*.json",
       "!fixtures",
       "!**/assets",
-      "!**/dist"
+      "!**/dist",
+      "!packages/core/examples/pictures-source/*.svg"
     ]
   },
   "formatter": {

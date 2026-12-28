@@ -4,6 +4,7 @@ import { filedFrom } from "../filing/covered.ts";
 import { nightFilingOn } from "../filing/feature.ts";
 import {
   matchesInNote,
+  type Quote,
   search as runSearch,
   type SearchOptions,
   type SearchResult,
@@ -11,6 +12,7 @@ import {
 import { barLaneReady, searchInBarLane, warmBarLane } from "../search/search-thread.ts";
 import type { SearchIndex } from "../search/store.ts";
 import { macZone } from "../tasks/clock.ts";
+import { shownWords } from "../tasks/shown-words.ts";
 import { dayOfPath } from "../tasks/tasks.ts";
 import type { Context } from "./context.ts";
 import {
@@ -21,6 +23,11 @@ import {
   terminalTab,
 } from "./meaning-commands.ts";
 import { CommandError, defineCommand } from "./registry.ts";
+
+const quoteWords = z.object({
+  text: z.string(),
+  highlights: z.array(z.tuple([z.number(), z.number()])),
+});
 
 const result = z.object({
   /**
@@ -39,8 +46,9 @@ const result = z.object({
   private: z.boolean(),
   score: z.number(),
   passage: z.object({
-    text: z.string(),
-    highlights: z.array(z.tuple([z.number(), z.number()])),
+    ...quoteWords.shape,
+    /** How a screen shows it, where that differs: a table's row as pairs, no codes. */
+    shown: quoteWords.optional(),
     headingPath: z.array(z.string()),
     line: z.number(),
   }),
@@ -127,7 +135,8 @@ function withFiled(ctx: Context, index: SearchIndex, results: SearchResult[]) {
 }
 
 /** The passage with the matched words marked, for a terminal. */
-function marked(text: string, highlights: [number, number][]): string {
+function marked(quote: Quote): string {
+  const { text, highlights } = quote.shown ?? quote;
   let out = "";
   let at = 0;
   for (const [s, e] of highlights) {
@@ -246,7 +255,7 @@ export const search = defineCommand({
       : o.inside
         ? o.inside.matches.length === 0
           ? `No matches in ${o.inside.path}.`
-          : o.inside.matches.map((m) => `${m.line}: ${marked(m.text, m.highlights)}`).join("\n")
+          : o.inside.matches.map((m) => `${m.line}: ${marked(m)}`).join("\n")
         : o.results.length === 0
           ? "No notes match."
           : textResults(o.results),
@@ -258,15 +267,17 @@ function textResults(results: z.infer<typeof result>[]): string {
       const where = r.folder ? `  ${r.folder}` : "";
       // A PDF by its file name, as paths are printed, and the page.
       if (r.kind === "picture")
-        return `${i + 1}. ${r.path.slice(r.path.lastIndexOf("/") + 1)}, in the picture${where}\n   ${marked(r.passage.text, r.passage.highlights)}${r.shownIn ? `\n   Shown in ${r.shownIn.title}` : ""}`;
+        return `${i + 1}. ${r.path.slice(r.path.lastIndexOf("/") + 1)}, in the picture${where}\n   ${marked(r.passage)}${r.shownIn ? `\n   Shown in ${r.shownIn.title}` : ""}`;
       if (r.kind === "pdf")
-        return `${i + 1}. ${r.title}.pdf, page ${r.page}${where}\n   ${marked(r.passage.text, r.passage.highlights)}`;
+        return `${i + 1}. ${r.title}.pdf, page ${r.page}${where}\n   ${marked(r.passage)}`;
       const heading =
-        r.passage.headingPath.length > 1 ? `  § ${r.passage.headingPath.slice(1).join(" › ")}` : "";
+        r.passage.headingPath.length > 1
+          ? `  § ${shownWords(r.passage.headingPath.slice(1).join(" › "))}`
+          : "";
       const also = r.alsoIn?.length
         ? `\n   Also in ${r.alsoIn.map((n) => n.title).join(", ")}`
         : "";
-      return `${i + 1}. ${r.title}${where}${heading}\n   ${marked(r.passage.text, r.passage.highlights)}${also}`;
+      return `${i + 1}. ${r.title}${where}${heading}\n   ${marked(r.passage)}${also}`;
     })
     .join("\n");
 }

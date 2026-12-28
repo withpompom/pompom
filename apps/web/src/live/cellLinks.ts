@@ -20,7 +20,7 @@ import {
 import { dayName } from "../route.ts";
 import { siteIconStyle } from "../siteIcons.ts";
 import { type ClickDeps, clicks } from "./clicks.ts";
-import { type Render, renderText } from "./drawn.ts";
+import { type Render, renderGen, renderText } from "./drawn.ts";
 import { openedLink } from "./focus.ts";
 import { escapedBars, type LinkSpan, linksDrawnParts, linksIn } from "./linkEdges.ts";
 import { linkAt, type MapLink, renderLinks } from "./linkMap.ts";
@@ -28,8 +28,13 @@ import { addressOf } from "./linkNode.ts";
 import { headingStep, LinkFolder, LinkWords, Maths, SiteMark } from "./linkWidgets.ts";
 
 const hide = Decoration.replace({});
-const mark = (cls: string, attrs: Record<string, string>) =>
-  Decoration.mark({ class: cls, attributes: attrs });
+const mark = (cls: string, attrs: Record<string, string>, asDay = false) =>
+  Decoration.mark({
+    class: cls,
+    attributes: attrs,
+    // A day's words, drawn in place of all the mark covers, are inside it only so.
+    ...(asDay ? { inclusive: true } : {}),
+  });
 
 /** `[[target#heading|shown]]`, whole. */
 const WIKI = /^(!?)\[\[([^[\]|\n]+?)(?:\|([^[\]\n]*?))?\]\]$/;
@@ -146,21 +151,29 @@ function drawWiki(
     /(^|\/)\.\.(\/|$)/.test(path) || path.trimEnd().endsWith("/") ? -1 : path.lastIndexOf("/");
   const label = shown ? end - 2 - shown.length : textFrom + slash + 1;
   out.push(hide.range(start, label));
-  if (label < wordsTo) out.push(mark(look, { "data-lp-target": target }).range(label, wordsTo));
+  const asDay = !shown && dayName(to ?? dailyPathOf(path) ?? "") !== undefined;
+  if (label < wordsTo)
+    out.push(mark(look, { "data-lp-target": target }, asDay).range(label, wordsTo));
   for (const e of l.escapes) out.push(hide.range(e, e + 1));
   const headed = hashAt >= 0 && written[hashAt + 1] !== "^";
   const day = !shown && !headed && !embed ? dayName(to ?? dailyPathOf(path) ?? "") : undefined;
   if (day && label < wordsTo)
     out.push(Decoration.replace({ widget: new LinkWords(day) }).range(label, wordsTo));
   if (!shown && !embed && core?.folder)
-    out.push(Decoration.widget({ widget: new LinkFolder(core.folder), side: -1 }).range(wordsTo));
+    // After a day's words, past their mark's end: the folder is beside the link, not in it.
+    out.push(
+      Decoration.widget({ widget: new LinkFolder(core.folder), side: asDay ? 2 : -1 }).range(
+        wordsTo,
+      ),
+    );
   out.push(hide.range(wordsTo, end));
   if (!shown && !day) {
     const words = state.sliceDoc(label, wordsTo);
     const hash = words.indexOf("#");
     if (hash >= 0) {
       const at = label + hash;
-      const inDay = hash > 0 && words[hash + 1] !== "^" ? dayName(to ?? "") : undefined;
+      const inDay =
+        hash > 0 && words[hash + 1] !== "^" ? dayName(to ?? dailyPathOf(path) ?? "") : undefined;
       if (inDay) out.push(Decoration.replace({ widget: new LinkWords(inDay) }).range(label, at));
       if (words[hash + 1] === "^") out.push(hide.range(at, hash === 0 ? at + 1 : wordsTo));
       else
@@ -258,6 +271,8 @@ export function cellLinkParts(opts: {
     escapedBars.of(true),
     openedLink,
     renderLinks.init(() => opts.known),
+    // Read when a link typed a moment ago is asked about (linkFor).
+    renderGen,
     opts.render ? renderText.of(cellRender(opts.render)) : [],
     plugin,
     EditorView.atomicRanges.of((view) => view.plugin(plugin)?.atoms ?? Decoration.none),

@@ -89,8 +89,14 @@ import {
   withNoteId,
 } from "../vault/settings.ts";
 import type { ChangeOp } from "../write/journal.ts";
-import { sha256 } from "../write/records.ts";
-import { guardOf, TRASH, WriteConflict, type WriteResult } from "../write/writer.ts";
+import { expectedFor, sha256 } from "../write/records.ts";
+import {
+  guardOf,
+  TRASH,
+  type VaultWriter,
+  WriteConflict,
+  type WriteResult,
+} from "../write/writer.ts";
 import { AUTHOR } from "./author.ts";
 import type { Context } from "./context.ts";
 import { findNote, isPagePath } from "./links-command.ts";
@@ -203,8 +209,9 @@ export function isPrivate(ctx: Context, path: string, bytes: Buffer | null): boo
  * its start and end go, so indentation and a trailing hard break stay.
  */
 export function appended(existing: string, text: string): string {
-  const nl = existing.includes("\r\n") && !/(^|[^\r])\n/.test(existing) ? "\r\n" : "\n";
-  const added = text.replace(/^([ \t]*\r?\n)+/, "").replace(/(\r?\n[ \t]*)+$/, "");
+  const kinds = new Set(existing.match(/\r\n|\r|\n/g));
+  const nl = kinds.size === 1 ? ([...kinds][0] as string) : "\n";
+  const added = paragraph(text);
   const gap =
     existing === "" || existing.endsWith(`${nl}${nl}`)
       ? ""
@@ -213,6 +220,10 @@ export function appended(existing: string, text: string): string {
         : `${nl}${nl}`;
   return `${existing}${gap}${added}${nl}`;
 }
+
+/** Text to add, without the blank lines around it: its first line's indentation stays (code). */
+const paragraph = (text: string) =>
+  text.replace(/^([ \t]*\r?\n)+/, "").replace(/(\r?\n[ \t]*)+$/, "");
 
 /** Today's date on this Mac, as a daily note's name. */
 function today(now: number): string {
@@ -547,6 +558,7 @@ function savedWithPins(
     path: save.path,
     content: save.text,
     expected: save.expected,
+    whole: true,
   };
   // The Private file first, then the settings: a pin is in one or both, never in neither.
   const isPrivateFile = (o: ChangeOp) => "path" in o && o.path === PRIVATE_PINS;
@@ -568,6 +580,25 @@ function savedWithPins(
     durable,
   };
 }
+
+/** How an editor names a save, the same each time it is tried again over the same version. */
+export const saveNames = {
+  save: z
+    .string()
+    .regex(/^[0-9a-f-]{32,36}$/)
+    .optional()
+    .describe(
+      "A name of your own for this save: tried again with the same one, its answer lost, it goes on from the try that was made",
+    ),
+  attempt: z
+    .number()
+    .int()
+    .min(1)
+    .default(1)
+    .describe(
+      "Which try of the save named this is, counted up each time: one not above the last is refused",
+    ),
+};
 
 export const noteWrite = defineCommand({
   name: "note write",
@@ -592,6 +623,7 @@ export const noteWrite = defineCommand({
       .describe(
         "Make this save a checkpoint of its own, named by the reason: what came before it is checkpointed first",
       ),
+    ...saveNames,
   }),
   output: written.extend({
     /** The checkpoint this save became, with --checkpoint and the server running. */
@@ -602,7 +634,7 @@ export const noteWrite = defineCommand({
   forAgents: "ask",
   clients: ["cli", "browser"],
   needsVault: true,
-  async run(ctx, { note, text, expected, reason, checkpoint }) {
+  async run(ctx, { note, text, expected: read, reason, checkpoint, save, attempt }) {
     const path = fileFor(ctx, note);
     const w = ctx.writer();
     // Looked at on disk, whatever hash was sent: text read from such bytes has lost their letters.
@@ -612,6 +644,20 @@ export const noteWrite = defineCommand({
     const before = checkpoint ? w.read(path) : null;
     // Again, as another app may have saved it meanwhile: nothing is awaited from here to the write.
     refuseNotUtf8(before);
+    // This very save, tried before and its answer lost: the file holds what that try wrote, so this
+    // one goes over it. Known by its name, never by its words, which another window may have saved
+    // too; the writer still checks the file holds exactly that version.
+    const expected =
+      save === undefined
+        ? read
+        : expectedFor(
+            w.records.lastSave(path),
+            { hash: w.hashOf(path), made: w.madeOf(path) },
+            save,
+            attempt,
+            read,
+          );
+    if (expected === undefined) throw new WriteConflict(path, w.hashOf(path));
     // A tag added or taken away may change which pin file a pinned note belongs in: then the save
     // and the move of the pin are one change, so neither can happen without the other.
     const pinOps = pinChange(ctx, path, text);
@@ -624,7 +670,17 @@ export const noteWrite = defineCommand({
           author: AUTHOR,
           reason: reason ?? "Edited",
           mayOpen: "typed",
+          whole: true,
         });
+    if (save !== undefined && !r.changedAfter) {
+      try {
+        const made = w.madeOf(path);
+        if (made && w.hashOf(path) === r.hash)
+          w.records.setLastSave(path, { save, attempt, over: read, hash: r.hash, made }, ctx.now);
+      } catch {
+        // The save is made: without its name, a lost answer is said as a change from elsewhere.
+      }
+    }
     if (!checkpoint) return report(path, r);
     // The checkpoint holds exactly what this save wrote, never what another app wrote after it,
     // and is named only when it surely holds this save over the version it replaced.
@@ -820,6 +876,92 @@ export const dailyShow = defineCommand({
   format: (o) => (o.exists ? o.path : `${o.path} (not written yet)`),
 });
 
+/**
+ * Add a paragraph asked for by name: asked again, it is added only if it is not in. The journal says
+ * which, under a key of the name, the day and the words, so one name never stands for other words.
+ * Where nothing can tell, the words are said not to be in: there twice, never lost.
+ */
+function appendOnce(w: VaultWriter, path: string, text: string, once: string) {
+  const key = `daily-append:${sha256(Buffer.from([once, path, text].join("\0"), "utf8"))}`;
+  const lines = (s: string) => s.replace(/\r\n?/g, "\n").split("\n");
+  const words = lines(paragraph(text));
+  /** How many times they stand in a text as lines of their own, never as part of other words. */
+  const times = (bytes: Buffer | null | undefined) => {
+    const all = lines(bytes?.toString("utf8") ?? "");
+    return all.filter((_, i) => words.every((line, n) => all[i + n] === line)).length;
+  };
+  /** The day's answer if the words were added; if they were not, the note they are to go in. */
+  const look = (): { added: z.infer<typeof written> } | { note: Buffer | null } => {
+    let was = w.changeKeyed(key);
+    if (was && !SETTLED.has(was.state)) {
+      // Left part way, by a crash or a disk that did not confirm: finished first.
+      w.finishLeftovers();
+      was = w.changeKeyed(key);
+    }
+    if (was?.state === "done" || was?.state === "open") {
+      // Added, whatever became of the note since: a note that cannot be read just now is no reason
+      // to say they were not, and have them added again.
+      let hash = "";
+      try {
+        hash = w.hashOf(path) ?? "";
+      } catch {}
+      return { added: { path, hash, changedAfter: false, durable: was.state === "done" } };
+    }
+    // Set aside: another app wrote the note in the same moment, so only the note can say.
+    const aside = was?.state === "needs-you" ? was : undefined;
+    let note: Buffer | null;
+    try {
+      note = w.read(path);
+    } catch (error) {
+      if (!aside) throw error;
+      throw new CommandError("failed", "The day's note cannot be read just now.", { ask: "again" });
+    }
+    // Only now: words already in are said to be in, whatever the note holds since.
+    refuseNotUtf8(note);
+    // Never asked for, or its write failed and was taken back, or was undone. Never judged by the
+    // text then: the same words may be there by another ask, or the user's own.
+    if (!aside) return { note };
+    const file = w.changeInfo(aside.id)?.files[0];
+    const known = file?.op === "create" || !!file?.before;
+    if (note && known && times(note) > times(file?.before))
+      return { added: { path, hash: sha256(note), changedAfter: true, durable: true } };
+    throw new CommandError(
+      "conflict",
+      "The day's note changed while these words were being added, so they were not.",
+    );
+  };
+  const first = look();
+  if ("added" in first) return first.added;
+  // The very note judged above is the one written to: changed since, the write is refused.
+  const bytes = first.note;
+  const content = bytes
+    ? appended(bytes.toString("utf8"), text)
+    : withNoteId(`${paragraph(text)}\n`).text;
+  try {
+    const r = w.change({
+      kind: "daily append",
+      author: AUTHOR,
+      reason: bytes ? "Added a paragraph" : "New daily note",
+      key,
+      // Judged again under the writer's lock: two asks at once add one paragraph.
+      precondition: () => (w.changeKeyed(key)?.state ?? "reversed") === "reversed",
+      ops: [
+        bytes
+          ? { op: "write", path, content, expected: sha256(bytes) }
+          : { op: "create", path, content },
+      ],
+    });
+    return { path, hash: sha256(Buffer.from(content)), changedAfter: false, durable: r.durable };
+  } catch (error) {
+    // The journal says how it ended, never the error: another ask may have added them.
+    const last = look();
+    if ("added" in last) return last.added;
+    throw error;
+  }
+}
+/** How a change can have ended, for good. */
+const SETTLED = new Set(["done", "reversed", "needs-you"]);
+
 export const dailyAppend = defineCommand({
   name: "daily append",
   summary: "Add a paragraph to today's daily note, creating it if needed",
@@ -830,6 +972,13 @@ export const dailyAppend = defineCommand({
       .regex(/^\d{4}-\d{2}-\d{2}$/)
       .optional()
       .describe("Another day, as YYYY-MM-DD"),
+    once: z
+      .string()
+      .regex(/^[0-9a-f-]{8,64}$/)
+      .optional()
+      .describe(
+        "With a date: a name for this request, 8 to 64 digits, letters a to f and hyphens, as a UUID. Asked again with the same one within a week, as when no answer came, the paragraph is not added twice",
+      ),
   }),
   output: written,
   positional: ["text"],
@@ -837,9 +986,15 @@ export const dailyAppend = defineCommand({
   forAgents: "ask",
   clients: ["cli", "browser"],
   needsVault: true,
-  run(ctx, { text, date }) {
+  run(ctx, { text, date, once }) {
     const path = `Daily/${date ?? today(ctx.now)}.md`;
     const w = ctx.writer();
+    if (once) {
+      // Asked again after midnight, "today" would be another day, and the words in both.
+      if (!date)
+        throw new CommandError("usage", "A request with a name needs its day too: --date.");
+      return appendOnce(w, path, text, once);
+    }
     const bytes = w.read(path);
     refuseNotUtf8(bytes);
     const r = bytes
@@ -852,7 +1007,7 @@ export const dailyAppend = defineCommand({
         })
       : w.write({
           path,
-          content: withNoteId(`${text.trim()}\n`).text,
+          content: withNoteId(`${paragraph(text)}\n`).text,
           expected: null,
           author: AUTHOR,
           reason: "New daily note",
@@ -2400,7 +2555,7 @@ export const attach = defineCommand({
       .string()
       .optional()
       .describe("A folder to put it in, if not Attachments; never the trash or a hidden folder"),
-    from: z.string().optional().describe("A file on this Mac to copy in (the CLI only)"),
+    from: z.string().optional().describe("A file on this computer to copy in (the CLI only)"),
     name: z.string().optional().describe("Its name in the vault, if not the file's own"),
     data: z.string().optional().describe("The file's bytes as base64, instead of --from"),
   }),
@@ -2418,7 +2573,7 @@ export const attach = defineCommand({
     if (from !== undefined) {
       // Reading a file from anywhere on the Mac is for you in a terminal, never for a page.
       if ((ctx.options.client ?? "cli") !== "cli")
-        throw new CommandError("refused", "Only the CLI can copy a file from this Mac.");
+        throw new CommandError("refused", "Only the CLI can copy a file from this computer.");
       if (statSync(from).size > MAX_ATTACHMENT)
         throw new CommandError("refused", "That file is over 50 MB.");
       bytes = readFileSync(from);
@@ -2526,7 +2681,7 @@ function askTaskMoveUndo(
   /** Each line's count: a line repeated in a note counts once per time it is written. */
   const lines = (b: Buffer | null) => {
     const n = new Map<string, number>();
-    for (const l of b ? b.toString("utf8").split(/\r?\n/) : [])
+    for (const l of b ? b.toString("utf8").split(/\r\n|\n|\r/) : [])
       if (l.trim() !== "") n.set(l, (n.get(l) ?? 0) + 1);
     return n;
   };

@@ -270,7 +270,8 @@ function card(spec: TrashCardSpec): Tooltip {
           row(
             ...(many ? [] : [back]),
             button("Look at it", "Open the trash at it", () => {
-              close(false);
+              // The focus back at the link first: the sheet takes it from there, and gives it back.
+              close();
               spec.actions.look(first);
             }),
             button("Make a new note", "Make a fresh note for this link and open it", () => {

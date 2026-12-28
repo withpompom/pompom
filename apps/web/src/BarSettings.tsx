@@ -39,6 +39,10 @@ export function useBarSettings(q: string): SettingEntry[] {
   const atHand = usePiece("at-hand");
   const meaning = usePiece("search-meaning");
   const dockApp = usePiece("dock-app");
+  // The page's own list (SettingsPage.tsx): without these two the bar never offered Screenshots,
+  // Captures or the Markdown files rows (review, 8 December 2026).
+  const opened = usePiece("opened-files");
+  const capture = usePiece("capture");
   const [own, setOwn] = useState(false);
   useEffect(() => {
     let live = true;
@@ -53,6 +57,8 @@ export function useBarSettings(q: string): SettingEntry[] {
     const here = {
       pieces: {
         spelling,
+        "opened-files": opened,
+        capture,
         "at-hand": atHand,
         "search-meaning": meaning,
         "dock-app": dockApp,
@@ -65,7 +71,7 @@ export function useBarSettings(q: string): SettingEntry[] {
     // Needs you comes first when named: what waits on you before the settings themselves.
     const needs = found.needs ? settingById("needs") : undefined;
     return needs ? [needs, ...rows.slice(0, MOST - 1)] : rows;
-  }, [q, spelling, atHand, meaning, dockApp, own, things]);
+  }, [q, spelling, opened, capture, atHand, meaning, dockApp, own, things]);
 }
 
 /** "1 thing needs you, 1 to know", or "Nothing needs you now.": the needs row's place line. */

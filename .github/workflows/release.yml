@@ -754,8 +754,18 @@ jobs:
           (cd dist && sha256sum -c SHA256SUMS)
       - name: Make the draft
         run: |
-          if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
-            echo "A release for $TAG already exists; nothing is changed."
+          # Every release, drafts included (this job's token can push, so it sees drafts), all pages:
+          # go on only when the list came back whole and no release has this tag's name. A failed
+          # lookup is never read as "none" (docs/release-mac-fallback-plan.md, part 2b).
+          if ! answer=$(gh release list --repo "$REPO" --limit 100000 --json tagName \
+            --jq 'if length >= 100000 then "full" elif any(.[]; .tagName == env.TAG) then "exists" else "absent" end'); then
+            echo "The list of releases could not be read (GitHub's answer is above); nothing is changed."
+            exit 1
+          fi
+          # Only the one answer "absent", from a list read whole, makes the draft: "exists", "full" (the
+          # list reached its limit, so may not be whole) and anything else stop.
+          if [ "$answer" != "absent" ]; then
+            echo "A release for $TAG may already exist (the list said: $answer); nothing is changed."
             exit 1
           fi
           {

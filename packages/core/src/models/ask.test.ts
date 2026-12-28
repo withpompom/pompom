@@ -1,8 +1,10 @@
 // Ask end to end with a fake model: what each call carries, citations checked, sources checked
 // again before showing and saving, hostile text kept as plain text, and saving with LEAP's labels.
 import {
+  existsSync,
   mkdirSync,
   mkdtempSync,
+  readdirSync,
   readFileSync,
   renameSync,
   rmSync,
@@ -13,6 +15,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { parse as parseYaml } from "yaml";
+import { trashOps } from "../files/trash.ts";
 import { parseNote } from "../markdown/parse.ts";
 import { quoted } from "../privacy/cited-words.ts";
 import { QuoteFingerprints } from "../privacy/quotes.ts";
@@ -183,6 +186,73 @@ describe("the words of a link that reaches a private note never go to the model"
     const { bytes } = await sent();
     expect(bytes).toContain("see Clip, Not Written Yet, (a note left out) and");
     expect(bytes).not.toMatch(/Not Written Either|lost/);
+  });
+
+  test("a link to a private note now in Pompom's trash does not, by its name or its alias; one to a public note there does", async () => {
+    put("Private/Tall Ship.md", "---\naliases: [The Clipper]\n---\n# Tall Ship\n");
+    put("Rowing.md", "# Rowing\n\nOars. #health\n");
+    put("Regatta.md", "# Regatta\n\nSails.\n");
+    put(
+      "World models.md",
+      "# World models\n\nA world model is a learned simulator: [[Tall Ship]], [[The Clipper|the ship]], [rows](Rowing.md) and [[Regatta]].\n",
+    );
+    index.sync();
+    for (const [path, priv] of [
+      ["Private/Tall Ship.md", true],
+      ["Rowing.md", true],
+      ["Regatta.md", false],
+    ] as const) {
+      const { ops } = trashOps(writer, path, { author: "you", private: priv, now: Date.now() });
+      writer.change({ kind: "trash", author: "you", reason: "Moved to the trash", ops });
+    }
+    const { bytes } = await sent();
+    expect(bytes).toContain("and Regatta.");
+    expect(bytes).not.toMatch(/Tall|Clipper|the ship|rows|Rowing/);
+  });
+
+  test("nor one whose tag was marked private since, one named by its title, or any while the trash cannot be read", async () => {
+    put("Crew.md", "# Crew\n\nNames. #crew\n");
+    put("Private/Ship.md", "---\ntitle: North Berth\n---\n# Ship\n");
+    put(
+      "World models.md",
+      "# World models\n\nA world model is a learned simulator: [[Crew]], [[North Berth]] and [[Not yet]].\n",
+    );
+    index.sync();
+    for (const [path, priv] of [
+      ["Crew.md", false],
+      ["Private/Ship.md", true],
+    ] as const) {
+      const { ops } = trashOps(writer, path, { author: "you", private: priv, now: Date.now() });
+      writer.change({ kind: "trash", author: "you", reason: "Moved to the trash", ops });
+    }
+    const first = (await sent()).bytes;
+    expect(first).toContain("Crew");
+    expect(first).toContain("Not yet");
+    expect(first).not.toContain("North Berth");
+    put("pompom.yaml", `version: 1\nid: ${VAULT_ID}\nprivate_tags: [health, crew]\n`);
+    expect((await sent()).bytes).not.toMatch(/Crew|North Berth/);
+    // A saved copy not all there yet, as a sync may leave it, under tags not yet asked about.
+    const crew = readdirSync(join(root, ".trash")).find((id) =>
+      existsSync(join(root, ".trash", id, "files/Crew.md")),
+    ) as string;
+    const copy = join(root, ".trash", crew, "files/Crew.md");
+    const whole = readFileSync(copy);
+    writeFileSync(copy, "");
+    put("pompom.yaml", `version: 1\nid: ${VAULT_ID}\nprivate_tags: [health, crew, sails]\n`);
+    expect((await sent()).bytes).not.toMatch(/Crew|North Berth|Not yet/);
+    writeFileSync(copy, whole);
+    expect((await sent()).bytes).toContain("Not yet");
+    // A deletion whose manifest is damaged counts as private; with its file gone, nobody can say.
+    const trash = join(root, ".trash");
+    const ship = readdirSync(trash).find((id) =>
+      existsSync(join(trash, id, "files/Private/Ship.md")),
+    ) as string;
+    writeFileSync(join(trash, ship, "manifest.yaml"), "{");
+    const damaged = (await sent()).bytes;
+    expect(damaged).not.toContain("North Berth");
+    expect(damaged).toContain("Not yet");
+    rmSync(join(trash, ship, "files/Private/Ship.md"));
+    expect((await sent()).bytes).not.toContain("Not yet");
   });
 
   test("a link to a private note's old place, or that ends in its name, does not", async () => {

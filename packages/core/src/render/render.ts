@@ -27,7 +27,7 @@ import rehypeHighlight from "rehype-highlight";
 import rehypeKatex from "rehype-katex";
 import rehypeRaw from "rehype-raw";
 import rehypeSanitize from "rehype-sanitize";
-import remarkRehype from "remark-rehype";
+import remarkRehype, { defaultHandlers, type Options as RehypeOptions } from "remark-rehype";
 import { unified } from "unified";
 import { EXIT, SKIP, visit } from "unist-util-visit";
 import { OLD_SECTIONS, SECTION } from "../filing/section.ts";
@@ -35,16 +35,21 @@ import { textRuns } from "../find/runs.ts";
 import { piecesIn, type ShownRun } from "../find/spans.ts";
 import { findHeading } from "../links/heading-path.ts";
 import type { ResolvedLink } from "../links/resolve.ts";
+import { addressPlaces } from "../markdown/address-places.ts";
 import { hangOf, languageOf } from "../markdown/code-lines.ts";
 import { unsafeMermaid } from "../markdown/mermaid-safe.ts";
 import { type LinkRef, localUrl, parseNote, type ShownRef, textOf } from "../markdown/parse.ts";
 import { pictureCaption, pictureSize } from "../markdown/pictures.ts";
 import type { WikiLink } from "../markdown/remark-obsidian.ts";
+import { type EmptyCells, MOST_EMPTY_CELLS, mayFill } from "../tables/kinds.ts";
 import { digestOf, mapCell, type TableMap } from "../tables/map.ts";
 import type { Align } from "../tables/reader.ts";
+import { LEAD_ENDS, LEAD_TIME } from "../tasks/lead-time.ts";
 import { parserToEditor } from "./positions.ts";
 
 export interface RenderEnvironment {
+  /** The empty cells the page's tables, and those it embeds, may still be filled up with: `renderNote`'s own, unless given. */
+  emptyCells?: EmptyCells;
   /**
    * The editor's folded months in an "Echoes from your daily notes" section (night filing): months before `now`
    * not in `open` are folded there, so their entries are left out of this render and drawn when
@@ -229,6 +234,8 @@ export interface RenderLink {
   picture?: boolean;
   /** The folder of the note a link reaches, when another note has the same name: shown beside it. */
   folder?: string;
+  /** In a task's line: the day core reads this link as, or null when it looks like one and is none. */
+  day?: string | null;
   /**
    * A reference link (`[words][ref]`), whose address is in a definition elsewhere in the note: any
    * edit may change what it leads to.
@@ -236,6 +243,8 @@ export interface RenderLink {
   reference?: boolean;
 }
 
+/** A `!` and a time at the start of a task's words. */
+const TASK_LEAD = new RegExp(`^(\\s*)(!\\s*)?(${LEAD_TIME})${LEAD_ENDS}`);
 const MONTH_WORDS = [
   "Jan",
   "Feb",
@@ -952,6 +961,24 @@ function monthOfHeading(text: string): string | null {
   return m ? `${m[3]}-${String(MONTHS.indexOf(m[2] as string) + 1).padStart(2, "0")}` : null;
 }
 
+/**
+ * How a table's row is drawn: filled up with empty cells to the header's width while the page may,
+ * then with the cells it has and one empty one. That one is for the parser: a cell closes what raw
+ * HTML left open in the cell before it, so without it a page would lose words and pictures its rows
+ * hold, and a file only a private note shows would be missed (Claude review, 25 December 2026).
+ */
+const tableRow =
+  (allowance: EmptyCells | undefined): typeof defaultHandlers.tableRow =>
+  (state, node, parent) => {
+    if (!allowance || parent?.type !== "table")
+      return defaultHandlers.tableRow(state, node, parent);
+    const held = node.children.length;
+    if (mayFill(allowance, (parent.align?.length ?? 0) - held))
+      return defaultHandlers.tableRow(state, node, parent);
+    const align = parent.align?.slice(0, held + 1) ?? [];
+    return defaultHandlers.tableRow(state, node, { ...parent, align });
+  };
+
 /** Render a note, or part of it, to a hast tree. */
 function renderTree(
   path: string,
@@ -1018,7 +1045,7 @@ function renderTree(
   // shows; only the entries go, the headings and anything else in the section stay.
   if (anchor === undefined && stack.length === 1 && env.days) {
     const days = env.days;
-    const lines = source.normalize("NFC").replace(/\r\n?/g, "\n").split("\n");
+    const lines = parsedCopy(source).split("\n");
     const lineOf = (n: RootContent) => lines[(n.position?.start.line ?? 0) - 1] ?? "";
     const owns = editorOwns(lines);
     if (owns !== undefined) {
@@ -1084,7 +1111,7 @@ function renderTree(
   /** Blank lines before a block, by where it starts in the text. */
   const roomAt = new Map<number, number>();
   if (env.asNote && anchor === undefined && stack.length === 1) {
-    const text = source.normalize("NFC").replace(/\r\n?/g, "\n");
+    const text = parsedCopy(source);
     for (let i = 1; i < children.length; i++) {
       const prev = children[i - 1] as RootContent;
       const node = children[i] as RootContent;
@@ -1139,7 +1166,7 @@ function renderTree(
       const para = item.children[0];
       const first = para?.type === "paragraph" ? para.children[0] : undefined;
       if (first?.type !== "text") return;
-      const m = /^(\s*)(!\s*)?(\d{1,2}:\d{2})(?![\d:])(?!\s*[ap]\.?m\b)/.exec(first.value);
+      const m = TASK_LEAD.exec(first.value);
       if (!m || !para || para.type !== "paragraph") return;
       // Each piece keeps where it is in the text, for the render map's runs of words.
       const start = first.position?.start;
@@ -1177,7 +1204,9 @@ function renderTree(
 
   // Each task's box says where its `[ ]` is, so the page can tick it. Only in the note itself.
   if (env.editable && anchor === undefined && stack.length === 1) {
-    const parsed = source.normalize("NFC").replace(/\r\n?/g, "\n");
+    const parsed = parsedCopy(source);
+    const mark = markOf(source);
+    const placed = parserToEditor(source.slice(mark));
     visit(tree, "listItem", (item: ListItem) => {
       const start = item.position?.start.offset;
       if (typeof item.checked !== "boolean" || start === undefined) return;
@@ -1187,7 +1216,7 @@ function renderTree(
         ...item.data,
         hProperties: {
           ...((item.data as { hProperties?: Properties } | undefined)?.hProperties ?? {}),
-          dataTask: `${nonce}:${start + m[0].length - 3}`,
+          dataTask: `${nonce}:${placed(start + m[0].length - 3) + mark}`,
         },
       };
     });
@@ -1200,7 +1229,7 @@ function renderTree(
     map && env.editable && anchor === undefined && stack.length === 1 ? map : undefined;
   if (mapped) {
     // The parser's copy of the text, which the tree's positions are in.
-    const parsedText = source.normalize("NFC").replace(/\r\n?/g, "\n");
+    const parsedText = parsedCopy(source);
     const record = (node: Nodes, kind: RenderBlock["kind"], extra: Partial<MapRecord> = {}) => {
       const from = node.position?.start.offset;
       const to = node.position?.end.offset;
@@ -1276,9 +1305,15 @@ function renderTree(
   // The note's own links and pictures, so what core makes of each joins the map. Marked with this
   // render's nonce, so a `data-link` written in the note's HTML is never taken for one.
   const links = mapped ? linksOut : undefined;
+  // An address in brackets that are no link has no place of its own: it would look like a link and
+  // never open.
+  const places = links
+    ? addressPlaces(tree, source.normalize("NFC").replace(/\r\n?/g, "\n"))
+    : undefined;
   const recordLink = (node: Nodes, outcome: LinkOutcome) => {
-    const from = node.position?.start.offset;
-    const to = node.position?.end.offset;
+    const place = node.type === "link" ? places?.get(node) : undefined;
+    const from = node.position?.start.offset ?? place?.from;
+    const to = node.position?.end.offset ?? place?.to;
     if (links && from !== undefined && to !== undefined) links.push({ from, to, ...outcome });
   };
   const written: Nodes[] = [];
@@ -1370,7 +1405,10 @@ function renderTree(
     .use(remarkRehype, {
       allowDangerousHtml: true,
       clobberPrefix: "",
-      ...(env.asNote ? { handlers: { footnoteDefinition: inPlace(footnoteNumbers(tree)) } } : {}),
+      handlers: {
+        tableRow: tableRow(env.emptyCells),
+        ...(env.asNote ? { footnoteDefinition: inPlace(footnoteNumbers(tree)) } : {}),
+      } as NonNullable<RehypeOptions["handlers"]>,
     })
     .use(rehypeRaw)
     .runSync(tree as never) as HastRoot;
@@ -1388,7 +1426,7 @@ function renderTree(
   // from the whole note's parse so references, footnotes and ids are the page's own. Each run of
   // nodes is wrapped for the sanitiser, then unwrapped and kept (`nodes`). A block whose elements
   // enclose markdown written after it (an open <div> before a paragraph) reaches as far as they do.
-  if (mapped) claimHtml(parsed, mapped, nonce, source.normalize("NFC").replace(/\r\n?/g, "\n"));
+  if (mapped) claimHtml(parsed, mapped, nonce, parsedCopy(source));
   const hast = unified()
     .use(rehypeSanitize, SCHEMA)
     .runSync(parsed as never) as HastRoot;
@@ -3000,7 +3038,10 @@ export function renderedHrefs(text: string): { href: string; picture: boolean }[
     .use(remarkRehype, {
       allowDangerousHtml: true,
       clobberPrefix: "",
-      handlers: { footnoteDefinition: inPlace(footnoteNumbers(tree)) },
+      handlers: {
+        tableRow: tableRow({ left: MOST_EMPTY_CELLS }),
+        footnoteDefinition: inPlace(footnoteNumbers(tree)),
+      } as NonNullable<RehypeOptions["handlers"]>,
     })
     .use(rehypeRaw)
     .use(rehypeSanitize, SCHEMA)
@@ -3014,7 +3055,21 @@ export function renderedHrefs(text: string): { href: string; picture: boolean }[
   return out;
 }
 
-export function renderNote(path: string, source: string, env: RenderEnvironment): Rendered {
+/** 1 when a byte order mark comes first: the editor holds it as a character, the parser does not. */
+const markOf = (source: string) => (source.startsWith("\uFEFF") ? 1 : 0);
+
+/** The parser's copy of a note's text, which the tree's positions are in: no byte order mark first. */
+const parsedCopy = (source: string) =>
+  source
+    .replace(/^\uFEFF/, "")
+    .normalize("NFC")
+    .replace(/\r\n?/g, "\n");
+
+export function renderNote(path: string, source: string, given: RenderEnvironment): Rendered {
+  const env: RenderEnvironment = {
+    ...given,
+    emptyCells: given.emptyCells ?? { left: MOST_EMPTY_CELLS },
+  };
   const warnings: string[] = [];
   try {
     const map: MapRecord[] = [];
@@ -3031,8 +3086,11 @@ export function renderNote(path: string, source: string, env: RenderEnvironment)
     );
     if (!env.editable) return { html: toHtml(tree), title, warnings };
     // The map in the editor's positions; each block's elements say where they are.
-    const at = parserToEditor(source);
-    const parsedText = source.normalize("NFC").replace(/\r\n?/g, "\n");
+    // The parser counts from after a byte order mark; the editor holds it as a character.
+    const mark = markOf(source);
+    const placed = parserToEditor(source.slice(mark));
+    const at = (pos: number) => placed(pos) + mark;
+    const parsedText = parsedCopy(source);
     const blocks: RenderBlock[] = map.map((r) => {
       const table = r.table && tableMapOf(r.table, parsedText, at);
       const from = at(r.from);
@@ -3059,7 +3117,7 @@ export function renderNote(path: string, source: string, env: RenderEnvironment)
     const links: RenderLink[] = written
       .map((l) => ({ ...l, from: at(l.from), to: at(l.to) }))
       .sort((a, b) => a.from - b.from || b.to - a.to);
-    const parsed = source.normalize("NFC").replace(/\r\n?/g, "\n");
+    const parsed = parsedText;
     let alone = 0;
     map.forEach((r, i) => {
       if (!DRAWN_WHOLE.has(r.kind)) return;

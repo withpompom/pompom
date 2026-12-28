@@ -355,6 +355,41 @@ describe("reading Apple Notes exports", () => {
     }
   });
 
+  it("keeps the words round a picture in a link, in Markdown", () => {
+    rmSync(join(source, "json"), { recursive: true });
+    writeFileSync(join(source, "files/scan.pdf"), "%PDF synthetic original");
+    writeFileSync(
+      join(source, "Note.md"),
+      [
+        "# Note",
+        "[Do not approve ![Preview](files/diagram.svg) until **Friday**](files/scan.pdf)",
+        "[Before ![Shown](files/diagram.svg) after](https://example.com/a)",
+        "[**![Bold](files/diagram.svg)**](https://example.com/b)",
+        "[Lost ![Here](files/diagram.svg) file](files/none.pdf)",
+        "[Named ![Ref][pic] words][page]",
+        "[pic]: files/diagram.svg\n[page]: https://example.com/c",
+        "",
+      ].join("\n\n"),
+    );
+    const apple = readAppleNotes(source);
+    try {
+      const text = noteText(apple, "Note.md");
+      const shown = (alt: string) => `!\\[${alt}\\]\\([^)]*diagram\\.svg[^)]*\\)`;
+      for (const line of [
+        `^\\[Do not approve ${shown("Preview")} until \\*\\*Friday\\*\\*\\]\\([^)]*scan\\.pdf[^)]*\\)$`,
+        `^\\[Before ${shown("Shown")} after\\]\\(<https://example\\.com/a>\\)$`,
+        `^\\[\\*\\*${shown("Bold")}\\*\\*\\]\\(<https://example\\.com/b>\\)$`,
+        `^Missing attachment: Lost ${shown("Here")} file$`,
+        `^\\[Named ${shown("Ref")} words\\]\\(<https://example\\.com/c>\\)$`,
+      ])
+        expect(text).toMatch(new RegExp(line, "m"));
+      expect(text).not.toContain("\0");
+      expect(text).not.toContain("](files/");
+    } finally {
+      apple.close();
+    }
+  });
+
   it("keeps literal hashtags in the body without presenting them as exported native tags", () => {
     rmSync(source, { recursive: true });
     mkdirSync(source);

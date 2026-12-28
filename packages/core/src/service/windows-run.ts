@@ -207,7 +207,7 @@ export function keeperScript(o: {
 ' failure, and removes itself when Pompom has been removed.
 Option Explicit
 Const RUN_VALUE = ${vbsString(`${RUN_KEY_WSH}\\${o.name}`)}
-Dim sh, fso, env, program, line, code, delay, waited, began, said
+Dim sh, fso, env, program, line, code, delay, waited, began, said, refused, wentBack
 Set sh = CreateObject("WScript.Shell")
 Set fso = CreateObject("Scripting.FileSystemObject")
 program = ${vbsString(first)}
@@ -268,9 +268,14 @@ Function TrialDir()
   If k >= ${TRIAL_STARTS} And fso.FileExists(VERSIONS & vFrom & "\\libexec\\node.exe") Then
     Set f = fso.CreateTextFile(ROOT & "\\update-back-" & id, True)
     f.Close
-    Set f = fso.OpenTextFile(${vbsString(o.log)}, 8, True)
-    f.WriteLine "Pompom " & vTo & " did not start ${TRIAL_STARTS} times, so the keeper starts " & vFrom & "."
-    f.Close
+    ' Said once for each trial: with the version before it refused too, every try comes through here,
+    ' and only a server that starts trims the log.
+    If wentBack <> id Then
+      wentBack = id
+      Set f = fso.OpenTextFile(${vbsString(o.log)}, 8, True)
+      f.WriteLine "Pompom " & vTo & " did not start ${TRIAL_STARTS} times, so the keeper starts " & vFrom & "."
+      f.Close
+    End If
     Err.Clear
     TrialDir = VERSIONS & vFrom & "\\"
   Else
@@ -295,11 +300,13 @@ End Function
     : ""
 }
 
+' Gone only when Windows says the value is not found (80070002, for a value or its key gone): a read
+' that failed for another reason never ends the keeper.
 Function StillInstalled()
   Dim v
   On Error Resume Next
   v = sh.RegRead(RUN_VALUE)
-  StillInstalled = (Err.Number = 0)
+  StillInstalled = (Err.Number <> &H80070002)
   Err.Clear
 End Function
 
@@ -321,7 +328,21 @@ Sub SayDamaged()
   f.Close
 End Sub
 
+' Windows could not start the program at all: said once until a start is let through, by its number, since the words Windows
+' gives are in its own language and the log is written as plain text.
+Sub SayRefused(number)
+  Dim f
+  If refused Then Exit Sub
+  refused = True
+  On Error Resume Next
+  Set f = fso.OpenTextFile(${vbsString(o.log)}, 8, True)
+  f.WriteLine "Windows could not start Pompom (error " & Hex(number) & "). The keeper goes on trying."
+  f.Close
+End Sub
+
 said = False
+refused = False
+wentBack = ""
 delay = 2
 Do
   waited = 0
@@ -333,7 +354,18 @@ Do
   If Not StillInstalled() Then WScript.Quit 0
   If fso.FileExists(${programNow}) Then
     began = Now
+    ' Run raises an error, not an exit code, when Windows refuses the program (a damaged file, one
+    ' held by another program). Unguarded, that ended the keeper: a failed start like any other.
+    code = 1
+    On Error Resume Next
     code = sh.Run(${root ? "Through(line, TrialDir(), True)" : "line"}, 0, True)
+    If Err.Number <> 0 Then
+      SayRefused Err.Number
+    Else
+      refused = False
+    End If
+    Err.Clear
+    On Error GoTo 0
     If code = 0 Then WScript.Quit 0
     If Not StillInstalled() Then WScript.Quit 0
     If DateDiff("s", began, Now) > 120 Then delay = 2

@@ -59,10 +59,12 @@ describe("renaming the old sections", () => {
   it("leaves a note not saved as UTF-8 as it is, and renames the rest (18 December 2026)", () => {
     const d = disk({ "A.md": old("A") });
     const look = (d.writer as { read: (p: string) => Buffer | null }).read;
-    const latin1 = Buffer.from(old("Caf\u00e9"), "latin1");
-    (d.writer as { read: (p: string) => Buffer | null }).read = (p) =>
-      p === "Old.md" ? latin1 : look(p);
-    expect(renameOldSections(["Old.md", "A.md"], d.writer, "Pompom")).toBe(1);
+    const others: Record<string, Buffer> = {
+      "Old.md": Buffer.from(old("Caf\u00e9"), "latin1"),
+      "Wide.md": Buffer.from(old("Wide"), "utf16le"),
+    };
+    (d.writer as { read: (p: string) => Buffer | null }).read = (p) => others[p] ?? look(p);
+    expect(renameOldSections(["Old.md", "Wide.md", "A.md"], d.writer, "Pompom")).toBe(1);
     expect(d.changes[0]?.ops.map((op) => op.path)).toEqual(["A.md"]);
   });
   it("looks again when a note changed between the look and the write", () => {

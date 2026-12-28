@@ -49,12 +49,17 @@ describe("the story card's words about a repeat (plan section 7)", () => {
       "- [ ] Next renewal [[Daily/2026-12-27|Sun 27 Dec]] (@2026-12-25 09:00)",
       "- [ ] 09:00 read [the list](https://example.com/weekly) and `every`",
       "- [ ] 09:00 see https://example.com/daily",
+      "- [ ] 09:00 see https://example.com/daily，好",
+      "- [ ] 09:00 看 <https://example.com/a，每天>",
       "- [ ] 09:00 read ``daily`` and email daily@example.com",
       `- [ ] 09:00 ${"[".repeat(8000)} daily@example.com`,
     ]) {
       expect(say([line], 1, { withReminder: true }), line).toBeNull();
       expect(say([line], 1, { withReminder: true, on: false }), line).toBeNull();
     }
+    expect(say(["- [ ] 09:00 看 https://example.com/a，每天"], 1, { withReminder: true })).toMatch(
+      /^Its words ask to repeat/,
+    );
     expect(say(["- [ ] 09:00 daily walk [[Daily/2026-12-27]]"], 1, { withReminder: true })).toMatch(
       /^Its words ask to repeat/,
     );

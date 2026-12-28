@@ -104,8 +104,8 @@ const SCHEMA = {
   /** Hours when only reminders marked ! interrupt, such as "22:00-07:30"; the rest wait. */
   /**
    * Each move in from another notebook (docs/migrate-plan.md): its id, a neutral label, the source
-   * by a hash only, how many files, whether it was undone, and the notes whose tasks stay quiet,
-   * by a hash of their paths, so no name is in this file.
+   * by a hash only, how many files, whether it was undone, and what stays quiet: a note's tasks, by
+   * a hash of its path, or one task (tasks/quiet.ts), so no name and no words are in this file.
    */
   migrations: {
     check: z.array(
@@ -121,6 +121,7 @@ const SCHEMA = {
           from: z.enum(SOURCE_KINDS).optional(),
           note: z.string().optional(),
           done: z.number().int().min(0).optional(),
+          landed: z.number().int().min(0).optional(),
           own: z.array(z.string().regex(/^[0-9a-f]{64}$/)).optional(),
           quiet: z.array(z.string().regex(/^[0-9a-f]{16,64}$/)).optional(),
           keptQuiet: z.array(z.string().regex(/^[0-9a-f]{16,64}$/)).optional(),
@@ -132,18 +133,17 @@ const SCHEMA = {
   quiet_hours: {
     check: z.union([
       z.literal("off"),
-      z.string().regex(/^([01]\d|2[0-3]):[0-5]\d-([01]\d|2[0-3]):[0-5]\d$/, "as 22:00-07:30"),
+      z.string().regex(/^([01]\d|2[0-3]):[0-5]\d-([01]\d|2[0-3]):[0-5]\d$/),
     ]),
+    hint: "off, or hours such as 22:00-07:30",
     fallback: "off",
   },
   // The morning notice of the day's tasks with no time (docs/reminders-review-plan.md, B4): on
   // at 09:00 by default (5 November 2026), another time, or off.
   morning_notice: {
     // Before 18:00, This evening: a later one would come after the day's work.
-    check: z.union([
-      z.literal("off"),
-      z.string().regex(/^(0\d|1[0-7]):[0-5]\d$/, "as 09:00, before 18:00"),
-    ]),
+    check: z.union([z.literal("off"), z.string().regex(/^(0\d|1[0-7]):[0-5]\d$/)]),
+    hint: "off, or a time before 18:00 such as 09:00",
     fallback: "09:00",
   },
 } as const;
@@ -220,6 +220,8 @@ export interface MigrationRecord {
   note?: string;
   /** How many of its files had arrived, in the order of its lists. */
   done?: number;
+  /** Of those, how many surely had: the rest are the batch that was being written. */
+  landed?: number;
   /** The hashes its own note and lists had as written. */
   own?: string[];
   quiet?: string[];
@@ -249,6 +251,20 @@ export function readSettings(vault: Vault): SettingsRead {
     return parseSettings(null);
   }
   return parseSettings(bytes);
+}
+
+/**
+ * What a setting can be, in plain words, where there is something to say: its own hint, or the few
+ * values it takes. Never the checker's own words, nor the values of one part of a longer setting.
+ */
+function canBe(name: SettingName, issue: z.core.$ZodIssue | undefined): string {
+  const spec = SCHEMA[name];
+  if ("hint" in spec) return `it can be ${spec.hint}`;
+  if (issue?.code !== "invalid_value" || issue.path.length > 0) return "";
+  const all = issue.values.map(String);
+  return all.length === 1
+    ? `it can only be ${all[0]}`
+    : `it can be ${all.slice(0, -1).join(", ")} or ${all.at(-1)}`;
 }
 
 /** Settings from the file's bytes, or null for no file, as readSettings reads them. */
@@ -288,8 +304,9 @@ export function parseSettings(bytes: Buffer | null): SettingsRead {
           : parsed.data;
     } else {
       invalid.push(name as SettingName);
+      const can = canBe(name as SettingName, parsed.error.issues[0]);
       problems.push(
-        `"${name}" makes no sense as written (${parsed.error.issues[0]?.message}); the usual value is used until it is fixed.`,
+        `"${name}" makes no sense as written${can && ` (${can})`}; the usual value is used until it is fixed.`,
       );
     }
   }
@@ -331,10 +348,10 @@ function defaults(): Settings {
 /** A setting's value as it will be kept, or an error saying why it cannot be. */
 export function checkSetting(name: SettingName, value: unknown): unknown {
   const parsed = SCHEMA[name].check.safeParse(value);
-  if (!parsed.success)
-    throw new Error(
-      `"${name}" cannot be ${JSON.stringify(value)}: ${parsed.error.issues[0]?.message}`,
-    );
+  if (!parsed.success) {
+    const can = canBe(name, parsed.error.issues[0]);
+    throw new Error(`"${name}" cannot be ${JSON.stringify(value)}${can && `: ${can}`}.`);
+  }
   return parsed.data;
 }
 
@@ -382,6 +399,13 @@ export function ensureVaultId(writer: VaultWriter): string {
   setSetting(writer, "id", id, { author: "pompom" });
   return id;
 }
+
+/**
+ * A note as Pompom makes one with nothing in it yet: an id it made at most, and no words. Any other
+ * id or property is something set by someone, so a note with one is never taken as blank.
+ */
+export const isBlankNote = (text: string): boolean => BLANK.test(text);
+const BLANK = new RegExp(String.raw`^(?:---\r?\nid: [${ALPHABET}]{10}\r?\n---(?:\r?\n|$))?\s*$`);
 
 /**
  * Add an `id` property to a note Pompom is creating, keeping any properties it already has as

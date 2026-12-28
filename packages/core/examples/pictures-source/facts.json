@@ -1,0 +1,30 @@
+[
+  {
+    "name": "trip-1.png",
+    "size": "1200x900",
+    "kb": 112,
+    "meanLuma": 152,
+    "shareOver230": "0.00%"
+  },
+  {
+    "name": "trip-2.png",
+    "size": "1200x900",
+    "kb": 110,
+    "meanLuma": 152,
+    "shareOver230": "0.00%"
+  },
+  {
+    "name": "trip-3.png",
+    "size": "1200x900",
+    "kb": 129,
+    "meanLuma": 136,
+    "shareOver230": "0.00%"
+  },
+  {
+    "name": "cooking-1.png",
+    "size": "1600x1000",
+    "kb": 311,
+    "meanLuma": 132,
+    "shareOver230": "0.00%"
+  }
+]

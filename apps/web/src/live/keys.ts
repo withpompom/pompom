@@ -3,11 +3,18 @@
 
 import { insertNewlineContinueMarkup } from "@codemirror/lang-markdown";
 import { syntaxTree } from "@codemirror/language";
-import { type ChangeSpec, EditorSelection, EditorState, Prec } from "@codemirror/state";
+import {
+  type ChangeSpec,
+  EditorSelection,
+  EditorState,
+  Prec,
+  type Transaction,
+} from "@codemirror/state";
 import { EditorView, keymap } from "@codemirror/view";
 import type { SyntaxNode } from "@lezer/common";
 import { blockIdIn } from "./blockIds.ts";
-import { itemAbove, listImeKey } from "./listKeys.ts";
+import { enterWithout } from "./continueMarkup.ts";
+import { grownRest, itemAbove, listImeKey } from "./listKeys.ts";
 import { listWordsStart, listWriting } from "./listMarks.ts";
 import { plainHeading } from "./plain.ts";
 import { boxOf, tickChanges } from "./repeatTick.ts";
@@ -292,12 +299,38 @@ function lineDown(view: EditorView) {
     return true;
   }
   if (!hidden || before === "") return false;
-  const br = state.lineBreak.length;
   // With the heading's words; before the opening marks, beside them rather than in them.
   const to = r.head - (hidden[2] ?? "").length;
   view.dispatch({
     changes: { from: at, insert: state.lineBreak },
-    selection: { anchor: to + br },
+    // A line break is one place in the document, however the file writes it.
+    selection: { anchor: to + 1 },
+    scrollIntoView: true,
+    userEvent: "input",
+  });
+  return true;
+}
+
+/**
+ * Enter before a footnote's first words: they go down a line and stay the footnote's, four columns
+ * in. With no indent they left it, and its later paragraphs became code (19 December 2026).
+ */
+export function footnoteDown(view: EditorView) {
+  const { state } = view;
+  const r = state.selection.main;
+  if (!r.empty || state.selection.ranges.length > 1) return false;
+  const line = state.doc.lineAt(r.head);
+  if (r.head >= line.to || inCodeBlock(state, line.from + 1)) return false;
+  const before = /^((?:[ \t]*>[ \t]?)*[ \t]*)\[\^[^\]\s]+\]:[ \t]*$/.exec(
+    state.sliceDoc(line.from, r.head),
+  );
+  if (!before) return false;
+  const lead = `${before[1]}    `;
+  const spaces = /^[ \t]*/.exec(state.sliceDoc(r.head, line.to))?.[0].length ?? 0;
+  view.dispatch({
+    changes: { from: r.head, to: r.head + spaces, insert: state.lineBreak + lead },
+    // A line break is one place in the document, however the file writes it.
+    selection: { anchor: r.head + 1 + lead.length },
     scrollIntoView: true,
     userEvent: "input",
   });
@@ -314,9 +347,11 @@ function taskAbove(view: EditorView) {
 
 /**
  * Enter in a list item, a task or a quote continues it, as in Obsidian. Splitting an item, the text
- * moved to the new item loses the spaces it started with.
+ * moved to the new item loses the spaces it started with, in the same change as the new line: one
+ * Cmd-Z gives back the words and the space between them (18 December 2026: the space went in a step
+ * of its own, so one Cmd-Z left two words joined).
  */
-function continueMarkup(view: EditorView) {
+export function continueMarkup(view: EditorView) {
   const { state } = view;
   const r = state.selection.main;
   if (r.empty && state.selection.ranges.length === 1) {
@@ -334,10 +369,41 @@ function continueMarkup(view: EditorView) {
       spaces > 0 &&
       spaces < rest.length &&
       /^\s*(?:[-*+]|\d+[.)])\s/.test(line.text)
-    )
-      view.dispatch({ changes: { from: r.head, to: r.head + spaces } });
+    ) {
+      // A note with Windows line ends keeps the two steps: what carries a hidden id back to its line
+      // (blockIds.ts, seriesId.ts) writes a bare "\n" there, which one change would leave in the
+      // file (Codex's review).
+      if (state.lineBreak !== "\n")
+        view.dispatch({ changes: { from: r.head, to: r.head + spaces } });
+      else {
+        const spec = enterWithout(state, spaces);
+        if (!spec) return false;
+        continued(view, state.update(spec));
+        return true;
+      }
+    }
   }
-  return insertNewlineContinueMarkup(view);
+  return insertNewlineContinueMarkup({
+    state: view.state,
+    dispatch: (tr) => continued(view, tr),
+  });
+}
+
+/** The new item made, with what a wider number (9. to 10.) holds moved along, in the same step. */
+function continued(view: EditorView, tr: Transaction) {
+  const at = tr.startState;
+  const moved = at.facet(listWriting) ? grownRest(at, tr.changes) : [];
+  if (moved.length === 0) return view.dispatch(tr);
+  // The filters have seen the key's own change already.
+  const then = at.changes(moved).map(tr.changes);
+  view.dispatch({
+    changes: tr.changes.compose(then),
+    ...(tr.selection ? { selection: tr.selection.map(then, 1) } : {}),
+    effects: tr.effects,
+    scrollIntoView: true,
+    userEvent: "input",
+    filter: false,
+  });
 }
 
 const URL_ONLY = /^(https?:\/\/|mailto:)\S+$/i;
@@ -620,7 +686,9 @@ export const obsidianKeys = [
       { key: "Ctrl-Enter", run: cycleTask },
       {
         key: "Enter",
-        run: (v) => !imeKey(v) && (endList(v) || lineDown(v) || taskAbove(v) || continueMarkup(v)),
+        run: (v) =>
+          !imeKey(v) &&
+          (endList(v) || footnoteDown(v) || lineDown(v) || taskAbove(v) || continueMarkup(v)),
       },
       { key: "Backspace", run: (v) => !imeKey(v) && unbox(v) },
       { key: "Home", run: home(false), shift: home(true) },

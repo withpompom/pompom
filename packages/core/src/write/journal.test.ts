@@ -451,6 +451,17 @@ describe("a rebased undo (Day-first D)", () => {
     w.close();
   });
 
+  it("an Undo that was asked for is never told in History as a change that could not finish", () => {
+    const w = new VaultWriter(new Vault(vaultDir), cache);
+    const { id } = w.change({ kind: "test", author: "you", reason: "", ops: ADD });
+    w.undoChange(id, "you");
+    expect(read("A.md")).toBe("a1");
+    const said = w.records.versions("A.md").map((v) => v.reason);
+    expect(said).toContain("Undid the change");
+    expect(said.join("\n")).not.toContain("could not finish");
+    w.close();
+  });
+
   it("without a rebase, or when it refuses, nothing is touched and the change stays done", () => {
     const w = new VaultWriter(new Vault(vaultDir), cache);
     const { id } = w.change({ kind: "test", author: "you", reason: "", ops: ADD });

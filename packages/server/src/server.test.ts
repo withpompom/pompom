@@ -64,6 +64,9 @@ function raw(
         host: "127.0.0.1",
         port: server.port,
         path,
+        // A connection of its own: a test that keeps this process busy past the server's keep-alive
+        // time (a large picture made on a slow computer) would else be given one just closed.
+        agent: false,
         method: init.method ?? "GET",
         headers: {
           host: `127.0.0.1:${server.port}`,
@@ -537,6 +540,67 @@ describe("the change feed", () => {
   test("a page from another origin cannot connect", async () => {
     await expect(connect("http://evil.example")).rejects.toThrow();
     await expect(connect("null")).rejects.toThrow();
+  });
+  test("each answer says how much had been told when it was asked for, and a feed opens with the count now", async () => {
+    const opening = () =>
+      new Promise<{ type: string; told: string }>((resolve, reject) => {
+        const ws = new WebSocket(`ws://127.0.0.1:${server.port}/ws`, ["pompom", header, "told"], {
+          headers: { origin: `http://127.0.0.1:${server.port}`, cookie: session },
+        });
+        ws.once("error", reject);
+        ws.once("message", (m) => {
+          ws.close();
+          resolve(JSON.parse(String(m)));
+        });
+      });
+    const count = (told: unknown) => Number(/^[0-9a-f]+\.(\d+)$/.exec(String(told))?.[1]);
+    const said = async () =>
+      count(
+        (await raw("/api/status", { headers: { cookie: session, "x-pompom-session": header } }))
+          .headers["x-pompom-told"],
+      );
+    const before = await said();
+    const first = await opening();
+    expect(first.type).toBe("feed");
+    expect(count(first.told)).toBeGreaterThanOrEqual(before);
+    // A request begun before a change is told, its body still coming, and answered after it: its
+    // answer says the count as it began.
+    const body = JSON.stringify({ limit: 1 });
+    let finish = () => {};
+    const slow = new Promise<{ status?: number; told: number }>((resolve, reject) => {
+      const req = request(
+        {
+          host: "127.0.0.1",
+          port: server.port,
+          path: "/api/notes",
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+            "content-length": Buffer.byteLength(body),
+            cookie: session,
+            "x-pompom-session": header,
+          },
+        },
+        (res) => {
+          res.resume();
+          resolve({ status: res.statusCode, told: count(res.headers["x-pompom-told"]) });
+        },
+      );
+      req.on("error", reject);
+      req.write(body.slice(0, 1));
+      finish = () => req.end(body.slice(1));
+    });
+    await new Promise((r) => setTimeout(r, 200));
+    const begun = await said();
+    expect((await api("capture/submit", { kind: "text", text: "Counted words" })).status).toBe(200);
+    await until(async () => (await said()) > begun, captureWait);
+    finish();
+    const late = await slow;
+    expect(late.status).toBe(200);
+    expect(late.told).toBeLessThanOrEqual(begun);
+    expect(count((await opening()).told)).toBeGreaterThan(before);
+    // Nobody signed out is told anything.
+    expect((await raw("/api/status", { anon: true })).headers["x-pompom-told"]).toBeUndefined();
   });
   test("a capture taken, checked and let go tells the feed the waiting count, never a title", async () => {
     const ws = await connect(`http://127.0.0.1:${server.port}`);

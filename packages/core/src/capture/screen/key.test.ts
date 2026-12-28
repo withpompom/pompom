@@ -51,7 +51,7 @@ describe("Pompom's key for capturing the screen (capture-step5-plan, C.2)", () =
 describe("Settings' words for the key", () => {
   it("names only ways to capture that 0.1 has: no Dock menu while the Dock app is off (first-hour review, 4 Dec 2026)", () => {
     expect(KEY_WORDS.off).not.toMatch(/Dock/);
-    expect(KEY_WORDS.off).toContain("Captures tray");
+    expect(KEY_WORDS.off).toContain("Settings, Captures");
     expect(KEY_WORDS.off).toContain("pompom capture screen");
   });
 });

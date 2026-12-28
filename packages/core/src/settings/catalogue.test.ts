@@ -219,14 +219,137 @@ describe("finding a setting (section 3)", () => {
     expect(privacy.whole).toEqual([
       "private-tags",
       "private-access",
-      "remembered",
       "screenshots",
       "picture-words",
+      "remembered",
+      "calls",
     ]);
     expect(privacy.rows.map((r) => r.id)).toEqual(
       expect.arrayContaining(["private-tag-list", "terminal-private", "app-private"]),
     );
     expect(searchSettings("updates").sections).toEqual(["updates"]);
+  });
+
+  // Settings in a clearer order (docs/settings-order-plan.md, section 7, test 3; 7 December 2026):
+  // General became Your computer and About Pompom, and both still answer its old words as before.
+  it("finds what General held by its old words, in English and Chinese, slips included", () => {
+    for (const q of ["general", "gen", "genral", "通用", "通用设置"]) {
+      const whole = searchSettings(q).whole;
+      for (const id of ["notifications", "markdown-files", "feedback"])
+        expect(whole, `${q} finds ${id}`).toContain(id);
+    }
+    expect(searchSettings("your computer").whole).toEqual([
+      "notifications",
+      "app-window",
+      "markdown-files",
+    ]);
+    expect(searchSettings("about pompom").whole).toEqual(["version", "updates", "feedback"]);
+  });
+
+  // Test 1 of section 7: a regroup moves entries; it never renames or drops one, so every
+  // `#/settings/<id>` link, the bar and `pompom settings show` keep landing.
+  it("keeps every id of 7 December 2026", () => {
+    expect(CATALOGUE.map((e) => e.id).sort()).toEqual(
+      [
+        "needs",
+        "appearance",
+        "theme",
+        "dim-the-rest",
+        "spelling",
+        "check-spelling",
+        "fix-typos",
+        "complete-words",
+        "complete-phrases",
+        "complete-pinyin",
+        "english",
+        "dictionary",
+        "dictionary-words",
+        "private-tags",
+        "private-tag-list",
+        "private-access",
+        "terminal-private",
+        "app-private",
+        "screenshots",
+        "screenshots-to-cloud",
+        "picture-words",
+        "picture-reader",
+        "remembered",
+        "at-hand-remember",
+        "calls",
+        "call-log",
+        "key",
+        "api-key",
+        "answers",
+        "answer-model",
+        "cost",
+        "month-cost",
+        "meaning",
+        "meaning-file",
+        "apps-list",
+        "claude-desktop",
+        "codex",
+        // In place of "gemini-cli": the one row taken away since, with Gemini CLI itself.
+        "antigravity",
+        "programs",
+        "import",
+        "import-notes",
+        // Added since: the example notes (docs/examples-day0-plan.md).
+        "examples",
+        "examples-remove",
+        "captures",
+        "captures-copy",
+        // Added since, with the row it names (19 December 2026).
+        "capture-key",
+        "notifications",
+        "notifications-switch",
+        "morning-notice",
+        "notifier",
+        "app-window",
+        "install-app",
+        "markdown-files",
+        "default-app",
+        "opened-grants",
+        "version",
+        "version-number",
+        "updates",
+        "keep-updated",
+        "feedback",
+        "feedback-report",
+      ].sort(),
+    );
+    for (const e of CATALOGUE)
+      if (e.kind === "row") expect(ids(e.title), `${e.id} by its title`).toContain(e.id);
+  });
+
+  // The plan's order, written from its table (section 4), not read back from the catalogue.
+  it("lists the groups and their sections in the plan's order", () => {
+    expect(GROUPS.map((g) => g.title)).toEqual([
+      "Writing",
+      "Privacy",
+      "Model",
+      "Connected apps",
+      "Bringing notes in",
+      "Your computer",
+      "About Pompom",
+    ]);
+    expect(
+      Object.fromEntries(GROUPS.map((g) => [g.id, sectionsOf(g.id).map((e) => e.id)])),
+    ).toEqual({
+      writing: ["appearance", "spelling", "dictionary"],
+      privacy: [
+        "private-tags",
+        "private-access",
+        "screenshots",
+        "picture-words",
+        "remembered",
+        "calls",
+      ],
+      model: ["key", "answers", "cost", "meaning"],
+      apps: ["apps-list"],
+      "bringing-in": ["import", "examples", "captures"],
+      general: ["notifications", "app-window", "markdown-files"],
+      about: ["version", "updates", "feedback"],
+    });
   });
 
   it("matches your dictionary's words only when the caller gives them, and says which", () => {
@@ -278,6 +401,34 @@ describe("finding a setting (section 3)", () => {
     } finally {
       fold.mockRestore();
     }
+  });
+});
+
+describe("the command bar's four (docs/settings-order-plan.md, section 5)", () => {
+  // The bar shows the first four the search finds, in the page's order: checked for the words the
+  // regroup moved, with every piece on, on a Mac (review, 8 December 2026).
+  const here = {
+    pieces: {
+      spelling: true,
+      "opened-files": true,
+      capture: true,
+      "at-hand": true,
+      "search-meaning": true,
+      "dock-app": true,
+    },
+    mac: true,
+    ownInstall: true,
+  };
+  const four = (q: string) =>
+    searchSettings(q, { present: (e) => present(e, here) })
+      .rows.slice(0, 4)
+      .map((r) => r.id);
+  it.each([
+    ["privacy", ["private-tag-list", "terminal-private", "app-private", "screenshots-to-cloud"]],
+    ["model", ["api-key", "answer-model", "month-cost", "meaning-file"]],
+    ["general", ["notifications-switch", "morning-notice", "notifier", "install-app"]],
+  ])("%s", (q, want) => {
+    expect(four(q)).toEqual(want);
   });
 });
 

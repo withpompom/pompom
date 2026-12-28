@@ -64,7 +64,7 @@ export interface HarnessOptions {
   notes?: Record<string, string>;
   /** A stand-in for the model provider; with it, an Anthropic key is in the keychain. */
   transport?: ModelTransport;
-  prepare?: (vault: string) => void;
+  prepare?: (vault: string) => void | Promise<void>;
   /** The built web app to serve, when a check changes it on disk while the server runs. */
   webRoot?: string;
   /**
@@ -105,7 +105,7 @@ export async function startHarness(options: HarnessOptions = {}): Promise<Harnes
     mkdirSync(dirname(join(vault, path)), { recursive: true });
     writeFileSync(join(vault, path), text);
   }
-  options.prepare?.(vault);
+  await options.prepare?.(vault);
   const KEY = ["sk-ant", "TESTKEYabcdefghijklmnopqrstuvwxyz"].join("-");
   const keychain = {
     get: async (a: string) => (options.transport && a === "provider.anthropic" ? KEY : null),
@@ -190,7 +190,16 @@ export async function watchedPage(
       r.status() >= 500 && h.serverErrors.length
         ? ` (the server's last error: ${h.serverErrors.at(-1)})`
         : "";
-    if (r.status() >= 400) w.problems.push(`status ${r.status()}: ${r.url()}${why}`);
+    if (r.status() < 400) return;
+    // Which note was not there: a render can race the move of its note (raced-render.ts).
+    const asked = r.status() === 404 && r.url().endsWith("/api/render") && r.request().postData();
+    let note = "";
+    try {
+      if (asked) note = ` for ${(JSON.parse(asked) as { note?: string }).note}`;
+    } catch {
+      // Not JSON: the problem is kept without the note's name.
+    }
+    w.problems.push(`status ${r.status()}: ${r.url()}${note}${why}`);
   });
   await page.goto(`${h.server.url}/`);
   // The page started and quiet before a check times anything: a first page on a loaded Mac took

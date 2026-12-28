@@ -380,14 +380,17 @@ const INTERNAL: [string, RegExp][] = [
   ["[object Object]", /\[object Object\]/],
 ];
 
-/** The key lines and hints on screen, each with its box: all must be inside the window. */
+/** The key lines and hints on screen, each with its box: all must be inside the window, but for
+ * the capture key's row in Settings, which may lie below the fold. */
 const HINTS = `(() => {
   const out = [];
   for (const el of document.querySelectorAll(".bar-keys, .bar-key, kbd, .sel-bar, .ask-hint, .day-starts, .command-bar-hint")) {
     if (!el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) continue;
     const r = el.getBoundingClientRect();
     if (!r.width && !r.height) continue;
-    if (r.top < -1 || r.left < -1 || r.bottom > innerHeight + 1 || r.right > innerWidth + 1)
+    // The capture key in its own Settings row lies as far down the page as the row does.
+    const below = !!el.closest(".capture-key-control");
+    if (r.top < -1 || r.left < -1 || r.right > innerWidth + 1 || (!below && r.bottom > innerHeight + 1))
       out.push("outside the window: " + (el.className || el.tagName.toLowerCase()) + " " +
         JSON.stringify((el.textContent || "").trim().slice(0, 40)) + " at " +
         [r.left, r.top, r.right, r.bottom].map(Math.round).join(","));

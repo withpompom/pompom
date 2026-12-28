@@ -585,11 +585,17 @@ export interface NoteWords {
 }
 
 export function noteWords(raw: string): NoteWords {
-  const parsed = raw.normalize("NFC").replace(/\r\n?/g, "\n");
-  const tree = parseTree(parsed);
+  // The parser drops one byte order mark and counts its places without it, so its copy has one less:
+  // with it, every place was one off and no word of such a note was found (19 December 2026).
+  const mark = raw.startsWith("\uFEFF") ? 1 : 0;
+  const words = raw.slice(mark);
+  const parsed = words.normalize("NFC").replace(/\r\n?/g, "\n");
+  // Parsed with its mark: without it, a second mark would go too, and words read as properties.
+  const tree = parseTree(mark ? `\uFEFF${parsed}` : parsed);
   const runs: ShownRun[] = [];
   for (const c of tree.children) runs.push(...shownRuns(c, parsed));
-  return { raw, parsed, tree, segments: segmentsOf(runs), toEditor: parserToEditor(raw) };
+  const at = parserToEditor(words);
+  return { raw, parsed, tree, segments: segmentsOf(runs), toEditor: (pos) => at(pos) + mark };
 }
 
 export { expandReplacement };

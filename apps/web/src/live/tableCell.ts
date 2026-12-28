@@ -18,7 +18,7 @@
 //   in place.
 // - While an input method composes in the cell, the note is told (`setCellComposing`): no render is
 //   asked for or installed, no move to another cell, no close until it ends.
-import { defaultKeymap, isolateHistory, redo, undo } from "@codemirror/commands";
+import { defaultKeymap, isolateHistory } from "@codemirror/commands";
 import { markdown, markdownLanguage } from "@codemirror/lang-markdown";
 import { ensureSyntaxTree } from "@codemirror/language";
 import {
@@ -72,6 +72,7 @@ import {
 import { call, pieceKnown, pieces } from "../api.ts";
 import { dayName } from "../route.ts";
 import { announce } from "./assist.ts";
+import { redoStep, undoStep } from "./captureStep.ts";
 import { cellLinkParts, linksOfCell } from "./cellLinks.ts";
 import { clickDeps } from "./clicks.ts";
 import { renderText } from "./drawn.ts";
@@ -115,7 +116,7 @@ import {
   adoptDrawnOrder,
   applyView,
   attachViewTools,
-  carryRows,
+  carryEnds,
   drawnRows,
   fileOrderTrs,
   keptEffect,
@@ -124,6 +125,7 @@ import {
   onlyValues,
   rowOfTr,
   rowsMoved,
+  rowsWent,
   setTableView,
   setViewHost,
   sortEffect,
@@ -1052,9 +1054,9 @@ class CellController {
       { key: "ArrowLeft", run: guard((v) => this.edgeSide(v, -1)) },
       { key: "ArrowRight", run: guard((v) => this.edgeSide(v, 1)) },
       // Undo belongs to the note.
-      { key: "Mod-z", run: guard(() => undo(this.view)), preventDefault: true },
-      { key: "Mod-Shift-z", run: guard(() => redo(this.view)), preventDefault: true },
-      { key: "Mod-y", run: guard(() => redo(this.view)), preventDefault: true },
+      { key: "Mod-z", run: guard(() => undoStep(this.view)), preventDefault: true },
+      { key: "Mod-Shift-z", run: guard(() => redoStep(this.view)), preventDefault: true },
+      { key: "Mod-y", run: guard(() => redoStep(this.view)), preventDefault: true },
       // Past a cell's edge, Shift and an arrow start a cell selection; Cmd-A twice selects all cells.
       { key: "Shift-ArrowLeft", run: guard((v) => this.edgeSelect(v, 0, -1)) },
       { key: "Shift-ArrowRight", run: guard((v) => this.edgeSelect(v, 0, 1)) },
@@ -2064,8 +2066,8 @@ class CellController {
     }
     if (mod && !e.altKey && e.key.toLowerCase() === "z") {
       stop();
-      if (e.shiftKey) redo(this.view);
-      else undo(this.view);
+      if (e.shiftKey) redoStep(this.view);
+      else undoStep(this.view);
       return;
     }
     if (mod && e.key === "/") {
@@ -2154,36 +2156,34 @@ class CellController {
     announce(emptied === 1 ? "Cell emptied" : `${emptied} cells emptied`);
   }
 
+  /**
+   * The cells selected are gone (Cmd-Z took out the last row, or a column): with the focus here, the
+   * cursor goes to the line under the table, so the next key still reaches the note.
+   */
+  dropSelection() {
+    const here = !!this.box?.contains(document.activeElement);
+    const end = this.table()?.to;
+    this.unselect();
+    this.close(here ? { focusNote: end === undefined ? this.tableFrom : end + 1 } : {});
+  }
+
   /** After a change while cells are selected: the drawing's rows brought in step, the marks kept. */
   patchSelected() {
     const table = this.table();
-    if (!table) return this.unselect(true);
+    if (!table) return this.dropSelection();
     const state = this.view.state;
     const texts = [table.header, ...table.body].map((r) => state.sliceDoc(r.from, r.to));
     const old = this.rowTexts;
     // The rows as drawn until now: a view's order, or the file's.
     const was = this.tableEl?.dataset.viewed ? drawnRows(this.tableEl) : old.map((_, i) => i);
-    if (!this.patchRows(table, texts)) return this.unselect(true);
-    // Each end stays on its own row; on a row that went (Cmd-Z took it out), the nearest one left as
-    // drawn, toward the other end first, never the header above all.
+    if (!this.patchRows(table, texts)) return this.dropSelection();
+    // Each end stays on a row that was selected; carryEnds says where when rows went (Cmd-Z).
     const sel = this.sel;
     if (sel) {
-      // As many rows as before: cells changed where they stand, so every row is still itself.
-      const went = old.length === texts.length ? old.map((_, i) => i) : carryRows(old, texts);
-      const d = this.drawn();
-      const kept = (p: Place, other: Place): Place => {
-        const k = was.indexOf(p.row);
-        const below = was.slice(k + 1);
-        const above = was.slice(0, Math.max(k, 0)).reverse();
-        const up = was.indexOf(other.row) < k;
-        const near = [p.row, ...(up ? above : below), ...(up ? below : above)];
-        for (const r of near) {
-          const now = went[r] ?? -1;
-          if ((now > 0 || p.row === 0) && now >= 0 && d.includes(now)) return { ...p, row: now };
-        }
-        return { ...p, row: d[d.length - 1] ?? 0 };
-      };
-      this.sel = { anchor: kept(sel.anchor, sel.head), head: kept(sel.head, sel.anchor) };
+      const went = rowsWent(old, texts);
+      const ends = carryEnds(sel.anchor.row, sel.head.row, was, went, this.drawn());
+      if (!ends) return this.dropSelection();
+      this.sel = { anchor: { ...sel.anchor, row: ends[0] }, head: { ...sel.head, row: ends[1] } };
       this.place = { ...this.sel.head };
     }
     this.paint();
@@ -3411,8 +3411,10 @@ const pasteCells = EditorView.domEventHandlers({
     const text = raw.replace(/\r\n?/g, "\n").replace(/\n$/, "");
     const state = view.state;
     const sel = state.selection;
-    if (sel.ranges.length > 1 || !sel.main.empty || !text.split("\n", 1)[0]?.includes("\t"))
-      return false;
+    const first = text.split("\n", 1)[0] ?? "";
+    if (sel.ranges.length > 1 || !sel.main.empty || !first.includes("\t")) return false;
+    // A list line copied with its tab indent is no row of cells: LiveEditor's paste levels it.
+    if (/^[ \t]+(?:[-*+]|\d{1,9}[.)])[ \t]/.test(first)) return false;
     const line = state.doc.lineAt(sel.main.head);
     // Held, or at rest (where nothing is pasted): not this paste's to take.
     if (line.text !== "" || state.readOnly || isResting(state)) return false;

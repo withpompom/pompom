@@ -6,7 +6,7 @@
 // is placed exactly only when its neighbours are sure and still meet, or its seam is found once.
 // Anything less is placed with less certainty, said so, and never written without a look.
 
-import { wordsFrom } from "../markdown/properties-at.ts";
+import { propertiesAt, wordsFrom } from "../markdown/properties-at.ts";
 import { type BlockKind, commonPairs, intern, noteBlocks, wordTokens } from "./diff.ts";
 
 // ---------------------------------------------------------------------------------------------
@@ -25,7 +25,8 @@ export interface Located {
   core: string;
 }
 
-function lineStarts(text: string): number[] {
+/** Where each line starts: after `\n`, `\r\n` and a lone `\r`, as the parser counts them. */
+export function lineStarts(text: string): number[] {
   const starts = [0];
   const pattern = /\r\n|\r|\n/g;
   for (let m = pattern.exec(text); m; m = pattern.exec(text)) starts.push(m.index + m[0].length);
@@ -534,6 +535,38 @@ export function changesOf(B: string, A: string): Changes {
     }
   }
   return best as Changes;
+}
+
+/**
+ * The same, but where words added right under properties were read as part of the properties' own
+ * change, the two are compared apart: undoing the whole change left those words in the note. Only
+ * then, and only between two closed blocks: a line that opens or closes one moves the same words
+ * from one side to the other.
+ */
+function changesApart(B: string, A: string): Changes {
+  const whole = changesOf(B, A);
+  if (propertiesAt(B).kind !== "block" || propertiesAt(A).kind !== "block") return whole;
+  const bb = bodyStart(B);
+  const ab = bodyStart(A);
+  const over = (x: Addition) => x.from < ab && x.to > ab;
+  if (!whole.added.some(over) && !whole.removed.some((r) => r.pair && over(r.pair))) return whole;
+  const top = changesOf(B.slice(0, bb), A.slice(0, ab));
+  const body = changesOf(B.slice(bb), A.slice(ab));
+  const inA = (x: Addition): Addition => ({ from: x.from + ab, to: x.to + ab });
+  return {
+    removed: [
+      ...top.removed,
+      ...body.removed.map((r) => ({
+        ...r,
+        from: r.from + bb,
+        to: r.to + bb,
+        ...(r.at === undefined ? {} : { at: r.at + ab }),
+        ...(r.pair ? { pair: inA(r.pair) } : {}),
+      })),
+    ],
+    added: [...top.added, ...body.added.map(inA)],
+    rough: top.rough || body.rough,
+  };
 }
 
 /** Removals only, when the after text can be read off the before text in order. */
@@ -1496,7 +1529,11 @@ export function describe(text: string, ranges: Array<{ from: number; to: number 
     }
   }
   // Words cut from inside one paragraph: a short quotation of them says more than "part of".
-  if (touched === 1 && onlyPart !== undefined) return `“${quote(onlyPart)}”`;
+  // A space or a list's mark alone has no words to quote (18 December 2026: History said “”).
+  if (touched === 1 && onlyPart !== undefined) {
+    const said = quote(onlyPart);
+    return said ? `“${said}”` : "some text";
+  }
   const parts = [...counts].map(([k, n]) => {
     const [one, many] = KIND_WORDS[k] ?? (KIND_WORDS.other as [string, string]);
     return n === 1 ? one : `${n} ${many}`;
@@ -1529,7 +1566,7 @@ export function reverse(
   for (let s = steps.length - 1; s >= 0; s--) {
     const step = steps[s] as Step;
     if (step.before === step.after) continue;
-    const ch = changesOf(step.before, step.after);
+    const ch = (parts === "all" ? changesApart : changesOf)(step.before, step.after);
     if (ch.rough) {
       rough = true;
       continue;
@@ -1609,7 +1646,15 @@ export function reverse(
         },
       );
       if (ok && chosen) {
-        takes.push({ at: ok.at, len: typed.length, put: old });
+        // Its line end ended the note then: words another app put under it since keep it.
+        const eol = /(?:\r\n|\r|\n)$/.exec(typed)?.[0] ?? "";
+        const next = current[ok.at + typed.length];
+        const own =
+          pair.to === step.after.length &&
+          next !== undefined &&
+          !/[\r\n]/.test(next) &&
+          !/[\r\n]$/.test(old);
+        takes.push({ at: ok.at, len: typed.length, put: own ? old + eol : old });
         undone.add(r);
       }
     }
@@ -1635,7 +1680,18 @@ export function reverse(
             }),
         included: ok !== null,
       });
-      if (ok) takes.push({ at: ok.at, len: t.length });
+      // It ended the note then, its first line end the one before it: words another app put after it
+      // since keep a line of their own (Codex, 19 December 2026).
+      const next = ok ? current[ok.at + t.length] : undefined;
+      const joins =
+        ok &&
+        a.to === step.after.length &&
+        ok.at > 0 &&
+        !/[\r\n]/.test(current[ok.at - 1] as string) &&
+        next !== undefined &&
+        !/[\r\n]/.test(next);
+      const eol = joins ? /\r\n|\r|\n/.exec(t)?.[0] : undefined;
+      if (ok) takes.push({ at: ok.at, len: t.length, ...(eol ? { put: eol } : {}) });
     }
     for (const x of [...takes].sort((p, q) => q.at - p.at)) {
       pieces.remove(x.at, x.at + x.len);
@@ -1680,10 +1736,26 @@ export function reverse(
       .sort((x, y) => (y.p.at as number) - (x.p.at as number) || y.k - x.k);
     const stepResults = pending[pending.length - 1]?.placed as StretchResult[];
     const offset = stretches.length + placedHere.length;
+    // Properties whose closing line ends the note: the first words put back under it start a line.
+    const under = propertiesAt(afterTakingOut);
+    const fence =
+      under.kind === "block" &&
+      under.end === afterTakingOut.length &&
+      !/[\r\n]$/.test(afterTakingOut)
+        ? under.eol
+        : undefined;
+    const goes = (p: Placed, k: number) =>
+      !p.flag || p.flag === "id" || o.also?.has(offset + k) === true;
+    const first = order.findLast(({ p, k }) => p.at === afterTakingOut.length && goes(p, k))?.k;
+    const noIds = (t: string) => t.replace(BLOCK_ID, "");
     for (const { p, k } of order) {
-      const index = offset + k;
-      if (p.flag && p.flag !== "id" && !o.also?.has(index)) continue;
-      pieces.insert(p.at as number, p.text);
+      if (!goes(p, k)) continue;
+      // Not again where its place gave it a line ending already.
+      const bare =
+        fence !== undefined &&
+        k === first &&
+        noIds(p.text) === noIds(inEndings(step.before.slice(p.from, p.to), eolNow));
+      pieces.insert(p.at as number, bare ? fence + p.text : p.text);
       (stepResults[k] as StretchResult).included = true;
     }
     stretches.push(...placedHere, ...stepResults);
@@ -1696,13 +1768,16 @@ export function reverse(
     stretches.every((x) => x.status === "exact" || x.status === "there") &&
     stretches.every((x) => !x.flag) &&
     stretches.some((x) => x.status === "exact");
+  const edits = pieces.edits();
   return {
-    edits: pieces.edits(),
+    edits,
     stretches,
     exact,
     rough,
     properties,
-    words: words.length ? joinWords(words) : "",
+    // Something goes back though it has no words to quote (a space, an indent): said, or the
+    // put-back would read "Nothing to put back".
+    words: words.length ? joinWords(words) : edits.length ? "some text" : "",
     result: pieces.text(),
   };
 }

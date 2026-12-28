@@ -12,10 +12,12 @@ import {
   type AskPassage,
   aboutOf,
   captureInput,
+  depKey,
   depPathNow,
   depPrivacy,
   type History,
   type Locator,
+  linkPathNow,
   type MeaningFinder,
   pdfPassageShown,
   privacyNow,
@@ -27,6 +29,7 @@ import {
   today,
   twinsOf,
   warmAskSearches,
+  withLinksSaid,
 } from "../privacy/boundary.ts";
 import {
   classifyNote,
@@ -763,7 +766,9 @@ function stillShownOnce(vault: Vault, index: SearchIndex, receipt: Receipt): Map
   for (const item of receipt.items) {
     // Earlier turns it was given: every note behind them must be public now, or it is withheld.
     for (const d of item.deps ?? []) {
-      const key = JSON.stringify([d.path, d.id ?? "", d.hash ?? "", d.para ?? "", d.kind ?? ""]);
+      // The name a link gave is no note's words: nothing on Pompom's own screens is withheld for it.
+      if (d.kind === "link") continue;
+      const key = depKey(d);
       if (checked.has(key)) continue;
       if (depPrivacy(vault, d, index, policy) !== "public") throw new AskChanged();
       checked.add(key);
@@ -1182,12 +1187,18 @@ export async function ask(o: {
     ...(leftOut > 0 ? { screenshotsLeftOut: true as const } : {}),
   };
   const screenshotDerived = chosen.some((p) => p.screenshot || markedAsScreenshot(p.properties));
-  keep(o.vault.root, answer, meta, result.receipt, o.now ?? Date.now(), origin, {
+  // Of the links that went, only those the answer names: nothing else of them goes again.
+  const receipt = withLinksSaid(
+    result.receipt,
+    result.reply.text,
+    segments.map((s) => ("text" in s ? s.text : "")).join(""),
+  );
+  keep(o.vault.root, answer, meta, receipt, o.now ?? Date.now(), origin, {
     screenshot: screenshotDerived,
   });
   o.made?.({
     answer,
-    receipt: result.receipt,
+    receipt,
     passages: meta.map((m, i) => ({ n: i + 1, title: m.title, path: m.path })),
     ...(origin ? { origin } : {}),
     screenshotDerived,
@@ -1412,19 +1423,26 @@ export function saveAnswer(o: {
     else nowOf.set(key, at.path);
   }
   for (const key of split) nowOf.delete(key);
-  const deps = depsOf(k.receipt);
+  const all = depsOf(k.receipt);
+  const deps = all?.filter((d) => d.kind !== "link") ?? null;
+  // A name a link gave stays in the saved words: the note it leads to is cited, so the answer is
+  // private once that note is.
+  const linked = (all ?? []).flatMap((d) =>
+    d.kind === "link" ? [linkPathNow(o.vault, d, o.index)] : [],
+  );
   // Each where the chain check finds it now, by its id if it moved, never a note that took its old
   // path; one that cannot be told sends the answer to Private/Answers/.
   const depPaths = (deps ?? []).map(
     (dep) => nowOf.get(sameNote(dep)) ?? depPathNow(o.vault, dep, o.index),
   );
   const written = citesFor([
-    ...depPaths.filter((p): p is string => p !== null),
+    ...[...depPaths, ...linked].filter((p): p is string => typeof p === "string"),
     ...(k.origin && citable(k.origin.path) ? [k.origin.path] : []),
   ]);
   const toPrivate =
     deps === null ||
     depPaths.includes(null) ||
+    linked.includes(null) ||
     !written.exact ||
     k.screenshot === true ||
     threadNotPublic(o.vault, o.index, o.writer, k, at) ||

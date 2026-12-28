@@ -35,7 +35,7 @@ import { setMap } from "./drawn.ts";
 import { control } from "./focus.ts";
 import { keepPlace } from "./keep-place.ts";
 import { forgetKept } from "./kept.ts";
-import { renderLinks } from "./linkMap.ts";
+import { linkedDay } from "./lineDay.ts";
 import { noteDay } from "./livePreview.ts";
 import { readTypedTime } from "./remindEarlier.ts";
 import { dayWords } from "./repeatStory.ts";
@@ -44,9 +44,6 @@ import { typedIn, typedOver, typedWords } from "./typedWords.ts";
 
 /** An open task line: its box and its words. */
 const OPEN_TASK = /^\s*(?:[-*+]|\d+[.)])\s+\[ \]\s/;
-/** A link that plainly gives a day: Pompom's own form, or a bare date. */
-const DAY_LINK = /\[\[(?:Daily\/)?(\d{4}-\d{2}-\d{2})(?:[|#][^\]]*)?\]\]/g;
-const DAILY_PATH = /^Daily\/(\d{4}-\d{2}-\d{2})\.md$/;
 
 /** When a line was last typed in: kept on the line, so it follows the line through undo and redo. */
 class TypedAt extends RangeValue {
@@ -538,6 +535,57 @@ function undoSet(view: EditorView, s: Shown) {
   place?.(tr.changes);
 }
 
+const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`;
+
+/** A length of time in plain words: "1 day", "2 hours", "1 hour 30 minutes". */
+function lengthWords(minutes: number): string {
+  if (minutes % 1440 === 0) return plural(minutes / 1440, "day");
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  if (!h) return plural(m, "minute");
+  return m ? `${plural(h, "hour")} ${plural(m, "minute")}` : plural(h, "hour");
+}
+
+/** A day and wall time as if in UTC: the clock's own difference, free of clock changes. */
+function wallUtc(day: string, time: string): number {
+  const [y, mo, d] = day.split("-").map(Number) as [number, number, number];
+  const [h, mi] = time.split(":").map(Number) as [number, number];
+  return Date.UTC(y, mo - 1, d, h, mi);
+}
+
+/**
+ * How a reminder set by itself read the words, said where it is set (1 December 2026: a
+ * typed "remind me 2 hours before" was set for 20:56 on a 22:56 line, and nothing said so):
+ * "Reminder 20:56, 2 hours before 22:56", or with its day when the reminder falls on another.
+ */
+export function setReading(s: Pick<Shown, "line" | "day" | "time" | "says">): string {
+  // A repeat (its notice in the 🔁 suffix, "Repeat every year on 13 Dec, 20 days before · from
+  // Sun 13 Dec") is said as core said it, never as "Reminder Repeat …".
+  if (s.says && !/^Remind/.test(s.says)) return s.says;
+  const m = /\(@(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})\)/.exec(s.line);
+  // No bracket: the reminder is the line's own time on its linked day, as the offer said it
+  // ("Remind Thu 3 Dec, 15:00"), so say that, never a bare "Reminder set" with no time.
+  if (!m) {
+    const said = (s.says.split(" · ")[0] ?? "").replace(/^Remind(er)? /, "").trim();
+    return said ? `Reminder ${said}` : "Reminder set";
+  }
+  const [, day, time] = m as unknown as [string, string, string];
+  const at = new Date(`${day}T${time}:00`);
+  // dayWords, never toLocaleDateString: WebKit's en-GB puts a comma after the weekday ("Sat, 5
+  // Dec"), so in Safari the reminder and its due day were written two ways on one line.
+  const onDay = day === s.day ? "" : `${dayWords(day)}, `;
+  if (!s.time) return `Reminder ${onDay}${time}`;
+  // Days before are counted on the calendar, as core moves them (same wall time, another day):
+  // across a clock change "1 day before" is 23 or 25 hours, and is still said as 1 day. A length
+  // in hours or minutes is the time that passes, as core counts it.
+  const gap =
+    time === s.time
+      ? (wallUtc(s.day, s.time) - wallUtc(day, time)) / 60_000
+      : Math.round((new Date(`${s.day}T${s.time}:00`).getTime() - at.getTime()) / 60_000);
+  if (gap <= 0) return `Reminder ${onDay}${time}`;
+  return `Reminder ${onDay}${time}, ${lengthWords(gap)} before${onDay ? "" : ` ${s.time}`}`;
+}
+
 /** The confirmation of a reminder set by itself, in the chip's slot (A3). */
 function setShown(view: EditorView, s: Shown, box: HTMLElement): HTMLElement {
   box.classList.add("cm-offer-done");
@@ -551,8 +599,17 @@ function setShown(view: EditorView, s: Shown, box: HTMLElement): HTMLElement {
   }
   const said = document.createElement("span");
   said.className = "cm-offer-set";
-  said.textContent = s.says;
-  said.title = `Set from your words: “${(s.set?.old ?? "").replace(OPEN_TASK, "").trim()}”`;
+  // Said as a status, never in a button's shape: a pill reading "Set" looked like a button that
+  // did nothing (1 December 2026). The reminder's own chip on the line shows its time; the
+  // whole reading, and the words it came from, are the label and the tooltip. Announced once, by
+  // the note's one live region as it is set (setOwn), not by a status re-made on every draw.
+  const reading = setReading(s);
+  said.textContent = `✓ ${reading}`;
+  // Read aloud whole: the reading, then the due day it came from ("· due Tue 1 Dec, 22:56"); a
+  // repeat's reading is core's own words already.
+  const due = reading === s.says ? undefined : s.says.split(" · ")[1];
+  said.setAttribute("aria-label", due ? `${reading} · ${due}` : reading);
+  said.title = `${s.says}. Set from your words: “${(s.set?.old ?? "").replace(OPEN_TASK, "").trim()}”`;
   const undo = document.createElement("button");
   undo.type = "button";
   undo.className = "cm-offer-undo";
@@ -567,21 +624,6 @@ function setShown(view: EditorView, s: Shown, box: HTMLElement): HTMLElement {
     undoSet(view, s);
   });
   box.append(said, undo);
-  // Where the whole confirmation would not fit on the line's last row, it says only "Set".
-  view.requestMeasure({
-    read: () => {
-      if (!box.isConnected) return false;
-      const end = view.coordsAtPos(Math.min(s.from + s.text.length, view.state.doc.length), -1);
-      const r = box.getBoundingClientRect();
-      return end !== null && r.top >= end.bottom - 2;
-    },
-    write: (wraps) => {
-      if (wraps) {
-        said.textContent = "Set";
-        said.setAttribute("aria-label", s.says);
-      }
-    },
-  });
   return box;
 }
 
@@ -674,36 +716,6 @@ class Chip extends WidgetType {
  */
 function hasDayLink(state: EditorState, from: number, text: string, own: string | undefined) {
   return linkedDay(state, from, text, own) !== undefined;
-}
-
-/**
- * The day of the line's first such link, in the line's order, as the task reader takes it: a link
- * back to where the task came from, `([[Note]])`, is no day, and in a daily note only a later day
- * counts (part D).
- */
-export function linkedDay(
-  state: EditorState,
-  from: number,
-  text: string,
-  own: string | undefined,
-): string | undefined {
-  const later = (day: string) => !own || day > own;
-  // A link back, and an embed, which the task reader skips.
-  const back = (at: number, end: number) =>
-    (text[at - 1] === "(" && text[end] === ")") || text[at - 1] === "!";
-  const found: { at: number; day: string }[] = [];
-  for (const m of text.matchAll(DAY_LINK))
-    if (!back(m.index, m.index + m[0].length) && later(m[1] as string))
-      found.push({ at: m.index, day: m[1] as string });
-  const to = from + text.length;
-  for (const l of state.field(renderLinks, false) ?? []) {
-    if (l.to < from || l.from > to || l.kind !== "note" || !l.path) continue;
-    const day = DAILY_PATH.exec(l.path)?.[1];
-    if (day && later(day) && !back(l.from - from, l.to - from))
-      found.push({ at: l.from - from, day });
-  }
-  found.sort((x, y) => x.at - y.at);
-  return found[0]?.day;
 }
 
 /** What the asker says about a line's day link: whether it has one, and its day. */
@@ -830,7 +842,10 @@ const asker = ViewPlugin.fromClass(
       );
       if (!list.length) return;
       void (async () => {
-        for (const s of list) await setByItself(v, s);
+        for (const s of list)
+          if ((await setByItself(v, s)) && v.dom.isConnected)
+            // Said once, in the note's one live region, as it is set.
+            this.region.textContent = `Set: ${setReading(s)}`;
       })();
     }
     /**

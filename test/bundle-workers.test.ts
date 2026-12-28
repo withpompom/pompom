@@ -4,7 +4,8 @@
 // says so: search by meaning's two workers were left out from 10 November 2026 until this test,
 // and the link titles' reader nearly was (Claude review, 16 November 2026). The PDF reader's
 // processes (pdf-text, pdf-picture, guard) are started as child processes by a name in a variable,
-// so this does not see them; they are listed in both files by hand.
+// so this does not see them; they are listed in both files by hand. The clipper's page reader
+// (extract-worker), a process of its own too, is started by its name and is seen.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, it } from "vitest";
@@ -31,7 +32,7 @@ function startedWorkers(): Set<string> {
       }
       for (const file of files) {
         const text = readFileSync(file, "utf8");
-        if (!text.includes("new Worker(")) continue;
+        if (!/new Worker\(|\blaunchWalled\(/.test(text)) continue;
         for (const m of text.matchAll(/["`]\.\/([\w-]+)\.(?:\$\{ext\}|js)["`]/g)) names.add(m[1]);
       }
     }

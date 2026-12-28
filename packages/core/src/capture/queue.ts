@@ -415,7 +415,8 @@ export class CaptureQueue {
     if (!db) return CaptureQueue.#rebuild(o, seen);
     try {
       const q = new CaptureQueue(o, db, String(metaOf(db, "epoch")));
-      q.#bind();
+      // The lock only when there is something to settle, so an ordinary open waits for nobody.
+      if (!q.#bound()) q.fenced(() => q.#bind());
       return q;
     } catch (e) {
       // Refused, or a binding that could not be written: nothing else will ever close this one.
@@ -613,35 +614,44 @@ export class CaptureQueue {
     });
   }
 
-  /** Bind the queue to this vault, follow a moved one, refuse a copy. */
+  /**
+   * Bind the queue to this vault, follow a moved one, refuse a copy. Read, judged and written under
+   * the queue's lock (a rebuild holds it already), so of two opens after a move, the vault's and a
+   * copy's, the second finds what the first one wrote.
+   */
   #bind() {
-    const was = metaOf(this.db, "vault_path");
-    if (was === undefined) {
-      this.#setBinding(this.#o.vaultPath);
-      return;
-    }
-    if (was === this.#o.vaultPath) {
-      // Kept beside queue.db too, for a rebuild (written once, for queues made before it was).
-      if (readBinding(this.root) !== was) writePrivateFile(join(this.root, BINDING), was);
-      return;
-    }
-    if (this.#o.vaultIdAt(was) === this.#o.vaultId) {
-      throw new CommandError(
-        "refused",
-        `These captures belong to the vault at ${was}, which has the same id as this one. A copied vault cannot take captures yet.`,
-      );
-    }
-    this.#setBinding(this.#o.vaultPath);
+    const ours = this.#o.vaultPath;
+    const row = metaOf(this.db, "vault_path");
+    const file = readBinding(this.root);
+    // The row first: while a vault with this id is at the place it names, the captures are that one's,
+    // whatever the file says (an old one, put back from a backup, may name a copy). With none there,
+    // the file: it was once written before the row, so a stop between the two then left it alone
+    // naming the new place. A queue made before there was a file has the row alone.
+    if (row !== ours)
+      for (const was of [row, file])
+        if (was !== undefined && was !== ours && this.#o.vaultIdAt(was) === this.#o.vaultId)
+          throw new CommandError(
+            "refused",
+            `These captures belong to the vault at ${was}, which has the same id as this one. A copied vault cannot take captures yet.`,
+          );
+    this.#setBinding(ours);
+  }
+
+  /** Bound to this vault already, in both places: nothing to judge or write. */
+  #bound(): boolean {
+    const ours = this.#o.vaultPath;
+    return metaOf(this.db, "vault_path") === ours && readBinding(this.root) === ours;
   }
 
   /**
    * Bind to a vault path: in queue.db, and in a file beside it, so a rebuild binds to the vault
    * the queue was last bound to (a moved one's new place), never to a path the captures' own
-   * facts name from before a move.
+   * facts name from before a move. The row first, which is the one judged first: after a stop
+   * between the two, a copy at the old place is refused still, and the next open writes the file.
    */
   #setBinding(path: string) {
-    writePrivateFile(join(this.root, BINDING), path);
     this.#setMeta("vault_path", path);
+    writePrivateFile(join(this.root, BINDING), path);
   }
 
   #setMeta(key: string, value: string) {
@@ -691,6 +701,23 @@ export class CaptureQueue {
       this.#epochHolds();
       return fn();
     });
+  }
+
+  /**
+   * Move a capture's folder only while this claim still holds its row: false, and nothing moved,
+   * when it lapsed and another process took the capture since. Asked under the queue's lock, which
+   * every move takes, so no other move comes between the question and this one, and in one
+   * transaction with it, so no claim does either.
+   */
+  moving(row: Pick<Row, "id" | "claim_gen" | "revision">, move: () => void): boolean {
+    return this.fenced(() =>
+      this.tx(() => {
+        const now = this.get(row.id);
+        if (!now || now.claim_gen !== row.claim_gen || now.revision !== row.revision) return false;
+        move();
+        return true;
+      }),
+    );
   }
 
   /** Run `fn` in a transaction, only while the queue is the one this handle opened. */
@@ -987,9 +1014,9 @@ export class CaptureQueue {
     if (o.scan) {
       this.#sweepAll(now);
       for (const name of readdirSync(this.root))
-        if (ID.test(name) && !this.tx(() => this.get(name))) this.#restore(name, false);
+        if (ID.test(name) && !this.tx(() => this.get(name))) this.#foundAgain(name, false);
       for (const name of readdirSync(join(this.root, "kept")))
-        if (ID.test(name) && !this.tx(() => this.get(name))) this.#restore(name, true);
+        if (ID.test(name) && !this.tx(() => this.get(name))) this.#foundAgain(name, true);
     }
     return this.tx(
       () =>
@@ -1449,12 +1476,14 @@ export class CaptureQueue {
     const kept = out.state === "kept";
     const home = kept ? join(this.root, "kept", row.id) : join(this.root, row.id);
     const away = kept ? join(this.root, row.id) : join(this.root, "kept", row.id);
-    this.fenced(() => {
+    // Not once the claim is lost: what was judged is old, and the folder is where the capture is now.
+    const ours = this.moving(row, () => {
       if (!existsSync(home) && existsSync(away)) {
         renameSync(away, home);
         flushDir(join(home, ".."));
       }
     });
+    if (!ours) return;
     const reasons = JSON.parse(row.reasons) as string[];
     if (out.unsure && !reasons.includes("found-again-unsure")) reasons.push("found-again-unsure");
     const notePath = kept && out.changeId !== undefined ? j.notePath(out.changeId) : undefined;
@@ -1505,6 +1534,14 @@ export class CaptureQueue {
       if (name.endsWith(".partial") && !this.get(name.slice(0, -".partial".length)))
         rmSync(join(this.root, name), { recursive: true, force: true });
     return true;
+  }
+
+  /** A folder a scan found with no row, asked again under the lock: another scan may have had it. */
+  #foundAgain(id: string, inKept: boolean): void {
+    this.fenced(() => {
+      const dir = inKept ? join(this.root, "kept", id) : join(this.root, id);
+      if (!this.get(id) && existsSync(dir)) this.#restore(id, inKept);
+    });
   }
 
   /**

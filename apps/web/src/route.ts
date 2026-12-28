@@ -7,7 +7,15 @@ import { moveCounts } from "./staleMove.ts";
 
 export type Route =
   /** Today and a day's page: `peek` is a note previewed in the side rail (17 November 2026). */
-  | { screen: "home"; at?: string; hl?: string[]; pic?: string; row?: string; peek?: string }
+  | {
+      screen: "home";
+      at?: string;
+      hl?: string[];
+      pic?: string;
+      row?: string;
+      peek?: string;
+      words?: string;
+    }
   | {
       screen: "day";
       date: string;
@@ -16,6 +24,7 @@ export type Route =
       pic?: string;
       row?: string;
       peek?: string;
+      words?: string;
     }
   | {
       screen: "note";
@@ -194,12 +203,14 @@ export function parseRoute(hash: string): Route {
   const pic = params.get("pic");
   const row = rowOf(params);
   const peek = params.get("peek");
+  const words = peek ? capWords(params.get("words") ?? "") : "";
   const place = {
     ...(at ? { at } : {}),
     ...(hl.length ? { hl } : {}),
     ...(pic ? { pic } : {}),
     ...(row ? { row } : {}),
     ...(peek ? { peek } : {}),
+    ...(words ? { words } : {}),
   };
   const day = /^\/day\/(\d{4}-\d{2}-\d{2})$/.exec(path);
   if (day) return { screen: "day", date: day[1] as string, ...place };
@@ -214,6 +225,22 @@ export function parseRoute(hash: string): Route {
 export function openNotePath(hash: string): string | undefined {
   const r = parseRoute(hash);
   return r.screen === "note" && /\.md$/i.test(r.path) ? r.path : undefined;
+}
+
+/** The name in the address that the note page could not open, while that page says so. */
+let notOpened: string | undefined;
+/** Set by the page that could not; taken back, as it reads again or leaves, only for its own name. */
+export function nameNotOpened(name: string | undefined, was?: string) {
+  if (name !== undefined || was === notOpened) notOpened = name;
+}
+
+/**
+ * Whether a note is being opened by its title or an alias, its own path not in the address yet. A
+ * page that found no note of that name, or could not read it, is not opening one.
+ */
+export function noteStillOpening(hash: string): boolean {
+  const r = parseRoute(hash);
+  return r.screen === "note" && !/\.md$/i.test(r.path) && r.path !== notOpened;
 }
 
 export function noteHref(path: string, at?: string, hl?: string[], pic?: string, row?: string) {
@@ -262,24 +289,34 @@ export function peekHref(reading: string, path: string, words?: string, row?: st
  * Where Preview of note `to` goes from the page shown now: beside the note in the side rail on the
  * Note screen, and on Today and a day's page above the To do card (17 November 2026), the page's
  * own place and marks kept; undefined where no preview can show (the Graph, a folder, Settings),
- * and, unless `same`, for the note already open.
+ * and, unless `same`, for the note already open, the day's own among them.
  */
 export function previewHref(
   to: string,
   hash: string = location.hash,
   /** A link's Shift-click peeks at the note open too, as it always has; a menu's Preview does not. */
   same = false,
+  /** An Ask citation's words, or its table's row, to light in the preview. */
+  cite: { words?: string | undefined; row?: string | undefined } = {},
 ): string | undefined {
   const route = parseRoute(hash);
   if (route.screen !== "note" && route.screen !== "home" && route.screen !== "day")
     return undefined;
   if (!same && route.screen === "note" && route.path === to) return undefined;
+  if (!same && route.screen === "home" && noteHref(to) === "#/") return undefined;
+  if (!same && route.screen === "day" && DAILY_NOTE.exec(to)?.[1] === route.date) return undefined;
   const [hashPath = "", query = ""] = hash.split("?");
-  const where = hashPath === "" || hashPath === "#" ? "#/" : hashPath;
+  // A note's old address holds no preview: its own does.
+  const where =
+    hashPath === "" || hashPath === "#" ? "#/" : hashPath.replace(/^#\/live\//, "#/note/");
   const params = new URLSearchParams(query);
   params.set("peek", to);
   // An Ask citation's words belong to the peek they were asked for, not to this one.
   params.delete("words");
+  if (cite.words) params.set("words", capWords(cite.words));
+  // Nor is a row the page itself was opened at, or the preview before it was asked for.
+  params.delete("row");
+  if (cite.row) params.set("row", cite.row);
   return `${where}?${params.toString()}`;
 }
 
@@ -384,6 +421,40 @@ export function moveInPlace(hash: string) {
   inPlaceHash = hash;
   inPlaceHashUntil = Date.now() + 2000;
 }
+/**
+ * The page shown without its preview: its own place and marks kept, so nothing in it moves. Not a
+ * table's row it was opened at: its light went with the first key or press, the preview's own among
+ * them (LiveEditor), and the row again would choose the table and scroll to it.
+ */
+export function withoutPreview(hash: string = location.hash): string {
+  const [path = "", query = ""] = hash.split("?");
+  const params = new URLSearchParams(query);
+  for (const k of ["peek", "words", "row"]) params.delete(k);
+  const rest = params.toString();
+  return `${path === "" || path === "#" ? "#/" : path}${rest ? `?${rest}` : ""}`;
+}
+
+/** The address a preview is being closed to, until the page is drawn there. */
+let closingTo: string | null = null;
+/** Places left where a preview was closed: the same page as the place before each, so Back from one
+ *  goes on past that place, and never seems to do nothing. */
+const closedPreviews = new Set<number>();
+/** Whether a step from place `from` to `to`, both the same page, goes on: Back over a closed preview. */
+const skipsClosed = (to: number, from: number) => to < from && closedPreviews.has(from);
+/**
+ * Close the preview shown beside the page: in its own place in the history, so Back never opens it
+ * again. The browser's own Back is not used, as it would put the page back where it was scrolled
+ * when the preview was asked for. Not while another page is on its way: the address is its, and so is
+ * the preview named there.
+ */
+export function closePreview() {
+  if (!addressShown()) return;
+  const alone = withoutPreview();
+  if (alone === location.hash) return;
+  closingTo = alone;
+  location.replace(alone);
+}
+
 /** Until when the next change of address, whatever it is, is made in place. */
 let inPlaceUntil = 0;
 /**
@@ -487,6 +558,8 @@ function markEntry(): { id: number; back: boolean } {
  * once, wait for the note being left.
  */
 export const addressShown = () => shownHash === null || shownHash === location.hash;
+/** The route of the screen shown, which a leave still waiting keeps from being the address's. */
+export const shownRoute = () => parseRoute(shownHash ?? location.hash);
 /** The address shown now was come back to, by Back or Forward, not followed anew. */
 export const cameBack = () => returned;
 
@@ -503,10 +576,15 @@ export function useRoute(): Route {
     let shown = first.hash;
     markShown(shown);
     let shownId = first.id;
+    /** The address the browser showed last, drawn or not. */
+    let bar = location.hash;
     const run = () => {
       changes++;
       const hash = location.hash;
+      bar = hash;
       const entry = markEntry();
+      if (closingTo === hash && !entry.back) closedPreviews.add(entry.id);
+      closingTo = null;
       // Marked in place for this change only: any later change is asked about afresh.
       const inPlace =
         (inPlaceHash === hash && Date.now() < inPlaceHashUntil) || Date.now() < inPlaceUntil;
@@ -567,10 +645,26 @@ export function useRoute(): Route {
         takeApproved(hash) || !leaving || hash === shown ? true : leaving(next, parseRoute(shown));
       settle(answer, true);
     };
+    // Back from where a preview was closed lands on the same address under it, which is no change of
+    // address to the browser: told here, and on to the page before. Not when a refused leave comes
+    // back to that place from another page.
+    const stepped = () => {
+      const from = bar;
+      bar = location.hash;
+      const id = placeMark();
+      if (id === undefined || id === shownId || bar !== from || bar !== shown) return;
+      const on = skipsClosed(id, shownId);
+      shownId = id;
+      if (on) history.back();
+    };
+    window.addEventListener("popstate", stepped);
     window.addEventListener("hashchange", run);
     // The address changed between the first drawing and now: its change was missed.
     if (location.hash !== shown) run();
-    return () => window.removeEventListener("hashchange", run);
+    return () => {
+      window.removeEventListener("popstate", stepped);
+      window.removeEventListener("hashchange", run);
+    };
   }, [first]);
   return route;
 }

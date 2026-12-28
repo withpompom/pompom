@@ -36,12 +36,14 @@ import {
   type Edit,
   describe as inWords,
   lineRange,
+  lineStarts,
   placeRemovals,
   type Reversal,
   reverse,
   type Step,
 } from "../history/reverse.ts";
 import { parseNote } from "../markdown/parse.ts";
+import { joinsProperties, WORDS_JOIN } from "../markdown/properties-at.ts";
 import { platform } from "../platform/platform.ts";
 import { policyFromSettings, readPolicy } from "../privacy/classify.ts";
 import { LockHeld, takeLock } from "../related/lock.ts";
@@ -51,12 +53,13 @@ import { isPrivateNote } from "../vault/private.ts";
 import { readSettings } from "../vault/settings.ts";
 import { entryKind } from "../vault/vault.ts";
 import type { ChangeOp } from "../write/journal.ts";
-import { NOT_SAVED, sha256 } from "../write/records.ts";
+import { NOT_SAVED, OVERWRITTEN, sha256 } from "../write/records.ts";
+import { savedAsUtf8 } from "../write/saved-as-utf8.ts";
 import { SERVER_PURPOSE, TRASH, VaultHeldError, WriteConflict } from "../write/writer.ts";
 import { machineDir } from "./config.ts";
 import type { Context } from "./context.ts";
 import { AUTHOR, fileFor, READ, report, saved, WRITE, type written } from "./file-commands.ts";
-import { propertyStepsFor, sourcesRefusal } from "./property-put-back.ts";
+import { propertyStepsFor, recordedAt, settingsAt, sourcesRefusal } from "./property-put-back.ts";
 import { CommandError, defineCommand } from "./registry.ts";
 
 const version = z.object({
@@ -542,6 +545,8 @@ export const historyRevert = defineCommand({
       const now = nowBytes ? nowBytes.toString("utf8") : "";
       const text = (b: Buffer, t: string) => Buffer.from(t, "utf8").equals(b);
       if (!nowBytes || !text(old.bytes, then) || !text(nowBytes, now)) return shown;
+      // As bytes, from the version kept: the editor cannot write over a note in UTF-16.
+      if (!savedAsUtf8(nowBytes) || !savedAsUtf8(old.bytes)) return shown;
       const e = wholeEdit(now, then);
       return { ...shown, edits: e.from === e.to && e.insert === "" ? [] : [e] };
     }
@@ -569,6 +574,7 @@ export const historyRevert = defineCommand({
       author: AUTHOR,
       reason: `Put back ${old.label}`,
       mayOpen: "put back",
+      whole: true,
     });
     // Put back with words that make it private: its table answer leaves the public settings file.
     forgetIfPrivate(w, { index: ctx.index(), vault: w.vault }, path, AUTHOR);
@@ -663,20 +669,33 @@ function describeDiff(path: string, from: string, to: string, d: NoteDiff): stri
   return lines.join("\n");
 }
 
-/** Replace whole lines `from` to `to` (1-based, inclusive) with `insert`; `to < from` inserts. */
+/**
+ * Replace whole lines `from` to `to` (1-based, inclusive) with `insert`; `to < from` inserts. Lines
+ * end as `diffNotes`, which numbered them, reads them: at a lone `\r` too. Counted by `\n` alone,
+ * such a note was one line, and taking out its first paragraph took out every word (18 December 2026).
+ */
 export function replaceLines(text: string, from: number, to: number, insert: string): string {
-  const starts = [0];
-  for (let i = 0; i < text.length; i++) if (text[i] === "\n") starts.push(i + 1);
+  const starts = lineStarts(text);
+  // The words put in are exact, line ends included. A note of one kind of line end has them in its
+  // own; in a mixed one they go in as they were, or they would never again match the earlier version.
+  const eol = text.includes("\r\n")
+    ? "\r\n"
+    : text.includes("\n")
+      ? "\n"
+      : text.includes("\r")
+        ? "\r"
+        : "\n";
+  const kinds = new Set(text.match(/\r\n|\r|\n/g));
+  const words = kinds.size > 1 ? insert : insert.replace(/\r\n?|\n/g, eol);
   const a = starts[from - 1] ?? text.length;
   const b = starts[to] ?? text.length;
   let lead = text.slice(0, a);
   // Put after a last line with no line ending: give it one, in the note's own style.
-  if (a === text.length && lead !== "" && !lead.endsWith("\n"))
-    lead += text.includes("\r\n") ? "\r\n" : "\n";
+  if (a === text.length && lead !== "" && !/[\r\n]$/.test(lead)) lead += eol;
   const rest = text.slice(b);
   // Text that ends without a line ending, put before more lines, gets one.
-  const tail = insert !== "" && rest !== "" && !insert.endsWith("\n");
-  return lead + insert + (tail ? (text.includes("\r\n") ? "\r\n" : "\n") : "") + rest;
+  const tail = words !== "" && rest !== "" && !/[\r\n]$/.test(words);
+  return lead + words + (tail ? eol : "") + rest;
 }
 
 /**
@@ -879,11 +898,55 @@ interface Entry {
   beforeRef: string | null;
   /** The note just before the entry; null when there is nothing before it. */
   before: string | null;
+  /** The entry holds the note's making: nothing was there before it, not even an empty note. */
+  made: boolean;
   /** The note just after it: the checkpoint's version, or the note now. */
   after: string;
   bursts: Burst[];
   /** For Editing now: the note's hash now. */
   hash: string | null;
+  /**
+   * Set when another app wrote after Pompom's last save, whose text no version holds: how private the
+   * saves of this session were, the strictest of them.
+   */
+  lastSave?: "public" | "private" | "unknown";
+}
+
+/** Where a burst's text from before it comes from when that is Pompom's last save, as it left it. */
+const LAST_SAVE = "last save";
+/** And when no record of it is left: it counts as private. */
+const NOT_KNOWN = "not known";
+
+/** Where the text just before a burst comes from: a save, a save point, or one of the above. */
+function sourceOf(e: Entry, b: Burst): string | undefined {
+  // Nothing was there, or nothing was in it.
+  if (b.before === "") return undefined;
+  if (b.saves.length) return `save:${b.saves[0]}`;
+  // Another app's change after the last save: the save it followed, though a save point may hold the
+  // same words, written when they were not private (Codex, 19 December 2026).
+  if (e.lastSave && b === e.bursts[e.bursts.length - 1]) return LAST_SAVE;
+  if (b.before === e.before && e.beforeRef) return e.beforeRef;
+  // With no save point before the entry, the text before it is its first save's.
+  const first = e.bursts.find((x) => x.before === b.before && x.saves.length > 0);
+  if (first) return `save:${first.saves[0]}`;
+  return e.lastSave ? LAST_SAVE : NOT_KNOWN;
+}
+
+/**
+ * A recent save holding what Pompom's last save left, for a change another app made after it, when no
+ * save point does. Only one kept as strictly as that last save: Restore asks by the save's own mark.
+ */
+function heldBy(ctx: Context, path: string, e: Entry, b: Burst): { id: number } | undefined {
+  if (sourceOf(e, b) !== LAST_SAVE) return undefined;
+  const records = ctx.writer().records;
+  const hash = sha256(Buffer.from(b.before, "utf8"));
+  const held = savesOf(ctx, path)
+    .reverse()
+    .find(
+      (v) =>
+        v.hash === hash && (e.lastSave === "public" || records.versionPrivacy(v.id) === "private"),
+    );
+  return held && { id: held.id };
 }
 
 /** Seconds, as git keeps a checkpoint's time. */
@@ -892,28 +955,87 @@ const second = (ms: number) => Math.floor(ms / 1000) * 1000;
 /** A run of saves as rows for bursts, oldest first, each with the text from before it. */
 function rowsOf(
   ctx: Context,
-  versions: Array<{ id: number; at: number }>,
+  versions: Array<{ id: number; at: number; reason: string }>,
   path: string,
 ): SaveRow[] {
   const records = ctx.writer().records;
   return [...versions]
     .sort((a, b) => a.id - b.id)
-    .map((v) => ({ id: v.id, at: v.at, before: asText(records.content(v.id), path) ?? "" }));
+    .map((v) => {
+      const before = asText(records.content(v.id), path);
+      return {
+        id: v.id,
+        at: v.at,
+        before: before ?? "",
+        ...(before === null ? { made: true } : {}),
+        ...(v.reason === OVERWRITTEN ? { foreign: true } : {}),
+      };
+    });
+}
+
+/**
+ * A note's recent saves, oldest first, each in its own session. What Pompom had saved before another
+ * app changed it is kept for good, never marked as held by a save point: it belongs with the save
+ * made in the same moment, which wrote over that app's version, and is left out once that one is gone.
+ */
+function savesOf(ctx: Context, path: string) {
+  // Words a save could not write were never on disk: no step of the note's history (Codex).
+  const all = ctx
+    .writer()
+    .records.versions(path)
+    .filter((v) => !NOT_SAVES.has(v.reason) && !v.reason.startsWith(NOT_SAVED))
+    .sort((a, b) => a.id - b.id);
+  return all.flatMap((v, k) => {
+    if (v.reason !== OVERWRITTEN) return [v];
+    const over = all[k + 1];
+    return over && over.reason !== OVERWRITTEN && over.at === v.at
+      ? [{ ...v, checkpointed: over.checkpointed }]
+      : [];
+  });
+}
+
+/** What Pompom's last save left in a note another app has changed since, and how private it is. */
+function lastSaveOf(
+  ctx: Context,
+  path: string,
+  hash: string,
+): { text: string; privacy: "public" | "private" | "unknown" } | undefined {
+  const records = ctx.writer().records;
+  const due = records.due().find((d) => d.path === path);
+  if (!due?.hash || due.hash === hash) return undefined;
+  let bytes: Buffer;
+  try {
+    bytes = records.blob(due.hash);
+  } catch {
+    // Not kept: the two cannot be told apart.
+    return undefined;
+  }
+  const text = bytes.toString("utf8");
+  if (!Buffer.from(text, "utf8").equals(bytes)) return undefined;
+  return {
+    text,
+    privacy: due.privacy === "public" || due.privacy === "private" ? due.privacy : "unknown",
+  };
 }
 
 /** Editing now, or a checkpoint, of a note, with the bursts it holds. */
 async function entryOf(ctx: Context, path: string, name: string): Promise<Entry> {
   const w = ctx.writer();
   const history = ctx.history();
-  // Words a save could not write were never on disk: no step of the note's history (Codex).
-  const saves = w.records
-    .versions(path)
-    .filter((v) => !NOT_SAVES.has(v.reason) && !v.reason.startsWith(NOT_SAVED));
+  const saves = savesOf(ctx, path);
   if (name === "now") {
     const nowBytes = w.read(path);
     // Gone, such as just moved or renamed: nothing is being edited here.
     if (!nowBytes)
-      return { entry: "now", beforeRef: null, before: null, after: "", bursts: [], hash: null };
+      return {
+        entry: "now",
+        beforeRef: null,
+        before: null,
+        made: false,
+        after: "",
+        bursts: [],
+        hash: null,
+      };
     const now = asText(nowBytes, path) as string;
     const last = (await history.log(path, 1))[0];
     const checkpointed = last ? asText(await history.show(last.commit, path), path) : null;
@@ -922,7 +1044,14 @@ async function entryOf(ctx: Context, path: string, name: string): Promise<Entry>
       saves.filter((v) => !v.checkpointed),
       path,
     );
-    let bursts = burstsOf(rows, now);
+    const hash = sha256(nowBytes);
+    const lastSave = rows.length ? lastSaveOf(ctx, path, hash) : undefined;
+    let bursts = burstsOf(rows, lastSave?.text ?? now);
+    if (lastSave) {
+      // Another app wrote after the last save: a change of its own, never part of that save.
+      const at = ctx.now ?? Date.now();
+      bursts.push({ id: 0, at, end: at, saves: [], before: lastSave.text, after: now });
+    }
     const before = checkpointed ?? rows[0]?.before ?? null;
     // Changed with no save of Pompom's, such as by another app: one burst.
     if (bursts.length === 0 && before !== null && before !== now) {
@@ -933,9 +1062,11 @@ async function entryOf(ctx: Context, path: string, name: string): Promise<Entry>
       entry: "now",
       beforeRef: last?.commit ?? null,
       before,
+      made: checkpointed === null && (rows[0] ? !!rows[0].made : before === null),
       after: now,
       bursts: bursts.filter((b) => b.before !== b.after),
-      hash: sha256(nowBytes),
+      hash,
+      ...(lastSave ? { lastSave: lastSave.privacy } : {}),
     };
   }
   const save = /^(?:save:)?(\d{1,9})$/.exec(name);
@@ -971,16 +1102,30 @@ async function entryOf(ctx: Context, path: string, name: string): Promise<Entry>
   rows = start < 0 ? [] : rows.slice(start);
   // A save that starts from this checkpoint's own text belongs to the session after it, even when
   // made in the same second: the rows end there.
-  const next = rows.findIndex((r, i) => i > 0 && r.before === after);
+  const next = rows.findIndex(
+    (r, i) => i > 0 && !r.foreign && r.before === after && second(r.at) === second(c.at),
+  );
   if (next > 0) rows = rows.slice(0, next);
   while (rows.length && (rows[rows.length - 1] as SaveRow).before === after) rows.pop();
   let bursts = burstsOf(rows, after);
-  if (bursts.length === 0 || (bursts[0] as Burst).before !== (before ?? ""))
-    bursts = [{ id: 0, at: c.at, end: c.at, saves: [], before: before ?? "", after }];
+  const oldest = bursts[0];
+  if (!oldest || oldest.before !== (before ?? "") || !!oldest.made !== (before === null))
+    bursts = [
+      {
+        id: 0,
+        at: c.at,
+        end: c.at,
+        saves: [],
+        before: before ?? "",
+        after,
+        ...(before === null ? { made: true } : {}),
+      },
+    ];
   return {
     entry: commit,
     beforeRef: prev?.commit ?? null,
     before,
+    made: before === null,
     after,
     bursts: bursts.filter((b) => b.before !== b.after),
     hash: null,
@@ -1101,15 +1246,125 @@ function applied(text: string, edits: Edit[]): string {
   return out;
 }
 
+/**
+ * The text before some changes, when undoing them whole means exactly that: they are the note's last
+ * ones, by their place in its history and not by texts that happen to meet, and the note is just as
+ * the last of them left it. Nothing needs placing then, so nothing can be placed wrongly: the
+ * properties and the words under them come back together.
+ */
+async function justBefore(
+  ctx: Context,
+  path: string,
+  e: Entry,
+  chosen: Burst[],
+  now: string,
+  hash: string,
+): Promise<string | undefined> {
+  const last = chosen[chosen.length - 1];
+  // Nothing before it: a note's first version is never undone whole.
+  if (!last || last.after !== now || chosen[0]?.made) return undefined;
+  const records = ctx.writer().records;
+  const rows = records.versions(path);
+  // A version another app wrote over is kept for good, so it can be older than the last save point.
+  const over = new Set(rows.filter((v) => v.reason === OVERWRITTEN).map((v) => v.id));
+  if (chosen.some((b) => b.saves.some((id) => over.has(id)))) return undefined;
+  if (e.entry === "now") {
+    // Another app may have written since the last save: a burst ends at the note as it is all the same.
+    if (last.saves.length && records.due().find((d) => d.path === path)?.hash !== hash)
+      return undefined;
+  } else {
+    if ((await ctx.history().log(path, 1))[0]?.commit !== e.entry) return undefined;
+    const isSave = (v: { id: number; reason: string }) =>
+      !NOT_SAVES.has(v.reason) && !v.reason.startsWith(NOT_SAVED) && !over.has(v.id);
+    if (rows.some((v) => !v.checkpointed && isSave(v))) return undefined;
+  }
+  // The entry as one change, or its last bursts with none left out between them.
+  const entire = chosen.length === 1 && last.id === 0 && last.saves.length === 0;
+  const tail = e.bursts.slice(-chosen.length);
+  if (!entire && !chosen.every((b, k) => b === tail[k])) return undefined;
+  return chosen[0]?.before;
+}
+
+/**
+ * What makes one text the other, the properties and the words under them as edits of their own: as
+ * one, words taken out from under a property would read as words written among the properties.
+ */
+function wholeEdits(now: string, whole: string): Edit[] {
+  const a = bodyStart(now);
+  const b = bodyStart(whole);
+  if (a === 0 || b === 0) return [wholeEdit(now, whole)];
+  const front = wholeEdit(now.slice(0, a), whole.slice(0, b));
+  const body = wholeEdit(now.slice(a), whole.slice(b));
+  // Meeting where the properties end, they are one again: two at one place have no order.
+  if (front.to === body.from + a)
+    return [{ from: front.from, to: body.to + a, insert: front.insert + body.insert }];
+  return [front, { ...body, from: body.from + a, to: body.to + a }].filter(
+    (e) => e.from !== e.to || e.insert !== "",
+  );
+}
+
+/**
+ * Whether a version that holds the words coming back must be asked about. One that can be read is
+ * judged in full. One whose properties cannot be read would count as private whatever it says, so it
+ * is asked only where it names a private tag, in those properties as they stand or in its words.
+ */
+function mayBePrivate(path: string, text: string, tags: string[] | null): boolean {
+  const n = parseNote(path, text);
+  if (n.propertyError === undefined && n.tagsComplete) return true;
+  const front = text.slice(0, bodyStart(text));
+  if (tags === null || !parseNote(path, text.slice(front.length)).tagsComplete) return true;
+  const plain = front.normalize("NFC").toLowerCase();
+  return (
+    tags.some((t) => plain.includes(t.normalize("NFC").toLowerCase())) ||
+    isPrivateNote(path, Buffer.from(text, "utf8"), tags)
+  );
+}
+
+/**
+ * The words edits bring back: each piece they write, and the whole line it makes in `after`. A piece
+ * put into the middle of a line may read as another line of the note does, so it is left out only
+ * where the line it makes is in the note too. A line an edit only cuts in two brings nothing back.
+ * An edit that keeps a word between two it takes out is asked too: nothing tells that word from one
+ * put back.
+ */
+function comesBack(edits: Edit[], now: string, after: string): string[] {
+  const held = new Set(now.split(/[\r\n]+/).map((l) => l.trim()));
+  // Each line read once, however many edits fall in it.
+  const lines = [...after.matchAll(/[^\r\n]+/g)].map((m) => {
+    const made = m[0].trim();
+    return { from: m.index, to: m.index + m[0].length, made, held: held.has(made) };
+  });
+  const back = new Set<string>();
+  let moved = 0;
+  let first = 0;
+  for (const x of [...edits].sort((a, b) => a.from - b.from || a.to - b.to)) {
+    const from = x.from + moved;
+    const to = from + x.insert.length;
+    moved += x.insert.length - (x.to - x.from);
+    while ((lines[first]?.to ?? Number.POSITIVE_INFINITY) <= from) first++;
+    for (let i = first; i < lines.length; i++) {
+      const line = lines[i] as (typeof lines)[number];
+      if (line.from >= to) break;
+      const piece = after.slice(Math.max(from, line.from), Math.min(to, line.to)).trim();
+      // Words only taken out bring none back, whatever line that leaves.
+      if (piece === "") continue;
+      if (!line.held) back.add(piece).add(line.made);
+      else if (!held.has(piece)) back.add(piece);
+    }
+  }
+  return [...new Set([...back].flatMap((l) => [l, l.normalize("NFC")]))];
+}
+
 interface Worked {
   now: string;
   hash: string;
   rev: Reversal;
   /** What comes back in the properties (section 2 of docs/history-props-plan.md). */
   props: PropertyBack;
-  /** Why the properties given back may not be written under the Private rule. */
-  /** Why the put-back may not be written under the Private rule, body and properties. */
+  /** Why the put-back may not be written: the Private rule, or words it would join to the properties. */
   propsRefused?: string;
+  /** The same, asked again: the tags that are private may change while a write waits. */
+  refusal: () => Promise<string | undefined>;
   /** Every part placed exactly, body and properties, with nothing to choose: one click. */
   exact: boolean;
   /** The note as it would be, and the edits on `now` that make it, properties first. */
@@ -1121,6 +1376,8 @@ interface Worked {
   steps: Step[];
   /** The bursts worked, by id, in the order of the steps. */
   ids: number[];
+  /** Which changes those are, whatever their numbers. */
+  shown: string;
   /** The note's first version: nothing before it. */
   first: boolean;
   /** How many of the bursts asked for were gone (only with `skipGone`). */
@@ -1163,8 +1420,9 @@ async function propertyStory(
     chosen: whole || ids.has(b.id),
     burst: b.id,
     beforeText: b.before,
+    afterText: b.after,
     // Where the words before it come from: its first save, or the save point before the entry.
-    source: b.saves.length ? `save:${b.saves[0]}` : (e.beforeRef ?? ""),
+    source: sourceOf(e, b) ?? "",
   }));
   if (e.entry !== "now") {
     const log = await ctx.history().log(path, 1000);
@@ -1278,21 +1536,98 @@ async function workOut(
         `No burst ${missing.join(", ")} in that change. See history bursts.`,
       );
   } else if (save) chosen = e.bursts.filter((b) => b.saves.includes(Number(save[1])));
-  else chosen = [{ id: 0, at: 0, end: 0, saves: [], before: e.before ?? "", after: e.after }];
+  else {
+    chosen = [
+      {
+        id: 0,
+        at: 0,
+        end: 0,
+        saves: [],
+        before: e.before ?? "",
+        after: e.after,
+        ...(e.made ? { made: true } : {}),
+      },
+    ];
+  }
   const steps: Step[] = chosen.map((b) => ({ before: b.before, after: b.after }));
-  const rev = reverse(steps, now, {
+  let rev = reverse(steps, now, {
     parts: o.parts,
     ...(o.also ? { also: new Set(o.also) } : {}),
   });
   // The properties: what the chosen bursts removed or replaced, unless set again since; undoing a
   // change whole ("all") puts each field it touched back as it was (history-props plan, section 5).
-  const props = propertyBack(
+  let props = propertyBack(
     await propertyStory(ctx, path, e, chosen, now),
     now,
     new Set((o.also ?? []).map((n) => n - rev.stretches.length).filter((n) => n >= 0)),
     o.parts === "all",
   );
-  const edits = withProperties(props.edit, rev.edits);
+  const given = props.edit;
+  const meets = (prop: Edit) => {
+    const over = (list: Edit[]) => list.some((x) => x.from < prop.to && x.to > prop.from);
+    const asked = rev.stretches.flatMap((x, k) => (x.flag && !x.included ? [k] : []));
+    return (
+      over(rev.edits) ||
+      (asked.length > 0 &&
+        over(
+          reverse(steps, now, { parts: o.parts, also: new Set([...asked, ...(o.also ?? [])]) })
+            .edits,
+        ))
+    );
+  };
+  // Only with a part to show for it: a change told in no part (a comment, a value's quotes) is left.
+  // One too large to be told in parts is known whole all the same, and is shown before it is written.
+  const whole =
+    o.parts === "all" && (rev.rough || rev.stretches.length + props.parts.length > 0)
+      ? await justBefore(ctx, path, e, chosen, now, sha256(nowBytes))
+      : undefined;
+  if (whole !== undefined) {
+    rev = {
+      ...rev,
+      exact: !rev.rough,
+      stretches: rev.stretches.map(({ flag: _f, reason: _r, under: _u, ...x }) => ({
+        ...x,
+        status: "exact" as const,
+        included: true,
+      })),
+    };
+    props = {
+      ...props,
+      exact: true,
+      parts: props.parts.map(({ reason: _r, place: _p, ...p }) => ({
+        ...p,
+        outcome: "back" as const,
+        included: true,
+      })),
+    };
+  } else if (given && meets(given)) {
+    // Words undone inside the properties being undone, or that would be with a choice made: neither
+    // is written over the other.
+    rev = {
+      ...rev,
+      rough: true,
+      exact: false,
+      edits: [],
+      // No choice would write them either, so none is asked: Restore is offered.
+      stretches: rev.stretches.map(({ flag: _f, ...x }) => ({ ...x, included: false })),
+    };
+    props = {
+      ...props,
+      edit: null,
+      exact: false,
+      parts: props.parts.map((p) => ({
+        ...p,
+        outcome: p.outcome === "choose" ? ("left" as const) : p.outcome,
+        included: false,
+      })),
+    };
+  }
+  const edits =
+    whole === undefined
+      ? withProperties(props.edit, rev.edits)
+      : whole === now
+        ? []
+        : wholeEdits(now, whole);
   const result = applied(now, edits);
   const sources = props.parts.filter((p) => p.included).map((p) => p.source);
   // The Private rule, judged per source version as history judges it (3.11): private when it was
@@ -1300,37 +1635,103 @@ async function workOut(
   // settings), private now, or not known; never today's tags alone. Nor may the note itself become
   // public by it: a property taken out, words undone inside its properties, or a paragraph put back
   // above ones that cannot be read (Codex, 14 December 2026), so every put-back is asked.
-  const sourceOf = (b: Burst | undefined) =>
-    !b || b.before === "" ? undefined : b.saves.length ? `save:${b.saves[0]}` : e.beforeRef;
-  const bodySources = rev.stretches
-    .filter((x) => x.included && x.kind === "deleted")
-    .map((x) => sourceOf(chosen[x.step]))
-    .filter((x): x is string => !!x);
-  // Text from a version not known at all (a burst with nothing recorded before it) counts as
-  // private, unless the note will be private.
-  const unknownBody = rev.stretches.some(
-    (x) => x.included && x.kind === "deleted" && !sourceOf(chosen[x.step]),
-  );
+  // Undone whole, a change that only took words out again, or moved them, brings none back.
+  const back = comesBack(edits, now, result);
+  const asked = whole === undefined || back.length > 0;
+  const deleted = asked ? rev.stretches.filter((x) => x.included && x.kind === "deleted") : [];
+  const from = [
+    ...deleted.map((x) => chosen[x.step]),
+    ...(whole !== undefined && asked ? [chosen[0]] : []),
+  ];
+  const asWhole = from.map((b) => b && sourceOf(e, b)).filter((x): x is string => !!x);
+  // The same words may have been private in another version of this entry, under a tag unmarked or
+  // taken out since: every one that holds them is asked, however the change was asked for.
+  const holds = (text: string) => {
+    // As written too: an accent coming back by itself is in no letter of the composed form.
+    const same = text.normalize("NFC");
+    return back.some((l) => text.includes(l) || same.includes(l));
+  };
+  // Chosen each time the rule is asked: a tag marked private since adds versions (Codex, 19 December).
+  const sourcesNow = async (): Promise<Set<string>> => {
+    const bodySources = [...asWhole];
+    if (back.length > 0) {
+      const then = e.beforeRef ? await settingsAt(ctx, e.beforeRef) : null;
+      const today = readPolicy(ctx.vault()).tags;
+      const earlier = then === "unknown" ? null : policyFromSettings(then).tags;
+      const tags = today && earlier && [...new Set([...today, ...earlier])];
+      const askable = (text: string) => holds(text) && mayBePrivate(path, text, tags);
+      const was = e.before ?? "";
+      if (
+        e.beforeRef &&
+        (askable(was) || (holds(was) && (await recordedAt(ctx, path, e.beforeRef)) === "private"))
+      )
+        bodySources.push(e.beforeRef);
+      const records = ctx.writer().records;
+      for (const b of e.bursts) {
+        const source = askable(b.before) ? sourceOf(e, b) : undefined;
+        if (source) bodySources.push(source);
+        // Between its first save and its last, only one known to have been private when it was saved.
+        for (const id of b.saves)
+          if (
+            records.versionPrivacy(id) === "private" &&
+            holds(asText(records.content(id), path) ?? "")
+          )
+            bodySources.push(`save:${id}`);
+      }
+    }
+    return new Set([...sources, ...bodySources].filter((x) => x !== ""));
+  };
   const after = Buffer.from(result, "utf8");
-  const propsRefused =
-    (edits.length ? madePublicRefusal(ctx, path, after, nowBytes) : undefined) ??
-    (sources.length || bodySources.length
-      ? await sourcesRefusal(ctx, path, after, [...sources, ...bodySources])
-      : undefined) ??
-    (unknownBody ? putBackRefusal(ctx, path, after, null, "unknown") : undefined);
-  const left = props.parts.some(
-    (p) => p.outcome === "left" || p.outcome === "choose" || p.place === "end",
-  );
+  const refusal = async () => {
+    const all = await sourcesNow();
+    const kept = [...all].filter((x) => x !== LAST_SAVE && x !== NOT_KNOWN);
+    return (
+      (edits.length ? madePublicRefusal(ctx, path, after, nowBytes) : undefined) ??
+      (kept.length ? await sourcesRefusal(ctx, path, after, kept) : undefined) ??
+      // Pompom's last save, which no version holds, by its text and the strictest of its session's saves.
+      (all.has(LAST_SAVE)
+        ? putBackRefusal(
+            ctx,
+            path,
+            after,
+            Buffer.from(e.bursts[e.bursts.length - 1]?.before ?? "", "utf8"),
+            undefined,
+            e.lastSave ?? "unknown",
+          )
+        : undefined) ??
+      // Text from a version not known at all counts as private, unless the note will be private.
+      (all.has(NOT_KNOWN) ? putBackRefusal(ctx, path, after, null, "unknown") : undefined) ??
+      // Said here as the write would: with the note open the page makes these edits itself.
+      (joinsProperties(now, result, edits) ? WORDS_JOIN : undefined)
+    );
+  };
+  const propsRefused = await refusal();
+  // Nor one whose place, or whose value among others moved or alike, was a guess.
+  const left =
+    props.unsure ||
+    props.parts.some((p) => p.outcome === "left" || p.outcome === "choose" || p.place === "end");
   const bodySure =
     !rev.rough &&
     rev.stretches.every((x) => (x.status === "exact" || x.status === "there") && !x.flag);
-  const exact = props.parts.length === 0 ? rev.exact : edits.length > 0 && bodySure && !left;
+  const exact =
+    whole !== undefined
+      ? edits.length > 0 && !rev.rough
+      : props.parts.length === 0
+        ? rev.exact
+        : edits.length > 0 && bodySure && !left;
   const earliest = chosen[0];
-  const restore = earliest?.saves.length
-    ? { id: earliest.saves[0] as number }
-    : e.beforeRef
-      ? { commit: e.beforeRef }
-      : undefined;
+  const restore =
+    !earliest || earliest.made
+      ? undefined
+      : earliest.saves.length
+        ? { id: earliest.saves[0] as number }
+        : (heldBy(ctx, path, e, earliest) ??
+          // The save point's own words, unless the last save of the same ones was private.
+          (e.beforeRef &&
+          earliest.before === e.before &&
+          (sourceOf(e, earliest) !== LAST_SAVE || e.lastSave === "public")
+            ? { commit: e.beforeRef }
+            : undefined));
   return {
     now,
     hash: sha256(nowBytes),
@@ -1338,13 +1739,16 @@ async function workOut(
     props,
     ...(restore ? { restore } : {}),
     ...(propsRefused ? { propsRefused } : {}),
+    refusal,
     exact,
     result,
     edits,
     steps,
     ids: chosen.map((b) => b.id),
+    // The changes asked for, by their own texts: their numbers can come to name others.
+    shown: sha256(Buffer.from(JSON.stringify(chosen.map((b) => [b.before, b.after])), "utf8")),
     // Nothing before it, or an empty note: undoing it all would only empty the note.
-    first: e.before === null || chosen.some((b) => b.before === ""),
+    first: chosen.some((b) => b.made),
     gone,
   };
 }
@@ -1385,6 +1789,9 @@ export const historyReverse = defineCommand({
     base: HASH.optional().describe(
       "The note's hash the put-back was shown on: nothing is written if it changed since",
     ),
+    shown: HASH.optional().describe(
+      'The preview\'s own "shown": nothing is written if the same numbers name other changes now',
+    ),
     also: z
       .string()
       .regex(/^\d+(,\d+)*$/)
@@ -1405,6 +1812,8 @@ export const historyReverse = defineCommand({
     base: z.string(),
     /** Every part placed exactly, with nothing to choose: one click. */
     exact: z.boolean(),
+    /** Which changes this is about, for `shown`: the note's hash alone can come back with others. */
+    shown: z.string().optional(),
     /** The note was not that version any more: this is the put-back on the note as it is now. */
     changed: z.boolean(),
     written: z.boolean(),
@@ -1456,6 +1865,9 @@ export const historyReverse = defineCommand({
         // Never for a write: what is written is always what was asked for, every burst of it.
         ...(input.preview && input.skipGone ? { skipGone: true } : {}),
       };
+      // Which tags are private, as this was worked out.
+      const privateTags = () => JSON.stringify(readPolicy(ctx.vault()).tags);
+      const judged = privateTags();
       const first = await workOut(ctx, path, ask);
       if (first.first && input.parts === "all")
         throw new CommandError(
@@ -1469,6 +1881,7 @@ export const historyReverse = defineCommand({
         return {
           path,
           base: r.hash,
+          shown: r.shown,
           exact: r.exact && !refused,
           ...(refused ? { refused } : {}),
           changed,
@@ -1505,9 +1918,15 @@ export const historyReverse = defineCommand({
                 p.outcome === "back" || p.outcome === "choose"
                   ? p.place === "end"
                     ? "end"
-                    : "exact"
+                    : p.loses
+                      ? "loses"
+                      : "exact"
                   : p.outcome,
-              ...(p.reason ? { reason: p.reason } : {}),
+              ...(p.loses
+                ? { reason: [p.reason, p.loses].filter(Boolean).join(" ") }
+                : p.reason
+                  ? { reason: p.reason }
+                  : {}),
               ...(p.outcome === "choose" ? { flag: "rename" } : {}),
               included: p.included,
               text: partWords(p),
@@ -1518,13 +1937,24 @@ export const historyReverse = defineCommand({
       };
       // What you approve is what is written: a put-back shown on another version is worked out again
       // on the note as it is, and shown, never written on its own.
-      if (input.base !== undefined && input.base !== first.hash) return shown(first, false, true);
+      // The same note can hold other changes since: Pompom's words added and taken out by another app
+      // leave its hash as it was, under the same numbers (Codex, 19 December 2026).
+      const asShown = input.shown === undefined || input.shown === first.shown;
+      if (!asShown || (input.base !== undefined && input.base !== first.hash))
+        return shown(first, false, true);
       const approved = input.base !== undefined || first.exact;
       if (input.preview || !approved || first.edits.length === 0 || privateBack(ctx, path, first))
         return shown(first, false, false);
       // The editing session so far, and any other app's edit, become checkpoints first, so the
       // put-back is one of its own, with or without the server.
       await ctx.settleHistory([path]);
+      // A tag marked or unmarked private meanwhile, though the note itself is the same: the Private
+      // rule is asked again, until it was asked of the tags as they are (Codex, 19 December 2026).
+      for (let asked = judged; asked !== privateTags(); ) {
+        asked = privateTags();
+        const refused = await first.refusal();
+        if (refused) return shown({ ...first, propsRefused: refused }, false, false);
+      }
       const content = first.result;
       // The change's reason never names a property's value: it can become a save point's message.
       const words = shown(first, true, false).reason;
@@ -1535,11 +1965,12 @@ export const historyReverse = defineCommand({
           mayOpen: "put back",
           author: AUTHOR,
           reason: words,
-          ops: [{ op: "write", path, content, expected: first.hash }],
+          ops: [{ op: "write", path, content, expected: first.hash, edits: first.edits }],
         }).id;
       } catch (error) {
         if (!(error instanceof WriteConflict)) throw error;
-        return shown(await workOut(ctx, path, ask), false, true);
+        // Settled into history since, the bursts asked for may be no part of "now" any more.
+        return shown(await workOut(ctx, path, { ...ask, skipGone: true }), false, true);
       }
       let checkpoint: string | undefined;
       if (ctx.options.history) {
@@ -1600,7 +2031,7 @@ export const historyReverse = defineCommand({
     else if (o.exact && !o.changed) lines.push(`${o.words}: every part goes back exactly.`);
     else
       lines.push(
-        `${o.words}, after a look. Run it again with --base ${o.base} to put it back as shown.`,
+        `${o.words}, after a look. Run it again with --base ${o.base}${o.shown ? ` --shown ${o.shown}` : ""} to put it back as shown.`,
       );
     o.parts.forEach((p, i) => {
       const one = p.text.replace(/\s+/g, " ").trim();
@@ -1858,10 +2289,16 @@ async function planRestore(ctx: Context, commit: string) {
         }
       } else if (cur.kind === "gone") {
         w.hashOf(d.path); // the writer's own path rules, before anything is planned on them
-        ops.push({ op: "create", path: d.path, content: then });
+        ops.push({ op: "create", path: d.path, content: then, whole: true });
         added.push(d.path);
       } else if (!cur.bytes.equals(then)) {
-        ops.push({ op: "write", path: d.path, content: then, expected: sha256(cur.bytes) });
+        ops.push({
+          op: "write",
+          path: d.path,
+          content: then,
+          expected: sha256(cur.bytes),
+          whole: true,
+        });
         changed.push(d.path);
       }
     } catch (error) {
@@ -1993,6 +2430,10 @@ const BEYOND = [
   "Pompom's service log, which can name notes",
   "what a browser keeps of its own: words typed and not yet saved, and recent searches",
 ];
+
+/** Said when a note is forgotten by its path: only what was kept under that path is looked for. */
+const EARLIER_NAMES =
+  "what history keeps of the note under an earlier name or folder, if it was ever renamed or moved: forget that path too, or, where only its capitals changed, each passage of its words with --text";
 
 /** Said after a forget, since Related's reading of the vault went with the words. */
 const REREADS =
@@ -2173,7 +2614,7 @@ export const forget = defineCommand({
         checkpoints: p.commits,
         trash: deletions.length,
         left: p.objects,
-        cannotReach: BEYOND,
+        cannotReach: path !== undefined ? [EARLIER_NAMES, ...BEYOND] : BEYOND,
       };
     }
     // Every check, and history rebuilt as new objects, before anything is deleted: a refusal from
@@ -2266,6 +2707,7 @@ export const forget = defineCommand({
       trash: deletions.length,
       left: r.left + cleared.left,
       cannotReach: [
+        ...(path !== undefined ? [EARLIER_NAMES] : []),
         ...r.unreached.map((ref) => `${ref}, which is not a branch or tag`),
         ...unreachedBackups,
         ...BEYOND,
@@ -2277,7 +2719,7 @@ export const forget = defineCommand({
       o.preview
         ? `Forgetting would rewrite ${o.checkpoints} checkpoint${o.checkpoints === 1 ? "" : "s"}${o.trash ? ` and remove ${o.trash} deletion${o.trash === 1 ? "" : "s"} from the trash` : ""}. Recent saves that hold it would be removed too; this preview does not count them.`
         : o.left === 0
-          ? `Forgotten: ${o.checkpoints} checkpoint${o.checkpoints === 1 ? "" : "s"} rewritten, ${o.recentSaves} recent save${o.recentSaves === 1 ? "" : "s"} removed${o.backups ? `, ${o.backups} earlier cop${o.backups === 1 ? "y" : "ies"} of Pompom's records removed` : ""}. History no longer holds it.`
+          ? `Forgotten: ${o.checkpoints} checkpoint${o.checkpoints === 1 ? "" : "s"} rewritten, ${o.recentSaves} recent save${o.recentSaves === 1 ? "" : "s"} removed${o.backups ? `, ${o.backups} earlier cop${o.backups === 1 ? "y" : "ies"} of Pompom's records removed` : ""}. History no longer holds it${o.cannotReach.includes(EARLIER_NAMES) ? " under this name" : ""}.`
           : `Rewritten, but ${o.left} object${o.left === 1 ? "" : "s"} still hold it.`,
       "Pompom cannot reach:",
       ...o.cannotReach.map((c) => `  ${c}`),

@@ -27,7 +27,7 @@ export interface GraphView {
 }
 
 /** What the button says, greyed, while the map shows a past day or Around this note (core's words). */
-export const NOT_PRINTABLE = "Back to today's map to print it";
+export const NOT_PRINTABLE = "Back to today's graph to print it";
 /** The bar's "Print the graph" opens the card through this. */
 export const GRAPH_PRINT = "pompom-graph-print";
 

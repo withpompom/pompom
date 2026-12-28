@@ -12,6 +12,7 @@
 
 import { closeSync, fstatSync } from "node:fs";
 import { posix } from "node:path";
+import { privateTrashNames } from "../files/trash.ts";
 import { asParsed, type KeptNote, parseNote, parseNoteKept, titleOf } from "../markdown/parse.ts";
 import type { ParagraphTable, TableRow } from "../markdown/table-rows.ts";
 import { pieceLines } from "../meaning/pieces.ts";
@@ -49,7 +50,7 @@ import {
   type WrittenLink,
   writtenLinks,
 } from "./handover-links.ts";
-import { netNames, targetNamed } from "./names-not-public.ts";
+import { netNames, targetNamed, targetNames } from "./names-not-public.ts";
 import { publicOnly } from "./shadow.ts";
 import { tokens } from "./words.ts";
 
@@ -163,9 +164,33 @@ export interface Dep {
   hash?: string;
   /** The hash of the paragraph it gave: a note with no id is the same note while it still has it. */
   para?: string;
-  /** A PDF in the vault: checked as an attachment, by its path and its bytes' hash. */
-  kind?: "pdf";
+  /**
+   * A PDF in the vault: checked as an attachment, by its path and its bytes' hash. Or a link whose
+   * words went: `path` is the note it stood in and `to` its target as written, judged again as it
+   * was then, so a linked note may be edited, but not made private.
+   */
+  kind?: "pdf" | "link";
+  to?: string;
+  /** For a link: a Markdown one, whose address is a path. */
+  markdown?: true;
+  /** For a link: the words it left, and the path it led to then, whose `id` and `hash` these are. */
+  words?: string;
+  at?: string;
 }
+
+/** One dependency, as one pass tells it from the others. */
+export const depKey = (d: Dep): string =>
+  JSON.stringify([
+    d.path,
+    d.id ?? "",
+    d.hash ?? "",
+    d.para ?? "",
+    d.kind ?? "",
+    d.to ?? "",
+    d.markdown ?? false,
+    d.words ?? "",
+    d.at ?? "",
+  ]);
 
 /** The most notes one item of history may name; more is refused, never cut short. */
 const MAX_DEPS = 10_000;
@@ -178,6 +203,19 @@ const depOf = (d: unknown): Dep => {
   // A kind it does not know (a picture's words never reach Ask's history until merge 2d) is
   // refused, never taken as a note: read as a note, a picture's bytes would judge it by a note's
   // rule, not an attachment's (Claude review of merge 2c, piece 2).
+  if (x.kind === "link") {
+    if (typeof x.to !== "string") throw new BoundaryError("refused", HISTORY_CHANGED);
+    return {
+      path: x.path,
+      kind: "link",
+      to: x.to,
+      ...(x.markdown === true ? { markdown: true as const } : {}),
+      ...(typeof x.words === "string" ? { words: x.words } : {}),
+      ...(typeof x.at === "string" && x.at ? { at: x.at } : {}),
+      ...(typeof x.id === "string" && x.id ? { id: x.id } : {}),
+      ...(typeof x.hash === "string" && x.hash ? { hash: x.hash } : {}),
+    };
+  }
   if (x.kind !== undefined && x.kind !== "pdf") throw new BoundaryError("refused", HISTORY_CHANGED);
   return {
     path: x.path,
@@ -846,11 +884,12 @@ export class SourcedReads {
       }
     | undefined;
   /** The names of what is not public (privacy/names-not-public.ts): read once, when first needed. */
-  #names: ReadonlySet<string> | undefined;
+  /** Null when nobody can say: asked once in a build, however many links there are. */
+  #names: ReadonlySet<string> | null | undefined;
   /** How private each link's target is now, read once in this build whichever note links it. */
   readonly #targets = new Map<string, Privacy>();
   /** Each note's links whose words may have gone into this build: judged again as it is sent. */
-  readonly #admitted = new Map<string, Map<string, WrittenLink>>();
+  readonly #admitted = new Map<string, Map<string, { link: WrittenLink; at?: string }>>();
   /** Each picture as it is now, read once in this build (one pass), as `#pdfsNow`. */
   readonly #picturesNow = new Map<string, ReturnType<typeof pdfNow>>();
 
@@ -968,10 +1007,34 @@ export class SourcedReads {
     const read = new Map<string, Privacy>();
     for (const [from, links] of this.#admitted) {
       const judge = this.#judgeOf(from, read);
-      for (const l of links.values())
-        if ((judge(l)?.privacy ?? "public") !== "public") return false;
+      for (const { link } of links.values())
+        if ((judge(link)?.privacy ?? "public") !== "public") return false;
     }
     return true;
+  }
+
+  /** The links judged public in these notes: their words may have gone with them. */
+  linksIn(sources: Source[]): LinkSent[] {
+    const sent = new Set(sources.map((s) => s.path));
+    return [...this.#admitted].flatMap(([from, links]) =>
+      sent.has(from)
+        ? [...links.values()]
+            // A link to a heading of its own note names no other.
+            .filter(({ link }) => link.target.trim() !== "")
+            .map(({ link, at }) => {
+              const note = at === undefined ? undefined : noteAt(this.#index, at);
+              return {
+                from,
+                to: link.target,
+                ...(link.markdown ? { markdown: true as const } : {}),
+                words: link.words,
+                ...(at === undefined ? {} : { at }),
+                ...(note?.id ? { id: note.id } : {}),
+                ...(note?.hash ? { hash: note.hash } : {}),
+              };
+            })
+        : [],
+    );
   }
 
   /**
@@ -979,13 +1042,9 @@ export class SourcedReads {
    * read yet, or the index judged them by other private tags than these.
    */
   #notPublic(): ReadonlySet<string> | undefined {
-    if (!this.#names) {
-      const index = this.#index;
-      if (!index?.complete() || index.policyRevision() !== this.#policy.revision) return undefined;
-      const { paths, aliases } = index.notPublic();
-      this.#names = netNames([...paths.map(titleOf), ...aliases]);
-    }
-    return this.#names;
+    if (this.#names === undefined)
+      this.#names = namesNotPublic(this.#vault, this.#index, this.#policy) ?? null;
+    return this.#names ?? undefined;
   }
 
   /** The judge of one note's links for what leaves here, each target read once in this build. */
@@ -993,12 +1052,16 @@ export class SourcedReads {
     const had = this.#judges.get(path);
     if (had) return had;
     const judge = this.#judgeOf(path, this.#targets);
-    const admitted = new Map<string, WrittenLink>();
+    const admitted = new Map<string, { link: WrittenLink; at?: string }>();
     this.#admitted.set(path, admitted);
     const noting: LinkJudge = (l) => {
       const to = judge(l);
       if ((to?.privacy ?? "public") === "public")
-        admitted.set(`${l.markdown ? "m" : "w"}\0${l.target}`, l);
+        // By its words too: one note may be linked under several names, each gone with the text.
+        admitted.set(`${l.markdown ? "m" : "w"}\0${l.target}\0${l.words}`, {
+          link: l,
+          ...(to ? { at: to.path } : {}),
+        });
       return to;
     };
     this.#judges.set(path, noting);
@@ -1357,7 +1420,7 @@ export class SourcedReads {
       for (const path of cited) {
         if (typeof path !== "string") throw new BoundaryError("refused", "A source is a path.");
         let dep: Dep | undefined;
-        for (const d of deps) if (d.path === path) dep = d;
+        for (const d of deps) if (d.path === path && d.kind !== "link") dep = d;
         if (!dep) throw new BoundaryError("refused", HISTORY_CHANGED);
         const title = this.#titleOf(dep);
         if (title === null || dep.hash === undefined) continue;
@@ -2181,8 +2244,12 @@ export class SourcedReads {
   }
 }
 
-/** A link's marks, a tag or an address, where a name alone should stand. */
-const HOLDS_LINK = /\[\[|\]\(|\]\[|<[a-z/!]|:\/\/|#\/|[?&;]k=/i;
+/**
+ * A link's marks, a tag or an address, where a name alone should stand. A file address's `?k=` in
+ * percent signs too, and those written over again (`%6b` in an address encoded whole is `%256b`).
+ */
+const HOLDS_LINK =
+  /\[\[|\]\(|\]\[|<[a-z/!]|:\/\/|#\/|(?:[?&;]|%(?:25)*(?:3f|26|3b))(?:k|%(?:25)*6b)(?:=|%(?:25)*3d)/i;
 
 /** A wikilink target that cannot break out of `[[…]]`. */
 const safeTarget = (t: string) => t !== "" && !/[[\]|#^\n\r]/.test(t);
@@ -2322,7 +2389,8 @@ export function handoverJudge(
  * One that reaches a note or file not public now, private or not known, is hidden, as is one the
  * resolver will not follow. One that reaches nothing is left as written (a note not written yet is
  * the user's own words), unless its path names the Private folder, which gives it away by itself,
- * or it ends in the name of something not public (a note moved there since, its links left behind),
+ * or it ends in the name of something not public (a note moved there since, its links left behind,
+ * or a private note now in Pompom's trash),
  * or holds a whole address, or nobody can say yet that it reaches nothing: the index has not read
  * everything, or a file is at that very path that the index has not met. Without an index every link
  * is hidden.
@@ -2645,6 +2713,75 @@ export interface Receipt {
   }[];
   /** Every note the request included. */
   sources: Source[];
+  /** The links whose words may have gone with them, for a follow-up to judge again. */
+  links?: LinkSent[];
+}
+
+/** A link in a note that was sent: the note's path then, and the link's target as written. */
+export interface LinkSent {
+  from: string;
+  to: string;
+  markdown?: true;
+  /** The words it leaves in the text. */
+  words: string;
+  /** The note or file it led to then, with that note's id and hash; none when it led nowhere. */
+  at?: string;
+  id?: string;
+  hash?: string;
+}
+
+/** A link an earlier turn carried, as a receipt lists it. */
+const linkOf = (d: Dep): LinkSent[] =>
+  d.kind === "link" && d.to !== undefined
+    ? [
+        {
+          from: d.path,
+          to: d.to,
+          ...(d.markdown ? { markdown: true as const } : {}),
+          words: d.words ?? "",
+          ...(d.at ? { at: d.at } : {}),
+          ...(d.id ? { id: d.id } : {}),
+          ...(d.hash ? { hash: d.hash } : {}),
+        },
+      ]
+    : [];
+
+/** Text as names are looked for in it: no emphasis or brackets, one case, single spaces. */
+const bare = (text: string) =>
+  text
+    .normalize("NFC")
+    .replace(/[*_`~\\[\]]/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+
+/** The same with letters and numbers only: a citation taken out may take a space with it. */
+const plainest = (text: string) =>
+  text
+    .normalize("NFC")
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, " ")
+    .trim()
+    .toLowerCase();
+
+/**
+ * A receipt with only the links its answer names, by their words or by the name they lead to. What
+ * goes again in a follow-up is the answer, not the notes it was made from, so a link it does not
+ * name closes nothing later. One with no name to look for stays. `answers` is the answer in each
+ * form it may go in: with its citations and without, since one may stand in the middle of a name.
+ */
+export function withLinksSaid(receipt: Receipt, ...answers: string[]): Receipt {
+  const { links, ...rest } = receipt;
+  if (!links) return receipt;
+  const said = answers.map(bare).join("\n");
+  const plain = answers.map(plainest).join("\n");
+  const kept = links.filter((l) => {
+    const names = [l.words, l.to, ...targetNames(l.to)].filter((n) => bare(n) !== "");
+    return (
+      names.length === 0 ||
+      names.some((n) => said.includes(bare(n)) || (plainest(n) && plain.includes(plainest(n))))
+    );
+  });
+  return kept.length ? { ...rest, links: kept } : rest;
 }
 export type Fields = Record<string, unknown>;
 
@@ -2677,7 +2814,8 @@ const grantClientOf = (a: Audience): GrantClient | null => (a.kind === "cli" ? "
  * written over in note text as it goes, whatever holds the address: it opens the file. With as many
  * letters, so a cell's place in the text stays right. A website's own `k=` of another length stays.
  */
-const FILE_KEY = /((?:[?&;]|%3f|%26)(?:k|%6b)(?:=|%3d))[A-Za-z0-9_-]{43}(?![A-Za-z0-9_-])/gi;
+const FILE_KEY =
+  /((?:[?&;]|%(?:25)*(?:3f|26|3b))(?:k|%(?:25)*6b)(?:=|%(?:25)*3d))[A-Za-z0-9_-]{43}(?![A-Za-z0-9_-])/gi;
 const withoutKeys = (text: string) => text.replace(FILE_KEY, `$1${"x".repeat(43)}`);
 
 /** The same of what is said about a passage: its headings are note text too. */
@@ -2844,7 +2982,8 @@ function prepare(
           field: name,
           n: list.length,
           sources: [],
-          deps: p.deps.map((d) => ({ ...d })),
+          // Not the links: the receipt lists them once, for the whole request.
+          deps: p.deps.filter((d) => d.kind !== "link").map((d) => ({ ...d })),
         });
       }
       out[name] = list;
@@ -3338,6 +3477,7 @@ export function screenshotText(path: string, text: string): boolean {
  */
 export function depPathNow(vault: Vault, dep: Dep, index?: SearchIndex): string | null {
   if (dep.kind === "pdf") return dep.path;
+  if (dep.kind === "link") return null;
   const found = resolveDep(vault, dep, index);
   return found?.same ? found.path : null;
 }
@@ -3374,6 +3514,125 @@ function resolveDep(
   return here;
 }
 
+/** What one synchronous pass over many links reads once: each note's judge, and each target. */
+export interface LinkPass {
+  judges?: Map<string, LinkJudge>;
+  targets?: Map<string, Privacy>;
+  /** Null when nobody can say. */
+  names?: ReadonlySet<string> | null;
+}
+
+/**
+ * Whether a link whose words went in an earlier turn would be judged the same now: its target may
+ * have been made private since, or its name become a private note's. Judged from where its note
+ * was then, since it is that link's words that went.
+ */
+function linkStillPublic(
+  vault: Vault,
+  dep: Dep,
+  policy: PrivacyPolicy,
+  index: SearchIndex | undefined,
+  pass: LinkPass,
+): boolean {
+  if (dep.to === undefined) return false;
+  if (!pass.judges) index?.catchUpNames();
+  pass.judges ??= new Map();
+  pass.targets ??= new Map();
+  const targets = pass.targets;
+  let judge = pass.judges.get(dep.path);
+  if (!judge) {
+    const privacyOf = (to: string) => {
+      const p = targets.get(to) ?? leavingPrivacy(vault, policy, to, index);
+      targets.set(to, p);
+      return p;
+    };
+    const names = () => {
+      if (pass.names === undefined) pass.names = namesNotPublic(vault, index, policy) ?? null;
+      return pass.names ?? undefined;
+    };
+    judge = outgoingJudge(vault, index, dep.path, privacyOf, names);
+    pass.judges.set(dep.path, judge);
+  }
+  const link: WrittenLink = {
+    start: 0,
+    end: 0,
+    target: dep.to,
+    embed: false,
+    markdown: dep.markdown === true,
+    words: "",
+  };
+  const to = judge(link);
+  if ((to?.privacy ?? "public") !== "public") return false;
+  // It led nowhere then, or leads to the same note now.
+  if (dep.at === undefined) return true;
+  // With no id, another note may have taken the path: the same only while its words are.
+  const now = to ? noteAt(index, to.path) : undefined;
+  if (to?.path === dep.at && (dep.id ? now?.id === dep.id : !dep.hash || now?.hash === dep.hash))
+    return true;
+  // Another note, or none, answers to it now: the words that went belong to the first one, so that
+  // one must be public wherever it is, and no name of it one of something that is not.
+  for (const path of dep.id ? pathsOfId(index, dep.id) : [])
+    if ((targets.get(path) ?? leavingPrivacy(vault, policy, path, index)) !== "public")
+      return false;
+  if (pass.names === undefined) pass.names = namesNotPublic(vault, index, policy) ?? null;
+  const known = pass.names;
+  return known !== null && ![dep.to, dep.at, dep.words ?? ""].some((n) => targetNamed(n, known));
+}
+
+/** The id and hash of the note at a path, as the index has them. */
+const noteAt = (index: SearchIndex | undefined, path: string) =>
+  index?.db.prepare("select note_id as id, hash from notes where path = ?").get(path) as
+    | { id: string | null; hash: string | null }
+    | undefined;
+
+/** Where the notes with an id are, as the index has them. */
+const pathsOfId = (index: SearchIndex | undefined, id: string): string[] =>
+  (
+    (index?.db.prepare("select path from notes where note_id = ?").all(id) ?? []) as {
+      path: string;
+    }[]
+  ).map((r) => r.path);
+
+/**
+ * The note a link an earlier turn carried led to, where it is now, for an answer kept as a note to
+ * cite: null when that cannot be told, undefined when it is gone, led nowhere, or is no note.
+ */
+export function linkPathNow(
+  vault: Vault,
+  dep: Dep,
+  index: SearchIndex | undefined,
+): string | null | undefined {
+  if (!index || dep.to === undefined) return null;
+  let to = dep.at;
+  if (dep.id) {
+    const paths = pathsOfId(index, dep.id);
+    if (paths.length > 1) return null;
+    to = paths[0];
+  } else if (to === undefined) {
+    const r = index.resolver().resolveTarget(dep.to, dep.path, dep.markdown === true);
+    if (r.status === "blocked") return null;
+    to = r.to || undefined;
+  } else if (/\.md$/i.test(to) && !vault.stat(to)) return null;
+  // A file that is no note is judged by the notes that show it, not by one that cites it.
+  return to !== undefined && /\.md$/i.test(to) ? to : undefined;
+}
+
+/**
+ * The names and aliases of everything not public, the private notes in Pompom's trash among them:
+ * their links in public notes still name them. Undefined while nobody can say.
+ */
+function namesNotPublic(
+  vault: Vault,
+  index: SearchIndex | undefined,
+  policy: PrivacyPolicy,
+): ReadonlySet<string> | undefined {
+  if (!index?.complete() || index.policyRevision() !== policy.revision) return undefined;
+  const trash = privateTrashNames(vault.root, policy);
+  if (!trash) return undefined;
+  const { paths, aliases } = index.notPublic();
+  return netNames([...paths.map(titleOf), ...aliases, ...trash]);
+}
+
 /**
  * How private a dependency is now, for Ask's chain check: "unknown" when it is gone, cannot be
  * told, or is a screenshot (never sent while the screenshots setting does not exist).
@@ -3384,8 +3643,14 @@ export function depPrivacy(
   index?: SearchIndex,
   /** The settings one synchronous pass read once for all it checks; read here otherwise. */
   policy?: PrivacyPolicy,
+  /** What one synchronous pass has read of where links lead. */
+  links: LinkPass = {},
 ): Privacy {
   const settings = policy ?? readPolicy(vault);
+  // Closed while it leads to something not public, and open again when it does not: no mark, since
+  // the turn's own notes are not private.
+  if (dep.kind === "link")
+    return linkStillPublic(vault, dep, settings, index, links) ? "public" : "unknown";
   if (dep.kind === "pdf") {
     // Asked for a cloud model's turn, which may have public things only: only the notes that make
     // it public are read again (Codex review of merge 2c, piece 2).
@@ -3419,9 +3684,17 @@ function depsGood(
 ): boolean {
   // Each dependency once in this pass: history items of one turn share their notes. Each is read
   // from disk in this pass, whatever an earlier pass found.
+  const links: LinkPass = {};
   for (const d of deps) {
-    const key = JSON.stringify([d.path, d.id ?? "", d.hash ?? "", d.para ?? "", d.kind ?? ""]);
+    const key = depKey(d);
     if (checked.has(key)) continue;
+    if (d.kind === "link") {
+      // An audience that may have private notes may have their names.
+      if (!mayReceive(audience, "private") && !linkStillPublic(vault, d, policy, index, links))
+        return false;
+      checked.add(key);
+      continue;
+    }
     if (d.kind === "pdf") {
       if (!pdfGood(vault, audience, policy, d.path, d.hash, index)) return false;
       checked.add(key);
@@ -3515,6 +3788,11 @@ export async function send<T>(o: SendOptions<T>): Promise<T> {
         items,
         sources: sources.map(copySource),
       };
+      // An earlier turn's links too: this answer may repeat a name it read there.
+      const links = new Map<string, LinkSent>();
+      for (const l of [...reads.linksIn(sources), ...deps.flatMap(linkOf)])
+        links.set(JSON.stringify([l.from, l.to, l.markdown, l.words, l.at, l.id, l.hash]), l);
+      if (links.size) receipt.links = [...links.values()];
       return { sent: o.sink(bytes, receipt) };
     };
     const done = (client || rights) && o.vaultId ? withGrantLock(o.vaultId, commit) : commit();

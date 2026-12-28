@@ -11,7 +11,7 @@ import { join } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { z } from "zod";
 import { kindDatedName } from "../capture/kind-words.ts";
-import { CAPTURE_ENV } from "../capture/screen/helper.ts";
+import { CAPTURE_ENV, screenSettingName } from "../capture/screen/helper.ts";
 import { DEFAULT_KEY, type HeldKey, KEY_WORDS, parseKey } from "../capture/screen/key.ts";
 import { isPng, SCREEN_MOST_BYTES } from "../capture/screen/take.ts";
 import { platform } from "../platform/platform.ts";
@@ -25,12 +25,11 @@ const PIECE = "capture" as const;
 export const screenTool = { program: "/usr/sbin/screencapture" };
 
 /** What the terminal is told when macOS gave no picture and Escape was not pressed. */
-export const NO_PICTURE =
-  "No picture was taken. If macOS asked to record the screen, allow your terminal in System Settings, Privacy & Security, Screen & System Audio Recording, and try again.";
+export const NO_PICTURE = `No picture was taken. If macOS asked to record the screen, allow your terminal in System Settings, Privacy & Security, ${screenSettingName()}, and try again.`;
 
 /** The key this Mac has: its own choice if it is still a key Pompom takes, else the default. */
-export function screenKey(): HeldKey | null {
-  const chosen = readMachineConfig().captureKey;
+export function screenKey(config = readMachineConfig()): HeldKey | null {
+  const chosen = config.captureKey;
   if (chosen === false) return null;
   const parsed = parseKey(typeof chosen === "string" ? chosen : DEFAULT_KEY);
   if ("refused" in parsed) return parseKey(DEFAULT_KEY) as HeldKey;
@@ -69,7 +68,7 @@ export const captureScreen = defineCommand({
   name: "capture screen",
   feature: PIECE,
   summary:
-    "Capture the screen or part of it with macOS's crosshair (Space for a window, Escape to cancel)",
+    "On a Mac: capture the screen or part of it with the crosshair (Space for a window, Escape to cancel)",
   // The picture is taken by `prepare`, in this terminal's process; the input is what it took.
   input: screenInput,
   output: z.union([
@@ -139,7 +138,7 @@ export const captureScreen = defineCommand({
 export const captureKey = defineCommand({
   name: "capture key",
   feature: PIECE,
-  summary: "Show or change Pompom's key for capturing the screen on this Mac",
+  summary: "On a Mac: show or change Pompom's key for capturing the screen",
   input: z
     .object({
       key: z
@@ -192,7 +191,12 @@ export const captureKey = defineCommand({
     let held: boolean | undefined;
     if (helper && asked === 1) held = await helper.setKey(key);
     const status = helper ? await helper.status() : undefined;
-    if (held === undefined && status) held = key ? status.held : false;
+    // The very key set, as the tray asks: one held from before the change is not this one.
+    if (held === undefined && status)
+      held =
+        key !== null &&
+        status.held &&
+        (!status.key || (status.key.code === key.code && status.key.mods === key.mods));
     return {
       key: key?.name ?? null,
       default: DEFAULT_KEY,

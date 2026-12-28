@@ -108,6 +108,10 @@
     if (active.scenes[index].hasAttribute("aria-hidden")) show(index);
   }
 
+  const playground = document.getElementById("playground");
+  playground?.addEventListener("playground-choice", ({ detail }) => {
+    if (examples[detail] && active !== examples[detail]) choose(detail);
+  });
   function choose(i) {
     active = examples[i];
     hero.setAttribute("aria-label", labels[i]);
@@ -119,6 +123,7 @@
     });
     steps.forEach((step, n) => step.setAttribute("aria-controls", active.scenes[n].id));
     show(index);
+    if (playground) playground.dispatchEvent(new document.defaultView.CustomEvent("home-choice", { detail: i }));
   }
   heroChoices.forEach((button, i) => button.addEventListener("click", () => choose(i)));
   choices.forEach((button, i) => button.addEventListener("click", () => {
@@ -173,6 +178,9 @@
   motion();
   choose(window.location.hash === "#research" ? 1 : 0);
   window.addEventListener("hashchange", () => {
+    // Back and Forward restore a saved notebook before hashchange fires.
+    // Only a fresh chapter link should choose a notebook from its fragment.
+    if (window.history?.state?.pg) return;
     const hash = window.location.hash;
     if (hash === "#research" || hash === "#command-bar") choose(hash === "#research" ? 1 : 0);
   });

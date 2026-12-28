@@ -5,6 +5,7 @@
 // did not make. The first line in view keeps its place on screen as lines are added above it.
 
 import { isolateHistory } from "@codemirror/commands";
+import { Text } from "@codemirror/state";
 import {
   Decoration,
   type DecorationSet,
@@ -34,11 +35,32 @@ function scalar(icon: string): string {
   return /^[#*&!|>'"%@`\-?:,[\]{}]/.test(icon) ? JSON.stringify(icon) : icon;
 }
 
+/** A value that opens a `|` or `>` block: its words are the deeper lines under it. */
+const BLOCK_VALUE = /^[ \t]*(?:[&!]\S*[ \t]+)*[|>][-+\d]{0,2}[ \t]*(?:#.*)?$/;
+
+/** The quote a value opens and leaves open at the line's end. */
+function openQuote(value: string): '"' | "'" | null {
+  const v = value.replace(/^(?:[ \t]|- |[&!]\S*[ \t])+/, "");
+  if (/^"(?:[^"\\]|\\.)*\\?$/.test(v)) return '"';
+  return /^'(?:[^']|'')*$/.test(v) ? "'" : null;
+}
+
+/** Whether a line inside quotes holds the one that closes them. */
+const closes = (line: string, quote: '"' | "'") =>
+  quote === '"' ? /^(?:[^"\\]|\\.)*"/.test(line) : /^(?:[^']|'')*'(?!')/.test(line);
+
 /**
  * Where the icon's entry ends in the body: its line, and the lines under it that belong to its value
- * (indented, or a list's `- ` items), so a list or block value is replaced whole, never half.
+ * (indented, or a list's `- ` items), so a list or block value is replaced whole, never half. A
+ * comment under it is the writer's own and stays, but for one between two lines of the value; in a
+ * `|` or `>` value, a list's item among them, or inside quotes, a `#` is the value's own word.
  */
-function entryEnd(body: string, lineEnd: number): number {
+function entryEnd(body: string, lineEnd: number, value: string): number {
+  let quote = openQuote(value);
+  // How far in the line stands that opened a `|` or `>` value, then its first line of words, which
+  // every later one is at least as far in as; null outside one.
+  let over: number | null = !quote && BLOCK_VALUE.test(value) ? 0 : null;
+  let begun = false;
   let end = lineEnd;
   let at = lineEnd;
   for (;;) {
@@ -48,8 +70,26 @@ function entryEnd(body: string, lineEnd: number): number {
     at = next + 1 + line.length;
     // A blank line inside a block value (`|` with a gap): it belongs if an indented line follows.
     if (/^[ \t]*$/.test(line)) continue;
+    const inset = (/^[ \t]*/.exec(line) as RegExpExecArray)[0].length;
+    if (over !== null && (begun ? inset < over : inset <= over)) over = null;
+    else if (over !== null && !begun) {
+      over = inset;
+      begun = true;
+    }
+    const words = quote !== null || over !== null;
+    if (!words && /^[ \t]*#/.test(line)) continue;
     if (!/^([ \t]+\S|- |-$)/.test(line)) return end;
     end = at;
+    if (quote) {
+      if (closes(line, quote)) quote = null;
+    } else if (over === null) {
+      const item = line.replace(/^[ \t]*(?:- +)*(?:[^\s"'#][^:]*:[ \t]+)?/, "");
+      quote = openQuote(item);
+      if (!quote && BLOCK_VALUE.test(item)) {
+        over = inset;
+        begun = false;
+      }
+    }
   }
 }
 
@@ -76,9 +116,15 @@ export function iconEdit(text: string, icon: string | null): TextChange | null {
   const line = LINE.exec(body);
   const lineText = line ? line[0].replace(/\r$/, "") : "";
   const lineEnd = line ? line.index + lineText.length : 0;
-  const end = line ? entryEnd(body, lineEnd) : 0;
+  const end = line ? entryEnd(body, lineEnd, lineText.replace(/^[^:]*:/, "")) : 0;
+  // An anchor in the value may be what a tag refers to: taken out, the tag would mean another's, and a
+  // private note could read as public. Core's `editIcon` refuses it too.
+  if (line && /(?:^|[\s:,[{])&[^\s,[\]{}]/.test(body.slice(line.index, end))) return null;
   if (icon === null) {
     if (!line) return null;
+    // An indented comment left under another property, blank lines between or not, could become that
+    // one's words.
+    if (line.index > 0 && /^(?:\r?\n[ \t]*)*\r?\n[ \t]+#/.test(body.slice(end))) return null;
     // The icon was all the block held: the block goes too, as setting it had made it.
     // Unless the words start with a fence line: kept empty then, so they stay words.
     if (
@@ -110,6 +156,12 @@ export function iconEdit(text: string, icon: string | null): TextChange | null {
     : { from: start + body.length, to: start + body.length, insert: `${br}${want}` };
 }
 
+/**
+ * A change worked out on the note's text with `\n` line ends, for the editor: as a string it would be
+ * split by the file's own line break only, and a bare `\n` left inside a Windows file's line.
+ */
+export const inLines = (c: TextChange) => ({ ...c, insert: Text.of(c.insert.split("\n")) });
+
 /** Set or remove the note's icon in the open editor, as one change of its own. */
 export function setIcon(view: EditorView, icon: string | null): boolean {
   const change = iconEdit(view.state.doc.toString(), icon);
@@ -117,7 +169,7 @@ export function setIcon(view: EditorView, icon: string | null): boolean {
   // What is read below keeps its place on screen as lines are added or taken out above it.
   const place = keepPlace(view, change);
   const tr = view.state.update({
-    changes: change,
+    changes: inLines(change),
     // Not "input": typing is kept out of hidden properties (rhythm.ts, keepPropertiesWhole), and
     // this is Pompom's own change to them, which passes like undo.
     userEvent: "icon",

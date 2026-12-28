@@ -3,6 +3,7 @@
 // (15:00), or a common time written in its words ("at 3pm", "3:30 pm", "8:00", 下午三点). Core's reader is the
 // one that reminds; this only keeps the bell chip and Remind earlier from saying otherwise.
 
+import { closedTime, LEAD_ENDS, LEAD_TIME } from "../../../../packages/core/src/tasks/lead-time.ts";
 import { withoutRemindLength } from "../../../../packages/core/src/tasks/remind-words.ts";
 import { withoutRepeat } from "../../../../packages/core/src/tasks/repeat.ts";
 
@@ -20,6 +21,7 @@ const ZH_DIGITS: Record<string, number> = {
   九: 9,
   十: 10,
 };
+const LEAD = new RegExp(`^(\\s*(?:!\\s*)?)(${LEAD_TIME})${LEAD_ENDS}`);
 const zhNumber = (s: string): number | undefined => {
   if (/^\d+$/.test(s)) return Number(s);
   if (s === "十") return 10;
@@ -58,7 +60,7 @@ export function timeSpanInLine(
     .replace(/\(@\d{4}-\d{2}-\d{2}(?:\s+\d{1,2}:\d{2})?\)/g, (b) => " ".repeat(b.length))
     .replace(/!?\[\[([^\]\n]*)\]\]/g, (b, inner: string) => {
       if (b.startsWith("!")) return " ".repeat(b.length);
-      const daily = /^Daily\/(\d{4}-\d{2}-\d{2})$/.exec(inner)?.[1];
+      const daily = /^(?:Daily\/)?(\d{4}-\d{2}-\d{2})$/.exec(inner)?.[1];
       // "follow up [[Daily/2026-10-01]] at 3pm" in another day's note names that earlier day.
       if (daily) return day === undefined || daily === day ? " ".repeat(b.length) : b;
       const bar = inner.indexOf("|");
@@ -73,12 +75,13 @@ export function timeSpanInLine(
     time && (lead || time !== "00:00") ? { time, from, to, lead } : undefined;
   // Read from the words as written: a link blanked out before a time does not make it lead.
   // Before any blanking: a phrase blanked in front of a time does not make it lead (review).
-  const lead = /^(\s*(?:!\s*)?)(\d{1,2}):(\d{2})(?![\d:])(?!\s*[ap]\.?m\b)/.exec(
-    withoutRepeat(written),
-  );
+  const lead = LEAD.exec(withoutRepeat(written));
   if (lead) {
     const from = (lead[1] as string).length;
-    return at(hm(Number(lead[2]), Number(lead[3])), from, lead[0].length, true);
+    const [h, m] = closedTime(lead[2] as string)
+      .split(":")
+      .map(Number) as [number, number];
+    return at(hm(h, m), from, lead[0].length, true);
   }
   // As core reads it: no time from words that name another day, or offer a choice.
   if (

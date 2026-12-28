@@ -259,7 +259,7 @@ function searchWith(query: string, options: SearchOptions, slips: boolean): Sear
 
 const groupTitle = (id: string): string[] => {
   const g = GROUPS.find((x) => x.id === id);
-  return g ? [g.title, g.zh] : [];
+  return g ? [g.title, g.zh, ...g.words] : [];
 };
 
 /**

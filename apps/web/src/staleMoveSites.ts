@@ -24,11 +24,11 @@ export const MOVE_SITES: Record<string, Record<string, number>> = {
   },
   "AtHandTab.tsx": {
     "go location.hash =": 3,
-    "go notePageHref()": 1,
+    "go previewHref()": 1,
     "go noteHref()": 1,
     "openNote location.hash =": 1,
     "peek location.hash =": 1,
-    "peek notePageHref()": 1,
+    "peek previewHref()": 1,
     "peek noteHref()": 1,
     "goOutside location.hash =": 1,
     'AtHandTab href="#': 1,
@@ -38,12 +38,15 @@ export const MOVE_SITES: Record<string, Record<string, number>> = {
     "CaptureCards href={\u2026}": 1,
   },
   "CaptureTray.tsx": {
+    'CaptureTray href="#': 1,
     "CaptureTray href={\u2026}": 1,
   },
   "CommandBar.tsx": {
     "openNote location.hash =": 1,
     "openPicture location.hash =": 1,
     "peek location.hash =": 1,
+    "peek previewHref()": 1,
+    "Panel previewHref()": 1,
     "keep location.hash =": 1,
     "goToDay location.hash =": 1,
     "stepDay location.hash =": 1,
@@ -108,7 +111,6 @@ export const MOVE_SITES: Record<string, Record<string, number>> = {
   "NotePage.tsx": {
     "Peek href={\u2026}": 2,
     'NotePage href="#': 1,
-    "NotePage notePageHref()": 1,
     "NotePage href={\u2026}": 7,
     "NotePage noteHref()": 1,
     "NotePage leaveTo": 1,
@@ -126,7 +128,8 @@ export const MOVE_SITES: Record<string, Record<string, number>> = {
   },
   "RelatedNotes.tsx": {
     "peek location.hash =": 1,
-    "peek notePageHref()": 1,
+    "peek previewHref()": 1,
+    "peek noteHref()": 1,
     "RelatedNotes href={\u2026}": 1,
   },
   "ReminderBell.tsx": {
@@ -141,7 +144,7 @@ export const MOVE_SITES: Record<string, Record<string, number>> = {
     "SettingsContents href={\u2026}": 1,
   },
   "SettingsPage.tsx": {
-    "ModelSections href={\u2026}": 1,
+    "CallsSection href={\u2026}": 1,
     "MarkdownFilesSection href={\u2026}": 1,
     "FeedbackSection href={\u2026}": 1,
     'NeedsYou href="#': 1,
@@ -160,11 +163,14 @@ export const MOVE_SITES: Record<string, Record<string, number>> = {
     "onKey dayHref()": 1,
     "heading href={\u2026}": 2,
     'heading href="#': 1,
-    "TodayPage dayHref()": 1,
   },
   "TopBar.tsx": {
     'TopBar href="#': 3,
     'SettingsGear href="#': 1,
+  },
+  // The sheet's "Open the one there now": a move the user makes.
+  "TrashSheet.tsx": {
+    "go leaveTo": 1,
   },
   "api.ts": {
     "followMove location.replace": 1,
@@ -219,8 +225,15 @@ export const MOVE_SITES: Record<string, Record<string, number>> = {
     "noteHref notePageHref()": 1,
     "openedFolderHref openedHref()": 1,
     "peekHref notePageHref()": 1,
+    "previewHref noteHref()": 1,
     "markEntry history.replaceState": 1,
     "undoMove history.go": 1,
     "undoMove history.back": 1,
+    "closePreview location.replace": 1,
+    "stepped history.back": 1,
+  },
+  // Asked only whether the note opens under its own path; it changes no address.
+  "typed-into.ts": {
+    "typeInto noteHref()": 1,
   },
 };

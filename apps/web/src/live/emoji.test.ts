@@ -1,16 +1,16 @@
 // The `:` trigger's rules (docs/emoji-plan.md, section 3): when the emoji menu may open.
 import { markdown, markdownLanguage } from "@codemirror/lang-markdown";
-import { ensureSyntaxTree } from "@codemirror/language";
 import { EditorState } from "@codemirror/state";
 import { describe, expect, test } from "vitest";
 import { triggerAt } from "./emoji.ts";
+import { parsed } from "./parsedForTests.ts";
 
 /** The trigger with the caret at the last `|`. */
 function at(text: string) {
   const pos = text.lastIndexOf("|");
   const doc = text.slice(0, pos) + text.slice(pos + 1);
-  const state = EditorState.create({ doc, extensions: [markdown({ base: markdownLanguage })] });
-  ensureSyntaxTree(state, state.doc.length, 5000);
+  let state = EditorState.create({ doc, extensions: [markdown({ base: markdownLanguage })] });
+  state = parsed(state);
   return triggerAt(state, pos);
 }
 

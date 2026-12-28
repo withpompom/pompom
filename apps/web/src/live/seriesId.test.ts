@@ -139,6 +139,23 @@ describe("the series id hidden while writing", () => {
     expect(out.selection.main.head).toBe(LINE.length + 7);
   });
 
+  it("Enter that also counts the numbers under it on: the cursor is in the new item", () => {
+    const doc = `${LINE}\n\n  1. one\n  2. two`;
+    const one = doc.indexOf("1. one");
+    const insert = "\n\n  1. ";
+    const out = after(editor(doc, SHOWN_END), {
+      changes: [
+        { from: SHOWN_END, to: SHOWN_END + 1, insert },
+        { from: one, to: one + 1, insert: "2" },
+        { from: one + 9, to: one + 10, insert: "3" },
+      ],
+      selection: EditorSelection.cursor(SHOWN_END + insert.length),
+      userEvent: "input",
+    });
+    expect(out.doc.toString()).toBe(`${LINE}${insert}\n\n  2. one\n  3. two`);
+    expect(out.selection.main.head).toBe(LINE.length + insert.length);
+  });
+
   it("text typed over a selection that ends at it replaces the words only", () => {
     const s = editor(LINE, 0);
     const from = LINE.indexOf("Monday");

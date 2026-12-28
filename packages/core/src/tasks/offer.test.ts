@@ -28,6 +28,15 @@ describe("a task line offered its day", () => {
     );
   });
 
+  it("keeps a time at the start with a space after its colon, as written (19 December 2026)", () => {
+    expect(offer("- [ ] 15: 25 call Anna tomorrow")).toMatchObject({
+      day: "2026-10-20",
+      time: "15:25",
+      line: "- [ ] 15: 25 call Anna [[Daily/2026-10-20]]",
+    });
+    expect(offer("- [ ] 15: 25 tomorrow")).toBeNull();
+  });
+
   it("reads a holiday's name as no day of its own (19 November 2026: no chip came)", () => {
     expect(offer("- [ ] order the new laptop on 27 Nov. - Black Friday voucher")).toMatchObject({
       day: "2026-11-27",
@@ -37,6 +46,13 @@ describe("a task line offered its day", () => {
     expect(offer("- [ ] book the trip for Easter Monday")).toBeNull();
     // A plain Friday is still read.
     expect(offer("- [ ] send the draft on Friday")?.day).toBe("2026-10-23");
+  });
+
+  it("reads the words after an address that Chinese punctuation ends", () => {
+    expect(offer("- [ ] 看 https://example.com/a，明天下午三点给兽医打电话")?.time).toBe("15:00");
+    // What is in the address is still its own.
+    expect(offer("- [ ] see https://example.com/tomorrow，好")).toBeNull();
+    expect(offer("- [ ] see <https://example.com/a，明天>")).toBeNull();
   });
 
   it("reads Chinese, and adds no spaces where none were", () => {
@@ -138,6 +154,108 @@ describe("a task line offered its day", () => {
 
   it("refuses when a bracket the line has would end at or after the new time", () => {
     expect(offer("- [ ] call vet tomorrow 3pm (@2026-10-20 18:00)")).toBeNull();
+  });
+
+  it("links a day inside brackets that say more where it stands, tearing nothing out (23 December 2026)", () => {
+    const day = "[[Daily/2026-10-24]]";
+    for (const [words, want] of [
+      ["dentist (check on Oct 24)", `dentist (check on ${day})`],
+      ["dentist (after 3pm on Oct 24)", `dentist (after 3pm on ${day})`],
+      ["dentist (Sat 24 Oct at 14:30, bring card)", `dentist (${day} at 14:30, bring card)`],
+      ["report (due Saturday)", `report (due ${day})`],
+      ["15:00 vet (check Oct 24) ^ab12", `15:00 vet (check ${day}) ^ab12`],
+      ["看牙医（10月24日看看）", `看牙医（${day}看看）`],
+      ["看牙医(10月24日下午三点看看)", `看牙医(${day}下午三点看看)`],
+      ["改【10月24日前看看】", `改【${day}前看看】`],
+      // The time alone in the brackets stays there too.
+      ["vet Oct 24 (after 3pm)", `vet (after 3pm) ${day}`],
+      // A reminder's words still go, and the brackets close up.
+      [
+        "vet (check on Oct 24, remind me one day before)",
+        `vet (check on ${day}) (@2026-10-23 09:00)`,
+      ],
+      ["vet (remind me one day before, check Oct 24)", `vet (check ${day}) (@2026-10-23 09:00)`],
+      // Only those brackets close up: code, a face and a link's label keep their spaces.
+      [
+        "run `f( x )` :( , vet (check Oct 24, remind me one day before)",
+        `run \`f( x )\` :( , vet (check ${day}) (@2026-10-23 09:00)`,
+      ],
+      // Marks between the time and the day stay between them (review, 23 December 2026).
+      ["dentist (bring card, 3pm, Oct 24)", `dentist (bring card, 3pm, ${day})`],
+      ["dentist (check 3pm, on Oct 24)", `dentist (check 3pm, on ${day})`],
+      ["dentist (Oct 24, 3pm, bring card)", `dentist (${day}, 3pm, bring card)`],
+      // A time at the start: the one in the brackets stays too.
+      ["15:00 dentist (after 3pm on Oct 24)", `15:00 dentist (after 3pm on ${day})`],
+      // What the brackets also say may be a link, code, an emoji or an address.
+      ["dentist ([[Ann]] Oct 24)", `dentist ([[Ann]] ${day})`],
+      ["dentist (`x` Oct 24)", `dentist (\`x\` ${day})`],
+      ["dentist (🎂 Oct 24)", `dentist (🎂 ${day})`],
+      ["dentist (check Oct 24 https://a.com)", `dentist (check ${day} https://a.com)`],
+      ["dentist (check Oct 24 https://a.com), go", `dentist (check ${day} https://a.com), go`],
+      ["看牙医（10月24日 https://a.com）好", `看牙医（${day} https://a.com）好`],
+      // A reminder's words beside the date are cut once, never what follows them.
+      ["dentist Oct 24提前一天提醒我 🎂 🎂", `dentist 🎂 🎂 ${day} (@2026-10-23 09:00)`],
+      [
+        "dentist Oct 24   remind me 1 day before, pay Bob",
+        `dentist, pay Bob ${day} (@2026-10-23 09:00)`,
+      ],
+      ["dentist Oct 24  提前一天提醒我 🎂 abc", `dentist 🎂 abc ${day} (@2026-10-23 09:00)`],
+      // A time after them goes to the line's start, and is not left where it was too.
+      ["vet Oct 24 remind me one day before 3pm", `15:00 vet ${day} (@2026-10-23 15:00)`],
+      ["看兽医10月24日提前一天提醒我下午三点", `15:00 看兽医 ${day} (@2026-10-23 15:00)`],
+      [
+        "vet (check Oct 24 remind me one day before 3pm)",
+        `15:00 vet (check ${day}) (@2026-10-23 15:00)`,
+      ],
+      [
+        "dentist (check Oct 24, remind me one day before, bring card)",
+        `dentist (check ${day}, bring card) (@2026-10-23 09:00)`,
+      ],
+      ["dentist (Oct 24 https://a.com/x_(y))", `dentist (${day} https://a.com/x_(y))`],
+      // The ask goes from outside the brackets, and stays before a link inside them.
+      ["dentist (check Oct 24) 3pm remind me", `15:00 dentist (check ${day})`],
+      ["vet (remind me Oct 24 3pm)", `vet (remind me ${day} 3pm)`],
+    ] as const)
+      expect(offer(`- [ ] ${words}`)?.line, words).toBe(`- [ ] ${want}`);
+    expect(offer("- [ ] dentist (bring card, 3pm, Oct 24)")?.time).toBe("15:00");
+    expect(offer("- [ ] dentist (after 3pm on Oct 24)")?.time).toBe("15:00");
+    // Nothing but the day: as before. Read across a bracket: nothing.
+    expect(offer("- [ ] call (by Friday)")).toBeNull();
+    expect(offer("- [ ] ring Bob (due Friday) tomorrow")).toBeNull();
+    expect(offer("- [ ] tidy (ask Ann) Oct 24")?.line).toBe(`- [ ] tidy (ask Ann) ${day}`);
+    expect(offer("- [ ] dentist (Oct 24 remind me 1 day before) pay")).toBeNull();
+  });
+
+  it("keeps every word round a reminder's words, whatever stands between (23 December 2026)", () => {
+    const kept: string[] = [];
+    for (const date of ["Oct 24", "on Oct 24", "10月24日"])
+      for (const sep of ["", " ", "   ", ", ", " ， ", "; "])
+        for (const ask of ["remind me 1 day before", "提前一天提醒我"])
+          for (const tail of ["", " 3pm", "   3pm", "下午三点"])
+            for (const end of ["", " 🎂 abc", ", pay Bob", "，付钱", "  🎂 🎂", " ^ab-c1"])
+              for (const [open, shut] of [
+                ["", ""],
+                ["(ask Ann ", ")"],
+                ["（问安 ", "）"],
+              ] as const) {
+                const line = `- [ ] vet ${open}${date}${sep}${ask}${tail}${shut}${end}`;
+                const offered = offer(line);
+                const got = offered?.line;
+                if (got === undefined) continue;
+                kept.push(line);
+                const rest = got
+                  .replace(/ ?\(@[^)]*\)/, "")
+                  .replace(/(?:\bon )?\[\[Daily\/[^\]]*\]\]/, "")
+                  .replace("- [ ] 15:00 ", "- [ ] ");
+                const bare = (t: string) => t.replace(/[\s,，;；]/g, "");
+                // The date may keep its "on" where it is linked in its place.
+                expect(bare(rest), line).toBe(
+                  // A time beside the date in brackets stays there, read as the task's.
+                  bare(`- [ ] vet ${open}${got.includes("] 15:00 ") ? "" : tail}${shut}${end}`),
+                );
+                if (tail) expect(offered?.time, line).toBe("15:00");
+              }
+    expect(kept.length).toBeGreaterThan(300);
   });
 
   it("from review: tags, markup left open, no words left, a leading time passed, two brackets", () => {

@@ -4,6 +4,7 @@
 // matched best as its reason.
 
 import { looksLikeTable, tableLineWords } from "../tables/row-words.ts";
+import { shownWords } from "../tasks/shown-words.ts";
 import type { NearTable } from "./bits.ts";
 import {
   CANDIDATE_PASSAGES,
@@ -86,8 +87,10 @@ function scored(
         v: centred(v, muPassage[p.script ?? 0] as Float32Array),
         line: p.line,
         text: p.hash,
-        // A preview stored before tables were read as rows shows the first row's pairs (K6).
-        preview: looksLikeTable(p.preview) ? tableLineWords(p.preview, 0, []).text : p.preview,
+        // No repeat's id and no daily note's place; a preview stored before tables were read as rows shows the first row's pairs (K6).
+        preview: shownWords(
+          looksLikeTable(p.preview) ? tableLineWords(p.preview, 0, []).text : p.preview,
+        ),
       });
   }
   return out;

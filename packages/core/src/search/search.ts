@@ -3,6 +3,7 @@ import type { Privacy } from "../privacy/classify.ts";
 import { shadowedLinks } from "../privacy/shadow.ts";
 import { looksLikeTable, tableLineWords } from "../tables/row-words.ts";
 import { macZone } from "../tasks/clock.ts";
+import { shownPassage } from "../tasks/shown-words.ts";
 import { type DayQuery, dayQuery } from "./day-query.ts";
 import { dayWhere, searchDays } from "./day-search.ts";
 import { emojiOccurrences, iconText, queryEmoji, withoutEmoji } from "./emoji-index.ts";
@@ -87,7 +88,7 @@ export interface SearchResult {
    */
   private: boolean;
   /** The best matching passage, and where the query words sit in it. */
-  passage: { text: string; highlights: [number, number][]; headingPath: string[]; line: number };
+  passage: Quote & { headingPath: string[]; line: number };
   /** How many paragraphs in the note match; for a PDF, how many of its pages. */
   matches: number;
   why: MatchReason;
@@ -404,8 +405,7 @@ export function search(
       score: 0,
       // No invented match: the note's opening, nothing highlighted.
       passage: {
-        text: quoteOf(p?.text ?? "", 0, [], p ? isTable?.(p.note, p.line) : false).text,
-        highlights: [],
+        ...quoteOf(p?.text ?? "", 0, [], p ? isTable?.(p.note, p.line) : false),
         headingPath: p ? (JSON.parse(p.heading_path) as string[]) : [],
         line: p?.line ?? 0,
       },
@@ -805,7 +805,7 @@ function searchText(index: Searchable, asked: string, options: SearchOptions = {
     // The passage: about 160 characters around the first match.
     const cut =
       headingLine !== undefined
-        ? around(headingLine, hp[0]?.[0] ?? 0, hp)
+        ? quoteOf(headingLine, hp[0]?.[0] ?? 0, hp, false)
         : quoteOf(p?.text ?? "", hp[0]?.[0] ?? 0, hp, p ? isTable?.(id, p.line) : false);
     results.push({
       path: n.path,
@@ -1196,9 +1196,7 @@ export function matchingPaths(
 }
 
 /** One matching paragraph inside a note. */
-export interface NoteMatch {
-  text: string;
-  highlights: [number, number][];
+export interface NoteMatch extends Quote {
   headingPath: string[];
   line: number;
 }
@@ -1251,19 +1249,40 @@ function tableLines(index: Searchable): ((note: number, line: number) => boolean
   return (note, line) => q.get(note, line) !== undefined;
 }
 
+/** Some words of a note: as it has them, and as a person reads them where that differs. */
+export interface Quote {
+  /** The note's own words: what is sent, and the words marked in the note, are found by them. */
+  text: string;
+  highlights: [number, number][];
+  /**
+   * For a screen or the terminal: a table's row as its pairs, no repeat's id, no notice's bracket,
+   * a daily note by its day (tasks/shown-words.ts).
+   */
+  shown?: { text: string; highlights: [number, number][] } | undefined;
+}
+
 /**
- * A paragraph's passage: about 160 characters around `first`, or, for a table's paragraph, the row
- * holding the match as its label and value pairs, never its pipes (whole-kind check K6).
+ * A paragraph's passage: about 160 characters around `first`, and how it is shown: for a table's
+ * paragraph, the row holding the match as its label and value pairs, never its pipes (whole-kind
+ * check K6). Cleaned before it is cut, so no code is left half shown at its edge.
  */
 function quoteOf(
   text: string,
   first: number,
   highlights: [number, number][],
   table = false,
-): { text: string; highlights: [number, number][] } {
-  if (!table && !looksLikeTable(text)) return around(text, first, highlights);
-  const row = tableLineWords(text, first, highlights);
-  return around(row.text, row.highlights[0]?.[0] ?? 0, row.highlights);
+): Quote {
+  const inTable = table || looksLikeTable(text);
+  const row = inTable ? tableLineWords(text, first, highlights) : undefined;
+  // A match in the header and one in a row: around the row, which is what is shown.
+  const under = inTable ? text.indexOf("\n") : -1;
+  const at = under > 0 ? (highlights.find(([s]) => s > under)?.[0] ?? first) : first;
+  const written = around(text, at, highlights);
+  const clean = row
+    ? shownPassage(row.text, row.highlights, row.highlights[0]?.[0] ?? 0)
+    : shownPassage(text, highlights, first);
+  const shown = around(clean.text, clean.first, clean.highlights);
+  return shown.text === written.text ? written : { ...written, shown };
 }
 
 /**

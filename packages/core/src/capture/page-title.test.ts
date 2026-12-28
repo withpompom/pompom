@@ -5,6 +5,7 @@ import {
   falseTitle,
   iconAddresses,
   MOST_DEPTH,
+  MOST_MADE,
   pageTitle,
   parsePage,
   savedPageName,
@@ -208,6 +209,29 @@ describe("a page's title", () => {
     }
     expect(MOST_DEPTH).toBeGreaterThanOrEqual(256);
   });
+
+  test("a page whose tags multiply is cut short, and keeps the title it gave (25 December 2026)", () => {
+    // Every new paragraph opens the unclosed tags again: 100 KB made millions of elements.
+    const many = Array.from({ length: 400 }, (_, i) => `<b a${i}>`).join("");
+    // Or one tag, with thousands of classes each time.
+    const long = `<b class="${"abc ".repeat(4_000)}">`;
+    for (const open of [many, long]) check(open);
+  });
+  const check = (open: string) => {
+    const html = `<html><head><title>Real</title></head><body><p>${open}${"<p>a".repeat(25_000)}</body></html>`;
+    const tree = parsePage(html);
+    let made = 0;
+    const todo: { children?: unknown[] }[] = tree ? [tree] : [];
+    while (todo.length) {
+      made++;
+      const node = todo.pop() as { children?: unknown[]; properties?: object };
+      made += Object.values(node.properties ?? {}).flat().length;
+      for (const c of node.children ?? []) todo.push(c as { children?: unknown[] });
+    }
+    expect(made).toBeGreaterThan(1_000);
+    expect(made).toBeLessThan(2 * MOST_MADE);
+    expect(pageTitle(html, A, A)).toBe("Real");
+  };
 
   test("a redirect to a cookie-consent site is no title (16 November 2026: YouTube's)", () => {
     expect(

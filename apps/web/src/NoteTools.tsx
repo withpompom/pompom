@@ -5,6 +5,7 @@ import {
   type MutableRefObject,
   type ReactNode,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
 } from "react";
@@ -869,6 +870,8 @@ interface Stretch {
   field?: string;
 }
 interface Reversed {
+  /** What the answer writes: sent back with an approval, so nothing else is written. */
+  shown?: string;
   base: string;
   exact: boolean;
   changed: boolean;
@@ -1070,6 +1073,7 @@ function Deletions({
         <Preview
           preview={mine}
           busy={busy}
+          restoreFor={restoreFor}
           onChoose={onChoose}
           onConfirm={onConfirm}
           onCancel={onCancel}
@@ -1099,12 +1103,15 @@ function Deletions({
 function Preview({
   preview,
   busy,
+  restoreFor,
   onChoose,
   onConfirm,
   onCancel,
 }: {
   preview: { ask: Ask; result: Reversed; note?: string };
   busy: boolean;
+  /** Restore the version before it, with its confirm, where nothing can be put back by parts. */
+  restoreFor: (restore: NonNullable<Reversed["restore"]>) => ReactNode;
   onChoose: (ask: Ask) => void;
   onConfirm: () => void;
   onCancel: () => void;
@@ -1179,6 +1186,12 @@ function Preview({
       {result.rough ? (
         <p className="putback-why">Much of the note changed, so no part can be placed surely.</p>
       ) : null}
+      {!something && result.offer === "restore" && result.restore ? (
+        <div className="history-offer">
+          {result.why && !result.rough ? <p className="history-why">{result.why}</p> : null}
+          {restoreFor(result.restore)}
+        </div>
+      ) : null}
       <div className="history-confirm">
         {something ? (
           <button type="button" disabled={busy} onClick={onConfirm}>
@@ -1192,6 +1205,11 @@ function Preview({
     </section>
   );
 }
+
+/** Save points listed at first, how many more each press brings, and the most the list gives. */
+const FIRST_POINTS = 12;
+const MORE_POINTS = 30;
+const MOST_POINTS = 1000;
 
 /**
  * The note's history: Editing now, with what was deleted in it, burst by burst; checkpoints, each
@@ -1215,6 +1233,14 @@ export function HistoryPanel({
   /** Every recent save listed, not only the newest twelve. */
   const [allSaves, setAllSaves] = useState(false);
   const [checkpoints, setCheckpoints] = useState<CheckpointRow[]>([]);
+  /** How many save points to list, for this note; another note starts again at the first few. */
+  const [asking, setAsking] = useState({ path, points: FIRST_POINTS });
+  const points = asking.path === path ? asking.points : FIRST_POINTS;
+  /** How many are listed now: what to go back to when the earlier ones cannot be read. */
+  const [listed, setListed] = useState(FIRST_POINTS);
+  const list = useRef<HTMLOListElement>(null);
+  /** The first row the button was asked for, while the keyboard was on it. */
+  const firstNew = useRef<number | undefined>(undefined);
   /** Git history being off on this computer, in a quiet line (core's historyOffLine). */
   const [off, setOff] = useState<string | null>(null);
   const [now, setNow] = useState<Bursts | undefined>();
@@ -1247,7 +1273,8 @@ export function HistoryPanel({
       "history list",
       {
         note: path,
-        limit: 20,
+        // One more than is shown says whether there are earlier ones.
+        limit: Math.min(points + 1, MOST_POINTS),
         words: true,
       },
     ).then(
@@ -1255,9 +1282,16 @@ export function HistoryPanel({
         if (!live) return;
         setVersions(r.versions);
         setCheckpoints(r.checkpoints);
+        setListed(points);
         setOff(r.off ?? null);
       },
-      () => live && setVersions([]),
+      (e) => {
+        if (!live) return;
+        if (points === FIRST_POINTS || points === listed) return setVersions((v) => v ?? []);
+        // What is listed stays, and the button can be pressed again.
+        setAsking({ path, points: listed });
+        setProblem(`Earlier versions were not read. ${message(e)}`);
+      },
     );
     call<Bursts>("history bursts", { note: path, entry: "now" }).then(
       (r) => live && setNow(r),
@@ -1266,7 +1300,18 @@ export function HistoryPanel({
     return () => {
       live = false;
     };
-  }, [path, version]);
+  }, [path, version, points]);
+
+  // The button goes once the note's first version is listed. A keyboard that was on it goes on to
+  // the first row it brought, not back to the top of the page; one that has moved on is left alone.
+  const morePoints = checkpoints.length > listed;
+  useLayoutEffect(() => {
+    const at = firstNew.current;
+    if (at === undefined || listed <= at) return;
+    firstNew.current = undefined;
+    if (morePoints || document.activeElement !== document.body) return;
+    list.current?.querySelectorAll<HTMLElement>(".checkpoint-row")[at]?.focus();
+  }, [listed, morePoints]);
 
   // An open checkpoint's bursts follow the note, as a put-back may change what they find.
   // biome-ignore lint/correctness/useExhaustiveDependencies: when the note changes
@@ -1310,6 +1355,7 @@ export function HistoryPanel({
   const done = () => {
     setConfirm(undefined);
     setOpen(undefined);
+    setPreview(undefined);
     setProblem(undefined);
     onRestored();
   };
@@ -1508,7 +1554,7 @@ export function HistoryPanel({
         setProblem("There is nothing to put back.");
         return;
       }
-      const w = await call<Reversed>("history reverse", { ...input, base: r.base });
+      const w = await call<Reversed>("history reverse", { ...input, base: r.base, shown: r.shown });
       if (!w.written) return setPreview({ ask, result: w, note: CHANGED_SINCE });
       setPreview(undefined);
       setNotice(
@@ -1645,8 +1691,8 @@ export function HistoryPanel({
         </div>
       ) : null}
       {editingNow && checkpoints.length > 0 ? <h3 className="rail-subtitle">Save points</h3> : null}
-      <ol className="history-list">
-        {checkpoints.slice(0, 12).map((c) => (
+      <ol className="history-list" ref={list}>
+        {checkpoints.slice(0, listed).map((c) => (
           <li key={c.commit} className="history-item">
             <button
               type="button"
@@ -1720,6 +1766,19 @@ export function HistoryPanel({
           </li>
         ))}
       </ol>
+      {morePoints ? (
+        <button
+          type="button"
+          className="history-more"
+          onClick={(e) => {
+            firstNew.current = document.activeElement === e.currentTarget ? listed : undefined;
+            setProblem(undefined);
+            setAsking({ path, points: listed + MORE_POINTS });
+          }}
+        >
+          Show earlier versions
+        </button>
+      ) : null}
       {versions && versions.length > 0 ? <h3 className="rail-subtitle">Recent saves</h3> : null}
       <ol className="history-list">
         {(versions ?? []).slice(0, allSaves ? undefined : 12).map((v) => (

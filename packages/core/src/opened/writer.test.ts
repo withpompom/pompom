@@ -125,6 +125,7 @@ describe("an opened file's own writer (markdown-reader-plan, Editing)", () => {
     expect(why(file("latin1.md", Buffer.from([0x63, 0x61, 0x66, 0xe9, 0x0a])))).toMatch(
       /not UTF-8/,
     );
+    expect(why(file("wide.md", Buffer.from("AB\n", "utf16le")))).toMatch(/not saved as UTF-8/);
     expect(why(file("mixed.md", "a\r\nb\nc\r\n"))).toMatch(/mixes line endings/);
     expect(why(file("cr.md", "a\rb\r"))).toMatch(/mixes line endings/);
     expect(why(file("big.md", Buffer.alloc(MAX_BYTES + 1, 0x61)))).toMatch(/Over 2 MB/);

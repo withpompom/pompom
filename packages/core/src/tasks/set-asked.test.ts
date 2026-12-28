@@ -11,7 +11,7 @@ import { changeUndo } from "../commands/file-commands.ts";
 import { taskSet } from "../commands/task-commands.ts";
 import { sha256 } from "../write/records.ts";
 import { offerFor, ownReminderAsk } from "./offer.ts";
-import { setAsked, type TaskDeps } from "./task-writes.ts";
+import { setAsked, setBracket, type TaskDeps } from "./task-writes.ts";
 
 const zone = "Europe/London";
 // Monday 19 October 2026, 10:00 in London.
@@ -153,6 +153,32 @@ describe("task set, on leaving the note", () => {
     expect(existsSync(join(root, "Daily/2026-10-20.md"))).toBe(true);
     await changeUndo.run(ctx, changeUndo.input.parse({ id: r.change }));
     expect(read("Plans.md")).toBe(before);
+  });
+
+  // Claude review, 19 December 2026: the page counts no line at a stray \r; the parser does.
+  it("in a file with a stray \\r, the editor's line is found, and Tomorrow moves its own task's reminder", () => {
+    put("Stray.md", `Intro\rmore\n${LINE}\n`);
+    const r = setAsked(deps(), {
+      path: "Stray.md",
+      line: 2,
+      hash: hashOf("Stray.md"),
+      text: LINE,
+      typedAt: NOW,
+      typed: all(LINE),
+    });
+    if (!r.set) throw new Error(r.why);
+    expect(read("Stray.md")).toBe(`Intro\rmore\n${r.line}\n`);
+    const two = (a: string) =>
+      `Intro\rmore\n- [ ] Call Ann (@${a} 09:00)\n- [ ] Pay rent (@2026-10-20 10:00)\n`;
+    put("Two.md", two("2026-10-20"));
+    setBracket(deps(), {
+      path: "Two.md",
+      line: 3,
+      hash: hashOf("Two.md"),
+      day: "2026-10-21",
+      time: "09:00",
+    });
+    expect(read("Two.md")).toBe(two("2026-10-21"));
   });
 
   // Codex, 15 December 2026: each was set by itself, the first time gone or the 9am passed over.

@@ -20,7 +20,7 @@ import {
 import { call, pieceKnown } from "./api.ts";
 import { Breakable } from "./breakable.tsx";
 import { RowIcon } from "./RowIcon.tsx";
-import { dayName, noteHref, notePageHref } from "./route.ts";
+import { dayName, noteHref, previewHref } from "./route.ts";
 import { usePiece } from "./usePiece.ts";
 
 interface Item {
@@ -333,7 +333,7 @@ export function RelatedNotes({
   const peek = (e: MouseEvent, to: string) => {
     if (!e.shiftKey) return;
     e.preventDefault();
-    location.hash = `${notePageHref(path)}?peek=${encodeURIComponent(to)}`;
+    location.hash = previewHref(to, location.hash, true) ?? noteHref(to);
   };
 
   let body: ReactNode;

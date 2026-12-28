@@ -7,7 +7,9 @@ import { countMark } from "./countSource.ts";
 import { FolderIconBefore } from "./folderIcons.tsx";
 import { markFollowed } from "./graphPick.ts";
 import { forgetKept } from "./live/kept.ts";
+import { newRowsGone } from "./live/newRowWatch.ts";
 import {
+  atNote,
   graphHref,
   leavePending,
   MOVE_ANSWERED,
@@ -381,6 +383,20 @@ export function followNote(from: string, to: string) {
 }
 
 /**
+ * The page follows its note, moved in another tab or by a command: as after a move made here, its
+ * editor stays, with the cursor, the selection and its undo; the address is replaced, so Back does
+ * not lead to where the note no longer is. Only with every word on the page saved.
+ */
+export function followMovedElsewhere(from: string, to: string) {
+  window.dispatchEvent(new CustomEvent(MOVE_ANSWERED, { detail: { from, to } }));
+  following = { from: noteKey(from), to: noteKey(to) };
+  // The preview beside it and the words it marks stay, as the address has them now.
+  const on = atNote(to, location.hash);
+  moveInPlace(on);
+  location.replace(on);
+}
+
+/**
  * Say that a note moved, so its page offers Undo, and follow it to where it is now: only while it
  * is still the note on screen. A move is answered after a moment; if another note was opened
  * meanwhile, the page stays there instead of being taken back, that note's page is not told it
@@ -405,6 +421,8 @@ export function announceMoved(m: Moved, release: () => void) {
   // empty day that reads as words lost (Claude review, 26 November 2026).
   if (dayOnScreen(m.from) && !leavePending()) {
     waiting.set(noteKey(m.to), m);
+    // The day has no note now: a question about a new row begun in it would keep the page on nothing.
+    newRowsGone();
     location.hash = notePageHref(m.to);
     release();
     return;

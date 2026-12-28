@@ -1,15 +1,21 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
+  closePreview,
   dayHref,
   firstReturned,
+  markShown,
+  nameNotOpened,
   noteHref,
   notePageHref,
+  noteStillOpening,
   noteWords,
   openedFolderHref,
   openedHref,
   openNotePath,
   parseRoute,
   peekHref,
+  previewHref,
+  withoutPreview,
 } from "./route.ts";
 
 describe("the open note's path, for the bar's Move (12 December 2026)", () => {
@@ -17,6 +23,19 @@ describe("the open note's path, for the bar's Move (12 December 2026)", () => {
     expect(openNotePath("#/note/Work/Meeting.md?at=L3")).toBe("Work/Meeting.md");
     expect(openNotePath("#/note/Meeting")).toBeUndefined();
     expect(openNotePath("#/search?q=Meeting.md")).toBeUndefined();
+  });
+  it("is still to come while a note opens by its name, until the page says it could not", () => {
+    expect(noteStillOpening("#/note/Meeting?at=L3")).toBe(true);
+    for (const there of ["#/note/Work/Meeting.md", "#/", "#/search?q=Meeting", "#/graph"])
+      expect(noteStillOpening(there)).toBe(false);
+    nameNotOpened("Meeting");
+    expect(noteStillOpening("#/note/Meeting")).toBe(false);
+    expect(noteStillOpening("#/note/Other")).toBe(true);
+    // Another page leaving takes back only its own name.
+    nameNotOpened(undefined, "Other");
+    expect(noteStillOpening("#/note/Meeting")).toBe(false);
+    nameNotOpened(undefined, "Meeting");
+    expect(noteStillOpening("#/note/Meeting")).toBe(true);
   });
 });
 
@@ -157,5 +176,81 @@ describe("the place first drawn", () => {
     expect(firstReturned(false, undefined, { id: 1, back: false })).toBe(false);
     // Left by Back to a place that had no mark: as the record says.
     expect(firstReturned(true, undefined, { id: 1, back: false })).toBe(true);
+  });
+});
+
+describe("a preview beside Today and a day's page (17 December 2026)", () => {
+  it("keeps the page, and carries an Ask citation's words and row to light", () => {
+    const go = (to: string, hash: string, cite = {}) =>
+      parseRoute(previewHref(to, hash, false, cite) as string);
+    expect(go("Tea/Water.md", "#/")).toEqual({ screen: "home", peek: "Tea/Water.md" });
+    expect(go("Tea.md", "#/day/2031-07-07", { words: "about 180 ppm & more" })).toEqual({
+      screen: "day",
+      date: "2031-07-07",
+      peek: "Tea.md",
+      words: "about 180 ppm & more",
+    });
+    // Words without a preview light nothing; the last preview's do not stay for the next.
+    expect(parseRoute("#/?words=tea")).toEqual({ screen: "home" });
+    expect(go("Tea.md", "#/?peek=Pear.md&words=old")).toEqual({ screen: "home", peek: "Tea.md" });
+    // Nor does its row, which would be read in the next note's tables.
+    expect(go("Tea.md", "#/?peek=Pear.md&row=12-15%3B1%3APrice")).toEqual({
+      screen: "home",
+      peek: "Tea.md",
+    });
+    const row = "12-15;1:Price";
+    expect(go("Tea.md", "#/?peek=Pear.md", { row })).toEqual({
+      screen: "home",
+      peek: "Tea.md",
+      row,
+    });
+    expect(previewHref("Tea.md", "#/note/A.md?peek=Pear.md&row=x")).toBe("#/note/A.md?peek=Tea.md");
+    expect(go("Tea.md", "#/note/A.md?at=L3", { words: "new" })).toEqual({
+      screen: "note",
+      path: "A.md",
+      at: "L3",
+      peek: "Tea.md",
+      words: "new",
+    });
+  });
+
+  it("closed, leaves the page at its own place and marks", () => {
+    expect(withoutPreview("#/note/A.md?at=L80&hl=tea&peek=B.md&words=x&row=y")).toBe(
+      "#/note/A.md?at=L80&hl=tea",
+    );
+    expect(withoutPreview("#/?peek=B.md")).toBe("#/");
+    expect(withoutPreview("")).toBe("#/");
+  });
+
+  it("offers none for the day's own note, the note open, or where no preview can show", () => {
+    expect(previewHref("Daily/2031-07-07.md", "#/day/2031-07-07")).toBeUndefined();
+    expect(previewHref("Daily/2031-07-08.md", "#/day/2031-07-07")).toBeDefined();
+    const now = new Date();
+    const p = (n: number) => String(n).padStart(2, "0");
+    const today = `${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())}`;
+    expect(previewHref(`Daily/${today}.md`, "#/")).toBeUndefined();
+    expect(previewHref("A.md", "#/note/A.md")).toBeUndefined();
+    for (const hash of ["#/graph", "#/settings", "#/search?q=tea", "#/folder"])
+      expect(previewHref("A.md", hash), hash).toBeUndefined();
+  });
+});
+
+describe("a preview's own page (an outside review, 18 December 2026)", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("a preview asked for from the old /live/ address of a note shows beside it", () => {
+    const href = previewHref("B.md", "#/live/Work/A.md") as string;
+    expect(parseRoute(href)).toEqual({ screen: "note", path: "Work/A.md", peek: "B.md" });
+  });
+
+  it("closing it leaves the address alone while another page is on its way", () => {
+    const replace = vi.fn();
+    vi.stubGlobal("location", { hash: "#/note/A.md?peek=P.md", replace });
+    markShown("#/note/B.md?peek=Q.md");
+    closePreview();
+    expect(replace).not.toHaveBeenCalled();
+    markShown("#/note/A.md?peek=P.md");
+    closePreview();
+    expect(replace).toHaveBeenCalledWith("#/note/A.md");
   });
 });

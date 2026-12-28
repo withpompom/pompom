@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { call, openPdfAt, type SearchResult } from "./api.ts";
+import { NotAnswering, useAgain } from "./again.tsx";
+import { CommandFailed, call, openPdfAt, type SearchResult } from "./api.ts";
 import { Breakable } from "./breakable.tsx";
 import { FileDrawing } from "./icons.tsx";
 import { Passage } from "./Passage.tsx";
@@ -26,14 +27,20 @@ export function counted(results: SearchResult[]): string {
 /** All results for a query, reached from a tag or a link to a search. */
 export function SearchPage({ q, changes }: { q: string; changes: { version: number } }) {
   const [results, setResults] = useState<SearchResult[] | undefined>();
+  // What a search that could not be made said: never shown as a search that found nothing.
+  const [refused, setRefused] = useState<{ q: string; words: string } | undefined>();
+  const refusal = refused?.q === q ? refused.words : undefined;
+  const again = useAgain(q);
   const latest = useRef(0);
   const stillReading = useStillReading(changes.version);
   useEffect(() => {
     document.title = `Search for ${q} · Pompom`;
   }, [q]);
-  // biome-ignore lint/correctness/useExhaustiveDependencies: refetch when the vault changes
+  // biome-ignore lint/correctness/useExhaustiveDependencies: refetch when the vault changes, and when an unanswered search is tried again
   useEffect(() => {
     setResults(undefined);
+    setRefused(undefined);
+    again.asking();
     // Only the answer to the latest query is shown.
     const ticket = ++latest.current;
     // A query replaced is cancelled, so the server does not search it (docs/ask-followups-plan.md,
@@ -45,18 +52,34 @@ export function SearchPage({ q, changes }: { q: string; changes: { version: numb
       stop.signal,
     ).then(
       (r) => {
-        if (ticket === latest.current) setResults(r.results);
+        if (ticket !== latest.current) return;
+        again.answered();
+        setResults(r.results);
       },
-      () => {
-        if (ticket === latest.current) setResults([]);
+      (e: unknown) => {
+        // A query replaced is cancelled, and its failure is nobody's.
+        if (stop.signal.aborted || ticket !== latest.current || again.missed(e)) return;
+        setRefused({
+          q,
+          words: e instanceof CommandFailed ? e.message : "That did not work just now. Try again.",
+        });
       },
     );
     return () => stop.abort();
-  }, [q, changes.version]);
+  }, [q, changes.version, again.attempt]);
   return (
     <div className="search-page">
       <h1>{q}</h1>
-      {!results ? (
+      {again.failed ? (
+        <NotAnswering again={again} />
+      ) : refusal ? (
+        <div className="status" role="alert">
+          <p>{refusal}</p>
+          <button type="button" className="text-button" onClick={again.now}>
+            Try again
+          </button>
+        </div>
+      ) : !results ? (
         <p className="status">Searching…</p>
       ) : (
         // On the count's own line, so the results under it stay where they are.
@@ -84,7 +107,7 @@ export function SearchPage({ q, changes }: { q: string; changes: { version: numb
               {r.matches > 1 ? ` · ${r.matches} pages` : ""}
             </span>
             <span className="backlink-text">
-              <Passage text={r.passage.text} highlights={r.passage.highlights} />
+              <Passage {...(r.passage.shown ?? r.passage)} />
             </span>
           </button>
         ) : r.kind === "picture" && !r.shownIn ? (
@@ -103,7 +126,7 @@ export function SearchPage({ q, changes }: { q: string; changes: { version: numb
               {[r.folder, "In the picture"].filter(Boolean).join(" · ")}
             </span>
             <span className="backlink-text">
-              <Passage text={r.passage.text} highlights={r.passage.highlights} />
+              <Passage {...(r.passage.shown ?? r.passage)} />
             </span>
           </button>
         ) : inPicture(r) ? (
@@ -131,7 +154,7 @@ export function SearchPage({ q, changes }: { q: string; changes: { version: numb
                 .join(" · ")}
             </span>
             <span className="backlink-text">
-              <Passage text={r.passage.text} highlights={r.passage.highlights} />
+              <Passage {...(r.passage.shown ?? r.passage)} />
             </span>
           </a>
         ) : (
@@ -153,7 +176,7 @@ export function SearchPage({ q, changes }: { q: string; changes: { version: numb
               <span className="backlink-where">{r.folder}</span>
             ) : null}
             <span className="backlink-text">
-              <Passage text={r.passage.text} highlights={r.passage.highlights} />
+              <Passage {...(r.passage.shown ?? r.passage)} />
             </span>
           </a>
         ),

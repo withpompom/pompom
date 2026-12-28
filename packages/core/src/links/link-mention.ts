@@ -3,8 +3,10 @@
 // line's characters: only plain words qualify, outside code, maths, HTML, properties, links, tags,
 // footnotes and a table's header (Claude and Codex review, 24 November 2026). Listing and writing
 // use this one reader on the file's very text, so the writer links only a place the list offered.
+
 import type { Nodes, Root } from "mdast";
 import { parseTree } from "../markdown/parse.ts";
+import { inCode } from "../tasks/shown-words.ts";
 
 const CJK = /[㐀-鿿豈-﫿]/;
 const WORD = "[\\p{Script=Latin}\\p{Script=Greek}\\p{Script=Cyrillic}\\p{N}_]";
@@ -117,6 +119,17 @@ export function linkSites(whole: string, names: readonly string[]): LinkSite[] {
         // broken link).
         if (/[!#^\\[]/.test(text[at - 1] ?? "") || text[end] === "]") continue;
         if (inAddress(node.value, from, to)) continue;
+        // Never a repeat's date or a notice's bracket: a link there would break them.
+        const start = text.lastIndexOf("\n", at - 1) + 1;
+        const stop = text.indexOf("\n", at);
+        if (
+          inCode(
+            text.slice(start, stop < 0 ? undefined : stop).replace(/\r$/, ""),
+            at - start,
+            end - start,
+          )
+        )
+          continue;
         const line = (node.position?.start.line ?? 1) + countLines(text.slice(a, at));
         out.push({
           at: at + bom,

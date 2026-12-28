@@ -381,6 +381,296 @@ describe("a thread across turns", () => {
     expect(kept?.turns[0]?.screenshotDerived).toBe(false);
   });
 
+  describe("a note an earlier turn's words linked to", () => {
+    const MOORING = "---\nid: mo1\n---\n# Mooring\n\nRopes and a buoy.\n";
+    beforeEach(() => {
+      put("Harbour/Mooring.md", MOORING);
+      put(
+        "World models.md",
+        "---\nid: wm1\n---\n# World models\n\nA world model is a learned simulator, see [[Mooring]] and [the plan](Harbour/Mooring.md).\n",
+      );
+      index.sync();
+    });
+
+    test("made private since: no call carries its name again, and the thread opens once it is public", async () => {
+      const { t, seen } = model("A learned simulator, see Mooring [1].");
+      const first = await run(t, "What is a world model?");
+      const thread = first.thread as string;
+      expect(seen.at(-1)?.bytes).toContain("see Mooring and the plan");
+      const calls = seen.length;
+      const closed = async () => {
+        const e = await run(t, "And then?", { thread }).catch((x) => x);
+        expect(e).toBeInstanceOf(ThreadClosed);
+        expect(e.message).toBe(THREAD_CHANGED);
+        expect(seen.length).toBe(calls);
+      };
+      // Marked private where it is; then moved into Private.
+      put("Harbour/Mooring.md", `${MOORING}\n#health\n`);
+      index.sync();
+      await closed();
+      rmSync(join(root, "Harbour/Mooring.md"));
+      put("Private/Mooring.md", MOORING);
+      index.sync();
+      await closed();
+      // No mark: the turn's own notes were never private.
+      expect(writer.records.threads.get(thread, browser(), Date.now())?.turns[0]?.private).toBe(
+        false,
+      );
+      rmSync(join(root, "Private/Mooring.md"));
+      put("Harbour/Mooring.md", MOORING);
+      index.sync();
+      expect((await run(t, "And then?", { thread })).turn).toBe(2);
+    });
+
+    test("made private after the chain check and before the request is built: refused, nothing sent", async () => {
+      const { t, seen } = model("A learned simulator, see Mooring [1].");
+      const first = await run(t, "What is a world model?");
+      const calls = seen.length;
+      let reads = 0;
+      const e = await askInThread({
+        threads: writer.records.threads,
+        owner: browser(),
+        thread: first.thread as string,
+        question: "And then?",
+        vault: new Vault(root),
+        index,
+        keychain: {
+          get: async () => {
+            if (reads++ === 0) put("Harbour/Mooring.md", `${MOORING}\n#health\n`);
+            return KEY;
+          },
+        },
+        transport: t,
+        records: writer.records,
+      }).catch((x) => x);
+      expect(e).toBeInstanceOf(BoundaryError);
+      expect(e.message).toBe(HISTORY_CHANGED);
+      expect(seen.length).toBe(calls);
+    });
+
+    /** An answer from a note with these words, then the named note made private: no further call. */
+    const closesAfter = async (body: string, answer: string, hide: () => void): Promise<void> => {
+      put("World models.md", `---\nid: wm1\n---\n# World models\n\n${body}\n`);
+      index.sync();
+      const { t, seen } = model(answer);
+      const thread = (await run(t, "What is a world model?")).thread as string;
+      const calls = seen.length;
+      hide();
+      index.sync();
+      const e = await run(t, "And then?", { thread }).catch((x) => x);
+      expect(e).toBeInstanceOf(ThreadClosed);
+      expect(seen.length).toBe(calls);
+    };
+    const tagged = () => put("Harbour/Mooring.md", `${MOORING}\n#health\n`);
+
+    test("named by a citation standing in it, or by the first of two labels: closed too", async () => {
+      put("Harbour/North Star.md", "# North Star\n\nBright.\n");
+      await closesAfter(
+        "A world model is a simulator, see [[North Star]].",
+        "Meet at North [1] Star.",
+        () => put("Harbour/North Star.md", "# North Star\n\nBright. #health\n"),
+      );
+      await closesAfter(
+        "A world model is a simulator: [[Mooring|North Berth]], then [[Mooring|the pier]].",
+        "Meet at North Berth [1].",
+        tagged,
+      );
+      put("Harbour/Mooring.md", MOORING);
+      await closesAfter(
+        "A world model is a simulator, see [[Mooring|North, Berth]].",
+        "Meet at North [1], Berth.",
+        tagged,
+      );
+    });
+
+    test("a later turn that repeats the name carries the link on", async () => {
+      put("Harbour/Mooring.md", MOORING);
+      index.sync();
+      // Uncited, so the second turn is not sent the first one's passage again.
+      const { t } = model("A simulator, see Mooring.");
+      const thread = (await run(t, "What is a world model?")).thread as string;
+      // The second turn reads another note, with no such link: the name comes from the first answer.
+      put("Kettles.md", "# Kettles\n\nA kettle boils water for tea.\n");
+      index.sync();
+      const { t: t2, seen } = model("Boil it by the Mooring [1].", "kettle");
+      await run(t2, "How does a kettle boil?", { thread });
+      expect(JSON.stringify(JSON.parse(seen.at(-1)?.bytes ?? "{}").passages)).not.toContain(
+        "Mooring",
+      );
+      const links = writer.records.threads
+        .get(thread, browser(), Date.now())
+        ?.turns.map((x) => (x.sent as { links?: { to: string }[] }).links?.map((l) => l.to));
+      expect(links?.[1]).toContain("Mooring");
+      expect(links?.[1]).toEqual(links?.[0]);
+    });
+
+    test("another note of its name does not answer for it", async () => {
+      put("World.md", "# World\n");
+      await closesAfter(
+        "A world model is a simulator, see [[Mooring|North Berth]].",
+        "Meet at North Berth [1].",
+        () => {
+          rmSync(join(root, "Harbour/Mooring.md"));
+          put("Private/Mooring.md", MOORING);
+          put("Mooring.md", "---\nid: mo2\n---\n# Mooring\n\nAnother.\n");
+        },
+      );
+      // With no id to tell them apart, and the other at the very same path.
+      rmSync(join(root, "Mooring.md"));
+      rmSync(join(root, "Private/Mooring.md"));
+      put("Harbour/Mooring.md", "# Mooring\n\nRopes.\n");
+      await closesAfter(
+        "A world model is a simulator, see [[Mooring|North Berth]].",
+        "Meet at North Berth [1].",
+        () => {
+          put("Private/Mooring.md", "# Mooring\n\nRopes.\n");
+          put("Harbour/Mooring.md", "# Mooring\n\nAnother.\n");
+        },
+      );
+    });
+
+    test("a receipt whose link leads nowhere is not taken as public", () => {
+      const sent = (links: unknown) => ({ items: [], sources: [], links });
+      const good = { from: "Guide.md", to: "Mooring", words: "Mooring" };
+      expect(depsOf(sent([good]))).toHaveLength(1);
+      for (const bad of [
+        { to: "" },
+        { to: " " },
+        { to: "%20" },
+        { from: "" },
+        { words: 1 },
+        { at: 1 },
+        { id: "" },
+      ])
+        expect(depsOf(sent([{ ...good, ...bad }])), JSON.stringify(bad)).toBeNull();
+    });
+
+    test("an answer kept or saved is private once the note it names is", async () => {
+      const { t } = model("A learned simulator, see Mooring [1].");
+      const first = await run(t, "What is a world model?");
+      await fp.update({ vault: new Vault(root), index, records: writer.records });
+      const saved = saveAnswer({ id: first.id as string, vault: new Vault(root), index, writer });
+      const kept = keepThread(
+        {
+          threads: writer.records.threads,
+          owner: browser(),
+          vault: new Vault(root),
+          index,
+          writer,
+          now: Date.now(),
+        },
+        first.thread as string,
+      );
+      for (const { path } of [saved, kept]) {
+        expect(path).not.toMatch(/^Private/);
+        expect(readFileSync(join(root, path), "utf8")).toMatch(/cites:[\s\S]*Mooring\]\]/);
+      }
+      tagged();
+      index.sync();
+      const { t: t2, seen } = model("Nothing.");
+      await run(t2, "What is a learned simulator, see Mooring?").catch(() => undefined);
+      for (const { path } of [saved, kept])
+        expect(JSON.stringify(seen.map((s) => JSON.parse(s.bytes).passages ?? []))).not.toContain(
+          path.replace(/^.*\//, "").replace(/\.md$/, ""),
+        );
+      expect(JSON.stringify(seen.map((s) => JSON.parse(s.bytes).passages ?? []))).not.toContain(
+        "Mooring",
+      );
+    });
+
+    test("renamed before Keep, it is cited where it is now; a file that is no note is not cited", async () => {
+      put("Harbour/Fern.csv", "a,b\n");
+      put(
+        "World models.md",
+        "---\nid: wm1\n---\n# World models\n\nA world model is a learned simulator, see [[Mooring]] and [[Fern.csv]].\n",
+      );
+      index.sync();
+      const { t } = model("A learned simulator, see Mooring and Fern.csv [1].");
+      const first = await run(t, "What is a world model?");
+      rmSync(join(root, "Harbour/Mooring.md"));
+      put("West/Wren.md", MOORING);
+      index.sync();
+      await fp.update({ vault: new Vault(root), index, records: writer.records });
+      const saved = saveAnswer({ id: first.id as string, vault: new Vault(root), index, writer });
+      const props = readFileSync(join(root, saved.path), "utf8").split("---")[1] as string;
+      const cites = (parseYaml(props) as { cites: string[] }).cites.join(" ");
+      expect(cites).toContain("Wren");
+      expect(cites).not.toContain("Fern");
+    });
+
+    test("edited or removed: the thread goes on, and Keep does not cite it", async () => {
+      const { t } = model("A learned simulator, see Mooring [1].");
+      const first = await run(t, "What is a world model?");
+      const thread = first.thread as string;
+      put("Harbour/Mooring.md", `${MOORING}\nEdited since.\n`);
+      index.sync();
+      expect((await run(t, "And then?", { thread })).turn).toBe(2);
+      rmSync(join(root, "Harbour/Mooring.md"));
+      index.sync();
+      expect((await run(t, "And after that?", { thread })).turn).toBe(3);
+      await fp.update({ vault: new Vault(root), index, records: writer.records });
+      const deps = {
+        threads: writer.records.threads,
+        owner: browser(),
+        vault: new Vault(root),
+        index,
+        writer,
+        now: Date.now(),
+      };
+      const kept = keepThread(deps, thread);
+      expect(kept.path).not.toMatch(/^Private/);
+      const props = readFileSync(join(root, kept.path), "utf8").split("---")[1] as string;
+      expect((parseYaml(props) as { cites: string[] }).cites).toEqual(["[[World models]]"]);
+    });
+
+    test("a cited note that holds a link is still named by its title in the short form", async () => {
+      const { t, seen } = model("A learned simulator, see Mooring [1].");
+      const first = await run(t, "What is a world model?");
+      await run(t, "And then?", { thread: first.thread as string });
+      const short = history(seen[2]?.bytes ?? "{}").find((h) => h.part === "short");
+      expect(short?.text).toContain("Sources: World models");
+    });
+
+    test("one the answer does not name closes nothing, however many links its table holds", async () => {
+      const rows = Array.from({ length: 300 }, (_, n) => `| [[Person ${n}]] | crew |`);
+      put(
+        "People.md",
+        `# People\n\n| Who | What |\n| --- | --- |\n${rows.join("\n")}\n| Zebra | simulator |\n`,
+      );
+      put("Person 7.md", "# Person 7\n\nHello.\n");
+      index.sync();
+      const { t } = model("A learned simulator.");
+      const first = await run(t, "What is the Zebra simulator?", {});
+      const thread = first.thread as string;
+      const kept = writer.records.threads.get(thread, browser(), Date.now())?.turns[0]?.sent;
+      expect((kept as { links?: unknown[] }).links).toBeUndefined();
+      put("Person 7.md", "# Person 7\n\nHello. #health\n");
+      put("Harbour/Mooring.md", `${MOORING}\n#health\n`);
+      index.sync();
+      expect((await run(t, "And then?", { thread })).turn).toBe(2);
+    });
+
+    test("made private once the answer is there: Keep puts the thread in Private", async () => {
+      const { t } = model("A learned simulator, see Mooring [1].");
+      const first = await run(t, "What is a world model?");
+      put("Harbour/Mooring.md", `${MOORING}\n#health\n`);
+      index.sync();
+      await fp.update({ vault: new Vault(root), index, records: writer.records });
+      const kept = keepThread(
+        {
+          threads: writer.records.threads,
+          owner: browser(),
+          vault: new Vault(root),
+          index,
+          writer,
+          now: Date.now(),
+        },
+        first.thread as string,
+      );
+      expect(kept.path).toMatch(/^Private\/Answers\//);
+    });
+  });
+
   test("an edited source closes the thread without a mark, and no call is made", async () => {
     const { t, seen } = model("A world model is a learned simulator [1].");
     const first = await run(t, "What is a world model?");

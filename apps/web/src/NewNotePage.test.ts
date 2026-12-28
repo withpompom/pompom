@@ -2,13 +2,7 @@
 // the words start with, and never a second block above them, where a private tag would turn into
 // words (rule 8).
 import { expect, it } from "vitest";
-import { idOf, withId } from "./NewNotePage.tsx";
-
-it("finds the id the file was given, and none in one that has none", () => {
-  expect(idOf("---\nid: abc\n---\n\nWords.\n")).toBe("abc");
-  expect(idOf("\uFEFF--- \r\nid: abc\r\ntags: [health]\r\n---\r\nWords.\r\n")).toBe("abc");
-  expect(idOf("---\ntags: [health]\nWords.\n")).toBe("");
-});
+import { withId } from "./NewNotePage.tsx";
 
 it.each([
   ["words alone", "Words.\n", "---\nid: abc\n---\n\nWords.\n"],

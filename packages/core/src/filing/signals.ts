@@ -8,7 +8,11 @@
 // alone only as a one-answer suggestion (24 November 2026). One destination by default, up to two
 // more offered unticked; when two notes are equally likely nothing is picked.
 import { mentions } from "../links/mentions.ts";
+import { ADDRESS_ENDS } from "../markdown/address-end.ts";
 import type { Passage } from "./passages.ts";
+
+/** An address written bare, which Chinese punctuation ends as it does in the note. */
+const ADDRESS = new RegExp(`<?\\b(?:[a-z][a-z0-9+.-]*://|www\\.)[^\\s>${ADDRESS_ENDS}]*>?`, "gi");
 
 /** What signals need from the vault. */
 export interface Topics {
@@ -158,7 +162,8 @@ export function topicWords(text: string): Set<string> {
     .replace(/!?\[([^\]]*)\]/g, (all, label: string) =>
       defined.includes(label.trim().toLowerCase()) ? " " : all,
     )
-    .replace(/<?\b[a-z][a-z0-9+.-]*:\/\/[^\s>]*>?/gi, " ")
+    .replace(/<[a-z][a-z0-9+.-]*:\/\/[^\s>]*>/gi, " ")
+    .replace(ADDRESS, " ")
     .replace(/<?[\p{L}\p{N}._%+-]+@[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)+>?/gu, " ");
   const out = new Set<string>();
   for (const m of t.toLowerCase().matchAll(/\p{Script=Latin}[\p{Script=Latin}'’-]{2,}/gu))

@@ -46,6 +46,67 @@ describe("reading a zip", () => {
     z.close();
   });
 
+  it("reads a plain zip of exactly 65,535 entries, the count Zip64 also uses as its mark", () => {
+    const many = Array.from({ length: 65_535 }, (_, n) => ({
+      name: `${n}.md`,
+      data: "",
+      stored: true,
+    }));
+    const z = open(many, new Budget(1024 * 1024, 200_000));
+    expect(z.entries.length).toBe(65_535);
+    expect(z.entries.at(-1)?.name).toBe("65534.md");
+    z.close();
+  });
+
+  it("never takes part of a zip for all of it, when its count stops at 65,535", () => {
+    const bytes = makeZip(
+      Array.from({ length: 65_536 }, (_, n) => ({ name: `${n}.md`, data: "", stored: true })),
+    );
+    const file = join(dir, "more.zip");
+    writeFileSync(file, bytes);
+    expect(() => Zip.open(file, new Budget(1024 * 1024, 200_000))).toThrow(/Zip64 record/);
+  });
+
+  it("finds the Zip64 record behind the longest comment a zip can have", () => {
+    const plain = makeZip([{ name: "Fern.md", data: "# Fern\n", stored: true }]);
+    const end = plain.subarray(plain.length - 22);
+    const z64 = Buffer.alloc(56);
+    z64.writeUInt32LE(0x06064b50, 0);
+    z64.writeBigUInt64LE(44n, 4);
+    z64.writeBigUInt64LE(1n, 24);
+    z64.writeBigUInt64LE(1n, 32);
+    z64.writeBigUInt64LE(BigInt(end.readUInt32LE(12)), 40);
+    z64.writeBigUInt64LE(BigInt(end.readUInt32LE(16)), 48);
+    const loc = Buffer.alloc(20);
+    loc.writeUInt32LE(0x07064b50, 0);
+    loc.writeBigUInt64LE(BigInt(plain.length - 22), 8);
+    loc.writeUInt32LE(1, 16);
+    const last = Buffer.from(end);
+    last.writeUInt16LE(0xffff, 8);
+    last.writeUInt16LE(0xffff, 10);
+    last.writeUInt16LE(0xffff, 20);
+    const file = join(dir, "z64.zip");
+    const body = plain.subarray(0, plain.length - 22);
+    writeFileSync(file, Buffer.concat([body, z64, loc, last, Buffer.alloc(0xffff, 0x20)]));
+    const z = Zip.open(file, new Budget(1024 * 1024, 1000));
+    expect(z.entries.map((e) => e.name)).toEqual(["Fern.md"]);
+    z.close();
+  });
+
+  it("refuses an entry whose bytes are not the ones its checksum was made of, naming it", () => {
+    const bytes = makeZip([
+      { name: "Good.md", data: "Invoice: 200", stored: true },
+      { name: "Damaged.md", data: "Invoice: 100", stored: true },
+    ]);
+    bytes[bytes.indexOf("Invoice: 100") + 9] = 0x39;
+    const file = join(dir, "damaged.zip");
+    writeFileSync(file, bytes);
+    const z = Zip.open(file, new Budget(1024 * 1024, 1000));
+    expect(z.read(z.entries[0] as never).toString()).toBe("Invoice: 200");
+    expect(() => z.read(z.entries[1] as never)).toThrow(/Damaged\.md is damaged in the zip/);
+    z.close();
+  });
+
   it("stops a zip bomb at the budget, whatever size the zip claims", () => {
     const z = open(
       [{ name: "bomb.md", data: Buffer.alloc(5 * 1024 * 1024), claim: 10 }],

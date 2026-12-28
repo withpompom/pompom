@@ -632,7 +632,7 @@ async function screens(page: Page, theme: string, width: number) {
           json: {
             ...json,
             problems: [
-              '"theme" makes no sense as written (Invalid option: expected one of "system"|"light"|"dark"); the usual value is used until it is fixed.',
+              '"theme" makes no sense as written (it can be system, light or dark); the usual value is used until it is fixed.',
               '"colour" is not a setting Pompom knows; it is left as it is and ignored.',
             ],
           },
@@ -716,6 +716,7 @@ async function screens(page: Page, theme: string, width: number) {
       // Below 1,440 px the column waits to be asked (14 October 2026): open it as the user would.
       if (!(await page.locator(".left-col").count()))
         await page.getByRole("button", { name: "Files and contents" }).click();
+      await page.locator("#left-tab-files").click();
       await page.locator(".files-row.cur").waitFor();
       await blur(page);
     },
@@ -792,6 +793,7 @@ async function screens(page: Page, theme: string, width: number) {
       if (width < 1280) return;
       if (!(await page.locator(".left-col").count()))
         await page.getByRole("button", { name: "Files and contents" }).click();
+      await page.locator("#left-tab-files").click();
       await page.locator(".files-row.cur").waitFor();
       await blur(page);
       // The tree draws only the rows in view: back to its top, where the folders are.

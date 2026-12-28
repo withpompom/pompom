@@ -258,6 +258,62 @@ describe("planning a move from Obsidian", () => {
     expect(plan2?.text).toContain("[[Ideas 2#Later|Ideas > Later]]");
   });
 
+  it("gives a day opened and left blank to the arriving note, numbering none", () => {
+    const blank = "---\nid: abcdefghjk\n---\n\n";
+    const p = plan(vaultWith({ "Daily/2026-10-01.md": blank, "Mine.md": "See [[2026-10-01]].\n" }));
+    const day = p.files.find((f) => f.source === "Journal/Daily/2026-10-01.md");
+    expect(day).toMatchObject({ target: "Daily/2026-10-01.md", fills: expect.any(String) });
+    // As it was in the source: no line about another note of the day.
+    expect(day?.text).toBeUndefined();
+    expect(p.report.needs.dayClashes).toEqual([]);
+    expect(p.report.needs.existingLinks).toEqual([]);
+    expect(p.report.needs.unclearLinks).toEqual([]);
+    // The report approved is for a blank day: the same day gone is another plan.
+    expect(p.report.token).not.toBe(
+      plan(vaultWith({ "Mine.md": "See [[2026-10-01]].\n" })).report.token,
+    );
+  });
+
+  it("gives a blank day to the first of two arriving notes, the second numbered and linked to it", () => {
+    writeFileSync(join(src, "2026-10-01.md"), "# Another first of October\n");
+    const p = plan(vaultWith({ "Daily/2026-10-01.md": "---\nid: abcdefghjk\n---\n\n" }));
+    const both = p.files.filter((f) => f.day === "2026-10-01");
+    expect(both.map((f) => [f.target, f.fills !== undefined]).sort()).toEqual([
+      ["Daily/2026-10-01 2.md", false],
+      ["Daily/2026-10-01.md", true],
+    ]);
+    expect(both.find((f) => !f.fills)?.text).toContain("[[Daily/2026-10-01]]");
+    expect(p.report.needs.dayClashes).toHaveLength(1);
+  });
+
+  it("fills only the day's own note, never a blank one elsewhere that a dated name came to", () => {
+    mkdirSync(join(src, ".obsidian"), { recursive: true });
+    writeFileSync(
+      join(src, ".obsidian/daily-notes.json"),
+      JSON.stringify({ format: "YYYY/MM/DD/[AGENTS]" }),
+    );
+    mkdirSync(join(src, "2026/12/19"), { recursive: true });
+    writeFileSync(join(src, "2026/12/19/AGENTS.md"), "Words\n");
+    const there = "2026/12/19/AGENTS (from Obsidian).md";
+    const p = plan(vaultWith({ [there]: "" }));
+    const f = p.files.find((f) => f.source === "2026/12/19/AGENTS.md");
+    expect(f?.fills).toBeUndefined();
+    expect(f?.target).not.toBe(there);
+  });
+
+  it("keeps a day's note with a word, or a property someone set, and numbers the arriving one", () => {
+    for (const own of [
+      "---\nid: abcdefghjk\n---\n\nA word\n",
+      "---\nid: abcdefghjk\nmood: calm\n---\n\n",
+      "---\nid: abcdefghjk\ntags: [private]\n---\n",
+      "---\nid: abcdefghjk\n",
+      "---\nid: project-alpha\n---\n\n",
+    ]) {
+      const p = plan(vaultWith({ "Daily/2026-10-01.md": own }));
+      expect(target(p, "Journal/Daily/2026-10-01.md"), own).toBe("Daily/2026-10-01 2.md");
+    }
+  });
+
   it("rewrites links in notes with a byte-order mark, Windows line endings and tables, intact", () => {
     writeFileSync(
       join(src, "Odd.md"),

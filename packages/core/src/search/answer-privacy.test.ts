@@ -4,6 +4,7 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
+import Database from "better-sqlite3";
 import { afterAll, beforeEach, describe, expect, test, vi } from "vitest";
 import { Vault } from "../vault/vault.ts";
 import { search } from "./search.ts";
@@ -135,6 +136,114 @@ describe("a saved answer's privacy comes from its sources", () => {
     answer("Answers/B.md", ["[[Notes/Sleep]]"]);
     sync("Answers/B.md");
     expect(index.privacyOf("Answers/B.md")).toBe("public");
+  });
+
+  test("an index built again keeps a cite broken whose source went, also when cut short or built twice", () => {
+    put("Notes/Sleep.md", "# Sleep\n\nThe gripper slept well. #health\n");
+    answer("Answers/A.md", ["[[Notes/Sleep]]"]);
+    const cache = join(dir, `cache-${n++}`);
+    const open = () => {
+      index?.close();
+      index = new SearchIndex(new Vault(root), cache);
+    };
+    /** An update whose parser reads notes another way: the next open builds the index again. */
+    const updated = () => {
+      index.db.prepare("update meta set v = '0' where k = 'parser'").run();
+      open();
+    };
+    open();
+    index.sync();
+    expect(index.privacyOf("Answers/A.md")).toBe("private");
+    gone("Notes/Sleep.md");
+    sync("Notes/Sleep.md");
+    put("Notes/Sleep.md", "# Sleep\n\nA different, public note.\n");
+    sync("Notes/Sleep.md");
+    expect(index.privacyOf("Answers/A.md")).toBe("unknown");
+
+    updated();
+    expect(index.brokenCites("Answers/A.md").size).toBe(0); // Nothing read yet: built from nothing.
+    // Updated again before any note was read: the mark is still owed.
+    updated();
+    index.sync();
+    expect(index.privacyOf("Notes/Sleep.md")).toBe("public");
+    expect(index.privacyOf("Answers/A.md")).toBe("unknown");
+    // And again, from marks a build has put back.
+    updated();
+    index.sync();
+    expect(index.privacyOf("Answers/A.md")).toBe("unknown");
+    // The cite taken out and written again binds it to the note there now, as before.
+    answer("Answers/A.md", []);
+    sync("Answers/A.md");
+    answer("Answers/A.md", ["[[Notes/Sleep]]"]);
+    sync("Answers/A.md");
+    expect(index.privacyOf("Answers/A.md")).toBe("public");
+    updated();
+    index.sync();
+    expect(index.privacyOf("Answers/A.md")).toBe("public");
+  });
+
+  test("marks a build by another connection still owes are read by one open since before it", () => {
+    put("Notes/Sleep.md", "# Sleep\n\nThe gripper slept well. #health\n");
+    answer("Answers/A.md", ["[[Notes/Sleep]]"]);
+    const cache = join(dir, `cache-${n++}`);
+    index.close();
+    index = new SearchIndex(new Vault(root), cache);
+    index.sync();
+    // As an index made before this table was, and read once so.
+    index.db.exec("drop table owed_cites");
+    index.close();
+    index = new SearchIndex(new Vault(root), cache);
+    put("Notes/Other.md", "# Other\n");
+    sync("Notes/Other.md");
+    gone("Notes/Sleep.md");
+    sync("Notes/Sleep.md");
+    put("Notes/Sleep.md", "# Sleep\n\nA different, public note.\n");
+    index.db.prepare("update meta set v = '0' where k = 'parser'").run();
+    const other = new SearchIndex(new Vault(root), cache);
+    try {
+      index.sync();
+      expect(index.privacyOf("Answers/A.md")).toBe("unknown");
+    } finally {
+      other.close();
+    }
+  });
+
+  test("an index from before cites were kept as written is built again, once", () => {
+    answer("Answers/A.md", ["[[Notes/Sleep]]"]);
+    const cache = join(dir, `cache-${n++}`);
+    index.close();
+    index = new SearchIndex(new Vault(root), cache);
+    index.sync();
+    index.db.exec(
+      "alter table answer_cites drop column cite; drop table owed_cites; update meta set v = '0' where k = 'parser'",
+    );
+    index.close();
+    index = new SearchIndex(new Vault(root), cache);
+    index.sync();
+    expect(index.brokenCites("Answers/A.md").size).toBe(0);
+  });
+
+  test("a build that cannot read the broken cites stops, and leaves the index as it was", () => {
+    answer("Answers/A.md", ["[[Notes/Sleep]]"]);
+    const cache = join(dir, `cache-${n++}`);
+    index.close();
+    index = new SearchIndex(new Vault(root), cache);
+    index.sync();
+    gone("Notes/Sleep.md");
+    sync("Notes/Sleep.md");
+    const marks = index.brokenCites("Answers/A.md").size;
+    expect(marks).toBe(1);
+    // A table that is there and cannot be read: a view of nothing in its place.
+    index.db.exec(
+      "drop table owed_cites; create view owed_cites as select path, cite from not_there; update meta set v = '0' where k = 'parser'",
+    );
+    index.close();
+    expect(() => new SearchIndex(new Vault(root), cache)).toThrow(/not_there/);
+    const left = new Database(join(cache, "index.db"), { readonly: true });
+    expect(left.prepare("select count(*) as n from answer_cites where broken = 1").get()).toEqual({
+      n: marks,
+    });
+    left.close();
   });
 
   test("an answer moved keeps its broken cites (Codex recheck #2)", () => {

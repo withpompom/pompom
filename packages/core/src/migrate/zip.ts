@@ -15,7 +15,7 @@ import {
   writeSync,
 } from "node:fs";
 import { sep } from "node:path";
-import { inflateRawSync } from "node:zlib";
+import { crc32, inflateRawSync } from "node:zlib";
 import { clashKey } from "../vault/paths.ts";
 import { ENTRY_LIMIT, LIMITS } from "./limits.ts";
 
@@ -33,6 +33,8 @@ export interface ZipEntry {
   /** What the zip says it holds when inflated; never trusted, only a first check. */
   size: number;
   offset: number;
+  /** The checksum the zip's directory gives for the bytes. */
+  crc: number;
   /** Why it is not read, when it is not. */
   refused?: "link" | "encrypted" | "method" | "name" | "overlap" | "duplicate";
 }
@@ -173,16 +175,20 @@ export class Zip {
     let cdOffset = end.readUInt32LE(eocd + 16);
     // Zip64: the real values are in the Zip64 end record, found through its locator.
     if (count === 0xffff || cdSize === 0xffffffff || cdOffset === 0xffffffff) {
-      const loc = eocd - 20;
-      if (loc < 0 || end.readUInt32LE(loc) !== 0x07064b50)
+      // Read at its own place: a long comment can push it out of what was read for the end record.
+      const loc = src.size - tail + eocd - 20;
+      const locator = loc >= 0 ? src.read(loc, 20) : undefined;
+      if (locator?.readUInt32LE(0) === 0x07064b50) {
+        const z64at = Number(locator.readBigUInt64LE(8));
+        const z64 = src.read(z64at, 56);
+        if (z64.readUInt32LE(0) !== 0x06064b50)
+          throw new ZipError("The zip's Zip64 record is broken.");
+        count = Number(z64.readBigUInt64LE(32));
+        cdSize = Number(z64.readBigUInt64LE(40));
+        cdOffset = Number(z64.readBigUInt64LE(48));
+        // A plain zip can hold exactly 65,535 entries too: then its count means what it says.
+      } else if (cdSize === 0xffffffff || cdOffset === 0xffffffff)
         throw new ZipError("The zip's Zip64 record is missing.");
-      const z64at = Number(end.readBigUInt64LE(loc + 8));
-      const z64 = src.read(z64at, 56);
-      if (z64.readUInt32LE(0) !== 0x06064b50)
-        throw new ZipError("The zip's Zip64 record is broken.");
-      count = Number(z64.readBigUInt64LE(32));
-      cdSize = Number(z64.readBigUInt64LE(40));
-      cdOffset = Number(z64.readBigUInt64LE(48));
     }
     // One count of entries for the whole export, across every zip in it.
     if (count > this.#budget.entries) throw new ZipError("The export holds too many files.");
@@ -241,6 +247,7 @@ export class Zip {
         compressed,
         size,
         offset,
+        crc: cd.readUInt32LE(at + 16),
       };
       // A Unix link's mode, kept in the high bits by zips made on Unix.
       if (madeBy === 3 && ((external >>> 16) & 0o170000) === 0o120000) entry.refused = "link";
@@ -255,6 +262,9 @@ export class Zip {
       out.push(entry);
       at += 46 + nameLen + extraLen + commentLen;
     }
+    // A count at the most a plain zip can say, and more entries after it: never a part read as all.
+    if (count === 0xffff && at !== cd.length)
+      throw new ZipError("The zip's Zip64 record is missing.");
     return out;
   }
 
@@ -307,6 +317,11 @@ export class Zip {
       this.#budget.bytes -= bytes.length;
       if (this.#budget.bytes < 0) throw new ZipError("The export is larger than Pompom takes in.");
     }
+    // A download damaged on the way inflates without complaint more often than not.
+    if (crc32(bytes) !== entry.crc)
+      throw new ZipError(
+        `${entry.name} is damaged in the zip. Download or export it again, then import that.`,
+      );
     return bytes;
   }
 }

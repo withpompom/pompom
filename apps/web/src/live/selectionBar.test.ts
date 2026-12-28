@@ -1,5 +1,33 @@
+import { EditorState } from "@codemirror/state";
+import { showTooltip } from "@codemirror/view";
 import { describe, expect, test } from "vitest";
-import { askWords, noteLength } from "./selectionBar.ts";
+import { restExt } from "./resting.ts";
+import { askWords, noteLength, selectionBar } from "./selectionBar.ts";
+
+describe("the bar over a selection set again as it was (12 December 2026)", () => {
+  const bar = (s: EditorState) => s.facet(showTooltip).find(Boolean);
+  const start = (doc: string, head: number) =>
+    EditorState.create({
+      doc,
+      extensions: [restExt(true), selectionBar],
+    }).update({ selection: { anchor: 0, head } }).state;
+
+  test("is the same bar, so a button pressed is the one let go; a new selection draws its own", () => {
+    const s = start("Soft fingers hold an egg.", 4);
+    expect(bar(s)).toBeTruthy();
+    expect(bar(s.update({ selection: { anchor: 0, head: 4 } }).state)).toBe(bar(s));
+    expect(bar(s.update({ selection: { anchor: 0, head: 12 } }).state)).not.toBe(bar(s));
+    expect(
+      bar(s.update({ changes: { from: 0, insert: "A" }, selection: s.selection }).state),
+    ).not.toBe(bar(s));
+    expect(bar(s.update({ selection: { anchor: 0 } }).state)).toBeUndefined();
+  });
+
+  test("over an embedded passage is drawn again, as its own words may have changed", () => {
+    const s = start("![[Gripper]]", 12);
+    expect(bar(s.update({ selection: s.selection }).state)).not.toBe(bar(s));
+  });
+});
 
 describe("a note's length, for its header (19 October 2026)", () => {
   test("counts words, not its properties or markdown's marks", () => {

@@ -230,6 +230,48 @@ describe("a lone - under a line of text (15 October 2026)", () => {
     expect(headings("Title\n=\n")).toEqual([[1, "Title"]]);
     expect(headings("Text\n- item\n")).toEqual([]);
   });
+  // 24 December 2026: Enter, then Tab, under a task left it out of Today and its reminders.
+  test("a task with an empty item right under it is the same task as without it", () => {
+    for (const [task, under] of [
+      ["- [ ] Call Ann 23:45 [[2026-12-24]]", "\t- "],
+      ["- [x] Call Ann", "  -"],
+      ["* [X] **Call** Ann #home", "  - "],
+      ["1. [ ] 买牛奶 [[2026-12-24]]", "\t- "],
+      ["> - [ ] Call Ann", "> \t- "],
+      ["- a\n\t- [ ] Call Ann ^b1", "\t\t- "],
+      ["- [ ] Call Ann\n  and Bob", "  - "],
+      ["- [ ]\n  Call Ann", "  - "],
+      ["- [ ] [[Ann]] at noon", "  - "],
+    ] as const)
+      for (const end of ["\n", "\r\n"]) {
+        const lines = (...l: string[]) => `${l.join("\n")}\n`.replaceAll("\n", end);
+        const alone = parseNote("x.md", lines("Intro.", "", task));
+        const note = parseNote("x.md", lines("Intro.", "", task, under));
+        expect(alone.tasks, task).toHaveLength(1);
+        expect(note.tasks, task).toEqual(alone.tasks);
+        expect(note.links, task).toEqual(alone.links);
+        expect(note.headings, task).toEqual([]);
+        // A file that starts with a byte order mark, as some Windows tools write it.
+        const marked = parseNote("x.md", `\uFEFF${lines(task, under)}`);
+        expect(marked.tasks, task).toEqual(parseNote("x.md", `\uFEFF${lines(task)}`).tasks);
+        expect(marked.tasks, task).toHaveLength(1);
+        const after = parseNote("x.md", lines("Intro.", "", task, under, "- [ ] Next"));
+        expect(after.tasks, task).toHaveLength(2);
+      }
+  });
+  test("what is no task stays none with an empty item under it", () => {
+    for (const words of [
+      "- \\[ ] a",
+      "- &#91; ] a",
+      "- [ ]a",
+      "- [y] a",
+      "- a [ ] b",
+      "[ ] a",
+      "- \n  [ ] a",
+    ])
+      expect(parseNote("x.md", `${words}\n  -\n`).tasks, words).toEqual([]);
+    expect(parseNote("x.md", "- [ ] a\n  --\n").tasks).toEqual([]);
+  });
 });
 
 describe("note icons", () => {

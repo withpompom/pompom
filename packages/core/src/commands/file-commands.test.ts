@@ -5,6 +5,7 @@ import {
   readdirSync,
   readFileSync,
   rmSync,
+  utimesSync,
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
@@ -12,7 +13,9 @@ import { dirname, join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { VaultHistory } from "../history/history.ts";
 import { PROBLEM_HIDDEN } from "../settings/show.ts";
+import { Vault } from "../vault/vault.ts";
 import { sha256 } from "../write/records.ts";
+import { VaultWriter } from "../write/writer.ts";
 import { COMMANDS } from "./all.ts";
 import { Context } from "./context.ts";
 
@@ -182,6 +185,70 @@ describe("creating and writing", () => {
     );
   });
 
+  it("goes on from its own save tried before, its answer lost, and never from another's of the same words", async () => {
+    const mine = "0".repeat(32);
+    const other = "1".repeat(32);
+    let attempt = 0;
+    const write = (text: string, over: string, save?: string) =>
+      run("note write", {
+        note: "A",
+        text,
+        expected: h(over),
+        ...(save ? { save, attempt: ++attempt } : {}),
+      });
+    put("A.md", "one\n");
+    await write("two\n", "one\n", mine);
+    // The answer lost: the same save again, with the words as they are by now.
+    await write("three\n", "one\n", mine);
+    expect(read("A.md")).toBe("three\n");
+    // Typed back to the version it was read at.
+    await write("one\n", "one\n", mine);
+    expect(read("A.md")).toBe("one\n");
+    // Another window saved the very words of a try of mine that never came.
+    await write("two\n", "one\n", other);
+    await expect(write("one\n", "one\n", mine)).rejects.toThrow(/changed since/);
+    expect(read("A.md")).toBe("two\n");
+    // Another app wrote over mine; so did a command of Pompom's, back to my very words.
+    await write("four\n", "two\n", mine);
+    put("A.md", "elsewhere\n");
+    await expect(write("five\n", "two\n", mine)).rejects.toThrow(/changed since/);
+    await write("six\n", "elsewhere\n", mine);
+    await write("seven\n", "six\n");
+    await write("six\n", "seven\n");
+    await expect(write("eight\n", "elsewhere\n", mine)).rejects.toThrow(/changed since/);
+    expect(read("A.md")).toBe("six\n");
+  });
+
+  it("a named save tried again never goes over another file, a later try, or the same words written by another app", async () => {
+    const save = "0".repeat(32);
+    const write = (note: string, text: string, over: string, attempt: number) =>
+      run("note write", { note, text, expected: h(over), save, attempt });
+    put("One.md", "a\n");
+    put("Two.md", "a\n");
+    await write("One", "b\n", "a\n", 1);
+    // The same name, and another file that came to hold the same words.
+    put("Two.md", "b\n");
+    await expect(write("Two", "c\n", "a\n", 2)).rejects.toThrow(/changed since/);
+    // An earlier try, held up on its way, after a later one was made: also back at the first words.
+    await write("One", "c\n", "a\n", 3);
+    await expect(write("One", "b\n", "a\n", 2)).rejects.toThrow(/changed since/);
+    await write("One", "a\n", "a\n", 4);
+    await expect(write("One", "b\n", "a\n", 2)).rejects.toThrow(/changed since/);
+    // Two tries under one number: which came first cannot be told, so nothing is written over.
+    await expect(write("One", "b\n", "a\n", 4)).rejects.toThrow(/changed since/);
+    expect(read("One.md")).toBe("a\n");
+    // Another app wrote over it and then put the very same words back: its file, not this save's.
+    await write("One", "d\n", "a\n", 5);
+    put("One.md", "elsewhere\n");
+    put("One.md", "d\n");
+    // Windows may date two writes this close the same: theirs is a later one.
+    const later = new Date(Date.now() + 5000);
+    utimesSync(join(vault, "One.md"), later, later);
+    await expect(write("One", "e\n", "a\n", 6)).rejects.toThrow(/changed since/);
+    expect(read("One.md")).toBe("d\n");
+    expect(read("Two.md")).toBe("b\n");
+  });
+
   it("appends a paragraph, and to today's daily note, creating it", async () => {
     put("A.md", "first\n\n\n");
     await run("note append", { note: "A.md", text: "second" });
@@ -190,6 +257,245 @@ describe("creating and writing", () => {
     expect(read("Daily/2026-10-06.md")).toMatch(/^---\nid: \w+\n---\n\nA thought\n$/);
     await run("daily append", { text: "Another" });
     expect(read("Daily/2026-10-06.md")).toMatch(/A thought\n\nAnother\n$/);
+  });
+
+  it("a paragraph asked for twice under one name is in the day once", async () => {
+    const once = "0b0e1f2a-1111-4222-8333-444455556666";
+    await run("daily append", { text: "Left behind", date: "2026-10-06", once });
+    await run("daily append", { text: "Left behind", date: "2026-10-06", once });
+    const day = "Daily/2026-10-06.md";
+    expect(read(day)).toMatch(/^---\nid: \w+\n---\n\nLeft behind\n$/);
+    const second = "0b0e1f2a-1111-4222-8333-444455557777";
+    const r = await run("daily append", { text: "Left behind", date: "2026-10-06", once: second });
+    expect(read(day)).toMatch(/Left behind\n\nLeft behind\n$/);
+    // Changed since, by anyone: still not added again.
+    put(day, `${read(day)}\nMore\n`);
+    const again = await run("daily append", {
+      text: "Left behind",
+      date: "2026-10-06",
+      once: second,
+    });
+    expect(again.path).toBe(r.path);
+    expect(read(day).match(/Left behind/g)).toHaveLength(2);
+  });
+
+  describe("a paragraph asked for again under its name", () => {
+    const day = "Daily/2026-10-06.md";
+    const once = "0b0e1f2a-1111-4222-8333-444455558888";
+    const ask = (more: Record<string, unknown> = {}) =>
+      run("daily append", { text: "Left behind", date: "2026-10-06", once, ...more });
+    /** Asked with something happening at a step of the write. */
+    const askWith = async (at: (step: string, path: string) => void, client?: "browser") => {
+      ctx?.close();
+      const cacheDir = join(dir, "cache");
+      const writer = new VaultWriter(new Vault(vault), cacheDir, { at });
+      ctx = new Context({ vault, cacheDir, now: NOW, writer, ...(client ? { client } : {}) });
+      const command = COMMANDS.find((c) => c.name === "daily append");
+      return command?.run(
+        ctx,
+        command.input.parse({ text: "Left behind", date: "2026-10-06", once }),
+      );
+    };
+    const times = () => read(day).split("Left behind").length - 1;
+    const set = (state: string) =>
+      ctx.writer().records.db.prepare("update changes set state = ?").run(state);
+
+    it("is added after a write that failed and was taken back", async () => {
+      put(day, "Words\n");
+      await expect(
+        askWith((step, path) => {
+          if (step === "before-rename" && path === day) throw new Error("The disk is full");
+        }),
+      ).rejects.toThrow(/disk is full/);
+      expect(read(day)).toBe("Words\n");
+      expect(
+        ctx
+          .writer()
+          .changesKeyed("daily-append:")
+          .map((c) => c.state),
+      ).toEqual(["reversed"]);
+      await ask();
+      expect(read(day)).toBe("Words\n\nLeft behind\n");
+    });
+
+    it("is finished, and not added beside, when its write stopped once it was recorded", async () => {
+      put(day, "Words\n");
+      let stopped = 0;
+      await askWith((step) => {
+        if (step === "journal-recorded" && stopped++ === 0) throw new Error("stopped");
+      });
+      expect(stopped).toBeGreaterThan(0);
+      expect(read(day)).toBe("Words\n\nLeft behind\n");
+      await ask();
+      expect(times()).toBe(1);
+    });
+
+    it("is added again after an undo, since it is not in the day", async () => {
+      await ask();
+      const id = ctx.writer().changesKeyed("daily-append:")[0]?.id as number;
+      ctx.writer().undoChange(id, "you");
+      expect(has(day)).toBe(false);
+      await ask();
+      await ask();
+      expect(times()).toBe(1);
+    });
+
+    it("is said to be in when the disk had not confirmed it, and not added twice", async () => {
+      await ask();
+      set("open");
+      await ask();
+      expect(times()).toBe(1);
+    });
+
+    it("is in, or refused, as the note itself says when another app wrote it in the same moment", async () => {
+      put(day, "Words\n");
+      const theirs = (text: string) => (step: string, path: string) => {
+        if (step === "renamed" && path === day) put(day, text);
+      };
+      const r = await askWith(theirs("Words\n\nLeft behind\n\nTheirs\n"));
+      expect(r).toMatchObject({ changedAfter: true });
+      expect(await ask()).toMatchObject({ changedAfter: true });
+      expect(times()).toBe(1);
+      // Gone from the note: refused, so whoever asked keeps the words.
+      put(day, "Words\n\nTheirs\n");
+      await expect(ask()).rejects.toThrow(/so they were not/);
+    });
+
+    it("is judged by whole lines, never by part of another app's words", async () => {
+      put(day, "Words\n");
+      await expect(
+        askWith((step, path) => {
+          if (step === "renamed" && path === day) put(day, "Words\n\nNot Left behindhand\n");
+        }),
+      ).rejects.toThrow();
+      await expect(ask()).rejects.toThrow(/so they were not/);
+    });
+
+    it("is added again after an undo, also beside a copy another app kept: twice, never lost", async () => {
+      put(day, "Words\n");
+      await askWith((step, path) => {
+        if (step === "renamed" && path === day) put(day, "Words\n\nLeft behind\n\nTheirs\n");
+      });
+      set("reversed");
+      await ask();
+      await ask();
+      expect(times()).toBe(2);
+    });
+
+    it("is said to be in though the note cannot be read just now", async () => {
+      await ask();
+      const words = read(day);
+      rmSync(join(vault, day));
+      mkdirSync(join(vault, day));
+      expect((await ask()).path).toBe(day);
+      rmSync(join(vault, day), { recursive: true });
+      put(day, words);
+      expect(times()).toBe(1);
+    });
+
+    /** Its first ask failed before the note was written, and was taken back. */
+    const failsFirst = () =>
+      expect(
+        askWith((step, path) => {
+          if (step === "before-rename" && path === day) throw new Error("The disk is full");
+        }),
+      ).rejects.toThrow(/disk is full/);
+
+    it("counts words that stand twice in a row, so a line put between them is not the new ones", async () => {
+      put(day, "Left behind\nLeft behind\n");
+      await failsFirst();
+      put(day, "Left behind\n\nLeft behind\n");
+      await ask();
+      expect(times()).toBe(3);
+    });
+
+    it("never takes the same words, added in a longer paragraph under another name, for its own", async () => {
+      put(day, "Words\n");
+      await failsFirst();
+      await ask({ once: "0b0e1f2a-1111-4222-8333-000000000002", text: "Left behind\nAnd more\n" });
+      await ask();
+      await ask();
+      expect(read(day)).toBe("Words\n\nLeft behind\nAnd more\n\nLeft behind\n");
+    });
+
+    it("is refused, never said to be in, when the note is not saved as UTF-8 since", async () => {
+      put(day, "Words\n");
+      const text = "caf\ufffd";
+      ctx?.close();
+      const cacheDir = join(dir, "cache");
+      const at = (step: string) => {
+        if (step === "before-rename") throw new Error("The disk is full");
+      };
+      ctx = new Context({
+        vault,
+        cacheDir,
+        now: NOW,
+        writer: new VaultWriter(new Vault(vault), cacheDir, { at }),
+      });
+      const command = COMMANDS.find((c) => c.name === "daily append");
+      const input = command?.input.parse({ text, date: "2026-10-06", once });
+      expect(() => command?.run(ctx, input)).toThrow(/disk is full/);
+      writeFileSync(join(vault, day), Buffer.from("Words\ncaf\u00e9\n", "latin1"));
+      await expect(ask({ text })).rejects.toThrow(/UTF-8/);
+    });
+
+    it("is asked for again later, not refused, while only the note can say and it cannot be read", async () => {
+      put(day, "Words\n");
+      await askWith((step, path) => {
+        if (step === "renamed" && path === day) put(day, "Words\n\nLeft behind\n\nTheirs\n");
+      });
+      const now = read(day);
+      rmSync(join(vault, day));
+      mkdirSync(join(vault, day));
+      await expect(ask()).rejects.toMatchObject({ code: "failed", data: { ask: "again" } });
+      rmSync(join(vault, day), { recursive: true });
+      put(day, now);
+      await ask();
+      expect(times()).toBe(1);
+    });
+
+    it("is not written beside itself when the note changes between the look and the write", async () => {
+      put(day, "Words\n");
+      await failsFirst();
+      ctx?.close();
+      ctx = new Context({ vault, cacheDir: join(dir, "cache"), now: NOW });
+      const writer = ctx.writer();
+      const look = writer.read.bind(writer);
+      let reads = 0;
+      // Another app brings back the version that has them, once the command has read the other.
+      vi.spyOn(writer, "read").mockImplementation((p) => {
+        const bytes = look(p);
+        if (reads++ === 0) put(day, "Words\n\nLeft behind\n");
+        return bytes;
+      });
+      const command = COMMANDS.find((c) => c.name === "daily append");
+      await Promise.resolve()
+        .then(() =>
+          command?.run(ctx, command.input.parse({ text: "Left behind", date: "2026-10-06", once })),
+        )
+        .catch(() => {});
+      expect(times()).toBe(1);
+    });
+
+    it("needs its day, so one asked again past midnight is not in two", async () => {
+      await expect(run("daily append", { text: "Left behind", once })).rejects.toThrow(/--date/);
+      expect(has(day)).toBe(false);
+    });
+
+    it("keeps a first line's indentation in a day it makes", async () => {
+      await ask({ text: "\n    code\n" });
+      await run("daily append", { text: "    code", date: "2026-10-08" });
+      expect(read(day)).toMatch(/\n\n {4}code\n$/);
+      expect(read("Daily/2026-10-08.md")).toMatch(/\n\n {4}code\n$/);
+    });
+
+    it("a name stands for one day and one text", async () => {
+      await ask();
+      await ask({ text: "Other words" });
+      await ask({ date: "2026-10-07" });
+      expect(read(day)).toMatch(/Left behind\n\nOther words\n$/);
+      expect(read("Daily/2026-10-07.md")).toContain("Left behind");
+    });
   });
 
   it("attaches bytes, never over an existing file", async () => {
@@ -205,6 +511,7 @@ describe("a note whose bytes are not UTF-8 (18 December 2026)", () => {
     ["GBK", Buffer.from([0xc4, 0xe3, 0xba, 0xc3, 0x0a])],
     ["Latin-1", Buffer.from("Un caf\u00e9 cr\u00e8me\n", "latin1")],
     ["UTF-16", Buffer.from("\ufeffHello\r\n", "utf16le")],
+    ["UTF-16 with no mark", Buffer.from("# Hello\r\n", "utf16le")],
   ];
   const bytesOf = (path: string) => readFileSync(join(vault, path));
 
@@ -229,6 +536,11 @@ describe("a note whose bytes are not UTF-8 (18 December 2026)", () => {
     await expect(run("daily append", { date: "2026-10-06", text: "More." })).rejects.toMatchObject({
       code: "refused",
     });
+    // Under a name, as Today asks for words left behind (19 December 2026).
+    const once = "0b0e1f2a-1111-4222-8333-444455558888";
+    await expect(
+      run("daily append", { date: "2026-10-06", text: "More.", once }),
+    ).rejects.toMatchObject({ code: "refused", message: expect.stringContaining("UTF-8") });
     expect(bytesOf("Old.md").equals(bytes)).toBe(true);
     expect(bytesOf("Daily/2026-10-06.md").equals(bytes)).toBe(true);
   });
@@ -809,6 +1121,7 @@ describe("appending a paragraph", async () => {
   });
   it("uses the note's own line ending", () => {
     expect(appended("One.\r\n", "Two.")).toBe("One.\r\n\r\nTwo.\r\n");
+    expect(appended("One.\r", "Two.")).toBe("One.\r\rTwo.\r");
   });
 });
 
@@ -894,6 +1207,71 @@ describe("moving: what it asks first", () => {
     expect(e.code).toBe("privacy_change");
     expect(e.data?.becomes).toBe("public");
     expect(has(r.to)).toBe(true);
+  });
+
+  it("asks when a moved private note no longer shows a file of the name its Markdown link has", async () => {
+    // The link keeps its own file; the HTML, never rewritten, no longer reaches the one in `Sub`.
+    const cases = [
+      ["p.png", '[a](./p.png)\n\n<img src="./Sub/p.png">'],
+      ["p.png", '![](./p.png)\n\n<a href="./Sub/p.png">b</a>'],
+      ["p.csv", '[a](./p.csv)\n\n<a href="./Sub/p.csv">b</a>'],
+      ["p.csv", '[a](<./p.csv>)\r\n\r\n<a href="./Sub/p.csv">b</a>'],
+      ["p.csv", "[a](./p.csv) [b][r]\n\n[r]: ./Sub/p.csv"],
+    ];
+    put("pompom.yaml", "version: 1\nprivate_tags: [health]\n");
+    for (const [i, [file, shown]] of cases.entries()) {
+      put(`T${i}/K${i}.md`, `Kept #health\n\n${shown}\n`);
+      put(`T${i}/${file}`, "x");
+      put(`T${i}/Sub/${file}`, `y${i}`);
+      const e = await refusal(run("note move", { note: `T${i}/K${i}.md`, folder: `T${i}/Sub` }));
+      expect([shown, e.code]).toEqual([shown, "privacy_change"]);
+      expect(has(`T${i}/K${i}.md`)).toBe(true);
+    }
+    // HTML with the very address the link has reaches the file there: nothing stops being private.
+    const both = '<a href="./Sub/q.csv">b</a>\n\n<a href="./q.csv">c</a>';
+    put("U/L.md", `Kept #health\n\n[a](./q.csv)\n\n${both}\n`);
+    put("U/q.csv", "x");
+    put("U/Sub/q.csv", "y");
+    await run("note move", { note: "U/L.md", folder: "U/Sub" });
+    expect(has("U/Sub/L.md")).toBe(true);
+  });
+
+  it("asks when a file moved with a private note takes over the name its picture is shown by", async () => {
+    put("pompom.yaml", "version: 1\nprivate_tags: [health]\n");
+    for (const [i, shown] of [
+      '<img src="p.png">',
+      '<img src="./p.png">\n\n<img src="p.png">',
+    ].entries()) {
+      put(`T${i}/A/K${i}.md`, `Kept #health\n\n${shown.replaceAll("p.png", `p${i}.png`)}\n`);
+      put(`T${i}/A/p${i}.png`, `x${i}`);
+      put(`T${i}/X/p${i}.png`, `y${i}`);
+      const from = [`T${i}/A/K${i}.md`, `T${i}/X/p${i}.png`];
+      const e = await refusal(run("files move", { from, to: `T${i}/B` }));
+      expect([shown, e.code]).toEqual([shown, "privacy_change"]);
+      expect(has(`T${i}/A/K${i}.md`)).toBe(true);
+    }
+  });
+
+  it("asks when a public note's link, read from its new place, may show a private file", async () => {
+    put("pompom.yaml", "version: 1\nprivate_tags: [health]\n");
+    // The page reads the whole name; the move reads the link as `chart`, and leaves it as it is.
+    put("A/chart#1.png", "x");
+    put("B/chart#1.png", "y");
+    put("chart.md", "A chart.\n");
+    put("A/K.md", "![](chart#1.png)\n\n<a></a>\n");
+    put("Kept.md", 'Kept #health\n\n<img src="B/chart%231.png">\n');
+    const e = await refusal(run("note move", { note: "A/K.md", folder: "B" }));
+    expect(e.code).toBe("privacy_change");
+    expect(has("A/K.md")).toBe(true);
+    // Undoing a move puts the link back as written, where it now reaches another file.
+    put("C/L.md", "[data](./p.csv)\n\n<a></a>\n");
+    put("D/p.csv", "x");
+    const moved = await run("note move", { note: "C/L.md", folder: "D" });
+    put("C/p.csv", "y");
+    put("Kept.md", "Kept #health\n\n[data](C/p.csv)\n");
+    const back = await refusal(run("change undo", { id: moved.change }));
+    expect(back.code).toBe("privacy_change");
+    expect(has("D/L.md")).toBe(true);
   });
 
   it("moves only the version that was seen, when told its hash", async () => {

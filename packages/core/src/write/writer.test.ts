@@ -159,6 +159,35 @@ describe("VaultWriter", () => {
     }
   });
 
+  it("a note in UTF-16 with no mark is never written over: read as UTF-8 it keeps its letters, and words added would not (19 December 2026)", () => {
+    const w = new VaultWriter(new Vault(vaultDir), cache);
+    const who = { author: "you", reason: "" };
+    const was = Buffer.from("# Wide\n\nSee [[Note]].\n", "utf16le");
+    writeFileSync(join(vaultDir, "Wide.md"), was);
+    const expected = w.hashOf("Wide.md") as string;
+    for (const content of [
+      `${was.toString("utf8")}More.\n`,
+      Buffer.concat([was, Buffer.from("x")]),
+      "No empty byte in it.\n",
+    ])
+      expect(() => w.write({ path: "Wide.md", content, expected, ...who })).toThrow(
+        /not saved as UTF-8/,
+      );
+    expect(readFileSync(join(vaultDir, "Wide.md")).equals(was)).toBe(true);
+    // An earlier version put back may be.
+    const once = Buffer.from("Once.\n\0");
+    w.write({ path: "Wide.md", content: once, expected, ...who, mayOpen: "put back" });
+  });
+
+  it("a note with one stray empty byte in it is written as ever", () => {
+    const w = new VaultWriter(new Vault(vaultDir), cache);
+    writeFileSync(join(vaultDir, "Stray.md"), "A\0 day, then more words.\n");
+    const expected = w.hashOf("Stray.md") as string;
+    const content = "A\0 day, then more words.\nMore.\n";
+    w.write({ path: "Stray.md", content, expected, author: "you", reason: "" });
+    expect(readFileSync(join(vaultDir, "Stray.md"), "utf8")).toBe(content);
+  });
+
   it("a note moved by being made anew with its links changed takes its kept offers, and undo brings them back (task offers, part C1)", () => {
     const w = new VaultWriter(new Vault(vaultDir), cache);
     const line = "- [ ] call the vet tomorrow 3pm";

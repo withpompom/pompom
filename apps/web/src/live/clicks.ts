@@ -17,6 +17,7 @@ import {
   type TransactionSpec,
 } from "@codemirror/state";
 import { EditorView, keymap, showTooltip, type Tooltip, ViewPlugin } from "@codemirror/view";
+import { ADDRESS_ENDS } from "@pompom/core/address-end";
 import { TAG_IN_SOURCE } from "@pompom/core/tag-word";
 import { call, type Rendered } from "../api.ts";
 import type { LinkTarget } from "../editor.ts";
@@ -62,7 +63,10 @@ export type Hit =
 const WIKILINK = /(!?)\[\[([^[\]|\n]+?)(?:\|([^[\]\n]*?))?\]\]/g;
 const MDLINK = /(?<!!)\[([^\]\n]*)\]\(([^)\s]*)(?:\s+("[^"]*"))?\)/g;
 const FOOTNOTE = /\[\^([^\]\s]+)\](?!:)/g;
-const URL_AT = /(?:https?:\/\/|www\.)[^\s<>)\]]+/gi;
+const URL_AT = new RegExp(
+  `(?<=(?<!\\\\)(?:\\\\\\\\)*<)(https?://[^\\s<>]+)(?=>)|(?:https?://|www\\.)[^\\s<>)\\]${ADDRESS_ENDS}]+`,
+  "gi",
+);
 const CODE = new Set(["InlineCode", "FencedCode", "CodeBlock", "CodeText"]);
 /** Inline HTML: a `#` there is an attribute's (href="#top"), never a tag. */
 const HTML = new Set(["HTMLTag", "Comment", "ProcessingInstruction", "HTMLBlock", "CommentBlock"]);
@@ -127,7 +131,8 @@ export function elementAt(state: EditorState, pos: number, strict = false): Hit 
   }
   for (const m of text.matchAll(URL_AT)) {
     // Trailing punctuation is not the address's, as GFM reads it: `**https://x**` ends at x.
-    const url = m[0].replace(/[.,;:!?'"*_~]+$/, "");
+    // One in `<...>` is all of what stands there.
+    const url = m[1] ?? m[0].replace(/[.,;:!?'"*_~]+$/, "");
     const from = m.index ?? 0;
     if (!inside(from, from + url.length)) continue;
     return { kind: "url", from: line.from + from, to: line.from + from + url.length, url };

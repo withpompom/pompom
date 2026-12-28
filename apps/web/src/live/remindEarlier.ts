@@ -14,13 +14,13 @@ import {
 import { repeatOfLine } from "../../../../packages/core/src/tasks/repeat-line.ts";
 import { call } from "../api.ts";
 import { control } from "./focus.ts";
+import { linkedDay } from "./lineDay.ts";
 import { noteDay } from "./livePreview.ts";
 import { focusOwner, isResting } from "./resting.ts";
-import { timeInLine } from "./taskTime.ts";
+import { timeSpanInLine } from "./taskTime.ts";
 
 const OPEN_TASK = /^\s*(?:[-*+]|\d+[.)])\s+\[ \]\s/;
 const BRACKET = /\s*\(@\d{4}-\d{2}-\d{2}(?:\s+\d{1,2}:\d{2})?\)(?=\s*(?:\^[A-Za-z0-9-]+)?\s*$)/;
-const DAY_LINK = /\[\[(?:Daily\/)?(\d{4}-\d{2}-\d{2})(?:[|#][^\]]*)?\]\]/;
 
 const p2 = (n: number) => String(n).padStart(2, "0");
 const ymd = (d: Date) => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
@@ -43,16 +43,9 @@ export function taskWhen(
   if (!OPEN_TASK.test(line.text)) return undefined;
   const own = state.facet(noteDay);
   const plain = line.text.replace(BRACKET, "").replace(/\(\[\[[^\]]*\]\]\)/g, " ");
-  let day = own;
-  for (const m of plain.matchAll(new RegExp(DAY_LINK.source, "g"))) {
-    const d = m[1] as string;
-    if (!own || d > own) {
-      day = d;
-      break;
-    }
-  }
+  const day = linkedDay(state, line.from, line.text, own) ?? own;
   if (!day) return undefined;
-  const time = timeInLine(plain.replace(OPEN_TASK, ""));
+  const time = timeSpanInLine(plain.replace(OPEN_TASK, ""), day)?.time;
   return { from: line.from, text: line.text, day, ...(time ? { time } : {}) };
 }
 

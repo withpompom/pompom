@@ -5,8 +5,10 @@
 // accepted. The words are read against the moment the line was typed, so "tomorrow" is the day
 // after it was written, and only when they have one clear reading of a time still to come.
 import { featuresAtStart } from "../features.ts";
+import { ADDRESS_IN_LINE } from "../markdown/address-end.ts";
 import { dueAt, macZone, wall } from "./clock.ts";
 import { type PlacedWhen, readWhenPlaced } from "./dates.ts";
+import { LEAD_ENDS, LEAD_TIME } from "./lead-time.ts";
 import { type RemindLength, remindLengthIn } from "./remind-words.ts";
 import {
   describeLong,
@@ -17,8 +19,12 @@ import {
   writeRepeat,
 } from "./repeat.ts";
 import { type RepeatWords, readRepeatWords, repeatPhrases, startFrom } from "./repeat-read.ts";
-import { CHECKBOX, timeOf } from "./tasks.ts";
+import { CHECKBOX, readTasks, timeInWords, timeOf } from "./tasks.ts";
 import { dropsTime } from "./unsure.ts";
+
+/** A `!` and a time at the start of a task's words. */
+const LEAD = new RegExp(`^(\\s*)(!\\s*)?(${LEAD_TIME}${LEAD_ENDS})?`);
+const LEAD_WORDS = new RegExp(`^\\s*!?\\s*${LEAD_TIME}(?![\\d:])`);
 
 export interface OfferInput {
   /** A fresh six-character series id supplied by the caller. Required for a repeat offer. */
@@ -78,6 +84,9 @@ export interface Offer {
 /** Offers whose day is not in the words: a time alone, read as today (part C5). Never set by itself. */
 const GUESSED = new WeakSet<Offer>();
 
+/** Offers whose day link stands where the date was, inside its brackets. */
+const IN_PLACE = new WeakSet<Offer>();
+
 /** Words that move a date by years or from now: a line not typed with them is not offered. */
 const RELATIVE_YEAR =
   /\b(?:next|last|this)\s+year\b|\byears?\s+(?:ago|from\s+now|later|earlier|on|before|after)\b|\bago\b|\bfrom\s+now\b|(?:明|去|前|后)年|年(?:前|后)/i;
@@ -92,7 +101,7 @@ const SKIPPED = [
   /\(@\d{4}-\d{2}-\d{2}(?:\s+\d{1,2}:\d{2})?\)/g, // a reminder bracket (part B)
   /\s\^[A-Za-z0-9-]+\s*$/g, // a block anchor
   /(^|\s)#[\p{L}\p{N}_/-]+/gu, // a tag
-  /https?:\/\/\S+/g, // a bare address
+  new RegExp(ADDRESS_IN_LINE, "g"), // a bare address
 ];
 
 /**
@@ -139,14 +148,17 @@ export function offerFor(o: OfferInput): Offer | null {
   const shown = off;
   // Set, the ask has done its work: a bare "remind me" or 提醒我 left just before the day link, a
   // bracket or the line's end goes too (A3); one that leads on to words ("remind me to …") stays.
+  // Just before a day's link that stands in its brackets, it stays as written ("(remind me [[…]])").
+  const before = IN_PLACE.has(shown) ? "" : "\\s\\[\\[|";
+  const gone = (ask: string) => new RegExp(`${ask}(?=${before}\\s\\(@|\\s\\^|$)`, "i");
   const line = shown.line
-    .replace(/[\s,，、;；]*\bremind me\b[\s,.;!]*(?=\s\[\[|\s\(@|\s\^|$)/i, "")
-    .replace(/[\s,，、;；]*提醒我?[\s，。；！]*(?=\s\[\[|\s\(@|\s\^|$)/, "");
+    .replace(gone("[\\s,，、;；]*\\bremind me\\b[\\s,.;!]*"), "")
+    .replace(gone("[\\s,，、;；]*提醒我?[\\s，。；！]*"), "");
   // Kept when nothing else would name the task: "15:00 remind me tomorrow" is not left as a time.
   const head = CHECKBOX.exec(line);
   const words = (head?.[3] ?? "")
     .replace(/\[\[[^\]\n]*\]\]|\(@[^)\n]*\)|\s\^[A-Za-z0-9-]+\s*$/g, " ")
-    .replace(/^\s*!?\s*\d{1,2}:\d{2}(?![\d:])/, " ");
+    .replace(LEAD_WORDS, " ");
   const offer = head && /[\p{L}\p{N}]/u.test(words) ? { ...shown, line } : shown;
   // Offered, not set, when that would drop a time from the words, or ring at another than the
   // reminder asks for ("dentist tomorrow 3pm remind me at 9am").
@@ -240,9 +252,7 @@ function offerDay(o: OfferInput): Offer | null {
     return kept ? { ...plain, once: repeat.refused } : null;
   }
   // A `!` and a time at the start stay where they are, and are not read again.
-  const lead = /^(\s*)(!\s*)?(\d{1,2}:\d{2}(?![\d:])(?!\s*[ap]\.?m\b))?/.exec(
-    body,
-  ) as RegExpExecArray;
+  const lead = LEAD.exec(body) as RegExpExecArray;
   const leadLen = lead[0].length;
   const leadTime = lead[3] ? timeOf(lead[3]) : undefined;
   const words = body.slice(leadLen);
@@ -296,8 +306,34 @@ function offerDay(o: OfferInput): Offer | null {
     }
     return r;
   };
-  const when = earlier ? earlier.event : (read(seen) ?? timeOnly());
-  if (!when) return null;
+  const found = earlier ? earlier.event : (read(seen) ?? timeOnly());
+  if (!found) return null;
+  // The date reader may take a bracket beside its words with them ("(due Friday)" as "Friday)").
+  const dayAlone = unbracketed(seenAll, found.at);
+  const timeAlone = found.timeAt && unbracketed(seenAll, found.timeAt);
+  // Read across a bracket ("(due Friday) today"): there is no taking it out whole.
+  if (!dayAlone || timeAlone === null) return null;
+  // Nor any of a reminder's words, which are cut by themselves: cut twice, they took what follows.
+  const asks = [...(earlier ? [earlier.cut] : []), ...(ask ? [ask] : [])];
+  // What the span holds past them ("Dec 26 remind me one day before 3pm") is cut by itself too.
+  const past: { start: number; end: number }[] = [];
+  const apart = (at: { start: number; end: number }) => {
+    let { start, end } = at;
+    for (const a of [...asks].sort((x, y) => y.start - x.start))
+      if (start < a.start && end > a.start) {
+        const said = words.slice(a.end, end);
+        const from = a.end + (/^[\s,，、;；]*/.exec(said)?.[0].length ?? 0);
+        if (/[\p{L}\p{N}]/u.test(said)) past.push({ start: from, end });
+        // The ask's cut takes the spaces and marks before it: a span ending in them would reach on.
+        end = start + words.slice(start, a.start).replace(/[\s,，、;；]+$/, "").length;
+      } else if (start >= a.start && start < a.end) start = Math.min(a.end, end);
+    return { start, end };
+  };
+  const when = {
+    ...found,
+    at: apart(dayAlone),
+    ...(timeAlone ? { timeAt: apart(timeAlone) } : {}),
+  };
   // A line not typed: only a fixed date, and one without its year only when it is known when the
   // line was written.
   if (!typed && (!when.fixed || (when.fixed === "day" && written === undefined))) return null;
@@ -349,11 +385,33 @@ function offerDay(o: OfferInput): Offer | null {
 
   // Take out exactly the words read, with a dangling "at" or "on" before them, and tidy spaces only
   // where they were.
-  const cut: Array<{ start: number; end: number }> = [when.at];
-  if (when.timeAt) cut.push(when.timeAt);
-  if (earlier) cut.push(earlier.cut);
-  if (ask) cut.push(ask);
-  const rest = cutWords(words, cut, true);
+  const moment = [when.at, ...(when.timeAt ? [when.timeAt] : []), ...past];
+  // Words read inside brackets that say more ("(check on Dec 26)", （12月26日看看）) stay where they
+  // are, the day as its link: taken out, they left the brackets torn ("(check )").
+  const placed = saysMore(shutBrackets(seenAll, words), when.at, [...moment, ...asks]);
+  const time = when.time && !leadTime ? when.time : undefined;
+  const timeStays =
+    !!when.timeAt && saysMore(shutBrackets(seenAll, words), when.timeAt, [...moment, ...asks]);
+  const link = dayLink(when.date);
+  // Read as one ("3pm on Dec 26"), only the day's own words become the link.
+  const dayAt =
+    placed && when.time && !when.timeAt && !past.length
+      ? dayPart(words, when, when.time, read, zone)
+      : when.at;
+  const rest = cutWords(
+    words,
+    [
+      ...(placed ? [{ ...dayAt, put: link }] : [when.at]),
+      ...(when.timeAt && !timeStays ? [when.timeAt] : []),
+      ...past,
+      ...asks.map((a) => ({ ...a, tidy: true })),
+    ],
+    true,
+  );
+  // A time kept in the brackets must read as the same time there; else it is put at the start too.
+  const timeRead =
+    (timeStays || dayAt !== when.at) &&
+    readTasks("", `- [ ] ${rest}${placed ? "" : ` ${link}`}`, () => undefined)[0]?.time === time;
 
   // The day link at the end, before a reminder bracket and a block anchor.
   // An anchor with nothing before it is still the anchor ("tomorrow ^id" leaves "^id").
@@ -365,13 +423,13 @@ function offerDay(o: OfferInput): Offer | null {
     .replace(ask ? /[\s,，、;；]+$/ : /\s+$/, "");
   // Words must be left, and nothing left open where the day was cut from inside it.
   if (!main.replace(/[\s!]/g, "")) return null;
-  if (/\*\*\s*\*\*|__\s*__|\(\s*\)|\[\s*\]|（\s*）|<(\w+)[^>]*>\s*<\/\1>/.test(main)) return null;
-  const time = when.time && !leadTime ? when.time : undefined;
+  if (/\*\*\s*\*\*|__\s*__|\(\s*\)|\[\s*\]|[（【]\s*[）】]|<(\w+)[^>]*>\s*<\/\1>/.test(main))
+    return null;
   const bang = lead[2] ? "!" : "";
   // A time already at the start stays as written ("9:00" is not made "09:00").
-  const startTime = lead[3] ?? time;
+  const startTime = lead[3] ?? (timeRead ? undefined : time);
   const bracket = notice ? ` (@${notice.day} ${notice.time})` : "";
-  const newBody = `${bang}${startTime ? `${startTime} ` : ""}${main}${main ? " " : ""}${dayLink(when.date)}${bracket}${tailText.replace(/^\s*/, (s) => (s ? " " : ""))}`;
+  const newBody = `${bang}${startTime ? `${startTime} ` : ""}${main}${placed ? "" : ` ${link}`}${bracket}${tailText.replace(/^\s*/, (s) => (s ? " " : ""))}`;
   const line = `${box} ${newBody}`;
   const at = when.time ?? leadTime;
   const offered: Offer = {
@@ -385,6 +443,7 @@ function offerDay(o: OfferInput): Offer | null {
         : `Due ${dayWords(when.date)}`,
   };
   if (!when.named) GUESSED.add(offered);
+  if (placed) IN_PLACE.add(offered);
   return offered;
 }
 
@@ -417,7 +476,10 @@ function repeatOffer(
   const rest = cutWords(body, repeat.spans);
   const anchor = /(?:^|\s+)\^[A-Za-z0-9-]+\s*$/.exec(rest);
   const main = (anchor ? rest.slice(0, anchor.index) : rest).trim();
-  if (!main.replace(/[\s!]/g, "") || /\*\*\s*\*\*|__\s*__|\(\s*\)|\[\s*\]|（\s*）/.test(main))
+  if (
+    !main.replace(/[\s!]/g, "") ||
+    /\*\*\s*\*\*|__\s*__|\(\s*\)|\[\s*\]|[（【]\s*[）】]/.test(main)
+  )
     return null;
   const bang = /^!\s*/.exec(main);
   const words = bang ? main.slice(bang[0].length) : main;
@@ -437,25 +499,151 @@ function repeatOffer(
   };
 }
 
-/** Cut right to left so offsets stay exact; tidy only the joins made by those cuts. */
+/**
+ * Whether a span stands inside round brackets whose words say more than the spans read: letters or
+ * figures, a link, code or an emoji left in the innermost pair once those, and an "at", "on" or "by" before them, are out.
+ */
+function saysMore(
+  seen: string,
+  at: { start: number; end: number },
+  spans: { start: number; end: number }[],
+): boolean {
+  const open: number[] = [];
+  let pair: { from: number; to: number } | undefined;
+  for (let i = 0; i < seen.length && !pair; i++) {
+    const c = seen[i] as string;
+    if (/[(（【]/.test(c)) open.push(i);
+    else if (/[)）】]/.test(c)) {
+      const from = open.pop();
+      if (from !== undefined && from < at.start && i >= at.end) pair = { from, to: i };
+    }
+  }
+  if (!pair) return false;
+  let left = seen.slice(0, pair.to);
+  for (const s of spans)
+    if (s.start < pair.to) {
+      const end = Math.min(s.end, pair.to);
+      left = blankOut(left, s.start, end);
+      const before = /\b(?:at|on|by)\s+$/i.exec(left.slice(0, s.start));
+      if (before) left = blankOut(left, before.index, s.start);
+    }
+  // A dot is a skipped part's letter (`readable`).
+  return /[\p{L}\p{N}\p{Extended_Pictographic}·]/u.test(left.slice(pair.from + 1));
+}
+
+/**
+ * The words as `readable` gives them, but a bare address ends before a bracket that is not its own:
+ * "(see https://a.com), then" shuts there, "https://a.com/x_(y)" keeps both of its.
+ */
+function shutBrackets(seen: string, words: string): string {
+  return seen.replace(/·+/g, (run, at: number) => {
+    const was = words.slice(at, at + run.length);
+    if (!/^https?:/i.test(was)) return run;
+    let open = 0;
+    for (let i = 0; i < was.length; i++)
+      if (/[(（【]/.test(was[i] as string)) open++;
+      else if (/[)）】]/.test(was[i] as string) && --open < 0)
+        return run.slice(0, i) + was.slice(i);
+    return run;
+  });
+}
+
+/** A span without a bracket at its edge whose other half is outside it; null with one inside it. */
+function unbracketed(
+  text: string,
+  at: { start: number; end: number },
+): { start: number; end: number } | null {
+  let { start, end } = at;
+  const count = (re: RegExp) => text.slice(start, end).match(re)?.length ?? 0;
+  while (count(/[(（【]/g) !== count(/[)）】]/g)) {
+    const more = count(/[(（【]/g) > count(/[)）】]/g);
+    if (more && /[(（【]/.test(text[start] ?? "")) start++;
+    else if (!more && /[)）】]/.test(text[end - 1] ?? "")) end--;
+    else return null;
+  }
+  while (start < end && /\s/.test(text[start] as string)) start++;
+  while (end > start && /\s/.test(text[end - 1] as string)) end--;
+  return { start, end };
+}
+
+/**
+ * The day's own words in a day and time read as one: the longest piece at either end that reads as
+ * that day alone, with the rest as the time.
+ */
+function dayPart(
+  words: string,
+  when: PlacedWhen,
+  time: string,
+  read: (text: string) => PlacedWhen | null,
+  zone: string,
+): { start: number; end: number } {
+  const { start, end } = when.at;
+  /** The piece without the marks and the "on" at its edges, which stay between it and the time. */
+  const bare = (from: number, to: number) => {
+    const piece = words.slice(from, to);
+    const lead = /^[\s,，、.;；:：–—-]*(?:(?:on|at|by)\s+)?/i.exec(piece)?.[0].length ?? 0;
+    const tail = /[\s,，、;；:：–—-]*$/.exec(piece.slice(lead))?.[0].length ?? 0;
+    return { start: from + lead, end: to - tail };
+  };
+  const fits = (day: string, clock: string) => {
+    const r = read(day);
+    return r?.date === when.date && !r.time && timeInWords(clock, when.date, zone) === time;
+  };
+  /** Whether a word goes on across a place. */
+  const within = (i: number) => /^[a-z\d]{2}$/i.test(words.slice(i - 1, i + 1));
+  for (let n = end - start - 1; n > 1; n--) {
+    const first = words.slice(start, start + n);
+    if (
+      !within(start + n) &&
+      !/(?:\s|\b(?:on|at|by))$/i.test(first) &&
+      fits(first, words.slice(start + n, end))
+    )
+      return bare(start, start + n);
+    const last = words.slice(end - n, end);
+    if (
+      !within(end - n) &&
+      !/^(?:\s|(?:on|at|by)\b)/i.test(last) &&
+      fits(last, words.slice(start, end - n))
+    )
+      return bare(end - n, end);
+  }
+  return when.at;
+}
+
+/**
+ * Cut right to left so offsets stay exact; tidy only the joins made by those cuts. One with `put`
+ * is written in the place of its words, nothing beside it touched. One with `tidy`, a reminder's
+ * words, takes the marks left against a bracket too: "([[…]], )" is "([[…]])".
+ */
 function cutWords(
   words: string,
-  spans: { start: number; end: number }[],
+  spans: { start: number; end: number; put?: string; tidy?: boolean }[],
   dateJoiners = false,
 ): string {
   let rest = words;
   for (const c of [...spans].sort((a, b) => b.start - a.start)) {
+    if (c.put !== undefined) {
+      rest = rest.slice(0, c.start) + c.put + rest.slice(c.end);
+      continue;
+    }
     let start = c.start;
     if (dateJoiners) {
       const before = /\b(?:at|on|by)\s+$/i.exec(rest.slice(0, start));
       if (before) start -= before[0].length;
     }
-    const left = rest.slice(0, start).replace(/[ \t]+$/, "");
-    const right = rest
+    let left = rest.slice(0, start).replace(/[ \t]+$/, "");
+    let right = rest
       .slice(c.end)
       .replace(/^['’]s\b/, "")
       .replace(/^[ \t]+/, "");
+    const shuts = c.tidy && /^[)）】]/.test(right);
+    if (shuts) left = left.replace(/[\s,，、;；]+$/, "");
+    const opens = c.tidy && /[(（【]$/.test(left);
+    // Between two marks, one goes with the words: "([[…]], bring card)", never ",,".
+    if (opens || (c.tidy && /[,，、;；]$/.test(left))) right = right.replace(/^[\s,，、;；]+/, "");
     const joiner =
+      !shuts &&
+      !opens &&
       left &&
       right &&
       !/^[,.;:!?，。；：！？、]/.test(right) &&
@@ -536,9 +724,7 @@ function datedNotice(o: OfferInput): Offer | null {
   if (o.typed === false && !o.asked) return null;
   const day = o.hasDayLink ? o.linkedDay : o.noteDay;
   if (!day || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return null;
-  const lead = /^(\s*)(!\s*)?(\d{1,2}:\d{2}(?![\d:])(?!\s*[ap]\.?m\b))?/.exec(
-    body,
-  ) as RegExpExecArray;
+  const lead = LEAD.exec(body) as RegExpExecArray;
   const leadLen = lead[0].length;
   const leadTime = lead[3] ? timeOf(lead[3]) : undefined;
   const words = body.slice(leadLen);
@@ -665,7 +851,8 @@ function datedNotice(o: OfferInput): Offer | null {
     .trimStart();
   const start = `${lead[2] ? "!" : ""}${lead[3] ? `${lead[3]} ` : ""}`;
   if (!main.replace(/[\s!]/g, "")) return null;
-  if (/\*\*\s*\*\*|__\s*__|\(\s*\)|\[\s*\]|（\s*）|<(\w+)[^>]*>\s*<\/\1>/.test(main)) return null;
+  if (/\*\*\s*\*\*|__\s*__|\(\s*\)|\[\s*\]|[（【]\s*[）】]|<(\w+)[^>]*>\s*<\/\1>/.test(main))
+    return null;
   const line = `${box} ${start}${main} (@${notice.day} ${notice.time})${anchor ? ` ${anchor[0].trim()}` : ""}`;
   return {
     day,

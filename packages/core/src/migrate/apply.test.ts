@@ -12,6 +12,7 @@ import {
   renameSync,
   rmSync,
   statSync,
+  truncateSync,
   utimesSync,
   writeFileSync,
 } from "node:fs";
@@ -29,10 +30,11 @@ import {
   planFor,
 } from "../commands/migrate-commands.ts";
 import { allows } from "../commands/registry.ts";
+import { todayCommand } from "../commands/task-commands.ts";
 import { restoreOps } from "../files/trash.ts";
 import { dailyTopicRun } from "../graph/service.ts";
 import { GraphStore } from "../graph/store.ts";
-import { reminders } from "../tasks/reminders.ts";
+import { reminders, untimedOn } from "../tasks/reminders.ts";
 import { readRepeat } from "../tasks/repeat.ts";
 import { readSettings, setSetting } from "../vault/settings.ts";
 import { Vault } from "../vault/vault.ts";
@@ -164,6 +166,55 @@ describe("moving in from Obsidian", { timeout: 30_000 }, () => {
     }
   });
 
+  it("keeps only the arriving tasks quiet in a day's note still written in, also once undone", async () => {
+    // Today's, not here yet; and an earlier day's, opened here and left blank.
+    for (const day of ["2026-10-18", "2026-10-03"])
+      writeFileSync(
+        join(src, `Journal/Daily/${day}.md`),
+        "- [ ] 09:00 Arrived\n- [ ] 10:00 Arrived too\n",
+      );
+    writeFileSync(join(vault, "Daily/2026-10-03.md"), "---\nid: abcdefghjk\n---\n\n");
+    const done = await moveIn();
+    const said = async () => {
+      const ctx = context();
+      try {
+        await ctx.options.settle?.();
+        const later = (await todayCommand.run(ctx, { ahead: 14 })).later ?? [];
+        return {
+          reminds: reminders(ctx.vault(), ctx.index()).map((r) => `${r.at.day} ${r.task.text}`),
+          later: later.map((t) => t.text),
+          untimed: untimedOn(ctx.vault(), ctx.index(), "2026-10-18").tasks.map((t) => t.line),
+        };
+      } finally {
+        ctx.close();
+      }
+    };
+    expect(await said()).toEqual({ reminds: [], later: [], untimed: [] });
+    for (const day of ["2026-10-18", "2026-10-03"]) {
+      const path = join(vault, `Daily/${day}.md`);
+      writeFileSync(
+        path,
+        `${readFileSync(path, "utf8").replace("10:00 Arrived too", "11:00 Arrived too")}- [ ] 12:00 Mine\n- [ ] Mine, no time\n`,
+      );
+    }
+    // The user's own, and the one given another time; never the one left as it came.
+    const reminds = [
+      "2026-10-03 11:00 Arrived too",
+      "2026-10-03 12:00 Mine",
+      "2026-10-18 11:00 Arrived too",
+      "2026-10-18 12:00 Mine",
+    ];
+    expect(await said()).toEqual({ reminds, later: [], untimed: [4] });
+    const ctx = context();
+    try {
+      const undone = await migrateUndo.run(ctx, { id: done.id });
+      expect(undone.kept.sort()).toEqual(["Daily/2026-10-03.md", "Daily/2026-10-18.md"]);
+    } finally {
+      ctx.close();
+    }
+    expect((await said()).reminds).toEqual(reminds);
+  });
+
   it("moves in only what the report showed, and once", async () => {
     const ctx = context();
     try {
@@ -228,6 +279,22 @@ describe("moving in from Obsidian", { timeout: 30_000 }, () => {
     expect((await moveIn()).files).toBe(11);
   });
 
+  it("undoes a note whose repeat marker became plain words, when nobody changed it since", async () => {
+    const marked = "- [ ] Bins [[2026-11-02]] 🔁 every 2 weeks on Monday · p8w4tc · 2026-11-02\n";
+    writeFileSync(join(src, "Bins.md"), `# Bins\n\n${marked}`);
+    writeFileSync(join(src, "Bins kept.md"), `# Bins kept\n\n${marked}`);
+    const done = await moveIn();
+    expect(readFileSync(join(vault, "Bins.md"), "utf8")).not.toContain("p8w4tc");
+    writeFileSync(join(vault, "Bins kept.md"), "# Bins kept\n\nMine now.\n");
+    const ctx = context();
+    try {
+      expect((await migrateUndo.run(ctx, { id: done.id })).kept).toEqual(["Bins kept.md"]);
+      expect(existsSync(join(vault, "Bins.md"))).toBe(false);
+    } finally {
+      ctx.close();
+    }
+  });
+
   it("undoes it file by file, keeping what was changed since, and the undo can be put back", async () => {
     const done = await moveIn();
     writeFileSync(join(vault, "Ideas.md"), "# Ideas\n\nMine now.\n");
@@ -248,6 +315,161 @@ describe("moving in from Obsidian", { timeout: 30_000 }, () => {
       const { ops } = restoreOps(ctx.writer(), trash[0] as string);
       ctx.writer().change({ kind: "test", author: "you", reason: "put back", ops });
       expect(existsSync(join(vault, "Projects/Plan.md"))).toBe(true);
+    } finally {
+      ctx.close();
+    }
+  });
+
+  it("puts a day's arriving note in the place of one opened here and left blank, and undoes it", async () => {
+    const day = join(vault, "Daily/2026-10-01.md");
+    writeFileSync(day, "---\nid: abcdefghjk\n---\n\n");
+    const done = await moveIn();
+    expect(readFileSync(day, "utf8")).toBe(
+      readFileSync(join(src, "Journal/Daily/2026-10-01.md"), "utf8"),
+    );
+    expect(existsSync(join(vault, "Daily/2026-10-01 2.md"))).toBe(false);
+    const ctx = context();
+    try {
+      expect((await migrateUndo.run(ctx, { id: done.id })).kept).toEqual([]);
+      expect(existsSync(day)).toBe(false);
+    } finally {
+      ctx.close();
+    }
+  });
+
+  it("puts a day's note that ends with a rule under words in the blank day's place", async () => {
+    // Its last letter is the blank note's id's last: once taken for words joined to the properties.
+    writeFileSync(join(vault, "Daily/2026-10-01.md"), "---\nid: abcdefghjk\n---\n");
+    const words = "---\nmood: calm\n---\nMorning work\n---\n";
+    writeFileSync(join(src, "Journal/Daily/2026-10-01.md"), words);
+    await moveIn();
+    expect(readFileSync(join(vault, "Daily/2026-10-01.md"), "utf8")).toBe(words);
+  });
+
+  it("puts the arriving note in the trash when a later batch fails, the blank day's included", async () => {
+    mkdirSync(join(src, "Many"));
+    for (let i = 0; i < 120; i++) writeFileSync(join(src, `Many/Note ${i}.md`), `# Note ${i}\n`);
+    const day = join(vault, "Daily/2026-10-01.md");
+    writeFileSync(day, "---\nid: abcdefghjk\n---\n\n");
+    const ctx = context();
+    try {
+      const got = planFor(ctx, { path: src, from: "obsidian" });
+      await expect(
+        applyPlan(ctx, got.plan, {
+          ...got,
+          from: "obsidian",
+          read: (f) => readListed(got.listing, f),
+          progress: (done) => {
+            if (done !== 50) return;
+            expect(readFileSync(day, "utf8")).toContain("# 1 October");
+            writeFileSync(join(src, "Many/Note 99.md"), "# Changed\n");
+          },
+        }),
+      ).rejects.toThrow(/Nothing was kept/);
+      expect(existsSync(day)).toBe(false);
+      const trashed = readdirSync(join(vault, ".trash"), { recursive: true }).map(String);
+      expect(trashed.some((p) => p.endsWith("2026-10-01.md"))).toBe(true);
+    } finally {
+      ctx.close();
+    }
+  });
+
+  it("stops, making nothing at the day's place, when a blank day is taken away after the report", async () => {
+    const day = join(vault, "Daily/2026-10-01.md");
+    writeFileSync(day, "---\nid: abcdefghjk\n---\n\n");
+    const ctx = context();
+    try {
+      const got = planFor(ctx, { path: src, from: "obsidian" });
+      rmSync(day);
+      await expect(
+        applyPlan(ctx, got.plan, {
+          ...got,
+          from: "obsidian",
+          read: (f) => readListed(got.listing, f),
+        }),
+      ).rejects.toThrow(/2026-10-01\.md was taken away while importing.*Nothing was kept/);
+      expect(existsSync(day)).toBe(false);
+    } finally {
+      ctx.close();
+    }
+  });
+
+  it("stops, keeping the words, when a blank day is written in after the report", async () => {
+    const day = join(vault, "Daily/2026-10-01.md");
+    writeFileSync(day, "---\nid: abcdefghjk\n---\n\n");
+    const ctx = context();
+    try {
+      const got = planFor(ctx, { path: src, from: "obsidian" });
+      writeFileSync(day, "---\nid: abcdefghjk\n---\n\nWritten meanwhile.\n");
+      await expect(
+        applyPlan(ctx, got.plan, {
+          ...got,
+          from: "obsidian",
+          read: (f) => readListed(got.listing, f),
+        }),
+      ).rejects.toThrow(/2026-10-01\.md was taken in your vault while importing/);
+      expect(readFileSync(day, "utf8")).toContain("Written meanwhile.");
+      expect(existsSync(join(vault, "Projects"))).toBe(false);
+    } finally {
+      ctx.close();
+    }
+  });
+
+  it("stops, keeping the id, when a blank day is given another after the report", async () => {
+    const day = join(vault, "Daily/2026-10-01.md");
+    writeFileSync(day, "---\nid: abcdefghjk\n---\n\n");
+    const ctx = context();
+    try {
+      const got = planFor(ctx, { path: src, from: "obsidian" });
+      writeFileSync(day, "---\nid: december19\n---\n\n");
+      await expect(
+        applyPlan(ctx, got.plan, {
+          ...got,
+          from: "obsidian",
+          read: (f) => readListed(got.listing, f),
+        }),
+      ).rejects.toThrow(/2026-10-01\.md was taken in your vault while importing/);
+      expect(readFileSync(day, "utf8")).toContain("december19");
+    } finally {
+      ctx.close();
+    }
+  });
+
+  it.each([
+    ["one that had surely landed", 1000, ["Daily/2026-10-01.md"]],
+    ["the one being written, which may not have", 0, []],
+  ])(
+    "undoing a run cut short, a day now blank is named if its batch was %s",
+    async (_, landed, kept) => {
+      const day = join(vault, "Daily/2026-10-01.md");
+      const done = await moveIn();
+      writeFileSync(day, "");
+      const ctx = context();
+      try {
+        const runs = readSettings(ctx.vault()).settings.migrations;
+        setSetting(
+          ctx.writer(),
+          "migrations",
+          runs.map((m) => ({ ...m, partial: true, done: m.files, landed })),
+          { author: "you" },
+        );
+        expect((await migrateUndo.run(ctx, { id: done.id })).kept).toEqual(kept);
+        expect(readFileSync(day, "utf8")).toBe("");
+      } finally {
+        ctx.close();
+      }
+    },
+  );
+
+  it("undoes a run whose day has since grown past what can be read as text", async () => {
+    const day = join(vault, "Daily/2026-10-01.md");
+    const done = await moveIn();
+    truncateSync(day, 540_000_000);
+    const ctx = context();
+    try {
+      expect((await migrateUndo.run(ctx, { id: done.id })).kept).toEqual(["Daily/2026-10-01.md"]);
+      const run = readSettings(ctx.vault()).settings.migrations.find((m) => m.id === done.id);
+      expect(run?.undone).toBe(true);
     } finally {
       ctx.close();
     }
@@ -595,7 +817,13 @@ describe("moving in from Obsidian", { timeout: 30_000 }, () => {
             .filter(([p]) => !p.startsWith(".") && p !== "pompom.yaml")
             .map(([p]) => [p, readFileSync(join(root, p), "base64")]),
         );
+      // A day opened here and left blank, which the first batch gives to the arriving note.
+      writeFileSync(join(vault, "Daily/2026-10-01.md"), "---\nid: abcdefghjk\n---\n\n");
       const before = bytes(vault);
+      // Its batch landed, or is finished as the vault opens again: undone, the arriving note is in
+      // the trash and no blank one is made.
+      if (!["before batch record", "after batch record"].includes(boundary))
+        delete before[join("Daily", "2026-10-01.md")];
       // A separate process is necessary: throwing would run the import's compensating undo.
       const killed = spawnSync(
         process.execPath,

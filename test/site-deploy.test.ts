@@ -89,6 +89,7 @@ else if (url === "${DOWNLOAD}/SHA256SUMS") {
   else file(process.env.STUB_RELEASE, "SHA256SUMS");
 }
 else if (p === "/preview/") file(process.env.STUB_LINK, "index.html");
+else if (p === "/install") file(pub, "install.html");
 else if (p === pre || p.startsWith(pre + "/")) {
   const name = p.slice(pre.length + 1) || "index.html";
   const file = path.join(process.env.STUB_LINK, name);
@@ -195,7 +196,7 @@ function deploy(
       STUB_LINK: link,
       // Set after a mirror upload, it adds a check of /public/release.json this stand-in has not.
       POMPOM_PUBLIC_MIRRORED: "",
-      POMPOM_RELEASE_LIVE: options.live ? "1" : "",
+      POMPOM_RELEASE_LIVE: options.live === false ? "" : "1",
       STUB_SITE: join(site, "public"),
       STUB_PUBLIC: join(home, "copy-path"),
       POMPOM_SITE_FILES: source,
@@ -243,12 +244,13 @@ beforeEach(() => {
   mkdirSync(link);
   mkdirSync(bin);
   mkdirSync(join(home, "release"));
+  releaseScripts();
   mkdirSync(join(home, "dev/Pompom/runs"), { recursive: true });
   writeFileSync(join(home, "dev/Pompom/runs/friends-code"), `${CODE}\n`);
   stub("curl", CURL);
   stub(
     "npx",
-    `#!/bin/sh\necho "npx $*" >> "$STUB_LOG"\necho "Deployment complete! ${DEPLOYMENT}"\n`,
+    `#!/bin/sh\necho "npx $*" >> "$STUB_LOG"\n[ ! -f public/install.html ] || echo install-page >> "$STUB_LOG"\necho "Deployment complete! ${DEPLOYMENT}"\n`,
   );
   stub(
     "pnpm",
@@ -290,7 +292,26 @@ describe.skipIf(process.platform === "win32")(
       expect(r.out).toContain("Checked:");
       expect(r.out).not.toContain("within 7 days");
       expect(r.checkedGuide).toBe(true);
+      expect(r.calls).toContain("install-page");
       expect(r.status).toBe(0);
+    });
+
+    it.each([
+      { live: false, href: "/preview/", reason: "privacy page must wait for the public release" },
+      { live: false, href: "/install", reason: "privacy page must wait for the public release" },
+      { live: true, href: "/preview/", reason: "homepage does not link to /install" },
+      { live: true, href: "/install", reason: "" },
+    ])("gates the release with live=$live and home link $href", ({ live, href, reason }) => {
+      wholeLink();
+      writeFileSync(join(site, "public/index.html"), `<a href="${href}">Get Pompom</a>`);
+      const result = deploy({ live });
+      expect(result.deployed).toBe(!reason);
+      expect(result.status).toBe(reason ? 1 : 0);
+      expect(result.calls.includes("install-page")).toBe(!reason);
+      if (reason) {
+        expect(result.out).toContain(reason);
+        expect(result.calls).toEqual([""]);
+      }
     });
 
     it.each([
@@ -354,6 +375,16 @@ describe.skipIf(process.platform === "win32")(
       for (const base of [DEPLOYMENT, "https://withpompom.com"]) {
         expect(r.out).toContain(`${base}/mascot/${kit} answered 404`);
         expect(r.out).toContain(`${base}/mascot/${pictures[0]} answered 200 with 5 bytes`);
+      }
+    });
+
+    it("refuses a missing privacy page or its Copy script before contacting the site", () => {
+      for (const name of ["copy.js", "index.html"]) {
+        rmSync(join(site, "public/privacy", name), { force: true });
+        const r = deploy();
+        expect(r.status).toBe(1);
+        expect(r.out).toContain(`privacy/${name}`);
+        expect(r.calls).toEqual([""]);
       }
     });
 
@@ -448,7 +479,7 @@ describe.skipIf(process.platform === "win32")(
       expect(r.out).toContain("names no sum file");
     });
 
-    it("checks both install addresses, unknown extensions, feedback and guide files before release", () => {
+    it("checks the install page, install addresses, feedback and guide on both hosts", () => {
       wholeLink();
       const r = deploy();
       for (const base of [DEPLOYMENT, "https://withpompom.com"]) {
@@ -462,12 +493,16 @@ describe.skipIf(process.platform === "win32")(
           "llms-full.txt",
           "public/pompom-site-check.txt",
           "favicon.svg",
+          "install",
+          "install-copy.js",
+          "privacy/",
+          "privacy/copy.js",
           ...[...prints, ...pictures].map((name) => `mascot/${name}`),
         ]) {
           expect(r.calls).toContain(`curl ${base}/${name}`);
         }
       }
-      expect(r.calls).not.toContain(`curl ${DOWNLOAD}/SHA256SUMS`);
+      expect(r.calls).toContain(`curl ${DOWNLOAD}/SHA256SUMS`);
       expect(r.status).toBe(0);
     });
 
@@ -482,6 +517,8 @@ describe.skipIf(process.platform === "win32")(
     it("requires the first 302 to each release asset even before a release exists", () => {
       wholeLink();
       const r = deploy({
+        live: false,
+        checkOnly: true,
         responses: {
           "/install.sh": { code: 404 },
           "/install.ps1": { code: 302, location: `${DOWNLOAD}/other` },
@@ -522,18 +559,18 @@ describe.skipIf(process.platform === "win32")(
       expect(r.out).toContain("/install.sh does not start");
     });
 
-    it("accepts both release scripts before Day 0 without a sums file", () => {
+    it("allows check-only before release without publishing or requiring a sums file", () => {
       wholeLink();
-      releaseScripts();
       rmSync(join(home, "release/SHA256SUMS"));
-      const r = deploy();
+      const r = deploy({ live: false, checkOnly: true });
+      expect(r.deployed).toBe(false);
+      expect(r.calls).not.toContain(`curl ${DOWNLOAD}/SHA256SUMS`);
       expect(r.calls).toContain("curl https://withpompom.com/install.ps1");
       expect(r.status).toBe(0);
     });
 
     it("verifies the latest release on Day 0 without deploying again", () => {
       wholeLink();
-      releaseScripts();
       const r = deploy({ live: true, checkOnly: true });
       expect(r.deployed).toBe(false);
       expect(r.calls).toContain(`curl ${DOWNLOAD}/SHA256SUMS`);
@@ -543,7 +580,6 @@ describe.skipIf(process.platform === "win32")(
 
     it("rejects a missing release script on Day 0 at either address", () => {
       wholeLink();
-      releaseScripts();
       for (const f of SCRIPTS) rmSync(join(home, "release", f));
       const r = deploy({ live: true });
       expect(r.status).toBe(1);
@@ -552,7 +588,6 @@ describe.skipIf(process.platform === "win32")(
 
     it("compares the complete bytes of each live script with its own named sum", () => {
       wholeLink();
-      releaseScripts();
       const wrong = SCRIPTS.map((f) => `${sha("other bytes")}  ${f}\n`).join("");
       const sums = join(home, "release/SHA256SUMS");
       writeFileSync(sums, readFileSync(sums, "utf8").replace(/install/g, "other-install") + wrong);
@@ -563,7 +598,6 @@ describe.skipIf(process.platform === "win32")(
 
     it("fails when the latest release has no sums file", () => {
       wholeLink();
-      releaseScripts();
       rmSync(join(home, "release/SHA256SUMS"));
       const r = deploy({ live: true });
       expect(r.status).toBe(1);

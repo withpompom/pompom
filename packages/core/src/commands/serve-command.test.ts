@@ -4,6 +4,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } f
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, afterEach, beforeEach, describe, expect, it } from "vitest";
+import { DamagedDatabase } from "../platform/damaged-database.ts";
 import { runForClient } from "../privacy/egress.ts";
 import { notTheVersion, TRIAL_COUNT_VARIABLE } from "../update/trial.ts";
 import { VaultHeldError } from "../write/writer.ts";
@@ -238,6 +239,20 @@ describe("a start of a version on trial (docs/update-resilience-plan.md, 2.1)", 
     expect(settlesOn("win32")).toBe(true);
     expect(settlesOn("darwin")).toBe(false);
     expect(settlesOn("linux")).toBe(false);
+  });
+
+  it("a damaged database is not the version's fault; a schema this version cannot read counts", async () => {
+    const stoppedBy = (message: string) => async () => {
+      throw new DamagedDatabase(join(dir, "index.db"), "cache", {
+        cause: Object.assign(new Error(message), { code: "SQLITE_CORRUPT" }),
+      });
+    };
+    const damaged = counting(3);
+    await run(stoppedBy("database disk image is malformed"));
+    expect(damaged()).toBe("2");
+    const schema = counting(3);
+    await run(stoppedBy("malformed database schema (meta)"));
+    expect(schema()).toBe("3");
   });
 
   it("any other failure counts", async () => {

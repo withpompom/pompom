@@ -39,6 +39,7 @@ test.each([
   [["#ff0000", "#00ff00", "#fff"], "text"], // colours, not tags (tag-word.ts)
   [["[[A]]", "[[B]]", "[[C\\|See]]"], "note"],
   [["https://a.test", "[B](https://b.test)", "www.c.test"], "web"],
+  [["https://a.test，见", "https://b.test，见", "www.c.test，见"], "text"],
   [["EX123", "222D456", "AB789"], "identifier"],
   [["April 18, 2026 3:00 PM", "2026-04-19T15:00:00Z", "April 20, 2026 → April 22, 2026"], "date"],
 ] as const)("reads %j as %s", (values, kind) => expect(column([...values]).kind).toBe(kind));

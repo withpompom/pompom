@@ -101,6 +101,8 @@ function area(
     secrets?: Record<string, string>;
     /** Where the terminal looks for this vault's server, so a real `pompom` process finds it. */
     terminal?: true;
+    /** Files in the vault before Pompom starts, so no test waits for them to be noticed. */
+    files?: Record<string, string>;
   } = {},
 ): Area {
   const a = { mac: [], logs: [], errors: [] } as unknown as Area;
@@ -115,6 +117,10 @@ function area(
       recursive: true,
       verbatimSymlinks: true,
     });
+    for (const [p, text] of Object.entries(o.files ?? {})) {
+      mkdirSync(dirname(join(a.root, p)), { recursive: true });
+      writeFileSync(join(a.root, p), text);
+    }
     base = start;
     realAt = Date.now();
     a.server = await startServer({
@@ -1283,8 +1289,10 @@ describe("3. Notes, links and folders", { timeout: 60_000 }, () => {
     await expect.poll(() => a.exists("Projects/Doomed idea.md"), { timeout: 10_000 }).toBe(false);
     expect(a.disk("Keeper.md")).toBe(keeper);
     await page.locator(".trash-button").click();
-    const row = page.locator(".trash-list li", { hasText: "Doomed idea" });
+    const row = page.locator(".trash-sheet .trash-row", { hasText: "Doomed idea" });
     await row.waitFor();
+    // Put back shows on the row under the pointer (the Trash sheet, docs/trash-plan.md 4.2).
+    await row.hover();
     await row.getByRole("button", { name: "Put back" }).click();
     await expect.poll(() => a.exists("Projects/Doomed idea.md")).toBe(true);
     expect(a.disk("Projects/Doomed idea.md")).toBe("# Doomed idea\n\nNot this one.\n");
@@ -2304,5 +2312,268 @@ describe("7. Settings and the vault's files", { timeout: 60_000 }, () => {
 
   test("no page error in this area", () => {
     expect(a.errors).toEqual([]);
+  });
+});
+
+// What changed after a page's first data and before its change feed opened was never told to it: the
+// bell kept "Reminders" with one open, an open note kept its old text (found 16 December 2026).
+describe("8. What changes before the page's feed opens", { timeout: 60_000 }, () => {
+  const DAY = "2031-05-14";
+  const HELD = "# Held\n\nFirst words.\n";
+  const a = area(at(DAY, "08:00"), {
+    files: {
+      "Gap/Held.md": HELD,
+      "Gap/Quiet.md": "# Quiet\n\nStill words.\n",
+      "Gap/Writing.md": "# Writing\n\nOwn words.\n",
+      [`Daily/${DAY}.md`]: "# Wednesday\n\n- [ ] 09:00 Gap reminder\n",
+    },
+  });
+
+  /** A page whose change feeds are held back until `open` is called, and what it asks for. */
+  async function held(hash: string) {
+    let open = () => {};
+    const opened = new Promise<void>((r) => {
+      open = r;
+    });
+    const page = await a.context.newPage();
+    /** The page's feeds, and those that have been given their first message. */
+    const feeds = { asked: 0, opened: 0 };
+    await page.routeWebSocket(/\/ws$/, async (ws) => {
+      feeds.asked++;
+      await opened;
+      const server = ws.connectToServer();
+      server.onMessage((m) => {
+        ws.send(m);
+        if (String(m).includes('"type":"feed"')) feeds.opened++;
+      });
+    });
+    const asked: string[] = [];
+    let askedAt = Date.now();
+    const waiting = new Set<unknown>();
+    const done = (r: unknown) => void waiting.delete(r);
+    page.on("requestfinished", done);
+    page.on("requestfailed", done);
+    page.on("request", (r) => {
+      if (!r.url().includes("/api/")) return;
+      waiting.add(r);
+      asked.push(`${new URL(r.url()).pathname} ${r.postData() ?? ""}`);
+      askedAt = Date.now();
+    });
+    await page.goto(`${a.server.url}/${hash}`);
+    // Its first data has all come: every answer in, and nothing asked for a second and a half.
+    await expect
+      .poll(() => asked.length > 0 && waiting.size === 0 && Date.now() - askedAt > 1500, {
+        timeout: 20_000,
+      })
+      .toBe(true);
+    /** Let the feeds open, and wait until each has been told where it opens. */
+    const openAll = async () => {
+      open();
+      await expect
+        .poll(() => feeds.opened > 0 && feeds.opened === feeds.asked, { timeout: 10_000 })
+        .toBe(true);
+    };
+    return { page, asked, open, openAll };
+  }
+  const feedUp = (page: Page) =>
+    page.waitForFunction(() => document.documentElement.dataset.feed === "up", undefined, {
+      timeout: 10_000,
+    });
+
+  /** A page of its own with its feeds open: it makes the changes, and hears what the server says. */
+  let other: Page;
+  let heard: string[] = [];
+  let heardAt = 0;
+  beforeAll(async () => {
+    other = await a.context.newPage();
+    other.on("websocket", (w) =>
+      w.on("framereceived", (f) => {
+        heard.push(String(f.payload));
+        heardAt = Date.now();
+      }),
+    );
+    await other.goto(`${a.server.url}/#/graph`);
+    await feedUp(other);
+  }, 60_000);
+  /** Make a change, and wait until the server has told of it and then said nothing for 2 seconds. */
+  async function told(words: string, change: () => Promise<unknown>) {
+    heard = [];
+    await change();
+    await expect
+      .poll(() => heard.some((h) => h.includes(words)) && Date.now() - heardAt > 2000, {
+        timeout: 30_000,
+      })
+      .toBe(true);
+  }
+
+  test("8.1 an open note shows an edit made elsewhere", async () => {
+    const { page, open } = await held("#/note/Gap/Held.md");
+    await page.getByText("First words.").first().waitFor({ timeout: 10_000 });
+    await told("Gap/Held.md", () =>
+      api(other, "note write", {
+        note: "Gap/Held.md",
+        text: "# Held\n\nSecond words.\n",
+        expected: sha(HELD),
+      }),
+    );
+    open();
+    const words = () => page.locator(".cm-content").first().innerText();
+    await expect.poll(words, { timeout: 10_000 }).toContain("Second words.");
+    expect(await words()).not.toContain("First words.");
+    await page.close();
+  });
+
+  test("8.2 the bell counts a reminder that came due", async () => {
+    const { page, open } = await held("#/graph");
+    await page.locator(".bell-button").waitFor({ timeout: 10_000 });
+    const label = () => page.locator(".bell-button").getAttribute("aria-label");
+    expect(await label()).toBe("Reminders");
+    await told(`Daily/${DAY}.md`, async () => {
+      await a.setNow(at(DAY, "09:00", 10));
+      await a.setNow(at(DAY, "09:15"));
+    });
+    open();
+    await expect.poll(label, { timeout: 10_000 }).toBe("Reminders: 1 open");
+    await page.close();
+  });
+
+  test("8.3 the Settings page shows a setting changed elsewhere", async () => {
+    const { page, open } = await held("#/settings");
+    const on = () => page.getByRole("switch", { name: "Remind me with notifications" }).isChecked();
+    await expect.poll(on, { timeout: 10_000 }).toBe(true);
+    await told("pompom.yaml", () =>
+      api(other, "settings set", { name: "notifications", value: "off" }),
+    );
+    open();
+    await expect.poll(on, { timeout: 10_000 }).toBe(false);
+    await page.close();
+  });
+
+  test("8.4 nothing changed meanwhile: the feed opening asks again only for Needs you and the captures", async () => {
+    // The server tells of its own checks of the vault too, when it likes: only a load in which it
+    // said nothing shows this, and one of a few is.
+    for (let tries = 0; tries < 8; tries++) {
+      heard = [];
+      const { page, asked, openAll } = await held("#/note/Gap/Quiet.md");
+      const before = new Set(asked);
+      const from = asked.length;
+      await openAll();
+      await new Promise((r) => setTimeout(r, 1500));
+      // `status` is asked by every feed as it opens: the version check.
+      // A note open for five seconds is counted as opened, and Recent is then asked for again.
+      const since = asked.slice(from);
+      const counted = since.some((r) => r.startsWith("/api/recent/record"));
+      const again = since.filter(
+        (r) =>
+          before.has(r) &&
+          !r.startsWith("/api/status") &&
+          !(counted && r.startsWith("/api/recent ")),
+      );
+      await page.close();
+      if (heard.length > 0) continue;
+      // Needs you and the captures' count are asked for once more, on purpose (App.tsx): what the
+      // server said of them before the feed was open reached no one. Once each, and nothing else.
+      expect(again.sort()).toEqual(["/api/capture/list {}", "/api/settings/needs {}"]);
+      return;
+    }
+    throw new Error("The server was never quiet for one load");
+  });
+
+  test("8.5 words being written when the feed opens keep their place, and one undo takes them back", async () => {
+    const { page, asked, openAll } = await held("#/note/Gap/Writing.md");
+    // Its saves are held too, so the words are still unsaved when everything is asked for again.
+    let save = () => {};
+    const saving = new Promise<void>((r) => {
+      save = r;
+    });
+    await page.route(/\/api\/note\/write$/, async (route) => {
+      await saving;
+      await route.continue().catch(() => {});
+    });
+    const content = page.locator(".live-editor .cm-content").first();
+    await content.getByText("Own words.").click();
+    await page.keyboard.press("End");
+    await page.keyboard.type(" Added now");
+    await page.keyboard.press("Shift+ArrowLeft");
+    await page.keyboard.press("Shift+ArrowLeft");
+    const picked = () => page.evaluate(() => String(getSelection()));
+    expect(await picked()).toBe("ow");
+    await told("Gap/Quiet.md", () =>
+      api(other, "note write", {
+        note: "Gap/Quiet.md",
+        text: "# Quiet\n\nChanged words.\n",
+        expected: sha("# Quiet\n\nStill words.\n"),
+      }),
+    );
+    const from = asked.length;
+    await openAll();
+    await expect
+      .poll(() => asked.slice(from).some((r) => r.startsWith("/api/reminder/open")), {
+        timeout: 10_000,
+      })
+      .toBe(true);
+    await new Promise((r) => setTimeout(r, 1500));
+    expect(await content.innerText()).toContain("Own words. Added now");
+    expect(await picked()).toBe("ow");
+    await page.keyboard.press("ControlOrMeta+z");
+    expect(await content.innerText()).toContain("Own words.");
+    expect(await content.innerText()).not.toContain("Added");
+    expect(a.disk("Gap/Writing.md")).not.toContain("Added");
+    save();
+    await page.close();
+  });
+});
+
+// Left up, it still said "1 overdue task" in the afternoon about a task moved to today that morning.
+describe("2b. The morning notice's card", { timeout: 60_000 }, () => {
+  const DAY = "2031-05-14";
+  const a = area(at(DAY, "08:00"), {
+    files: {
+      "Daily/2031-05-12.md": "# Monday\n\n- [ ] Ring the plumber\n",
+      [`Daily/${DAY}.md`]: "# Wednesday\n\nWords.\n\n- [ ] 10:00 Call the bank\n",
+    },
+  });
+
+  test("2.8 the morning notice's card goes once its overdue task is moved to today", async () => {
+    const page = await a.page("#/");
+    await page.locator(".live-editor .cm-content").waitFor();
+    await feedsOpen(page);
+    // The first check only starts the clock.
+    await a.server.remindNow();
+    await a.setNow(at(DAY, "09:01"));
+    await card(page, "1 overdue").waitFor({ timeout: 10_000 });
+    await a.server.remindNow();
+    expect(await card(page, "1 overdue").count()).toBe(1);
+    await page.getByRole("button", { name: "Move all to today" }).click();
+    await expect
+      .poll(() => a.disk(`Daily/${DAY}.md`), { timeout: 10_000 })
+      .toContain("Ring the plumber");
+    // The index has seen the move, as the check needs.
+    await expect.poll(() => zone(page).overdue()).toEqual([]);
+    await a.server.remindNow();
+    await page.locator(".rem-card").waitFor({ state: "detached", timeout: 10_000 });
+    expect((await arrivals(page)).map((x) => x.kind)).toEqual(["morning"]);
+    expect(a.errors).toEqual([]);
+    await page.close();
+  });
+
+  test("2.9 the Missed card goes with the last reminder it spoke for", async () => {
+    const page = await a.page("#/graph");
+    await feedsOpen(page);
+    await a.setNow(at(DAY, "14:00"));
+    await card(page, "Missed").waitFor({ timeout: 10_000 });
+    const note = `Daily/${DAY}.md`;
+    a.write(note, a.disk(note).replace("- [ ] 10:00 Call the bank", "- [x] 10:00 Call the bank"));
+    await expect
+      .poll(
+        async () => {
+          await a.server.remindNow();
+          return card(page, "Missed").count();
+        },
+        { timeout: 10_000 },
+      )
+      .toBe(0);
+    expect(a.errors).toEqual([]);
+    await page.close();
   });
 });

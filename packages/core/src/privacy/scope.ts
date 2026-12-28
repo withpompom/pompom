@@ -59,6 +59,7 @@ import type { IndexedTable, SearchIndex } from "../search/store.ts";
 import type { English } from "../spell/check.ts";
 import type { SpellSources } from "../spell/engine.ts";
 import { backlinkRows } from "../tables/backlink-row.ts";
+import { notOwnBoxes } from "../tasks/outside.ts";
 import { reminderKeys, remindersOfText } from "../tasks/reminders.ts";
 import type {
   addTask,
@@ -245,21 +246,29 @@ export class Scope {
    * Open tasks in shown notes (step 18), each note read as it is now and checked public, every link
    * resolved among what may be seen: a hidden note can neither date a task nor change a list.
    */
-  tasks(): (Task & { hash: string; key: string })[] {
+  tasks(): (Task & { hash: string; key: string; notOwn?: true })[] {
     this.#noteHiddenNotes();
     const rows = this.#index.db
       .prepare(
         `select distinct n.path from tasks t join notes n on n.id = t.note where t.done = 0 and ${shownSql("n")} order by n.path`,
       )
       .all() as { path: string }[];
-    const out: (Task & { hash: string; key: string })[] = [];
+    const out: (Task & { hash: string; key: string; notOwn?: true })[] = [];
     for (const { path } of rows) {
       const text = this.#readPublic(path);
       if (text === undefined) continue;
       const hash = sha256(Buffer.from(text, "utf8"));
       const tasks = readTasks(path, text, (link) => this.#resolve(link, path).to ?? undefined);
       const keys = reminderKeys(path, text, tasks);
-      for (const t of tasks) out.push({ ...t, hash, key: keys.get(t) as string });
+      // Not dated leaves out boxes that are not the person's list (tasks/outside.ts).
+      const notOwn = notOwnBoxes(path, text);
+      for (const t of tasks)
+        out.push({
+          ...t,
+          hash,
+          key: keys.get(t) as string,
+          ...(notOwn ? { notOwn: true as const } : {}),
+        });
     }
     return out;
   }

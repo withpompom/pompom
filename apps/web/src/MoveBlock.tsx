@@ -97,19 +97,25 @@ export function MoveBlockPanel({
   useEffect(() => {
     if (question) answer.current?.focus();
   }, [question]);
-  const done = useRef(false);
+  /** Lets the note go: this panel's own hold, once taken, and never one a newer change took. */
+  const letGo = useRef<() => void>(() => {});
 
   // What is typed is saved, and the note held still, while the panel is open.
   // biome-ignore lint/correctness/useExhaustiveDependencies: once, when it opens
   useEffect(() => {
     let live = true;
     void (async () => {
-      const ok = hold.beforeChange ? await hold.beforeChange() : true;
-      if (!live) return;
-      if (!ok) {
+      const release = hold.begin
+        ? await hold.begin()
+        : (!hold.beforeChange || (await hold.beforeChange())) && (() => hold.afterChange?.());
+      // Closed while the note was still saving: it is held only now, so it is let go now. Without
+      // this it stayed held, and saved nothing more until the page was loaded again.
+      if (!live) return release ? release() : undefined;
+      if (!release) {
         setProblem("Your latest edits could not be saved, so nothing can be moved yet.");
         return;
       }
+      letGo.current = release;
       expected.current = savedHash();
       setReady(true);
     })();
@@ -119,7 +125,7 @@ export function MoveBlockPanel({
     );
     return () => {
       live = false;
-      if (!done.current) hold.afterChange?.();
+      letGo.current();
     };
   }, []);
 
@@ -288,8 +294,7 @@ export function MoveBlockPanel({
         ...(where === "end" ? {} : { underLine: where }),
         ...(accept ? { privacy: "accept", confirm: accept } : {}),
       });
-      done.current = true;
-      hold.afterChange?.();
+      letGo.current();
       onMoved({
         to: r.to,
         change: r.change,

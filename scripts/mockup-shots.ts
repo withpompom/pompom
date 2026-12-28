@@ -31,6 +31,11 @@ const FRAMES: Record<
     { tag: "findkept", query: "frame=findkept", widths: [1280, 390], height: 820, full: true },
     { tag: "vaults", query: "frame=vaults", widths: [1280, 390], height: 820, full: true },
   ],
+  "trash-sheet": [
+    { tag: "list", query: "state=list", widths: [1280, 390], height: 760 },
+    { tag: "search", query: "state=search", widths: [1280], height: 760 },
+    { tag: "empty", query: "state=empty", widths: [1280], height: 640 },
+  ],
 };
 // The app's own faces (apps/web's @fontsource packages), so a mockup is pictured in Plex and
 // Newsreader whether or not this computer has them installed.

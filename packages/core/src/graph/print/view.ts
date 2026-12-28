@@ -27,4 +27,4 @@ export const graphView = z.object({
 export type GraphView = z.infer<typeof graphView>;
 
 /** What the button says, greyed, while the screen shows something that does not print. */
-export const NOT_PRINTABLE = "Back to today's map to print it";
+export const NOT_PRINTABLE = "Back to today's graph to print it";

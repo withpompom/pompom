@@ -32,6 +32,11 @@ export interface TrustOptions {
    * started) while the window is open, so a move after a crash first ends one left over.
    */
   windowRecord?: string;
+  /**
+   * Windows: called just before its own window asks to delete an authority, so the terminal can say
+   * what is asked; not when the store says the authority is already gone, as no window shows then.
+   */
+  beforeRemoval?: () => void;
 }
 
 /** An authority as the trust store needs it: its certificate file, and its fingerprint. */
@@ -844,6 +849,7 @@ export const windowsTrust: TrustStore = {
         removed.push(store);
         continue;
       }
+      o.beforeRemoval?.();
       await windowsChange({ op: "remove", thumbprint }, o);
       // Counted as removed only once the store no longer holds it; No, or unsure, keeps it listed.
       const after = await windowsLook([thumbprint], o);

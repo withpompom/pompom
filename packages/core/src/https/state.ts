@@ -9,6 +9,7 @@ import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import Database from "better-sqlite3";
 import { CommandError } from "../commands/registry.ts";
+import { DamagedDatabase, isDamage } from "../platform/damaged-database.ts";
 import { platform } from "../platform/platform.ts";
 import { makePrivateDir, privateDatabase, writePrivateFile } from "../platform/private.ts";
 import type { AuthorityFile, TrustOptions, TrustStore } from "../platform/trust.ts";
@@ -181,6 +182,16 @@ export interface HttpsNow {
  */
 export const keptKey = (secrets: SecretStore, name: string): Promise<string | null> =>
   secrets.lookup ? secrets.lookup(name) : secrets.get(name);
+
+/** Why the secrets store could not be asked: which case, and in a few plain words. */
+export const storeTrouble = (
+  error: unknown,
+): { kind: "missing" | "locked" | "error"; why: string } =>
+  error instanceof NoSecretsStore
+    ? { kind: "missing", why: "no keyring is running" }
+    : error instanceof KeyringError && error.message === LOCKED
+      ? { kind: "locked", why: "the keyring is locked" }
+      : { kind: "error", why: "the system's secrets store did not answer" };
 
 /** How long a start waits for this user's HTTPS lock to record `plain`, before leaving it for later. */
 const RECORD_LOCK_MS = 2_000;
@@ -362,6 +373,9 @@ export async function withHttpsLock<T>(
         db.exec("BEGIN EXCLUSIVE");
         break;
       } catch (error) {
+        // A lock is an empty file; one SQLite says is damaged is named, in plain words.
+        if (isDamage(error))
+          throw new DamagedDatabase(join(machine, "locks", "https.db"), "lock", { cause: error });
         if ((error as { code?: string }).code !== "SQLITE_BUSY") throw error;
         if (Date.now() > end) throw new HttpsBusy();
         await new Promise((r) => setTimeout(r, 100));
@@ -545,9 +559,14 @@ export interface ServerTls {
 
 /** Thrown when the server's key or certificate cannot be read: the server waits, and doctor fixes it. */
 export class NoServerKey extends Error {
-  constructor(why: string) {
-    super(`Pompom's HTTPS key cannot be read: ${why}. Run pompom doctor --fix at the terminal.`);
+  /** The secrets store did not answer (a locked keyring): waited for, never a new key made. */
+  readonly unanswered: boolean;
+  constructor(why: string, unanswered = false) {
+    super(
+      `Pompom's HTTPS key cannot be read: ${why}.${unanswered ? "" : " Run pompom doctor --fix at the terminal."}`,
+    );
     this.name = "NoServerKey";
+    this.unanswered = unanswered;
   }
 }
 
@@ -573,7 +592,7 @@ export async function serverTls(o: {
   try {
     key = await keptKey(o.secrets, keyNames(o.machine).server);
   } catch (error) {
-    throw new NoServerKey(`the secrets store did not answer (${(error as Error).message})`);
+    throw new NoServerKey(storeTrouble(error).why, true);
   }
   let parsed: X509Certificate;
   try {
@@ -638,7 +657,7 @@ export async function renewHeld(o: {
   try {
     caKey = await keptKey(o.secrets, keyNames(o.machine).authority);
   } catch (error) {
-    throw new NoServerKey(`the secrets store did not answer (${(error as Error).message})`);
+    throw new NoServerKey(storeTrouble(error).why, true);
   }
   if (!caKey) throw new NoServerKey("the authority's key is not in the secrets store");
   let caCert: string;
@@ -654,7 +673,12 @@ export async function renewHeld(o: {
     { host: o.host, ...(o.now !== undefined ? { now: o.now } : {}) },
   );
   // The key first: stopped in between, the pair does not match, and the next start renews again.
-  await o.secrets.set(keyNames(o.machine).server, made.key);
+  // A store that refuses is said in our words: its own can reach the server's log.
+  try {
+    await o.secrets.set(keyNames(o.machine).server, made.key);
+  } catch (error) {
+    throw new NoServerKey(storeTrouble(error).why, true);
+  }
   writePrivateFile(serverFile(o.machine), made.cert);
   return made;
 }
@@ -717,12 +741,13 @@ export async function removeHttps(o: {
 }): Promise<{ left: string[] }> {
   return withHttpsLock(o.machine, async () => {
     const found = readHttpsFile(o.machine);
+    const traces = httpsTraces(o.machine);
     // Without the list of authorities, nothing of the trust is touched (Codex): the certificates
     // left are what finding them in the stores again needs, so they stay, and the cleanup is said
     // unfinished. The keys go whatever (below).
     const left: string[] = [];
     let listed: HttpsFile | undefined;
-    if (found === "unreadable" || (found === "none" && existsSync(certsDir(o.machine))))
+    if (found === "unreadable" || (found === "none" && traces))
       left.push("Pompom's list of its authorities cannot be read; its certificates were kept");
     else if (found !== "none") {
       // Anything going wrong here (a folder that cannot be written, a list that cannot be kept)
@@ -743,18 +768,23 @@ export async function removeHttps(o: {
     // The private keys are deleted whatever the removal answered (Windows HTTPS plan, section 8),
     // and checked gone: an authority left trusted with no key can vouch for nothing new.
     let keyKept = false;
+    // With no keyring running, nothing says what it holds. Only a user recorded as never moved has
+    // no key in it for certain; for anyone else the keys may still be there, and that is said.
+    const neverMoved = typeof found === "object" && found.state === "plain" && !traces;
     for (const name of Object.values(keyNames(o.machine))) {
       let kept: boolean;
+      let why = "";
       try {
         await o.secrets.delete(name);
-        kept = (await o.secrets.get(name)) !== null;
-      } catch {
-        kept = true;
+        kept = (await keptKey(o.secrets, name)) !== null;
+      } catch (error) {
+        kept = !(neverMoved && error instanceof NoSecretsStore);
+        why = `: ${storeTrouble(error).why}`;
       }
       keyKept ||= kept;
       if (kept)
         left.push(
-          `Pompom's HTTPS key could not be removed from the system's secrets store (${name})`,
+          `Pompom's HTTPS key could not be removed from the system's secrets store (${name})${why}`,
         );
     }
     if (listed && !keyKept) {

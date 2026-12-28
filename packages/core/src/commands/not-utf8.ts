@@ -1,4 +1,4 @@
-import { isUtf8 } from "node:buffer";
+import { savedAsUtf8 } from "../write/saved-as-utf8.ts";
 import { PlainError } from "./registry.ts";
 
 /**
@@ -6,7 +6,7 @@ import { PlainError } from "./registry.ts";
  * UTF-16): each letter read as a replacement mark would be written over the one the user has.
  */
 export function refuseNotUtf8(bytes: Buffer | null): void {
-  if (bytes && !isUtf8(bytes))
+  if (bytes && !savedAsUtf8(bytes))
     throw new PlainError(
       "refused",
       "Nothing was changed, the note is as it was: its text is not saved as UTF-8, so writing to it here would damage its letters. Save it as UTF-8 in the app that made it, then try again.",

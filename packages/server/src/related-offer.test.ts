@@ -48,7 +48,7 @@ beforeAll(async () => {
       "search-meaning": true,
     } as Record<Piece, boolean>,
   });
-});
+}, 120_000);
 afterAll(async () => {
   await closeAndWait(server);
   rmSync(work, { recursive: true, force: true });

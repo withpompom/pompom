@@ -48,6 +48,7 @@ import {
 import { dimOn, setDim } from "../dimStore.ts";
 import { keysHere } from "../keysHere.ts";
 import { printPage } from "../windowPrint.ts";
+import { withoutBlockIds } from "./blockIds.ts";
 import { askChangeRepeat } from "./changeRepeat.ts";
 import { hint, revealPosition, typingBegan } from "./cursor.ts";
 import { type BlockCursor, cursorField, setCursor } from "./cursorState.ts";
@@ -1022,7 +1023,7 @@ function duplicateAt(view: EditorView, t: Target): string | null {
     const u = unitAt(r.text, r.blocks, t.starts[0] as number);
     if (!u) return "Not here";
     if (holdsEchoes(view.state, u)) return ECHOES_ONCE;
-    const text = view.state.sliceDoc(u.from, u.to).replace(/ \^[A-Za-z0-9-]+$/gm, "");
+    const text = withoutBlockIds(view.state, u.from, u.to);
     const gap = u.kind === "item" ? "\n" : "\n\n";
     // The copy starts where the old block ended, after the gap.
     const copy = u.to + gap.length;
@@ -1042,7 +1043,7 @@ function duplicateAt(view: EditorView, t: Target): string | null {
   const last = unitAt(r.text, r.blocks, t.starts[t.starts.length - 1] as number);
   if (!first || !last) return "Not here";
   if (holdsEchoes(view.state, { from: t.from, to: Math.max(last.to, t.to) })) return ECHOES_ONCE;
-  const text = view.state.sliceDoc(t.from, t.to).replace(/ \^[A-Za-z0-9-]+$/gm, "");
+  const text = withoutBlockIds(view.state, t.from, t.to);
   const gap = first.kind === "item" && last.kind === "item" ? "\n" : "\n\n";
   const at = Math.max(last.to, t.to);
   view.dispatch({

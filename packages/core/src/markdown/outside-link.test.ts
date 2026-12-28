@@ -22,6 +22,8 @@ test("each kind of outside link in a note is found by its parsed address", () =>
     // A bare www. address is http, as GFM (and so the editor) reads it.
     "http://www.plain.example/z",
     "https://ref.example/r",
+    // Core links a domain of Chinese characters written bare; the editor's parser does not.
+    new URL("https://例子.example/路径").href,
   ])
     expect(textHasOutsideLink(NOTE, url), url).toBe(true);
 });
@@ -33,8 +35,8 @@ test("an address the note does not hold is refused, however close", () => {
     "https://evil.example/",
     "https://example.org/x/more",
     "http://example.org/x",
-    // Not a link to GFM (a domain of Chinese characters is not linked bare), so not to the editor.
-    new URL("https://例子.example/路径").href,
+    // The full stop after it is not part of it (address-end.ts).
+    new URL("https://例子.example/路径。").href,
     "file:///etc/passwd",
     "javascript:alert(1)",
     "",

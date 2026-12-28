@@ -5,6 +5,7 @@
 // The change is fenced by a precondition asked under the writer's lock, so a keeper that lost its
 // claim never writes; a stop anywhere is settled by the journal (settle.ts). Captured words are
 // data: task boxes are escaped and a captured file's own properties are kept as a fenced block.
+
 import { existsSync, lstatSync, readdirSync, readFileSync, renameSync } from "node:fs";
 import { join } from "node:path";
 import { CommandError } from "../commands/registry.ts";
@@ -12,6 +13,7 @@ import { checkFolder, newFolders } from "../files/names.ts";
 import { writePrivateFile } from "../platform/private.ts";
 import { classifyNote, readPolicy } from "../privacy/classify.ts";
 import { staysHere } from "../search/file-type.ts";
+import { escapeTasks } from "../tasks/inert.ts";
 import { dayOn } from "../tasks/task-writes.ts";
 import { dailyPathOf, dayOfPath } from "../tasks/tasks.ts";
 import { PathError, pathKey, toVaultPath } from "../vault/paths.ts";
@@ -20,6 +22,7 @@ import { randomId, withNoteId } from "../vault/settings.ts";
 import type { Vault } from "../vault/vault.ts";
 import type { ChangeOp, Rebase } from "../write/journal.ts";
 import { sha256 } from "../write/records.ts";
+import { savedAsUtf8 } from "../write/saved-as-utf8.ts";
 import { guardOf, type VaultWriter, WriteConflict } from "../write/writer.ts";
 import { Document as YamlDocument } from "../yaml-quiet.ts";
 import { allowed, unread } from "./allowed.ts";
@@ -150,11 +153,6 @@ export function keepFolder(vault: Vault, folder: string, sees = true): string {
 }
 export const WAITS_IN_HISTORY =
   "Saving this capture stopped part way. Finish it or undo it on Today first.";
-
-/** A task's box in captured words, written escaped so it never becomes a task (D19). */
-export function escapeTasks(text: string): string {
-  return text.replace(/^(\s*(?:>\s*)*(?:[-*+]|\d{1,9}[.)])\s+)\[(.)\]/gm, "$1\\[$2]");
-}
 
 /**
  * A captured text's own properties, kept as a fenced `yaml` block at its start, never as the
@@ -1001,10 +999,10 @@ export function keepCapture(
       let attempt = 0;
       const marked = q.holding(id, gen, claimed.revision, (row) => {
         if (row.state !== "ready") return false;
-        // Checked once: the first attempt clears the answer, a retry is the same Keep.
+        // The answer this Keep carries out is still there, on a retry too: an attempt that made nothing
+        // put it back, so one gone now was cancelled, or answered otherwise, since.
         if (
           o.answer !== undefined &&
-          tries === 0 &&
           (row.pending_answer !== o.answer.text || row.pending_at !== o.answer.at)
         )
           return false;
@@ -1475,10 +1473,13 @@ export function unkeepCapture(
       )
     )
       throw lost();
-    q.fenced(() => {
+    // A claim that lapsed meanwhile moves nothing: recovery has kept the capture again, its folder there.
+    const moved = q.moving(row, () => {
       renameSync(kept, home);
       flushDir(q.root);
     });
+    // (Or undone there too, which is what was asked.)
+    if (!moved) return now();
     let failure: unknown;
     let refused = false;
     try {
@@ -1541,16 +1542,13 @@ export function unkeepCapture(
     if (c?.state === "done") {
       // Refused, the change as it was: kept again at once, the refusal reported. Only while the
       // row is still this claim's: otherwise recovery has put it right already.
-      const still = q.tx(() => q.get(id));
-      if (still?.state === "unkeeping" && still.claim_gen === gen) {
-        q.fenced(() => {
-          if (existsSync(home)) {
-            renameSync(home, kept);
-            flushDir(join(q.root, "kept"));
-          }
-        });
-        set("state = 'kept'");
-      }
+      const back = q.moving(row, () => {
+        if (existsSync(home)) {
+          renameSync(home, kept);
+          flushDir(join(q.root, "kept"));
+        }
+      });
+      if (back) set("state = 'kept'");
       if (refused) throw new CommandError("refused", o.refusal ?? "It may not be undone here.");
       throw failure ?? new CommandError("conflict", "It could not be undone.");
     }
@@ -1594,7 +1592,7 @@ export function withoutAdded(now: Buffer, before: Buffer | null, after: Buffer):
   if (added.length === 0) return null;
   // The same block was there before: the one found may be the user's older copy, not this Keep's.
   if (before?.includes(added)) return null;
-  const at = now.indexOf(added);
+  const at = savedAsUtf8(now) ? now.indexOf(added) : -1;
   if (at < 0 || now.indexOf(added, at + 1) >= 0) return null;
   const above = now.subarray(0, at);
   const below = now.subarray(at + added.length);
@@ -1661,7 +1659,8 @@ export function settleCaptureChange(
     if (c?.state === "done") {
       const home = join(q.root, "kept", id);
       // From either place: a stop between the move and the row leaves it in kept/ already.
-      q.fenced(() => {
+      // Not once the claim is lost: the capture may be waiting again, undone since.
+      q.moving(row, () => {
         if (!existsSync(home)) {
           renameSync(join(q.root, id), home);
           flushDir(join(q.root, "kept"));

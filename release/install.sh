@@ -82,7 +82,7 @@ FS_TYPE_PROGRAM=''
 TTY_PATH=/dev/tty
 # How long the install waits for search by meaning's optional question (seconds).
 MEANING_DEADLINE=20
-TEST_SOURCE='' TEST_ANSWER=''
+TEST_SOURCE='' TEST_ANSWER='' TEST_WIDTH=''
 # >>> test only: the release build removes everything from here to the matching line, and refuses
 # to make a script that still names these variables.
 # POMPOM_INSTALL_TEST_SOURCE: a folder holding the archive, or an http:// address serving it, used
@@ -96,6 +96,8 @@ fi
 GIT_DIRS=${POMPOM_INSTALL_TEST_GIT_DIRS-$GIT_DIRS}
 OS_RELEASE=${POMPOM_INSTALL_TEST_OS_RELEASE-$OS_RELEASE}
 TEST_ANSWER=${POMPOM_INSTALL_TEST_ANSWER-}
+# POMPOM_INSTALL_TEST_WIDTH stands in for the window's width.
+TEST_WIDTH=${POMPOM_INSTALL_TEST_WIDTH-}
 # POMPOM_INSTALL_TEST_TTY stands in for /dev/tty, whichever way the suite is run.
 TTY_PATH=${POMPOM_INSTALL_TEST_TTY-$TTY_PATH}
 # POMPOM_INSTALL_TEST_MEANING_DEADLINE shortens the wait for a pompom that never answers.
@@ -139,10 +141,35 @@ test_fetch() {
 }
 # <<< test only
 
-say() { printf '%s\n' "$*"; }
+# Lines as wide as this window at most, broken between words (a terminal breaks inside them), and
+# whole where nobody reads them in a window. A line to copy stays whole: one set in by two spaces,
+# one with a quotation mark, an option, sudo or a path (which may hold a space). pompom and its
+# command stay together.
+WIDTH=${TEST_WIDTH:-}
+[ -n "$WIDTH" ] || WIDTH=$(stty size 2>/dev/null <"$TTY_PATH") || WIDTH=
+WIDTH=${WIDTH#* }
+case $WIDTH in '' | *[!0-9]*) WIDTH=0 ;; esac
+command -v awk >/dev/null 2>&1 || WIDTH=0
+wrapped() {
+  if [ "$WIDTH" -lt 20 ]; then
+    printf '%s\n' "$*"
+    return
+  fi
+  printf '%s\n' "$*" | awk -v w="$WIDTH" '
+    length($0) <= w || /^  / || /"/ || / --/ || /(^| )sudo / || /(^| )(~?\/|[A-Za-z]:\\)/ { print; next }
+    {
+      line = $1
+      for (i = 2; i <= NF; i++)
+        if ($(i - 1) == "pompom" || length(line) + 1 + length($i) <= w) line = line " " $i
+        else { print line; line = $i }
+      print line
+    }'
+}
+# Output kept in a file stays whole; a question is always on the terminal (below).
+say() { if [ -t 1 ] || [ -n "$TEST_WIDTH" ]; then wrapped "$*"; else printf '%s\n' "$*"; fi; }
 NOT_DONE='Pompom was not installed'
 fail() {
-  printf '%s: %s\n' "$NOT_DONE" "$*" >&2
+  if [ -t 2 ]; then wrapped "$NOT_DONE: $*" >&2; else printf '%s: %s\n' "$NOT_DONE" "$*" >&2; fi
   exit 1
 }
 
@@ -155,7 +182,7 @@ ask() {
     return
   fi
   if ! (exec </dev/tty) 2>/dev/null; then return 1; fi
-  printf '%s [y/N] ' "$1" >/dev/tty
+  printf '%s ' "$(wrapped "$1 [y/N]")" >/dev/tty
   read -r answer </dev/tty || return 1
   case $answer in [yY] | [yY][eE][sS]) return 0 ;; *) return 1 ;; esac
 }
@@ -166,7 +193,7 @@ ask_yes() {
     return
   fi
   if ! (exec </dev/tty) 2>/dev/null; then return 1; fi
-  printf '%s [Y/n] ' "$1" >/dev/tty
+  printf '%s ' "$(wrapped "$1 [Y/n]")" >/dev/tty
   read -r answer </dev/tty || return 1
   case $answer in '' | [yY] | [yY][eE][sS]) return 0 ;; *) return 1 ;; esac
 }
@@ -181,7 +208,7 @@ ask_kept() {
     return 0
   fi
   if ! (exec <"$TTY_PATH") 2>/dev/null; then return 0; fi
-  if [ "$TTY_PATH" = /dev/tty ]; then printf '%s [Y/n] ' "$1" >/dev/tty; else printf '%s [Y/n] ' "$1"; fi
+  if [ "$TTY_PATH" = /dev/tty ]; then printf '%s ' "$(wrapped "$1 [Y/n]")" >/dev/tty; else printf '%s ' "$(wrapped "$1 [Y/n]")"; fi
   read -r answer <"$TTY_PATH" || return 0
   case $answer in '' | [yY] | [yY][eE][sS]) answered=yes ;; *) answered=no ;; esac
 }
@@ -371,8 +398,8 @@ port_state() {
 # free. Anything less and nothing is removed: deleting a running Pompom's program and records from
 # under it would leave it writing into what is gone.
 stop_services() {
-  no_bus="your login services could not be stopped or checked from here: this session cannot reach your systemd user session (as over SSH). Nothing was removed. Run this again from your desktop session, or here with that session's folder set:
-  XDG_RUNTIME_DIR=/run/user/$(id -u) sh install.sh --uninstall"
+  no_bus="your login services could not be stopped or checked from here: this session cannot reach your systemd user session (as over SSH). Nothing was removed. Run this again from your desktop session, or run this line here first, then the same uninstall again:
+  export XDG_RUNTIME_DIR=/run/user/$(id -u)"
   command -v systemctl >/dev/null 2>&1 || fail "$no_bus"
   systemctl --user show-environment >/dev/null 2>&1 || fail "$no_bus"
   for name in $NAMES; do
@@ -759,7 +786,8 @@ uninstall() {
   HTTPS_LEFT=''
   if [ -e "$DATA/https.json" ] || [ -d "$DATA/https" ]; then
     if [ -x "$DATA/current/bin/pompom" ]; then
-      "$DATA/current/bin/pompom" https remove </dev/null || HTTPS_LEFT=yes
+      # This install's own records, whatever folder the terminal names for another.
+      POMPOM_HOME="$DATA" "$DATA/current/bin/pompom" https remove </dev/null || HTTPS_LEFT=yes
     else
       HTTPS_LEFT=yes
     fi
@@ -811,6 +839,11 @@ uninstall() {
       say "Kept $DATA. Delete it yourself when you no longer want them."
     fi
   fi
+  if [ -n "$HTTPS_LEFT" ]; then
+    if [ $OS = darwin ]; then store='your Keychain'; else store='your keyring'; fi
+    say "Pompom's own certificate or its key may still be on this computer. To take them out: if $store is locked, unlock it; then install Pompom again, run pompom doctor --fix, and uninstall it again."
+    if [ -d "$DATA" ]; then say "Keep $DATA until then: it says what to take out."; fi
+  fi
   if [ -n "$KEPT" ]; then
     say "Kept, because they hold notes (a notebook, markdown files or a git repository): $KEPT"
   fi
@@ -847,6 +880,8 @@ case $OS:$machine in
   darwin:arm64) ARCH=arm64 SUM=$SHA256_DARWIN_ARM64 KIND='a Mac with Apple silicon' ;;
   *) fail "Pompom is built for x86-64 and 64-bit ARM processors, not $machine." ;;
 esac
+# A release may go out without its Intel Mac build (best effort): said here, not as a failed fetch.
+[ "$SUM" != not-built ] || fail "this release has no build for ${KIND:-this processor}. Nothing was changed."
 
 if [ $OS = darwin ]; then
   major=${MACOS%%.*}
@@ -1350,7 +1385,7 @@ if [ -n "$HAVE" ] && [ $ROLLBACK = no ] &&
   printf '%s\n' "$HAVE" | grep -Eq "$RELEASE_NAME" && printf '%s\n' "$VERSION" | grep -Eq "$RELEASE_NAME" &&
   version_before "$VERSION" "$HAVE"; then
   release_lock
-  fail "Pompom $HAVE is installed, newer than this installer's $VERSION. Nothing was changed. To go back to $VERSION on purpose, run this installer again with --rollback."
+  fail "Pompom $HAVE is installed, newer than this installer's $VERSION. Nothing was changed. To go back to $VERSION on purpose, run this installer again with --rollback. If you pasted one line ending in | sh, end it with | sh -s -- --rollback instead."
 fi
 
 WORK=$(mktemp -d "$DATA/.install.XXXXXX") || fail "could not make a folder to work in."
@@ -1433,7 +1468,8 @@ elif ! gh auth token --hostname github.com >/dev/null 2>&1; then
 else
   GH_HOST=github.com gh attestation verify "$WORK/$ARCHIVE" --repo "$REPO" \
     --signer-workflow "$REPO/.github/workflows/release.yml" >/dev/null 2>&1 ||
-    fail "gh could not confirm GitHub's build attestation for this archive. Nothing was changed. If gh's sign-in to github.com has expired, run 'gh auth login'; if gh is older than 2.49, update it. Then run this again."
+    fail "gh could not confirm GitHub's build attestation for this archive. Nothing was changed. If gh is older than 2.49, update it. If its sign-in to github.com has expired, sign in again, then run this again:
+  gh auth login"
   say "Checked its SHA-256 and GitHub's build attestation."
 fi
 
@@ -1592,11 +1628,15 @@ elif [ -z "$SOURCE" ] && [ ! -e "$DATA/update.json" ]; then
   fi
 fi
 
-# 6. The command.
+# 6. The command. How it is typed by its whole path, for a terminal that does not find it by name.
+# Words to show, for the shell that reads them to expand.
+# shellcheck disable=SC2088
+typed='~/.local/bin/pompom'
 if [ -L "$LINK" ] && [ "$(readlink "$LINK")" = "$DATA/current/bin/pompom" ]; then
   :
 elif [ -e "$LINK" ] || [ -L "$LINK" ]; then
   say "Left $LINK as it is: it is not this install's link. Run Pompom as $DATA/current/bin/pompom, or remove $LINK and run this script again."
+  typed=$(quote "$DATA/current/bin/pompom")
 else
   ln -s "$DATA/current/bin/pompom" "$LINK"
 fi
@@ -1640,7 +1680,8 @@ case :${PATH-}: in
       fi
     else
       say "$BIN_DIR is not on your PATH yet, so the pompom command is not found by name."
-      say "Open a new terminal (Ubuntu and Fedora add it when the folder exists); if it is still not found, add it:"
+      say "Sign out and in again: Ubuntu, Fedora and most others add it then. Until then, type $typed instead."
+      say "If it is still not found after that, add it, then sign out and in once more:"
       say "  echo 'export PATH=\"\$HOME/.local/bin:\$PATH\"' >> ~/.profile"
     fi
     ;;
@@ -1744,7 +1785,8 @@ if [ -z "$was" ] && { [ -n "$TEST_ANSWER" ] || (exec <"$TTY_PATH") 2>/dev/null; 
       say ""
       ask_kept "${question:-Search by meaning: one-time download of a model file; it runs on this computer. Download it? (suggested)}"
       if [ -n "$answered" ]; then
-        with_deadline "$MEANING_DEADLINE" /dev/null "$DATA/current/bin/pompom" meaning offer --answer "$answered" 2>/dev/null </dev/null || :
+        with_deadline "$MEANING_DEADLINE" /dev/null "$DATA/current/bin/pompom" meaning offer --answer "$answered" 2>/dev/null </dev/null &&
+          [ "$answered" = yes ] && say "The download starts when Pompom first opens. Settings, under Search by meaning, shows how far it is." || :
       fi
       ;;
   esac
@@ -1766,6 +1808,14 @@ if [ $run_init = yes ]; then
   # Through the stable path, so the login service names it and not this version's folder.
   cmd=$LINK
   [ "$(readlink "$LINK" 2>/dev/null)" = "$DATA/current/bin/pompom" ] || cmd=$DATA/current/bin/pompom
+  # What git this computer needs, where it was said above for this system: not a second time by
+  # init. Where nothing was said, init says what it finds.
+  if [ $TOOLS = no ] || [ $git_ok != yes ]; then
+    POMPOM_GIT_SAID=1
+    export POMPOM_GIT_SAID
+  else
+    unset POMPOM_GIT_SAID
+  fi
   if (exec </dev/tty) 2>/dev/null; then
     "$cmd" init </dev/tty || exit $?
   else
@@ -1773,7 +1823,11 @@ if [ $run_init = yes ]; then
   fi
 elif [ $setup_due = yes ] && [ $TOOLS = yes ]; then
   say ""
-  say "To set up your notebook, run: pompom init"
+  # By its whole path where this terminal does not find it by name yet, as after a first install.
+  case $typed:${PATH-}: in
+    "~"*:"$BIN_DIR":* | "~"*:"$BIN_DIR/":*) typed=pompom ;;
+  esac
+  say "To set up your notebook, run: $typed init"
 fi
 
 # 8. After an update, Pompom opens again in the browser, so pasting the line is all a new version

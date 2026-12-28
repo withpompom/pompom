@@ -26,8 +26,10 @@ const temps: string[] = [];
 const hosts: RelatedHost[] = [];
 afterAll(async () => {
   for (const h of hosts) await h.close();
-  for (const t of temps) rmSync(t, { recursive: true, force: true });
-});
+  // Windows holds a folder a while after its worker has gone (a whole run, 19 December 2026).
+  for (const t of temps)
+    rmSync(t, { recursive: true, force: true, maxRetries: 100, retryDelay: 200 });
+}, 120_000);
 const tmp = (n: string) => {
   const d = mkdtempSync(join(tmpdir(), `pompom-related-host-${n}-`));
   temps.push(d);
@@ -77,8 +79,8 @@ describe("related notes in the server (docs/related-notes-plan.md, section 5)", 
       if (errors.length) throw new Error(errors.join("\n"));
       return host.status().notes === 36;
     }, 20_000);
-    await until(async () => (await host.find("gripper/0.md", [])).state === "ready");
-    await until(() => !host.status().reading || host.status().read === 36);
+    await until(async () => (await host.find("gripper/0.md", [])).state === "ready", 30_000);
+    await until(() => !host.status().reading || host.status().read === 36, 30_000);
     const { related } = await host.find("gripper/0.md", []);
     for (const r of related) expect(r.path).toMatch(/^gripper\//);
     // Left out before the best are taken: what the note links to, and so on.
@@ -86,7 +88,7 @@ describe("related notes in the server (docs/related-notes-plan.md, section 5)", 
     for (const r of skipped.related) expect(["gripper/1.md", "gripper/2.md"]).not.toContain(r.path);
     // A note not read yet answers as such, never as an error.
     expect((await host.find("nowhere.md", [])).state).toBe("unread");
-  }, 30_000);
+  }, 90_000);
 
   // On a busy PC the finder's worker took longer to load than a request is given, and a note opened
   // meanwhile got an error in place of its list (props.test.ts on Windows, 12 to 15 December 2026).

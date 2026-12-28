@@ -1,9 +1,11 @@
 // Keeping the server running at login: a launch agent on a Mac (decision 14), a systemd user
 // service on Linux, elsewhere the system's own way, through the platform layer.
+
 import { existsSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { z } from "zod";
 import { serverHttps } from "../https/terminal.ts";
+import { KEY_WAIT, type KeyWait, STORE_WAIT } from "../https/waiting.ts";
 import { withFolderLock } from "../platform/folder-lock.ts";
 import { platform } from "../platform/platform.ts";
 import { makePrivateDir } from "../platform/private.ts";
@@ -46,10 +48,6 @@ export const STARTING_SLOWLY =
 export const STILL_STARTING =
   "Pompom is still starting. This computer is very busy, so it is taking longer than usual. Run pompom open in a minute; if it still does not open, pompom doctor says why.";
 
-/** Said when the server waits for an HTTPS key it cannot read: it never serves until fixed. */
-export const KEY_WAIT =
-  "Pompom is waiting for its HTTPS key, which cannot be read. Run pompom doctor --fix.";
-
 /** Said when its own server, removed, has not stopped within half a minute on a busy computer. */
 export const STILL_STOPPING =
   "Pompom's earlier start is still stopping, as this computer is busy. Run pompom start again in a minute.";
@@ -79,6 +77,9 @@ function where(ctx: Context) {
   };
 }
 
+const keyWaited = (wait: KeyWait): { keyWait: true; storeWait?: true } =>
+  wait === "unanswered" ? { keyWait: true, storeWait: true } : { keyWait: true };
+
 /**
  * What installing the login service gives: its state, and the port chosen, with what to say.
  * `serving` is false when it was not seen serving: still starting (`starting`), waiting for its
@@ -91,6 +92,8 @@ export type Installed = ServiceStatus & {
   serving?: false;
   starting?: true;
   keyWait?: true;
+  /** With `keyWait`: the secrets store is locked or does not answer, so unlocking it is the way. */
+  storeWait?: true;
 };
 
 /**
@@ -188,7 +191,7 @@ export async function installFor(
   ): Promise<
     | { status: ServiceStatus; served: true }
     | { status: ServiceStatus; starting: true }
-    | { status: ServiceStatus; key: true }
+    | { status: ServiceStatus; key: KeyWait }
     | { error: CommandError; log?: string; pid?: number }
   > => {
     // One deadline from the install, so a start waits five minutes in all, not after its first
@@ -214,8 +217,8 @@ export async function installFor(
     if (now.running || now.unsure) {
       // A server waiting for a key it cannot read never serves, however long it is given: said,
       // and its service left to serve once the key is fixed.
-      if (await (parts.waitingForKey ?? (() => waitingForKey(ctx)))())
-        return { status: now, key: true };
+      const key = await (parts.waitingForKey ?? (() => waitingForKey(ctx)))();
+      if (key) return { status: now, key };
       progress(STARTING_SLOWLY);
       let pid = now.pid;
       const end = Math.max(deadline, Date.now());
@@ -332,7 +335,7 @@ export async function installFor(
               port: known,
               said: [],
               serving: false,
-              keyWait: true,
+              ...keyWaited(tried.key),
             };
           // The install failed before it replaced the service (a launcher that could not be
           // built): the running Pompom is left as it was.
@@ -417,7 +420,7 @@ export async function installFor(
           port,
           said,
           ...("starting" in tried ? { serving: false as const, starting: true as const } : {}),
-          ...("key" in tried ? { serving: false as const, keyWait: true as const } : {}),
+          ...("key" in tried ? { serving: false as const, ...keyWaited(tried.key) } : {}),
         };
       }
       await remove();
@@ -511,6 +514,8 @@ export const startCommand = defineCommand({
     starting: z.literal(true).optional(),
     /** Not serving because it waits for an HTTPS key it cannot read; its service is kept. */
     keyWait: z.literal(true).optional(),
+    /** With keyWait: the secrets store is locked or does not answer, so unlocking it is the way. */
+    storeWait: z.literal(true).optional(),
   }),
   positional: [],
   effects: LOCAL,
@@ -528,7 +533,15 @@ export const startCommand = defineCommand({
       ...o.cleared.map(clearedLine),
       ...o.said,
       ...(o.serving === false
-        ? [o.keyWait ? KEY_WAIT : o.starting ? STILL_STARTING : STOPPED_STARTING]
+        ? [
+            o.keyWait
+              ? o.storeWait
+                ? STORE_WAIT
+                : KEY_WAIT
+              : o.starting
+                ? STILL_STARTING
+                : STOPPED_STARTING,
+          ]
         : [
             o.running
               ? `Pompom is running (process ${o.pid}), and starts whenever you turn on your computer.`

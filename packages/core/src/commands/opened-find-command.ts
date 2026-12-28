@@ -39,7 +39,7 @@ export const openedFind = defineCommand({
   name: "opened find",
   noNoteData: true,
   feature: "opened-files",
-  summary: "Find Markdown files and folders elsewhere on this Mac by name, for Pompom's page",
+  summary: "On a Mac: find Markdown files and folders outside the vault by name, for Pompom's page",
   input: z.object({
     words: z.string().max(QUERY_MAX).describe("Words in the name"),
   }),

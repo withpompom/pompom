@@ -7,9 +7,15 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { Keychain } from "@pompom/core";
 import { afterAll, describe, expect, it, vi } from "vitest";
+import { WebSocket } from "ws";
 import { closeAndWait } from "../../../test/close-server.ts";
 
-const fake = vi.hoisted(() => ({ data: "", version: "1.1.0" }));
+const fake = vi.hoisted(() => ({
+  data: "",
+  version: "1.1.0",
+  // Set by the test of a move's wait: noted in place of a real move, which would end the server.
+  moves: undefined as number[] | undefined,
+}));
 
 vi.mock("@pompom/core", async (actual) => {
   const real = await actual<typeof import("@pompom/core")>();
@@ -17,6 +23,11 @@ vi.mock("@pompom/core", async (actual) => {
     ...real,
     installHere: () => ({ data: fake.data, running: join(fake.data, "versions", fake.version) }),
     pompomVersion: () => fake.version,
+    activateStaged: async (install: Parameters<typeof real.activateStaged>[0]) => {
+      if (!fake.moves) return real.activateStaged(install);
+      fake.moves.push(Date.now());
+      return { state: "current" as const, said: "Noted." };
+    },
   };
 });
 
@@ -48,7 +59,7 @@ function installFolder(name: string) {
   return install;
 }
 
-async function serve(name: string, byService: boolean) {
+async function serve(name: string, byService: boolean, more: object = {}) {
   const vault = join(work, `vault-${name}`);
   cpSync(SAMPLE, vault, { recursive: true, verbatimSymlinks: true });
   return startServer({
@@ -62,6 +73,7 @@ async function serve(name: string, byService: boolean) {
     update: { program: join(fake.data, "current", "bin", "pompom"), restart: byService },
     keychain: keychain as unknown as Keychain,
     spawnBrowser: () => {},
+    ...more,
   });
 }
 
@@ -107,5 +119,75 @@ describe("a version on trial", () => {
       started.push(server);
       await closeAndWait(server);
     }
-  }, 30_000);
+  }, 90_000);
+});
+
+/** A signed-in page of Pompom: its tab on the feed, and its calls. */
+async function page(server: Awaited<ReturnType<typeof startServer>>) {
+  const origin = `http://127.0.0.1:${server.port}`;
+  const res = await fetch(server.signInUrl().replace(/^http:\/\/[^/]+/, origin));
+  const cookie = String(res.headers.get("set-cookie")).split(";")[0] as string;
+  const header = /<meta name="pompom-header" content="([^"]+)">/.exec(await res.text())?.[1] ?? "";
+  return {
+    tab: () =>
+      new Promise<WebSocket>((resolve, reject) => {
+        const ws = new WebSocket(`ws://127.0.0.1:${server.port}/ws`, ["pompom", header], {
+          headers: { origin, cookie },
+        });
+        ws.once("open", () => resolve(ws));
+        ws.once("error", reject);
+      }),
+    call: async (path: string, input: unknown) =>
+      (
+        await fetch(`${origin}/api/${path}`, {
+          method: "POST",
+          headers: { cookie, "x-pompom-session": header, "content-type": "application/json" },
+          body: JSON.stringify(input),
+        })
+      ).status,
+  };
+}
+
+describe("a version fetched and waiting", () => {
+  it("moves only once every tab has saved its words and nobody has written for a while", async () => {
+    const install = installFolder("wait");
+    moveCurrent(install, "1.0.0");
+    fake.data = install.data;
+    fake.version = "1.0.0";
+    const moves: number[] = [];
+    fake.moves = moves;
+    const quiet = 2000;
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    const server = await serve("wait", false, {
+      updateEveryMs: 50,
+      updateQuietMs: quiet,
+      updateOnline: () => false,
+    });
+    try {
+      const { tab, call } = await page(server);
+      const ws = await tab();
+      ws.send(JSON.stringify({ unsaved: true, tab: "t1" }));
+      await wait(200);
+      const state = readState(install);
+      state.staged = "1.1.0";
+      writeFileSync(join(install.data, "update-state.json"), JSON.stringify(state));
+      // Longer than the quiet spell and the second the server waits after its copy.
+      await wait(quiet + 1500);
+      expect(moves, "moved while a tab held unsaved words").toEqual([]);
+      // Saved now, with a write just made: the quiet spell starts at the write.
+      const wrote = Date.now();
+      expect(await call("note/new", { name: "Written just now" })).toBe(200);
+      ws.send(JSON.stringify({ unsaved: false, tab: "t1" }));
+      await vi.waitFor(() => expect(moves.length).toBeGreaterThan(0), {
+        timeout: 15_000,
+        interval: 50,
+      });
+      expect((moves[0] as number) - wrote).toBeGreaterThanOrEqual(quiet);
+      ws.close();
+    } finally {
+      fake.moves = undefined;
+      started.push(server);
+      await closeAndWait(server);
+    }
+  }, 60_000);
 });

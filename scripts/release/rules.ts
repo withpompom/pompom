@@ -194,6 +194,23 @@ function release(src: Source, doc: Obj): string[] {
   for (const r of creates)
     if (!/gh release create[^\n]*(\\\n[^\n]*)*--draft(\s|$)/.test(r))
       at("the release is not made as a draft");
+  // Before it, every release is listed, drafts included, and the step goes on only on the one
+  // answer "absent" from a list read whole: never `gh release view`, which can say "not found" when
+  // its draft lookup failed. The guard is the step's first code, after its comments, so nothing
+  // can make it conditional, and each of its branches ends in exit 1.
+  const guard = new RegExp(
+    [
+      "^(#[^\\n]*\\n)*",
+      `if ! answer=\\$\\(gh release list --repo "\\$REPO" --limit 100000 --json tagName \\\\\\n *`,
+      `--jq 'if length >= 100000 then "full" elif any\\(\\.\\[\\]; \\.tagName == env\\.TAG\\) then "exists" else "absent" end'\\); then\\n`,
+      " *echo [^\\n]*\\n *exit 1\\n *fi\\n",
+      "( *#[^\\n]*\\n)*",
+      ` *if \\[ "\\$answer" != "absent" \\]; then\\n *echo [^\\n]*\\n *exit 1\\n *fi\\n`,
+    ].join(""),
+  );
+  for (const r of creates)
+    if (/gh release view/.test(r) || !guard.test(r))
+      at("the draft does not first list every release and stop on a failed list");
   // A pre-release tag (with a "-") is made a pre-release, never the latest: Pompom's updater and
   // release:mirror read releases/latest, so a release candidate published plainly would reach them.
   for (const r of creates)

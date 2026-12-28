@@ -425,6 +425,104 @@ const MARKDOWN = dim("markdown", [
     value: '<div class="callout">kept <b>HTML</b> [[inside]]</div>',
     why: "raw HTML, sanitised, with a link inside",
   },
+  // The shapes of a note's top, its words left out: whoever uses one puts words under it, but for
+  // the one with no line end (the property block read one way, 19 December 2026).
+  {
+    id: "md.props-no-final-break",
+    class: "properties",
+    value: "---\nid: a1\ntags: [garden]\n---",
+    why: "nothing after the closing dashes: words put at the end join them, and the block is open",
+  },
+  {
+    id: "md.props-alone",
+    class: "properties",
+    value: "---\nid: a1\n---\n",
+    why: "a block and no words: the first words go under it, never into it",
+  },
+  {
+    id: "md.props-crlf",
+    class: "properties",
+    value: "---\r\nid: a1\r\ntags: [garden]\r\n---\r\n",
+    why: "two characters for each line end: places counted as one drift",
+  },
+  {
+    id: "md.props-cr",
+    class: "properties",
+    value: "---\rid: a1\rtags: [garden]\r---\r",
+    why: "a lone CR ends a line for the parser and not for a pattern that looks for `\\n`",
+  },
+  {
+    id: "md.props-bom",
+    class: "properties",
+    value: "\uFEFF---\nid: a1\ntags: [garden]\n---\n",
+    why: "an invisible character before the dashes: the block is missed and a second put above it",
+  },
+  {
+    id: "md.props-padded",
+    class: "properties",
+    value: "--- \nid: a1\ntags: [garden]\n---\t\n",
+    why: "spaces after the dashes are dashes still",
+  },
+  {
+    id: "md.props-empty",
+    class: "properties",
+    value: "---\n---\n",
+    why: "a block with nothing in it: a pattern that wants a line runs on into the words",
+  },
+  {
+    id: "md.props-open",
+    class: "properties",
+    value: "---\ntitle: Plan\n\n",
+    why: "never closed: nothing may go above it, nor a line of dashes under it",
+  },
+  {
+    id: "md.props-dots",
+    class: "properties",
+    value: "---\ntitle: Plan\n...\n\n",
+    why: "`...` ends YAML and not a note's properties",
+  },
+  {
+    id: "md.props-rule",
+    class: "properties",
+    value: "---\nWalk home\n\n",
+    why: "a rule over words: no properties at all",
+  },
+  {
+    id: "md.props-later-rule",
+    class: "properties",
+    value: "---\nid: a1\n---\nWalk home\n\n---\n\n",
+    why: "a rule in the words: the first closing line ends the block, not the last",
+  },
+  {
+    id: "md.props-fence-below",
+    class: "properties",
+    value: "---\nicon: \u{1F331}\n---\n---\nid: b2\n---\n",
+    why: "words that start as a block does: the block above taken out, they become the properties",
+  },
+  {
+    id: "md.props-map",
+    class: "properties",
+    value: "---\n{title: Plan, tags: [garden]}\n---\n",
+    why: "a map in braces: no line can be put into it",
+  },
+  {
+    id: "md.props-comment-in-value",
+    class: "properties",
+    value: "---\nicon: \u{1F331}\n  # keep these words\ntitle: Plan\n---\n",
+    why: "a comment indented under a value is the writer's own",
+  },
+  {
+    id: "md.props-long",
+    class: "properties",
+    value: `---\nid: a1\nsummary: ${"long ".repeat(5000)}\n---\n`,
+    why: "past the first 20,000 characters, where a reader of the start alone finds no closing line",
+  },
+  {
+    id: "md.props-chinese",
+    class: "properties",
+    value: "---\n标题: 计划\n标签: [花园]\n---\n",
+    why: "keys that are no Latin words",
+  },
 ]);
 
 const YAML = dim("yaml", [

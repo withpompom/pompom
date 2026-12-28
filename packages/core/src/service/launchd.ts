@@ -15,6 +15,7 @@ import {
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { machineDir } from "../commands/config.ts";
+import { PlainError } from "../commands/registry.ts";
 import { underTests } from "../platform/test-guard.ts";
 import type { ServiceOptions, ServiceStatus } from "../platform/types.ts";
 import { realPathOf } from "../vault/paths.ts";
@@ -340,7 +341,11 @@ async function stopAndWait(o: ServiceOptions, label: string, waitMs = 30000): Pr
     // launchctl print exits 113 for a service it does not know ("Could not find service").
     if (found.code === 113 || /could not find service/i.test(`${found.err}${found.out}`))
       return false;
-    throw new Error(
+    // Pompom's own fixed words (a PlainError), so they reach the terminal as written, never
+    // "Something went wrong (Error)": over ssh, launchctl answers 125 for the gui domain (Day 0,
+    // 23 December 2026).
+    throw new PlainError(
+      "failed",
       "launchd could not be asked whether Pompom runs, so nothing was removed. Try again from your own desktop session.",
     );
   }
@@ -351,7 +356,8 @@ async function stopAndWait(o: ServiceOptions, label: string, waitMs = 30000): Pr
   for (;;) {
     const r = await launchctl(o, ["print", target]);
     if (r.code === 113 || /could not find service/i.test(`${r.err}${r.out}`)) return true;
-    if (Date.now() > end) throw new Error("The running server did not stop in time; try again.");
+    if (Date.now() > end)
+      throw new PlainError("failed", "The running server did not stop in time; try again.");
     await new Promise((res) => setTimeout(res, 200));
   }
 }

@@ -28,8 +28,11 @@ import { inPrivateFolder, type Privacy } from "../privacy/classify.ts";
 import { decodeUrlPath } from "../vault/paths.ts";
 
 export const PAST_FILE = "graph-past.sqlite";
-/** Changes whenever the tables do. */
-const SCHEMA_VERSION = 2;
+/**
+ * Changes whenever the tables do, or what the parser reads in a past note. 3 (19 December 2026): the
+ * links after a bare address that Chinese punctuation ends (markdown/address-end.ts).
+ */
+const SCHEMA_VERSION = 3;
 
 const SCHEMA = `
 create table if not exists meta(k text primary key, v text);
@@ -341,7 +344,10 @@ export class PastGraph {
       const pg = new PastGraph(cacheDir, { readOnly: true });
       try {
         pg.db.prepare("select 1 from lines limit 1").get();
-        return pg;
+        // Read by an older reader of notes: as if never read, until a route that writes reads it.
+        if (pg.db.pragma("user_version", { simple: true }) === SCHEMA_VERSION) return pg;
+        pg.close();
+        return null;
       } catch {
         pg.close();
         return null;

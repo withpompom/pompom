@@ -23,6 +23,49 @@ const P4 = "So the angle matters more than the pads, and the grip force must fol
 const LIST = "- Order new silicone pads\n- Measure the angle\n- Try a lighter cup\n";
 const NOTE = `# Gripper notes\n\n${P1}\n\n${P2}\n\n${P3}\n\n${P4}\n\n${LIST}\n## Next steps\n\nAsk Sam about the arm.\n`;
 
+describe("undoing a change at the properties' edge (Codex's read, 19 December 2026)", () => {
+  it("words put back at the end start a line though others go back higher up", () => {
+    const was = "---\ns: ab\nanchor: stable value\n---Hello";
+    const now = "---\ns: b\nanchor: stable value\n---";
+    const r = reverse([{ before: was, after: now }], now, { parts: "deleted" });
+    expect(r.result.endsWith("\n---\nHello")).toBe(true);
+  });
+
+  it("a line ending given with its place is not given twice, a block id dropped or not", () => {
+    const now = "---\ns: a ^one\n---";
+    const r = reverse([{ before: "---\ns: a\n---\nHello ^one", after: "---\ns: a\n---\n" }], now, {
+      parts: "deleted",
+    });
+    expect(r.result.trimEnd()).toBe(`${now}\nHello`);
+  });
+
+  it.each([
+    ["Windows line ends", "---\r\ns: a\r\n---\r\nHello there, words.", "---\r\ns: a\r\n---"],
+    ["plain ones", "---\ns: a\n---\nHello there, words.\n", "---\ns: a\n---"],
+    ["a blank line first", "---\ns: a\n---\n\nHello there, words.\n", "---\ns: a\n---"],
+    ["two paragraphs", "---\ns: a\n---\nHello there.\n\nMore of it.\n", "---\ns: a\n---"],
+  ])("words put back under a closing line that ends the note start a line: %s", (_, was, now) => {
+    expect(reverse([{ before: was, after: now }], now).result).toBe(was);
+  });
+
+  it.each([
+    [
+      "a line put in that closed them early, taken out again since",
+      "---\na: 1\nb: 2\n---\nTail\n",
+      "---\na: 1\n---\nb: 2\n---\nTail\n",
+      "---\na: 1\nb: 2\n---\nTail\n",
+    ],
+    [
+      "their closing line taken out",
+      "---\rk: v\r---\rBody\r",
+      "---\rk: v\rBody\r",
+      "---\rk: v\rBody\r",
+    ],
+  ])("never takes a property or a fence for added words: %s", (_, before, after, now) => {
+    expect(reverse([{ before, after }], now, { parts: "all" }).result).toBe(now);
+  });
+});
+
 describe("putting back what was deleted together", () => {
   it("A reported case: three paragraphs and a list come back in place, later edits kept", () => {
     // One burst: three paragraphs and the list deleted, a sentence added to the paragraph above.

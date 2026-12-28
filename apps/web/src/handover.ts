@@ -87,10 +87,13 @@ export function sheetOpen(): boolean {
  * Each open editor's save, so a sheet built from its note reads what was typed. By a function for
  * the path, since a note renamed while open carries on at its new path.
  */
-const savers = new Set<{ path: () => string; save: () => Promise<boolean> }>();
+const savers = new Set<{ path: () => string; save: () => Promise<SaveOutcome> }>();
+
+/** How an editor's save now ended: saved, held by a clash to settle, or failed. */
+export type SaveOutcome = "saved" | "conflict" | "failed";
 
 /** Register how to save an editor's unsaved typing now; returns how to take it back. */
-export function saverFor(path: () => string, save: () => Promise<boolean>): () => void {
+export function saverFor(path: () => string, save: () => Promise<SaveOutcome>): () => void {
   const entry = { path, save };
   savers.add(entry);
   return () => void savers.delete(entry);
@@ -100,5 +103,17 @@ export function saverFor(path: () => string, save: () => Promise<boolean>): () =
 export async function saveFirst(path: string | undefined): Promise<boolean> {
   if (!path) return true;
   const saves = [...savers].filter((s) => s.path() === path).map((s) => s.save());
-  return (await Promise.all(saves)).every(Boolean);
+  return (await Promise.all(saves)).every((o) => o === "saved");
+}
+
+/**
+ * Save the typing in every open editor of this tab now: "saved" when nothing is left unsaved,
+ * "conflict" when an open note has a clash to settle first (trying again will not help), "failed"
+ * otherwise. Before a command that judges the vault's notes as saved (Remove the examples: a link
+ * just typed keeps what it links), so it never judges words still on their way.
+ */
+export async function saveAllFirst(): Promise<SaveOutcome> {
+  const all = await Promise.all([...savers].map((s) => s.save()));
+  if (all.includes("conflict")) return "conflict";
+  return all.every((o) => o === "saved") ? "saved" : "failed";
 }

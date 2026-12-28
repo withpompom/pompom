@@ -6,6 +6,7 @@
 // links only a place `linkSites` finds again at that offset in that very text.
 
 import { type TableRecord, tableRecords } from "../tables/records.ts";
+import { withoutCodes } from "../tasks/shown-words.ts";
 import { sha256 } from "../write/records.ts";
 import { type LinkSite, linkSites, linkText } from "./link-mention.ts";
 import { mentions } from "./mentions.ts";
@@ -41,7 +42,11 @@ export function mentionPassages(
   note: { text: string; hash: string } | undefined,
   target?: string,
 ): MentionPassage[] {
-  const named = (s: string) => names.some((n) => mentions(s, n));
+  // A day named only in a repeat's code or a notice's bracket is no mention.
+  const named = (s: string) => {
+    const words = withoutCodes(s);
+    return names.some((n) => mentions(words, n));
+  };
   if (!paras.some((p) => named(p.text))) return [];
   const plain = note?.text.normalize("NFC").replace(/\r\n?/g, "\n");
   let tables: TableRecord[] | undefined;

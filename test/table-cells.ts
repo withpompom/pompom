@@ -19,7 +19,7 @@ import { type Browser, type BrowserContext, chromium, type Page } from "playwrig
 import { afterAll, afterEach, beforeAll, describe, expect, test } from "vitest";
 import { readFeatures } from "../packages/core/src/features.ts";
 import { closeAndWait } from "./close-server.ts";
-import { fetchedJson, fulfilled, takeRouteFailures } from "./shared/route-guard.ts";
+import { fetchedJson, fulfilled, passedOn, takeRouteFailures } from "./shared/route-guard.ts";
 
 // A routed request that failed with its page open fails the test it happened in (route-guard.ts).
 afterEach(() => {
@@ -247,14 +247,35 @@ async function pressCell(page: Page, row: number, col: number) {
       [row, col],
     );
   const measured = async () => {
-    // Up to 5 seconds: a table of 400 rows was not drawn after one on a Mac under load (14 and 15
-    // December 2026).
+    // About 55 seconds in all, 2 of them waiting for the cell each time: a table of 400 rows was not
+    // drawn after one on a Mac under load (14 and 15 December 2026). The tests that press
+    // in a large table have 120 seconds, so that the message below is seen and not the test's limit.
     for (let k = 0; k < 25; k++) {
       const got = await measure();
       if (got) return got;
       await page.waitForTimeout(200);
     }
-    throw new Error(`pressCell: the table's cell ${row},${col} was not drawn to press`);
+    // Where the page stands then, so a table scrolled away from is told from one never drawn again
+    // (seen on Mac and Windows, 14 to 19 December 2026).
+    const seen = await page.evaluate(() => {
+      const s = document.querySelector(".live-editor .cm-scroller");
+      const up = [s, document.scrollingElement].map((n) =>
+        n ? `${Math.round(n.scrollTop)} of ${n.scrollHeight}, ${n.clientHeight} seen` : "none",
+      );
+      const lines = [...document.querySelectorAll(".live-editor .cm-line")].map((n) =>
+        (n.textContent ?? "").slice(0, 40),
+      );
+      return {
+        up,
+        tables: [...document.querySelectorAll(".cm-lp-drawn-table")].map(
+          (n) => `${n.querySelectorAll("tr").length} rows, ${n.getBoundingClientRect().top}`,
+        ),
+        lines: [lines.length, ...lines.slice(0, 3), ...lines.slice(-2)],
+      };
+    });
+    throw new Error(
+      `pressCell: the table's cell ${row},${col} was not drawn to press: ${JSON.stringify(seen)}`,
+    );
   };
   let at = await measured();
   await page.mouse.click(at.x, at.y);
@@ -1340,6 +1361,82 @@ describe.skipIf(process.env.POMPOM_ENGINE === "webkit")("table cell editor", () 
     return w;
   };
 
+  test("blocks that start alike keep their own heights when a line above them is changed by another app: the words you read below stay where they are (18 December 2026)", async () => {
+    const w = await watched();
+    const path = "Start alike.md";
+    // Two lists, the second's points about twice as tall, read from far below both: a height taken
+    // from the wrong one is too great, and not so great that the page heals by drawing it.
+    const list = (n: number, words: string) =>
+      Array.from({ length: n }, (_, i) => `> - Point ${i + 1}${words}`).join("\n");
+    const short = list(40, "");
+    const long = list(15, ` ${"of words that wrap once ".repeat(7)}`);
+    const after = Array.from({ length: 120 }, (_, i) => `After ${i + 1}.`).join("\n\n");
+    const text = `Above them.\n\n> [!note]\n${short}\n\nBetween.\n\n> [!note]\n${long}\n\n${after}\n`;
+    writeFileSync(join(vault, path), text);
+    await server.host.syncFiles([path]);
+    try {
+      await w.page.goto("about:blank");
+      await w.page.goto(`${server.url}/${hashOf(path)}`);
+      await expect.poll(() => noteText(w.page), { timeout: 10_000 }).toBe(text);
+      const callout = w.page.locator(".cm-lp-drawn-callout [data-range]").first();
+      const place = `data-range="${await callout.getAttribute("data-range", { timeout: 10_000 })}"`;
+      const frames = () =>
+        w.page.evaluate(
+          () =>
+            new Promise<void>((r) =>
+              requestAnimationFrame(() =>
+                requestAnimationFrame(() => requestAnimationFrame(() => r())),
+              ),
+            ),
+        );
+      const at = () =>
+        w.page.evaluate(() => {
+          const line = Array.from(document.querySelectorAll(".live-editor .cm-line")).find(
+            (l) => l.textContent === "After 100.",
+          );
+          return line ? Math.round(line.getBoundingClientRect().top) : null;
+        });
+      // Read down past both, as a person does, the focus in nothing.
+      await w.page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+      await w.page.mouse.move(700, 450);
+      for (let k = 0; k < 60; k++) {
+        const top = await at();
+        if (top !== null && top > 100 && top < 600) break;
+        await w.page.mouse.wheel(0, 300);
+        await frames();
+      }
+      await w.page.waitForTimeout(400);
+      const before = await at();
+      expect(before).not.toBeNull();
+      expect(
+        await w.page.evaluate(() => !!document.activeElement?.closest(".live-editor")),
+        "the focus is not in the note",
+      ).toBe(false);
+      // The render of the changed words: the answers before it are the old words', or the day's note's.
+      const drawn = w.page.waitForResponse(async (r) => {
+        if (!/\/api\/render$/.test(r.url()) || r.request().postDataJSON()?.note !== path)
+          return false;
+        const { blocks } = (await r.json()) as { blocks?: { kind: string; html?: string }[] };
+        const html = blocks?.find((b) => b.kind === "callout")?.html;
+        return !!html && !html.includes(place);
+      });
+      writeFileSync(join(vault, path), text.replace("Above them.", "Above them, changed."));
+      await server.host.syncFiles([path]);
+      await drawn;
+      await expect
+        .poll(() => noteText(w.page), { timeout: 10_000 })
+        .toContain("Above them, changed.");
+      await w.page.waitForTimeout(1000);
+      await frames();
+      const now = await at();
+      expect(now, "the words read left the page").not.toBeNull();
+      expect(Math.abs((now as number) - (before as number))).toBeLessThanOrEqual(2);
+      expect(w.problems).toEqual([]);
+    } finally {
+      await w.page.close();
+    }
+  }, 60_000);
+
   for (const [name, text, start, row, col] of [
     ["400 rows", T400, T400.split("\n")[4] as string, 200, 5],
     ["1,000 rows", T1000, T1000.split("\n")[4] as string, 900, 1],
@@ -1435,7 +1532,7 @@ describe.skipIf(process.env.POMPOM_ENGINE === "webkit")("table cell editor", () 
         expect((await counts(w.page)).toNote).toBe(after.toNote);
         expect(w.problems).toEqual([]);
         await w.page.close();
-      }, 60_000);
+      }, 120_000);
 
       test("the widget keeps its identity while a cell is edited, even when a render arrives", async () => {
         const w = await sized();
@@ -1566,7 +1663,7 @@ describe.skipIf(process.env.POMPOM_ENGINE === "webkit")("table cell editor", () 
         ).toBe(true);
         expect(w.problems).toEqual([]);
         await w.page.close();
-      }, 60_000);
+      }, 120_000);
 
       test("focus has one owner: an undo from the cell that takes the note's selection out of the table hands the focus to the note's text there", async () => {
         const w = await sized();
@@ -1605,6 +1702,127 @@ describe.skipIf(process.env.POMPOM_ENGINE === "webkit")("table cell editor", () 
         // drawn again, the longest of these steps. The Linux runner took 23 s before main's links
         // in cells and over 30 s after (the cloud Mac 7 s, then 9 s), each step right in its log
         // (Stream C, 19 November 2026).
+      }, 120_000);
+
+      test("a render that comes while you look far down the table leaves the page where it is, the row under your eyes still drawn (18 December 2026)", async () => {
+        const w = await sized();
+        const path = `Still ${name}.md`;
+        await openNote(w.page, path, text);
+        let hold = false;
+        let asked = 0;
+        let release = () => {};
+        let held = Promise.resolve();
+        await w.page.route("**/api/render", async (route) => {
+          if (hold) {
+            asked++;
+            await held;
+          }
+          await passedOn(route);
+        });
+        const holdNext = () => {
+          hold = true;
+          asked = 0;
+          held = new Promise<void>((r) => {
+            release = r;
+          });
+        };
+        /** Where the row is in the window; null when the table is not in the page. */
+        const rowAt = () =>
+          w.page.evaluate((r) => {
+            const t = document.querySelector(".cm-lp-drawn-table table") as HTMLTableElement | null;
+            const top = t?.rows[r]?.getBoundingClientRect().top;
+            return top === undefined ? null : Math.round(top);
+          }, row);
+        /** The wheel turned until the row is in the window, as a person gets there. */
+        const wheelToRow = async () => {
+          for (let k = 0; k < 40; k++) {
+            const at = (await rowAt()) ?? 0;
+            if (at > 100 && at < 700) break;
+            await w.page.mouse.wheel(0, at - 400);
+            await frames(w.page);
+          }
+        };
+        const frames = (page: Page) =>
+          page.evaluate(
+            () =>
+              new Promise<void>((r) =>
+                requestAnimationFrame(() =>
+                  requestAnimationFrame(() => requestAnimationFrame(() => r())),
+                ),
+              ),
+          );
+        /** Where the table's drawing says it is in the text: moved once it is drawn anew. */
+        const places = () =>
+          w.page.evaluate(
+            () =>
+              Array.from(document.querySelectorAll(".cm-lp-drawn-table [data-range]"))
+                .map((el) => el.getAttribute("data-range"))
+                .join() || null,
+          );
+        const settled = async (was: string | null) => {
+          // The drawing for the new text is in, then the editor has measured it.
+          await expect
+            .poll(
+              async () => {
+                const now = await places();
+                return now !== null && now !== was;
+              },
+              { timeout: 10_000, message: "the table was not drawn anew in the page" },
+            )
+            .toBe(true);
+          await frames(w.page);
+          await w.page.waitForTimeout(400);
+          await frames(w.page);
+        };
+        try {
+          // Words typed above the table, then the wheel, before the text typed is drawn.
+          holdNext();
+          await w.page
+            .locator(".live-editor .cm-line", { hasText: "Words before the table." })
+            .click();
+          await w.page.keyboard.press("End");
+          await w.page.keyboard.type(" More.");
+          await w.page.mouse.move(700, 450);
+          await wheelToRow();
+          await expect.poll(() => asked, { timeout: 10_000 }).toBeGreaterThan(0);
+          const was = await rowAt();
+          expect(was).not.toBeNull();
+          const drawnAs = await places();
+          const came = w.page.waitForResponse(/\/api\/render$/);
+          release();
+          await came;
+          await settled(drawnAs);
+          expect(await rowAt(), "typed above, then scrolled").toBe(was);
+          // At rest, reading: the words above changed by another app, and a cell far up the table.
+          hold = false;
+          await expect.poll(() => readFileSync(join(vault, path), "utf8")).toContain(" More.");
+          await w.page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+          await w.page.keyboard.press("Escape");
+          for (const [from, to] of [
+            ["table. More.", "table. Fewer words."],
+            // A row changed shows the table's source until it is drawn: 1,000 rows still lose their
+            // place then (open, Stream C).
+            ...(row === 200 ? [[cellRange(text, start, 3, 1).words, "new"]] : []),
+          ] as [string, string][]) {
+            const before = await rowAt();
+            expect(before).not.toBeNull();
+            const drawnBefore = await places();
+            const disk = readFileSync(join(vault, path), "utf8");
+            const drawn = w.page.waitForResponse(/\/api\/render$/);
+            writeFileSync(join(vault, path), disk.replace(from, to));
+            await server.host.syncFiles([path]);
+            await drawn;
+            await expect.poll(() => noteText(w.page), { timeout: 10_000 }).toContain(to);
+            await settled(drawnBefore);
+            const after = await rowAt();
+            expect(after, `changed elsewhere: ${to}`).not.toBeNull();
+            expect(Math.abs((after as number) - (before as number))).toBeLessThanOrEqual(2);
+          }
+          expect(w.problems).toEqual([]);
+        } finally {
+          release();
+          await w.page.close();
+        }
       }, 60_000);
 
       test("composition is safe: while an input method composes nothing is redrawn or rendered; the committed text reaches the note once", async () => {
@@ -1654,7 +1872,7 @@ describe.skipIf(process.env.POMPOM_ENGINE === "webkit")("table cell editor", () 
         await cdp.detach();
         expect(w.problems).toEqual([]);
         await w.page.close();
-      }, 60_000);
+      }, 120_000);
 
       test("measuring: a cell that wraps grows its row; the note measures again and only the rows below move, by that much", async () => {
         const w = await sized();
@@ -1697,7 +1915,7 @@ describe.skipIf(process.env.POMPOM_ENGINE === "webkit")("table cell editor", () 
         // 60 s like its siblings that open the same note (Linux nightlies sat at the 30 s default:
         // median 7 s, max 29.95 s); back to the default
         // once a-open-text-first is on main, with the open timed by its own check (Desk, 10 December).
-      }, 60_000);
+      }, 120_000);
 
       test.skipIf(!EDITS)(
         `speed: the typing budget in a cell (${EDITS} edits, p95 under ${BUDGET.p95} ms, none over ${BUDGET.max} ms)`,

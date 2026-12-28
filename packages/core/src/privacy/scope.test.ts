@@ -640,7 +640,7 @@ describe("what mutation testing found unguarded", () => {
         ["Another.md", 1, "Another", undefined],
         ["Todo.md", 3, "Plain task", undefined],
         ["Todo.md", 4, "Dated 2026-10-12 task", "2026-10-12"],
-        ["Todo.md", 5, "Hidden date 2026-10-14 task", undefined],
+        ["Todo.md", 5, "Hidden date 2026-10-14 task", "2026-10-14"],
         ["Todo.md", 6, "Done task", undefined],
       ]);
       const mine = found.filter((t) => t.path === "Todo.md");
@@ -655,7 +655,13 @@ describe("what mutation testing found unguarded", () => {
 
     it("lets no hidden note date a task or change a list", () => {
       const found = site("tasks-hidden", files).scope().tasks();
-      expect(JSON.stringify(found)).not.toMatch(/Private task|Tagged task|2026-10-14"/);
+      expect(JSON.stringify(found)).not.toMatch(/Private task|Tagged task/);
+      // The date is the link's own words (19 December 2026): the same with the hidden day's note, with
+      // a hidden note of that name elsewhere, and with none.
+      const { "Daily/2026-10-14.md": _hidden, ...without } = files;
+      expect(site("tasks-no-day", without).scope().tasks()).toEqual(found);
+      const elsewhere = { ...without, "Private/2026-10-14.md": "# Trip\n" };
+      expect(site("tasks-elsewhere", elsewhere).scope().tasks()).toEqual(found);
     });
 
     it("reads each note as it is now: a note made private since indexing is left out", () => {

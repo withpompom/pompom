@@ -18,7 +18,7 @@ export const notifierInstall = defineCommand({
   name: "notifier install",
   noNoteData: true,
   summary:
-    "Build Pompom's notifier on this Mac, so reminders come as Pompom with Done, Snooze and Tomorrow",
+    "On a Mac: build Pompom's notifier, so reminders come as Pompom with Done, Snooze and Tomorrow",
   input: z.object({}),
   output: status.extend({ started: z.boolean() }),
   effects: LOCAL,
@@ -46,7 +46,7 @@ export const notifierInstall = defineCommand({
 export const notificationSettings = defineCommand({
   name: "notifications settings",
   noNoteData: true,
-  summary: "Open the Mac's notification settings, where Pompom is allowed or turned off",
+  summary: "On a Mac: open the notification settings, where Pompom is allowed or turned off",
   input: z.object({}),
   output: z.object({ opened: z.boolean() }),
   effects: LOCAL,
@@ -67,7 +67,7 @@ export const notificationSettings = defineCommand({
 export const notifierStatus = defineCommand({
   name: "notifier status",
   noNoteData: true,
-  summary: "Whether Pompom's notifier is installed on this Mac",
+  summary: "On a Mac: whether Pompom's notifier is installed",
   input: z.object({}),
   output: status,
   effects: LOCAL,

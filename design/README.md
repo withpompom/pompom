@@ -65,7 +65,7 @@ The words on the left are ones we use among ourselves. `test/plain-words.test.ts
 | peek | preview |
 | at rest | reading |
 | tidy the map, tidied | rearrange the graph, rearranged |
-| the map, a map | the graph, a graph |
+| the map, a map, today's map | the graph, a graph |
 | the box | the filter |
 | Pompom reaches | Pompom can open |
 | optional piece | optional feature |

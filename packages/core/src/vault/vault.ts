@@ -16,6 +16,7 @@ import {
   clashKey,
   hasHiddenPart,
   inside,
+  nativeRootOf,
   PathError,
   pathKey,
   resolveInVault,
@@ -128,7 +129,7 @@ export class Vault {
       if (hasHiddenPart(folder)) return { files, unreadable };
       start = join(this.root, folder);
       try {
-        if (realpathSync(start) !== start || !statSync(start).isDirectory())
+        if (this.resolve(folder) !== start || !statSync(start).isDirectory())
           return { files, unreadable };
       } catch {
         return { files, unreadable };
@@ -205,7 +206,8 @@ export class Vault {
       const full = join(this.root, ...path.split("/"));
       if (lstatSync(full).isSymbolicLink()) return f;
       this.#nativeRoot ??= realpathSync.native(this.root);
-      const disk = asSpelt(this.#nativeRoot, full, path);
+      // The path policy's answer first: asked again where the vault's folder changed its case.
+      const disk = asSpelt(nativeRootOf(this.root) ?? this.#nativeRoot, full, path);
       return disk === path ? f : { ...f, path: disk };
     } catch (error) {
       return (error as NodeJS.ErrnoException).code === "ENOENT" ? undefined : f;

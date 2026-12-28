@@ -4,6 +4,7 @@ import {
   constants,
   existsSync,
   fsyncSync,
+  lstatSync,
   openSync,
   readdirSync,
   readFileSync,
@@ -16,11 +17,53 @@ import { join } from "node:path";
 import { zstdCompressSync, zstdDecompressSync } from "node:zlib";
 import Database from "better-sqlite3";
 import { turnsName, wholeWord, withoutWord } from "../history/forgotten.ts";
+import { DamagedDatabase, isDamage } from "../platform/damaged-database.ts";
 import { platform } from "../platform/platform.ts";
 import { makePrivateDir, privateDatabase, writePrivateFile } from "../platform/private.ts";
 import { type Privacy, stricter } from "../privacy/classify.ts";
 import { AskThreads, THREAD_SCHEMA } from "./ask-threads.ts";
 import { CompletionRecords } from "./completion-records.ts";
+
+/** An editor's save of a file: which one it was, and the very file it left. */
+export interface LastSave {
+  /** The editor's name for it, the same for every try of it. */
+  save: string;
+  /** Which try, counted up by the editor: an earlier one, late, never goes over a later one. */
+  attempt: number;
+  /** The hash of the version it was made over. */
+  over: string;
+  /** The hash of what it wrote. */
+  hash: string;
+  /** The file it left (`madeOf`): another app's, even of the same bytes, is another file. */
+  made: string;
+}
+
+/**
+ * What a save tried again may be written over: the version its editor read, or what an earlier try
+ * of the very same save left, if the file is still that one. Undefined: an earlier try, come late.
+ */
+export function expectedFor(
+  last: LastSave | undefined,
+  now: { hash: string | null; made: string | undefined },
+  save: string,
+  attempt: number,
+  read: string,
+): string | undefined {
+  if (last?.save !== save || last.over !== read) return read;
+  // Two tries under one number cannot be told apart, so the second is held to be the late one.
+  if (attempt <= last.attempt) return undefined;
+  return last.hash === now.hash && last.made === now.made ? last.hash : read;
+}
+
+/** Which file this is, as the disk numbers and dates it: undefined when it cannot be told. */
+export function madeOf(file: string): string | undefined {
+  try {
+    const st = lstatSync(file, { bigint: true });
+    return `${st.dev}:${st.ino}:${st.mtimeNs}:${st.size}`;
+  } catch {
+    return undefined;
+  }
+}
 
 const SCHEMA_VERSION = "1";
 /** How many later saves `openVersions` looks through to see whether someone else made them. */
@@ -171,10 +214,10 @@ export const OVERWRITTEN = "Changed by another app";
 /** The start of the reason a version gets when a save could not write it (writer.ts). */
 export const NOT_SAVED = "Not saved:";
 
-/** A save's own reason, never one that reads as words a save could not write (Codex's recheck: a
- * caller's reason starting so would hide a real save from history and from expiry). */
+/** A save's own reason, never one that reads as words a save could not write, or as the row kept for
+ * another app's change (Codex's rechecks: either would hide a real save from history). */
 function savedReason(reason: string): string {
-  return reason.startsWith(NOT_SAVED) ? `Saved: ${reason}` : reason;
+  return reason.startsWith(NOT_SAVED) || reason === OVERWRITTEN ? `Saved: ${reason}` : reason;
 }
 
 export interface Version {
@@ -210,17 +253,21 @@ export class Records {
     finishRestore(cacheDir);
     this.#cacheDir = cacheDir;
     this.db = new Database(privateDatabase(join(cacheDir, "records.db")));
-    // A new file gives freed pages back as it goes (`prune`), so it never needs the one rewrite.
-    if (Number(this.db.pragma("page_count", { simple: true })) === 0)
-      this.db.pragma("auto_vacuum = INCREMENTAL");
-    this.threads = new AskThreads(this.db);
-    this.completions = new CompletionRecords(this.db);
-    this.db.pragma("journal_mode = WAL");
-    this.db.pragma("synchronous = FULL");
-    // On macOS, ask the drive to flush its own cache too, so a saved version survives a power cut.
-    this.db.pragma("fullfsync = ON");
-    this.db.pragma("checkpoint_fullfsync = ON");
-    this.db.exec(`
+    // A damaged file (not a database, or cut short) is said in plain words naming it, and its
+    // handle closed, rather than "Something went wrong" with the handle left open (v0.1.0).
+    const file = join(cacheDir, "records.db");
+    try {
+      // A new file gives freed pages back as it goes (`prune`), so it never needs the one rewrite.
+      if (Number(this.db.pragma("page_count", { simple: true })) === 0)
+        this.db.pragma("auto_vacuum = INCREMENTAL");
+      this.threads = new AskThreads(this.db);
+      this.completions = new CompletionRecords(this.db);
+      this.db.pragma("journal_mode = WAL");
+      this.db.pragma("synchronous = FULL");
+      // On macOS, ask the drive to flush its own cache too, so a saved version survives a power cut.
+      this.db.pragma("fullfsync = ON");
+      this.db.pragma("checkpoint_fullfsync = ON");
+      this.db.exec(`
       create table if not exists meta (key text primary key, value text not null);
       create table if not exists blobs (hash text primary key, size integer not null, data blob not null);
       create table if not exists versions (
@@ -234,6 +281,15 @@ export class Records {
       );
       create index if not exists versions_by_path on versions(path, id);
       create index if not exists versions_open on versions(path, checkpointed, id);
+      create table if not exists last_saves (
+        path text primary key,
+        save text not null,
+        attempt integer not null,
+        over text not null,
+        hash text not null,
+        made text not null,
+        at integer not null
+      );
       create table if not exists temps (path text primary key, dev integer, ino integer);
       create table if not exists changes (
         id integer primary key autoincrement,
@@ -337,44 +393,44 @@ export class Records {
       create index if not exists guest_calls_by_client on guest_calls(client, id);
       ${THREAD_SCHEMA}
     `);
-    // A call left part way when Pompom stopped: one not yet sent was not sent; one sent may have
-    // been charged, and how much is not known.
-    this.db.exec(
-      "update model_calls set state = 'not sent' where state = 'preparing'; update model_calls set state = 'cost unknown' where state = 'sent';",
-    );
-    // Reminders that stay open until answered (notifications plan): an opaque id for answering,
-    // where the task was and the note's hash, whether it was marked to interrupt a Focus, when to
-    // nudge, a snooze, and when it was answered. Reminders shown before this were answered by
-    // then, so they never reopen.
-    const reminderColumns = this.db.prepare("pragma table_info(reminders)").all() as Array<{
-      name: string;
-    }>;
-    // Each missing column is added on its own, all in one transaction, so a stop part way leaves
-    // either the old table or the whole new one. Reminders still open from before get an id.
-    const have = new Set(reminderColumns.map((c) => c.name));
-    this.db.transaction(() => {
-      for (const [column, kind] of [
-        ["action_id", "text"],
-        ["line", "integer"],
-        ["important", "integer not null default 0"],
-        ["nudge_after", "integer"],
-        ["nudged", "integer not null default 0"],
-        ["snooze_until", "integer"],
-        ["answered_at", "integer"],
-        ["unsent", "text"],
-        ["summary", "text"],
-      ] as const)
-        if (!have.has(column)) this.db.exec(`alter table reminders add column ${column} ${kind}`);
-      this.db.exec(`
+      // A call left part way when Pompom stopped: one not yet sent was not sent; one sent may have
+      // been charged, and how much is not known.
+      this.db.exec(
+        "update model_calls set state = 'not sent' where state = 'preparing'; update model_calls set state = 'cost unknown' where state = 'sent';",
+      );
+      // Reminders that stay open until answered (notifications plan): an opaque id for answering,
+      // where the task was and the note's hash, whether it was marked to interrupt a Focus, when to
+      // nudge, a snooze, and when it was answered. Reminders shown before this were answered by
+      // then, so they never reopen.
+      const reminderColumns = this.db.prepare("pragma table_info(reminders)").all() as Array<{
+        name: string;
+      }>;
+      // Each missing column is added on its own, all in one transaction, so a stop part way leaves
+      // either the old table or the whole new one. Reminders still open from before get an id.
+      const have = new Set(reminderColumns.map((c) => c.name));
+      this.db.transaction(() => {
+        for (const [column, kind] of [
+          ["action_id", "text"],
+          ["line", "integer"],
+          ["important", "integer not null default 0"],
+          ["nudge_after", "integer"],
+          ["nudged", "integer not null default 0"],
+          ["snooze_until", "integer"],
+          ["answered_at", "integer"],
+          ["unsent", "text"],
+          ["summary", "text"],
+        ] as const)
+          if (!have.has(column)) this.db.exec(`alter table reminders add column ${column} ${kind}`);
+        this.db.exec(`
         update reminders set state = 'answered', answered_at = at where state = 'shown';
         update reminders set action_id = lower(hex(randomblob(12)))
           where action_id is null and state in ('open', 'missed', 'held', 'snoozed');
         create unique index if not exists reminders_action on reminders(action_id);
       `);
-    })();
-    // Offers shown on typed task lines (docs/task-reminder-offer-plan.md, part C1), so a chip not
-    // answered comes back after a reload. Only hashes and times: no words of any note.
-    this.db.exec(`
+      })();
+      // Offers shown on typed task lines (docs/task-reminder-offer-plan.md, part C1), so a chip not
+      // answered comes back after a reload. Only hashes and times: no words of any note.
+      this.db.exec(`
       create table if not exists offer_lines (
         note text not null,
         line text not null,
@@ -386,7 +442,7 @@ export class Records {
         primary key (note, line, copy)
       ) without rowid;
     `);
-    this.db.exec(`
+      this.db.exec(`
       create table if not exists focus_sessions (
         id integer primary key autoincrement,
         started integer not null,
@@ -394,102 +450,113 @@ export class Records {
         stopped integer
       );
     `);
-    // Records made before saves were kept as pending get the column; nothing else changes.
-    const dueColumns = this.db.prepare("pragma table_info(due)").all() as Array<{ name: string }>;
-    for (const column of ["pending", "pending_author", "pending_reason", "privacy"])
-      if (!dueColumns.some((c) => c.name === column))
-        this.db.exec(`alter table due add column ${column} text`);
-    // Each recent save carries how private it was when saved (step 13); older rows have none and
-    // count as unknown.
-    const versionColumns = this.db.prepare("pragma table_info(versions)").all() as Array<{
-      name: string;
-    }>;
-    if (!versionColumns.some((c) => c.name === "privacy"))
-      this.db.exec("alter table versions add column privacy text");
-    // Each side of a recent change carries how private it was when the change was made, as a
-    // saved version does; changes recorded before the columns existed count as unknown.
-    const opColumns = this.db.prepare("pragma table_info(change_ops)").all() as Array<{
-      name: string;
-    }>;
-    // A rebased undo (Day-first D): the version the file had when its undo began, the version the
-    // undo leaves (the note now, less only what the change added), and how private that one is.
-    for (const column of [
-      "before_privacy",
-      "after_privacy",
-      "undo_from",
-      "undo_to",
-      "undo_privacy",
-    ])
-      if (!opColumns.some((c) => c.name === column))
-        this.db.exec(`alter table change_ops add column ${column} text`);
-    // A version saved only because the file moved or was renamed holds no edit of its words.
-    // Versions saved before the column existed cannot be told apart from edits: the id the marking
-    // began at is kept, so that what lies before it is known to be unmarked (see the index's
-    // `#noteOrigin`, which does not count those as you writing).
-    if (!versionColumns.some((c) => c.name === "moved")) {
-      this.db.exec("alter table versions add column moved integer");
-      this.db
-        .prepare("insert or ignore into meta(key, value) values ('moved_from', ?)")
-        .run(
-          String(
-            ((this.db.prepare("select max(id) as m from versions").get() as { m: number | null })
-              .m ?? 0) + 1,
-          ),
-        );
-    }
-    // A change may carry a guard: what must still hold to finish it after a crash.
-    const changeColumns = this.db.prepare("pragma table_info(changes)").all() as Array<{
-      name: string;
-    }>;
-    if (!changeColumns.some((c) => c.name === "guard"))
-      this.db.exec("alter table changes add column guard text");
-    // What a second Mac committed at a departed path, decided once so a resume puts it back too.
-    const departureColumns = this.db.prepare("pragma table_info(departures)").all() as Array<{
-      name: string;
-    }>;
-    if (!departureColumns.some((c) => c.name === "elsewhere"))
-      this.db.exec("alter table departures add column elsewhere text");
-    // A caller may name its change by a key of its own, to find it again after a crash.
-    if (!changeColumns.some((c) => c.name === "op_key"))
-      this.db.exec("alter table changes add column op_key text");
-    // A folder's own move, as asked, so its undo knows the folder (folder icons).
-    if (!changeColumns.some((c) => c.name === "folder_move"))
-      this.db.exec("alter table changes add column folder_move text");
-    // Filing kept a Maybe's quoted line in words, the line's number in front, until 12 December
-    // 2026: blanked here, where every command that opens the records passes, `forget` included
-    // (its rewrite of the file then clears the freed bytes). What is kept now is a hash, with no
-    // line break in it. An answer to a blanked showing lapses and comes back as new. Done once,
-    // and marked with it: every later opening would otherwise look through every showing.
-    if (this.meta("filing-evidence-cleared") === undefined)
-      this.db.transaction(() => {
-        this.#clearQuoted();
-        this.setMeta("filing-evidence-cleared", "1");
-      })();
-    // Every change under one capture's keys, found by a range (Journal.keyedPrefix).
-    this.db.exec("create index if not exists changes_by_key on changes(op_key)");
-    // A file arriving at a path marks the sides kept there (Records.arrived): found by path.
-    this.db.exec("create index if not exists change_ops_by_path on change_ops(path)");
-    this.db.exec(
-      "create index if not exists change_ops_by_to on change_ops(to_path) where to_path is not null",
-    );
-    // At hand reads what a crash interrupted on every list: these few rows, not the whole journal.
-    this.db.exec(
-      "create index if not exists changes_needs_you on changes(id) where state = 'needs-you'",
-    );
-    // This records file's own random id, given once when it is made: a deleted, restored or
-    // copied-in file has another, so a capture that remembers the id can tell it is not the same
-    // journal (docs/capture-step2-plan.md part A, trust).
-    this.db
-      .prepare("insert or ignore into meta(key, value) values ('records_id', ?)")
-      .run(randomBytes(12).toString("hex"));
-    const row = this.db.prepare("select value from meta where key = 'schema'").get() as
-      | { value: string }
-      | undefined;
-    if (!row) this.db.prepare("insert into meta values ('schema', ?)").run(SCHEMA_VERSION);
-    else if (row.value !== SCHEMA_VERSION)
-      throw new Error(
-        `Pompom's records use schema ${row.value}; this version reads ${SCHEMA_VERSION}.`,
+      // Records made before saves were kept as pending get the column; nothing else changes.
+      const dueColumns = this.db.prepare("pragma table_info(due)").all() as Array<{ name: string }>;
+      for (const column of ["pending", "pending_author", "pending_reason", "privacy"])
+        if (!dueColumns.some((c) => c.name === column))
+          this.db.exec(`alter table due add column ${column} text`);
+      // Each recent save carries how private it was when saved (step 13); older rows have none and
+      // count as unknown.
+      const versionColumns = this.db.prepare("pragma table_info(versions)").all() as Array<{
+        name: string;
+      }>;
+      if (!versionColumns.some((c) => c.name === "privacy"))
+        this.db.exec("alter table versions add column privacy text");
+      // Each side of a recent change carries how private it was when the change was made, as a
+      // saved version does; changes recorded before the columns existed count as unknown.
+      const opColumns = this.db.prepare("pragma table_info(change_ops)").all() as Array<{
+        name: string;
+      }>;
+      // A rebased undo (Day-first D): the version the file had when its undo began, the version the
+      // undo leaves (the note now, less only what the change added), and how private that one is.
+      for (const column of [
+        "before_privacy",
+        "after_privacy",
+        "undo_from",
+        "undo_to",
+        "undo_privacy",
+      ])
+        if (!opColumns.some((c) => c.name === column))
+          this.db.exec(`alter table change_ops add column ${column} text`);
+      // A version saved only because the file moved or was renamed holds no edit of its words.
+      // Versions saved before the column existed cannot be told apart from edits: the id the marking
+      // began at is kept, so that what lies before it is known to be unmarked (see the index's
+      // `#noteOrigin`, which does not count those as you writing).
+      if (!versionColumns.some((c) => c.name === "moved")) {
+        this.db.exec("alter table versions add column moved integer");
+        this.db
+          .prepare("insert or ignore into meta(key, value) values ('moved_from', ?)")
+          .run(
+            String(
+              ((this.db.prepare("select max(id) as m from versions").get() as { m: number | null })
+                .m ?? 0) + 1,
+            ),
+          );
+      }
+      // A change may carry a guard: what must still hold to finish it after a crash.
+      const changeColumns = this.db.prepare("pragma table_info(changes)").all() as Array<{
+        name: string;
+      }>;
+      if (!changeColumns.some((c) => c.name === "guard"))
+        this.db.exec("alter table changes add column guard text");
+      // What a second Mac committed at a departed path, decided once so a resume puts it back too.
+      const departureColumns = this.db.prepare("pragma table_info(departures)").all() as Array<{
+        name: string;
+      }>;
+      if (!departureColumns.some((c) => c.name === "elsewhere"))
+        this.db.exec("alter table departures add column elsewhere text");
+      // A caller may name its change by a key of its own, to find it again after a crash.
+      if (!changeColumns.some((c) => c.name === "op_key"))
+        this.db.exec("alter table changes add column op_key text");
+      // A folder's own move, as asked, so its undo knows the folder (folder icons).
+      if (!changeColumns.some((c) => c.name === "folder_move"))
+        this.db.exec("alter table changes add column folder_move text");
+      // Filing kept a Maybe's quoted line in words, the line's number in front, until 12 December
+      // 2026: blanked here, where every command that opens the records passes, `forget` included
+      // (its rewrite of the file then clears the freed bytes). What is kept now is a hash, with no
+      // line break in it. An answer to a blanked showing lapses and comes back as new. Done once,
+      // and marked with it: every later opening would otherwise look through every showing.
+      if (this.meta("filing-evidence-cleared") === undefined)
+        this.db.transaction(() => {
+          this.#clearQuoted();
+          this.setMeta("filing-evidence-cleared", "1");
+        })();
+      // Every change under one capture's keys, found by a range (Journal.keyedPrefix).
+      this.db.exec("create index if not exists changes_by_key on changes(op_key)");
+      // A file arriving at a path marks the sides kept there (Records.arrived): found by path.
+      this.db.exec("create index if not exists change_ops_by_path on change_ops(path)");
+      this.db.exec(
+        "create index if not exists change_ops_by_to on change_ops(to_path) where to_path is not null",
       );
+      // At hand reads what a crash interrupted on every list: these few rows, not the whole journal.
+      this.db.exec(
+        "create index if not exists changes_needs_you on changes(id) where state = 'needs-you'",
+      );
+      // This records file's own random id, given once when it is made: a deleted, restored or
+      // copied-in file has another, so a capture that remembers the id can tell it is not the same
+      // journal (docs/capture-step2-plan.md part A, trust).
+      this.db
+        .prepare("insert or ignore into meta(key, value) values ('records_id', ?)")
+        .run(randomBytes(12).toString("hex"));
+      const row = this.db.prepare("select value from meta where key = 'schema'").get() as
+        | { value: string }
+        | undefined;
+      if (!row) this.db.prepare("insert into meta values ('schema', ?)").run(SCHEMA_VERSION);
+      else if (row.value !== SCHEMA_VERSION)
+        throw new Error(
+          `Pompom's records use schema ${row.value}; this version reads ${SCHEMA_VERSION}.`,
+        );
+    } catch (error) {
+      // Only a damaged file's handle is closed here: on any other error the handle stays as it
+      // was before (a migration cut short is looked at through it).
+      if (!isDamage(error)) throw error;
+      try {
+        this.db.close();
+      } catch {
+        // Closing a damaged handle can fail too; the damage is the one to say.
+      }
+      throw new DamagedDatabase(file, "cache", { cause: error });
+    }
   }
 
   /**
@@ -749,14 +816,21 @@ export class Records {
 
   /**
    * Mark a notice as sent: only while the reminder is still the sending it was (the same id), so
-   * a send finishing after an answer or a snooze changes nothing.
+   * a send finishing after an answer or a snooze changes nothing. `nudgeAfter`: a reminder's nudge
+   * counts from when it was sent, not from when it was first tried.
    */
-  markSent(key: string, actionId: string | undefined, summary?: "missed" | "held"): void {
+  markSent(
+    key: string,
+    actionId: string | undefined,
+    summary?: "missed" | "held",
+    nudgeAfter?: number,
+  ): void {
     this.db
       .prepare(
-        `update reminders set unsent = null${summary ? ", summary = ?" : ""} where key = ? and action_id is ?`,
+        `update reminders set unsent = null, summary = coalesce(?, summary),
+           nudge_after = coalesce(?, nudge_after) where key = ? and action_id is ?`,
       )
-      .run(...(summary ? [summary] : []), key, actionId ?? null);
+      .run(summary ?? null, nudgeAfter ?? null, key, actionId ?? null);
   }
 
   /** The summaries still speaking for a reminder that waits: they stay in Notification Centre. */
@@ -768,6 +842,11 @@ export class Records {
         )
         .all() as { summary: "missed" | "held" }[]
     ).map((r) => r.summary);
+  }
+
+  /** Where a reminder's note is now, once it was renamed or moved. */
+  placeReminder(key: string, path: string): void {
+    this.db.prepare("update reminders set path = ? where key = ?").run(path, key);
   }
 
   /** One reminder as it is now, to look again just before sending. */
@@ -1186,16 +1265,12 @@ export class Records {
    * app wrote over it, and the change being made now replaces that app's version in turn. Once
    * this change's own save is the one waiting, no record would lead to the earlier save (found by
    * hunt W, 14 November 2026: a sync landing between two saves lost the first one's words). It
-   * is kept among the recent saves first, as the version another app then changed, unless such a
-   * row, which never expires, already holds those bytes: an ordinary recent save of the same bytes
-   * would expire with the next checkpoint, which never had them (Codex, 14 November 2026: save W,
-   * V, W, another app's X, then Y). In the caller's transaction.
+   * is kept among the recent saves first, as the version another app then changed, in a row that
+   * never expires: an ordinary recent save of the same bytes would go with the next checkpoint,
+   * which never had them (Codex, 14 November 2026: save W, V, W, another app's X, then Y). In the
+   * caller's transaction.
    */
   #keepOverwritten(path: string, saved: string, was: string | null, at: number): void {
-    const held = this.db
-      .prepare("select 1 from versions where path = ? and hash = ? and reason = ? limit 1")
-      .get(path, saved, OVERWRITTEN);
-    if (held) return;
     let bytes: Buffer;
     try {
       bytes = this.blob(saved);
@@ -1207,11 +1282,33 @@ export class Records {
     const now = this.#classifyVersion(path, bytes);
     const privacy =
       was === "public" || was === "private" || was === "unknown" ? stricter(now, was) : now;
+    // One row for each time it happens, so each app's change is told apart for as long as the save
+    // that wrote over it can be undone. A row whose save has gone leads nowhere any more and goes,
+    // its privacy kept with the bytes (Codex, 19 December 2026).
+    const same = this.db
+      .prepare(
+        `select id, privacy, exists(select 1 from versions o where o.path = v.path and o.at = v.at
+           and o.id > v.id and o.reason <> @reason) as held
+         from versions v where path = @path and hash = @saved and reason = @reason`,
+      )
+      .all({ path, saved, reason: OVERWRITTEN }) as {
+      id: number;
+      privacy: string | null;
+      held: number;
+    }[];
+    let strictest = privacy;
+    for (const r of same) {
+      strictest = stricter(
+        strictest,
+        r.privacy === "public" || r.privacy === "private" ? r.privacy : "unknown",
+      );
+      if (!r.held) this.db.prepare("delete from versions where id = ?").run(r.id);
+    }
     this.db
       .prepare(
         "insert into versions (path, hash, at, author, reason, privacy) values (?, ?, ?, ?, ?, ?)",
       )
-      .run(path, saved, at, "another app", OVERWRITTEN, privacy);
+      .run(path, saved, at, "another app", OVERWRITTEN, strictest);
   }
 
   /**
@@ -1457,6 +1554,7 @@ export class Records {
       const n = this.db
         .prepare("delete from versions where at < ? and checkpointed = 1")
         .run(before).changes;
+      this.db.prepare("delete from last_saves where at < ?").run(before);
       // A finished change goes only once a git checkpoint holds its result, since its stored
       // content may be the only copy. Unfinished ones and those waiting on you always stay.
       const gone =
@@ -1515,11 +1613,32 @@ export class Records {
           "update due set hash = ?, pending = null, pending_author = null, pending_reason = null where path = ?",
         )
         .run(hash ?? "", path);
+      // Whoever wrote it, the last editor's save named there is no longer what the file holds.
+      this.db.prepare("delete from last_saves where path = ?").run(path);
       if (who)
         this.db
           .prepare("update due set author = ?, reason = ? where path = ?")
           .run(who.author, who.reason, path);
     })();
+  }
+
+  /**
+   * An editor's save is in place: kept so that the same save tried again, its answer lost, is known
+   * from another window's or app's of the same words (17 December 2026). Only a file's last one.
+   */
+  setLastSave(path: string, s: LastSave, at: number): void {
+    this.db
+      .prepare(
+        "insert or replace into last_saves (path, save, attempt, over, hash, made, at) values (?, ?, ?, ?, ?, ?, ?)",
+      )
+      .run(path, s.save, s.attempt, s.over, s.hash, s.made, at);
+  }
+
+  /** The last editor's save of this file, while nothing else of Pompom's has written it since. */
+  lastSave(path: string): LastSave | undefined {
+    return this.db
+      .prepare("select save, attempt, over, hash, made from last_saves where path = ?")
+      .get(path) as LastSave | undefined;
   }
 
   /**
@@ -2217,6 +2336,8 @@ export class Records {
     this.db.transaction(() => {
       // An older Pompom, still running beside this one, may have quoted words since.
       this.#clearQuoted();
+      // Names and hashes of notes' last saves: only ever a help to a save tried again, so all go.
+      this.db.prepare("delete from last_saves").run();
       versions = this.db
         .prepare(`delete from versions where ${byPath} or ${byHash}`)
         .run(...paths, ...hashes).changes;

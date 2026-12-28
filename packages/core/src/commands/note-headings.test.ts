@@ -100,7 +100,8 @@ describe("a link's heading, as a link writes and finds it", () => {
       }
     }
     expect(checked).toBeGreaterThan(100);
-  });
+    // Every heading of two vaults: slow on the Windows PC in a whole run (19 December 2026).
+  }, 90_000);
 });
 
 describe("note headings for the [[Note# menu", () => {

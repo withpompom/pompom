@@ -668,4 +668,59 @@ describe("a task's day offered from its words, on generated lines", () => {
       params,
     );
   });
+
+  // A day in brackets that say more ("(check on Dec 26)" was left as "(check )", 23 December 2026).
+  test("7. inside brackets, nothing is torn out, and the line reads as offered", () => {
+    const now = Date.UTC(2026, 11, 23, 9);
+    const zone = "Europe/London";
+    const some = (...of: string[]) => fc.constantFrom(...of);
+    const line = fc.record({
+      before: some("dentist", "看牙医", "report 2", "ring Bob :)", "run `f( x )`", "15:00 vet"),
+      open: some(" (", "(", "（", "【"),
+      lead: some(
+        "check on ",
+        "due ",
+        "after ",
+        "",
+        "ask Ann, ",
+        "看 ",
+        "[[Ann]] ",
+        "🎂 ",
+        "3pm, ",
+        "3pm, on ",
+      ),
+      day: some("Dec 26", "26 Dec", "Saturday", "tomorrow", "12月26日", "2026-12-26", "Sat 26 Dec"),
+      time: some("", "", " 3pm", " at 14:30", "下午三点", " 9am sharp", ", 3pm", " - 3pm", ",3pm"),
+      after: some(
+        "",
+        " with Ann",
+        "看看",
+        ", bring card",
+        "'s talk",
+        " (big one)",
+        " https://a.com",
+      ),
+      end: some("", " today", " and pay", " ^ab12", " #teeth"),
+    });
+    fc.assert(
+      fc.property(line, (l) => {
+        const shut = { "(": ")", "（": "）", "【": "】" }[l.open.trim()] as string;
+        const words = `${l.before}${l.open}${l.lead}${l.day}${l.time}${l.after}${shut}${l.end}`;
+        const o = offerFor({ line: `- [ ] ${words}`, typedAt: now, now, zone });
+        if (!o) return;
+        const left = o.line.slice(6);
+        const marks = (s: string) => s.replace(/\[\[[^\]]*\]\]|[^()（）【】]/g, "");
+        // The brackets as they were, or gone with a day that was all they held.
+        if (marks(left) !== marks(words)) expect(left).not.toMatch(/[(（【][^)）】]*$/);
+        const outside = left.replace("`f( x )`", "");
+        expect(outside).not.toMatch(/[(（【]\s*[)）】]|\s[)）】]|[(（【]\s/);
+        if (l.before.includes("`")) expect(left).toContain(l.before);
+        const lead = l.lead.startsWith("3pm") ? "" : l.lead.replace(/\b(?:on|ask)\b/g, "").trim();
+        for (const w of [lead, l.after.trim()]) if (w) expect(left).toContain(w);
+        const t = readTasks("Note.md", o.line, () => undefined)[0];
+        expect([t?.day, t?.time]).toEqual([o.day, o.time]);
+      }),
+      params,
+    );
+  });
 });

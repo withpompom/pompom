@@ -6,6 +6,7 @@
 // beside the old generation, which keeps answering until the new one is complete.
 import { join } from "node:path";
 import Database from "better-sqlite3";
+import { DamagedDatabase, isDamage } from "../platform/damaged-database.ts";
 import { privateDatabase } from "../platform/private.ts";
 import { DIM, quantise, unquantise } from "./maths.ts";
 import { SCRIPTS, type Script } from "./passages.ts";
@@ -66,16 +67,30 @@ export class VectorStore {
     this.db = o.readonly
       ? new Database(file, { readonly: true, fileMustExist: true })
       : new Database(privateDatabase(file));
-    this.db.pragma("busy_timeout = 5000");
-    if (o.readonly) {
-      // A file of the first layout, not yet upgraded by a writer: read as it is (Claude review).
-      this.#hasDim = this.#has("gens", "dim");
-      this.#hasScale = this.#has("passages", "scale");
-      return;
+    // A damaged file (not a database, or cut short) is said in plain words naming it, and its
+    // handle closed, rather than "Something went wrong" (v0.1.0).
+    try {
+      this.db.pragma("busy_timeout = 5000");
+      if (o.readonly) {
+        // A file of the first layout, not yet upgraded by a writer: read as it is (Claude review).
+        this.#hasDim = this.#has("gens", "dim");
+        this.#hasScale = this.#has("passages", "scale");
+        return;
+      }
+      this.db.pragma("journal_mode = WAL");
+      this.db.pragma("synchronous = NORMAL");
+      this.#ensure();
+    } catch (error) {
+      // Only a damaged file's handle is closed here: on any other error the handle stays as it
+      // was before (a migration cut short is looked at through it).
+      if (!isDamage(error)) throw error;
+      try {
+        this.db.close();
+      } catch {
+        // Closing a damaged handle can fail too; the damage is the one to say.
+      }
+      throw new DamagedDatabase(file, "cache", { cause: error });
     }
-    this.db.pragma("journal_mode = WAL");
-    this.db.pragma("synchronous = NORMAL");
-    this.#ensure();
   }
 
   #hasDim = true;

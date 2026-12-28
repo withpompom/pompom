@@ -3,6 +3,7 @@ import { readFileSync, rmSync, statSync } from "node:fs";
 import { join } from "node:path";
 import Database from "better-sqlite3";
 import { machineDir } from "../commands/config.ts";
+import { DamagedDatabase, isDamage } from "../platform/damaged-database.ts";
 import { privateDatabase, writePrivateFile } from "../platform/private.ts";
 
 /** Who holds a vault's lock, for messages. Written beside the lock; only a hint. */
@@ -72,6 +73,9 @@ export class VaultLock {
         const heldBy = readHolder(file);
         return heldBy ? { heldBy } : {};
       }
+      // A lock is an empty file; one SQLite says is damaged is named, in plain words (v0.1.0 said
+      // "Something went wrong").
+      if (isDamage(error)) throw new DamagedDatabase(file, "lock", { cause: error });
       throw error;
     }
     const holder: LockHolder = { pid: process.pid, purpose, since: new Date().toISOString() };

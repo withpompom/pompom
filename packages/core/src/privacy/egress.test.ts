@@ -8,6 +8,7 @@ import { afterEach, beforeEach, describe, expect, test } from "vitest";
 import { z } from "zod";
 import { Context, type ContextOptions } from "../commands/context.ts";
 import { type Command, CommandError, type ErrorCode, PlainError } from "../commands/registry.ts";
+import { updateCommand } from "../commands/update-commands.ts";
 import { type ModelTransport, useTicket } from "../models/call.ts";
 import { bundleText } from "../models/context.ts";
 import { SearchIndex } from "../search/store.ts";
@@ -390,6 +391,14 @@ describe("the terminal without the grant", () => {
     expect(granted.message).toBe("Secret changed");
   });
 
+  test("update on an install it does not own says why, without the grant too (Homebrew, 23 December 2026)", async () => {
+    // Not the install script's install (the repository here, Homebrew on Day 0): Pompom's own fixed
+    // words, never only "That was refused.".
+    const check = await runForClient(updateCommand, cliCtx(), { check: true }).catch((e) => e);
+    expect(check).toBeInstanceOf(PlainError);
+    expect(check.message).toMatch(/^This Pompom was not installed by Pompom's install line/);
+  });
+
   test("a scoped write is settled before the last checks, a read is not", async () => {
     let settled = 0;
     const settle = async () => {
@@ -460,7 +469,7 @@ describe("the terminal without the grant", () => {
       "pompom.yaml",
       `${YAML}notifications: "off"\nmigrations:\n${[
         ["aaaa", "1", "quiet: [aaaaaaaaaaaaaaaa]"],
-        ["bbbb", "2", "undone: true, quiet: [bbbbbbbbbbbbbbbb]"],
+        ["bbbb", "2", "undone: true, quiet: [bbbbbbbbbbbbbbbb], keptQuiet: [eeeeeeeeeeeeeeee]"],
         ["cccc", "3", "note: none"],
         ["dddd", "4", "quiet: [dddddddddddddddd]"],
       ]
@@ -501,7 +510,7 @@ describe("the terminal without the grant", () => {
       now: NOW,
       hasNow: true,
       missed: ["k-missed"],
-      quiet: ["aaaaaaaaaaaaaaaa", "dddddddddddddddd"],
+      quiet: ["aaaaaaaaaaaaaaaa", "dddddddddddddddd", "eeeeeeeeeeeeeeee"],
       notifications: "off",
       open: ["k-missed", "k-open"],
       focus: { started: NOW, ends: NOW + 600_000 },

@@ -113,7 +113,7 @@ describe("the mascot page", () => {
     expect(bar(read("index.html")).match(/<nav\b[\s\S]*?<\/nav>/)?.[0]).toMatch(
       /<a class="to-mascot" href="\/mascot\/">.*Mascot<\/a>/,
     );
-    expect(bar(page())).toMatch(/<a class="button go" href="\/preview\/">Install<\/a>/);
+    expect(bar(page())).toMatch(/<a class="button go" href="\/install">Install<\/a>/);
   });
 
   it("links to the official logos from the home footer and the mascot navigation", () => {
@@ -161,9 +161,8 @@ describe("the mascot page", () => {
           seen.add(ref);
           continue;
         }
-        // The preview page is served by its own function, from outside the public folder.
-        if (ref === "/preview/") {
-          expect(existsSync(join(pub, "..", "functions", "preview", "[[path]].js"))).toBe(true);
+        if (ref === "/install") {
+          expect(statSync(join(pub, "install.html")).isFile()).toBe(true);
           continue;
         }
         const file = url.pathname.endsWith("/") ? `${url.pathname}index.html` : url.pathname;

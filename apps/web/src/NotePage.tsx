@@ -9,6 +9,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { fileEmbed } from "../../../packages/core/src/links/file-link.ts";
+import { dayPlaces, withoutCodes } from "../../../packages/core/src/tasks/shown-words.ts";
 import { AgentNoteLine } from "./AgentNoteLine.tsx";
 import { AgentPropertiesLine } from "./AgentPropertiesLine.tsx";
 import { AliasLine } from "./AliasLine.tsx";
@@ -23,6 +24,7 @@ import {
   type SearchResult,
 } from "./api.ts";
 import { countOpen } from "./atHand.ts";
+import { groupByNote } from "./backlinkGroups.ts";
 import { Breakable } from "./breakable.tsx";
 import { takeBroughtFrom } from "./brought.ts";
 import { Contents, type ContentsRow, type Resume } from "./Contents.tsx";
@@ -53,6 +55,7 @@ import {
   openingRender,
 } from "./live/LiveEditor.tsx";
 import { carrySeen } from "./live/margin.ts";
+import { newRowsGone } from "./live/newRowWatch.ts";
 import { sameOutline } from "./live/sections.ts";
 import { noteLength } from "./live/selectionBar.ts";
 import {
@@ -64,10 +67,10 @@ import {
   stillOffered,
 } from "./live/tablePrivate.ts";
 import {
-  announceMoved,
   endFollow,
   followingFrom,
   followingTo,
+  followMovedElsewhere,
   followNote,
   type Moved,
   type MoveQuestion,
@@ -102,17 +105,20 @@ import { carryNote, findResting, isLong, keepResting, readResting } from "./resu
 import {
   atNote,
   cameBack,
+  closePreview,
   dayName,
   leaveTo,
   MOVE_ANSWERED,
   moveInPlace,
+  nameNotOpened,
   noteHref,
-  notePageHref,
   parseRoute,
+  withoutPreview,
 } from "./route.ts";
 import { Hold as SettleHold } from "./settle.ts";
 import { touchOnly } from "./touchOnly.ts";
 import type { TypedBefore } from "./typed-ahead.ts";
+import { typedFollow } from "./typed-into.ts";
 import { usePiece } from "./usePiece.ts";
 import { printPage } from "./windowPrint.ts";
 import { windowTitle } from "./windowTitle.ts";
@@ -145,18 +151,8 @@ function propertyNames(text: string | undefined): string[] {
     .filter((n) => n !== "id" && n !== "days_section");
 }
 
-function Peek({
-  path,
-  close,
-  words,
-  row,
-}: {
-  path: string;
-  /** Where Close goes: the page under the peek, without it. */
-  close: string;
-  words?: string;
-  row?: string;
-}) {
+/** A note read beside the page, in its side rail. */
+export function Peek({ path, words, row }: { path: string; words?: string; row?: string }) {
   const [shown, setShown] = useState<Rendered | undefined>();
   const [missing, setMissing] = useState(false);
   const body = useRef<HTMLDivElement>(null);
@@ -219,7 +215,15 @@ function Peek({
           <a className="peek-button" href={noteHref(path)}>
             Open
           </a>
-          <a className="peek-button" href={close}>
+          <a
+            className="peek-button"
+            href={withoutPreview()}
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+              e.preventDefault();
+              closePreview();
+            }}
+          >
             Close
           </a>
         </div>
@@ -248,23 +252,8 @@ function wordsShown(path: string, signal: AbortSignal): Promise<void> {
   });
 }
 
-/** One card per linking note, holding each distinct passage that links here. */
 /** A row in Backlinks shows at most this many of its cells: a wide table stays a calm card. */
 const PAIRS_SHOWN = 6;
-type Passage = { text: string; raws: string[]; row?: Links["backlinks"][number]["row"] };
-function groupByNote(backlinks: Links["backlinks"]): [string, Passage[]][] {
-  const groups = new Map<string, Passage[]>();
-  for (const b of backlinks) {
-    const texts = groups.get(b.from) ?? [];
-    // The same words in another table of the note are another passage.
-    const same = texts.find((t) => t.text === b.text && t.row?.in === b.row?.in);
-    if (same) same.raws.push(b.raw);
-    else texts.push({ text: b.text, raws: [b.raw], ...(b.row ? { row: b.row } : {}) });
-    groups.set(b.from, texts);
-  }
-  return [...groups];
-}
-
 /** Unlinked mentions by the note they are in, in the order found, each passage once. */
 function mentionsByNote(mentions: Links["unlinked"]): [string, Links["unlinked"]][] {
   const groups = new Map<string, Links["unlinked"]>();
@@ -453,7 +442,8 @@ function Marked({
           // biome-ignore lint/suspicious/noArrayIndexKey: parts of one fixed string
           <mark key={i}>{as?.forms.has(p.toLowerCase()) ? as.day : p}</mark>
         ) : (
-          p
+          // A link to a daily note other than this one, said as its day.
+          dayPlaces(p)
         ),
       )}
     </>
@@ -473,9 +463,9 @@ export function NotePage({
   compact = false,
   after,
   typedBefore,
+  opening,
   railTop,
   peekFirst,
-  peekClose,
   focus,
   onEdit,
   onGone,
@@ -507,12 +497,12 @@ export function NotePage({
   after?: ReactNode;
   /** Words typed before the note was there, for its editor (typed-ahead.ts). */
   typedBefore?: TypedBefore;
+  /** Shown until the note is read, in place of "Opening…": the page it was made under. */
+  opening?: ReactNode;
   /** Shown first in the side rail, such as the day's Do card. */
   railTop?: ReactNode;
   /** The peek above `railTop`, as on Today, where the To do card heads the rail. */
   peekFirst?: boolean;
-  /** Where the peek's Close goes; the note's own page by default. */
-  peekClose?: string;
   /** Put the cursor in the note when it opens, as on a note page; Today asks for it when it started the note. */
   focus?: boolean;
   /** Each change to the note's text in its editor: typed, pasted, dropped or undone. */
@@ -540,6 +530,8 @@ export function NotePage({
    */
   unsaved?: { current: (() => boolean) | undefined };
 }) {
+  /** Today and a day's page have the To do card above Backlinks: its tasks are not said twice. */
+  const withoutTodo = railTop !== undefined;
   const [note, setNote] = useState<Rendered | undefined>();
   // Just brought in from outside the vault: said once in the top line, until the note is next
   // opened (3 December 2026). A peek or a card never takes it.
@@ -617,7 +609,11 @@ export function NotePage({
       path: p,
       seq: ++linksAsked.current,
       // An answer that never comes (a connection stuck through sleep) gives the slot up.
-      answer: call<Links>("links", { note: p, mentions: false }, AbortSignal.timeout(10_000)),
+      answer: call<Links>(
+        "links",
+        { note: p, mentions: false, withoutTodo },
+        AbortSignal.timeout(10_000),
+      ),
     };
     linksFlight.current = flight;
     linksAgain.current = false;
@@ -979,6 +975,10 @@ export function NotePage({
   const holdTurn = useRef(0);
   /** Turns whose change was over while a newer one was still being asked for. */
   const turnsOver = useRef(new Set<number>());
+  /** Changes that began with beforeChange, until their afterChange. */
+  const heldTurns = useRef<{ turn: number; was: { turn: number; changing: boolean } }[]>([]);
+  /** What each turn found when it was taken. */
+  const turnBefore = useRef(new Map<number, { turn: number; changing: boolean }>());
   useMoveHold(path, holdNow);
   /** Related's list: dropped while on its way as a rename or move begins, asked again as it ends. */
   const stopRelated = useRef<{ stop: () => void; resume: () => void } | undefined>(undefined);
@@ -1058,6 +1058,9 @@ export function NotePage({
     setLinks(undefined);
     setMentions(undefined);
     setTrashed(undefined);
+    // What was said of the note left ("Not saved: this note is no longer at ...") is not this one's.
+    setNotice(undefined);
+    setKept(false);
     setRenamed((r) => (r && r.to === path ? r : undefined));
     setBlockToMove(undefined);
     setBlockMoved(undefined);
@@ -1191,7 +1194,7 @@ export function NotePage({
       : {
           seq: ++linksAsked.current,
           answer: here.then(() =>
-            call<Links>("links", { note: path, mentions: false }, ctl.signal),
+            call<Links>("links", { note: path, mentions: false, withoutTodo }, ctl.signal),
           ),
         };
     // Links that fail in passing are asked again, each try waiting longer, so a first opening
@@ -1308,39 +1311,46 @@ export function NotePage({
       // the words in it are never swapped for an error (agent users, K0003). So is a first
       // opening, a few times, before the page says it could not.
       const passing = e instanceof CommandFailed && e.code === "unavailable";
-      if (!missing && (loadedFor.current === path || (passing && tries.current < 5))) {
+      const soon = () => {
         tries.current++;
         const again = setTimeout(() => setReload((n) => n + 1), againAfter(tries.current));
         ctl.signal.addEventListener("abort", () => clearTimeout(again));
+      };
+      if (!missing && (loadedFor.current === path || (passing && tries.current < 5))) {
+        soon();
         return;
       }
       // Gone from under unsaved words (renamed, moved or removed outside this tab): the editor
       // and the words stay, with what happened said, never swapped for "There is no note" (hunt
       // W, 14 November 2026: the words went from the screen with nothing said).
       // The editor's own judgement, the one Today asks too, so both agree (Codex's review of fault C).
-      if (missing && loadedFor.current === path) {
-        if (liveControl.current?.unsaved()) {
-          liveControl.current.detach();
-          setKept(true);
-          setNotice(
-            `Not saved: this note is no longer at ${path}; it was renamed, moved or removed outside this tab. Your text is kept here, to copy into a note.`,
-          );
-          return;
-        }
-      }
+      const keptHere = () => {
+        if (!missing || loadedFor.current !== path || !liveControl.current?.unsaved()) return false;
+        liveControl.current.detach();
+        setKept(true);
+        setNotice(
+          `Not saved: this note is no longer at ${path}; it was renamed, moved or removed outside this tab. Your text is kept here, to copy into a note.`,
+        );
+        return true;
+      };
+      if (keptHere()) return;
       const say = () => {
+        if (!compact && heading === undefined) nameNotOpened(path);
+        // Words typed while the note was looked for elsewhere stay too (Codex, 17 December 2026).
+        if (keptHere()) return;
         if (missing && goneNow.current) {
           goneNow.current();
           return;
         }
         setError(missing ? `There is no note at ${path}.` : e.message);
+        typedBefore?.unread();
         setFind(missing);
       };
       // Opened with its name's accents written the other way: the page goes to the note's own
       // address (otherAccents.ts). Never once a note has shown here: its editor may hold words.
       // Words kept under this address stay under it: they may be another note's, now gone.
       const held = () => loadedFor.current === path || liveControl.current !== undefined;
-      if (!missing || compact || heading !== undefined || held()) {
+      if (!missing || compact || heading !== undefined) {
         say();
         return;
       }
@@ -1354,29 +1364,67 @@ export function NotePage({
           now.path !== path
         );
       };
-      noteInUsualAccents(path, (note) =>
-        call<Rendered>("render", { note, target: "app", parts: "text" }, ctl.signal).then(
-          (n) => n.path,
-        ),
-      ).then(
-        (usual) => {
-          if (left() || held()) return;
-          if (usual === undefined) return say();
-          // The note asked for came meanwhile: it is read here, a few times at most.
-          if (usual === path) {
-            if (tries.current >= 5) return say();
-            tries.current++;
-            return setReload((n) => n + 1);
+      const otherwise = () => {
+        if (held()) return say();
+        noteInUsualAccents(path, (note) =>
+          call<Rendered>("render", { note, target: "app", parts: "text" }, ctl.signal).then(
+            (n) => n.path,
+          ),
+        ).then(
+          (usual) => {
+            if (left() || held()) return;
+            if (usual === undefined) return say();
+            // The note asked for came meanwhile: it is read here, a few times at most.
+            if (usual === path) {
+              if (tries.current >= 5) return say();
+              tries.current++;
+              return setReload((n) => n + 1);
+            }
+            // The place asked for, the preview and the marks go along, as the address has them now.
+            const to = atNote(usual, location.hash);
+            // Nothing was shown or written at this path: no session of its history to end.
+            movedAway.current = true;
+            moveInPlace(to);
+            location.replace(to);
+          },
+          (e2: Error) => {
+            if (!left() && !held()) failed(e2);
+          },
+        );
+      };
+      // A day whose note went is the day's page to say.
+      if (goneNow.current) {
+        otherwise();
+        return;
+      }
+      // Moved in Pompom since this address was made (Back, a capture's note, another tab): the
+      // page follows the recorded move, never a name (12 December 2026).
+      call<{ movedTo?: string }>("recent check", { path, once: true }, ctl.signal).then(
+        async ({ movedTo: to }) => {
+          if (left()) return;
+          if (!to) return otherwise();
+          if (loadedFor.current === path) {
+            // Words typed while it was asked: the note is read again, and they stay on the
+            // screen as above. With none, the page goes on as it is, in its editor.
+            if (liveControl.current?.unsaved()) return setReload((n) => n + 1);
+            carrySeen(path, to);
+            carryNote(path, to);
+            return followMovedElsewhere(path, to);
           }
-          // The place asked for, the preview and the marks go along, as the address has them now.
-          const to = atNote(usual, location.hash);
-          // Nothing was shown or written at this path: no session of its history to end.
+          if (held()) return say();
+          await drafts.carry(path, to).catch(() => {});
+          if (left() || held()) return;
+          typedFollow(path, to);
           movedAway.current = true;
-          moveInPlace(to);
-          location.replace(to);
+          const on = atNote(to, location.hash);
+          moveInPlace(on);
+          location.replace(on);
         },
-        (e2: Error) => {
-          if (!left() && !held()) failed(e2);
+        () => {
+          if (left()) return;
+          // Not known whether it was moved: asked again, never guessed from its name's accents.
+          if (tries.current < 5) soon();
+          else say();
         },
       );
     };
@@ -1397,7 +1445,10 @@ export function NotePage({
       tries.current = 0;
       show(n, l);
     }, failed);
-    return () => ctl.abort();
+    return () => {
+      ctl.abort();
+      if (!compact && heading === undefined) nameNotOpened(undefined, path);
+    };
   }, [path, relevant, reload]);
 
   useEffect(() => {
@@ -1457,6 +1508,7 @@ export function NotePage({
     stopRelated.current?.resume();
     // In place of the gone note's entry, so Back does not lead to it (as the rename Undo follows).
     // Pompom's own way home after the note is gone: drawn in place (docs/stale-page-plan.md, 3).
+    newRowsGone();
     moveInPlace("#/");
     location.replace(`${location.pathname}${location.search}#/`);
     return undefined;
@@ -1674,18 +1726,29 @@ export function NotePage({
   const takeTurn = () => {
     const was = { turn: holdTurn.current, changing: changing.current };
     const turn = ++holdTurn.current;
+    turnBefore.current.set(turn, was);
     changing.current = true;
     return { turn, was };
   };
-  /** The words could not be saved, so nothing is changed: the hold is the earlier one's again. */
-  const giveUp = ({ turn, was }: ReturnType<typeof takeTurn>) => {
-    if (holdTurn.current !== turn) return;
-    holdTurn.current = was.turn;
-    // An earlier change still under way keeps the note held, and lets it go itself.
-    if (was.changing && !turnsOver.current.delete(was.turn)) return;
+  /**
+   * A change is over (done, cancelled, or its words could not be saved): the note is let go, unless
+   * another holds it: a newer one, which lets go in its turn, or an earlier one still under way.
+   */
+  const over = ({ turn, was }: ReturnType<typeof takeTurn>, free = true) => {
+    if (holdTurn.current !== turn) {
+      turnsOver.current.add(turn);
+      return;
+    }
+    // Back to the last change before it that is not over.
+    let back = was;
+    while (back.changing && turnsOver.current.delete(back.turn))
+      back = turnBefore.current.get(back.turn) ?? { turn: back.turn, changing: false };
+    holdTurn.current = back.turn;
+    if (back.changing) return;
     changing.current = false;
-    if (was.changing) liveControl.current?.setLocked(false);
+    if (free) liveControl.current?.setLocked(false);
     stopRelated.current?.resume();
+    // Changes that came in while held were not looked at: look now.
     setReload((n) => n + 1);
   };
   const hold: Hold = {
@@ -1695,20 +1758,17 @@ export function NotePage({
       stopRelated.current?.stop();
       dropNoteFiles(path);
       const c = liveControl.current;
-      if (!c) return true;
-      if (!(await c.flush())) {
-        giveUp(mine);
+      if (c && !(await c.flush())) {
+        over(mine);
         return false;
       }
-      c.setLocked(true);
+      c?.setLocked(true);
+      heldTurns.current.push(mine);
       return true;
     },
     afterChange: () => {
-      changing.current = false;
-      liveControl.current?.setLocked(false);
-      stopRelated.current?.resume();
-      // Changes that came in while held were not looked at: look now.
-      setReload((n) => n + 1);
+      const mine = heldTurns.current.pop();
+      if (mine) over(mine);
     },
     // One move's hold, bound to the editor it held and to its turn: released late (the move was
     // answered after another note was opened and a newer move began), it frees nothing newer.
@@ -1718,7 +1778,7 @@ export function NotePage({
       dropNoteFiles(path);
       const c = liveControl.current;
       if (c && !(await c.flush())) {
-        giveUp(mine);
+        over(mine);
         return false;
       }
       c?.setLocked(true);
@@ -1726,14 +1786,7 @@ export function NotePage({
       return () => {
         if (released) return;
         released = true;
-        if (holdTurn.current !== mine.turn) {
-          turnsOver.current.add(mine.turn);
-          return;
-        }
-        changing.current = false;
-        if (liveControl.current === c) c?.setLocked(false);
-        stopRelated.current?.resume();
-        setReload((n) => n + 1);
+        over(mine, liveControl.current === c);
       };
     },
   };
@@ -1794,7 +1847,7 @@ export function NotePage({
         ) : null}
       </p>
     );
-  if (!note) return <Opening key={path} className="status" />;
+  if (!note) return opening ?? <Opening key={path} className="status" />;
   const names = [note.title, ...note.meta.aliases];
   // A link may name the note by its path ("Daily/2026-10-20").
   const linkNames = [note.path.replace(/\.md$/i, ""), ...names];
@@ -1900,12 +1953,7 @@ export function NotePage({
   // Preview: a note read beside this one, in the side rail (on Today above the To do card).
   const peekCard =
     peek && peek !== path ? (
-      <Peek
-        path={peek}
-        close={peekClose ?? notePageHref(path)}
-        {...(words ? { words } : {})}
-        {...(row ? { row } : {})}
-      />
+      <Peek path={peek} {...(words ? { words } : {})} {...(row ? { row } : {})} />
     ) : null;
   return (
     <div className={`note-layout${compact ? " compact" : ""}`}>
@@ -2413,6 +2461,11 @@ export function NotePage({
         <Rail
           label={railTop ? "To do, links and history" : "Links and history"}
           count={links?.backlinkCount}
+          {...(peekCard
+            ? {
+                preview: JSON.stringify([peek, words, row]),
+              }
+            : {})}
         >
           {peekFirst ? peekCard : null}
           {railTop}
@@ -2423,9 +2476,13 @@ export function NotePage({
               <>
                 {links.backlinks.length === 0 ? (
                   <p className="rail-empty">
-                    {links.echoed
-                      ? "Linked only from the echoes below."
-                      : "No notes link here yet."}
+                    {links.inTodo && links.echoed
+                      ? "Linked only from To do and the echoes below."
+                      : links.inTodo
+                        ? "Linked only from the tasks in To do."
+                        : links.echoed
+                          ? "Linked only from the echoes below."
+                          : "No notes link here yet."}
                   </p>
                 ) : null}
                 {groupByNote(links.backlinks).map(([from, texts]) => (
@@ -2486,6 +2543,9 @@ export function NotePage({
                   <p className="rail-empty">
                     and {links.backlinkCount - links.backlinks.length} more
                   </p>
+                ) : null}
+                {links.inTodo && links.backlinks.length > 0 ? (
+                  <p className="rail-empty">{links.inTodo} more in To do</p>
                 ) : null}
               </>
             ) : (
@@ -2599,7 +2659,7 @@ export function NotePage({
                         </span>
                       ) : (
                         <span className="backlink-text">
-                          <Marked text={m.text} names={names} />
+                          <Marked text={withoutCodes(m.text)} names={names} />
                         </span>
                       )}
                       {m.at !== undefined && m.hash ? (

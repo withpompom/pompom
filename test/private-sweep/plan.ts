@@ -447,6 +447,7 @@ export const MACHINE: Record<string, { does: string; how: "safe" | "refusal" | "
   "folder rename": { does: "previews a vault folder rename", how: "safe" },
   "folder move": { does: "previews moving a vault folder", how: "safe" },
   "folder trash": { does: "previews moving a vault folder to the trash", how: "safe" },
+  "examples remove": { does: "moves the example notes to the vault's trash", how: "safe" },
   "files move": { does: "previews moving files in the vault", how: "safe" },
   "file path": { does: "checks a vault path and its link", how: "safe" },
   "trash search": { does: "searches the vault's trash index", how: "safe" },

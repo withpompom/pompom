@@ -7,6 +7,7 @@
 // while another program holds it), and renames the copy into place. Every read goes
 // through readReached, so a name swapped for a link between the check and the read is caught; the
 // folder is checked to be the same folder before the copy and before the rename.
+
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash, randomBytes } from "node:crypto";
 import {
@@ -32,6 +33,7 @@ import { userInfo } from "node:os";
 import { basename, dirname, join } from "node:path";
 import { platform } from "../platform/platform.ts";
 import type { SystemName } from "../platform/types.ts";
+import { savedAsUtf8 } from "../write/saved-as-utf8.ts";
 import { type EarlierSaves, fsyncDir, writeAll } from "./earlier.ts";
 import { folderId, hereIs, inFolder, ReachMoved, readCapped, readReached } from "./reach.ts";
 import { askDownload, isDataless, onNetworkVolume } from "./volumes.ts";
@@ -337,6 +339,8 @@ export function readOpened(real: string, otherVault?: string): OpenedText {
   } else if (crlf > 0 || bareCr > 0) {
     readOnly ??= "This file mixes line endings, so Pompom shows it read only.";
   }
+  // UTF-16 with no mark reads as plain letters with empty bytes between: words typed there would be lost.
+  if (!savedAsUtf8(bytes)) readOnly ??= "This file is not saved as UTF-8 text, so it is read only.";
   // A second byte-order mark, or one left in the text, cannot be kept byte for byte.
   if (text.startsWith("﻿")) readOnly ??= "This file starts with two byte-order marks.";
   if (otherVault) readOnly ??= OBSIDIAN;

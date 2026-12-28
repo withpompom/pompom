@@ -48,4 +48,26 @@ describe("reading the article out of a page", () => {
     expect(got.tried).toEqual([]);
     if (got.ok) expect(got.content).not.toMatch(/<script|onerror|<iframe/i);
   }, 30_000);
+
+  // In a process of its own: a worker thread past its memory limit could end this whole process, as
+  // it ended the server (25 December 2026). Each of these did, on macOS, before.
+  test.each([
+    ["two megabytes of open paragraphs", "<p>a", 2],
+    ["three megabytes of open paragraphs", "<p>a", 3],
+    ["nine megabytes of bold letters", "<b>a</b>", 9],
+    ["a megabyte of open brackets", "<", 1],
+  ])(
+    "a page that takes all the memory it may is refused, and this process lives: %s",
+    async (_, piece, mb) => {
+      const got = await extract({
+        url: "https://example.com/huge",
+        html: page(piece.repeat((mb * 1024 * 1024) / piece.length)),
+      });
+      expect(got).toEqual({ ok: false, message: expect.any(String), tried: [] });
+      expect(
+        (await extract({ url: "https://example.com/", html: page("<p>Still here.</p>") })).ok,
+      ).toBe(true);
+    },
+    60_000,
+  );
 });

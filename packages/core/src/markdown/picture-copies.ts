@@ -28,6 +28,7 @@ import {
 } from "node:fs/promises";
 import { platform } from "node:os";
 import { join } from "node:path";
+import { kindOf } from "../capture/picture-bytes.ts";
 import { powershellPath } from "../platform/windows-programs.ts";
 
 /** The widths a preview is made at: the one asked for is rounded up to these, so few are kept. */
@@ -37,6 +38,52 @@ export const PREVIEW_WIDTHS = [480, 960, 1440, 1920, 2880] as const;
 const PREVIEWED = /\.(jpe?g|png|webp|avif|heic|heif|tiff?|bmp)$/i;
 const HEIC = /\.(heic|heif)$/i;
 
+/**
+ * Whether these bytes are a kind sharp is given: JPEG, PNG, WebP, TIFF (BigTIFF too) or AVIF, by
+ * the bytes alone, as sharp picks its decoder by them. The name is not asked: a WebP saved as
+ * `.jpg` is common and still gets its preview, and whoever made the bytes chose the name too.
+ * Anything else (GIF, SVG, libvips's own formats, HEIC's own) is shown as it is (0.1.1, package
+ * audit of 23 December 2026).
+ */
+export function decodable(bytes: Buffer): boolean {
+  const kind = kindOf(bytes);
+  if (kind !== null && kind !== "gif") return true;
+  const head = bytes.toString("latin1", 0, 4);
+  if (head === "II*\0" || head === "MM\0*" || head === "II+\0" || head === "MM\0+") return true;
+  return avif(bytes);
+}
+
+/**
+ * An AVIF picture: an ISO file whose file-type box names the AVIF brand (as its major brand or among
+ * those it is compatible with, read as far as libvips reads them) and no HEVC one, so an iPhone
+ * picture's HEVC image dressed as AVIF never reaches sharp's HEIF decoder.
+ */
+function avif(b: Buffer): boolean {
+  if (b.length < 16 || b.toString("latin1", 4, 8) !== "ftyp") return false;
+  const end = Math.min(b.readUInt32BE(0), b.length, 2048);
+  const brands = [b.toString("latin1", 8, 12)];
+  for (let at = 16; at + 4 <= end; at += 4) brands.push(b.toString("latin1", at, at + 4));
+  return (
+    brands.some((x) => x === "avif" || x === "avis") &&
+    !brands.some((x) => /^(heic|heix|heim|heis|hevc|hevx|hevm|hevs)$/.test(x))
+  );
+}
+
+/**
+ * The only decoders sharp may use, for the whole server: every other is blocked (GIF, SVG, PDF,
+ * libvips's own formats and any a later libvips adds), so a picture reaching one by mistake is
+ * refused, not decoded. Blocking a decoder blocks its file, buffer and stream forms with it.
+ */
+const ALLOWED = [
+  "VipsForeignLoadJpeg",
+  "VipsForeignLoadPng",
+  "VipsForeignLoadWebp",
+  "VipsForeignLoadTiff",
+  "VipsForeignLoadHeif",
+];
+
+/** Nor one of more channels than this (a scan's TIFF may have a few beyond colour and alpha). */
+const MOST_CHANNELS = 8;
 /** No picture larger than this is read for a copy: it is shown as it is. */
 const MOST_BYTES = 80 * 1024 * 1024;
 /** Nor one of more pixels than this (a 48-megapixel phone photo is well inside). */
@@ -149,13 +196,15 @@ export function systemHeicConverter(
   return null;
 }
 
-type Sharp = typeof import("sharp");
+type Sharp = typeof import("sharp").default;
 let sharpLoaded: Promise<Sharp | null> | undefined;
 /** sharp, loaded once on first use; null where it cannot load, so the originals are shown. */
 function loadSharp(): Promise<Sharp | null> {
   sharpLoaded ??= import("sharp").then(
     (m) => {
       const sharp = (m.default ?? m) as Sharp;
+      sharp.block({ operation: ["VipsForeignLoad"] });
+      sharp.unblock({ operation: ALLOWED });
       // One picture at a time each, so two copies made at once keep the server's other work going.
       sharp.concurrency(1);
       return sharp;
@@ -220,7 +269,14 @@ export class PictureCopies {
         const sharp = await loadSharp();
         if (!sharp) return null;
         const input = from ? await readFile(from.file) : bytes;
-        const image = sharp(input, { limitInputPixels: MOST_PIXELS, failOn: "none" });
+        // Bytes of a kind sharp is given (an iPhone picture's copy: a JPEG), or never decoded.
+        if (from ? kindOf(input) !== "jpg" : !decodable(input)) return null;
+        const image = sharp(input, {
+          limitInputPixels: MOST_PIXELS,
+          // sharp 0.35 refuses more than five channels by default; a scan's TIFF may have six.
+          limitInputChannels: MOST_CHANNELS,
+          failOn: "none",
+        });
         const meta = await image.metadata();
         // Turned a quarter, a photo's width is its height.
         const turned = (meta.orientation ?? 1) >= 5;
@@ -247,8 +303,12 @@ export class PictureCopies {
       // Too many pixels to draw: refused before the converter decodes it. Every image size its
       // header names counts (a thumbnail's is named too), the largest judged.
       if (largestNamed(bytes) > MOST_PIXELS) return null;
+      // Only an ISO picture file (HEIF, whatever its brands) goes to the system's converter: a TIFF
+      // or any other kind named `.heic` never reaches the system's own decoders that way.
+      if (bytes.toString("latin1", 4, 8) !== "ftyp") return null;
       const jpeg = await this.#converted(bytes);
-      if (!jpeg) return null;
+      // The converter's output is decoded only if it is the JPEG asked for.
+      if (!jpeg || kindOf(jpeg) !== "jpg") return null;
       const sharp = await loadSharp();
       const data = sharp
         ? await sharp(jpeg, { limitInputPixels: MOST_PIXELS, failOn: "none" })

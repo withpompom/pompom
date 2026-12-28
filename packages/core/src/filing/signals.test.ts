@@ -23,6 +23,11 @@ describe("topical support for a link (links round, 23 November 2026)", () => {
         .size,
     ).toBe(0);
     expect([...topicWords("我们一直没有喝岩茶")].sort()).toEqual(["喝岩", "岩茶"]);
+    expect(
+      [
+        ...topicWords("https://a.com/c，喝岩茶 <https://a.com/c，机器人> www.b.com/roasted，好"),
+      ].sort(),
+    ).toEqual(["喝岩", "岩茶"]);
     expect(topicWords("---\ntitle: Teapot\n---\nkettle").has("teapot")).toBe(false);
     // Reference links, their definitions, longer code spans and e-mail addresses too (Codex review).
     expect(

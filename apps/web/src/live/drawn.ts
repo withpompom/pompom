@@ -633,8 +633,20 @@ const colours = StateField.define<DecorationSet>({
 /** The kinds of block drawn whole, as Reading draws them. */
 const WHOLE = new Set(["callout", "table", "math", "diagram", "html", "embed"]);
 
-/** Heights seen for drawings, so the editor can expect them before it draws one again. */
+/**
+ * Heights seen for drawings, so the editor can expect them before it draws one again. By the HTML
+ * without its places in the text, which move with any change above it: a long table only moved was
+ * taken for a single line, and the page was then past its end (18 December 2026).
+ */
 const seenHeights = new Map<string, number>();
+const withoutPlaces = (html: string) =>
+  html.replace(/ data-(?:range|src|task)="\d+(?:-\d+)?"/g, "");
+/**
+ * A table's height for each line of its source, by its first line: what one is guessed by when its
+ * own words changed (a row). Tables alone: their rows are much the same, where two diagrams or
+ * callouts that start alike say nothing of each other's height.
+ */
+const seenLineHeights = new Map<string, number>();
 
 /** Whether a note's text and the parser's agree on every position: plain line ends, composed Unicode. */
 const plainPositions = (doc: string) => !doc.includes("\r") && doc.normalize("NFC") === doc;
@@ -737,8 +749,17 @@ class Drawn extends WidgetType {
     readonly item: ItemMark | null = null,
     /** A passage of the Echoes section: read-only, with no source to show (daysSection.ts). */
     readonly echo = false,
+    /** A table's first line, and how many lines it has: its height's guess. */
+    readonly like = "",
+    readonly lines = 1,
   ) {
     super();
+  }
+  /** What its height is kept by, worked out when first asked for. */
+  private still: string | undefined;
+  get seenBy() {
+    this.still ??= withoutPlaces(this.html);
+    return this.still;
   }
   eq(other: Drawn) {
     return (
@@ -776,7 +797,10 @@ class Drawn extends WidgetType {
     else box.removeAttribute("aria-label");
   }
   get estimatedHeight() {
-    return seenHeights.get(this.html) ?? -1;
+    const seen = seenHeights.get(this.seenBy);
+    if (seen !== undefined) return seen;
+    const line = seenLineHeights.get(this.like);
+    return line === undefined ? -1 : Math.round(line * this.lines);
   }
   toDOM(view: EditorView) {
     const box: HTMLElement = document.createElement(this.inline ? "span" : "div");
@@ -831,8 +855,12 @@ class Drawn extends WidgetType {
     const resize = new ResizeObserver(() => {
       // A diagram's height is kept once drawn, never its source text's while it waits: that is the
       // room it is given when it is made again (Windows blocker 2).
-      if (!box.querySelector("pre.mermaid:not([data-processed])"))
-        seenHeights.set(this.html, box.getBoundingClientRect().height);
+      // Nor is the nothing of a box not shown.
+      if (box.getClientRects().length && !box.querySelector("pre.mermaid:not([data-processed])")) {
+        const { height } = box.getBoundingClientRect();
+        seenHeights.set(this.seenBy, height);
+        if (this.like) seenLineHeights.set(this.like, height / this.lines);
+      }
       view.requestMeasure();
     });
     resize.observe(box);
@@ -841,7 +869,7 @@ class Drawn extends WidgetType {
       const drawing = drawDiagrams(box);
       // Not drawn before in this theme: its room held at its last drawn height meanwhile, so it
       // does not grow in view as it is drawn.
-      const room = seenHeights.get(this.html);
+      const room = seenHeights.get(this.seenBy);
       if (room && box.querySelector("pre.mermaid:not([data-processed])")) {
         box.style.minHeight = `${room}px`;
         void drawing.finally(() => box.style.removeProperty("min-height"));
@@ -1160,7 +1188,18 @@ function drawWhole(state: EditorState, blocks: MapBlock[]): DecorationSet {
     const shift = b.from - b.origin;
     out.push(
       Decoration.replace({
-        widget: new Drawn(b.html, b.kind, first.from, shift, false, selected, item, echo),
+        widget: new Drawn(
+          b.html,
+          b.kind,
+          first.from,
+          shift,
+          false,
+          selected,
+          item,
+          echo,
+          b.kind === "table" ? first.text : "",
+          end.number - first.number + 1,
+        ),
         block: true,
       }).range(first.from, end.to),
     );

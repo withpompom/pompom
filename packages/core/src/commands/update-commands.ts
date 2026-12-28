@@ -19,7 +19,7 @@ import {
 } from "../update/updater.ts";
 import { checkThisVersion } from "../update/version-check.ts";
 import { machineDir } from "./config.ts";
-import { CommandError, defineCommand } from "./registry.ts";
+import { CommandError, defineCommand, PlainError } from "./registry.ts";
 
 /** This program's install, when the install script made it; the repository never updates itself. */
 export function installHere(): Install | undefined {
@@ -27,6 +27,8 @@ export function installHere(): Install | undefined {
   return isBundle ? ownInstall(join(import.meta.dirname, "..")) : undefined;
 }
 
+// Pompom's own fixed words, naming no note: a PlainError, so a terminal without the Private grant
+// is told them too, never only "That was refused." (found with Homebrew on Day 0, 23 December 2026).
 const NOT_OURS =
   "This Pompom was not installed by Pompom's install line, so it does not update itself: the way it was installed updates it.";
 
@@ -89,7 +91,7 @@ export const updateCommand = defineCommand({
   needsVault: false,
   async run(_ctx, input) {
     const install = installHere();
-    if (!install) throw new CommandError("refused", NOT_OURS);
+    if (!install) throw new PlainError("refused", NOT_OURS);
     if (input.back) return goBack(install);
     // Asked for at the terminal: staged, then moved now; a running Pompom follows once its words
     // are saved (the server's own switch, which copies its records first).
@@ -226,7 +228,7 @@ export const updateSet = defineCommand({
   needsVault: false,
   async run(ctx, { on }) {
     const install = installHere();
-    if (!install) throw new CommandError("refused", NOT_OURS);
+    if (!install) throw new PlainError("refused", NOT_OURS);
     try {
       await setUpdates(install, on);
     } catch (error) {

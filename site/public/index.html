@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pompom - Memory, learning, and experience, in one notebook</title>
-<meta name="description" content="Memory, learning, and experience, in one notebook. Pompom remembers what matters, turns knowledge into insight, and helps you think clearly and make better decisions. Preview now on Mac, Linux and Windows.">
+<meta name="description" content="Memory, learning, and experience, in one notebook. Pompom remembers what matters, turns knowledge into insight, and helps you think clearly and make better decisions. Available for Mac, Linux and Windows.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://withpompom.com/">
@@ -89,7 +89,7 @@ a { color: inherit; }
   padding: 9px 12px; border-radius: 999px; transition: color .15s, background-color .15s;
 }
 .nav nav a:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
-/* The one link here that opens another page: an outline, so Preview stays the only filled button. */
+/* The one link here that opens another page: an outline, so Install stays the only filled button. */
 .nav nav .to-mascot {
   display: inline-flex; align-items: center; gap: 8px; box-sizing: border-box; height: 40px;
   margin-left: 8px; padding: 0 16px 0 9px; border: 1px solid var(--line); color: var(--ink);
@@ -181,7 +181,7 @@ section.night[id] { scroll-margin-top: 76px; }
   margin-top: 30px; text-align: center; text-wrap: balance;
   font: 15px/1.6 var(--sans); color: var(--muted);
 }
-/* The dot keeps with "Preview", and each icon with its name, when the line wraps on a narrow phone (22 November 2026) */
+/* The dot keeps with "Install Pompom", and each icon with its name, when the line wraps on a narrow phone (22 November 2026) */
 .soon .dot { display: inline-block; margin-right: 10px; vertical-align: 1px; }
 .soon b { font-weight: 600; color: var(--ink); }
 .soon a, .ending a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
@@ -344,14 +344,12 @@ h2 {
 footer { border-top: 1px solid var(--line); margin-top: 56px; padding: 26px 0 40px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; color: var(--soft); font-size: 14px; }
 .footer-name { font-weight: 600; }
 .footer-maker { margin-top: -8px; }
-.footer-maker a, .footer-logos { color: inherit; text-underline-offset: .2em; }
+.footer-licence { max-width: 54em; margin: 0; text-wrap: balance; }
+.footer-maker a, .footer-privacy, .footer-logos { color: inherit; text-underline-offset: .2em; }
 .footer-rule { width: 64px; border: 0; border-top: 1px solid var(--soft); opacity: .45; margin: 6px 0; }
-/* Pompom elsewhere (27 November 2026: "in a prominent place, bigger, eye-catching"): X and Discord (Discord replaced YouTube, 2 December 2026), and
-   GitHub, which opens at Christmas, so it is not a link yet and says so on hover, focus or a tap.
-   Three places: labelled buttons under the hero's Preview line, round marks beside Preview in the bar
-   (in the phone's menu on a narrow screen) and in the footer. */
+/* Social links in the hero, navigation, phone menu and footer. */
 .follow { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 22px; }
-.follow a, .follow .later {
+.follow a {
   display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 20px 0 16px; border-radius: 999px;
   border: 1px solid var(--line); background: var(--card); color: var(--ink); text-decoration: none;
   font: 600 15.5px/1 var(--sans); box-shadow: 0 1px 2px rgba(22,24,29,.05), 0 8px 20px -12px rgba(22,24,29,.25);
@@ -360,20 +358,18 @@ footer { border-top: 1px solid var(--line); margin-top: 56px; padding: 26px 0 40
 .follow svg { width: 22px; height: 22px; fill: currentColor; flex: none; }
 .follow .dc { --dc: #5865F2; }
 .follow a:hover { transform: translateY(-2px); border-color: var(--soft); box-shadow: 0 2px 4px rgba(22,24,29,.06), 0 14px 28px -12px rgba(22,24,29,.35); }
-.follow a:focus-visible, .follow .later:focus-visible, .marks .mark:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
-.follow .later { cursor: default; color: var(--muted); }
+.follow a:focus-visible, .marks .mark:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 .follow .short { display: none; }
 /* On a phone the three stay on one line: the logo says where, the word says what */
 @media (max-width: 560px) {
   .follow { gap: 8px; }
-  .follow a, .follow .later { height: 46px; padding: 0 15px 0 13px; gap: 8px; font-size: 15px; }
+  .follow a { height: 46px; padding: 0 15px 0 13px; gap: 8px; font-size: 15px; }
   .follow svg { width: 20px; height: 20px; }
   .follow .long { display: none; } .follow .short { display: inline; }
-  /* The label opens to the left, so it never reaches past a phone's edge */
-  .follow .later::after { left: auto; right: -2px; transform: translate(0, 4px); }
-  .follow .later:hover::after, .follow .later:focus::after { transform: translate(0, 0); }
 }
-.follow .later:hover, .follow .later:focus-visible { border-color: var(--soft); color: var(--ink); }
+@media (max-width: 365px) {
+  .follow a { padding-inline: 8px; gap: 5px; font-size: 14px; }
+}
 .marks { display: flex; gap: 8px; }
 .marks .mark {
   position: relative; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: 50%;
@@ -383,8 +379,6 @@ footer { border-top: 1px solid var(--line); margin-top: 56px; padding: 26px 0 40
 .marks svg { width: 18px; height: 18px; fill: currentColor; }
 .marks a.mark:hover { color: var(--ink); border-color: var(--soft); background: color-mix(in srgb, var(--ink) 5%, transparent); transform: translateY(-1px); }
 .marks a.mark[href*="discord"]:hover { --dc: #5865F2; }
-.marks .later { cursor: default; }
-.marks .later:hover, .marks .later:focus-visible { color: var(--ink); border-color: var(--soft); }
 .foot-marks { gap: 14px; margin: 4px 0 6px; }
 .foot-marks .mark { width: 52px; height: 52px; }
 .foot-marks svg { width: 22px; height: 22px; }
@@ -393,25 +387,7 @@ footer { border-top: 1px solid var(--line); margin-top: 56px; padding: 26px 0 40
 .sheet-marks svg { width: 21px; height: 21px; }
 .nav .nav-marks { margin-left: -12px; }
 @media (max-width: 1060px) { .nav .nav-marks { display: none; } }
-/* The label of what is not here yet: small, in ink, just above */
-.later { position: relative; }
-.later::after {
-  content: attr(data-tip); position: absolute; bottom: calc(100% + 10px); left: 50%;
-  transform: translate(-50%, 4px); white-space: nowrap; pointer-events: none; z-index: 2;
-  padding: 7px 12px; border-radius: 8px; background: var(--ink); color: var(--ground);
-  font: 500 13.5px/1.2 var(--sans); letter-spacing: .01em; opacity: 0; transition: opacity .16s, transform .16s;
-}
-.later::before {
-  content: ""; position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translate(-50%, 4px); z-index: 2;
-  border: 6px solid transparent; border-bottom: 0; border-top-color: var(--ink); opacity: 0; transition: opacity .16s, transform .16s;
-}
-.later:hover::after, .later:focus-visible::after, .later:focus::after,
-.later:hover::before, .later:focus-visible::before, .later:focus::before { opacity: 1; transform: translate(-50%, 0); }
-/* In the bar the label hangs below, so the top of the window never cuts it */
-.nav-marks .later::after { bottom: auto; top: calc(100% + 10px); transform: translate(-50%, -4px); }
-.nav-marks .later::before { bottom: auto; top: calc(100% + 4px); transform: translate(-50%, -4px); border: 6px solid transparent; border-top: 0; border-bottom-color: var(--ink); }
-.nav-marks .later:hover::after, .nav-marks .later:focus::after, .nav-marks .later:hover::before, .nav-marks .later:focus::before { transform: translate(-50%, 0); }
-@media (prefers-reduced-motion: reduce) { .follow a, .follow .later, .marks .mark, .later::after, .later::before { transition: none; } .follow a:hover, .marks a.mark:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .follow a, .marks .mark { transition: none; } .follow a:hover, .marks a.mark:hover { transform: none; } }
 .dedication { margin: 0; font: italic 400 17.5px/1.5 var(--serif); color: var(--muted); text-wrap: pretty; }
 
 .nowrap { white-space: nowrap; }
@@ -498,6 +474,7 @@ h3.sub { font: 500 clamp(26px, 3vw, 34px)/1.15 var(--serif); margin: 0; letter-s
 .feature .split { align-items: start; }
 .feature .split > * { min-width: 0; }
 .feature .intro { max-width: 30em; }
+#history small { display: block; margin-top: 12px; font-size: 15px; color: var(--muted); }
 .lead-sub { font: 500 clamp(30px, 3.8vw, 44px)/1.1 var(--serif); letter-spacing: -.015em; margin: 12px 0 0; }
 .lead-sub em { font-style: italic; font-weight: 400; }
 
@@ -642,16 +619,16 @@ h3.sub { font: 500 clamp(26px, 3vw, 34px)/1.15 var(--serif); margin: 0; letter-s
 }
 #command-bar button:enabled { cursor: pointer; }
 #command-bar button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
-:is(.hero-stories, .cb-stories):not([hidden]) {
+:is(.hero-stories, .cb-stories, .pg-stories):not([hidden]) {
   display: inline-flex; gap: 3px; padding: 3px; margin-top: 20px;
   background: var(--tint); border: 1px solid var(--line); border-radius: 24px;
 }
-:is(.hero-stories, .cb-stories) button {
+:is(.hero-stories, .cb-stories, .pg-stories) button {
   font: 600 15px/1.4 var(--sans); color: var(--muted); background: none;
   border: 1px solid transparent; padding: 8px 18px; border-radius: 22px;
 }
-:is(.hero-stories, .cb-stories) button:hover { color: var(--blue); }
-:is(.hero-stories, .cb-stories) button[aria-pressed="true"] {
+:is(.hero-stories, .cb-stories, .pg-stories) button:hover { color: var(--blue); }
+:is(.hero-stories, .cb-stories, .pg-stories) button[aria-pressed="true"] {
   background: var(--card); border-color: var(--line); color: var(--ink);
   box-shadow: 0 1px 3px rgb(22 24 29 / 8%);
 }
@@ -766,6 +743,116 @@ h3.sub { font: 500 clamp(26px, 3vw, 34px)/1.15 var(--serif); margin: 0; letter-s
   @keyframes cb-in { from { opacity: 0; transform: translateY(3px); } }
 }
 
+/* A working sample of the links in a notebook. */
+#playground {
+  --pg-green:#138368; --pg-indigo:#4964cd; --pg-orange:#b6592f;
+  margin-top:clamp(56px,8vw,96px); scroll-margin-top:106px;
+}
+@media (prefers-color-scheme:dark) {
+  #playground { --pg-green:#59cfaa; --pg-indigo:#9caaff; --pg-orange:#f9ae79; }
+}
+#playground [hidden] { display:none !important; }
+#playground button:enabled { cursor:pointer; }
+#playground :is(a,button):focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
+.pg-top, .pg-controls, .pg-tools, .pg-key, .pg-views, .pg-actions, .pg-item { display:flex; align-items:center; }
+.pg-top { justify-content:space-between; flex-wrap:wrap; gap:14px; }
+#playground .pg-top .pg-stories { margin-top:0; }
+.pg-intro { margin:8px 0 0; color:var(--muted); font:17px/1.5 var(--sans); }
+.pg-actions { gap:8px; margin:18px 0; flex-wrap:wrap; }
+.pg-actions button, .pg-body button { background:none; color:inherit; border:0; font:inherit; padding:0; }
+.pg-actions button {
+  min-height:44px; padding:9px 16px; border-radius:24px;
+  background:var(--card); border:1px solid var(--line); font:15px/1.35 var(--sans);
+}
+.pg-actions button[aria-pressed=true] { background:var(--ink); color:var(--ground); border-color:var(--ink); }
+.pg-actions button:hover { border-color:var(--ink); }
+.pg-body {
+  display:grid; grid-template-columns:48% 52%; grid-template-rows:54px clamp(446px,53vh,538px);
+  border:1px solid var(--line); border-radius:16px; background:var(--card); overflow:hidden;
+  box-shadow:var(--shadow); scroll-margin-top:96px;
+}
+.pg-tools, .pg-controls { justify-content:space-between; border-bottom:1px solid var(--line); padding:0 20px; font:14px/1.3 var(--sans); }
+.pg-tools, .pg-browser { border-right:1px solid var(--line); }
+.pg-tools { padding-left:12px; }
+.pg-kind, .pg-count { color:var(--soft); font-size:13px; }
+.pg-controls button { min-height:44px; color:var(--blue); }
+.pg-controls button:disabled { color:var(--soft); }
+.pg-controls button:enabled:hover { text-decoration:underline; }
+.pg-views { gap:3px; }
+.pg-views button { display:flex; align-items:center; gap:6px; padding:0 12px; border-radius:8px; min-height:36px; color:var(--muted); }
+.pg-views button[aria-pressed=true] { color:var(--ink); font-weight:600; background:var(--tint); }
+.pg-views button:hover { color:var(--blue); }
+.pg-views svg { width:17px; height:17px; fill:var(--card); stroke:currentColor; stroke-width:1.6; stroke-linecap:round; }
+.pg-views button[data-view=note] { display:none; }
+.pg-browser { min-width:0; min-height:0; display:flex; flex-direction:column; }
+.pg-plot { flex:1; position:relative; background:radial-gradient(var(--line) .8px,transparent 1px) center / 18px 18px; }
+.pg-plot svg, .pg-dots { position:absolute; inset:0; width:100%; height:100%; }
+.pg-dots { pointer-events:none; }
+.pg-plot line { stroke:var(--line); stroke-width:1.8; vector-effect:non-scaling-stroke; }
+.pg-plot line.pg-lit { stroke:var(--soft); stroke-width:2; }
+.pg-plot line.pg-hit { stroke:transparent; stroke-width:18; cursor:pointer; }
+.pg-plot line:has(+.pg-hit:hover) { stroke:var(--blue); stroke-width:3; }
+#playground [data-cat="0"] { --pg-dot:var(--pg-green); }
+#playground [data-cat="1"] { --pg-dot:var(--pg-indigo); }
+#playground [data-cat="2"] { --pg-dot:var(--pg-orange); }
+.pg-dots .pg-pin {
+  position:absolute; transform:translate(-50%,-22px); width:min(112px,23%);
+  font:14px/1.18 var(--sans); text-align:center; pointer-events:none;
+}
+.pg-pin span { pointer-events:auto; background:var(--card); padding:1px 3px; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+.pg-pin i, .pg-key span::before, .pg-item::before { content:""; display:block; border-radius:50%; width:10px; height:10px; background:var(--pg-dot); flex:none; }
+.pg-pin i { display:block; position:relative; width:18px; height:18px; margin:13px auto 12px; box-shadow:0 0 0 4px var(--card); pointer-events:auto; }
+.pg-pin i::before { content:""; position:absolute; inset:-12px; }
+.pg-pin:is(:hover,[aria-current=true]) i { box-shadow:0 0 0 4px var(--card),0 0 0 6px var(--pg-dot),0 0 0 12px color-mix(in srgb,var(--pg-dot) 15%,transparent); }
+.pg-dots .pg-pin:is(:hover,[aria-current=true]) { font-weight:600; z-index:1; }
+.pg-key { gap:20px; justify-content:center; padding:13px 0; font:14px/1.4 var(--sans); color:var(--muted); }
+.pg-key span { display:flex; align-items:center; gap:7px; }
+.pg-page, .pg-static { padding:26px clamp(23px,2.7vw,38px) 30px; min-width:0; overflow:auto; scroll-padding:20px; }
+.pg-page h3, .pg-static h3 { font:500 clamp(29px,2.55vw,36px)/1.13 var(--serif); letter-spacing:-.02em; margin:0 0 18px; outline:none; }
+.pg-page p, .pg-static p { font:19px/1.52 var(--serif); margin:0 0 17px; overflow-wrap:anywhere; }
+.pg-copy p.pg-mark { background:var(--glow); border-radius:4px; box-shadow:0 0 0 5px var(--glow); }
+.pg-copy a { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
+.pg-copy a:hover { color:var(--blue); }
+.pg-copy blockquote { margin:0 0 22px; padding-left:16px; border-left:3px solid var(--ink); }
+.pg-copy cite { font:14px/1.4 var(--sans); color:var(--muted); }
+.pg-page h4 { border-top:1px solid var(--line); padding-top:16px; margin:22px 0 6px; font:600 15px/1.3 var(--sans); }
+.pg-body .pg-item { text-align:left; width:100%; gap:10px; min-height:44px; padding:10px 6px; border-radius:7px; font:15px/1.35 var(--sans); }
+.pg-item small { font-size:13px; color:var(--soft); margin-left:auto; flex:none; }
+.pg-item:hover, .pg-item[aria-current=true] { background:var(--tint); }
+.pg-body[data-view=list] :is(.pg-plot svg,.pg-key) { display:none; }
+.pg-body[data-view=list] .pg-dots { pointer-events:auto; overflow:auto; padding:10px 16px; background:var(--card); }
+.pg-static { margin-top:20px; border:1px solid var(--line); background:var(--card); border-radius:16px; }
+@media (max-width:860px) {
+  #playground { scroll-margin-top:84px; }
+  #playground .pg-stories { margin:0 0 12px; }
+  .pg-top { display:flex; align-items:start; flex-direction:column; gap:0; }
+  .pg-top .pg-stories { order:-1; }
+
+  .pg-intro { font-size:16px; }
+  .pg-actions { margin:14px 0; gap:6px; }
+  .pg-actions button { padding:8px 12px; font-size:14px; }
+  .pg-body { display:block; scroll-margin-top:78px; }
+  .pg-views button[data-view=note] { display:flex; }
+  .pg-views button { padding:0 10px; min-height:40px; }
+  .pg-tools, .pg-controls { padding:0 14px; min-height:48px; }
+  .pg-tools { padding:5px 10px; }
+  .pg-tools, .pg-browser { border-right:0; }
+  .pg-body[data-view=note] .pg-browser, .pg-body:not([data-view=note]) :is(.pg-controls,.pg-page) { display:none; }
+  .pg-plot { min-height:395px; }
+  .pg-body[data-view=list] .pg-plot { height:470px; flex:none; }
+  .pg-key { gap:14px; font-size:13px; }
+  .pg-page { padding:22px 18px; }
+  .pg-page p { font-size:18px; }
+  .pg-dots .pg-pin { font-size:13px; width:clamp(77px,24%,100px); }
+  .pg-pin i { width:16px; height:16px; margin:14px auto 10px; }
+  .pg-pin i::before { inset:-14px; }
+}
+@media(max-width:420px) {
+  .pg-views button { padding:0 8px; }
+  .pg-key { font-size:12px; gap:10px; }
+  .pg-count { font-size:12px; }
+  .pg-page h3 { font-size:27px; }
+}
 </style>
 </head>
 <body id="top">
@@ -782,8 +869,8 @@ h3.sub { font: 500 clamp(26px, 3vw, 34px)/1.15 var(--serif); margin: 0; letter-s
       <a href="#ai">With AI</a>
       <a class="to-mascot" href="/mascot/"><img src="/mascot/svg/pompom_celebrating_v1_0.svg" alt="" width="28" height="30">Mascot</a>
     </nav>
-    <div class="marks nav-marks" role="group" aria-label="Pompom elsewhere"><a class="mark" href="https://x.com/withpompom_com" rel="me noopener" aria-label="Pompom on X" target="_blank"><svg aria-hidden="true"><use href="#s-x"/></svg></a><a class="mark" href="https://discord.gg/GYVYFKv8v" rel="noopener" aria-label="Pompom on Discord" target="_blank"><svg aria-hidden="true"><use href="#s-dc"/></svg></a><span class="mark later" role="img" tabindex="0" aria-label="Pompom on GitHub, coming this Christmas" data-tip="Coming this Christmas"><svg aria-hidden="true"><use href="#s-gh"/></svg></span></div>
-    <a class="pill go" href="/preview/">Install</a>
+    <div class="marks nav-marks" role="group" aria-label="Pompom elsewhere"><a class="mark" href="https://x.com/withpompom_com" rel="me noopener" aria-label="Pompom on X" target="_blank"><svg aria-hidden="true"><use href="#s-x"/></svg></a><a class="mark" href="https://discord.gg/GYVYFKv8v" rel="noopener" aria-label="Pompom on Discord" target="_blank"><svg aria-hidden="true"><use href="#s-dc"/></svg></a><a class="mark" href="https://github.com/withpompom/pompom" rel="noopener" aria-label="Pompom on GitHub" target="_blank"><svg aria-hidden="true"><use href="#s-gh"/></svg></a></div>
+    <a class="pill go" href="/install">Install</a>
     <details class="menu">
       <summary aria-label="The chapters of this page"><span></span><span></span></summary>
       <div class="sheet">
@@ -793,8 +880,8 @@ h3.sub { font: 500 clamp(26px, 3vw, 34px)/1.15 var(--serif); margin: 0; letter-s
         <a href="#think"><i>4</i>Think and decide better</a>
         <a href="#ai"><i>5</i>Grow together with AI</a>
         <a href="/mascot/"><i aria-hidden="true">✦</i>Mascot</a>
-        <a class="sheet-soon" href="/preview/"><span class="dot" aria-hidden="true"></span><span>Preview for <span class="nowrap"><svg class="os" aria-hidden="true"><use href="#os-apple"/></svg> Mac</span>, <span class="nowrap"><svg class="os" aria-hidden="true"><use href="#os-linux"/></svg> Linux</span> and <span class="nowrap"><svg class="os" aria-hidden="true"><use href="#os-windows"/></svg> Windows</span></span></a>
-        <div class="marks sheet-marks" role="group" aria-label="Pompom elsewhere"><a class="mark" href="https://x.com/withpompom_com" rel="me noopener" aria-label="Pompom on X" target="_blank"><svg aria-hidden="true"><use href="#s-x"/></svg></a><a class="mark" href="https://discord.gg/GYVYFKv8v" rel="noopener" aria-label="Pompom on Discord" target="_blank"><svg aria-hidden="true"><use href="#s-dc"/></svg></a><span class="mark later" role="img" tabindex="0" aria-label="Pompom on GitHub, coming this Christmas" data-tip="Coming this Christmas"><svg aria-hidden="true"><use href="#s-gh"/></svg></span></div>
+        <a class="sheet-soon" href="/install"><span class="dot" aria-hidden="true"></span><span>Install for <span class="nowrap"><svg class="os" aria-hidden="true"><use href="#os-apple"/></svg> Mac</span>, <span class="nowrap"><svg class="os" aria-hidden="true"><use href="#os-linux"/></svg> Linux</span> and <span class="nowrap"><svg class="os" aria-hidden="true"><use href="#os-windows"/></svg> Windows</span></span></a>
+        <div class="marks sheet-marks" role="group" aria-label="Pompom elsewhere"><a class="mark" href="https://x.com/withpompom_com" rel="me noopener" aria-label="Pompom on X" target="_blank"><svg aria-hidden="true"><use href="#s-x"/></svg></a><a class="mark" href="https://discord.gg/GYVYFKv8v" rel="noopener" aria-label="Pompom on Discord" target="_blank"><svg aria-hidden="true"><use href="#s-dc"/></svg></a><a class="mark" href="https://github.com/withpompom/pompom" rel="noopener" aria-label="Pompom on GitHub" target="_blank"><svg aria-hidden="true"><use href="#s-gh"/></svg></a></div>
       </div>
     </details>
   </div>
@@ -853,7 +940,7 @@ h3.sub { font: 500 clamp(26px, 3vw, 34px)/1.15 var(--serif); margin: 0; letter-s
               <path d="M188 11v12m-6-6h12M93 25v7m-3.5-3.5h7M211 66v7m-3.5-3.5h7"/>
             </g>
           </svg>
-          <b>AI native</b><span>Built-in search models.<br>Your own LLM, cloud or local.</span></li>
+          <b>AI native</b><span>Built-in search models.<br>Ask needs a Claude API key.</span></li>
         <li>
           <svg class="paper" viewBox="0 0 300 94" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
             <defs>
@@ -878,11 +965,11 @@ h3.sub { font: 500 clamp(26px, 3vw, 34px)/1.15 var(--serif); margin: 0; letter-s
           </svg>
           <b>Open source</b><span>Free to use.<br>Everything to verify.</span></li>
       </ul>
-      <div class="soon"><span><span class="nowrap"><span class="dot" aria-hidden="true"></span><a href="/preview/"><b>Preview</b></a></span> for <svg class="os" aria-hidden="true"><use href="#os-apple"/></svg> Mac, <svg class="os" aria-hidden="true"><use href="#os-linux"/></svg> Linux and <svg class="os" aria-hidden="true"><use href="#os-windows"/></svg> Windows.</span></div>
+      <div class="soon"><span><span class="nowrap"><span class="dot" aria-hidden="true"></span><a href="/install"><b>Install Pompom</b></a></span> for <svg class="os" aria-hidden="true"><use href="#os-apple"/></svg> Mac, <svg class="os" aria-hidden="true"><use href="#os-linux"/></svg> Linux and <svg class="os" aria-hidden="true"><use href="#os-windows"/></svg> Windows.</span></div>
       <div class="follow" role="group" aria-label="Pompom elsewhere">
         <a class="x" href="https://x.com/withpompom_com" rel="me noopener" target="_blank"><svg aria-hidden="true"><use href="#s-x"/></svg><span class="long">Follow on X</span><span class="short">Follow</span></a>
         <a class="dc" href="https://discord.gg/GYVYFKv8v" rel="noopener" target="_blank"><svg aria-hidden="true"><use href="#s-dc"/></svg><span class="long">Join on Discord</span><span class="short">Join</span></a>
-        <span class="gh later" role="img" tabindex="0" aria-label="GitHub, coming this Christmas" data-tip="Coming this Christmas"><svg aria-hidden="true"><use href="#s-gh"/></svg>GitHub</span>
+        <a class="gh" href="https://github.com/withpompom/pompom" rel="noopener" target="_blank"><svg aria-hidden="true"><use href="#s-gh"/></svg>GitHub</a>
       </div>
 
       <div class="hero-shot">
@@ -1255,7 +1342,7 @@ h3.sub { font: 500 clamp(26px, 3vw, 34px)/1.15 var(--serif); margin: 0; letter-s
         <a class="help" href="#learn"><img src="/moods/studying.svg" alt="" width="184" height="200"><h3>Learn from experience</h3><p>Turn everyday activities, successes, and mistakes into lasting knowledge.</p></a>
         <a class="help" href="#connect"><img src="/moods/exploring.svg" alt="" width="184" height="200"><h3>Connect the dots</h3><p>Discover relationships between ideas, experiences, and information you might otherwise miss.</p></a>
         <a class="help" href="#think"><img src="/moods/curious.svg" alt="" width="184" height="200"><h3>Think and decide better</h3><p>Draw on what you've learned to gain insights, solve problems, and make informed decisions.</p></a>
-        <a class="help" href="#ai"><img src="/moods/tinkering.svg" alt="" width="184" height="200"><h3>Grow together with AI</h3><p>Give AI agents the ability to remember, learn from experience, and continuously improve, so you and your AI can build on what you've learned together.</p></a>
+        <a class="help" href="#ai"><img src="/moods/tinkering.svg" alt="" width="184" height="200"><h3>Grow together with AI</h3><p>Let the AI tools you use read your notes and add their own, so you can build on what you've learned together. Agents that learn are coming.</p></a>
       </div>
       <div class="legend"><span><span class="tag now">Now</span>in Pompom today</span><span><span class="tag coming">Coming</span>designed, on the way</span></div>
     </section>
@@ -1484,7 +1571,7 @@ h3.sub { font: 500 clamp(26px, 3vw, 34px)/1.15 var(--serif); margin: 0; letter-s
                 </div>
               </div>
             </div>
-            <p class="design-note">A drawing with made-up notes. The timeline comes right after the preview.</p>
+            <p class="design-note">A drawing with made-up notes. The timeline is coming in a later release.</p>
           </div>
         </div>
       </div>
@@ -1493,11 +1580,12 @@ h3.sub { font: 500 clamp(26px, 3vw, 34px)/1.15 var(--serif); margin: 0; letter-s
         
         <div class="split wide">
           <div>
-            <h3 class="lead-sub">Every version, <em>in plain words.</em></h3>
-            <p class="intro">Pompom keeps every version of every note, in a git history inside your folder. It says what each change did, so you can find the moment and bring it back.</p>
+            <h3 class="lead-sub">Go back, <em>in plain words.</em></h3>
+            <p class="intro">Pompom keeps a version each time you finish writing in a note. It says what changed, so you can find the one you want and bring it back. For the past week, it keeps every save too.</p>
+            <small>Versions older than a week need Git 2.41 or later and, on a Mac, macOS 15.6 or later.</small>
             <ul class="feature-list">
               <li><b>Put back what you deleted</b><span class="tag now">Now</span><p>Three paragraphs and a list deleted in one go come back together, in their place, with one click.</p></li>
-              <li><b>A whole note, as it was</b><span class="tag now">Now</span><p>Open a recent version and put it back. The note as it is now is kept too, and older versions stay in your folder.</p></li>
+              <li><b>A whole note, as it was</b><span class="tag now">Now</span><p>Open a recent version and put it back. Pompom keeps the current version too.</p></li>
               <li><b>Find words or a day</b><span class="tag coming">Coming</span><p>Search everything a note once said, or type "3 March" to see it as it stood that day.</p></li>
               <li><b>Compare any two versions</b><span class="tag coming">Coming</span><p>Changes marked in place, in English and Chinese alike, with a strip of months to move through the years.</p></li>
             </ul>
@@ -1530,7 +1618,7 @@ h3.sub { font: 500 clamp(26px, 3vw, 34px)/1.15 var(--serif); margin: 0; letter-s
                 <div class="ch"><span class="who"></span><div><div class="l1"><span class="tm">09:15</span>Added a table of train times</div></div></div>
               </div>
             </div>
-            <p class="design-note">A drawing with a made-up note. The single list by day, the wide view of a change, the strip of months and the find box come after the preview.</p>
+            <p class="design-note">A drawing with a made-up note. The single list by day, the wide view of a change, the strip of months and the find box are coming in a later release.</p>
           </div>
         </div>
       </div>
@@ -1602,26 +1690,60 @@ h3.sub { font: 500 clamp(26px, 3vw, 34px)/1.15 var(--serif); margin: 0; letter-s
         </div>
       </div>
       <div class="points">
-        <div class="point"><h3>Topics, named for you <span class="tag now">Now</span></h3><p>Notes grouped by what they are about, each group named in whichever language you wrote it.</p></div>
+        <div class="point"><h3>Topics, named for you <span class="tag coming">Coming</span></h3><p>Notes grouped by what they are about, each group named in whichever language you wrote it.</p></div>
         <div class="point"><h3>Ways in <span class="tag now">Now</span></h3><p>Notes standing alone, ones you have not touched lately, the most connected, where topics meet, what has grown this month.</p></div>
         <div class="point"><h3>The map through time <span class="tag now">Now</span></h3><p>Slide back through the months and watch your topics appear, grow and join.</p></div>
       </div>
 
-      <div class="split" style="margin-top: clamp(56px, 8vw, 96px)">
-        <div class="window">
-          <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
-          <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="/shots/note-dark.png">
-            <img src="/shots/note-light.png" width="2880" height="1800" loading="lazy" alt="A note mixing Chinese and English, set like a page, with its backlinks and a small map of the notes around it.">
-          </picture>
+      <div id="playground" role="region" aria-labelledby="pg-title" data-book="daily">
+        <div class="pg-top">
+          <div>
+            <div class="kicker">Playground</div>
+            <h2 class="lead-sub" id="pg-title">A weekend in <em>Lisbon</em></h2>
+          </div>
+          <div class="pg-stories" role="group" aria-label="Choose a sample notebook" hidden>
+            <button type="button" aria-controls="pg-content" aria-pressed="true">Daily life</button>
+            <button type="button" aria-controls="pg-content" aria-pressed="false">Research</button>
+          </div>
         </div>
-        <div>
-          <h2>Every note, in its neighbourhood</h2>
-          <ul class="feature-list">
-            <li><b>Set like a well-made page</b><span class="tag now">Now</span><p>English, Chinese, or both in one sentence, maths, code and diagrams, all read beautifully.</p></li>
-            <li><b>Links both ways</b><span class="tag now">Now</span><p>Beside every note: what links here, what mentions it without a link, and a small map of what is around it.</p></li>
-            <li><b>Related notes, suggested</b><span class="tag coming">Coming</span><p>Pompom notices notes about the same thing and offers the link, in blue and dashed, until you accept it.</p></li>
-          </ul>
+        <div id="pg-content">
+          <p class="pg-intro">Pick a question or follow the links through ten travel notes.</p>
+          <div class="pg-actions" role="group" aria-label="Start with a question" hidden></div>
+          <div class="pg-body" data-view="map" hidden>
+            <div class="pg-tools">
+              <div class="pg-views" role="group" aria-label="Notebook view">
+                <button type="button" data-view="map" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 5-10 5"/><circle cx="5" cy="5" r="2.4"/><circle cx="15" cy="10" r="2.4"/><circle cx="5" cy="15" r="2.4"/></svg>Map</button>
+                <button type="button" data-view="list" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5h10M7 10h10M7 15h10M3 5h.2M3 10h.2M3 15h.2"/></svg>List</button>
+                <button type="button" data-view="note" aria-pressed="false">Note</button>
+              </div>
+              <span class="pg-count">10 notes</span>
+            </div>
+            <div class="pg-controls">
+              <button type="button" data-back disabled>← Back</button>
+              <span class="pg-kind"></span>
+              <button type="button" data-reset>Start over</button>
+            </div>
+            <div class="pg-browser">
+              <div class="pg-plot">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+                <div class="pg-dots"></div>
+              </div>
+              <div class="pg-key"></div>
+            </div>
+            <article class="pg-page" aria-labelledby="pg-note">
+              <h3 id="pg-note" tabindex="-1"></h3>
+              <div class="pg-copy"></div>
+              <h4>Linked passages</h4>
+              <div class="pg-near"></div>
+            </article>
+          </div>
+          <noscript>
+            <div class="pg-static">
+              <h3>Why the early train?</h3>
+              <p>We’re taking the 8:10 train to Sintra on Saturday. The next one would get us to the palace twenty minutes late.</p>
+              <p>Our palace tickets are for 10:30. The 8:10 gets us to the door at 9:50.</p>
+            </div>
+          </noscript>
         </div>
       </div>
     </section>
@@ -1689,7 +1811,7 @@ h3.sub { font: 500 clamp(26px, 3vw, 34px)/1.15 var(--serif); margin: 0; letter-s
           <h2 id="ai-h">AI that works beside you, in the open</h2>
           <ul class="feature-list">
             <li><b>Your words stay yours</b><span class="tag now">Now</span><p>An agent you connect may add its own notes, always signed and undoable in one click. It never changes your words.</p></li>
-            <li><b>Bring your own AI</b><span class="tag now">Now</span><p>Connect Claude Desktop, Codex or Gemini CLI in a click, or any tool that speaks MCP. They can read your notes and add their own, but never change yours. Private notes stay out unless you say so.</p></li>
+            <li><b>Bring your own AI</b><span class="tag now">Now</span><p>Connect Claude Desktop, Codex or Antigravity in Pompom’s Settings, or any tool that speaks MCP. They can read your notes and add their own, but never change yours. Private notes stay out unless you say so.</p></li>
             <li><b>Bring your chats</b><span class="tag coming">Coming</span><p>Your exports from ChatGPT, Claude and Gemini become private notes you can search, read with no model at all.</p></li>
             <li><b>Your Guidelines, in a note</b><span class="tag now">Now</span><p>Tell every agent how to work in one plain note they all read before they start.</p></li>
             <li><b>Changes for your yes</b><span class="tag coming">Coming</span><p>An agent suggests a change to your words as a diff, in a review queue, and nothing changes until you accept it.</p></li>
@@ -1754,7 +1876,7 @@ h3.sub { font: 500 clamp(26px, 3vw, 34px)/1.15 var(--serif); margin: 0; letter-s
               <li><b>Tidy rows, like a photo book</b><span class="tag now">Now</span><p>Pictures on one line share a height and fill the column. Drag a corner to resize; the width is written the way Obsidian reads it.</p></li>
               <li><b>Captions from your own words</b><span class="tag now">Now</span><p>A picture's description shows quietly beneath it. Camera names like IMG_1234 never do.</p></li>
               <li><b>Words in pictures, found</b><span class="tag now">Now</span><p>Text in screenshots and scanned pages is read without leaving your computer, so search finds it. On a Mac now, with Linux and Windows to follow. Private pictures stay private.</p></li>
-              <li><b>Calm at night, quick at any size</b><span class="tag now">Now</span><p>Gently dimmed in dark mode, iPhone photos shown as they are, and a note full of large pictures still opens at once.</p></li>
+              <li><b>Calm at night</b><span class="tag now">Now</span><p>Gently dimmed in dark mode, and on a Mac, iPhone photos shown as they are.</p></li>
             </ul>
           </div>
         </div>
@@ -1762,9 +1884,9 @@ h3.sub { font: 500 clamp(26px, 3vw, 34px)/1.15 var(--serif); margin: 0; letter-s
       <div style="margin-top: clamp(48px, 7vw, 80px)">
       <div class="everyday four">
         <div class="point"><h3>Writing that never waits <span class="tag now">Now</span></h3><p>Every key on screen within a frame, even in long notes. Saving never moves your place, and one Cmd-Z undoes anything Pompom did.</p></div>
-        <div class="point"><h3>English and Chinese, in one sentence <span class="tag now">Now</span></h3><p>Search, links, spelling and topics understand both, even when a note switches language mid-sentence.</p></div>
+        <div class="point"><h3>English and Chinese, in one sentence <span class="tag now">Now</span></h3><p>Search, links and topics understand both, even when a note switches language mid-sentence. Spelling checks the English words and leaves the Chinese alone.</p></div>
         <div class="point"><h3>Tasks that remind you, and come back <span class="tag now">Now</span></h3><p>Write a task with a date in any note. It waits on Today, reminds you on time, and a repeating one is back once you tick it.</p></div>
-        <div class="point"><h3>Find and replace, with patterns <span class="tag coming">Coming</span></h3><p>Match case or whole words, or a pattern with its new words shown before you press. Replace all is one Undo.</p></div>
+        <div class="point"><h3>Find and replace, with patterns <span class="tag now">Now</span></h3><p>Match case or whole words, or a pattern with its new words shown before you press. Replace all is one Undo.</p></div>
       </div>
       </div>
       <p class="also">Also: spelling that learns your words, code, maths and diagrams set well, writing without the mouse, emoji, links that name themselves, a trash you can search.</p>
@@ -1779,14 +1901,14 @@ h3.sub { font: 500 clamp(26px, 3vw, 34px)/1.15 var(--serif); margin: 0; letter-s
       <div class="promises">
         <div class="promise"><h3>Plain files</h3><p>Ordinary Markdown in a folder you choose, with history in git. Open them with anything, forever.</p></div>
         <div class="promise"><h3>On this computer</h3><p>Pompom runs on your machine and is reached only from it. No account, no cloud copy, no tracking of any kind.</p></div>
-        <div class="promise"><h3>Private stays private</h3><p>Mark a folder or a tag private, and its words are never sent to any model, notification or outside service.</p></div>
+        <div class="promise"><h3>Private stays private</h3><p>Keep a note in the Private folder, or give it a tag you've marked private. Pompom leaves it out of Ask and notifications, and connected apps can't read it unless you allow them. This version has <a href="https://github.com/withpompom/pompom/blob/main/docs/known-issues.md" target="_blank" rel="noopener">a few known gaps</a>.</p></div>
       </div>
     </section>
 
     <div class="ending" id="soon">
       <img src="/moods/celebrating.svg" alt="Pompom the hamster, celebrating." width="184" height="200">
-      <h2>Preview</h2>
-      <p>Try <a href="/preview/">the preview</a> on your <svg class="os" aria-hidden="true"><use href="#os-apple"/></svg> Mac, <svg class="os" aria-hidden="true"><use href="#os-linux"/></svg> Linux or <svg class="os" aria-hidden="true"><use href="#os-windows"/></svg> Windows computer now, free and open source.</p>
+      <h2>Install Pompom</h2>
+      <p><a href="/install">Install Pompom</a> on your <svg class="os" aria-hidden="true"><use href="#os-apple"/></svg> Mac, <svg class="os" aria-hidden="true"><use href="#os-linux"/></svg> Linux or <svg class="os" aria-hidden="true"><use href="#os-windows"/></svg> Windows computer. It’s free and open source.</p>
       <p class="moving-in">Coming from Obsidian or Notion? Pompom imports your notes and leaves the originals as they are.</p>
     </div>
   </div>
@@ -1796,14 +1918,17 @@ h3.sub { font: 500 clamp(26px, 3vw, 34px)/1.15 var(--serif); margin: 0; letter-s
   <footer>
     <p class="dedication">Dedicated to Pompom, our beloved hamster, who brought us two and a half wonderful years of joy, love, and memories that will stay with us forever.</p>
     <hr class="footer-rule">
-    <div class="marks foot-marks" role="group" aria-label="Pompom elsewhere"><a class="mark" href="https://x.com/withpompom_com" rel="me noopener" aria-label="Pompom on X" target="_blank"><svg aria-hidden="true"><use href="#s-x"/></svg></a><a class="mark" href="https://discord.gg/GYVYFKv8v" rel="noopener" aria-label="Pompom on Discord" target="_blank"><svg aria-hidden="true"><use href="#s-dc"/></svg></a><span class="mark later" role="img" tabindex="0" aria-label="Pompom on GitHub, coming this Christmas" data-tip="Coming this Christmas"><svg aria-hidden="true"><use href="#s-gh"/></svg></span></div>
+    <div class="marks foot-marks" role="group" aria-label="Pompom elsewhere"><a class="mark" href="https://x.com/withpompom_com" rel="me noopener" aria-label="Pompom on X" target="_blank"><svg aria-hidden="true"><use href="#s-x"/></svg></a><a class="mark" href="https://discord.gg/GYVYFKv8v" rel="noopener" aria-label="Pompom on Discord" target="_blank"><svg aria-hidden="true"><use href="#s-dc"/></svg></a><a class="mark" href="https://github.com/withpompom/pompom" rel="noopener" aria-label="Pompom on GitHub" target="_blank"><svg aria-hidden="true"><use href="#s-gh"/></svg></a></div>
     <span class="footer-name">Pompom™. Memory, learning, and experience, in one notebook.</span>
     <span class="footer-maker">© 2026 <a href="https://www.robonaissance.com/" target="_blank" rel="noopener">Robonaissance</a>, the makers of Pompom.</span>
+    <p class="footer-licence">Pompom's code is MIT; the hamster and its design pictures are CC BY 4.0. Pompom and the hamster are this project's name and mark.</p>
+    <a class="footer-privacy" href="/privacy/">Privacy</a>
     <a class="footer-logos" href="/mascot/#logos">Pompom logos</a>
   </footer>
 </div>
 
 <script src="/nav.js?v=hop" defer></script>
-<script src="/command-bar.js?v=7" defer></script>
+<script src="/command-bar.js?v=9" defer></script>
+<script src="/playground.js?v=5" defer></script>
 </body>
 </html>

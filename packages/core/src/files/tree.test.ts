@@ -1505,9 +1505,10 @@ describe("the filter's reach", () => {
       if (!after) break;
     }
     expect(count).toBe(5100);
-    // Writing and indexing 10,201 notes is fixture work, not a filter speed budget. Allow twice
-    // the usual test limit on a busy machine; keep both sets above the old 5,000-match cut.
-  }, 60_000);
+    // Writing and indexing 10,201 notes is fixture work, not a filter speed budget. It took
+    // over two minutes on the Windows PC in a whole run (19 December 2026). Keep both sets above the
+    // old 5,000-match cut.
+  }, 300_000);
 });
 
 describe("work follows what a reader may see", () => {

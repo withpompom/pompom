@@ -1,7 +1,14 @@
 // Coming up in To do (docs/smart-table-plan.md, step 9; the table editor's D3): a note's dates in
 // its tables' date columns, each with its row, for Today to list those in the next 30 days. A date
 // that already has a reminder under its table is left out, so a renewal never shows twice.
-import { columnKinds, kindDate, tableCells } from "./kinds.ts";
+import {
+  columnKinds,
+  type EmptyCells,
+  kindDate,
+  MOST_EMPTY_CELLS,
+  tableCells,
+  tooSparse,
+} from "./kinds.ts";
 import { readTable } from "./reader.ts";
 import { tableRecords } from "./records.ts";
 import { remindersUnder, reminderTitle } from "./remind.ts";
@@ -46,9 +53,11 @@ export function tableDateColumns(text: string): ColumnDates[] {
   const source = sourceLines(text);
   const headings = new Map(tableRecords(text).map((t) => [t.firstLine, t.heading]));
   const out: ColumnDates[] = [];
+  const allowance: EmptyCells = { left: MOST_EMPTY_CELLS };
   for (const [first, last] of lines) {
     const table = readTable(source, first, last);
     if (!table || table.lastLine !== last || table.depth !== 0) continue;
+    if (tooSparse(table, allowance)) continue;
     const kinds = columnKinds(tableCells(text, table));
     const dates = kinds.filter((k) => k.kind === "date");
     if (!dates.length) continue;

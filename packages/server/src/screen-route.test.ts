@@ -1,14 +1,20 @@
-// Capture the screen from Pompom's own page (24 November 2026, "b"; CLAUDE.md rule 3's
-// exception, widened): the Captures tray's button and the bar's command reach Pompom Capture over
-// one route that only a signed-in browser session may use, while its page is in front, one at a
-// time. Nothing else reaches it: no token, no guest, no `/api/` command, no cookie alone, no page
-// of another site. A stand-in plays Capture, writing a PNG where Capture would.
+// Pompom's own page and the key that captures the screen: the page is told the key, whether Capture
+// holds it, and nothing more. No request of any kind starts a capture (19 December 2026: the tray's
+// button and the bar's command are gone); a picture comes from the key, and is staged and copied as
+// the vault says. A stand-in plays Capture, writing a PNG where Capture would.
 import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { request } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { COMMANDS } from "@pompom/core";
+import {
+  COMMANDS,
+  machineDir,
+  readMachineConfig,
+  screenSettingName,
+  writeMachineConfig,
+} from "@pompom/core";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { WebSocket } from "ws";
 import { closeAndWait } from "../../../test/close-server.ts";
 import { memoryKeychain } from "../../../test/memory-keychain.ts";
 import { approveClient, requestClient } from "../../core/src/privacy/clients.ts";
@@ -21,9 +27,9 @@ const PNG_B64 =
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
 
 /**
- * Capture's frames, played by Node: `capture-screen` answers as the file `mode` says ("ok": a
- * picture written into the captures folder; "copied": the same, copied as it was taken (Control);
- * "cancel": Escape; "slow": a picture after 400 ms). Each `capture-copy` is noted in COPIES.
+ * Capture's frames, played by Node. The file "<mode>.press" is the key pressed and a picture taken:
+ * written into the captures folder and told to the server ("copied" in the mode file: with Control).
+ * Each crosshair the server asks for is noted in LOG, each `capture-copy` in COPIES.
  */
 const STAND_IN = `
 const fs = require("node:fs");
@@ -41,11 +47,12 @@ process.stdin.on("data", (d) => {
       // "<mode>.mute": Capture says nothing; "<mode>.other": it holds another key than the one set.
       if (fs.existsSync(modeFile + ".mute")) continue;
       const key = heldKey && fs.existsSync(modeFile + ".other") ? { code: 1, mods: 0 } : heldKey;
-      send({ v: 1, id: r.id, ok: true, fields: { version: 1, recording: false, key } });
+      send({ v: 1, id: r.id, ok: true, fields: { version: 1, recording: fs.existsSync(modeFile + ".allowed"), key } });
     }
     if (r.op === "capture-key") {
       // A key another app has: the file "<mode>.taken" makes Capture fail to take any key.
       heldKey = fs.existsSync(modeFile + ".taken") ? null : r.fields.key;
+      fs.appendFileSync(modeFile + ".keys", JSON.stringify(r.fields.key && r.fields.key.code) + "\\n");
       send({ v: 1, id: r.id, ok: true, fields: { held: heldKey !== null } });
     }
     if (r.op === "capture-copy") {
@@ -54,18 +61,37 @@ process.stdin.on("data", (d) => {
       continue;
     }
     if (r.op === "capture-screen") {
-      fs.appendFileSync(log, "screen " + ((r.fields && r.fields.delay) || 0) + "\\n");
-      const mode = fs.readFileSync(modeFile, "utf8").trim();
-      if (mode === "cancel") { send({ v: 1, id: r.id, ok: false, fields: { reason: "cancelled" } }); continue; }
-      const answer = () => {
-        fs.writeFileSync(path.join(dir, "${FILE}"), Buffer.from("${PNG_B64}", "base64"));
-        send({ v: 1, id: r.id, ok: true, fields: { file: "${FILE}", copied: mode === "copied" } });
-      };
-      if (mode === "slow") setTimeout(answer, 400); else answer();
+      fs.appendFileSync(log, "screen\\n");
+      send({ v: 1, id: r.id, ok: false, fields: { reason: "cancelled" } });
     }
   }
 });
+setInterval(() => {
+  // "<mode>.refused": the key pressed, and macOS did not let Pompom record the screen.
+  try { fs.rmSync(modeFile + ".refused"); send({ v: 1, ev: "capture-failed", fields: { reason: "no-permission" } }); } catch {}
+  try { fs.rmSync(modeFile + ".press"); } catch { return; }
+  fs.writeFileSync(path.join(dir, "${FILE}"), Buffer.from("${PNG_B64}", "base64"));
+  send({ v: 1, ev: "captured", fields: { file: "${FILE}", copied: fs.readFileSync(modeFile, "utf8").trim() === "copied" } });
+}, 20);
 process.stdin.on("end", () => process.exit(0));
+`;
+
+/** Pompom's notifier: what Notification Centre shows, by key, and how often it was told what to keep. */
+const NOTIFIER_STAND_IN = `
+const fs = require("node:fs");
+let shown = [];
+let keeps = 0;
+const save = () => { fs.writeFileSync(process.env.CENTRE + ".new", JSON.stringify({ shown, keeps })); fs.renameSync(process.env.CENTRE + ".new", process.env.CENTRE); };
+const say = (o) => process.stdout.write(JSON.stringify(o) + "\\n");
+save();
+say({ ev: "ready", auth: "allowed" });
+require("node:readline").createInterface({ input: process.stdin }).on("line", (line) => {
+  const m = JSON.parse(line);
+  if (m.op === "show") { shown = [...shown.filter((k) => k !== m.key), m.key]; save(); say({ ev: "shown", req: m.req }); }
+  if (m.op === "retract") { shown = shown.filter((k) => !m.keys.includes(k)); save(); }
+  if (m.op === "keep") { shown = shown.filter((k) => m.keys.includes(k)); keeps++; save(); }
+  if (m.op === "status") say({ ev: "ready", auth: "allowed" });
+}).on("close", () => process.exit(0));
 `;
 
 const ID = "5c7ee9a0f00d1234";
@@ -80,6 +106,9 @@ const copies = () =>
     .split("\n")
     .filter(Boolean)
     .map((l) => JSON.parse(l) as { file: string; id?: string });
+/** What the Mac was asked to show, and how far the server's clock is put on. */
+const macSaw: string[] = [];
+let later = 0;
 let server: RunningServer;
 let cookie = "";
 let header = "";
@@ -91,20 +120,25 @@ function raw(
     headers?: Record<string, string>;
     body?: string;
     as?: "page" | "cookie-only" | "none";
+    /** Another server than the suite's, and its page. */
+    at?: RunningServer;
+    page?: { cookie: string; header: string };
   } = {},
 ) {
   const as = init.as ?? "page";
+  const at = init.at ?? server;
+  const page = init.page ?? { cookie, header };
   return new Promise<{ status: number; body: string }>((resolve, reject) => {
     const req = request(
       {
         host: "127.0.0.1",
-        port: server.port,
+        port: at.port,
         path,
         method: init.method ?? "GET",
         headers: {
-          host: `127.0.0.1:${server.port}`,
-          ...(as === "none" ? {} : { cookie }),
-          ...(as === "page" ? { "x-pompom-session": header } : {}),
+          host: `127.0.0.1:${at.port}`,
+          ...(as === "none" ? {} : { cookie: page.cookie }),
+          ...(as === "page" ? { "x-pompom-session": page.header } : {}),
           ...init.headers,
         },
       },
@@ -119,17 +153,54 @@ function raw(
     req.end();
   });
 }
-const capture = (body: unknown = { focused: true }, init: Parameters<typeof raw>[1] = {}) =>
-  raw(SCREEN_CAPTURE_PATH, {
-    method: "POST",
-    body: JSON.stringify(body),
-    ...init,
-    headers: { "content-type": "application/json", ...init.headers },
+/** Signs in as a browser does: the session's cookie and the page's own part. */
+async function signIn(at: RunningServer) {
+  const link = new URL(at.signInUrl());
+  const r = await new Promise<{ setCookie: string; body: string }>((resolve, reject) => {
+    const req = request(
+      {
+        host: "127.0.0.1",
+        port: at.port,
+        path: link.pathname + link.search,
+        headers: { host: `127.0.0.1:${at.port}` },
+      },
+      (res) => {
+        let body = "";
+        res.on("data", (d) => (body += d));
+        res.on("end", () => resolve({ setCookie: String(res.headers["set-cookie"] ?? ""), body }));
+      },
+    );
+    req.on("error", reject);
+    req.end();
   });
+  const page = {
+    cookie: r.setCookie.split(";")[0] as string,
+    header: /<meta name="pompom-header" content="([^"]+)">/.exec(r.body)?.[1] ?? "",
+  };
+  expect(page.cookie).not.toBe("");
+  expect(page.header).not.toBe("");
+  return page;
+}
+const listed = async () => {
+  const r = await raw("/api/capture/list", {
+    method: "POST",
+    body: "{}",
+    headers: { "content-type": "application/json" },
+  });
+  return (JSON.parse(r.body) as { captures: { id: string; route?: string }[] }).captures;
+};
+/** The key pressed and a picture taken: the capture staged for it. */
+async function press() {
+  const before = new Set((await listed()).map((c) => c.id));
+  writeFileSync(`${modeFile}.press`, "");
+  const fresh = async () => (await listed()).find((c) => !before.has(c.id));
+  await expect.poll(fresh, { timeout: 10_000 }).toBeDefined();
+  return (await fresh()) as { id: string; route?: string };
+}
 const screens = () => readFileSync(log, "utf8").split("\n").filter(Boolean).length;
 
 describe.skipIf(process.platform === "win32")(
-  "Capture the screen from Pompom's own page (24 November 2026)",
+  "the key that captures the screen, and Pompom's own page",
   () => {
     beforeAll(async () => {
       mkdirSync(vault);
@@ -151,31 +222,10 @@ describe.skipIf(process.platform === "win32")(
         cacheDir: join(work, "cache"),
         port: 0,
         screenCapture: { program, dir: shots, defaultVault: true },
+        notifyMac: async (title, body) => void macSaw.push(`${title}. ${body}`),
+        now: () => Date.now() + later,
       });
-      const link = new URL(server.signInUrl());
-      const r = await new Promise<{ setCookie: string; body: string }>((resolve, reject) => {
-        const req = request(
-          {
-            host: "127.0.0.1",
-            port: server.port,
-            path: link.pathname + link.search,
-            headers: { host: `127.0.0.1:${server.port}` },
-          },
-          (res) => {
-            let body = "";
-            res.on("data", (d) => (body += d));
-            res.on("end", () =>
-              resolve({ setCookie: String(res.headers["set-cookie"] ?? ""), body }),
-            );
-          },
-        );
-        req.on("error", reject);
-        req.end();
-      });
-      cookie = r.setCookie.split(";")[0] as string;
-      header = /<meta name="pompom-header" content="([^"]+)">/.exec(r.body)?.[1] ?? "";
-      expect(cookie).not.toBe("");
-      expect(header).not.toBe("");
+      ({ cookie, header } = await signIn(server));
       // Capture starts a moment after the server.
       const end = Date.now() + 10_000;
       while (Date.now() < end) {
@@ -199,6 +249,184 @@ describe.skipIf(process.platform === "win32")(
       expect((await raw(SCREEN_CAPTURE_PATH, { as: "none" })).status).toBe(401);
       expect((await raw(SCREEN_CAPTURE_PATH, { as: "cookie-only" })).status).toBe(401);
     });
+
+    it("a key changed where this server is not asked (another notebook's Settings, the terminal) is held here too", async () => {
+      const asked = async () => JSON.parse((await raw(SCREEN_CAPTURE_PATH)).body);
+      // Each key Capture was really told, by its code (8 is 28, 7 is 26, none is null).
+      const told = () => readFileSync(`${modeFile}.keys`, "utf8").trim().split("\n");
+      const config = join(machineDir(), "config.json");
+      const before = readMachineConfig();
+      try {
+        writeMachineConfig({ ...before, captureKey: "Cmd-Shift-8" });
+        await expect
+          .poll(asked, { timeout: 10_000 })
+          .toMatchObject({ key: "Cmd-Shift-8", held: true });
+        writeMachineConfig({ ...before, captureKey: false });
+        await expect.poll(() => told().at(-1), { timeout: 10_000 }).toBe("null");
+        expect(await asked()).toEqual({ available: true, key: null });
+        // A file that cannot be read never brings the default key back.
+        const times = told().length;
+        writeFileSync(config, "{");
+        await new Promise((r) => setTimeout(r, 4_500));
+        expect(told().length).toBe(times);
+        // The same key chosen again elsewhere, after Capture could not take it, is tried again.
+        writeFileSync(`${modeFile}.taken`, "");
+        writeMachineConfig({ ...before, captureKey: "Cmd-Shift-8" });
+        await expect.poll(() => told().at(-1), { timeout: 10_000 }).toBe("28");
+        await expect.poll(asked).toMatchObject({ key: "Cmd-Shift-8", held: false });
+        rmSync(`${modeFile}.taken`);
+        writeMachineConfig({ ...before, captureKey: "Cmd-Shift-8" });
+        await expect.poll(asked, { timeout: 10_000 }).toMatchObject({ held: true });
+      } finally {
+        rmSync(`${modeFile}.taken`, { force: true });
+        writeMachineConfig(before);
+      }
+      await expect
+        .poll(asked, { timeout: 10_000 })
+        .toMatchObject({ key: "Cmd-Shift-7", held: true });
+    }, 60_000);
+
+    it("a capture tried without macOS's permission is said, with the setting's name; never before the first try, nor once allowed", async () => {
+      const asked = async () => JSON.parse((await raw(SCREEN_CAPTURE_PATH)).body);
+      expect(await asked()).not.toHaveProperty("allowIn");
+      writeFileSync(`${modeFile}.refused`, "");
+      await expect.poll(async () => (await asked()).allowIn).toBe(screenSettingName());
+      // Said with the key off too.
+      const before = readMachineConfig();
+      writeMachineConfig({ ...before, captureKey: false });
+      expect(await asked()).toEqual({ available: true, key: null, allowIn: screenSettingName() });
+      writeMachineConfig(before);
+      writeFileSync(`${modeFile}.allowed`, "");
+      expect(await asked()).not.toHaveProperty("allowIn");
+    });
+
+    it("the key refused by macOS is said in a notification, at most once a day, and no tab shows it as a reminder (fails without: with the tray closed nothing said why no picture came)", async () => {
+      const day = 24 * 60 * 60 * 1000;
+      const said =
+        "Pompom needs Screen Recording. Turn it on in System Settings, then capture again.";
+      const origin = `http://127.0.0.1:${server.port}`;
+      const tab = new WebSocket(`${origin.replace("http", "ws")}/ws`, ["pompom", header], {
+        headers: { cookie, origin },
+      });
+      const heard: string[] = [];
+      tab.on("message", (bytes) => heard.push(JSON.parse(String(bytes)).type));
+      await new Promise((resolve, reject) => {
+        tab.once("open", resolve);
+        tab.once("error", reject);
+      });
+      /** The key pressed and refused, once the server has told the open tab of it. */
+      const refuse = async () => {
+        const before = heard.filter((type) => type === "captures").length;
+        writeFileSync(`${modeFile}.refused`, "");
+        await expect
+          .poll(() => heard.filter((type) => type === "captures").length, { timeout: 10_000 })
+          .toBeGreaterThan(before);
+        // Then time for the notification, sent right after.
+        await new Promise((r) => setTimeout(r, 200));
+      };
+      const notifications = (to: "on" | "off") =>
+        writeFileSync(
+          join(vault, "pompom.yaml"),
+          `version: 1\nid: ${ID}\n${to === "off" ? "notifications: off\n" : ""}`,
+        );
+      // Past what an earlier test's refusal said.
+      later = 2 * day;
+      macSaw.length = 0;
+      try {
+        // Notifications off: nothing shown, and it does not count as said.
+        notifications("off");
+        await refuse();
+        expect(macSaw).toEqual([]);
+        notifications("on");
+        await refuse();
+        await expect.poll(() => macSaw).toEqual([said]);
+        await refuse();
+        later = 3 * day - 60_000;
+        await refuse();
+        expect(macSaw).toEqual([said]);
+        later = 3 * day + 60_000;
+        await refuse();
+        await expect.poll(() => macSaw).toEqual([said, said]);
+        // The time is written to the cache, for the next server to read (its reading is not tested).
+        expect(
+          Number(readFileSync(join(work, "cache", "capture-refusal-told"), "utf8")),
+        ).toBeGreaterThan(Date.now() + 3 * day);
+        expect(heard).not.toContain("reminder");
+      } finally {
+        later = 0;
+        notifications("on");
+        tab.close();
+      }
+    }, 30_000);
+
+    it("that notification stays when Settings is opened (fails without: Settings asks the notifier how it stands, and Pompom then cleared it, with nothing more said for a day)", async () => {
+      const dir = join(work, "kept");
+      const own = join(dir, "vault");
+      mkdirSync(own, { recursive: true });
+      writeFileSync(join(own, "pompom.yaml"), "version: 1\nid: 7c7ee9a0f00d1234\n");
+      const mode = join(dir, "mode");
+      writeFileSync(mode, "ok");
+      const standIn = (name: string, env: string, file: string) => {
+        const at = join(dir, name);
+        writeFileSync(at, `#!/bin/sh\n${env} exec '${process.execPath}' '${file}'\n`);
+        chmodSync(at, 0o700);
+        return at;
+      };
+      // The notifier, as far as Notification Centre goes: what is shown, and what is kept of it.
+      const centre = join(dir, "centre");
+      writeFileSync(join(dir, "notifier.cjs"), NOTIFIER_STAND_IN);
+      const now = () =>
+        JSON.parse(readFileSync(centre, "utf8")) as { shown: string[]; keeps: number };
+      const said: string[] = [];
+      const other = await startServer({
+        keychain: memoryKeychain(),
+        vault: own,
+        cacheDir: join(dir, "cache"),
+        port: 0,
+        log: (line: string) => void said.push(line),
+        notifierProgram: standIn("notifier", `CENTRE='${centre}'`, join(dir, "notifier.cjs")),
+        screenCapture: {
+          program: standIn(
+            "capture",
+            `DIR='${shots}' MODE_FILE='${mode}' LOG='${log}' COPIES='${copiesLog}'`,
+            join(work, "stand-in.cjs"),
+          ),
+          dir: shots,
+          defaultVault: true,
+        },
+      });
+      try {
+        const page = await signIn(other);
+        await expect
+          .poll(() => said.includes("Pompom's notifier: allowed."), { timeout: 10_000 })
+          .toBe(true);
+        await expect
+          .poll(
+            async () =>
+              JSON.parse((await raw(SCREEN_CAPTURE_PATH, { at: other, page })).body).available,
+            { timeout: 10_000 },
+          )
+          .toBe(true);
+        writeFileSync(`${mode}.refused`, "");
+        await expect
+          .poll(() => now().shown, { timeout: 10_000 })
+          .toEqual(["pompom-capture-permission"]);
+        const before = now().keeps;
+        // What Settings asks as it opens.
+        const route = await raw("/api/notifications/route", {
+          at: other,
+          page,
+          method: "POST",
+          body: "{}",
+          headers: { "content-type": "application/json" },
+        });
+        expect(route.status, route.body).toBe(200);
+        await expect.poll(() => now().keeps, { timeout: 10_000 }).toBeGreaterThan(before);
+        expect(now().shown).toEqual(["pompom-capture-permission"]);
+      } finally {
+        await closeAndWait(other);
+      }
+    }, 40_000);
 
     // capture key changes the key on a Mac only.
     it.skipIf(process.platform !== "darwin")(
@@ -248,19 +476,9 @@ describe.skipIf(process.platform === "win32")(
     it("takes the picture the user chose, staged as a capture from the screen", async () => {
       writeFileSync(modeFile, "ok");
       writeFileSync(copiesLog, "");
-      const r = await capture();
-      expect(r.status).toBe(200);
-      const { id } = JSON.parse(r.body) as { id: string };
+      const { id, route } = await press();
       expect(id).toMatch(/^[0-9a-z]{16}$/);
-      const listed = await raw("/api/capture/list", {
-        method: "POST",
-        body: "{}",
-        headers: { "content-type": "application/json" },
-      });
-      const found = (
-        JSON.parse(listed.body) as { captures: { id: string; route?: string }[] }
-      ).captures.find((c) => c.id === id);
-      expect(found?.route).toBe("screen");
+      expect(route).toBe("screen");
       // Read once and removed from Capture's folder.
       expect(() => readFileSync(join(shots, FILE))).toThrow();
       // Never set in the vault: copied (on by default, 6 December 2026). Waited for here, so
@@ -273,26 +491,26 @@ describe.skipIf(process.platform === "win32")(
       // Set off in the vault: only Control copies.
       writeFileSync(join(vault, "pompom.yaml"), `version: 1\nid: ${ID}\ncaptures_copy: off\n`);
       writeFileSync(modeFile, "ok");
-      expect((await capture()).status).toBe(200);
+      await press();
       // Neither asked: nothing is copied.
       await new Promise((r) => setTimeout(r, 200));
       expect(copies()).toEqual([]);
       // Control held: copied by Capture already, written again with the staged capture's id.
       writeFileSync(modeFile, "copied");
-      const one = JSON.parse((await capture()).body) as { id: string };
+      const one = await press();
       // Asked for after the answer, never waited for by it.
       await expect.poll(copies).toEqual([{ file: FILE, id: one.id }]);
       // The vault's setting copies every capture.
       writeFileSync(join(vault, "pompom.yaml"), `version: 1\nid: ${ID}\ncaptures_copy: on\n`);
       writeFileSync(modeFile, "ok");
-      const two = JSON.parse((await capture()).body) as { id: string };
+      const two = await press();
       await expect.poll(copies).toEqual([
         { file: FILE, id: one.id },
         { file: FILE, id: two.id },
       ]);
       // Never set: on by default (6 December 2026, "yes, make it on by default").
       writeFileSync(join(vault, "pompom.yaml"), `version: 1\nid: ${ID}\n`);
-      const three = JSON.parse((await capture()).body) as { id: string };
+      const three = await press();
       await expect.poll(copies).toEqual([
         { file: FILE, id: one.id },
         { file: FILE, id: two.id },
@@ -300,115 +518,42 @@ describe.skipIf(process.platform === "win32")(
       ]);
     });
 
-    it('Capture in 5 seconds: the seconds asked are waited before Capture is asked for the crosshair, the page in front checked at the click (the user\'s "a", 2 December 2026)', async () => {
-      writeFileSync(modeFile, "ok");
-      const last = () => readFileSync(log, "utf8").split("\n").filter(Boolean).pop();
-      const asked = screens();
-      const waiting = capture({ focused: true, delay: 2 });
-      await new Promise((r) => setTimeout(r, 1500));
-      // Late in the wait nothing is asked of Capture, so the mouse is the user's.
-      expect(screens()).toBe(asked);
-      expect((await waiting).status).toBe(200);
-      expect(screens()).toBe(asked + 1);
-      // Never given the delay: screencapture's own -T takes the mouse at once.
-      expect(last()).toBe("screen 0");
-      expect((await capture({ focused: true })).status).toBe(200);
-      expect(last()).toBe("screen 0");
-      const before = screens();
-      // Not in front as the user clicked: refused before any wait.
-      expect((await capture({ focused: false, delay: 5 })).status).toBe(400);
-      for (const delay of [11, -1, 2.5, "5", null])
-        expect((await capture({ focused: true, delay })).status).toBe(400);
-      expect(screens()).toBe(before);
-    });
-
-    it("Escape in the crosshair: nothing taken, nothing said", async () => {
-      writeFileSync(modeFile, "cancel");
-      const r = await capture();
-      expect(JSON.parse(r.body)).toEqual({ cancelled: true });
-    });
-
-    it("one at a time: a second while the crosshair is open is refused", async () => {
-      writeFileSync(modeFile, "slow");
-      const first = capture();
-      await new Promise((r) => setTimeout(r, 100));
-      const second = await capture();
-      expect(second.status).toBe(409);
-      expect(JSON.parse(second.body).error.code).toBe("busy");
-      expect((await first).status).toBe(200);
-    });
-
-    it("refused without the page: no session, the cookie alone, another site, not in front, not JSON", async () => {
-      writeFileSync(modeFile, "ok");
-      const before = screens();
-      expect((await capture({ focused: true }, { as: "none" })).status).toBe(401);
-      expect((await capture({ focused: true }, { as: "cookie-only" })).status).toBe(401);
-      // An approved program's token is not a browser session, alone or beside the cookie.
+    it("no request starts a capture: not the page's own, a program's or a guest's", async () => {
+      for (const c of COMMANDS.filter((x) => x.name === "capture screen"))
+        expect(c.clients).toEqual(["cli"]);
       const program = requestClient(ID, { name: "A program", scope: "append" });
       approveClient(ID, program.client.id);
       const bearer = { authorization: `Bearer ${program.token}` };
-      expect((await capture({ focused: true }, { as: "none", headers: bearer })).status).toBe(401);
-      expect(
-        (await capture({ focused: true }, { as: "cookie-only", headers: bearer })).status,
-      ).toBe(401);
-      // That token does reach the guest routes, so it is a working one.
-      const ok = await raw("/guest/capture/list", {
-        method: "POST",
-        as: "none",
-        body: "{}",
-        headers: { "content-type": "application/json", ...bearer },
-      });
-      expect(ok.status).not.toBe(401);
-      expect(
-        (await capture({ focused: true }, { headers: { "sec-fetch-site": "cross-site" } })).status,
-      ).toBe(403);
-      expect((await capture({ focused: false })).status).toBe(400);
-      expect((await capture({})).status).toBe(400);
-      expect(
-        (
-          await raw(SCREEN_CAPTURE_PATH, {
-            method: "POST",
-            body: "focused=true",
-            headers: { "content-type": "application/x-www-form-urlencoded" },
-          })
-        ).status,
-      ).toBe(415);
-      // No crosshair was opened for any of them.
-      expect(screens()).toBe(before);
-    });
-
-    it("has no twin: no registry command, no /api/ or guest route opens the crosshair", async () => {
-      // `capture screen` is the terminal's own (rule 3); the page's route is outside the registry,
-      // so no HTTP API command, MCP tool or guest route is generated for it.
-      const screenCommands = COMMANDS.filter((c) => /screen/.test(c.name)).map((c) => ({
-        name: c.name,
-        clients: c.clients,
-      }));
-      for (const c of screenCommands)
-        if (c.name === "capture screen") expect(c.clients).toEqual(["cli"]);
-      expect(COMMANDS.some((c) => c.name.startsWith("page"))).toBe(false);
-      const before = screens();
-      for (const path of ["/api/capture/screen", "/api/page/capture-screen"]) {
-        const r = await raw(path, {
+      const json = { "content-type": "application/json" };
+      const before = (await listed()).length;
+      const post = (path: string, as: "page" | "none", headers = {}) =>
+        raw(path, {
           method: "POST",
-          body: "{}",
-          headers: { "content-type": "application/json" },
+          as,
+          body: '{"focused":true}',
+          headers: { ...json, ...headers },
         });
-        expect(r.status).toBe(404);
+      for (const path of [
+        SCREEN_CAPTURE_PATH,
+        "/api/capture/screen",
+        "/api/page/capture-screen",
+        "/guest/page/capture-screen",
+        "/guest/capture/screen",
+      ]) {
+        expect((await post(path, "page")).status, path).toBeGreaterThanOrEqual(400);
+        expect((await post(path, "none", bearer)).status, path).toBeGreaterThanOrEqual(400);
       }
-      const program = requestClient(ID, { name: "Another program", scope: "append" });
-      approveClient(ID, program.client.id);
-      const guest = await raw("/guest/page/capture-screen", {
+      expect((await post(SCREEN_CAPTURE_PATH, "page")).status).toBe(404);
+      // That token is a working one: a command open to it answers.
+      const found = await raw("/guest/guide", {
         method: "POST",
         as: "none",
         body: "{}",
-        headers: {
-          "content-type": "application/json",
-          authorization: `Bearer ${program.token}`,
-        },
+        headers: { ...json, ...bearer },
       });
-      expect(guest.status).toBe(404);
-      expect(screens()).toBe(before);
+      expect(found.status, found.body).toBe(200);
+      expect(screens()).toBe(0);
+      expect((await listed()).length).toBe(before);
     });
   },
 );

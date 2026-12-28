@@ -23,11 +23,12 @@ import {
   START_THEN_OPEN,
   STILL_STARTING,
   STOPPED_STARTING,
+  STORE_WAIT,
   withOpenParts,
 } from "@pompom/core";
 import { greeting, here, type Terminal } from "./greeting.ts";
 import { throughServer } from "./route.ts";
-import { askTerminal, SHELL } from "./shell.ts";
+import { askTerminal, SHELL, wrapWords } from "./shell.ts";
 
 /** Arguments that are a folder or file on this Mac: extra words are refused, never joined. */
 const PATHS = new Set(["path", "from"]);
@@ -103,6 +104,8 @@ export interface CliEnv {
   ask?: (question: string, fallback: string, signal?: AbortSignal) => Promise<string | null>;
   /** The system's error dialog (`open --launched`); without it, the platform's own. */
   showError?: (text: string) => Promise<boolean>;
+  /** The window's width; without it, standard output's, none when that is not a terminal. */
+  columns?: number;
   /** Whether a person is at a terminal; without it, whether input and output are one. */
   interactive?: boolean;
   /** Stands in for a command `pompom` alone runs, so a test starts no service. */
@@ -128,7 +131,7 @@ function hello(terminal: Terminal | undefined): string {
  */
 export function progressTo(io: Pick<Io, "err">, json: boolean, launched: boolean) {
   return (m: string) => {
-    if (!json && !launched) io.err(m);
+    if (!json && !launched) io.err(wrapWords(m, process.stderr.columns));
   };
 }
 
@@ -154,7 +157,7 @@ async function openOrStart(io: Io, step: (argv: string[], to: Io) => Promise<num
   let notServing = false;
   const started = await step(["start"], {
     out: (t) => {
-      if ([STILL_STARTING, STOPPED_STARTING, KEY_WAIT].some((w) => t.includes(w)))
+      if ([STILL_STARTING, STOPPED_STARTING, KEY_WAIT, STORE_WAIT].some((w) => t.includes(w)))
         notServing = true;
       io.out(t.replace(`\n${START_THEN_OPEN}`, ""));
     },
@@ -351,7 +354,13 @@ async function runOnce(argv: string[], io: Io, env: CliEnv, ending: Ending): Pro
     }
     if (json) io.out(JSON.stringify({ error: { code, message, ...(data ? { data } : {}) } }));
     // A question a command asks before going on: how to answer it from here.
-    else io.err(data?.flag ? `${message}\nTo go ahead, run it again with ${data.flag}.` : message);
+    else
+      io.err(
+        wrapWords(
+          data?.flag ? `${message}\nTo go ahead, run it again with ${data.flag}.` : message,
+          process.stderr.columns,
+        ),
+      );
     return EXIT_CODES[code];
   };
   // Set by `init` once this computer's first notebook is made: a person is greeted above its answer.
@@ -435,7 +444,13 @@ async function runOnce(argv: string[], io: Io, env: CliEnv, ending: Ending): Pro
         : result;
       // A command with nothing to say says nothing, not an empty line.
       const said = json ? JSON.stringify(output) : command.format(output);
-      if (said !== "") io.out(greet ? `${hello(env.terminal)}${said}` : said);
+      // Setting up speaks in sentences, for a person: broken between words, never inside them.
+      if (said !== "") {
+        const text =
+          name === "init" && !json ? wrapWords(said, env.columns ?? process.stdout.columns) : said;
+        // The greeting is a picture: it stands above the words, never wrapped with them.
+        io.out(greet ? `${hello(env.terminal)}${text}` : text);
+      }
       // Beside the result, never in it (`handover`'s private line).
       const notice = command.notice?.(result);
       if (notice) io.err(notice);

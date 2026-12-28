@@ -350,6 +350,8 @@ describe("the Private rule", { timeout: 60000 }, () => {
     const html = (await scoped("trash show", { id: link.id, html: true })).html as string;
     expect(html).not.toMatch(/<script/);
     expect(html).not.toMatch(/#\/note\/Live/);
+    // Nor offering to make a note: the preview is read only.
+    expect(html).not.toMatch(/new-note/);
 
     // A tag made private now hides a row at once, judged under the policy of this moment.
     put("pompom.yaml", "version: 1\nprivate_tags: [health, later]\n");

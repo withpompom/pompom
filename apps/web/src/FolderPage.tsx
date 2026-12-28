@@ -21,7 +21,7 @@ import { useLeft } from "./leftColumn.ts";
 import { FolderCrumbs } from "./NoteTools.tsx";
 import { Opening } from "./Opening.tsx";
 import { RowIcon } from "./RowIcon.tsx";
-import { noteHref } from "./route.ts";
+import { dayName, noteHref } from "./route.ts";
 import { windowTitle } from "./windowTitle.ts";
 import { writeIn } from "./writeNext.ts";
 
@@ -407,7 +407,7 @@ export function FolderPage({
               href={noteHref(n.path)}
               style={{ top: (range.from + k) * ROW, height: ROW - 8 }}
             >
-              <span className="folder-note-title">{n.title}</span>
+              <span className="folder-note-title">{dayName(n.path) ?? n.title}</span>
               <span className="folder-note-line">{n.firstLine}</span>
               <span className="folder-note-when">{when(n.modified)}</span>
             </a>

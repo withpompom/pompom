@@ -1,14 +1,14 @@
 import { markdown, markdownLanguage } from "@codemirror/lang-markdown";
-import { ensureSyntaxTree } from "@codemirror/language";
 import { EditorState } from "@codemirror/state";
 import { describe, expect, it } from "vitest";
 import { elementAt } from "./clicks.ts";
+import { parsed } from "./parsedForTests.ts";
 
 // A click finds a tag by core's one rule (tag-word.ts), as the parser reads it (20 November
 // 2026, through Desk: "fix them all"; Codex review: test the hit itself, not only the drawing).
 const hit = (doc: string, piece: string, offset = 1) => {
-  const state = EditorState.create({ doc, extensions: [markdown({ base: markdownLanguage })] });
-  ensureSyntaxTree(state, state.doc.length, 5000);
+  let state = EditorState.create({ doc, extensions: [markdown({ base: markdownLanguage })] });
+  state = parsed(state);
   const at = doc.indexOf(piece) + offset;
   const h = elementAt(state, at, true);
   return h?.kind === "tag" ? h.tag : null;

@@ -357,6 +357,16 @@ export function noticeMoment(
     : null;
 }
 
+/** The words of a marker: its rule, and a notice after its ", " (or "，"); no rule's own words have either. */
+function readWords(words: string, day: number): { rule: Rule; notice?: Notice } | null {
+  const cut = /, |，/.exec(words);
+  const rule = readRule(cut ? words.slice(0, cut.index) : words, day);
+  if (!rule) return null;
+  const notice = cut ? readNotice(words.slice(cut.index + cut[0].length)) : undefined;
+  if (notice === null) return null;
+  return { rule, ...(notice ? { notice } : {}) };
+}
+
 /** Read an exact live suffix at the line's end. A caller must first set aside any notice or anchor. */
 export function readRepeat(line: string): Repeat | null {
   if (/[\r\n]/.test(line)) return null;
@@ -365,13 +375,9 @@ export function readRepeat(line: string): Repeat | null {
   const scheduled = m[4] as string;
   const day = dayNumber(scheduled);
   if (day === null) return null;
-  // A notice follows the rule after its ", " (or "，"); no rule's own words have either.
-  const words = m[2] as string;
-  const cut = /, |，/.exec(words);
-  const rule = readRule(cut ? words.slice(0, cut.index) : words, day);
-  if (!rule) return null;
-  const notice = cut ? readNotice(words.slice(cut.index + cut[0].length)) : undefined;
-  if (notice === null) return null;
+  const read = readWords(m[2] as string, day);
+  if (!read) return null;
+  const { rule, notice } = read;
   return {
     rule,
     ...(notice ? { notice } : {}),
@@ -400,13 +406,19 @@ export function removeRepeat(line: string): string {
   return repeat ? line.slice(0, Math.max(0, repeat.at.start - 1)) : line;
 }
 
+/**
+ * A notice bracket and a block anchor at the end. Never begun inside a run of spaces: a long run
+ * before other words was read again from each of them.
+ */
+const TAIL =
+  /(?<!\s)(?:\s+\(@\d{4}-\d{2}-\d{2}(?:\s+\d{1,2}:\d{2})?\))?(?:\s+\^[A-Za-z0-9-]+)?\s*$/;
+
 /** Hide a live suffix from word readers. Spaces keep every remaining UTF-16 offset intact.
  * A notice and a block anchor may follow the suffix; neither is part of the rule.
  */
 export function withoutRepeat(text: string): string {
   if (!text.includes("🔁")) return text;
-  const tail =
-    /(?:\s+\(@\d{4}-\d{2}-\d{2}(?:\s+\d{1,2}:\d{2})?\))?(?:\s+\^[A-Za-z0-9-]+)?\s*$/.exec(text);
+  const tail = TAIL.exec(text);
   const end = tail?.index ?? text.length;
   const repeat = readRepeat(text.slice(0, end));
   return repeat
@@ -421,8 +433,7 @@ export function withoutRepeat(text: string): string {
  */
 export function stripRepeat(text: string): string {
   if (!text.includes("🔁")) return text;
-  const tail =
-    /(?:\s+\(@\d{4}-\d{2}-\d{2}(?:\s+\d{1,2}:\d{2})?\))?(?:\s+\^[A-Za-z0-9-]+)?\s*$/.exec(text);
+  const tail = TAIL.exec(text);
   const end = tail?.index ?? text.length;
   const repeat = readRepeat(text.slice(0, end));
   if (!repeat) return text;
@@ -437,16 +448,49 @@ export function stripRepeat(text: string): string {
  */
 export function defuseRepeats(text: string): string {
   if (!text.includes("🔁")) return text;
-  // Every identity in a run goes, and again until none is left, so taking one out can never
-  // leave another one that reads as live (`· a · date · b · date`).
-  const PAIRS =
-    /(🔁[^\S\r\n]+[^·\r\n]*?)(?:[^\S\r\n]*·[^\S\r\n]*[a-z0-9]{6}[^\S\r\n]*·[^\S\r\n]*\d{4}-\d{2}-\d{2})+/g;
-  let out = text;
-  for (let before = ""; before !== out; ) {
-    before = out;
-    out = out.replace(PAIRS, "$1");
+  // One pass, in step with the text's length: a connected app may send a long note, and a pattern
+  // that stepped over the same spaces again and again held the whole app (18 December 2026). After
+  // a `🔁` and the words of a rule, each identity goes while what is left before it still reads as
+  // one, so taking one out never leaves another that is live (`· a · date · b · date`). Anything
+  // else after a `🔁` is someone's own words, kept as they are (`🔁 stock · abc123 · 2026-11-02`).
+  const MARKS = /🔁(?=[^\S\r\n])|[·\r\n]/gu;
+  const PAIR = /·[^\S\r\n]*[a-z0-9]{6}[^\S\r\n]*·[^\S\r\n]*(\d{4}-\d{2}-\d{2})/y;
+  let out = "";
+  let from = 0;
+  /** The words since the marker, without the identities taken out; null with no marker before. */
+  let words: string | null = null;
+  let since = 0;
+  for (let m = MARKS.exec(text); m; m = MARKS.exec(text)) {
+    if (m[0] === "🔁") {
+      words = "";
+      since = MARKS.lastIndex;
+      continue;
+    }
+    // No rule is this long: never read again and again for each `·` of a long line.
+    if (m[0] !== "·" || words === null || words.length + m.index - since > 300) {
+      words = null;
+      continue;
+    }
+    words += text.slice(since, m.index);
+    PAIR.lastIndex = m.index;
+    const day = dayNumber(PAIR.exec(text)?.[1] ?? "");
+    // Read as the page shows it: the marks of bold, code and links are no part of a rule's words.
+    const plain = words
+      .replace(/[*_~`[\]\\]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (day === null || !readWords(plain, day)) {
+      words = null;
+      continue;
+    }
+    let end = m.index;
+    while (end > from && /[^\S\r\n]/.test(text[end - 1] as string)) end--;
+    out += text.slice(from, end);
+    from = PAIR.lastIndex;
+    since = from;
+    MARKS.lastIndex = from;
   }
-  return out;
+  return out + text.slice(from);
 }
 
 /**

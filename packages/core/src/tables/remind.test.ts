@@ -74,6 +74,15 @@ test("a second run skips existing reminders regardless of lead time or checked s
   expect(renamed.text).toContain("- [x] Renew A");
 });
 
+test("a reminder given a time is still the row's, a space after its colon or not", () => {
+  const { text } = changed(table(["A | 2027.04.28"]));
+  for (const time of ["15:25", "15: 25"]) {
+    const file = text.replace("- [ ] Renew A", `- [ ] ${time} Renew A`);
+    const again = plan(file);
+    expect(again).toMatchObject({ text: file, added: [], skipped: [{ row: 1 }] });
+  }
+});
+
 test("identical rows are one renewal; links show their words and leading emoji clusters disappear", () => {
   const result = changed(
     table([

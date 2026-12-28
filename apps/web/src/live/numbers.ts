@@ -16,6 +16,7 @@ import {
 } from "@codemirror/state";
 import type { EditorView } from "@codemirror/view";
 import type { SyntaxNode } from "@lezer/common";
+import { blockOf, fenceLines } from "./fences.ts";
 import { sayLevel } from "./levelSaid.ts";
 import { listWriting } from "./listMarks.ts";
 
@@ -516,7 +517,12 @@ function indent(view: EditorView): boolean {
  * Shift-Tab's step on one line, after its quote marks: its first tab, or its spaces back to the
  * column a tab stops at; with a `lead` (the list-writing piece), items go to the lead's place.
  */
-function outdentChanges(doc: Text, lines: number[], lead: Lead | null): ChangeSpec[] {
+function outdentChanges(
+  doc: Text,
+  lines: number[],
+  lead: Lead | null,
+  floors: Map<number, number>,
+): ChangeSpec[] {
   const out: ChangeSpec[] = [];
   for (const n of lines) {
     const line = doc.line(n);
@@ -526,15 +532,20 @@ function outdentChanges(doc: Text, lines: number[], lead: Lead | null): ChangeSp
     if (body.trim() === "" || !ws) continue;
     // An item follows the lead; so do the lead's own later lines (its words, a quote inside it),
     // by the lead's step, so they stay its words (review, step 8: they lost four columns).
+    const floor = floors.get(n);
     const target =
-      ITEM.test(body) || (lead && widthOf(ws) > widthOf(lead.own)) ? followLead(lead, ws) : null;
+      floor === undefined && (ITEM.test(body) || (lead && widthOf(ws) > widthOf(lead.own)))
+        ? followLead(lead, ws)
+        : null;
     if (target !== null) {
       out.push({ from: at, to: at + ws.length, insert: target });
       continue;
     }
     const spaces = (/^ */.exec(ws) as RegExpExecArray)[0].length;
-    const take = ws.startsWith("\t") ? 1 : ((spaces - 1) % 4) + 1;
-    out.push({ from: at, to: at + take });
+    let take = ws.startsWith("\t") ? 1 : ((spaces - 1) % 4) + 1;
+    // Code goes out no further than its fence: past it, it would leave the item it is in.
+    while (take > 0 && widthOf(ws.slice(take)) < (floor ?? 0)) take--;
+    if (take) out.push({ from: at, to: at + take });
   }
   return out;
 }
@@ -579,7 +590,11 @@ function levelLinesIn(
   const follow = state.facet(listWriting);
   // With the piece, an item takes its own later lines and the items under it along (plan, section
   // 3.6), so a parent never leaves its children behind at the old level.
-  const lines = follow ? withOwnLines(state, chosen) : chosen;
+  const held = follow ? withoutFences(state, chosen, more) : null;
+  // Only fences: they move with their item alone. The key is still taken.
+  if (held && held.lines.length === 0 && chosen.length) return true;
+  let lines = held ? withOwnLines(state, held.lines) : chosen;
+  let floors = held?.floors ?? new Map<number, number>();
   const unit = state.facet(indentUnit);
   const code = new Set(lines.filter((n) => codeLine(state, n)));
   // With the piece, the quotes that hold the first chosen line are the only quote marks of the
@@ -595,11 +610,16 @@ function levelLinesIn(
       // A list's first item: nothing to go under. The key is still taken, so the focus stays.
       if (found === "none") return true;
       lead = found;
+      // An item with no level to go out to stays, and so does what it holds.
+      if (!more && !lead) {
+        lines = held?.stay.lines ?? chosen;
+        floors = held?.stay.floors ?? floors;
+      }
     }
     changes = state.changes(
       more
         ? indentChanges(state.doc, lines, unit, code, lead)
-        : outdentChanges(state.doc, lines, lead),
+        : outdentChanges(state.doc, lines, lead, floors),
     );
   } finally {
     quoteCap = was;
@@ -641,6 +661,54 @@ function levelLinesIn(
         : annotations,
   });
   return true;
+}
+
+interface Held {
+  lines: number[];
+  /** How far out each line of code may go: to its fence's own column. */
+  floors: Map<number, number>;
+}
+
+/**
+ * The chosen lines without a code block's fences, which move only with the item that holds them: one
+ * fence alone, moved, left the rest of the note in the code (Desk's review, 19 December 2026). Code
+ * whose item moves goes with it whole; `stay`: the same when no item moves. Tab over code and lines
+ * after it moves those lines alone.
+ */
+function withoutFences(state: EditorState, chosen: number[], more: boolean): Held & { stay: Held } {
+  const stay: Held = { lines: [], floors: new Map() };
+  /** The opening fence of each chosen line of code or fence. */
+  const opens = new Map<number, number>();
+  let block: { to: number; open: number; close: number | null; floor: number } | null = null;
+  for (const n of [...chosen].sort((a, b) => a - b)) {
+    const line = state.doc.line(n);
+    if (!block || line.from > block.to) {
+      const code = blockOf(state, line);
+      block = null;
+      if (code?.name === "FencedCode") {
+        const first = state.doc.lineAt(code.from);
+        const before = state.sliceDoc(first.from + quotesOf(first.text).length, code.from);
+        block = { to: code.to, ...fenceLines(state, code), floor: widthOf(before) };
+      }
+    }
+    // Code opened on an item's own line ("- ```") moves as that item does.
+    if (!block || (n === block.open && itemNodeAt(state, n))) {
+      stay.lines.push(n);
+      continue;
+    }
+    opens.set(n, block.open);
+    if (n === block.open || n === block.close) continue;
+    stay.lines.push(n);
+    stay.floors.set(n, block.floor);
+  }
+  const others = stay.lines.filter((n) => !opens.has(n));
+  const moving = new Set(withOwnLines(state, others));
+  const goes = (n: number) => moving.has(opens.get(n) ?? n);
+  return {
+    lines: stay.lines.filter((n) => goes(n) || !more || others.length === 0),
+    floors: new Map([...stay.floors].filter(([n]) => !goes(n))),
+    stay,
+  };
 }
 
 /** The lines chosen, and each chosen item's own later lines and the items under it. */

@@ -24,6 +24,7 @@ import {
 import { featuresAtStart } from "../../features.ts";
 import { platform } from "../../platform/platform.ts";
 import { openQueue } from "../place.ts";
+import { screenSettingName } from "./helper.ts";
 
 const work = mkdtempSync(join(tmpdir(), "pompom-screen-commands-"));
 afterAll(() => rmSync(work, { recursive: true, force: true }));
@@ -107,7 +108,7 @@ describe.skipIf(!onMac)("pompom capture screen, in the terminal's own process", 
 
   test("a refusal (no Screen Recording, another app on the key) says how to allow it", async () => {
     standIn(false, 1);
-    await expect(run()).rejects.toThrow(/Screen & System Audio Recording/);
+    await expect(run()).rejects.toThrow(`Privacy & Security, ${screenSettingName()}`);
   });
 
   test("is the terminal's alone: no HTTP, no MCP, no program, no Pompom page", () => {
@@ -171,6 +172,15 @@ describe("pompom capture key, a setting of this Mac", () => {
     await run({ default: true });
     expect(config()).not.toHaveProperty("captureKey");
     expect(screenKey()?.name).toBe("Cmd-Shift-7");
+  });
+
+  test("a key held from before the change is not said as holding this one", async () => {
+    const status = (key: { code: number; mods: number }) => ({
+      setKey: async () => true,
+      status: async () => ({ version: 1, recording: true, held: true, key }),
+    });
+    expect((await run({}, status({ code: 26, mods: 768 }))).held).toBe(true);
+    expect((await run({}, status({ code: 28, mods: 768 }))).held).toBe(false);
   });
 
   test.skipIf(!onMac)("refuses a key people type, and two answers at once", async () => {

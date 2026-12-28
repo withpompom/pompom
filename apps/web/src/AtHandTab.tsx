@@ -49,12 +49,22 @@ import { pickOnGraph } from "./graphPick.ts";
 import { showPictures } from "./ImageViewer.tsx";
 import { OpenOutside } from "./icons.tsx";
 import { showTab } from "./leftColumn.ts";
+import { drafts } from "./live/drafts.ts";
 import { forgetOpenedTargets } from "./live/opened.ts";
 import { choosePanel } from "./openPanel.ts";
 import { pinShownNotice, unpinWithUndo } from "./pinNotice.ts";
 import { PrivateMark } from "./privateMark.tsx";
 import { RowIcon } from "./RowIcon.tsx";
-import { dayName, moveInPlace, noteHref, notePageHref, openedHref, parseRoute } from "./route.ts";
+import {
+  addressShown,
+  dayName,
+  leaveTo,
+  noteHref,
+  openedHref,
+  parseRoute,
+  previewHref,
+  shownRoute,
+} from "./route.ts";
 
 /** What a row of the tab is. */
 type Item =
@@ -356,11 +366,7 @@ export function AtHandTab({ graph }: { graph: boolean }) {
       if (it.pin.gone) return;
       if (it.pin.kind === "folder") location.hash = folderHref(it.pin.path);
       else if (it.pin.kind === "file") void openFile(it.pin.path, it.pin.title);
-      else
-        location.hash =
-          beside && here && here !== it.pin.path
-            ? `${notePageHref(here)}?peek=${encodeURIComponent(it.pin.path)}`
-            : noteHref(it.pin.path);
+      else location.hash = (beside ? previewHref(it.pin.path) : undefined) ?? noteHref(it.pin.path);
       return;
     }
     const row: AtHandRow =
@@ -382,10 +388,7 @@ export function AtHandTab({ graph }: { graph: boolean }) {
           location.hash = noteHref(path, at);
         },
         peek: (path) => {
-          location.hash =
-            here && here !== path
-              ? `${notePageHref(here)}?peek=${encodeURIComponent(path)}`
-              : noteHref(path);
+          location.hash = previewHref(path) ?? noteHref(path);
         },
         say: (words) => setSaid(words),
         drop: () => refreshTab(noteInFront()),
@@ -465,17 +468,37 @@ export function AtHandTab({ graph }: { graph: boolean }) {
     askedFrom.current = null;
     setAsking(undefined);
     // Off the page of a file being closed first, so it never asks for a file Pompom no longer reaches.
-    if (grantHere && ids.includes(grantHere)) {
-      moveInPlace("#/");
-      location.hash = "#/";
-    }
+    // Its last words are saved before it closes: a file whose words cannot be, or that waits for you
+    // to choose between two versions, stays open and says why (21 December 2026).
+    // Asked of the screen shown, never the address: a leave from it may still wait for its save.
+    const shown = () => {
+      const r = shownRoute();
+      return r.screen === "opened" ? r.grant : undefined;
+    };
+    for (let n = 0; n < 250 && !addressShown() && ids.includes(shown() ?? ""); n++)
+      await new Promise((r) => setTimeout(r, 40));
+    const here = shown();
+    // Still being left after ten seconds: its save is not answered, so it stays open.
+    const leaving = !addressShown() && !!here && ids.includes(here);
+    // Gone somewhere else meanwhile, it was saved on the way: it closes too.
+    const staying =
+      leaving ||
+      (!!here &&
+        ids.includes(here) &&
+        !(await leaveTo("#/", { inPlace: true })) &&
+        shown() === here);
     const gone: string[] = [];
     const failed: string[] = [];
     for (const id of ids) {
+      if (staying && id === here) {
+        failed.push(`${nameOf(id)}: it has words not saved or added yet`);
+        continue;
+      }
       try {
-        await call("opened close", { id, earlier });
+        const r = await call<{ top?: string }>("opened close", { id, earlier });
         gone.push(id);
         forgetOpenedTargets(id);
+        if (earlier === "forget") drafts.forgetGrant(id, r.top);
       } catch (e) {
         failed.push(`${nameOf(id)}: ${(e as Error).message}`);
       }

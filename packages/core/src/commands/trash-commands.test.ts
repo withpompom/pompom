@@ -599,6 +599,25 @@ describe("pins and spellings", { timeout: 30000 }, () => {
   });
 });
 
+describe("a trashed note drawn as HTML", { timeout: 30000 }, () => {
+  it("marks a private note shown in a public one, so a copy carries its link only (rule 8)", async () => {
+    put("Private/Health.md", "# Health\n\nThe account number is 4471.\n");
+    put("Open.md", "# Open\n\nPublic words.\n");
+    put("Host.md", "# Host\n\n![[Private/Health]]\n\n![[Open]]\n");
+    put("Private/Diary.md", "# Diary\n\n![[Private/Health]]\n");
+    await run("history checkpoint", {});
+    const shown = async (note: string) => {
+      const { id } = await run("note trash", { note });
+      return (await run("trash show", { id, html: true })).html as string;
+    };
+    const host = await shown("Host");
+    expect(host).toContain("4471");
+    expect(host.match(/data-private/g)).toHaveLength(1);
+    // A private note was chosen: its own page marks nothing either.
+    expect(await shown("Private/Diary")).not.toContain("data-private");
+  });
+});
+
 describe("the terminal without the Private grant", { timeout: 30000 }, () => {
   /** `trash list` as a reader without the grant gets it: the scoped command only. */
   async function scoped(): Promise<Row[]> {

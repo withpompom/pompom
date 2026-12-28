@@ -4,6 +4,7 @@
 // words are prose, since you wrote them.
 
 import type { Nodes, Root } from "mdast";
+import { ADDRESS_ENDS } from "../markdown/address-end.ts";
 import { parseTree } from "../markdown/parse.ts";
 
 export interface ProseWord {
@@ -37,8 +38,10 @@ const WORD =
 /** What may stand beside a word and make it part of something else: a digit, a path, a name. */
 const JOINED = /[\p{N}_/\\@#.]/u;
 /** Addresses, emails and paths inside running text, never words to check. */
-const NOT_WORDS =
-  /\b(?:https?:\/\/|www\.)\S+|\S+@\S+\.\S+|(?:\.{0,2}\/)?(?:[\w-]+\/)+[\w.-]+|\b[\w-]+\.(?:md|png|jpe?g|gif|pdf|txt|ts|js|json|html?|css|py)\b/giu;
+const NOT_WORDS = new RegExp(
+  String.raw`\b(?:https?:\/\/|www\.)[^\s${ADDRESS_ENDS}]+|\S+@\S+\.\S+|(?:\.{0,2}\/)?(?:[\w\-]+\/)+[\w.\-]+|\b[\w\-]+\.(?:md|png|jpe?g|gif|pdf|txt|ts|js|json|html?|css|py)\b`,
+  "giu",
+);
 /**
  * Emoji short names (docs/emoji-plan.md, section 3): `:tada:` from GitHub or Slack, and a `:name`
  * being typed at a trigger, are names, not prose, so they are never marked or counted as your words.

@@ -75,6 +75,7 @@ import {
   commandsOn,
   copyRecordsChecked,
   copyRecordsOrSay,
+  DamagedDatabase,
   DEFAULT_PORT,
   type DefaultApps,
   DROPPED_EVENT,
@@ -168,6 +169,7 @@ import {
   readHttpsFile,
   readIconNamed,
   readMachineConfig,
+  readMachineConfigToChange,
   readSettings,
   readUpdateState,
   refreshPast,
@@ -189,6 +191,7 @@ import {
   STAGED_EVENT,
   screenEnv,
   screenKey,
+  screenSettingName,
   serverTls,
   setAsideUnreadableClients,
   signInOpener,
@@ -367,18 +370,16 @@ export function captureAdmission(
   return [admit, submitLimit];
 }
 /**
- * Capture the screen from Pompom's own page (the Captures tray and the bar; 24 November 2026):
- * a route of its own, outside the registry and outside `/api/`, so nothing generates a twin of it.
+ * Where Pompom's own page asks which key captures the screen: a route of its own, outside the
+ * registry and outside `/api/`, so nothing generates a twin of it. It starts nothing.
  */
 export const SCREEN_CAPTURE_PATH = "/page/capture-screen";
-/** The most seconds the page may ask the crosshair to wait (Pompom Capture takes 0 to 10). */
-export const SCREEN_MOST_DELAY = 10;
 /** How long the page's tray waits for Capture to say which key it holds before leaving it unsaid. */
 const SCREEN_STATUS_WAIT_MS = 1_000;
-const screenLimit = bodyLimit({
-  maxSize: 256,
-  onError: (c) => c.json({ error: { code: "usage", message: "Too large" } }, 413),
-});
+/** How often the default notebook's server looks whether this Mac's key was changed elsewhere. */
+const SCREEN_KEY_LOOK_MS = 2_000;
+/** The notification that macOS refused the capture key. */
+const CAPTURE_REFUSED_KEY = "pompom-capture-permission";
 const connectLimit = bodyLimit({
   maxSize: 16 * 1024,
   onError: (c) => c.json({ error: { code: "usage", message: "Too large" } }, 413),
@@ -918,6 +919,8 @@ export async function startServer(options: ServerOptions): Promise<RunningServer
   try {
     writer = new VaultWriter(vault, cacheDir, { hold: true, purpose: SERVER_PURPOSE });
   } catch (error) {
+    // A damaged records file or vault lock keeps its own plain words, naming the file.
+    if (error instanceof DamagedDatabase) throw error;
     // The cause kept, so a full disk is still told from the version's own faults (2.1; Codex).
     throw new Error((error as Error).message.replace("is being written by", "is already open in"), {
       cause: error,
@@ -965,10 +968,11 @@ export async function startServer(options: ServerOptions): Promise<RunningServer
     }
     // Changes a crash interrupted that could not be finished: said at every start until settled
     // (Today offers to finish them or put them back). Their files stay private to outside clients.
+    // By number only: what a change did names its note, which may be private, and this is a log.
     try {
       for (const c of writer.needsYou())
         log(
-          `${c.reason} was interrupted and waits for you: pompom change settle ${c.id} --how finish (or put-back).`,
+          `Change ${c.id} was interrupted and waits for you: pompom change settle ${c.id} --how finish (or put-back).`,
         );
     } catch (error) {
       log(`Interrupted changes could not be checked: ${diagnostic(error)}`);
@@ -1020,6 +1024,15 @@ export async function startServer(options: ServerOptions): Promise<RunningServer
     let startHelper: () => boolean = () => false;
     /** Pompom Capture, on a Mac, while this server holds the key (C.2). */
     let screenHelper: CaptureHelper | undefined;
+    /** Whether a capture was tried while this server ran: only then is a missing permission said. */
+    let screenTried = false;
+    /** The key Capture was last told to hold, by name; null for none. */
+    let screenKeyTold: string | null | undefined;
+    /** A capture macOS refused: an open tray asks again, and says which setting to change. */
+    const screenRefused = () => {
+      screenTried = true;
+      capturesChanged();
+    };
     const helperProgram =
       options.notifierProgram ?? (process.env.VITEST ? undefined : notifierProgram());
     /**
@@ -1058,14 +1071,27 @@ export async function startServer(options: ServerOptions): Promise<RunningServer
       // A summary stays while something it spoke for is still waiting.
       const keep = open.map((r) => r.key);
       for (const which of writer.records.liveSummaries()) keep.push(`pompom-${which}`);
+      // Said once a day, so it stays until dismissed: opening Settings alone would clear it.
+      keep.push(CAPTURE_REFUSED_KEY);
+      // The morning notice until the check takes it back (core/tasks/reminders.ts).
+      const morning = writer.records.meta("morning_notice_up");
+      if (morning) keep.push(`pompom-morning-${(JSON.parse(morning) as [string])[0]}`);
       helper?.keep(keep);
     };
-    /** Reminders answered or gone: their notifications go, on the Mac and in every tab. */
+    /**
+     * Reminders answered or gone: their notifications go, on the Mac and in every tab, and the
+     * missed or held summary with the last one it spoke for.
+     */
     const retract = (keys: string[]) => {
       if (!keys.length) return;
       helper?.retract(keys);
       reconcile();
-      broadcast({ type: "reminders answered", keys });
+      const live = writer.records.liveSummaries();
+      const over = (["missed", "held"] as const).filter((w) => !live.includes(w));
+      broadcast({
+        type: "reminders answered",
+        keys: [...keys, ...over.map((w) => `pompom-${w}`)],
+      });
     };
     /**
      * A reminder or a fixed notice, as the boundary approved it. Every Pompom tab gets it for its
@@ -1090,25 +1116,33 @@ export async function startServer(options: ServerOptions): Promise<RunningServer
         title: a.title,
         body: a.body,
       });
-      const shown = helper
-        ? await helper.show({
-            key,
-            title: a.title,
-            body: a.body,
-            ...(a.actionId ? { id: a.actionId } : {}),
-            ...(a.before ? { before: true } : {}),
-            ...(a.later ? { later: a.later } : {}),
-            open: here,
-          })
-        : "unavailable";
-      if (shown === "shown") return;
-      // The helper did not say: nothing else is tried, so it is never shown twice; it stays
-      // waiting and goes again at the next check, under the same key, replacing itself.
+      await alertMac({
+        key,
+        title: a.title,
+        body: a.body,
+        ...(a.actionId ? { id: a.actionId } : {}),
+        ...(a.before ? { before: true } : {}),
+        ...(a.later ? { later: a.later } : {}),
+      });
+    };
+    /**
+     * The Mac's one alert, no tab told. False when it was not shown because the notifier is turned
+     * off in System Settings; throws when it failed.
+     */
+    const alertMac = async (
+      n: Omit<Parameters<MacHelper["show"]>[0], "open">,
+    ): Promise<boolean> => {
+      const shown = helper ? await helper.show({ ...n, open: here }) : "unavailable";
+      if (shown === "shown") return true;
+      // The helper did not say: nothing else is tried, so it is never shown twice; a reminder stays
+      // waiting and goes again at the next check, a refused capture key at the next refusal, under
+      // the same key, replacing itself while the helper runs.
       if (shown === "uncertain") throw new Error("The notifier did not answer in time.");
-      if (shown === "unavailable" && helper?.state === "denied") return;
+      if (shown === "unavailable" && helper?.state === "denied") return false;
       // Under the test runner, never the real Mac: a test gives its own stand-in, or none shows.
       const mac = options.notifyMac ?? (process.env.VITEST ? async () => {} : notifyMac);
-      await mac(a.title, a.body);
+      await mac(n.title, n.body);
+      return true;
     };
     const sessions = new Sessions(writer.records);
     /** Said once, in the log and a plain notification, while the server waits to start. */
@@ -1233,7 +1267,11 @@ export async function startServer(options: ServerOptions): Promise<RunningServer
         } catch (error) {
           if (!(error instanceof NoServerKey)) throw error;
           waited = true;
-          await tellWaiting(error.message, "https-key");
+          // A locked or silent store is unlocked: doctor --fix makes no new key while it is so.
+          await tellWaiting(
+            `${error.message}${error.unanswered ? " Pompom tries again each minute." : ""}`,
+            error.unanswered ? "secrets-locked" : "https-key",
+          );
           await new Promise((r) => setTimeout(r, options.keyRetryMs ?? 60_000));
         }
       }
@@ -1438,10 +1476,19 @@ export async function startServer(options: ServerOptions): Promise<RunningServer
       return false;
     };
     let needs: Needs | undefined;
+    /**
+     * How many things the pages have been told, with a mark of this run of the server. Each answer
+     * of the API carries it as it was when its request began, and each feed opens with it as it is
+     * now, so a page whose first data is older than its feed knows to ask again (api.ts).
+     */
+    const run = randomBytes(6).toString("hex");
+    let toldCount = 0;
+    const toldNow = () => `${run}.${toldCount}`;
     const broadcast = (message: unknown) => {
       if (message && typeof message === "object") needs?.changed(message);
       const event = eventFor("browser", message);
       if (event === null) return;
+      toldCount++;
       const text = JSON.stringify(event);
       for (const [s, id] of sockets) {
         // A feed whose session has ended hears nothing more about the vault.
@@ -2027,8 +2074,10 @@ export async function startServer(options: ServerOptions): Promise<RunningServer
           ...(screenHelper && (client === "browser" || client === "cli")
             ? {
                 screenCapture: {
-                  setKey: (key: Parameters<CaptureHelper["setKey"]>[0]) =>
-                    screenHelper ? screenHelper.setKey(key) : Promise.resolve(false),
+                  setKey: (key: Parameters<CaptureHelper["setKey"]>[0]) => {
+                    screenKeyTold = key?.name ?? null;
+                    return screenHelper ? screenHelper.setKey(key) : Promise.resolve(false);
+                  },
                   status: () => screenHelper?.status() ?? Promise.resolve(undefined),
                 },
               }
@@ -2242,7 +2291,10 @@ export async function startServer(options: ServerOptions): Promise<RunningServer
           },
           401,
         );
+      // Read before the work: a change told while it is under way may not be in its answer.
+      const told = toldNow();
       await next();
+      c.header("x-pompom-told", told);
     });
     // A picture or PDF an opened file shows (Any Markdown file): keyed for that one file, as an
     // attachment is, under a key path no vault path can have (it starts with "/").
@@ -2306,14 +2358,8 @@ export async function startServer(options: ServerOptions): Promise<RunningServer
       ),
     );
 
-    // Capture the screen from Pompom's own page (24 November 2026, "b"; CLAUDE.md rule 3's
-    // exception, widened): the Captures tray's button and the bar's command. Outside the registry,
-    // so no terminal, HTTP API, MCP or guest twin exists; only a signed-in browser session (its
-    // cookie and the page's own header part, never a token) may use it, while its page is in
-    // front, one capture at a time. Someone at the Mac is the crosshair itself: nothing is taken
-    // without their drag or click, and Escape cancels, saying nothing. The picture is staged by
-    // `capture submit`, as the key's and the Dock menu's are.
-    let screenFromPage = false;
+    // The key that captures the screen, for the Captures tray. It only says: nothing on the page
+    // starts a capture (19 December 2026). Only a signed-in browser session may ask.
     const pageSession = (c: HonoContext) =>
       sessionOf(c.req.header("cookie"), c.req.header("x-pompom-session"), "header") !== undefined;
     const signedOut = (c: HonoContext) =>
@@ -2329,7 +2375,7 @@ export async function startServer(options: ServerOptions): Promise<RunningServer
     app.get(SCREEN_CAPTURE_PATH, async (c) => {
       c.header("Cache-Control", "no-store");
       if (!pageSession(c)) return signedOut(c);
-      // Pompom's own key too, so the page can show it by the button (2 December 2026: the
+      // Pompom's own key too, so the page can show it (2 December 2026: the
       // key was on but shown nowhere near it): its name, or null when it is off; and whether
       // Capture holds that very key now, as Capture says, so a key it could not take is never
       // shown as working (Codex review and recheck). held is left out when Capture did not answer
@@ -2342,75 +2388,16 @@ export async function startServer(options: ServerOptions): Promise<RunningServer
       } catch {
         key = null;
       }
-      if (!key) return c.json({ available: true, key: null });
       const status = await helperNow.status(SCREEN_STATUS_WAIT_MS).catch(() => undefined);
-      if (!status) return c.json({ available: true, key: key.name });
+      if (!status) return c.json({ available: true, key: key?.name ?? null });
+      // Not said before the first try, when macOS has not asked yet. A picture can come without the
+      // permission too, of the desktop alone (an Intel Mac, 17 December 2026).
+      const allowIn = screenTried && !status.recording ? screenSettingName() : undefined;
+      const allow = allowIn ? { allowIn } : {};
+      if (!key) return c.json({ available: true, key: null, ...allow });
       const held = status.key?.code === key.code && status.key.mods === key.mods;
-      return c.json({ available: true, key: key.name, held });
+      return c.json({ available: true, key: key.name, held, ...allow });
     });
-    app.post(SCREEN_CAPTURE_PATH, screenLimit, async (c) => {
-      c.header("Cache-Control", "no-store");
-      if (!pageSession(c)) return signedOut(c);
-      if (!(c.req.header("content-type") ?? "").startsWith("application/json"))
-        return c.json({ error: { code: "usage", message: "Send JSON" } }, 415);
-      let body: unknown;
-      try {
-        body = await c.req.json();
-      } catch {
-        return c.json({ error: { code: "usage", message: "The body is not valid JSON" } }, 400);
-      }
-      if ((body as { focused?: unknown } | null)?.focused !== true)
-        return c.json(
-          { error: { code: "refused", message: "Pompom's page is not in front." } },
-          400,
-        );
-      // Seconds before the crosshair, so the user can switch to what they want (2 December
-      // 2026). The page in front is checked above, as the user clicked; the wait is after it.
-      // Only a delay left out means none: an explicit null is refused with the rest (Codex review).
-      const given = (body as { delay?: unknown }).delay;
-      const wait = given === undefined ? 0 : given;
-      if (
-        typeof wait !== "number" ||
-        !Number.isInteger(wait) ||
-        wait < 0 ||
-        wait > SCREEN_MOST_DELAY
-      )
-        return c.json(
-          { error: { code: "usage", message: `The delay is 0 to ${SCREEN_MOST_DELAY} seconds.` } },
-          400,
-        );
-      const helperNow = screenHelper;
-      if (!helperNow)
-        return c.json(
-          { error: { code: "not_found", message: "Capturing the screen is not on here." } },
-          404,
-        );
-      if (stopping || httpsRestart.held)
-        return c.json(
-          { error: { code: "failed", message: "Pompom is restarting. Try again in a moment." } },
-          503,
-        );
-      if (screenFromPage)
-        return c.json({ error: { code: "busy", message: "A capture is already open." } }, 409);
-      screenFromPage = true;
-      // Counted as a running command while the crosshair is open, so a restart or a new version
-      // waits for the user's choice rather than ending Capture under it (Claude review).
-      running++;
-      try {
-        const got = await helperNow.screen(wait);
-        if ("refused" in got) {
-          if (got.refused === "cancelled") return c.json({ cancelled: true });
-          log(`A screen capture from the page made no picture (${got.refused}).`);
-          return c.json({ refused: got.refused });
-        }
-        const id = await takeScreen(got.file, got.copied);
-        return id ? c.json({ id }) : c.json({ refused: "failed" });
-      } finally {
-        running--;
-        screenFromPage = false;
-      }
-    });
-
     // The one-time link from pompom serve or pompom open: swapped for a session, then gone. The
     // cookie is set here; the page keeps the other two parts in its own storage, then opens the app.
     app.get("/signin", (c) => {
@@ -3078,6 +3065,12 @@ export async function startServer(options: ServerOptions): Promise<RunningServer
         // A malformed frame is that connection's problem, never the server's.
         ws.on("error", () => ws.terminate());
         sockets.set(ws, id as string);
+        // Before anything else is told on it: what came before this, the feed never hears. Only to
+        // a page that asks: one from before this would take it for a change and read again.
+        if (protocols[2] === "told") {
+          const opening = eventFor("browser", { type: "feed", told: toldNow() });
+          if (opening !== null) ws.send(JSON.stringify(opening));
+        }
         // A tab says when it holds words not yet saved, and when it has saved them, so Pompom never
         // moves to a new version under them: {"unsaved": true} or {"unsaved": false}.
         // The tabs this connection spoke for, so a dropped connection is remembered for each.
@@ -3747,13 +3740,91 @@ export async function startServer(options: ServerOptions): Promise<RunningServer
     ) {
       sweepScreenFiles(screenOption.dir);
       let screenClosed = false;
+      // The key belongs to this Mac, so another notebook's server or the terminal may change it
+      // where this server is not asked: its file is looked at, and Capture told (Codex review).
+      let seen = 0;
+      const follow = setInterval(async () => {
+        const helper = screenHelper;
+        if (!helper) return;
+        try {
+          const at =
+            statSync(join(machineDir(), "config.json"), { throwIfNoEntry: false })?.mtimeMs ?? 0;
+          if (at === seen) return;
+          // Read strictly: a file that cannot be read never brings back a key switched off.
+          const key = screenKey(readMachineConfigToChange());
+          seen = at;
+          const name = key?.name ?? null;
+          // The same key chosen again, when Capture could not take it, is tried again.
+          if (name === screenKeyTold && (!key || (await helper.status())?.held !== false)) return;
+          screenKeyTold = name;
+          void helper.setKey(key);
+        } catch {
+          // Looked at again.
+        }
+      }, SCREEN_KEY_LOOK_MS);
+      follow.unref();
+      // The key pressed and macOS refusing makes no picture and, with the tray closed, shows nothing:
+      // said in a notification, at most once a day, a restart between or not. The Mac alone is told:
+      // an open tab's card is for reminders, and the tray says it there. "Pompom", as System Settings
+      // lists it, until Pompom Capture has its own entry (8 December 2026).
+      const toldFile = join(cacheDir, "capture-refusal-told");
+      let toldAt: number | undefined;
+      let telling = false;
+      const tellKeyRefused = async () => {
+        const at = (options.now ?? Date.now)();
+        if (toldAt === undefined)
+          try {
+            toldAt = Number(readFileSync(toldFile, "utf8"));
+          } catch {
+            // Never said yet.
+          }
+        if (telling || (toldAt !== undefined && at >= toldAt && at - toldAt < 24 * 60 * 60 * 1000))
+          return;
+        telling = true;
+        try {
+          // Not shown is not said: a later refusal, once notifications are on, is told.
+          if (readSettings(vault).settings.notifications === "off") return;
+          const shown = await alertMac({
+            key: CAPTURE_REFUSED_KEY,
+            title: "Pompom needs Screen Recording",
+            body: "Turn it on in System Settings, then capture again.",
+          });
+          if (!shown) {
+            // The notifier is off in System Settings, as last heard: asked again, for the next refusal.
+            helper?.status();
+            return;
+          }
+          // Kept here too, so a cache that cannot be written does not make it said at every press.
+          toldAt = at;
+          try {
+            writePrivateFile(toldFile, String(at));
+          } catch (error) {
+            log(`That a refused capture was said could not be kept: ${diagnostic(error)}`);
+          }
+        } catch (error) {
+          log(`A refused capture could not be said: ${diagnostic(error)}`);
+        } finally {
+          telling = false;
+        }
+      };
       const start = () => {
         if (screenClosed || screenHelper || !existsSync(screenOption.program)) return;
         screenHelper = new CaptureHelper({
           program: screenOption.program,
-          key: screenKey,
-          captured: (file, copied) => void takeScreen(file, copied),
+          key: () => {
+            const key = screenKey();
+            screenKeyTold = key?.name ?? null;
+            return key;
+          },
+          captured: (file, copied) => {
+            screenTried = true;
+            void takeScreen(file, copied);
+          },
           failed: (reason) => {
+            if (reason === "no-permission") {
+              screenRefused();
+              void tellKeyRefused();
+            }
             if (reason !== "cancelled")
               log(`A screen capture from the key made no picture (${reason}).`);
           },
@@ -3766,6 +3837,7 @@ export async function startServer(options: ServerOptions): Promise<RunningServer
         .then(start);
       cleanup("screen capture key", () => {
         screenClosed = true;
+        clearInterval(follow);
         screenHelper?.close();
         screenHelper = undefined;
         dockMenu?.changed();
@@ -5065,13 +5137,17 @@ export async function startServer(options: ServerOptions): Promise<RunningServer
         }
         // The crosshair, in Pompom Capture's own process, waiting for the user (C.2).
         if (choice.kind === "capture-screen") {
-          // Counted as running while the crosshair is open, as the page's is.
+          // Counted as running while the crosshair is open.
           running++;
           try {
             const got = screenHelper ? await screenHelper.screen() : { refused: "gone" as const };
-            if ("file" in got) await takeScreen(got.file, got.copied);
-            else if (got.refused !== "cancelled")
+            if ("file" in got) {
+              screenTried = true;
+              await takeScreen(got.file, got.copied);
+            } else if (got.refused !== "cancelled") {
+              if (got.refused === "no-permission") screenRefused();
               log(`A screen capture from the Dock menu made no picture (${got.refused}).`);
+            }
           } finally {
             running--;
           }

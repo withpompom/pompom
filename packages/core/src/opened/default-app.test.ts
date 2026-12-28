@@ -8,7 +8,6 @@ import {
   defaultAppStatus,
   OPEN_BUNDLE,
   readDefaultApp,
-  recordAsked,
   restoreDefaultApp,
   setDefaultApp,
 } from "./default-app.ts";
@@ -184,9 +183,7 @@ test("a record written while restore waits on macOS is kept", async () => {
   expect(types["t.md"]).toBeUndefined();
 });
 
-test("the record: the first question kept, anything malformed left out", () => {
-  recordAsked(dir);
-  expect(readDefaultApp(dir).asked).toBe(true);
+test("the record: anything malformed left out", () => {
   writeFileSync(
     join(dir, "default-app.json"),
     JSON.stringify({

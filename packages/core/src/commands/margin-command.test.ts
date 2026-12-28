@@ -22,7 +22,13 @@ const put = (path: string, text: string) => {
 };
 const h = (s: string) => sha256(Buffer.from(s));
 
-async function run(name: string, input: Record<string, unknown>, by?: (ctx: Context) => void) {
+/** `kept: false` leaves the saves out of the note's history, as while the server waits for a pause. */
+async function run(
+  name: string,
+  input: Record<string, unknown>,
+  by?: (ctx: Context) => void,
+  kept = true,
+) {
   const ctx = new Context({ vault, cacheDir: join(dir, "cache"), now: NOW, features: ON });
   try {
     const command = COMMANDS.find((c) => c.name === name);
@@ -30,7 +36,7 @@ async function run(name: string, input: Record<string, unknown>, by?: (ctx: Cont
     by?.(ctx);
     // biome-ignore lint/suspicious/noExplicitAny: a command's answer, read by field name in each test
     const out = (await command.run(ctx, command.input.parse(input))) as Record<string, any>;
-    await ctx.finish();
+    if (kept) await ctx.finish();
     return out;
   } finally {
     ctx.close();
@@ -98,6 +104,410 @@ describe("margin command", { timeout: 30000 }, () => {
     expect(m.changes[0]).toMatchObject({ by: "agent", name: "Claude Code", kind: "changed" });
     const seen = await run("margin", { note: "Gripper", seen: m.tip });
     expect(seen.changes).toEqual([]);
+  });
+
+  describe("an agent's change nobody looked at stays marked (17 December 2026)", () => {
+    const unread = (more: Record<string, unknown> = {}) =>
+      run("margin", { note: "Gripper", unseen: 0, ...more });
+    const says = (m: Record<string, unknown>) =>
+      (m.changes as { by: string; after: string }[]).map((c) => `${c.by}: ${c.after.trim()}`);
+    let now: string;
+    const edit = async (from: string, to: string, by?: (ctx: Context) => void) => {
+      const next = now.replace(from, to);
+      expect(next).not.toBe(now);
+      await run("note write", { note: "Gripper", text: next, expected: h(now) }, by);
+      await run("history checkpoint", {});
+      now = next;
+    };
+    const named = (author: string) => (ctx: Context) => {
+      const w = ctx.writer();
+      w.write = ((o: Parameters<typeof w.write>[0]) =>
+        Object.getPrototypeOf(w).write.call(w, { ...o, author })) as typeof w.write;
+    };
+    beforeEach(() => {
+      now = V1;
+    });
+
+    it("after a save of yours, Pompom's own and another app's", async () => {
+      await edit("the supplier", "the maker", asAgent);
+      for (const [from, to, by] of [
+        ["the price", "the cost", undefined],
+        ["the cost", "the sum", named("pompom")],
+        ["the sum", "the total", named("another app")],
+      ] as const) {
+        await edit(from, to, by && by);
+        const m = await unread();
+        expect(says(m)).toEqual(["agent: Second, the maker."]);
+        // The put-back compares with the checkpoint before the agent's save.
+        expect(m.changes[0]).toMatchObject({ kind: "changed", from: { commit: await first() } });
+        expect(m.changes[0].before).toContain("Second, the supplier.");
+      }
+      // Without being asked, as before: yours alone end it.
+      expect((await run("margin", { note: "Gripper" })).changes).toEqual([]);
+    });
+
+    it("agent, you, agent: both; each with the id it keeps", async () => {
+      await edit("the supplier", "the maker", asAgent);
+      const alone = (await unread()).changes[0].id;
+      await edit("the price", "the cost");
+      await edit("the weight", "the mass", asAgent);
+      const m = await unread();
+      expect(says(m)).toEqual(["agent: Second, the maker.", "agent: Third, the mass."]);
+      expect(m.changes[0].id).toBe(alone);
+      expect(m.changes[1].id).not.toBe(alone);
+      // Seen up to the newest checkpoint: none.
+      expect(says(await unread({ seen: m.tip }))).toEqual([]);
+      // Saves made while the note is open compare with the checkpoint it opened on.
+      const open = await unread({ since: m.checkpoint.commit });
+      expect(says(open)).toEqual(says(m));
+      expect(open.changes[0].id).toBe(alone);
+    });
+
+    it("the same words written again after yours are a new change", async () => {
+      await edit("the supplier", "the maker", asAgent);
+      const id = (await unread()).changes[0].id;
+      await edit("the maker", "the supplier");
+      expect(says(await unread())).toEqual([]);
+      await edit("the supplier", "the maker", asAgent);
+      const again = (await unread()).changes;
+      expect(again).toHaveLength(1);
+      expect(again[0].id).not.toBe(id);
+    });
+
+    it("what you changed after the agent is yours, and not marked", async () => {
+      await edit("the supplier", "the maker", asAgent);
+      await edit("the maker", "the maker I chose");
+      expect(says(await unread())).toEqual([]);
+    });
+
+    it("a put-back takes back the agent's words only, never yours before them", async () => {
+      await edit("the weight", "the mass", asAgent);
+      await edit("the supplier", "the shop");
+      await edit("the shop", "the maker", asAgent);
+      await edit("the price", "the cost");
+      const m = await unread();
+      const c = m.changes.find((x: { after: string }) => x.after.includes("the maker"));
+      expect(c.before).toContain("the shop");
+      const put = await run("margin put-back", {
+        note: "Gripper",
+        block: `${c.lines.from}-${c.lines.to}`,
+        base: m.base,
+        since: c.from.commit,
+        until: c.from.until,
+      });
+      expect(put.text).toBe(now.replace("the maker", "the shop"));
+    });
+
+    const putBack = (
+      m: Record<string, unknown>,
+      c: {
+        lines: { from: number; to: number };
+        from: { commit: string; until: string };
+        back?: string;
+      },
+    ) =>
+      run("margin put-back", {
+        note: "Gripper",
+        block: `${c.lines.from}-${c.lines.to}`,
+        base: m.base,
+        since: c.from.commit,
+        until: c.from.until,
+        back: c.back,
+      });
+
+    it("a put-back does what its card says, though the old words stand elsewhere too (Codex review)", async () => {
+      await edit("Second, the supplier.", "Second, the maker.", asAgent);
+      await edit("the weight.\n", "the weight.\n\nSecond, the supplier.\n");
+      const m = await unread();
+      const [c] = m.changes;
+      expect(c).toMatchObject({ kind: "changed", by: "agent" });
+      expect(c.before).toContain("Second, the supplier.");
+      expect((await putBack(m, c)).text).toBe(now.replace("the maker", "the supplier"));
+    });
+
+    it("the same paragraph written by you above is yours, and stays (Codex review)", async () => {
+      await edit("the weight.\n", "the weight.\n\nApproved.\n", asAgent);
+      await edit("the price.\n", "the price.\n\nApproved.\n");
+      for (const since of [undefined, await first()]) {
+        const m = await unread(since ? { since } : {});
+        const agents = m.changes.filter((c: { by: string }) => c.by === "agent");
+        expect(agents).toHaveLength(1);
+        expect(agents[0].line).toBe(now.trimEnd().split("\n").length);
+      }
+      // Whose each is cannot be sure enough to take one out: neither is, and the card says why.
+      const m = await unread();
+      const c = m.changes.find((x: { by: string }) => x.by === "agent");
+      expect(c.refused).toMatch(/stood elsewhere/);
+      await expect(putBack(m, c)).rejects.toThrow(/stood elsewhere/);
+    });
+
+    it("while the note stays open, a put-back still keeps your words from between (Codex review)", async () => {
+      const opened = await first();
+      await edit("the price", "the cost");
+      await edit("the cost", "the sum", asAgent);
+      const m = await unread({ since: opened });
+      expect(m.changes).toHaveLength(1);
+      expect((await putBack(m, m.changes[0])).text).toContain("First, the cost.");
+    });
+
+    it("two paragraphs with the same words have ids of their own (Codex review)", async () => {
+      await edit("the weight.\n", "the weight.\n\nReview.\n\nReview.\n", asAgent);
+      const ids = async () => (await unread()).changes.map((c: { id: string }) => c.id);
+      const both = await ids();
+      expect(new Set(both).size).toBe(2);
+      await edit("the price", "the cost");
+      expect(await ids()).toEqual(both);
+    });
+
+    it("a save not yet in a checkpoint keeps its id once it is (Codex review)", async () => {
+      const next = now.replace("the supplier", "the maker");
+      await run("note write", { note: "Gripper", text: next, expected: h(now) }, asAgent, false);
+      const before = await run("margin", { note: "Gripper", unseen: 0 }, undefined, false);
+      expect(before.changes[0].from?.until).toMatch(/^open:\d+$/);
+      expect(says(before)).toEqual(["agent: Second, the maker."]);
+      await run("history checkpoint", {});
+      const after = await unread();
+      expect(after.changes[0].id).toBe(before.changes[0].id);
+    });
+
+    it("two saves in a row by an agent: opened one at a time, both stay seen (Codex review)", async () => {
+      const opened = await first();
+      await edit("the supplier", "the maker", asAgent);
+      const one = (await unread()).changes[0].id;
+      await edit("the weight", "the mass", asAgent);
+      await edit("the price", "the cost");
+      const m = await unread({ since: opened });
+      const agents = m.changes.filter((c: { by: string }) => c.by === "agent");
+      expect(agents).toHaveLength(2);
+      expect(agents[0].id).toBe(one);
+    });
+
+    it("words written while the note was private do not come back, though their tag was retired since (Codex review)", async () => {
+      put("pompom.yaml", 'version: 1\nprivate_tags: ["health"]\n');
+      now = V1;
+      await edit("First, the price.", "I woke at three. #health");
+      put("pompom.yaml", "version: 1\nprivate_tags: []\n");
+      await edit("I woke at three.", "I woke at dawn.", asAgent);
+      await edit("the weight", "the mass");
+      const m = await unread();
+      const c = m.changes.find((x: { by: string }) => x.by === "agent");
+      expect(c.refused).toBeTruthy();
+      await expect(putBack(m, c)).rejects.toThrow();
+    });
+
+    it("a privacy record that cannot be read refuses the put-back (Codex recheck)", async () => {
+      await edit("the supplier", "the maker", asAgent);
+      await edit("the price", "the cost");
+      const m = await unread();
+      const c = m.changes.find((x: { by: string }) => x.by === "agent");
+      const spoilt = (ctx: Context) => {
+        ctx.history().privacy.versionFacts = async () => {
+          throw new Error("unreadable");
+        };
+      };
+      // Listed, but its own words cannot be read: versionFacts answers "unknown", as for none.
+      const listed = (ctx: Context) => {
+        // The first reading alone fails.
+        const privacy = ctx.history().privacy;
+        const read = privacy.read.bind(privacy);
+        let failed = false;
+        privacy.read = async (commit) => {
+          if (failed) return read(commit);
+          failed = true;
+          return null;
+        };
+      };
+      const ask = {
+        note: "Gripper",
+        block: `${c.lines.from}-${c.lines.to}`,
+        base: m.base,
+        since: c.from.commit,
+        until: c.from.until,
+        back: c.back,
+      };
+      await expect(run("margin put-back", ask, spoilt)).rejects.toThrow(/private/);
+      await expect(run("margin put-back", ask, listed)).rejects.toThrow(/private/);
+      expect((await run("margin put-back", ask)).text).toContain("the supplier");
+    });
+
+    it("a put-back writes what the card said or nothing (Codex recheck)", async () => {
+      await edit("the supplier", "the maker", asAgent);
+      await edit("the price", "the cost", asAgent);
+      const m = await unread();
+      const [price, maker] = m.changes;
+      await expect(putBack(m, { ...price, back: maker.back })).rejects.toThrow(/Look again/);
+      expect((await putBack(m, price)).text).toContain("the price");
+    });
+
+    it("the agent's words taken out, and written again by you elsewhere, are yours (Codex recheck)", async () => {
+      await edit("the weight.\n", "the weight.\n\nApproved on Monday.\n", asAgent);
+      await edit("\nApproved on Monday.\n", "");
+      await edit("the price.\n", "the price.\n\nApproved on Monday.\n");
+      expect((await unread()).changes.filter((c: { by: string }) => c.by === "agent")).toEqual([]);
+      // The same when the first answer was worked out while they still stood.
+      await edit("the weight.\n", "the weight.\n\nAgreed.\n", asAgent);
+      await edit("the supplier", "the maker");
+      expect(says(await unread())).toContain("agent: Agreed.");
+      await edit("\nAgreed.\n", "");
+      await edit("the maker.\n", "the maker.\n\nAgreed.\n");
+      expect(says(await unread()).filter((s) => s.startsWith("agent"))).toEqual([]);
+    });
+
+    it("your words saved just before the agent's, not in history yet, are not taken (Codex recheck)", async () => {
+      const save = async (from: string, to: string, by?: (ctx: Context) => void) => {
+        const next = now.replace(from, to);
+        await run("note write", { note: "Gripper", text: next, expected: h(now) }, by, false);
+        now = next;
+      };
+      await save("the price", "the price: 20");
+      await save("the price: 20", "the price: 30", asAgent);
+      await save("the weight", "the mass", asAgent);
+      const m = await run("margin", { note: "Gripper", unseen: 0 }, undefined, false);
+      const by = (words: string) =>
+        m.changes.find((c: { after: string }) => c.after.includes(words));
+      expect(by("30").refused).toMatch(/not in its history yet/);
+      const ask = (c: { lines: { from: number; to: number } }) => ({
+        note: "Gripper",
+        block: `${c.lines.from}-${c.lines.to}`,
+        base: m.base,
+        since: m.checkpoint.commit,
+      });
+      await expect(run("margin put-back", ask(by("30")), undefined, false)).rejects.toThrow(
+        /not in its history yet/,
+      );
+      // A block only the agent wrote goes back as ever.
+      expect(by("mass").refused).toBeUndefined();
+      expect((await run("margin put-back", ask(by("mass")), undefined, false)).text).toContain(
+        "the weight",
+      );
+    });
+
+    it("a second paragraph alike, written higher up, never takes the id of one looked at (Codex recheck)", async () => {
+      await edit("the weight.\n", "the weight.\n\nReview.\n", asAgent);
+      const looked = (await unread()).changes[0].id;
+      await edit("the price.\n", "the price.\n\nReview.\n", asAgent);
+      const ids = (await unread()).changes.map((c: { id: string }) => c.id);
+      expect(new Set(ids).size).toBe(2);
+      expect(ids).not.toContain(looked);
+    });
+
+    it("a paragraph alike under the same words, written higher up, never takes an id either (Codex, last recheck)", async () => {
+      await edit(
+        "First, the price.\n",
+        "First, the price.\n\nAlice\n\nStatus.\n\nBob\n\nStatus.\n\nCarol\n\nStatus.\n",
+      );
+      const review = (name: string) => [`${name}\n\nStatus.\n`, `${name}\n\nStatus.\n\nReview.\n`];
+      const ids = async () => (await unread()).changes.map((c: { id: string }) => c.id);
+      const both = now.replace(...(review("Bob") as [string, string]));
+      await edit(now, both.replace(...(review("Carol") as [string, string])), asAgent);
+      const looked = (await ids())[0];
+      await edit(...(review("Alice") as [string, string]), asAgent);
+      expect(new Set(await ids()).size).toBe(3);
+      expect(await ids()).not.toContain(looked);
+    });
+
+    it("a card of saves not in history yet is of those saves alone (Codex, last recheck)", async () => {
+      const save = async (from: string, to: string) => {
+        const next = now.replace(from, to);
+        await run("note write", { note: "Gripper", text: next, expected: h(now) }, asAgent, false);
+        now = next;
+      };
+      const asked = () => run("margin", { note: "Gripper", unseen: 0 }, undefined, false);
+      await save("the weight.\n", "the weight.\n\nApproved.\n");
+      const m = await asked();
+      const old = m.changes[0];
+      await run("history checkpoint", {});
+      await edit("\nApproved.\n", "");
+      await edit("the weight.\n", "the weight.\n\nApproved.\n\nFooter.\n");
+      await save("\nFooter.\n", "");
+      expect(h(now)).toBe(m.base);
+      expect((await asked()).changes.filter((c: { by: string }) => c.by === "agent")).toEqual([]);
+      await expect(putBack(m, old)).rejects.toThrow();
+    });
+
+    it("words that stood twice since are never put back, though one copy went (Codex, closing check)", async () => {
+      await edit("the price.\n", "the price.\n\nApproved.\n");
+      await edit("the supplier.\n", "the supplier.\n\nApproved.\n", asAgent);
+      await edit("the weight", "the mass");
+      const without = now.replace("the supplier.\n\nApproved.\n", "the supplier.\n");
+      await edit(now, without);
+      const m = await unread();
+      for (const c of m.changes.filter((x: { by: string }) => x.by === "agent")) {
+        expect(c.refused).toMatch(/stood elsewhere/);
+        await expect(putBack(m, c)).rejects.toThrow(/stood elsewhere/);
+      }
+      expect(now).toContain("the price.\n\nApproved.\n");
+    });
+
+    it("pending saves: more than are followed, or two blocks that met, refuse for now (Codex, closing check)", async () => {
+      const save = async (from: string, to: string, by?: (ctx: Context) => void) => {
+        const next = now.replace(from, to);
+        await run("note write", { note: "Gripper", text: next, expected: h(now) }, by, false);
+        now = next;
+      };
+      const asked = () => run("margin", { note: "Gripper", unseen: 0 }, undefined, false);
+      // Two budgets: yours at 20, the agent's other one at 20 too, then yours at 30.
+      await edit("the price.\n", "Alice: 10.\n\nBudget: 10.\n\nBob:\n\nBudget: 10.\n");
+      await save("Budget: 10.", "Budget: 20.");
+      await save("Budget: 10.", "Budget: 20.", asAgent);
+      await save("Budget: 20.", "Budget: 30.", asAgent);
+      const m = await asked();
+      const alice = m.changes.find((c: { after: string }) => c.after.includes("30"));
+      expect(alice.refused).toMatch(/not in its history yet/);
+      await expect(
+        run(
+          "margin put-back",
+          {
+            note: "Gripper",
+            block: `${alice.lines.from}-${alice.lines.to}`,
+            base: m.base,
+            since: m.checkpoint.commit,
+          },
+          undefined,
+          false,
+        ),
+      ).rejects.toThrow(/not in its history yet/);
+      await run("history checkpoint", {});
+      // More saves than are followed, the agent's first among them.
+      await save("the weight.\n", "the weight.\n\nApproved.\n", asAgent);
+      for (let i = 0; i < 9; i++) await save(i ? `Second${i - 1}` : "Second", `Second${i}`);
+      const many = await asked();
+      const c = many.changes.find((x: { after: string }) => x.after.includes("Approved."));
+      expect(c.from?.until).toMatch(/^open:/);
+      expect(c.refused).toMatch(/not in its history yet/);
+      await expect(putBack(many, c)).rejects.toThrow(/not in its history yet/);
+    });
+
+    it("your last line, with no line ending, is never taken for the agent's alike (Codex, last look)", async () => {
+      await edit("Third, the weight.\n", "Third, the weight.\n\nRefund approved.");
+      await edit("the price.\n", "the price.\n\nRefund approved.\n", asAgent);
+      // Both of the user's saves come into one checkpoint.
+      const save = async (from: string, to: string, kept: boolean) => {
+        const next = now.replace(from, to);
+        await run("note write", { note: "Gripper", text: next, expected: h(now) }, undefined, kept);
+        now = next;
+      };
+      await save("the price.\n\nRefund approved.\n", "the price.\n", false);
+      await save("Refund approved.", "Refund approved.\n\nSend it.\n", true);
+      const m = await unread();
+      expect(m.changes.filter((x: { by: string }) => x.by === "agent")).toEqual([]);
+    });
+
+    it("what was looked at by a checkpoint stays looked at, compared from before it (Codex recheck)", async () => {
+      const opened = await first();
+      await edit("the supplier", "the maker", asAgent);
+      const { tip } = await unread();
+      await edit("the weight", "the mass", asAgent);
+      expect(says(await unread({ since: opened, seen: tip }))).toEqual(["agent: Third, the mass."]);
+    });
+
+    it("looks no further back than the time asked", async () => {
+      await edit("the supplier", "the maker", asAgent);
+      await edit("the price", "the cost");
+      expect(
+        says(await run("margin", { note: "Gripper", unseen: Date.now() + 86_400_000 })),
+      ).toEqual([]);
+    });
   });
 
   it("tells an agent's repeated block from yours that has the same words", async () => {

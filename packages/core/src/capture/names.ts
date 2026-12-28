@@ -4,7 +4,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { CommandError } from "../commands/registry.ts";
-import { checkName } from "../files/names.ts";
+import { checkName, isInstructionName } from "../files/names.ts";
 import type { Vault } from "../vault/vault.ts";
 
 /** A note's name from a page's title, by the vault's name rules: never empty, never refused. */
@@ -14,6 +14,8 @@ export function safeName(title: string): string {
   n = n.replace(/\s+/g, " ").trim().replace(/^\.+/, "").replace(/\.+$/, "").trim();
   if (n.length > 120) n = `${n.slice(0, 120).trimEnd()}…`;
   if (!n) n = "Clipped page";
+  // A page called "CLAUDE" is a page, not what an AI tool run in the vault should obey.
+  if (isInstructionName(n)) return `${n} (page)`;
   try {
     return checkName(n);
   } catch {

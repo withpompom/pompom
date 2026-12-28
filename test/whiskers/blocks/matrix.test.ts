@@ -37,7 +37,6 @@ import {
 } from "./kinds.ts";
 import { sortFailures } from "./known.ts";
 
-const WIDTH = 1280;
 const UNDO = process.platform === "darwin" ? "Meta+z" : "Control+z";
 const ONLY = process.env.WHISKERS_ONLY;
 
@@ -139,7 +138,7 @@ async function runCase(w: Watched, c: Case, text: string): Promise<string[]> {
       : null;
   const a = await readAfter(page, open, RAW_MARKS);
   faults.push(...cursorFaults(a), ...drawnFaults(a));
-  if (c.kind.picture) faults.push(...(await ringFaults(page, a, WIDTH)));
+  if (c.kind.picture) faults.push(...(await ringFaults(page, a)));
   if (c.step.edits && after !== text) {
     await page.keyboard.press(UNDO);
     await settled(page);

@@ -2,7 +2,7 @@
 # Deploys withpompom.com. A deploy naming a folder once published all of site/ and lost the
 # page's pictures. An earlier copy left out the friends' link.
 #
-#   pnpm site:deploy
+#   POMPOM_RELEASE_LIVE=1 pnpm site:deploy
 #   POMPOM_RELEASE_LIVE=1 pnpm site:deploy --check-only
 #
 # 1. Copies site/ outside the repository (npx refuses inside it: devEngines), leaving out README.md
@@ -59,10 +59,22 @@ grep -q '^pages_build_output_dir = "./public"' "$copy/wrangler.toml" || fail "wr
 # Without a 404.html, Cloudflare Pages answers every unknown address with the home page and 200: an
 # install line pointed at a script not there would pipe HTML into sh or iex (5 December 2026).
 [ -f "$copy/public/404.html" ] || fail "the copy has no public/404.html, so an unknown address would answer with the home page; nothing was deployed"
-refs="$(grep -hoE '((src|href|poster)="/|url\(/)[^"#?)]*' "$copy/public/index.html" "$copy/public/404.html" | sed 's@^[^/]*/@@' | grep -v '^$' | sort -u)"
+# Privacy links to the public repository. Both pages must ship with the public release.
+if [ "${POMPOM_RELEASE_LIVE:-}" = 1 ]; then
+  grep -Eq '<a([[:space:]][^>]*)?[[:space:]]href="/install"' "$copy/public/index.html" ||
+    fail "the homepage does not link to /install; nothing was deployed"
+elif [ -z "$check_only" ]; then
+  fail "the privacy page must wait for the public release (POMPOM_RELEASE_LIVE=1); nothing was deployed"
+fi
+[ -f "$copy/public/privacy/index.html" ] || fail "the copy has no public/privacy/index.html; nothing was deployed"
+# The install scripts are redirects, checked on their own after deploying (check_install).
+refs="$(grep -hoE '((src|href|poster)="/|url\(/)[^"#?)]*' "$copy/public/index.html" "$copy/public/404.html" "$copy/public/privacy/index.html" "$copy/public/install.html" | sed 's@^[^/]*/@@' | grep -vE '^$|^install\.(sh|ps1)$' | sort -u)"
 for r in $refs; do
   # The friends' link is served by its function and checked after deploying.
-  case "$r" in preview | preview/*) continue ;; esac
+  case "$r" in
+    preview | preview/*) continue ;;
+    install) r=install.html ;;
+  esac
   [ -e "$copy/public/$r" ] || fail "a page refers to /$r, which is not in public/; nothing was deployed"
 done
 

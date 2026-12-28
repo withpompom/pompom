@@ -17,12 +17,14 @@ import { keyNames, makeKeys, writeHttpsFile } from "../https/state.ts";
 import type { TrustStore } from "../platform/trust.ts";
 import { NotOnThisSystem } from "../platform/types.ts";
 import { setGrant } from "../privacy/grants.ts";
-import { NoSecretsStore, SecretService } from "../secrets/secret-service.ts";
+import { KeyringError, LOCKED, NoSecretsStore, SecretService } from "../secrets/secret-service.ts";
 import { writeMyPort } from "../service/port.ts";
 import { Vault } from "../vault/vault.ts";
+import { VaultLock } from "../write/lock.ts";
 import { SERVER_PURPOSE, VaultWriter } from "../write/writer.ts";
 import { Context } from "./context.ts";
 import { doctor, publicFacts } from "./doctor-command.ts";
+import { saidWait, waitingForKey } from "./open-command.ts";
 
 const SAMPLE = join(import.meta.dirname, "../../../../fixtures/sample-vault");
 const SECRET = ["sk-ant", "api03-hunter2password"].join("-");
@@ -142,6 +144,7 @@ describe("doctor", () => {
       "service",
       "server",
       "cache",
+      "databases",
       "index",
       "watch",
       "pictures",
@@ -201,7 +204,7 @@ describe("doctor", () => {
       const opened = o.checks.find((c) => c.id === "opened");
       expect(opened?.facts).toEqual(
         process.platform === "darwin"
-          ? { grants: 1, asked: false, pompomDefault: false }
+          ? { grants: 1, pompomDefault: false }
           : // Linux and Windows have a default app too (step 4, parts 3 and 4), asked of the stand-in.
             { grants: 1, pompomDefault: false },
       );
@@ -510,6 +513,69 @@ describe("doctor's HTTPS check", () => {
       expect(httpsOf(await doctor.run(ctx, { public: false, fix: false }))?.facts).toMatchObject({
         keysMatch: true,
       });
+      // A keyring locked, or none running: never said as a lost key, nor a new one offered
+      // (Fedora, 19 December 2026).
+      for (const [error, kind, words] of [
+        [new KeyringError(LOCKED), "locked", /cannot be read now \(the keyring is locked\)/],
+        [new NoSecretsStore(), "missing", /cannot be read now \(no keyring is running\)/],
+      ] as const) {
+        const fail = () => Promise.reject(error);
+        // Linux's own store over a keyring that fails: with none running, its get says null.
+        const store = new SecretService({ backend: { get: fail, set: fail, delete: fail } });
+        const c = new Context({ vault, keychain: store, https });
+        const unread = httpsOf(await doctor.run(c, { public: false, fix: false }));
+        // No server says it waits: nothing waits, whatever this terminal's keyring says, so start
+        // is still offered, and one still starting is still given its time.
+        expect(await waitingForKey(c)).toBeUndefined();
+        // One that says it waits is repeated: pompom start and open say to unlock it.
+        const held = VaultLock.tryAcquire(vault, "the Pompom server");
+        if (!(held instanceof VaultLock)) throw new Error("the lock is held");
+        held.note("secrets-locked");
+        expect(await waitingForKey(c)).toBe("unanswered");
+        held.note();
+        expect(await waitingForKey(c)).toBeUndefined();
+        held.release();
+        c.close();
+        expect(unread).toMatchObject({ state: "warn", facts: { state: "moved", kind } });
+        expect(unread?.facts).not.toHaveProperty("key");
+        expect(unread?.said).toMatch(words);
+        expect(unread?.said).not.toMatch(/doctor --fix/);
+      }
+      expect(saidWait("secrets-locked", false)).toBe("unanswered");
+      expect(saidWait("secrets-store", true)).toBe("unanswered");
+      expect(saidWait("secrets-store", false)).toBe("key");
+      expect(saidWait("https-move", false)).toBeUndefined();
+      // Locked between the two looks at the keys: never said as keys that match.
+      let reads = 0;
+      const locksSoon = new Context({
+        vault,
+        keychain: {
+          ...secrets,
+          get: async (a: string) => {
+            if ((a === names.server || a === names.authority) && ++reads > 2)
+              throw new KeyringError(LOCKED);
+            return secrets.get(a);
+          },
+        },
+        https,
+      });
+      const soon = httpsOf(await doctor.run(locksSoon, { public: false, fix: false }));
+      locksSoon.close();
+      expect(soon).toMatchObject({ state: "warn", facts: { kind: "locked" } });
+      expect(soon?.facts).not.toHaveProperty("keysMatch");
+      // Not moved yet, so nothing waits for the key: the move finishes once it can be read.
+      writeHttpsFile(home, { ...file, state: "keyed", authorities: listed });
+      const refuse = () => Promise.reject(new KeyringError(LOCKED));
+      const early = new Context({
+        vault,
+        keychain: { get: refuse, lookup: refuse, getBytes: refuse, set: refuse, delete: refuse },
+        https,
+      });
+      const keyed = httpsOf(await doctor.run(early, { public: false, fix: false }));
+      early.close();
+      expect(keyed?.said).toMatch(/once it can, pompom doctor --fix finishes the move/);
+      expect(keyed?.said).not.toMatch(/starting waits for it/);
+      writeHttpsFile(home, { ...file, state: "moved", movedAt: 1, authorities: listed });
       secrets.map.clear();
       const lost = httpsOf(await doctor.run(ctx, { public: true, fix: false }));
       // Only the allowed facts, and no words.

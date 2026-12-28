@@ -12,6 +12,7 @@ import { Timeline } from "../graph/timeline.ts";
 import { NOTE_LIMIT } from "../graph/types.ts";
 import { WAY_IDS, way } from "../graph/ways.ts";
 import { linksBetween } from "../graph/why.ts";
+import { shownWords } from "../tasks/shown-words.ts";
 import type { Context } from "./context.ts";
 import { findNote } from "./links-command.ts";
 import { CommandError, defineCommand } from "./registry.ts";
@@ -415,7 +416,7 @@ export const graphWhy = defineCommand({
       o.sentence,
       ...o.links.map(
         (l) =>
-          `  ${l.from}${l.headings.length ? ` § ${l.headings.join(" › ")}` : ""}: ${l.text.replace(/\s+/g, " ").slice(0, 160)}`,
+          `  ${l.from}${l.headings.length ? ` § ${l.headings.join(" › ")}` : ""}: ${shownWords(l.text).replace(/\s+/g, " ").slice(0, 160)}`,
       ),
     ].join("\n"),
 });

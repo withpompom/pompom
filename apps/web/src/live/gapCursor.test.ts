@@ -11,6 +11,7 @@ import { describe, expect, test } from "vitest";
 import { daysSection } from "./daysSection.ts";
 import { focusIn, writing } from "./focus.ts";
 import { gapTarget } from "./gapCursor.ts";
+import { parsed } from "./parsedForTests.ts";
 import { gapAt, setGap } from "./stay.ts";
 import { stayDrawn } from "./stayKeys.ts";
 
@@ -18,10 +19,12 @@ const PROPS = "---\ntags: [first]\n---\n";
 
 /** A note being written, the cursor above the line at `at`. */
 function atGap(doc: string, at: number): EditorState {
-  let state = EditorState.create({
-    doc,
-    extensions: [markdown({ base: markdownLanguage }), writing, stayDrawn(true)],
-  });
+  let state = parsed(
+    EditorState.create({
+      doc,
+      extensions: [markdown({ base: markdownLanguage }), writing, stayDrawn(true)],
+    }),
+  );
   state = state.update({ effects: focusIn.of(true) }).state;
   state = state.update({ selection: { anchor: at }, effects: setGap.of(at) }).state;
   expect(state.field(gapAt)).toBe(at);
@@ -116,7 +119,7 @@ describe("Down or Right from the cursor above the Echoes heading", () => {
         stayDrawn(true),
       ],
     });
-    now = now.update({ effects: focusIn.of(true) }).state;
+    now = parsed(now).update({ effects: focusIn.of(true) }).state;
     const at = ECHOES.length;
     now = now.update({ selection: { anchor: at }, effects: setGap.of(at) }).state;
     expect(gapTarget(now, at)?.kind).toBe("line");

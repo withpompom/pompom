@@ -8,10 +8,10 @@ import type { SyntaxNode } from "@lezer/common";
 
 /**
  * A name's definition, in a list or a quote too: its address, which may be on the next line, then at
- * most a title. `[TODO]: buy the tea` is words.
+ * most a title, over more lines than one too, none of them empty. `[TODO]: buy the tea` is words.
  */
 const DEFINITION =
-  /^(?:[ \t>]|[-*+][ \t]|\d{1,9}[.)][ \t])*\[(?!\^)((?:\\.|[^\\[\]]){1,999})\]:[ \t]*(?:\n[ \t>]*)?(?:<[^<>\n]*>|[^\s<>]\S*)[ \t]*(?:[ \t](?:"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|\((?:\\.|[^()\\\n])*\))[ \t]*)?$/gm;
+  /^(?:[ \t>]|[-*+][ \t]|\d{1,9}[.)][ \t])*\[(?!\^)((?:\\.|[^\\[\]]){1,999})\]:[ \t]*(?:\n[ \t>]*)?(?:<[^<>\n]*>|[^\s<>]\S*)[ \t]*(?:[ \t](?:"(?:\\(?:.|(?=\n))|[^"\\\n]|\n(?![ \t>]*$))*"|'(?:\\(?:.|(?=\n))|[^'\\\n]|\n(?![ \t>]*$))*'|\((?:\\(?:.|(?=\n))|[^()\\\n]|\n(?![ \t>]*$))*\))[ \t]*)?$/gm;
 
 /** Names are the same whatever their case and spaces, a quote's marks on a later line left out. */
 const nameOf = (label: string) =>
@@ -52,6 +52,17 @@ function isDefined(state: EditorState, name: string): boolean {
       if (n.name === "LinkReference") return true;
     return false;
   });
+}
+
+/**
+ * Whether a drawn `[name]` may rest on a definition the parser has not reached: it can turn out to be
+ * code, so the note is drawn again as the parser goes on. Asks nothing of a note with no `[name]` shown.
+ */
+export function restsOnUnread(state: EditorState): boolean {
+  const end = syntaxTree(state).length;
+  for (const places of read.get(state.doc)?.values() ?? [])
+    if (places.some((at) => at >= end)) return true;
+  return false;
 }
 
 /** The address of `[words](address)`; null for a name's link, or an address among the words. */

@@ -6,6 +6,7 @@
 // `noNoteData`: no vault note is ever reached through a grant, since every use judges the grant
 // again and refuses Pompom's own places (opened/open.ts, reach.ts).
 import { execFile } from "node:child_process";
+import { createHash } from "node:crypto";
 import { statSync } from "node:fs";
 import { homedir } from "node:os";
 import { basename, dirname } from "node:path";
@@ -41,8 +42,9 @@ import {
 } from "../opened/writer.ts";
 import { platform } from "../platform/platform.ts";
 import { withNoteId } from "../vault/settings.ts";
+import { expectedFor, type LastSave, madeOf } from "../write/records.ts";
 import type { Context } from "./context.ts";
-import { folderAsOnDisk, makeNote } from "./file-commands.ts";
+import { folderAsOnDisk, makeNote, saveNames } from "./file-commands.ts";
 import { CommandError, defineCommand } from "./registry.ts";
 
 const READS = { vault: "read", cache: "read" } as const;
@@ -184,6 +186,8 @@ export const openedClose = defineCommand({
     /** The ids closed, so the server stops watching each and tells every page. */
     ids: z.array(z.string()),
     forgotten: z.number(),
+    /** Of one closed by its id: its name in `opened render`'s `top`, so words kept of it are found. */
+    top: z.string().optional(),
     /** With --all: the ids that could not be closed (the rest are). */
     failed: z.array(z.string()).optional(),
     /** Forgetting earlier saves was asked for and could not be done for one or more (the close stands). */
@@ -208,6 +212,7 @@ export const openedClose = defineCommand({
         count: 1,
         ids: [one],
         forgotten: t.forgotten,
+        top: placeOf(vaultIdOf(ctx), grant.path),
         ...(t.forgetFailed ? { forgetFailed: true } : {}),
       };
     }
@@ -337,6 +342,14 @@ export const openedRead = defineCommand({
   format: (o) => o.text,
 });
 
+/**
+ * The last named save of each opened file, as `note write` keeps a note's: in memory only, as no
+ * record of Pompom's names a file outside the vault. After a restart a save tried again is said as
+ * a change from elsewhere, and nothing is written over.
+ */
+const lastSaves = new Map<string, LastSave>();
+const MAX_LAST_SAVES = 200;
+
 export const openedWrite = defineCommand({
   name: "opened write",
   noNoteData: true,
@@ -346,6 +359,7 @@ export const openedWrite = defineCommand({
     ...fileIn,
     text: z.string(),
     hash: z.string().describe("The hash it had when it was read"),
+    ...saveNames,
   }),
   positional: ["id", "file"],
   output: z.object({ hash: z.string() }),
@@ -353,19 +367,40 @@ export const openedWrite = defineCommand({
   forAgents: "ask",
   clients: [...BOTH],
   needsVault: true,
-  run(ctx, { id, file, text, hash }) {
+  run(ctx, { id, file, text, hash: read, save, attempt }) {
     const grant = grantFor(ctx, id);
     const r = reached(ctx, grant, file, "write");
     // The file's own shape (BOM, line separator) from the bytes about to be checked.
     const bad = badText(text);
     if (bad) throw new CommandError("usage", bad);
     const now = readFor(grant, r.real);
-    if (now.hash !== hash) throw new CommandError("conflict", new OpenedConflict().message);
+    // This very save, tried before and its answer lost: it goes over what that try wrote.
+    const hash =
+      save === undefined
+        ? read
+        : expectedFor(
+            lastSaves.get(r.real),
+            { hash: now.hash, made: madeOf(r.real) },
+            save,
+            attempt,
+            read,
+          );
+    if (hash === undefined || now.hash !== hash)
+      throw new CommandError("conflict", new OpenedConflict().message);
     if (now.readOnly) throw new CommandError("refused", now.readOnly);
     try {
-      return {
-        hash: saveOpened(r.real, bytesFor(text, now), hash, { earlier: earlierSaves(ctx) }),
-      };
+      const wrote = saveOpened(r.real, bytesFor(text, now), hash, { earlier: earlierSaves(ctx) });
+      lastSaves.delete(r.real);
+      const made = madeOf(r.real);
+      // Still this save's: another app may have written the file just after (Gemini's review).
+      if (save !== undefined && made && readFor(grant, r.real).hash === wrote)
+        lastSaves.set(r.real, { save, attempt, over: read, hash: wrote, made });
+      if (lastSaves.size > MAX_LAST_SAVES)
+        for (const oldest of lastSaves.keys()) {
+          lastSaves.delete(oldest);
+          break;
+        }
+      return { hash: wrote };
     } catch (e) {
       throw saveError(e);
     }
@@ -460,9 +495,10 @@ export const openedRestore = defineCommand({
     const now = readFor(grant, r.real);
     if (now.readOnly) throw new CommandError("refused", now.readOnly);
     try {
-      return {
-        hash: saveOpened(r.real, bytes, hash, { earlier: store }),
-      };
+      const put = saveOpened(r.real, bytes, hash, { earlier: store });
+      // A save tried again never goes over a version put back on purpose.
+      lastSaves.delete(r.real);
+      return { hash: put };
     } catch (e) {
       throw saveError(e);
     }
@@ -645,11 +681,19 @@ const renderShape = z.object({
   warnings: z.array(z.string()),
   /** Where it is, for people ("~/project/docs"), and that it is not in the vault. */
   where: z.string(),
+  /** The same for one file however often it is closed and opened again: what unsaved words are kept under. */
+  place: z.string(),
+  /** The same for what the grant opened: the file itself, or the folder the file is in. */
+  top: z.string(),
   readOnly: z.string().optional(),
   source: z.object({ text: z.string(), hash: z.string() }).optional(),
   blocks: z.array(z.record(z.string(), z.unknown())).optional(),
   links: z.array(z.record(z.string(), z.unknown())).optional(),
 });
+
+/** A name for the file itself, telling nothing of where it is: the page never sees a real path. */
+const placeOf = (vault: string, real: string) =>
+  createHash("sha256").update(`${vault}\0${real}`).digest("hex").slice(0, 32);
 
 export const openedRender = defineCommand({
   name: "opened render",
@@ -692,6 +736,8 @@ export const openedRender = defineCommand({
       html: out.html,
       warnings: out.warnings,
       where: shown(dirname(r.real)),
+      place: placeOf(vaultIdOf(ctx), r.real),
+      top: placeOf(vaultIdOf(ctx), grant.path),
       ...(saved?.readOnly ? { readOnly: saved.readOnly } : {}),
       ...(saved ? { source: { text: saved.text, hash: saved.hash } } : {}),
       ...(out.blocks ? { blocks: out.blocks as unknown as Record<string, unknown>[] } : {}),

@@ -9,6 +9,7 @@ import { type LinkRef, parseNote } from "../markdown/parse.ts";
 import { wordsFrom } from "../markdown/properties-at.ts";
 import { dueAt, macZone } from "./clock.ts";
 import { readWhen, readWhenPlaced } from "./dates.ts";
+import { closedTime, LEAD_ENDS, LEAD_TIME } from "./lead-time.ts";
 import { withoutRemindLength } from "./remind-words.ts";
 import { noticeMoment, readRepeat, stripRepeat, withoutRepeat } from "./repeat.ts";
 import { CHECKBOX } from "./repeat-line.ts";
@@ -60,29 +61,55 @@ export function dayOfPath(path: string): string | undefined {
   return `${m[1]}-${m[2]}-${m[3]}`;
 }
 
+/**
+ * The day a link names when it reaches no note: the path of a daily note not made yet, or the bare
+ * date (15 December 2026: such a task had no day until that note was made, and nothing said so).
+ */
+export function dayOfUnmade(target: string): string | undefined {
+  const path = `${target.trim().replace(/\.md$/i, "")}.md`;
+  return dayOfPath(path.includes("/") ? path : `Daily/${path}`);
+}
+
+/**
+ * The day a link gives a task, from its target and the note it reaches, if any: a daily note's day, or
+ * the day it names while nothing answers to it. Another note with a date for its name is no day.
+ */
+export const dayOfLink = (target: string, to: string | undefined): string | undefined =>
+  to ? dayOfPath(to) : dayOfUnmade(target);
+
+/**
+ * Whether a link in a task's line is one back to where the task was added from, `([[Note]])`: it says
+ * where it came from, never when it is due (a task added from tomorrow's note into today's).
+ */
+export const isLinkBack = (line: string, l: Pick<LinkRef, "raw">): boolean =>
+  line.includes(`([[${l.raw}]])`);
+
 export const dailyPathOf = (day: string) => `Daily/${day}.md`;
+
+const LEAD = new RegExp(`^(${LEAD_TIME})${LEAD_ENDS}`);
+const LEAD_AND_SPACE = new RegExp(`${LEAD.source}\\s*`);
+const LEAD_ALONE = new RegExp(`^${LEAD_TIME}(?!\\d)\\s*`);
 
 /**
  * A task's words as shown: without its `!` mark and the time at its start, both shown apart, and
  * without a repeat suffix, shown as its mark (docs/recurring-tasks-plan.md, section 7).
  */
 export const wordsOf = (text: string) =>
-  stripRepeat(text)
-    .replace(/^!\s*/, "")
-    .replace(/^\d{1,2}:\d{2}(?![\d:])(?!\s*[ap]\.?m\b)\s*/, "");
+  stripRepeat(text).replace(/^!\s*/, "").replace(LEAD_AND_SPACE, "");
 
 /**
- * A time at the start of a task's words: `9:00` or `09:00`, as HH:MM. Not `3:30 pm`: with its am or pm
+ * A time at the start of a task's words: `9:00`, `09:00` or `15: 25`, as HH:MM. Not `3:30 pm`: with its am or pm
  * it is the words' time, read with them (the cloud's random testing, 22 October 2026).
  */
 export function timeOf(text: string): string | undefined {
   text = withoutRepeat(text);
-  const m = /^(\d{1,2}):(\d{2})(?![\d:])(?!\s*[ap]\.?m\b)/.exec(text);
+  const m = LEAD.exec(text);
   if (!m) return undefined;
-  const h = Number(m[1]);
-  const min = Number(m[2]);
+  const [hour = "", minute = ""] = closedTime(m[1] as string).split(":");
+  const h = Number(hour);
+  const min = Number(minute);
   if (h > 23 || min > 59) return undefined;
-  return `${String(h).padStart(2, "0")}:${m[2]}`;
+  return `${String(h).padStart(2, "0")}:${minute}`;
 }
 
 /** Times read from words, remembered by words, day and zone: the reader is slow, the answer fixed. */
@@ -239,7 +266,7 @@ const AFTER_TIME =
 function besideTime(text: string, day: string | undefined, time: string, zone: string): string {
   // A time the words start with has always stood apart, whatever follows it, unless what follows
   // needs it ("14:00 to 16:00 shift").
-  const first = /^\d{1,2}:\d{2}(?!\d)\s*/.exec(text)?.[0];
+  const first = LEAD_ALONE.exec(text)?.[0];
   if (first && timeOf(text) === time) {
     const rest = text.slice(first.length).replace(/^[,，]\s*/, "");
     return AFTER_TIME.test(rest) || ZONE_AFTER.test(rest) || !/[\p{L}\p{N}]/u.test(rest)
@@ -363,7 +390,7 @@ export function readTasks(
 ): Task[] {
   const parsed = taskParse(path, text);
   if (parsed.tasks.length === 0) return [];
-  const lines = text.split(/\r?\n/);
+  const lines = text.split(/\r\n|\n|\r/);
   const own = dayOfPath(path);
   const out: Task[] = [];
   for (const t of parsed.tasks) {
@@ -376,13 +403,11 @@ export function readTasks(
     let day = own;
     for (const l of parsed.links) {
       if (l.line !== t.line || l.embed) continue;
-      // A link back to where the task was added from, `([[Note]])`, says where it came from, never
-      // when it is due (a task added from tomorrow's note into today's).
-      if (source.includes(`([[${l.raw}]])`)) continue;
+      if (isLinkBack(source, l)) continue;
       const to = resolve(l);
-      // A link to a daily note's path counts as its day before that note is made, as a repeating
-      // task's next occurrence links to it (docs/recurring-tasks-plan.md, section 3).
-      const d = to ? dayOfPath(to) : dayOfPath(`${l.target.replace(/\.md$/i, "")}.md`);
+      // A day counts before its note is made, as a repeating task's next occurrence links to it
+      // (docs/recurring-tasks-plan.md, section 3).
+      const d = dayOfLink(l.target, to);
       if (!d || (own && d <= own)) continue;
       day = d;
       break;
@@ -396,8 +421,11 @@ export function readTasks(
     const time = timeOf(words) ?? (day ? timeInWords(words, day) : undefined);
     const block = /\s\^([A-Za-z0-9-]+)\s*$/.exec(source)?.[1];
     // No bracket of its own: a repeat's notice, worked out for this occurrence (A4). A bracket
-    // takes its place for this occurrence only, so there is still one notice per task.
-    const fromRepeat = remind ? undefined : repeatNotice(text, day, time);
+    // takes its place for this occurrence only, so there is still one notice per task. Only when the
+    // line as written is a live repeat: outside words are made plain there, and marks that the
+    // parser takes away (`· *k7q2xd* ·`) must not bring one back.
+    const fromRepeat =
+      remind || stripRepeat(source) === source ? undefined : repeatNotice(text, day, time);
     out.push({
       path,
       line: t.line,
@@ -472,10 +500,16 @@ export { taskLine } from "./task-line.ts";
  * otherwise as a paragraph of its own. The note's own line ending is kept.
  */
 export function withLineAdded(existing: string, line: string): string {
-  const nl = existing.includes("\r\n") && !/(^|[^\r])\n/.test(existing) ? "\r\n" : "\n";
+  const nl = !existing.includes("\n")
+    ? existing.includes("\r")
+      ? "\r"
+      : "\n"
+    : existing.includes("\r\n") && !/(^|[^\r])\n/.test(existing)
+      ? "\r\n"
+      : "\n";
   if (existing === "") return `${line}${nl}`;
-  const body = existing.replace(/(\r?\n)+$/, "");
-  const last = body.split(/\r?\n/).pop() ?? "";
+  const body = existing.replace(/[\r\n]+$/, "");
+  const last = body.split(/\r\n|\n|\r/).pop() ?? "";
   const gap = /^\s*(?:[-*+]|\d+[.)])\s/.test(last) ? nl : `${nl}${nl}`;
   return `${body}${gap}${line}${nl}`;
 }
@@ -662,7 +696,7 @@ export function placeTasksOnTop(existing: string, add: readonly string[], title?
 
 /** A note's text with one line taken out, keeping its line endings. */
 export function withLineRemoved(text: string, line: number): string {
-  const parts = text.split(/(\r?\n)/);
+  const parts = text.split(/(\r\n|\n|\r)/);
   // parts alternate line, ending, line, ending…
   const i = (line - 1) * 2;
   if (i >= parts.length) return text;
@@ -672,7 +706,7 @@ export function withLineRemoved(text: string, line: number): string {
 
 /** A note's text with one task line ticked or unticked; null when that line is not a checkbox. */
 export function withTick(text: string, line: number, done: boolean): string | null {
-  const parts = text.split(/(\r?\n)/);
+  const parts = text.split(/(\r\n|\n|\r)/);
   const i = (line - 1) * 2;
   const source = parts[i];
   if (source === undefined) return null;

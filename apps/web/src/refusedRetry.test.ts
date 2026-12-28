@@ -141,8 +141,10 @@ describe("LiveEditor uses these rules (read from its source)", () => {
   test("the refused retry's time comes from refusedSaves, never a fixed delay", () => {
     expect(src).toMatch(/const refused = refusedSaves\(\)/);
     expect(src).toMatch(/const next = refused\.refused\(/);
-    expect(src).toMatch(/retry = setTimeout\(\(\) => void flush\(\), next\)/);
-    expect(src).not.toMatch(/setTimeout\(\(\) => void flush\(\), \d[\d_]*\)/);
+    // Every later try goes through tryAgain, given that time, and none once the editor has closed.
+    expect(src).toMatch(/else tryAgain\(next\);/);
+    expect(src).toMatch(/if \(!closed\) retry = setTimeout\(saveByItself, ms\);/);
+    expect(src).not.toMatch(/setTimeout\((\(\) => void flush\(\)|saveByItself), \d[\d_]*\)/);
     // The reload's line wakes a refused save only when no try waits; focus and asked again once.
     expect(src).toMatch(/refused\.mayRetryOnReload\(\)/);
     expect(src).toMatch(/refused\.wake\(\)/);

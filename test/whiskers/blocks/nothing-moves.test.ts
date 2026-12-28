@@ -8,7 +8,7 @@
 // jump, a link, Back) is one move, then still. The replay cases are the "maybe" rows of
 // the replay list, each its note and its step (moves.ts).
 //
-// By hand until its nightly stage, nothing-moves, comes in on 22 December 2026; out of test:unit. Alone:
+// Nightly only (its own stage, nothing-moves; out of test:unit). Alone:
 // `pnpm exec vitest run test/whiskers/blocks/nothing-moves.test.ts`; some cases: NOTHING_MOVES_ONLY
 // set to part of their names; another build of the web app: NOTHING_MOVES_WEB (the replay).
 import type { Page } from "playwright";
@@ -85,11 +85,25 @@ const KNOWN: {
     words:
       /opening: "(Last diagram words|Words below the diagram)\.#1" moved 16[3-8]\.\d px in the note after it showed, at frame [5-9] after the note showed \(\d+ ms; [\d.]+ → [\d.]+ @f\d+ \d+ms\)$/,
     owner: "A",
+    engine: "chromium",
     until: "2027-01-08",
     why:
       "A jump while loading (rule 17): the line under the diagram stood at 722.4 px, went up to " +
       "590.7 at frame 3 (46 ms), then down to 756.5 at frame 9 (147 ms). The diagram is drawn " +
       "132 px short of its place, then 166 px taller (the Mac runner, 7 December 2026).",
+  },
+  {
+    at: "a note opening with a diagram",
+    // The same jump in Safari's engine, pinned the same way; only its frame differs.
+    words:
+      /opening: "(Last diagram words|Words below the diagram)\.#1" moved 16[3-8]\.\d px in the note after it showed, at frame ([5-9]|[1-5]\d) after the note showed \(\d+ ms; [\d.]+ → [\d.]+ @f\d+ \d+ms\)$/,
+    owner: "A",
+    engine: "webkit",
+    until: "2027-01-08",
+    why:
+      "The jump of the line above in Safari's engine, on the Linux runner, 21 December 2026: 165.3 px " +
+      "in each of four runs, at frames 18, 19, 33 and 33 (563 to 761 ms). How late the diagram is " +
+      "drawn depends on the machine, so frames 5 to 59, about a second, count.",
   },
   {
     at: "a letter typed on the line straight under a table",

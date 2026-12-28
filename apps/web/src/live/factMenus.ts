@@ -16,6 +16,7 @@ import {
 import { isolateHistory } from "@codemirror/commands";
 import { type EditorState, Text } from "@codemirror/state";
 import type { EditorView } from "@codemirror/view";
+import { ADDRESS_ENDS } from "@pompom/core/address-end";
 import { inCode } from "./insert.ts";
 import { menuRow } from "./menuRows.ts";
 import { propertiesEnd, propertiesShown } from "./rhythm.ts";
@@ -157,6 +158,8 @@ export function tagCompletion(source: FactSource): CompletionSource {
   };
 }
 
+const IN_ADDRESS = new RegExp(`<https?://[^\\s<>]*$|(?:https?://|www\\.)[^\\s${ADDRESS_ENDS}]*$`);
+
 /** Whether the caret is in a link or a web address, where `#` is part of it. */
 function inLinkOrAddress(state: EditorState, pos: number): boolean {
   const line = state.doc.lineAt(pos);
@@ -165,7 +168,7 @@ function inLinkOrAddress(state: EditorState, pos: number): boolean {
   // `](...` link's address, or a bare address.
   if (/(?<!\\)\[[^\]]*$/.test(before)) return true;
   if (/\]\([^)]*$/.test(before)) return true;
-  if (/(?:https?:\/\/|www\.)\S*$/.test(before)) return true;
+  if (IN_ADDRESS.test(before)) return true;
   return false;
 }
 

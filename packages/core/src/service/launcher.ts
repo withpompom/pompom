@@ -113,7 +113,7 @@ export async function buildLauncher(dir: string): Promise<string> {
  * minutes, rewrites its keeper only if this is higher than the keeper's own: so a keeper is never
  * replaced by a version not yet proven, nor taken back by going back to an older one.
  */
-export const KEEPER_NUMBER = 4;
+export const KEEPER_NUMBER = 5;
 const NUMBER_LINE = `Pompom keeper ${KEEPER_NUMBER}`;
 
 /** Whether a keeper's text, as read, is from before this number; no keeper is never "older". */

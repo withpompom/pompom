@@ -6,6 +6,7 @@
 import { call, openedFileHref, type Rendered } from "../api.ts";
 import type { LinkTarget } from "../editor.ts";
 import { openedHref } from "../route.ts";
+import { knownPlace } from "./drafts.ts";
 
 /** A file opened from outside the vault: its grant, and its name inside it ("" for a file grant). */
 export interface OpenedPlace {
@@ -30,6 +31,10 @@ export interface OpenedRendered {
   warnings: string[];
   /** Where it is, for people: "~/project/docs". */
   where: string;
+  /** The file's own name for what is kept of it, the same when it is closed and opened again. */
+  place: string;
+  /** The same for what its grant opened: the file, or the folder it is in. */
+  top: string;
   /** Why it opens read only, in one line; absent when it can be written. */
   readOnly?: string;
   source?: { text: string; hash: string };
@@ -43,13 +48,21 @@ export async function renderOpened(
   text?: string,
   /** Share a render of the saved file already under way: the page's and the editor's. */
   share = false,
+  signal?: AbortSignal,
 ): Promise<Rendered & { where: string; readOnly?: string }> {
   const r = await call<OpenedRendered>(
     "opened render",
     { id: o.grant, file: o.file, ...(text !== undefined ? { text } : {}) },
-    undefined,
+    signal,
     share,
   );
+  // A grant closed and made again has another id: unsaved words are kept under the file itself.
+  if (r.place)
+    knownPlace(
+      openedKey(o),
+      `//opened/${r.place}/${r.file.slice(r.file.lastIndexOf("/") + 1)}`,
+      r.top,
+    );
   return {
     path: openedKey(o),
     title: r.title,
@@ -66,12 +79,18 @@ export async function renderOpened(
 }
 
 /** Save an opened file, if it is still the version with `hash`: as `note write` answers. */
-export async function writeOpened(o: OpenedPlace, text: string, hash: string) {
+export async function writeOpened(
+  o: OpenedPlace,
+  text: string,
+  hash: string,
+  named: { save: string; attempt: number },
+) {
   const r = await call<{ hash: string }>("opened write", {
     id: o.grant,
     file: o.file,
     text,
     hash,
+    ...named,
   });
   return { hash: r.hash, changedAfter: false };
 }

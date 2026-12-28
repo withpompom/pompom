@@ -1,7 +1,7 @@
 import { createElement, useState } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test, vi } from "vitest";
-import { DoZone, laterDayLabel, metaOf, sourceOf } from "./DoZone.tsx";
+import { DoZone, laterDayLabel, laterDayParts, metaOf, overdueParts, sourceOf } from "./DoZone.tsx";
 
 vi.mock("react", async (load) => {
   const react = await load<typeof import("react")>();
@@ -80,4 +80,21 @@ test("Later says where a task was written, the full words as its tooltip (17 Nov
 test("a Later day names its count, and shows none for one task (28 November 2026)", () => {
   expect(laterDayLabel("2026-12-01", 1)).toBe("Tue 1 Dec");
   expect(laterDayLabel("2026-12-01", 3)).toBe("Tue 1 Dec · 3 tasks");
+});
+
+test("a Later day's count keeps its K1 marker, and stays out of the date (bug hunt r8, 4 December 2026)", () => {
+  expect(laterDayParts("2026-12-01", 1)).toEqual({ date: "Tue 1 Dec" });
+  expect(laterDayParts("2026-12-01", 3)).toEqual({ date: "Tue 1 Dec", count: "3 tasks" });
+});
+
+test("the overdue fold names tasks and table dates apart, never dates as tasks (bug hunt r8, 4 December 2026)", () => {
+  const label = (tasks: number, dates: number) => {
+    const p = overdueParts(tasks, dates);
+    return [p.tasks, p.dates].filter(Boolean).join(", ");
+  };
+  expect(label(1, 1)).toBe("1 overdue task, 1 overdue date");
+  expect(label(2, 3)).toBe("2 overdue tasks, 3 overdue dates");
+  expect(label(1, 0)).toBe("1 overdue task");
+  expect(label(0, 2)).toBe("2 overdue dates");
+  expect(label(0, 0)).toBe("");
 });

@@ -4,9 +4,11 @@
 // pieces are; the note's vector is the mean of its covered passages' weighted by their tokens, as
 // `readNote` makes it from passages read directly. Measured against passages read directly in step
 // 9b (the plan's "Step 9b's first results" and "at size").
+
 import { createHash } from "node:crypto";
 import { MAX_PIECES, type PassageFacts, PIECE_TOKENS } from "../meaning/pieces.ts";
 import type { MeaningStore } from "../meaning/store.ts";
+import { withoutCodes } from "../tasks/shown-words.ts";
 import { LENGTH_PENALTY, scorePair } from "./find.ts";
 import { quantise, unquantise, weightedMean } from "./maths.ts";
 import { FIRST_STATS_AT, STATS_GROWTH, workOutStatsInSteps } from "./read.ts";
@@ -35,7 +37,11 @@ export const passageHash = (pieceHashes: string[]) =>
     .digest("hex")
     .slice(0, 32);
 
-const preview = (text: string) => (text.length > 160 ? `${text.slice(0, 159)}…` : text);
+/** A passage's first words, cut after its codes are taken out, so none is left half cut. */
+const preview = (text: string) => {
+  const words = withoutCodes(text);
+  return words.length > 160 ? `${words.slice(0, 159)}…` : words;
+};
 
 export interface NoteFromPieces {
   textHash: string;

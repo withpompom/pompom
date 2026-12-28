@@ -54,8 +54,6 @@ interface TypeRecord {
 }
 export interface DefaultAppRecord {
   v: 1;
-  /** The first question in `pompom init` was answered: never asked again. */
-  asked?: boolean;
   types: Record<string, TypeRecord>;
 }
 
@@ -86,7 +84,6 @@ export function readDefaultApp(dir = machineDir()): DefaultAppRecord {
     return out;
   }
   const r = raw as Record<string, unknown>;
-  if (r?.asked === true) out.asked = true;
   const types = (r?.types ?? {}) as Record<string, unknown>;
   for (const [type, t] of Object.entries(types)) {
     const rec = t as Record<string, unknown>;
@@ -100,11 +97,6 @@ export function readDefaultApp(dir = machineDir()): DefaultAppRecord {
 function write(dir: string, record: DefaultAppRecord) {
   // Its folder made first, private, on a Mac where nothing of this machine's was kept yet.
   writePrivateFile(fileIn(makePrivateDir(dir)), `${JSON.stringify(record, null, 2)}\n`);
-}
-
-/** Record that the first question was answered, whatever the answer. */
-export function recordAsked(dir = machineDir()) {
-  write(dir, { ...readDefaultApp(dir), asked: true });
 }
 
 export type TypeState = {

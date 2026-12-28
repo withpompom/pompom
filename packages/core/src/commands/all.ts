@@ -18,6 +18,7 @@ import {
 } from "./default-app-commands.ts";
 import { DOCTOR_COMMANDS } from "./doctor-command.ts";
 import { EMOJI_COMMANDS } from "./emoji-commands.ts";
+import { EXAMPLES_COMMANDS } from "./examples-commands.ts";
 import { FACT_COMMANDS } from "./fact-commands.ts";
 import { FEATURES_COMMANDS } from "./features-commands.ts";
 import { FILE_COMMANDS } from "./file-commands.ts";
@@ -103,6 +104,7 @@ export const COMMANDS: Command[] = [
   ...NOTE_FILES_COMMANDS,
   settingsNeeds,
   ...FILES_COMMANDS,
+  ...EXAMPLES_COMMANDS,
   ...FOLDER_COMMANDS,
   ...TRASH_COMMANDS,
   ...NAMES_COMMANDS,

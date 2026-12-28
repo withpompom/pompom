@@ -125,6 +125,46 @@ describe("the workflows' rules", () => {
       /not made as a draft/,
     ],
     [
+      "the draft's guard back on gh release view, which can say not found when its draft lookup failed",
+      loosened(
+        RELEASE,
+        /if ! answer=\$\(gh release list[^\n]*\n[^\n]*\n[^\n]*\n[^\n]*exit 1\n[^\n]*fi\n/,
+        'if ! gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then answer=absent; fi\n',
+      ),
+      /the draft does not first list every release and stop on a failed list/,
+    ],
+    [
+      "a failed list of releases read as none",
+      loosened(RELEASE, "if ! answer=$(gh release list", "if answer=$(gh release list"),
+      /the draft does not first list every release and stop on a failed list/,
+    ],
+    [
+      'any answer but "exists" read as none, so a full list or a lost answer makes the draft',
+      loosened(RELEASE, 'if [ "$answer" != "absent" ]; then', 'if [ "$answer" = "exists" ]; then'),
+      /the draft does not first list every release and stop on a failed list/,
+    ],
+    [
+      "a list that reached its limit taken as whole",
+      loosened(RELEASE, 'if length >= 100000 then "full" elif ', "if "),
+      /the draft does not first list every release and stop on a failed list/,
+    ],
+    [
+      "a match that does not stop the step",
+      loosened(RELEASE, /(if \[ "\$answer" != "absent" \]; then\n[^\n]*\n *)exit 1/, "$1true"),
+      /the draft does not first list every release and stop on a failed list/,
+    ],
+    [
+      "the whole guard made conditional, its lines left where they were",
+      loosenedAll(RELEASE, [
+        [
+          "          if ! answer=$(gh release list",
+          '          if [ -z "$SKIP_GUARD" ]; then\n          if ! answer=$(gh release list',
+        ],
+        [/(if \[ "\$answer" != "absent" \]; then\n[^\n]*\n[^\n]*\n *fi\n)/, "$1          fi\n"],
+      ]),
+      /the draft does not first list every release and stop on a failed list/,
+    ],
+    [
       "a pre-release tag made a plain release",
       loosened(RELEASE, 'pre="--prerelease --latest=false"', 'pre=""'),
       /pre-release tag is not made a pre-release/,

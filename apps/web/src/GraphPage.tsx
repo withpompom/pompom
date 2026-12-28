@@ -18,6 +18,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import Sigma from "sigma";
+import { shownWords } from "../../../packages/core/src/tasks/shown-words.ts";
 import { useAgain } from "./again.tsx";
 import { call as ask, CommandFailed } from "./api.ts";
 import { useMapSlot } from "./contentsSlot.ts";
@@ -2930,9 +2931,9 @@ function Panel({
               <blockquote key={i} className="graph-why">
                 <a href={noteHref(l.from)} className="graph-why-from">
                   {title(l.from)}
-                  {l.headings.length ? ` › ${l.headings.join(" › ")}` : ""}
+                  {l.headings.length ? ` › ${shownWords(l.headings.join(" › "))}` : ""}
                 </a>
-                <p>{l.text}</p>
+                <p>{shownWords(l.text)}</p>
               </blockquote>
             ))}
           </>

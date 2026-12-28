@@ -114,6 +114,15 @@ export const CHECKS: Check[] = [
     foundBy: { by: "user", date: "2026-11-29" },
   },
   {
+    name: "in a note that ends at its properties, an input method's next word begun before the cancelled one is tidied away lands whole, with no letters beside it (LF, CRLF, Chinese)",
+    path: "test/whiskers/screens/ime-next-word.test.ts",
+    owner: "C",
+    quick: [],
+    full: true,
+    minutes: 0.2,
+    rules: [15],
+  },
+  {
     name: "one Enter renames a note from its title, updates its links and gives the focus back to the title; Enter while an input method composes renames nothing; Escape puts the name back; Undo the rename takes it back in one step (English, Chinese)",
     path: "test/whiskers/screens/rename-enter.test.ts",
     owner: "A",
@@ -173,6 +182,16 @@ export const CHECKS: Check[] = [
     full: true,
     minutes: 0.4,
     rules: [12, 13, 16],
+  },
+  {
+    name: "the Trash sheet: opened from the top bar and Files over the page, Escape back to the cursor; day headings, the note read beside the list, search in English and Chinese with the words marked, the Private chip, a folder opened and one note put back, several put back as one with one Undo, Cmd-Z, the clash card, the empty hamster, 390 px",
+    path: "test/whiskers/screens/trash-sheet.test.ts",
+    owner: "A",
+    // Nightly only until measured: the quick cap (20 minutes) is full; Stream A, 4 December 2026.
+    quick: [],
+    full: true,
+    minutes: 0.8,
+    rules: [5, 8, 11, 12, 13, 14],
   },
   {
     name: "the Captures tray's rows: Goes to with Change, Save to today, a ⋯ menu for the card's other answers; phone width",
@@ -298,6 +317,15 @@ export const CHECKS: Check[] = [
     path: "test/whiskers/blocks/replay.test.ts",
     owner: "A",
     // In every suite's unit stage, not in quick mode: the quick cap is full.
+    quick: [],
+    full: true,
+    minutes: 0.1,
+    rules: [],
+  },
+  {
+    name: "the one render let pass when a note has just been moved or renamed, and no other",
+    path: "test/whiskers/shared/raced-render.test.ts",
+    owner: "C",
     quick: [],
     full: true,
     minutes: 0.1,
@@ -746,15 +774,47 @@ export const CHECKS: Check[] = [
     rules: [15, 17],
   },
   {
+    name: "words typed beside a picture go in, every letter: a picture selected, the first and last of a row, a line opened above a row, in Chinese and in English; one undo; a word given up; the note changed on disk while a word is composed",
+    path: "test/whiskers/blocks/compose-beside-pictures.test.ts",
+    owner: "A",
+    // Nightly and in every suite's unit stage, not in quick mode: the quick cap is full.
+    quick: [],
+    full: true,
+    minutes: 0.5,
+    rules: [15, 17],
+    foundBy: { by: "user", date: "2026-12-17" },
+  },
+  {
     name: "nothing moves that you did not move: over the editor's actions (keys, Enter, an input method, undo and redo, the / menu, the selection bar, a right-click, Find, pictures, diagrams, the rail, Dim the rest, a save), in every painted frame the caret's line and those above stay put and those below move once; a move asked for is one move; and the replay of the jumps found by hand (1,440 and 390 px)",
     path: "test/whiskers/blocks/nothing-moves.test.ts",
     owner: "A",
-    // By hand until its nightly stages (nothing-moves on the Mac, webkit-nothing-moves on Linux)
-    // come in on 22 December 2026; out of test:unit, and the quick cap is full (Stream A).
+    // Nightly only, in its own stages (nothing-moves on the Mac, webkit-nothing-moves on Linux), out
+    // of test:unit: the quick cap is full (Stream A).
     quick: [],
     full: true,
     minutes: 3,
     rules: [13, 15, 17],
+  },
+  {
+    name: "a numbered list's number of two, three or four figures is seen whole, at the desktop's width and 390 px, its words where a one-figure item's are",
+    path: "test/whiskers/blocks/wide-numbers.test.ts",
+    owner: "A",
+    quick: [],
+    full: true,
+    minutes: 0.3,
+    rules: [14],
+    foundBy: { by: "user", date: "2026-12-19" },
+  },
+  {
+    name: "what is typed by hand is what the note holds (links, addresses, bold, code, maths, brackets) in every kind of line, and no menu opens over a letter changed in words already written",
+    path: "test/whiskers/blocks/typed-as-written.test.ts",
+    owner: "A",
+    // Nightly and in every suite's unit stage, not in quick mode: the quick cap is full.
+    quick: [],
+    full: true,
+    minutes: 1.5,
+    rules: [15],
+    foundBy: { by: "user", date: "2026-12-20" },
   },
   {
     name: "a list item's marker sits beside its first block: a tall or wide picture, a task's or numbered item's picture, an embed, a table, code, a callout, at 1,280 and 390 px, light and dark",
@@ -766,6 +826,16 @@ export const CHECKS: Check[] = [
     minutes: 1.5,
     rules: [14, 17],
     foundBy: { by: "user", date: "2026-11-30" },
+  },
+  {
+    name: "copied list lines pasted on an empty line or item take its level, never code or two markers; one undo takes them out",
+    path: "test/whiskers/blocks/list-paste.test.ts",
+    owner: "A",
+    quick: [],
+    full: true,
+    minutes: 0.2,
+    rules: [15],
+    foundBy: { by: "desk", date: "2026-12-19" },
   },
   {
     name: "a place to write above what starts a note's words: a click above the Echoes section (and in its room), a divider, a table, a picture, code, a callout, an embed shows the cursor above it, and typing writes a paragraph before it",
@@ -788,6 +858,37 @@ export const CHECKS: Check[] = [
     minutes: 0.5,
     rules: [5, 15, 16],
     foundBy: { by: "user", date: "2026-11-29" },
+  },
+  {
+    name: "a list item emptied above its own items leaves no phantom room: bullet, numbered and task parents typed away with Backspace stay one line high with their marker, and one Backspace more takes the line with no blank line left",
+    path: "test/whiskers/blocks/empty-parent.test.ts",
+    owner: "A",
+    // Nightly and in every suite's unit stage, not in quick mode: the quick cap is full.
+    quick: [],
+    full: true,
+    minutes: 0.5,
+    rules: [15],
+    foundBy: { by: "user", date: "2026-12-03" },
+  },
+  {
+    name: "an item with items under it: its marker taken by Backspace, Cmd- or Alt-Backspace leaves them a list, never code; Enter in its words makes its first item; Enter before the first item, straight under a paragraph, makes an item drawn as one",
+    path: "test/whiskers/blocks/parent-item.test.ts",
+    owner: "A",
+    quick: [],
+    full: true,
+    minutes: 0.3,
+    rules: [15],
+    foundBy: { by: "user", date: "2026-12-19" },
+  },
+  {
+    name: "keys beside code, a table or a footnote in a list (Tab, Backspace, Shift-Tab, Enter): no words become code, nothing leaves its item, one undo puts it back",
+    path: "test/whiskers/blocks/list-code.test.ts",
+    owner: "A",
+    quick: [],
+    full: true,
+    minutes: 0.3,
+    rules: [15],
+    foundBy: { by: "desk", date: "2026-12-19" },
   },
   {
     name: "at 390 px the editor never scrolls sideways; a wide thing (maths, tables, addresses, Chinese, pictures, diagrams, code, embeds) scrolls in its own box; every sample-vault and untidy messy-vault note too",
@@ -821,6 +922,17 @@ export const CHECKS: Check[] = [
     minutes: 0.4,
     rules: [17],
     foundBy: { by: "user", date: "2026-12-02" },
+  },
+  {
+    name: "Backspace at a task's words start never puts its words into an empty task above",
+    path: "test/whiskers/blocks/backspace-empty.test.ts",
+    owner: "A",
+    // Nightly and in every suite's unit stage, not in quick mode: the quick cap is full.
+    quick: [],
+    full: true,
+    minutes: 0.5,
+    rules: [15],
+    foundBy: { by: "user", date: "2026-11-28" },
   },
   {
     name: "Words right under the properties can be changed in a file with Windows line ends",
@@ -886,6 +998,17 @@ export const CHECKS: Check[] = [
     minutes: 0.3,
     rules: [5, 13],
     foundBy: { by: "desk", date: "2026-11-24" },
+  },
+  {
+    name: 'a reminder set by itself from your own words says how it read them: "✓ Reminder 20:56, 2 hours before 22:56" (typed as a person types, the person\'s own shape of line included)',
+    path: "test/whiskers/screens/reminder-reading.test.ts",
+    owner: "A",
+    // The quick cap is full (1 December 2026): full mode only until room is freed.
+    quick: [],
+    full: true,
+    minutes: 0.3,
+    rules: [5, 12, 15],
+    foundBy: { by: "user", date: "2026-12-01" },
   },
   {
     name: "a cold open draws its first frame in Pompom's own fonts, at the settled sizes (no jump as fonts load)",
@@ -955,6 +1078,16 @@ export const CHECKS: Check[] = [
     foundBy: { by: "user", date: "2026-11-30" },
   },
   {
+    name: "an agent's change stays marked until its own card is opened: a save after it, the user's or Pompom's, hides none, and opening one card leaves the others, after a reload too",
+    path: "test/whiskers/screens/margin-unread.test.ts",
+    owner: "A",
+    // Nightly and in every suite's unit stage, not in quick mode: the quick cap is full.
+    quick: [],
+    full: true,
+    minutes: 0.4,
+    rules: [5],
+  },
+  {
     name: "the margin's marks say they can be clicked: a lift, Pompom's own hint beside the mark, never over the words",
     path: "test/whiskers/screens/margin-hint.test.ts",
     owner: "A",
@@ -1014,7 +1147,18 @@ export const CHECKS: Check[] = [
     foundBy: { by: "desk", date: "2026-11-25" },
   },
   {
-    name: "words in square brackets that are no link keep their brackets as drawn, beside links that are: an address, or a name the note defines",
+    name: "no screen shows a code from a task's line (a repeat's id and date, a notice's bracket, a daily note's place): Backlinks, unlinked mentions, search, a folder, the notes and the days read whole; a day's tasks are in To do and only counted in Backlinks",
+    path: "test/whiskers/links/shown-codes.test.ts",
+    owner: "A",
+    // Nightly and in every suite's unit stage, not in quick mode: the quick cap is full.
+    quick: [],
+    full: true,
+    minutes: 0.5,
+    rules: [12, 14],
+    foundBy: { by: "user", date: "2026-12-17" },
+  },
+  {
+    name: "words in square brackets that are no link keep their brackets as drawn, beside links that are: an address, or a name the note defines; and an address in such brackets opens with a click",
     path: "test/whiskers/links/lone-brackets.test.ts",
     owner: "A",
     quick: [],

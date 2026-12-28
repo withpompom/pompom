@@ -104,6 +104,28 @@ describe("the editor's time reader agrees with core's", () => {
     expect(task?.time).toBe("20:00");
     expect(timeSpanInLine(line.slice(5))).toMatchObject({ time: "20:00", lead: false });
   });
+  test("a leading time with a space after its colon, or words that only look like one", () => {
+    for (const [words, time] of [
+      ["15: 25 test the bell", "15:25"],
+      ["! 15: 25 test", "15:25"],
+      ["15: 25 finish report for Monday", "15:25"],
+      ["1: 10 press-ups", undefined],
+      ["15: 25-30 people", undefined],
+      ["15: 25% done", undefined],
+    ] as const) {
+      const [task] = readTasks(`Daily/${DAY}.md`, `- [ ] ${words}\n`, () => undefined);
+      expect([words, task?.time]).toEqual([words, time]);
+      expect([words, timeSpanInLine(` ${words}`)?.time]).toEqual([words, time]);
+    }
+  });
+  test("beside a link to the line's day, by its path or the bare date (19 December 2026)", () => {
+    for (const link of [`[[Daily/${DAY}]]`, `[[${DAY}]]`]) {
+      const line = `Renew at 9am ${link}`;
+      const [task] = readTasks("Renew.md", `- [ ] ${line}\n`, () => undefined);
+      expect([line, task?.day, task?.time]).toEqual([line, DAY, "09:00"]);
+      expect([line, timeSpanInLine(line, DAY)?.time]).toEqual([line, "09:00"]);
+    }
+  });
   test("its place in the words is the time read", () => {
     const w = "call the vet at 3pm about the cat";
     const s = timeSpanInLine(w);

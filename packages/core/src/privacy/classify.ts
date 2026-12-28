@@ -3,7 +3,7 @@
 
 import { createHash } from "node:crypto";
 import { type ParsedNote, parseNoteAlone, privacyTags } from "../markdown/parse.ts";
-import { inPrivateFolder } from "../vault/private.ts";
+import { FOLDER_RULE, inPrivateFolder } from "../vault/private.ts";
 import { parseSettings, SETTINGS_FILE, type SettingsRead } from "../vault/settings.ts";
 import type { Vault } from "../vault/vault.ts";
 
@@ -70,10 +70,18 @@ function policyOf(r: SettingsRead): PrivacyPolicy {
  */
 export const tagKey = (t: string) => t.normalize("NFC").toLowerCase().replace(/^#/, "");
 
+/**
+ * What notes are judged by, to tell whether an index judged its own by it: the private tags, and
+ * the test for the Private folder. In one value, so that a version of Pompom with an older test
+ * judges them again too, and never leaves its own verdicts under the newer one's name.
+ */
 export const policyRevision = (tags: string[] | null) =>
   tags === null
     ? "unknown"
-    : createHash("sha256").update(JSON.stringify(tags)).digest("hex").slice(0, 16);
+    : createHash("sha256")
+        .update(JSON.stringify([FOLDER_RULE, tags]))
+        .digest("hex")
+        .slice(0, 16);
 
 /** In the Private folder, at any depth, whatever the case. `Privateer.md` is not. One test, kept in vault/private.ts. */
 export { inPrivateFolder };

@@ -5,7 +5,7 @@ import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { type Chooser, PanelLimits } from "../opened/choose.ts";
-import { PageLimits } from "../opened/find.ts";
+import { FoundIds, type OnThisMac, PageLimits } from "../opened/find.ts";
 import { makeGrant } from "../opened/grants.ts";
 import { useMountInfo } from "../opened/volumes.ts";
 import { NO_FILE_DIALOG } from "../platform/markdown-dialog.ts";
@@ -177,3 +177,37 @@ test.runIf(process.platform === "linux")("on Linux a path under /home is clear",
   useMountInfo(undefined);
   expect(clearOfAutomounts(join(homedir(), "a.md"))).toBe(true);
 });
+
+test.each(["linux", "win32"] as const)(
+  "finding files by name, and asking macOS for its folders, are refused on %s before anything is searched",
+  async (name) => {
+    system.name = name;
+    // As Pompom's own page with the server's finder, so only the system can be the reason.
+    let searched = 0;
+    const searching = async () => {
+      searched++;
+      return { found: [], more: false, spotlight: "ok" };
+    };
+    ctx = new Context({
+      vault: join(dir, "vault"),
+      cacheDir: join(dir, "cache"),
+      client: "browser",
+      pageSession: "s1",
+      pageLimits: new PageLimits(),
+      onThisMac: {
+        finder: { find: searching },
+        ids: new FoundIds(),
+        guarded: { leftOut: async () => [], allow: searching },
+      } as unknown as OnThisMac,
+    });
+    for (const [command, input] of [
+      ["opened find", { words: "plan" }],
+      ["opened allow-folders", {}],
+    ] as const) {
+      const c = COMMANDS.find((x) => x.name === command);
+      if (!c) throw new Error(`no ${command}`);
+      await expect(c.run(ctx, c.input.parse(input))).rejects.toThrow("works on a Mac only");
+    }
+    expect(searched).toBe(0);
+  },
+);

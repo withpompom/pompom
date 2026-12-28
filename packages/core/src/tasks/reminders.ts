@@ -6,6 +6,7 @@
 // sends, so nothing is ever sent twice. The words go through the strong boundary: a task in a
 // private or unknown note sends only "Reminder from Pompom".
 import { createHash, randomBytes } from "node:crypto";
+import { lineRange } from "../history/reverse.ts";
 import {
   BoundaryError,
   comingUp,
@@ -21,6 +22,9 @@ import type { Vault } from "../vault/vault.ts";
 import type { Records, ReminderRow, ReminderState } from "../write/records.ts";
 import { sha256 } from "../write/records.ts";
 import type { VaultWriter } from "../write/writer.ts";
+import { reachIn } from "./day-link.ts";
+import { LEAD_ENDS, LEAD_TIME } from "./lead-time.ts";
+import { isQuiet, quietIn } from "./quiet.ts";
 import { withoutRepeat } from "./repeat.ts";
 import { moveTask, setBracket, tickTask } from "./task-writes.ts";
 import { readTasks, type Task, taskParse } from "./tasks.ts";
@@ -157,12 +161,7 @@ export function remindersIn(
   } catch {
     return null;
   }
-  return remindersOfText(
-    path,
-    bytes.toString("utf8"),
-    zone,
-    (l) => index.resolver().resolve(l, path).to ?? undefined,
-  );
+  return remindersOfText(path, bytes.toString("utf8"), zone, reachIn(index, path));
 }
 
 /** One note's reminders from its text: notices and undated reminders with their own keys. */
@@ -235,16 +234,12 @@ function readReminders(
   const unreadable: string[] = [];
   // Notes moved in from another notebook keep their tasks quiet unless the user chose otherwise (the
   // migration plan's decision 1), for as long as that move in is not undone.
-  const quiet = new Set(
-    readSettings(vault).settings.migrations.flatMap((m) =>
-      m.undone ? (m.keptQuiet ?? []) : (m.quiet ?? []),
-    ),
-  );
+  const quiet = quietIn(readSettings(vault).settings.migrations);
   for (const { path } of rows) {
     if (quiet.size && quiet.has(pathHash(path))) continue;
     const got = remindersIn(vault, index, path, zone);
     if (got === null) unreadable.push(path);
-    else out.push(...got);
+    else out.push(...got.filter((r) => !isQuiet(quiet, r.task)));
   }
   // Identical tasks in one note are one reminder: found once.
   const seen = new Set<string>();
@@ -297,13 +292,18 @@ export function asRead(s: string): string {
   const kept: string[] = [];
   const keep = (t: string) => `\uE000${kept.push(t) - 1}\uE001`;
   const url = String.raw`(?:[^()\s]|\([^()\s]*\))*(?:\s+(?:"[^"]*"|'[^']*'|\([^()]*\)))?`;
+  // A label may hold brackets of its own, a few deep: "Read [the [second] draft](address)".
+  let label = String.raw`[^\[\]]`;
+  for (let deep = 0; deep < 3; deep++) label = String.raw`(?:[^\[\]]|\[${label}*\])`;
   return (
     s
       .replace(/[\uE000\uE001]/g, "")
       .replace(/(`+)(.+?)\1/g, (_, _m, code: string) => keep(code.trim()))
       .replace(/\\([!-/:-@[-`{-~])/g, (_, c: string) => keep(c))
-      .replace(new RegExp(String.raw`!\[([^\]]*)\]\(${url}\)`, "g"), "$1")
-      .replace(new RegExp(String.raw`\[([^\]]+)\]\(${url}\)`, "g"), "$1")
+      .replace(new RegExp(String.raw`!\[(${label}*)\]\(${url}\)`, "g"), "$1")
+      .replace(new RegExp(String.raw`\[(${label}+)\]\(${url}\)`, "g"), "$1")
+      // A picture or a link inside that one's label, its address gone too.
+      .replace(new RegExp(String.raw`!?\[(${label}*)\]\(${url}\)`, "g"), "$1")
       .replace(/!?\[\[([^\]|#^]*)(?:[#^]([^\]|]*))?(?:\|([^\]]*))?\]\]/g, (m, t: string, h, a) => {
         const shown = a?.trim() || t.split("/").pop()?.trim() || h?.trim();
         return shown || m;
@@ -365,19 +365,20 @@ export function morningBody(s: string): string {
   return `${head.trimEnd()}…${end}`;
 }
 
+/** A task's line up to its words: its box, a `!`, a time at the start. */
+const BEFORE_WORDS = new RegExp(
+  `^\\s*(?:[-*+]|\\d+[.)])\\s+\\[[ xX]\\]\\s*(?:!\\s*)?(?:${LEAD_TIME}${LEAD_ENDS}\\s*)?`,
+);
+
 /**
  * The words a reminder shows: the task's line after its checkbox and its time, ending before a day
  * link, a reminder bracket and a block anchor at its end, which mean nothing read aloud.
  */
 function wordsSpan(text: string, line: number): { start: number; end: number } | null {
-  let start = 0;
-  const lines = text.split("\n");
-  for (let i = 0; i < line - 1; i++) start += (lines[i] as string).length + 1;
-  const src = (lines[line - 1] ?? "").replace(/\r$/, "");
-  const m =
-    /^\s*(?:[-*+]|\d+[.)])\s+\[[ xX]\]\s*(?:!\s*)?(?:\d{1,2}:\d{2}(?![\d:])(?!\s*[ap]\.?m\b)\s*)?/.exec(
-      src,
-    );
+  // Counted as the tasks are, at a lone `\r` too: by `\n` alone the line was another's, or none.
+  const { from: start, to } = lineRange(text, line, line);
+  const src = text.slice(start, to).replace(/[\r\n]+$/, "");
+  const m = BEFORE_WORDS.exec(src);
   if (!m) return null;
   // A repeat suffix is never in a notification (docs/recurring-tasks-plan.md, section 7): read
   // blanked, the same length, so it falls in the tail with the day link before it.
@@ -461,11 +462,7 @@ export function untimedOn(
       "select distinct n.path from tasks t join notes n on n.id = t.note where t.done = 0 order by n.path",
     )
     .all() as { path: string }[];
-  const quiet = new Set(
-    readSettings(vault).settings.migrations.flatMap((m) =>
-      m.undone ? (m.keptQuiet ?? []) : (m.quiet ?? []),
-    ),
-  );
+  const quiet = quietIn(readSettings(vault).settings.migrations);
   const out: UntimedTask[] = [];
   let earlier = 0;
   let unreadable = false;
@@ -479,13 +476,9 @@ export function untimedOn(
       continue;
     }
     const hash = sha256(bytes);
-    const tasks = readTasks(
-      path,
-      bytes.toString("utf8"),
-      (l) => index.resolver().resolve(l, path).to ?? undefined,
-    );
+    const tasks = readTasks(path, bytes.toString("utf8"), reachIn(index, path));
     for (const t of tasks) {
-      if (t.done || !t.day || t.time) continue;
+      if (t.done || !t.day || t.time || isQuiet(quiet, t)) continue;
       if (t.day === day) out.push({ path, line: t.line, hash });
       else if (t.day < day) earlier++;
     }
@@ -645,11 +638,14 @@ export async function checkReminders(o: {
   // late on the upgrade.
   if (o.records.meta("reminder_brackets") !== "1") {
     const all = readReminders(o.vault, o.index, zone);
+    // From the first try on: one that comes due while a note still cannot be read rings as usual.
+    const from = Number(o.records.meta("reminder_brackets_from") ?? o.now);
+    const since = Number.isFinite(from) ? from : o.now;
     o.records.inTransaction(() => {
       // Every reminder from a line with a bracket: its words are read without it now, so its
       // key, and perhaps its time, are new.
       for (const r of all.found)
-        if (r.task.remind && r.due <= o.now)
+        if (r.task.remind && r.due <= since)
           o.records.claimReminder({
             key: r.key,
             state: "answered",
@@ -661,6 +657,7 @@ export async function checkReminders(o: {
           });
       // Done once every note was read; one that could not be is looked at again next time.
       if (!all.unreadable.length) o.records.setMeta("reminder_brackets", "1");
+      o.records.setMeta("reminder_brackets_from", all.unreadable.length ? String(since) : null);
     });
   }
   /**
@@ -717,28 +714,33 @@ export async function checkReminders(o: {
     rows: { key: string; actionId?: string | undefined }[],
     f: () => Promise<void>,
     summary?: "missed" | "held",
+    nudgeAfter?: number,
   ) => {
     for (const r of rows) tried.add(r.key);
     try {
       await f();
-      for (const r of rows) o.records.markSent(r.key, r.actionId, summary);
+      for (const r of rows) o.records.markSent(r.key, r.actionId, summary, nudgeAfter);
     } catch {
       failed++;
     }
   };
   const remind = (r: Reminder, kind: "reminder" | "nudge", actionId: string) =>
-    attempt([{ key: r.key, actionId }], () =>
-      sendReminder(o, r, (a) =>
-        o.deliver({
-          ...a,
-          kind,
-          key: r.key,
-          actionId,
-          ...(r.kind === "notice"
-            ? { before: true as const, later: noticeLater(r, o.now, zone) }
-            : { later: taskLater(o.now, zone) }),
-        }),
-      ),
+    attempt(
+      [{ key: r.key, actionId }],
+      () =>
+        sendReminder(o, r, (a) =>
+          o.deliver({
+            ...a,
+            kind,
+            key: r.key,
+            actionId,
+            ...(r.kind === "notice"
+              ? { before: true as const, later: noticeLater(r, o.now, zone) }
+              : { later: taskLater(o.now, zone) }),
+          }),
+        ),
+      undefined,
+      kind === "reminder" ? o.now + NUDGE_MS : undefined,
     );
   /**
    * One summary for what still waits on it, looked at just before sending: members answered,
@@ -789,14 +791,17 @@ export async function checkReminders(o: {
       await sendMorning(
         o,
         tasks,
-        (a) =>
-          o.deliver({
+        (a) => {
+          // Before it goes: a send that fails on the Mac has already shown its card in Pompom.
+          o.records.setMeta("morning_notice_up", JSON.stringify([today, tasks.length, earlier]));
+          return o.deliver({
             ...a,
             kind: "morning",
             key: `pompom-morning-${today}`,
             // How many, never which: the card says "Show it" or "Show them".
             count: tasks.length + earlier,
-          }),
+          });
+        },
         earlier,
       );
       done();
@@ -804,6 +809,36 @@ export async function checkReminders(o: {
       failed++;
       o.records.setMeta("morning_notice_try", `${today} ${now} ${before + 1}`);
     }
+  };
+  /**
+   * The morning notice taken back once what it says is no longer so: a task it counted ticked, moved
+   * or gone, or its day over. Left up, it still said "1 overdue task" in the afternoon about a task
+   * moved to today in the morning (23 December 2026). Tasks added since change nothing.
+   */
+  const morningOver = () => {
+    const up = o.records.meta("morning_notice_up");
+    if (!up) return;
+    const [day, tasks, earlier, read] = JSON.parse(up) as [string, number, number, string?];
+    const today = wall(Math.max(o.now, clock()), zone).slice(0, 10);
+    if (day === today) {
+      // Read again only once a note with an open task has changed, never at each check.
+      const rows = o.index.db
+        .prepare(
+          "select distinct n.path, n.hash from tasks t join notes n on n.id = t.note where t.done = 0 order by n.path",
+        )
+        .all();
+      const notes = sha256(Buffer.from(JSON.stringify(rows), "utf8"));
+      if (notes === read) return;
+      const now = untimedOn(o.vault, o.index, today);
+      // A note that cannot be read just now is no task gone.
+      if (now.unreadable) return;
+      if (now.tasks.length >= tasks && now.earlier >= earlier) {
+        o.records.setMeta("morning_notice_up", JSON.stringify([day, tasks, earlier, notes]));
+        return;
+      }
+    }
+    o.records.setMeta("morning_notice_up", null);
+    o.retract?.([`pompom-morning-${day}`]);
   };
   const summary = async (which: "missed" | "held", keys: string[]) => {
     if (holding()) return;
@@ -841,6 +876,19 @@ export async function checkReminders(o: {
       missed.push(r);
       continue;
     }
+    // A notice first looked at once its event has begun (the Mac slept): the event reminds now.
+    if (r.kind === "notice" && o.now >= eventDue(r, zone)) {
+      o.records.claimReminder({
+        key: r.key,
+        state: "answered",
+        at: o.now,
+        path: r.task.path,
+        day: r.at.day,
+        time: r.at.time,
+        line: r.task.line,
+      });
+      continue;
+    }
     const actionId = newActionId();
     const claimed = o.records.claimReminder({
       key: r.key,
@@ -860,8 +908,8 @@ export async function checkReminders(o: {
     paths.add(r.task.path);
     if (send && !held) await remind(r, "reminder", actionId);
   }
-  // All missed reminders together, each found again at the moment of claiming, then one
-  // notification.
+  // All missed reminders together, each found again at the moment of claiming; told below in one
+  // notification, with any from before that still wait.
   const claimedMissed = o.records.inTransaction(() =>
     missed.filter((found) => {
       const r = freshen(o.vault, o.index, found, zone);
@@ -874,11 +922,6 @@ export async function checkReminders(o: {
     }),
   );
   for (const r of claimedMissed) paths.add(r.task.path);
-  if (claimedMissed.length && send)
-    await summary(
-      "missed",
-      claimedMissed.map((r) => r.key),
-    );
   // Reminders already open: closed when their task is gone, sent if a send is still waiting,
   // back from a snooze, nudged once, and released when every hold has ended.
   const current = new Map(read.found.map((r) => [r.key, r]));
@@ -887,9 +930,20 @@ export async function checkReminders(o: {
   const waiting = { missed: [] as ReminderRow[], held: [] as ReminderRow[] };
   for (const listed of o.records.openReminders()) {
     // Looked at again now: an answer during this check's earlier sends wins.
-    const row = o.records.reminderRow(listed.key);
+    let row = o.records.reminderRow(listed.key);
     if (!row || tried.has(row.key)) continue;
     const r = current.get(row.key);
+    // Its note renamed or moved since: found by the note's id, so its place is put right. Not while
+    // the task is still where it was: another note with the same id is only a copy of it.
+    if (
+      r &&
+      r.task.path !== row.path &&
+      !read.unreadable.includes(row.path) &&
+      !live(row.key, row.path)
+    ) {
+      o.records.placeReminder(row.key, r.task.path);
+      row = { ...row, path: r.task.path };
+    }
     if (!r) {
       // Ticked, moved, reworded or deleted: answered by that. A note that cannot be read is left.
       if (
@@ -918,7 +972,10 @@ export async function checkReminders(o: {
       continue;
     }
     if (row.state === "snoozed" && row.snoozeUntil !== undefined && row.snoozeUntil <= o.now) {
-      const held = holds(r);
+      // As its note reads now: ticked during an earlier send, it is closed at the next check.
+      const now = live(row.key, row.path);
+      if (!now) continue;
+      const held = holds(now);
       // A new id: answers from the notification before the snooze lapse. Only if the snooze is
       // still the one read here: one set again meanwhile wins.
       const fresh = newActionId();
@@ -937,8 +994,8 @@ export async function checkReminders(o: {
           row.snoozeUntil,
         )
       ) {
-        paths.add(r.task.path);
-        if (send && !held) await remind(r, "reminder", fresh);
+        paths.add(now.task.path);
+        if (send && !held) await remind(now, "reminder", fresh);
       }
       continue;
     }
@@ -950,8 +1007,9 @@ export async function checkReminders(o: {
       (row.nudgeAfter ?? Infinity) <= o.now &&
       !holds(r)
     ) {
-      if (o.records.claimNudge(row.key, send ? "nudge" : undefined) && send)
-        await remind(r, "nudge", actionId);
+      const now = live(row.key, row.path);
+      if (now && o.records.claimNudge(row.key, send ? "nudge" : undefined) && send)
+        await remind(now, "nudge", actionId);
       continue;
     }
     if (row.state === "held" && !holds(r)) {
@@ -982,6 +1040,7 @@ export async function checkReminders(o: {
       );
   }
   if (gone.length) o.retract?.(gone);
+  morningOver();
   await morning();
   // Every reminder of a recovered note is claimed by now (or waits again): its window can go. A
   // crash before this keeps it, and the next check finds the same reminders, claimed or not.
@@ -1069,8 +1128,13 @@ export function answerReminder(
   if (!row) return { outcome: "unknown" };
   if (row.state === "answered") return { outcome: "already", key: row.key };
   const live: ReminderState[] = ["open", "missed", "held", "snoozed"];
+  // What a notification's own snooze may move: once per sending, so one snoozed already stays so.
+  const waiting: ReminderState[] = ["open", "missed", "held"];
   const zone = o.zone ?? macZone();
-  const found = remindersIn(o.vault, o.index, row.path, zone)?.find((r) => r.key === row.key);
+  // No note there to read: it was renamed or moved since, and is found by its id wherever it is now.
+  const there =
+    remindersIn(o.vault, o.index, row.path, zone) ?? readReminders(o.vault, o.index, zone).found;
+  const found = there.find((r) => r.key === row.key);
   // The snoozes kept in Pompom's records, the file unchanged: In 10 minutes, a task's In 1 hour
   // and This evening (B2), and a time typed in the bell (B2). A notice's own are below.
   const snoozeTo =
@@ -1093,14 +1157,14 @@ export function answerReminder(
     // An older helper's In 10 minutes on a notice, or a typed time, landing at the task or after:
     // answered, as the task reminds then (Codex's review, 6 November 2026).
     if (found?.kind === "notice" && snoozeTo >= eventDue(found, zone)) {
-      const ok = o.records.moveReminder(row.key, live, "answered", { at: o.now });
+      const from = action === "at" ? live : waiting;
+      const ok = o.records.moveReminder(row.key, from, "answered", { at: o.now });
       return { outcome: ok ? "noted" : "already", key: row.key };
     }
     // Once per sending: a snoozed reminder is not snoozed again by the same notification, and
     // when it comes back it has a new id. A typed time is the bell's own, asked for on purpose,
     // so it moves a snoozed reminder too.
-    const from: ReminderState[] =
-      action === "at" ? ["open", "missed", "held", "snoozed"] : ["open", "missed", "held"];
+    const from = action === "at" ? live : waiting;
     const ok = o.records.moveReminder(row.key, from, "snoozed", {
       snoozeUntil: snoozeTo,
       nudged: false,
@@ -1126,10 +1190,10 @@ export function answerReminder(
   if (found.kind === "notice" && (action === "hour" || action === "tomorrow")) {
     const until = laterAt(action, o.now, zone);
     if (until >= eventDue(found, zone)) {
-      const ok = o.records.moveReminder(row.key, live, "answered", { at: o.now });
+      const ok = o.records.moveReminder(row.key, waiting, "answered", { at: o.now });
       return { outcome: ok ? "noted" : "already", key: row.key };
     }
-    const ok = o.records.moveReminder(row.key, ["open", "missed", "held"], "snoozed", {
+    const ok = o.records.moveReminder(row.key, waiting, "snoozed", {
       snoozeUntil: until,
       nudged: false,
       unsent: null,

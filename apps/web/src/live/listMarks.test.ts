@@ -1,5 +1,4 @@
 import { markdown, markdownLanguage } from "@codemirror/lang-markdown";
-import { ensureSyntaxTree } from "@codemirror/language";
 import { EditorSelection, EditorState } from "@codemirror/state";
 import { describe, expect, it } from "vitest";
 import {
@@ -9,13 +8,14 @@ import {
   markerLabel,
   wordsAfterMarker,
 } from "./listMarks.ts";
+import { parsed } from "./parsedForTests.ts";
 
 const stateOf = (doc: string, on = true) => {
-  const state = EditorState.create({
+  let state = EditorState.create({
     doc,
     extensions: [markdown({ base: markdownLanguage }), listMarks(on)],
   });
-  ensureSyntaxTree(state, state.doc.length, 5000);
+  state = parsed(state);
   return state;
 };
 

@@ -241,12 +241,13 @@ const lum = (png: PNG, x: number, y: number) => {
 /**
  * A selected picture's ring whole: just inside each of its four sides (those in view), the screen
  * differs from the picture's inside and from the page outside it, read at the screenshot's own
- * pixel ratio.
+ * pixel ratio, from the window's real width (one written down as 1,280 while the window was 1,440
+ * read beside the picture, and called every whole ring missing until 21 December 2026).
  */
-export async function ringFaults(page: Page, a: After, viewportWidth: number): Promise<string[]> {
+export async function ringFaults(page: Page, a: After): Promise<string[]> {
   if (!a.selected.length) return [];
   const shot = PNG.sync.read(await page.screenshot());
-  const k = shot.width / viewportWidth;
+  const k = shot.width / a.viewport.width;
   const out: string[] = [];
   const h = shot.height / k;
   a.selected.forEach((p, n) => {

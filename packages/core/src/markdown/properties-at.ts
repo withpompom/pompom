@@ -157,7 +157,7 @@ export const topEnding = (text: string): string => {
  */
 export function withoutBlock(
   text: string,
-  at: Extract<PropertiesAt, { kind: "block" }>,
+  at: Pick<Extract<PropertiesAt, { kind: "block" }>, "start" | "from" | "to" | "end">,
   from: number = at.end,
 ): string {
   const rest = text.slice(from);
@@ -177,8 +177,190 @@ export const UNCLOSED =
  */
 export function plainLines(yaml: string): boolean {
   for (const line of yaml.split(/\r\n|\n|\r/)) {
-    if (line.trim() === "" || line.startsWith("#")) continue;
+    // A comment says nothing of the lines under it, indented or not.
+    if (/^[ \t]*(?:#|$)/.test(line)) continue;
     return !/^[\s{[&!]/.test(line);
   }
   return true;
+}
+
+/** Said when a write is stopped by `joinsProperties`. */
+export const WORDS_JOIN =
+  "This would have put words of the note into its properties, so nothing was written.";
+
+/** One change in a text, by the places before it. */
+export interface TextEdit {
+  from: number;
+  to: number;
+  insert: string;
+}
+
+/**
+ * Whether a change to part of a note would leave its properties with no closing line, put words from
+ * below them inside them or properties below their closing line, or close a block round the words
+ * under a rule at its top (docs/property-block-plan.md, part 3).
+ *
+ * The two texts alone cannot always tell: properties taken out above words that read as properties
+ * look the same as those words moved away. So a command that changes the properties and leaves the
+ * words gives its `edits`: the first word they leave must stand below the closing line, and the last
+ * property above it. Without them, or when they do not make `after`, the same properties above pass
+ * whole, and otherwise the end both texts share must stand below, and no line may have gone from one
+ * side of the closing line to the other.
+ */
+export function joinsProperties(
+  before: string,
+  after: string,
+  edits?: readonly TextEdit[],
+): boolean {
+  const was = propertiesAt(before);
+  const now = propertiesAt(after);
+  if (was.kind === "none") return now.kind === "block" && closesWords(before, after, now, edits);
+  if (was.kind !== "block") return false;
+  if (now.kind === "open") return true;
+  // The opening line stands and nothing closes it, over a comment alone too; but for the block taken
+  // out whole, above words that start with a rule.
+  if (now.kind === "none")
+    return now.rule === true && after.slice(now.start) !== before.slice(was.end);
+  // The very same properties, ended at the same place: whatever changed is below them.
+  if (now.to === was.to && after.startsWith(before.slice(0, was.to))) return false;
+  const left = edits && leftBy(before, after, edits, was.end, was);
+  if (left) return left.word < now.end || left.property >= now.end;
+  if (crossed(before.slice(was.from, was.to), before.slice(was.end), after, now)) return true;
+  const shared = sharedEnd(before, after, was.end);
+  const shift = after.length - before.length;
+  const property = lastWord(before, Math.max(was.from, shared.start), was.to);
+  if (property >= 0 && property + shift >= now.end) return true;
+  if (shared.word !== null) return shared.word < now.end;
+  // Nothing at the end to go by: a line of the words that now stands among the properties.
+  const had = new Set(linesOf(before.slice(was.from, was.to)));
+  const words = new Set(linesOf(before.slice(was.end)));
+  return linesOf(after.slice(now.from, now.to)).some((l) => words.has(l) && !had.has(l));
+}
+
+/** Whether a line went from the words into the properties, or the other way: fewer there, more here. */
+function crossed(
+  properties: string,
+  words: string,
+  after: string,
+  now: { from: number; to: number; end: number },
+): boolean {
+  const count = (text: string) => {
+    const n = new Map<string, number>();
+    for (const l of linesOf(text)) n.set(l, (n.get(l) ?? 0) + 1);
+    return n;
+  };
+  const had = count(properties);
+  const below = count(words);
+  const has = count(after.slice(now.from, now.to));
+  const left = count(after.slice(now.end));
+  const went = (
+    from: Map<string, number>,
+    to: Map<string, number>,
+    fromNow: Map<string, number>,
+    toNow: Map<string, number>,
+  ) => {
+    for (const [l, n] of toNow)
+      if (n > (to.get(l) ?? 0) && (fromNow.get(l) ?? 0) < (from.get(l) ?? 0)) return true;
+    return false;
+  };
+  return went(below, had, left, has) || went(had, below, has, left);
+}
+
+const linesOf = (text: string) => text.split(/\r\n|\n|\r/).filter((l) => l.trim() !== "");
+
+/** Where the last character that is no space stands in a range, or -1. */
+function lastWord(text: string, from: number, to: number): number {
+  const words = from < to ? text.slice(from, to).trimEnd().length : 0;
+  return words ? from + words - 1 : -1;
+}
+
+/** Whether words of a note with no properties, under a rule at its top or not, now stand in a block. */
+function closesWords(
+  before: string,
+  after: string,
+  now: { from: number; to: number; end: number },
+  edits?: readonly TextEdit[],
+): boolean {
+  const rule = /^\uFEFF?---[ \t]*(?:\r\n|\n|\r)/.exec(before);
+  const top = rule ? rule[0].length : propertiesAt(before).start;
+  const left = edits && leftBy(before, after, edits, top);
+  if (left) return left.word < now.end;
+  if (crossed("", before.slice(top), after, now)) return true;
+  if (!rule) return false;
+  const first = before.slice(top).search(/\S/) + top;
+  if (first < top) return false;
+  // The rule and the first words under it stand as they did: it is their block that was closed.
+  if (
+    after.startsWith(
+      before.slice(0, first + (/^[^\r\n]*/.exec(before.slice(first))?.[0].length ?? 0)),
+    )
+  )
+    return true;
+  if (sharedEnd(before, after, 0).start <= first)
+    return first + after.length - before.length < now.end;
+  const line = /^.*/.exec(before.slice(first).replace(/\r/g, "\n"))?.[0] as string;
+  return linesOf(after.slice(now.from, now.to)).some((l) => l.trim() === line.trim());
+}
+
+/**
+ * Where the first word below `end` that the edits leave stands in `after`, and the last property
+ * they leave (-1 for none); no word left stands at Infinity. Undefined when the edits are not what
+ * made `after`.
+ */
+function leftBy(
+  before: string,
+  after: string,
+  edits: readonly TextEdit[],
+  end: number,
+  properties?: { from: number; to: number },
+): { word: number; property: number } | undefined {
+  let at = 0;
+  let shift = 0;
+  let made = "";
+  const left = { word: Number.POSITIVE_INFINITY, property: -1 };
+  const keep = (to: number) => {
+    const from = Math.max(at, end);
+    const words = left.word < Number.POSITIVE_INFINITY ? -1 : before.slice(from, to).search(/\S/);
+    if (words >= 0) left.word = from + words + shift;
+    if (properties) {
+      const last = lastWord(before, Math.max(at, properties.from), Math.min(to, properties.to));
+      if (last >= 0) left.property = last + shift;
+    }
+    made += before.slice(at, to);
+  };
+  for (const e of [...edits].sort((a, b) => a.from - b.from || a.to - b.to)) {
+    if (e.from < at || e.to < e.from || e.to > before.length) return undefined;
+    keep(e.from);
+    made += e.insert;
+    shift += e.insert.length - (e.to - e.from);
+    at = e.to;
+  }
+  keep(before.length);
+  return made === after ? left : undefined;
+}
+
+/**
+ * The end both texts share: where it starts in `before`, and where in `after` its first word stands,
+ * from a line's start below `end` (null for none).
+ */
+function sharedEnd(
+  before: string,
+  after: string,
+  end: number,
+): { start: number; word: number | null } {
+  const most = Math.min(before.length, after.length);
+  let n = 0;
+  while (n < most && before[before.length - 1 - n] === after[after.length - 1 - n]) n++;
+  const start = before.length - n;
+  let from = Math.max(start, end);
+  if (from > end) {
+    // At a line's start already, or the next one; never between a \r and its \n.
+    const line = /\r\n|\n|\r/g;
+    line.lastIndex = from - (before[from - 1] === "\r" && before[from] === "\n" ? 1 : 0);
+    const starts =
+      before[from - 1] === "\n" || (before[from - 1] === "\r" && before[from] !== "\n");
+    if (!starts) from = line.exec(before) ? line.lastIndex : before.length;
+  }
+  const word = before.slice(from).search(/\S/);
+  return { start, word: word < 0 ? null : from + word + after.length - before.length };
 }

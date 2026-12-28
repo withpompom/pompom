@@ -106,7 +106,7 @@ export function planCompletion(
   today: string,
   days: LineDays = {},
 ): Completion {
-  const parts = text.split(/(\r?\n)/);
+  const parts = text.split(/(\r\n|\n|\r)/);
   const source = parts[(line - 1) * 2];
   const box = source === undefined ? null : CHECKBOX.exec(source);
   if (!source || !box) return { kind: "refused", reason: "There is no task on that line." };
@@ -131,8 +131,8 @@ export function planCompletion(
     return repeat.rule.until
       ? { kind: "finished", content: tickedText }
       : { kind: "refused", reason: "This repeat has no date after this one." };
-  const eol = /\r\n/.test(text) ? "\r\n" : "\n";
-  const out = tickedText.split(/(\r?\n)/);
+  const eol = /\r\n/.test(text) ? "\r\n" : /\n/.test(text) || !/\r/.test(text) ? "\n" : "\r";
+  const out = tickedText.split(/(\r\n|\n|\r)/);
   // After the done line's whole list item, its sub-tasks included, so none of them becomes the
   // successor's child.
   out.splice((unit.last - 1) * 2 + 1, 0, eol, successorOf(source, repeat, next, days));
@@ -168,7 +168,7 @@ export type Skip =
  * block anchor stays the line's last word, since it is the same line.
  */
 export function planSkip(text: string, line: number, today: string, days: LineDays = {}): Skip {
-  const parts = text.split(/(\r?\n)/);
+  const parts = text.split(/(\r\n|\n|\r)/);
   const source = parts[(line - 1) * 2];
   const box = source === undefined ? null : CHECKBOX.exec(source);
   if (!source || !box) return { kind: "refused", reason: "There is no task on that line." };
@@ -215,7 +215,7 @@ export function planStopRepeat(
   text: string,
   line: number,
 ): { kind: "refused"; reason: string } | { kind: "done"; content: string } {
-  const parts = text.split(/(\r?\n)/);
+  const parts = text.split(/(\r\n|\n|\r)/);
   const source = parts[(line - 1) * 2];
   if (!source || !CHECKBOX.test(source))
     return { kind: "refused", reason: "There is no task on that line." };
@@ -242,7 +242,7 @@ export function planChangeRepeat(
   days: LineDays = {},
   taskTime?: string,
 ): ChangeRepeat {
-  const parts = text.split(/(\r?\n)/);
+  const parts = text.split(/(\r\n|\n|\r)/);
   const source = parts[(line - 1) * 2];
   if (!source || !CHECKBOX.test(source))
     return { kind: "refused", reason: "There is no task on that line." };

@@ -7,6 +7,7 @@
 // One rule for ownership: a port is this person's when this person's own running Pompom serves
 // it, as its `server.json` names it and its own socket answers for this vault. Never a service
 // definition alone, nor a probe alone: a probe only hints.
+
 import { readFileSync } from "node:fs";
 import { createServer } from "node:net";
 import { join } from "node:path";
@@ -14,6 +15,7 @@ import { machineDir } from "../commands/config.ts";
 import { PlainError } from "../commands/registry.ts";
 import { askServer, recordedServer } from "../commands/server-file.ts";
 import { readHttpsFile } from "../https/state.ts";
+import type { KeyWait } from "../https/waiting.ts";
 import { platform } from "../platform/platform.ts";
 import { makePrivateDir, writePrivateFile } from "../platform/private.ts";
 import type { ServiceOptions, SystemName } from "../platform/types.ts";
@@ -164,7 +166,7 @@ export interface PortParts {
   /** Whether a process still lives (tests: a stand-in). */
   alive?: (pid: number) => boolean;
   /** Whether the server waits for an HTTPS key it cannot read (tests: a stand-in). */
-  waitingForKey?: () => Promise<boolean>;
+  waitingForKey?: () => Promise<KeyWait | undefined>;
 }
 
 /**

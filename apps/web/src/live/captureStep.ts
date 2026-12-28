@@ -9,15 +9,17 @@
 // Once its words are out, redo passes over it: brought back, they would be words without the
 // capture (the capture waits in the tray again, or, its Undo refused, the words are back already).
 
-import { invertedEffects, redo, undo } from "@codemirror/commands";
+import { invertedEffects, redo, redoSelection, undo, undoSelection } from "@codemirror/commands";
 import {
   type EditorState,
+  Prec,
+  type StateCommand,
   StateEffect,
   StateField,
   type Transaction,
   type TransactionSpec,
 } from "@codemirror/state";
-import type { EditorView } from "@codemirror/view";
+import { EditorView } from "@codemirror/view";
 import { keysHere } from "../keysHere.ts";
 import { textHash } from "../resume.ts";
 
@@ -125,9 +127,8 @@ const field = StateField.define<readonly Added[]>({
     Array.isArray(json) ? (json as Added[]).map((a) => ({ ...a, kept: true })) : [],
 });
 
-/** The editor's part: the additions (serialised as `additions`), and the history's marks. */
+/** The additions, serialised as `additions`. */
 export const additions = field;
-export const additionSteps = [field, marks];
 
 /**
  * The change that puts a capture's addition in the editor and remembers it there: `changes` made
@@ -209,22 +210,43 @@ const guards = new WeakMap<EditorView, Guard>();
 export const guardSteps = (view: EditorView, g: Guard) => guards.set(view, g);
 
 /** Undo, waiting while an addition's Undo is being made (the step is kept for the next Cmd-Z). */
-export function undoStep(view: EditorView): boolean {
+export const undoStep = (view: EditorView) => stepBack(view, undo);
+/** The same for the selection's own undo, which takes the words back too once no selection is left. */
+export const undoSelectionStep = (view: EditorView) => stepBack(view, undoSelection);
+function stepBack(view: EditorView, step: StateCommand): boolean {
   const g = guards.get(view);
   if (g?.busy() && undoIsAddition(view.state)) {
-    g.say(keysHere("One moment: the last undo is still being made. Press Cmd-Z again."));
+    g.say(keysHere("One moment: the last change is still being made. Press Cmd-Z again."));
     return true;
   }
-  return undo(view);
+  return step(view);
 }
 
+/**
+ * The system's own Undo and Redo (the Edit menu, a shake, an input method's bar) wait and pass over
+ * as the keys do: CodeMirror's history would take them straight to its undo.
+ */
+export const systemSteps = Prec.high(
+  EditorView.domEventHandlers({
+    beforeinput(e, view) {
+      const again = e.inputType === "historyRedo";
+      if (!again && e.inputType !== "historyUndo") return false;
+      e.preventDefault();
+      (again ? redoStep : undoStep)(view);
+      return true;
+    },
+  }),
+);
+
 /** Redo, passing over an addition taken out (the key is still the editor's; nothing changes). */
-export function redoStep(view: EditorView): boolean {
-  if (redoPassesOver(view)) return true;
-  return redo(view);
-}
+export const redoStep = (view: EditorView) => redoPassesOver(view) || redo(view);
+/** The same for the selection's own redo, which puts words back once no selection is left. */
+export const redoSelectionStep = (view: EditorView) => redoPassesOver(view) || redoSelection(view);
 
 /** Whether redo would pass over an addition now. */
 export function redoPassesOver(view: EditorView): boolean {
   return redoIsAddition(view.state);
 }
+
+/** The editor's part: the additions, the history's marks, and the system's Undo and Redo. */
+export const additionSteps = [field, marks, systemSteps];

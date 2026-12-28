@@ -5,6 +5,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, expect, it } from "vitest";
 import type { SecretStore } from "../platform/types.ts";
+import { runForClient } from "../privacy/egress.ts";
+import { KeyringError, LOCKED } from "../secrets/secret-service.ts";
 import { COMMANDS } from "./all.ts";
 import { Context } from "./context.ts";
 
@@ -45,4 +47,21 @@ it("refuses while a notebook's Pompom runs, naming it, and touches no key", asyn
     ctx.close();
   }
   expect(touched).toEqual([]);
+});
+
+it('says why in the terminal, never only "That was refused." (Fedora, 19 December 2026)', async () => {
+  const locked = async () => {
+    throw new KeyringError(LOCKED);
+  };
+  const c = COMMANDS.find((x) => x.name === "https remove");
+  if (!c) throw new Error("no https remove");
+  const ctx = new Context({
+    client: "cli",
+    keychain: { get: locked, lookup: locked, getBytes: locked, set: locked, delete: locked },
+  });
+  try {
+    await expect(runForClient(c, ctx, {})).rejects.toThrow(/the keyring is locked/);
+  } finally {
+    ctx.close();
+  }
 });

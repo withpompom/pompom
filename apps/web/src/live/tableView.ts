@@ -97,6 +97,47 @@ export function carryRows(old: readonly string[], next: readonly string[]): numb
   });
 }
 
+/**
+ * `carryRows` for a change made while the drawing is held. With as many rows as before, cells changed
+ * where they stand and every row is still itself, unless the same rows only changed places.
+ */
+export function rowsWent(old: readonly string[], next: readonly string[]): number[] {
+  const moved = [...old].sort().join("\n") === [...next].sort().join("\n");
+  return old.length === next.length && !moved ? old.map((_, i) => i) : carryRows(old, next);
+}
+
+/**
+ * Where a cell selection's two ends stand once the table's rows changed: on the first and the last
+ * of its own rows still there. With none left (Cmd-Z took them all out) both go to one row, the
+ * nearest as drawn, below first, so the selection never reaches over rows nobody selected; null when
+ * only the header is left, which is never selected for a row that went. `was` and `drawn` are the
+ * rows as drawn before and now, `went` what `carryRows` gives.
+ */
+export function carryEnds(
+  anchor: number,
+  head: number,
+  was: readonly number[],
+  went: readonly number[],
+  drawn: readonly number[],
+): [number, number] | null {
+  const a = was.indexOf(anchor);
+  const h = was.indexOf(head);
+  if (a < 0 || h < 0) return null;
+  const now = (rows: readonly number[], header: boolean) =>
+    rows
+      .filter((r) => header || r > 0)
+      .map((r) => went[r] ?? -1)
+      .filter((r) => drawn.includes(r));
+  const first = Math.min(a, h);
+  const last = Math.max(a, h);
+  const own = now(was.slice(first, last + 1), true);
+  const top = own[0];
+  const foot = own[own.length - 1];
+  if (top !== undefined && foot !== undefined) return a <= h ? [top, foot] : [foot, top];
+  const near = now([...was.slice(last + 1), ...was.slice(0, first).reverse()], false)[0];
+  return near === undefined ? null : [near, near];
+}
+
 /** A view carried onto the table's rows after a change: `map` from carryRows (header first). */
 export function carryView(v: TableView, map: readonly number[], rows: number): TableView {
   const body = (i: number) => {

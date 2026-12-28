@@ -8,6 +8,7 @@
 // again only what differs, so a deleted or stale cache rebuilds itself and any process may bring it
 // up to date. A deletion is listed at once from its manifest; a big one's files are read in slices
 // that yield between them, so typing never waits (rule 15).
+
 import { existsSync, lstatSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import Database from "better-sqlite3";
@@ -28,6 +29,7 @@ import { DOC_COLUMNS, DOC_WEIGHTS, docValues, folderOfPath } from "../search/sto
 import { forIndex, typoWords } from "../search/text.ts";
 import { keysFor } from "../search/typo.ts";
 import { macZone } from "../tasks/clock.ts";
+import { shownWords } from "../tasks/shown-words.ts";
 import { dayOfPath } from "../tasks/tasks.ts";
 import { pathKey } from "../vault/paths.ts";
 import { sha256 } from "../write/records.ts";
@@ -667,7 +669,7 @@ export class TrashIndex implements Searchable {
     const p = this.db
       .prepare("select text from paras where note = ? order by pos limit 1")
       .get(r.id) as { text: string } | undefined;
-    return { title: r.title, first: p ? around(p.text, 0, []).text : "" };
+    return { title: r.title, first: p ? around(shownWords(p.text), 0, []).text : "" };
   }
 }
 
@@ -808,7 +810,7 @@ export function searchTrash(
       | { text: string; heading_path: string; line: number }
       | undefined;
     return {
-      text: around(p?.text ?? "", 0, []).text,
+      text: around(shownWords(p?.text ?? ""), 0, []).text,
       highlights: [],
       headingPath: p ? (JSON.parse(p.heading_path) as string[]) : [],
       line: p?.line ?? 0,

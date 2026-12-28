@@ -324,3 +324,13 @@ test("a note made private after its answer was written (history put back, anothe
   forgetIfPrivate(ctx.writer(), { index: ctx.index(), vault: ctx.vault() }, "Other.md", "test");
   expect(readSettings(ctx.vault()).settings.not_private).toEqual(["Other.md"]);
 });
+
+test("a table far too wide for its cells is refused by its commands, and the hint leaves it out", async () => {
+  const wide = `${"|a".repeat(2_000)}|\n${"|-".repeat(2_000)}|\n${"|x|y|\n".repeat(150)}`;
+  put("Wide.md", `${TABLE}\nwords\n\n${wide}`);
+  expect((await run("table private-hint", { note: "Wide" })).tables).toEqual([
+    { line: 1, holdsDocumentNumbers: true },
+  ]);
+  await expect(run("table kinds", { note: "Wide", table: 2 })).rejects.toThrow("too wide");
+  expect((await run("table kinds", { note: "Wide", table: 1 })).columns).toHaveLength(2);
+});

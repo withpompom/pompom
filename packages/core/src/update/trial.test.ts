@@ -345,9 +345,14 @@ describe.skipIf(process.platform === "win32").each(KEEPERS)("$system's keeper", 
  * the real Run key, so nothing starts at sign-in.
  */
 describe.runIf(process.platform === "win32")("Windows' keeper", () => {
-  it(`counts each start of the version on trial, and at ${TRIAL_STARTS} with nothing proven starts the one before`, async () => {
+  /** The keeper run to `starts` starts of a version on trial, and what it left when it did not get there. */
+  async function run(
+    damage: (node: string, before: string) => void,
+    starts: number,
+    { takeAway = false, counted = 0, forMs = 100_000 } = {},
+  ) {
     const { keeperBytes, keeperScript } = await import("../service/windows-run.ts");
-    const { spawn, spawnSync: run } = await import("node:child_process");
+    const { spawn, spawnSync: call } = await import("node:child_process");
     const { copyFileSync, linkSync } = await import("node:fs");
     const said = join(dir, "said.txt");
     for (const v of [OLD, NEW]) {
@@ -363,11 +368,14 @@ describe.runIf(process.platform === "win32")("Windows' keeper", () => {
         `require("node:fs").appendFileSync(${JSON.stringify(said)}, "${v} " + (process.env.${TRIAL_COUNT_VARIABLE} ? "counted" : "-") + "\\n"); process.exit(1);`,
       );
     }
+    const nodeOf = (v: string) => join(data, "versions", v, "libexec", "node.exe");
+    damage(nodeOf(NEW), nodeOf(OLD));
     const trial = writeTrial(install(), OLD, NEW);
     moveCurrent(install(), NEW);
     const name = `pompom-trialtest${process.pid}`;
     const key = `HKCU\\Software\\PompomTest\\${name}`;
-    run("reg", ["add", "HKCU\\Software\\PompomTest", "/v", name, "/d", "x", "/f"]);
+    if (counted) writeFileSync(join(data, `update-count-${trial.id}-${name}`), `${counted}\r\n`);
+    const log = join(dir, "keeper.log");
     const source = keeperScript({
       name,
       program: [
@@ -375,28 +383,112 @@ describe.runIf(process.platform === "win32")("Windows' keeper", () => {
         join(data, "current", "lib", "main.js"),
       ],
       env: {},
-      log: join(dir, "keeper.log"),
+      log,
       definition: join(dir, "definition.json"),
       waitSeconds: 1,
     }).replace(/^Const RUN_VALUE = .*$/m, `Const RUN_VALUE = "${key}"`);
     const file = join(dir, "keeper.vbs");
     writeFileSync(file, keeperBytes(source));
-    const keeper = spawn("cscript", ["//B", "//Nologo", file], { stdio: "ignore" });
+    const added = call("reg", ["add", "HKCU\\Software\\PompomTest", "/v", name, "/d", "x", "/f"]);
+    expect(added.status, String(added.stderr)).toBe(0);
+    // Without //B, so an error that ends the keeper is written with its line, not swallowed.
+    const keeper = spawn("cscript", ["//Nologo", file], { stdio: ["ignore", "pipe", "pipe"] });
+    let words = "";
+    for (const out of [keeper.stdout, keeper.stderr])
+      out.on("data", (b: Buffer) => {
+        words += b.toString();
+      });
+    const read = (path: string) => (existsSync(path) ? readFileSync(path, "utf8").trim() : "none");
     const lines = () => (existsSync(said) ? readFileSync(said, "utf8").trim().split(/\r?\n/) : []);
+    const began = Date.now();
+    let first = 0;
     try {
-      const end = Date.now() + 100_000;
-      while (lines().length < TRIAL_STARTS + 1 && Date.now() < end)
+      // A keeper that has ended starts nothing more: no reason to wait for it.
+      while (lines().length < starts && keeper.exitCode === null && Date.now() - began < forMs) {
         await new Promise((r) => setTimeout(r, 250));
-      expect(lines().slice(0, TRIAL_STARTS + 1)).toEqual([
-        ...Array.from({ length: TRIAL_STARTS }, () => `${NEW} counted`),
-        `${OLD} -`,
-      ]);
-      expect(existsSync(join(data, `update-back-${trial.id}`))).toBe(true);
-      expect(currentName(install())).toBe(NEW);
-      expect(readFileSync(join(dir, "keeper.log"), "utf8")).toContain(`${NEW} did not start`);
+        if (!first && lines().length) first = Date.now() - began;
+      }
+      if (takeAway) {
+        call("reg", ["delete", "HKCU\\Software\\PompomTest", "/v", name, "/f"]);
+        const until = Date.now() + 30_000;
+        while (keeper.exitCode === null && Date.now() < until)
+          await new Promise((r) => setTimeout(r, 100));
+      }
+      // Read before the value goes and the keeper is ended: whether it stopped, waits or was refused.
+      const value = call("reg", ["query", "HKCU\\Software\\PompomTest", "/v", name]).status === 0;
+      const left = [
+        `the keeper: ${keeper.exitCode === null ? "still running" : `ended with ${keeper.exitCode}`}`,
+        `its Run value: ${value ? "there" : "gone"}`,
+        `first start: ${first ? `after ${first} ms` : "none"}, looked for ${Date.now() - began} ms`,
+        `counted: ${read(join(data, `update-count-${trial.id}-${name}`))}`,
+        `its words: ${words.trim() || "none"}`,
+        `its log: ${read(log)}`,
+      ].join("\n");
+      return {
+        lines: lines().slice(0, starts),
+        left,
+        trial,
+        log: read(log),
+        ended: keeper.exitCode,
+      };
     } finally {
-      run("reg", ["delete", "HKCU\\Software\\PompomTest", "/f"]);
+      call("reg", ["delete", "HKCU\\Software\\PompomTest", "/v", name, "/f"]);
       keeper.kill();
     }
+  }
+
+  it(`counts each start of the version on trial, and at ${TRIAL_STARTS} with nothing proven starts the one before`, async () => {
+    const r = await run(() => {}, TRIAL_STARTS + 1);
+    expect(r.lines, r.left).toEqual([
+      ...Array.from({ length: TRIAL_STARTS }, () => `${NEW} counted`),
+      `${OLD} -`,
+    ]);
+    expect(existsSync(join(data, `update-back-${r.trial.id}`))).toBe(true);
+    expect(currentName(install())).toBe(NEW);
+    expect(r.log).toContain(`${NEW} did not start`);
+  }, 150_000);
+
+  it.each([
+    ["not a program at all", () => Buffer.from("not a program")],
+    ["cut short", () => readFileSync(process.execPath).subarray(0, 1_000_000)],
+  ])(
+    "goes on after a start Windows refuses, so a version whose program is %s goes back too",
+    async (_, bytes) => {
+      const r = await run((node) => {
+        // The link goes first, so the real Node is never written to.
+        rmSync(node);
+        writeFileSync(node, bytes());
+      }, 1);
+      expect(r.lines, r.left).toEqual([`${OLD} -`]);
+      expect(existsSync(join(data, `update-back-${r.trial.id}`))).toBe(true);
+      expect(r.log, r.left).toContain("Windows could not start Pompom (error ");
+      expect(r.log).toContain(`${NEW} did not start`);
+    },
+    150_000,
+  );
+
+  it("says once that it goes back, however often Windows then refuses the version before it too", async () => {
+    // Its tries come at 0, 2, 6 and 14 seconds.
+    const r = await run(
+      (...nodes) => {
+        for (const node of nodes) {
+          rmSync(node);
+          writeFileSync(node, "not a program");
+        }
+      },
+      1,
+      { counted: TRIAL_STARTS, forMs: 20_000 },
+    );
+    expect(r.lines, r.left).toEqual([]);
+    expect(r.ended, r.left).toBeNull();
+    expect(r.log.split(`${NEW} did not start`), r.left).toHaveLength(2);
+    expect(r.log.split("Windows could not start Pompom"), r.left).toHaveLength(2);
+  }, 150_000);
+
+  it("stops by itself once its Run value is taken away", async () => {
+    const r = await run(() => {}, 1, { takeAway: true });
+    expect(r.lines, r.left).toEqual([`${NEW} counted`]);
+    expect(r.ended, r.left).toBe(0);
+    expect(r.left).toContain("its Run value: gone");
   }, 150_000);
 });

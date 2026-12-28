@@ -1,3 +1,4 @@
+import { ADDRESS_ENDS } from "../markdown/address-end.ts";
 import { tagWord } from "../markdown/tag-word.ts";
 import { cellValue } from "./cells.ts";
 import { cellDate } from "./dates.ts";
@@ -25,6 +26,38 @@ export const cellDefinitions = (table: TableCells, source: string): string =>
     : source.includes("[")
       ? (table.definitions ?? "")
       : "";
+
+/**
+ * How many empty cells a text's short rows are filled up with, all its tables together. A wide
+ * header with a cell a line under it, 100 KB, has hundreds of millions, and ended the whole
+ * process (25 December 2026). Past it a row has the cells it holds, every one written.
+ */
+export const MOST_EMPTY_CELLS = 200_000;
+
+/** What is left of that allowance, shared by a text's tables. */
+export interface EmptyCells {
+  left: number;
+}
+
+/** Whether `empty` more may be filled in, and so are spent. */
+export function mayFill(allowance: EmptyCells, empty: number): boolean {
+  if (empty > allowance.left) return false;
+  allowance.left -= Math.max(0, empty);
+  return true;
+}
+
+/**
+ * Whether a table is far too wide for the few cells its rows hold: `columnKinds` looks at each
+ * empty one. Asked first where nobody asked for this very table.
+ */
+export function tooSparse(
+  table: Table,
+  allowance: EmptyCells = { left: MOST_EMPTY_CELLS },
+): boolean {
+  let empty = 0;
+  for (const row of table.body) empty += Math.max(0, table.columns - row.cells.length);
+  return !mayFill(allowance, empty);
+}
 
 /** Adapt the range reader without changing its offsets or retaining the note. */
 export function tableCells(text: string, table: Table): TableCells {
@@ -208,8 +241,9 @@ const noDecimal = (value: string) =>
 // The figure first: most words hold none, and it is the cheapest look (speed).
 const alphaNumeric = (v: string) => /\d/.test(v) && /^[\p{L}\d_-]+$/u.test(v) && /\p{L}/u.test(v);
 const note = (v: string) => /^\[\[[^[\]\n]+\]\]$/.test(v.trim());
+const BARE_ADDRESS = new RegExp(`^(?:https?://|www\\.)[^\\s<>${ADDRESS_ENDS}]+$`, "i");
 const web = (v: string) =>
-  /^(?:https?:\/\/|www\.)[^\s<>]+$/i.test(v) ||
+  BARE_ADDRESS.test(v) ||
   /^<https?:\/\/[^\s<>]+>$/i.test(v) ||
   /^\[[^\]\n]*\]\(<?https?:\/\/[^\s]+>?(?:\s+"[^"]*")?\)$/i.test(v);
 // Tags as the parser reads them (tag-word.ts): a column of colours (#ff0000) or of rooms (#3B) is

@@ -16,7 +16,14 @@ import { EditorView, keymap, ViewPlugin, type ViewUpdate } from "@codemirror/vie
 import { blockChord } from "./blocks.ts";
 import { wholeRanges } from "./drawn.ts";
 import { renderNow, writing } from "./focus.ts";
-import { gapCursor, gapTarget, lineInView, underlineIfJoined } from "./gapCursor.ts";
+import {
+  gapCursor,
+  gapTarget,
+  lineInView,
+  onlyPictures,
+  rowAtCursor,
+  underlineIfJoined,
+} from "./gapCursor.ts";
 import {
   blocksStay,
   choose,
@@ -182,12 +189,24 @@ function remove(view: EditorView, dir: -1 | 1): boolean {
   if (!stayOn(view) || view.state.readOnly) return false;
   const r = selected(view.state);
   if (r) {
-    if (!blockChord(view, "delete"))
+    const own = embedAmid(view.state, r);
+    if (own)
+      view.dispatch({
+        changes: own,
+        selection: { anchor: own.from },
+        userEvent: "delete.block",
+        scrollIntoView: true,
+        annotations: isolateHistory.of("full"),
+      });
+    else if (!blockChord(view, "delete"))
       view.dispatch({ changes: { from: r.from, to: r.to }, userEvent: "delete.block" });
     return true;
   }
   const sel = view.state.selection;
   if (sel.ranges.length > 1 || !sel.main.empty) return false;
+  // A picture selected by a click has its cursor at its end, so beside a block below it: the key is
+  // the picture's (removePicked, livePreview.ts). Taken here, a second Delete took that block.
+  if (view.state.field(picked, false)) return false;
   const line = view.state.doc.lineAt(sel.main.head);
   if (dir < 0 && sel.main.head !== line.from) return false;
   if (dir > 0 && sel.main.head !== line.to) return false;
@@ -199,8 +218,38 @@ function remove(view: EditorView, dir: -1 | 1): boolean {
   return true;
 }
 
+/**
+ * What goes with a selected embed that stands among words, which stay: the embed alone, with its
+ * line where it had one of its own in a paragraph. Null for an embed that is a block by itself, and
+ * for any other block, which go as the block menu's Delete takes them (23 December 2026: the whole
+ * paragraph went).
+ */
+export function embedAmid(state: EditorState, r: Span): Span | null {
+  const line = state.doc.lineAt(r.from);
+  if (r.to > line.to || state.sliceDoc(r.from, r.from + 2) !== "![") return null;
+  // A quote's marks are no words of its lines.
+  const words = (n: number) =>
+    n < 1 || n > state.doc.lines
+      ? ""
+      : state.doc
+          .line(n)
+          .text.replace(/^(?:[ \t]*>)+/, "")
+          .trim();
+  if (words(line.number) !== state.sliceDoc(r.from, r.to).trim()) return r;
+  if (words(line.number + 1)) return { from: line.from, to: line.to + 1 };
+  return words(line.number - 1) ? { from: line.from - 1, to: line.to } : null;
+}
+
 /** A selected block taken away with the blank lines between it and the next words, one undo. */
-function removalSpec(state: EditorState, r: Span) {
+export function removalSpec(state: EditorState, r: Span) {
+  const own = embedAmid(state, r);
+  if (own)
+    return {
+      changes: own,
+      selection: { anchor: own.from },
+      userEvent: "delete.block",
+      scrollIntoView: true,
+    };
   let from = r.from;
   let to = r.to;
   const last = state.doc.lineAt(r.to).number;
@@ -233,8 +282,8 @@ const guard = EditorState.transactionFilter.of((tr) => {
     tr.isUserEvent("delete") && !tr.isUserEvent("delete.cut") && !tr.isUserEvent("delete.block");
   if (!input && !deletion) return tr;
   const start = tr.startState;
-  // A picture on a line of its own, selected by a click: what is typed goes after its line, past a
-  // blank line, as after any drawn block.
+  // A picture on a line of its own, or in a row of pictures, selected by a click: what is typed goes
+  // after its line, past a blank line, as after any drawn block (amid a row it would break it apart).
   const pic = input ? start.field(picked, false) : null;
   if (pic && start.selection.ranges.length === 1 && start.selection.main.head === pic.to) {
     const line = start.doc.lineAt(pic.to);
@@ -244,7 +293,7 @@ const guard = EditorState.transactionFilter.of((tr) => {
       at = fromA === toA ? fromA : -2;
       text = inserted.sliceString(0, inserted.length, start.lineBreak);
     });
-    if (at === pic.to && text !== null && line.text.trim() === start.sliceDoc(pic.from, pic.to)) {
+    if (at === pic.to && text !== null && onlyPictures(start, line)) {
       const insert = `${start.lineBreak}${start.lineBreak}${text}`;
       return {
         changes: { from: line.to, insert },
@@ -260,7 +309,11 @@ const guard = EditorState.transactionFilter.of((tr) => {
   // paragraph; a line break opens an empty line before it (17 November 2026). Drawn blocks
   // take the same course below.
   const gap = input ? start.field(gapAt, false) : null;
-  const above = gap !== null && gap !== undefined ? gapTarget(start, gap) : null;
+  const stands = gap !== null && gap !== undefined;
+  // At a row's start without the cursor above it, words typed or pasted go above the row as well; a
+  // line break there is as anywhere, and so is a command's change (a task's box, bold's marks).
+  const words = tr.isUserEvent("input.type") || tr.isUserEvent("input.paste");
+  const above = stands ? gapTarget(start, gap) : words ? rowAtCursor(start) : null;
   if (
     (above?.kind === "picture" || above?.kind === "code" || above?.kind === "line") &&
     start.selection.ranges.length === 1
@@ -271,9 +324,9 @@ const guard = EditorState.transactionFilter.of((tr) => {
       at = fromA === toA && at === -1 ? fromA : -2;
       text = inserted.sliceString(0, inserted.length, start.lineBreak);
     });
-    if (at === above.from && text) {
+    const lineOnly = text !== null && /^(?:\r?\n)+$/.test(text);
+    if (at === above.from && text && (stands || !lineOnly)) {
       const t = text as string;
-      const lineOnly = /^(?:\r?\n)+$/.test(t);
       // One line break before a divider of dashes: a blank line too (gapCursor.ts's Enter).
       const single = lineOnly && t.split("\n").length === 2 && underlineIfJoined(start, above);
       const brk = start.lineBreak;
@@ -297,11 +350,22 @@ const guard = EditorState.transactionFilter.of((tr) => {
   if (deletion && !many && !deliberate) {
     const open = start.field(openedBlock, false);
     let reach: Span | null = null;
+    // A word or a line taken forward from a picture selected by a click, its cursor at its end: the
+    // picture, as Delete takes it, never the words or the block after it.
+    if (own && sel.main.empty && sel.main.head === own.to) {
+      let after = true;
+      tr.changes.iterChanges((fromA) => {
+        after &&= fromA === own.to;
+      });
+      if (after)
+        return { changes: own, selection: { anchor: own.from }, userEvent: "delete.block" };
+    }
     tr.changes.iterChanges((fromA, toA) => {
-      reach ??=
-        picturesIn(start, fromA, toA).find(
-          (p) => fromA < p.to && toA > p.from && !(open && open.from <= p.from && open.to >= p.to),
-        ) ?? null;
+      const hit = picturesIn(start, fromA, toA).filter(
+        (p) => fromA < p.to && toA > p.from && !(open && open.from <= p.from && open.to >= p.to),
+      );
+      // The one selected, when it is among them (its line taken whole), never another of its row.
+      reach ??= hit.find((p) => own?.from === p.from && own.to === p.to) ?? hit[0] ?? null;
     });
     if (reach) {
       const p = reach as Span;
@@ -590,39 +654,75 @@ function composeAbove(view: EditorView): boolean {
   return true;
 }
 
-/** Before an input method's first key with a block selected: a blank line after it, the cursor there. */
-function prepareComposing(view: EditorView) {
-  if (!stayOn(view)) return;
-  const gap = view.state.field(gapAt, false);
-  if (gap !== null && gap !== undefined && gapTarget(view.state, gap)) {
-    // At the cursor above a block or a picture: a blank line before it, the word composed on the
-    // empty line it leaves; cancelled, it goes again.
-    const brk = view.state.lineBreak;
-    view.dispatch({
-      changes: { from: gap, insert: `${brk}${brk}` },
-      selection: { anchor: gap },
-      userEvent: "input.type",
-      annotations: isolateHistory.of("before"),
-      filter: false,
-    });
-    const prepared = view.state.doc;
-    view.dom.addEventListener(
-      "compositionend",
-      () =>
-        setTimeout(() => {
-          if (view.state.doc.eq(prepared)) undo(view);
-        }, 0),
-      { once: true },
-    );
-    return;
+/**
+ * Where an input method's word goes when the page has no place of its own for it: above a block, a
+ * picture or a row of pictures, or after the one selected. `at` is where the empty line and the
+ * blank one go in, `cursor` where the word is then composed.
+ */
+export function roomToCompose(state: EditorState): { at: number; cursor: number } | null {
+  const sel = state.selection;
+  if (sel.ranges.length > 1) return null;
+  const { head, empty } = sel.main;
+  const gap = state.field(gapAt, false);
+  if (gap !== null && gap !== undefined && gapTarget(state, gap)) return { at: gap, cursor: gap };
+  // At a row's start without the cursor above it, as a click on the blank line before it leaves it:
+  // the page has no place there either, and the browser wrote each letter on the line before,
+  // ending the word at every key (17 December 2026).
+  if (rowAtCursor(state)) return { at: head, cursor: head };
+  // A picture selected: after its line, as what is typed goes (the guard above).
+  const pic = state.field(picked, false);
+  if (pic && empty && head === pic.to) {
+    const line = state.doc.lineAt(pic.to);
+    return onlyPictures(state, line) ? { at: line.to, cursor: line.to + 2 } : null;
   }
-  if (composeAbove(view)) return;
-  const r = selected(view.state);
-  if (!r || !endsWhereItIs(view.state, r)) return;
+  const r = selected(state);
+  return r && endsWhereItIs(state, r) ? { at: r.to, cursor: r.to + 2 } : null;
+}
+
+/**
+ * Words after a row, typed with one of its pictures selected, put back by Redo: the history puts the
+ * cursor where it stood before them, at that picture, and the next letter went into the row (22
+ * December 2026). Where the words end instead; null when a change is not that.
+ */
+export function redoneAfterRow(tr: Transaction): number | null {
+  if (!tr.docChanged || !tr.isUserEvent("redo")) return null;
+  const sel = tr.state.selection;
+  if (sel.ranges.length > 1 || !sel.main.empty) return null;
+  const line = tr.startState.doc.lineAt(Math.min(sel.main.head, tr.startState.doc.length));
+  let end: number | null = null;
+  let changes = 0;
+  tr.changes.iterChanges((fromA, toA, _fromB, toB) => {
+    changes++;
+    if (fromA === line.to && toA === line.to) end = toB;
+  });
+  if (changes !== 1 || end === null || sel.main.head >= line.to) return null;
+  const at = sel.main.head;
+  return onlyPictures(tr.startState, line) &&
+    picturesIn(tr.startState, line.from, line.to).some((p) => p.to === at)
+    ? end
+    : null;
+}
+
+const redone = EditorView.updateListener.of((u) => {
+  const tr = u.transactions.at(-1);
+  const at = tr ? redoneAfterRow(tr) : null;
+  // Not when something else has changed the page since: the place would be an old one.
+  if (at !== null && u.view.state === u.state)
+    u.view.dispatch({ selection: { anchor: at }, scrollIntoView: true, userEvent: "select" });
+});
+
+/** Before an input method's first key: the line its word is composed on, the cursor there. */
+function prepareComposing(view: EditorView) {
+  if (!stayOn(view) || view.state.readOnly) return;
+  const gap = view.state.field(gapAt, false);
+  const above = gap !== null && gap !== undefined && gapTarget(view.state, gap);
+  if (!above && composeAbove(view)) return;
+  const room = roomToCompose(view.state);
+  if (!room) return;
   const brk = view.state.lineBreak;
   view.dispatch({
-    changes: { from: r.to, insert: `${brk}${brk}` },
-    selection: { anchor: r.to + 2 },
+    changes: { from: room.at, insert: `${brk}${brk}` },
+    selection: { anchor: room.cursor },
     userEvent: "input.type",
     annotations: isolateHistory.of("before"),
     // Past the guard, which would add a second blank line.
@@ -695,6 +795,6 @@ const sayChosen = ViewPlugin.fromClass(
 /** Drawn blocks that stay drawn, when the piece is on; nothing at all when it is off. */
 export function stayDrawn(on: boolean): Extension {
   return on
-    ? [blocksStay.of(true), gapCursor(), keys, guard, landing, composeAfter, sayChosen]
+    ? [blocksStay.of(true), gapCursor(), keys, guard, landing, composeAfter, redone, sayChosen]
     : [];
 }

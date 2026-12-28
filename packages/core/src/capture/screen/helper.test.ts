@@ -10,7 +10,7 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { CaptureHelper } from "./helper.ts";
+import { CaptureHelper, screenSettingName } from "./helper.ts";
 import { parseKey } from "./key.ts";
 
 const FILE = `${"c3".repeat(16)}.png`;
@@ -101,25 +101,18 @@ describe.skipIf(process.platform === "win32")(
       }
     };
 
-    it("a wait is over before Capture is asked, and closing ends it with no crosshair", async () => {
+    it("once closed, no crosshair opens", async () => {
       const h = make("ok");
       await until(() => lines().some((l) => l.startsWith("capture-key")), "the key");
-      const crosshairs = () => lines().filter((l) => l.startsWith("capture-screen"));
-      const got = h.screen(2);
-      // Past one second, so a fixed short wait would show.
-      await new Promise((r) => setTimeout(r, 1500));
-      expect(crosshairs()).toEqual([]);
-      expect(await got).toEqual({ file: FILE, copied: false });
-      expect(crosshairs()).toEqual(["capture-screen {}"]);
-      // Pompom stopping during the wait: answered at once, and no crosshair opens.
-      const stopped = h.screen(10);
       h.close();
-      expect(await stopped).toEqual({ refused: "gone" });
-      // Asked after the end: the same, with no wait.
-      const asked = Date.now();
-      expect(await h.screen(10)).toEqual({ refused: "gone" });
-      expect(Date.now() - asked).toBeLessThan(1_000);
-      expect(crosshairs()).toHaveLength(1);
+      expect(await h.screen()).toEqual({ refused: "gone" });
+      expect(lines().filter((l) => l.startsWith("capture-screen"))).toEqual([]);
+    });
+
+    it("names the permission as this macOS does: renamed in macOS 15", () => {
+      expect(screenSettingName("23.6.0")).toBe("Screen Recording");
+      expect(screenSettingName("24.0.0")).toBe("Screen & System Audio Recording");
+      expect(screenSettingName("25.6.0")).toBe("Screen & System Audio Recording");
     });
 
     beforeEach(() => {

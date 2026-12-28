@@ -776,6 +776,18 @@ export function propertiesEnd(state: EditorState): number {
   return at.kind === "block" && at.from !== at.to ? at.end : 0;
 }
 
+/**
+ * The end of the last property's line, where Edit properties puts the cursor: the line above the
+ * closing ---, which is the last line the properties' end reaches (it takes its line break with it).
+ * By the note's lines, so a Windows file's two-character breaks count as the editor counts them.
+ */
+export function lastPropertyEnd(state: EditorState, end = propertiesEnd(state)): number {
+  const { doc } = state;
+  const reached = doc.lineAt(end);
+  const close = reached.from === end && end > 0 ? reached.number - 1 : reached.number;
+  return doc.line(Math.max(1, close - 1)).to;
+}
+
 /** The whole note's rhythm: gaps between blocks, blank lines drawn as nothing, block line classes. */
 /** A run of blank lines open under the cursor: where it is, and the gap it closes to. */
 interface OpenRun {
@@ -1115,6 +1127,21 @@ function drawRhythm(state: EditorState, tree: Tree): { set: DecorationSet; open:
           );
       } else if (h > 0)
         out.push(Decoration.widget({ widget, block: true, side: -1 }).range(first.from));
+    } else if (leaf.kind === "hr" && !leaf.parent && leaf.above !== "p") {
+      // A rule that opens the note sits where one after a paragraph does: the room it wants beyond
+      // a paragraph's above it (a blank line's, after words). Flush against the top, the dashes'
+      // line (a paragraph's room while typed) became a rule 16 px higher on Enter (2 December
+      // 2026: "if '---' is the first text of a note, the line jumps after Enter"). While typed it
+      // keeps a paragraph's room.
+      const room =
+        Math.round(Math.max(0, marginsOf(leaf, m).above - Math.max(m.below.p, m.above.p)) * 64) /
+        64;
+      if (room > 0)
+        out.push(
+          Decoration.widget({ widget: new Gap(room, false), block: true, side: -1 }).range(
+            first.from,
+          ),
+        );
     }
     // A list item's lines hang in its list's indent, 24 px a level, as Reading's do; its bullet,
     // number or box sits in the indent (drawn by the view's marks). An item's first line keeps

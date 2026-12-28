@@ -1,4 +1,5 @@
-import { CommandError } from "../commands/registry.ts";
+import { CommandError, PlainError } from "../commands/registry.ts";
+import { joinsProperties, type TextEdit, WORDS_JOIN } from "../markdown/properties-at.ts";
 import { pathKey } from "../vault/paths.ts";
 import type { Departure, Records } from "./records.ts";
 import { sha256 } from "./records.ts";
@@ -7,8 +8,16 @@ import { WriteConflict } from "./writer.ts";
 
 /** One file's part in a change. Each path may appear in only one part. */
 export type ChangeOp =
-  | { op: "write"; path: string; content: string | Uint8Array; expected: string }
-  | { op: "create"; path: string; content: string | Uint8Array }
+  | {
+      op: "write";
+      path: string;
+      content: string | Uint8Array;
+      expected: string;
+      /** As a write's own (`WriteRequest`): whether its words may be judged to join the properties. */
+      whole?: boolean;
+      edits?: readonly TextEdit[];
+    }
+  | { op: "create"; path: string; content: string | Uint8Array; whole?: boolean }
   | { op: "delete"; path: string; expected: string }
   | { op: "move"; from: string; to: string; expected: string };
 
@@ -123,6 +132,9 @@ export type Rebase = (part: {
 type OpState = "before" | "after" | "partial" | "other" | "p1" | "mid" | "p2";
 
 const bytesOf = (c: string | Uint8Array) => (typeof c === "string" ? Buffer.from(c, "utf8") : c);
+
+/** History's words for parts put back because the change stopped part-way. */
+const COULD_NOT_FINISH = "Undoing a change that could not finish";
 
 const folderPart = (p: string) => (p.includes("/") ? p.slice(0, p.lastIndexOf("/")) : "");
 
@@ -625,6 +637,9 @@ export class Journal {
           "refused",
           `taking it out would make ${r.path} public, with words written in it since. Nothing was touched.`,
         );
+      // Worked out now, not a version there was: its words never join the properties above them.
+      if (target && joinsProperties(target.now.toString("utf8"), target.to.toString("utf8")))
+        throw new PlainError("refused", WORDS_JOIN);
       if (target) rebased.set(r.seq, { from: target.from, to: target.to });
       else moved.push(r);
     }
@@ -659,7 +674,8 @@ export class Journal {
     })();
     this.#files.at("undo-recorded", "");
     const rows = this.#rows(id);
-    if (!this.#undo(id, rows, author))
+    // Asked for, of a change that finished: History says so, not that something went wrong.
+    if (!this.#undo(id, rows, author, "Undid the change"))
       throw new CommandError(
         "conflict",
         `Change ${id} could not be fully undone; it is waiting for you.`,
@@ -936,13 +952,12 @@ export class Journal {
    * left, a part made is undone, a half-made move loses its new name. Any file at a version the
    * journal does not know stops the undo and leaves the change for you. True when fully undone.
    */
-  #undo(id: number, rows: OpRow[], author: string): boolean {
-    return this.#own(id, () => this.#undoOwn(id, rows, author));
+  #undo(id: number, rows: OpRow[], author: string, reason = COULD_NOT_FINISH): boolean {
+    return this.#own(id, () => this.#undoOwn(id, rows, author, reason));
   }
 
-  #undoOwn(id: number, rows: OpRow[], author: string): boolean {
+  #undoOwn(id: number, rows: OpRow[], author: string, reason: string): boolean {
     const f = this.#files;
-    const reason = "Undoing a change that could not finish";
     // Only parts that were made are undone; a part never reached is no concern of the undo.
     const made = this.#made(rows);
     try {

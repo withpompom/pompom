@@ -1,5 +1,8 @@
+import { join } from "node:path";
 import { Worker } from "node:worker_threads";
 import {
+  DamagedDatabase,
+  damagedWords,
   endWorker,
   type PdfIndexView,
   SearchIndex,
@@ -118,6 +121,12 @@ export class IndexHost {
       });
     } catch (error) {
       await endWorker(worker);
+      // A damaged index crosses from the worker as a plain Error with Pompom's own sentence: made
+      // a DamagedDatabase again, so the start says it rather than "Something went wrong". SQLite's own
+      // error, which schemaWords reads, comes one level further down.
+      const file = join(cacheDir, "index.db");
+      if ((error as Error | undefined)?.message === damagedWords(file, "cache"))
+        throw new DamagedDatabase(file, "cache", { cause: (error as Error).cause ?? error });
       throw error;
     } finally {
       // Only the startup listeners: the Worker keeps listeners of its own.

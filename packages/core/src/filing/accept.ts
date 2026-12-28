@@ -3,7 +3,7 @@
 // what was shown, this passage at these words into this owned section of this note; if any of them
 // changed, the answer lapses and the suggestion comes back as new. Nothing is written while a tab
 // has unsaved typing in a file the batch would write: it waits, and stays one change.
-import { isUtf8 } from "node:buffer";
+
 import { CommandError } from "../commands/registry.ts";
 import { parseNote, titleOf } from "../markdown/parse.ts";
 import { propertiesAt } from "../markdown/properties-at.ts";
@@ -12,6 +12,7 @@ import { dayOfPath } from "../tasks/tasks.ts";
 import { inPrivateFolder } from "../vault/private.ts";
 import type { ChangeOp } from "../write/journal.ts";
 import { sha256 } from "../write/records.ts";
+import { savedAsUtf8 } from "../write/saved-as-utf8.ts";
 import { guardOf, WriteConflict } from "../write/writer.ts";
 import { placeAnchor } from "./anchors.ts";
 import { LOOK_BACK_DAYS } from "./feature.ts";
@@ -160,7 +161,7 @@ export function acceptFiling(
       continue;
     }
     // The whole batch would be refused for this one (VaultWriter's net).
-    if (!isUtf8(original.get(b.s.to) as Buffer)) {
+    if (!savedAsUtf8(original.get(b.s.to) as Buffer)) {
       lapsed.push({ id: b.shown.id, why: "not utf-8" });
       continue;
     }
@@ -188,7 +189,7 @@ export function acceptFiling(
       continue;
     }
     // A day whose passage has its id already is only read.
-    if (r.added && !isUtf8(original.get(b.s.from) as Buffer)) {
+    if (r.added && !savedAsUtf8(original.get(b.s.from) as Buffer)) {
       lapsed.push({ id: b.shown.id, why: "not utf-8" });
       continue;
     }

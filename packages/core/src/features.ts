@@ -31,6 +31,8 @@ export const PIECES = [
   "note-files",
   "dock-app",
   "find-replace",
+  "examples",
+  "examples-remove",
 ] as const;
 export type Piece = (typeof PIECES)[number];
 
@@ -107,6 +109,12 @@ export const BUILD: Record<Piece, PieceInfo> = {
   // Off: the find bar finds as typed, with no Replace or switches, and `note replace` is in no
   // shell; `note find` stays (docs/find-replace-plan.md, "Switches for new features").
   "find-replace": { label: "Replace in the find bar, and its switches", default: true, cut: false },
+  // The example notes a new vault gets (docs/examples-day0-plan.md, option 3a): on from 0.1.1. Off,
+  // init writes none.
+  examples: { label: "Example notes in a new vault", default: true, cut: false },
+  // Remove the examples: the command, Today's card and Settings' row (24 December 2026: off in 0.1.1
+  // while what it keeps is made surer; the Examples folder is deleted in Files, as any folder is).
+  "examples-remove": { label: "Remove the examples in one step", default: false, cut: false },
 };
 
 export const isPiece = (name: string): name is Piece =>

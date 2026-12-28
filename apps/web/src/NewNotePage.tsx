@@ -7,13 +7,21 @@
 // with the hash it was made with. Once all of it is saved and the hands rest, the note opens in
 // place of this address, to be written in, so Back does not come here again. Words not yet saved
 // are held as unsaved, and leaving saves them first (rule 15).
+//
+// An answer lost (Pompom stopping as it made or saved the note) does not say whether the note was
+// made or saved. The texts sent are remembered, each new note's with an id of its own made here; a
+// note that then holds exactly one of them is this page's, and saving goes on from it. No other note
+// is ever taken for it. Until that is known the name asked for stays, and it is tried again.
 
 import { plainLines, propertiesAt, yamlIn } from "@pompom/core/properties-at";
 import { useEffect, useRef, useState } from "react";
 import { CommandFailed, call, holdUnsaved } from "./api.ts";
 import { typedName } from "./CommandBar.tsx";
+import { COMPOSE_WAIT_MS as HELD_MS } from "./live/composeWait.ts";
 import { markUnkept } from "./live/drafts.ts";
+import { keepCursor, textHash } from "./resume.ts";
 import { guardLeaving, moveInPlace, noteHref } from "./route.ts";
+import { readNote, typeInto, unanswered } from "./typed-into.ts";
 import { writeIn } from "./writeNext.ts";
 
 /** The name a note given none takes. */
@@ -22,6 +30,8 @@ export const UNTITLED = "Untitled";
 const MOST_TRIES = 50;
 /** How long the hands rest before the note opens in the editor. */
 const REST_MS = 1000;
+/** The longest between two tries while Pompom is not answering. */
+const MOST_WAIT_MS = 30_000;
 /** The longest a leave waits for an input method to finish its word. */
 const COMPOSE_WAIT_MS = 3000;
 const HOLDER = "new-note";
@@ -40,11 +50,15 @@ interface Made {
   saved: string;
 }
 
-/** The id `note new` gave the file; "" when it gave none, its properties not being ones it could add to. */
-export function idOf(file: string): string {
-  const at = propertiesAt(file);
-  if (at.kind !== "block") return "";
-  return /^id:[ \t]*(\S+)[ \t]*$/m.exec(yamlIn(file, at))?.[1] ?? "";
+/**
+ * An id as core makes a note's (`noteId`, vault/settings.ts): ten of its 32 letters and digits. A
+ * letter first, so no id reads as a number, which core would not count as one.
+ */
+function newId(): string {
+  const letters = "0123456789abcdefghjkmnpqrstvwxyz";
+  return Array.from(crypto.getRandomValues(new Uint8Array(10)), (b, i) =>
+    i === 0 ? letters[10 + (b % 22)] : letters[b % 32],
+  ).join("");
 }
 
 /**
@@ -60,6 +74,23 @@ export function withId(id: string, words: string): string {
   const yaml = yamlIn(words, at);
   if (/^["']?id["']?[ \t]*:/m.test(yaml) || !plainLines(yaml)) return words;
   return `${words.slice(0, at.from)}id: ${id}${at.eol}${words.slice(at.from)}`;
+}
+
+/** The cursor at `at` in the words, kept for the note's editor as if the note had been left there. */
+function keepPlace(made: Made, at: number) {
+  const file = withId(made.id, made.saved);
+  const head = file.length - made.saved.length + at;
+  const before = file.slice(0, head).split("\n");
+  const line = file.split("\n")[before.length - 1] as string;
+  keepCursor(made.path, {
+    anchor: head,
+    head,
+    line: before.length,
+    column: before.at(-1)?.length ?? 0,
+    lineHash: textHash(line),
+    textHash: textHash(file),
+    place: null,
+  });
 }
 
 export function NewNotePage() {
@@ -82,60 +113,131 @@ export function NewNotePage() {
     [],
   );
   const working = useRef<Promise<boolean> | undefined>(undefined);
+  const queued = useRef<Promise<boolean> | undefined>(undefined);
   const lastKey = useRef(0);
+  /** How many misses there had been when these words were typed: the waits grow from there. */
+  const tries = useRef({ draft: "", from: 0 });
   useEffect(() => title.current?.focus(), []);
+
+  /**
+   * The files sent whose answer was lost, each with the id and the words in it. Emptied by an
+   * answer that says what the note holds.
+   */
+  const lost = useRef(new Map<string, { id: string; words: string }>());
+  /** The name being asked for, kept while it is not known whether the note was made. */
+  const asked = useRef<{ base: string; n: number } | undefined>(undefined);
+  /** The title stays as it is from when the note is asked for, unless that is refused. */
+  const [asking, setAsking] = useState(false);
+  /** How many times in a row Pompom did not answer. */
+  const [missed, setMissed] = useState(0);
+
+  /** The note at `path`, if it holds exactly what a request without an answer sent. */
+  const landed = async (path: string | undefined): Promise<Made | undefined> => {
+    if (!path || lost.current.size === 0) return undefined;
+    const there = await readNote(path);
+    const sent = there && lost.current.get(there.text);
+    return sent && { path, hash: there.hash, id: sent.id, saved: sent.words };
+  };
+  const settled = (m: Made) => {
+    lost.current.clear();
+    asked.current = undefined;
+    now.current.made = m;
+    setMade(m);
+  };
+
+  /** Makes the note, under the first free name, or finds the one an earlier request made. */
+  const make = async (): Promise<Made> => {
+    const { base, n: first } = asked.current ?? { base: newNoteName(now.current.name), n: 1 };
+    setAsking(true);
+    for (let n = first; n <= MOST_TRIES; n++) {
+      asked.current = { base, n };
+      const words = now.current.draft;
+      const id = newId();
+      const text = withId(id, words);
+      try {
+        const r = await call<{ path: string; hash: string; id: string }>("note new", {
+          name: n === 1 ? base : `${base} ${n}`,
+          text,
+        });
+        return { path: r.path, hash: r.hash, id: r.id, saved: words };
+      } catch (e) {
+        // Words that cannot be given this page's id could be anyone's: never remembered.
+        if (unanswered(e) && text !== words) lost.current.set(text, { id, words });
+        // The name itself is refused, so no earlier try under it made a note either.
+        if (e instanceof CommandFailed && e.code === "usage") lost.current.clear();
+        if (
+          !(e instanceof CommandFailed) ||
+          !(e.code === "conflict" || /already a note/.test(e.message))
+        )
+          throw e;
+        const mine = await landed(e.data.path);
+        if (mine) return mine;
+      }
+    }
+    // Every one of them looked at, and none is this page's.
+    lost.current.clear();
+    throw new Error(`There are already ${MOST_TRIES} notes called ${base}.`);
+  };
+
+  /** Saves the words as they are now over the note as it was last known. */
+  const write = async (m: Made): Promise<Made> => {
+    const words = now.current.draft;
+    const text = withId(m.id, words);
+    try {
+      const r = await call<{ hash: string }>("note write", {
+        note: m.path,
+        text,
+        expected: m.hash,
+      });
+      return { ...m, hash: r.hash, saved: words };
+    } catch (e) {
+      if (unanswered(e)) lost.current.set(text, { id: m.id, words });
+      const mine =
+        e instanceof CommandFailed && e.code === "conflict" ? await landed(m.path) : undefined;
+      if (!mine) throw e;
+      return mine;
+    }
+  };
+
+  /** Whether the note holds the words as they are now, as far as is known. */
+  const allSaved = () => now.current.draft === now.current.made?.saved && lost.current.size === 0;
 
   /** Makes the note if it is not made, and saves the body as it is now: whether all of it is saved. */
   const save = (): Promise<boolean> => {
     const before = working.current;
-    if (before) return before.then(() => save());
+    // One save waits for the one under way, however many keys ask: it reads the words when it starts.
+    if (before) {
+      queued.current ??= before.then(() => {
+        queued.current = undefined;
+        return save();
+      });
+      return queued.current;
+    }
     const job = (async () => {
       try {
-        let m = now.current.made;
-        if (!m) {
-          const base = newNoteName(now.current.name);
-          for (let n = 1; !m && n <= MOST_TRIES; n++) {
-            const text = now.current.draft;
-            try {
-              const r = await call<{ path: string }>("note new", {
-                name: n === 1 ? base : `${base} ${n}`,
-                text,
-              });
-              // The file as made, its id included, so a later save keeps it (Codex's recheck).
-              const src = (
-                await call<{ source: { text: string; hash: string } }>("render", {
-                  note: r.path,
-                  target: "app",
-                })
-              ).source;
-              m = { path: r.path, hash: src.hash, id: idOf(src.text), saved: text };
-            } catch (e) {
-              if (
-                !(e instanceof CommandFailed) ||
-                !(e.code === "conflict" || /already a note/.test(e.message))
-              )
-                throw e;
-            }
-          }
-          if (!m) throw new Error(`There are already ${MOST_TRIES} notes called ${base}.`);
-          now.current.made = m;
-          setMade(m);
-        }
-        const text = now.current.draft;
-        if (text !== m.saved) {
-          const r = await call<{ hash: string }>("note write", {
-            note: m.path,
-            text: withId(m.id, text),
-            expected: m.hash,
-          });
-          m = { ...m, hash: r.hash, saved: text };
-          now.current.made = m;
-          setMade(m);
-        }
+        if (!now.current.made) settled(await make());
+        // Never a word half typed: what is written waits until the input method is done with it.
+        await wordDone();
+        if (!allSaved()) settled(await write(now.current.made as Made));
+        // The note was found as an earlier save left it: the words since then go over it.
+        await wordDone();
+        if (!allSaved()) settled(await write(now.current.made as Made));
         setProblem(undefined);
-        return now.current.draft === m.saved;
+        setMissed(0);
+        return allSaved();
       } catch (e) {
-        setProblem((e as Error).message);
+        const passing = unanswered(e);
+        // Refused, so nothing was made: the name may be changed.
+        if (!passing && lost.current.size === 0) {
+          asked.current = undefined;
+          setAsking(false);
+        }
+        setProblem(
+          passing
+            ? "Not saved yet: Pompom is not answering just now. Your text is kept here, and saving is tried again."
+            : (e as Error).message,
+        );
+        if (passing) setMissed((n) => n + 1);
         return false;
       }
     })();
@@ -150,8 +252,27 @@ export function NewNotePage() {
     return job;
   };
 
+  /** Leaving has waited for the word already: no save waits for it again. */
+  const leaving = useRef(false);
+  /** For what is saved by itself: the word done, as long as in an open note (composeWait.ts). */
+  const wordDone = async () => {
+    for (let t = 0; composing.current && !leaving.current && t < HELD_MS; t += 50)
+      await new Promise((r) => setTimeout(r, 50));
+  };
+  /** Makes the note from the first words typed, once the input method is done with them. */
+  const making = useRef(false);
+  const makeWhenDone = async () => {
+    if (making.current) return;
+    making.current = true;
+    await wordDone();
+    making.current = false;
+    // A word cancelled leaves nothing to make; gone meanwhile, the leaving saved it.
+    const n = now.current;
+    if (here.current && !n.made && n.draft !== "") await save();
+  };
+
   const typed = name !== "" || draft !== "";
-  const unsaved = typed && (!made || draft !== made.saved);
+  const unsaved = typed && (!made || draft !== made.saved || lost.current.size > 0);
   useEffect(() => {
     holdUnsaved(HOLDER, unsaved);
   }, [unsaved]);
@@ -179,19 +300,28 @@ export function NewNotePage() {
       guardLeaving(() => {
         const n = now.current;
         if (n.name === "" && n.draft === "") return true;
-        if (n.made && n.draft === n.made.saved && !composing.current) return true;
+        if (allSaved() && !composing.current) return true;
         // A word being composed is finished before it is saved and the page goes.
-        return composed().then(save);
+        return composed()
+          .then(() => {
+            leaving.current = true;
+            return save();
+          })
+          .finally(() => {
+            leaving.current = false;
+          });
       }),
     [],
   );
 
   // Made, and the hands at rest: the rest saved, then the note opens in the editor. Not yet at rest
   // when the timer comes (a word being composed, or a timer a millisecond early), it waits again
-  // rather than give up: nothing else would wake it, and the page would stay here.
+  // rather than give up: nothing else would wake it, and the page would stay here. While Pompom is
+  // not answering it is tried again too, made or not, less often each time until the next key.
   // biome-ignore lint/correctness/useExhaustiveDependencies: save reads the words through `now`
   useEffect(() => {
-    if (!made) return;
+    if (tries.current.draft !== draft) tries.current = { draft, from: missed };
+    if (!made && missed === 0) return;
     let gone = false;
     let t: ReturnType<typeof setTimeout>;
     const again = (ms: number) => {
@@ -203,23 +333,29 @@ export function NewNotePage() {
       if (!(await save()) || gone) return;
       const n = now.current;
       // New words mean a new draft, and this effect starts over for them.
-      if (!n.made || n.draft !== n.made.saved) return;
+      if (!n.made || !allSaved()) return;
       if (composing.current || performance.now() - lastKey.current < REST_MS) {
         return again(REST_MS - (performance.now() - lastKey.current));
       }
       // Gone meanwhile, or the page moved on: it is not pulled back (Codex's recheck).
       if (!here.current || location.hash !== "#/new") return;
+      // The cursor goes on where it was, after a space or a new line at the end too, and the letters
+      // typed while the note opens go in there.
+      const field = body.current;
+      if (field && n.draft) keepPlace(n.made, field.selectionEnd);
+      typeInto(n.made.path, field?.closest(".new-note-card"), field?.getBoundingClientRect());
       writeIn(n.made.path);
       // The note just made, opened by Pompom: in place (docs/stale-page-plan.md, 3).
       moveInPlace(noteHref(n.made.path));
       location.replace(noteHref(n.made.path));
     };
-    again(REST_MS);
+    const times = Math.max(0, missed - tries.current.from - 1);
+    again(Math.min(REST_MS * 2 ** times, MOST_WAIT_MS));
     return () => {
       gone = true;
       clearTimeout(t);
     };
-  }, [made, draft]);
+  }, [made, draft, missed]);
 
   /** Enter, Tab or Start writing: to the body, and the note made if a name was typed. */
   const start = () => {
@@ -238,9 +374,10 @@ export function NewNotePage() {
           rows={1}
           spellCheck={false}
           value={name}
-          readOnly={made !== undefined}
+          readOnly={made !== undefined || asking}
           onCompositionStart={() => {
             composing.current = true;
+            leaving.current = false;
           }}
           onCompositionEnd={() => {
             composing.current = false;
@@ -270,6 +407,8 @@ export function NewNotePage() {
         value={draft}
         onCompositionStart={() => {
           composing.current = true;
+          // A word begun as the page is being left has a wait of its own.
+          leaving.current = false;
         }}
         onCompositionEnd={() => {
           composing.current = false;
@@ -279,7 +418,7 @@ export function NewNotePage() {
           lastKey.current = performance.now();
           now.current.draft = e.target.value;
           setDraft(e.target.value);
-          if (!now.current.made) void save();
+          if (!now.current.made) void makeWhenDone();
         }}
       />
       {made ? null : (

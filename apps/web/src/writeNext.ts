@@ -1,5 +1,6 @@
 // A note opens ready to write but drawn whole until the first key (21 October 2026); one just
-// made to be written in shows it is being written at once, and takes the focus even from a field.
+// made to be written in shows it is being written at once, and takes the focus even from a field
+// (never from the command bar, or the sheet over it, opened again meanwhile).
 // Whoever makes it says so here, once.
 import { nextMoveInPlace } from "./route.ts";
 

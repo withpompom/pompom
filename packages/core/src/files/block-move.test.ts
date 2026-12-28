@@ -274,13 +274,14 @@ describe("tasks keep their day", () => {
     expect(read("Daily/2026-10-11.md")).toBe("- [ ] other\n- [ ] write it\n");
   });
 
-  it("refuses a day it cannot change", async () => {
+  it("keeps a link to another day, with the task's own day before it", async () => {
     put("Daily/2026-10-10.md", "- [ ] call [[Daily/2026-10-09|yesterday]]\n");
     put("Daily/2026-10-09.md", "x\n");
     put("Work.md", "# Work\n");
-    expect(
-      (await refusal(move({ note: "Daily/2026-10-10.md", line: 1, to: "Work" }))).message,
-    ).toMatch(/names its day/);
+    await move({ note: "Daily/2026-10-10.md", line: 1, to: "Work" });
+    expect(read("Work.md")).toBe(
+      "# Work\n\n- [ ] call [[Daily/2026-10-10]] [[Daily/2026-10-09|yesterday]]\n",
+    );
   });
 
   it("a task between two other notes keeps its line", async () => {

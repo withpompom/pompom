@@ -1,8 +1,19 @@
-import { join, parse, resolve } from "node:path";
+import { mkdtempSync, realpathSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, parse, resolve, sep } from "node:path";
 import { describe, expect, it } from "vitest";
 import { typedPathFor } from "../commands/init.ts";
 import { checkFolder, checkName, newFolders, portableName } from "../files/names.ts";
-import { type NameDisk, nameIsItself, notPortable, realOrParent, spelledOnDisk } from "./paths.ts";
+import {
+  type NameDisk,
+  nameAsOnDisk,
+  nameIsItself,
+  notPortable,
+  openedAsKey,
+  realOrParent,
+  type SpellingDisk,
+  spelledOnDisk,
+} from "./paths.ts";
 
 describe("names on every system (D7)", () => {
   it("knows the names Windows cannot take or opens as something else", () => {
@@ -171,5 +182,126 @@ describe("a link inside the vault on Windows (keep.test's link into Private fail
         },
       }),
     ).toBe(false);
+  });
+});
+
+describe("a name the disk takes for another (21 December 2026; on real disks in disk-names.test)", () => {
+  // A made-up disk that passes over a zero-width joiner; `Second.md` is another name of `a.md`.
+  const plain = (p: string) => p.replaceAll("\u200d", "").normalize("NFC");
+  const folders: Record<string, string[]> = {
+    "/v": ["Private", "Second.md", "é"],
+    [join("/v", "Private")]: ["a.md"],
+  };
+  const link = join("/v", "é");
+  const disk: SpellingDisk = {
+    names: (dir) =>
+      Object.entries(folders).find(([f]) => f.toLowerCase() === plain(dir).toLowerCase())?.[1] ??
+      [],
+    there: () => true,
+    real: (p) => {
+      const at = plain(p);
+      if (at === join("/v", "Second.md")) return join("/v", "Private", "a.md");
+      return at.startsWith(link) ? at.replace(link, join("/v", "Private")) : at;
+    },
+    spells: true,
+    followed: (p) => p.normalize("NFC").replace(link, join("/v", "Private")),
+    isAlso: (p, other) => plain(p) === plain(other),
+  };
+  const says = (path: string, real = join("/v", ...path.split("/"))) =>
+    nameAsOnDisk("/v", real, path, disk);
+  it("refuses it, for a file and for a folder on the way", () => {
+    expect(says("Pri\u200dvate/a.md")).toBe(false);
+    expect(says("Private/a\u200d.md")).toBe(false);
+  });
+  it("takes the name itself, another case, a link and a second name of one file", () => {
+    expect(says("Private/a.md")).toBe(true);
+    expect(says("PRIVATE/A.md")).toBe(true);
+    expect(says("e\u0301/a.md", join("/v", "Private", "a.md"))).toBe(true);
+    expect(says("Second.md")).toBe(true);
+  });
+  it("refuses a link whose target is written in such a name", () => {
+    expect(says("é/a.md", join("/v", "Pri\u200dvate", "a.md"))).toBe(false);
+  });
+  // Linux gives a name back as it was asked for, and some drives cannot say even for the vault.
+  const silent = {
+    ...disk,
+    real: () => {
+      throw new Error("not on this drive");
+    },
+  };
+  for (const [what, d] of [
+    ["gives back the name asked for", { ...disk, spells: false, real: (p: string) => p }],
+    ["cannot say", silent],
+  ] as const) {
+    const told = (path: string, real = join("/v", ...path.split("/"))) =>
+      nameAsOnDisk("/v", real, path, d);
+    it(`looks the names up in their folders where the disk ${what} and opens others`, () => {
+      expect(told("Pri\u200dvate/a.md")).toBe(false);
+      expect(told("Private/a\u200d.md")).toBe(false);
+      expect(told("é/a.md", join("/v", "Pri\u200dvate", "a.md"))).toBe(false);
+      expect(told("PRIVATE/A.md")).toBe(true);
+      expect(told("é/a.md", join("/v", "Private", "a.md"))).toBe(true);
+    });
+    it(`lists no folder where the disk ${what} and opens a file by its own name alone`, () => {
+      const plainDisk = {
+        ...d,
+        isAlso: () => false,
+        names: () => {
+          throw new Error("listed");
+        },
+      };
+      expect(nameAsOnDisk("/v", join("/v", "汉字.md"), "汉字.md", plainDisk)).toBe(true);
+    });
+  }
+  // A FAT drive on Linux: capitals, a dot at the end and the short name are all passed over.
+  it("refuses a name a FAT drive cuts or shortens, though it takes no joiner", () => {
+    const held = (name: string) => {
+      const n = name.toLowerCase().replace(/\.+$/, "");
+      return n === "privat~1" ? "private" : n;
+    };
+    const same = (p: string) => p.split(sep).map(held).join(sep);
+    const fat: SpellingDisk = {
+      ...disk,
+      spells: false,
+      real: (p) => p,
+      followed: (p) => p,
+      isAlso: (p, other) => same(p) === same(other),
+      names: (dir) => (same(dir) === same("/v") ? ["Private", "2026"] : ["a.md"]),
+    };
+    const told = (path: string) => nameAsOnDisk("/v", join("/v", ...path.split("/")), path, fat);
+    for (const path of ["Private./a.md", "PRIVAT~1/a.md", "Private/a.md.", "2026./a.md"])
+      expect(told(path), path).toBe(false);
+    for (const path of ["Private/a.md", "private/A.md", "2026/a.md"])
+      expect(told(path), path).toBe(true);
+  });
+  it("sees a name changed in a folder that had been still when it was listed", async () => {
+    const dir = realpathSync(mkdtempSync(join(tmpdir(), "pompom-listed-")));
+    try {
+      writeFileSync(join(dir, "One.md"), "");
+      // A listing is kept only of a folder still for two seconds (`listedNames`).
+      await new Promise((r) => setTimeout(r, 2100));
+      for (let i = 0; i < 2; i++) expect(spelledOnDisk(dir, "One.md")).toBe(true);
+      renameSync(join(dir, "One.md"), join(dir, "Two.md"));
+      writeFileSync(join(dir, "Three.md"), "");
+      expect(spelledOnDisk(dir, "Two.md")).toBe(true);
+      expect(spelledOnDisk(dir, "Three.md")).toBe(true);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+  it("refuses where the disk answers for the vault's folder and not for the file", () => {
+    const partly = {
+      ...disk,
+      real: (p: string) => {
+        if (p === "/v") return p;
+        throw Object.assign(new Error("no"), { code: "EACCES" });
+      },
+    };
+    expect(nameAsOnDisk("/v", join("/v", "a.md"), "a.md", partly)).toBe(false);
+  });
+  it("knows the letters a disk may open a kept name by", () => {
+    for (const name of ["AGENTS", "agent\u017f", "\u200dAgents", "ＡＧＥＮＴＳ"])
+      expect(openedAsKey(name), JSON.stringify(name)).toBe("agents");
+    expect(openedAsKey("小结")).toBe("小结");
   });
 });

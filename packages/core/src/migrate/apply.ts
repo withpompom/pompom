@@ -10,8 +10,12 @@ import { join } from "node:path";
 import type { Context } from "../commands/context.ts";
 import { CommandError } from "../commands/registry.ts";
 import { type Entry, trashFolderOps } from "../files/trash.ts";
+import { taskHashes } from "../tasks/quiet.ts";
 import { defuseRepeats } from "../tasks/repeat.ts";
+import { dayOn } from "../tasks/task-writes.ts";
+import { dayOfPath } from "../tasks/tasks.ts";
 import {
+  isBlankNote,
   type MigrationRecord,
   pathHash,
   randomId,
@@ -181,19 +185,36 @@ async function applyNow(ctx: Context, plan: Plan, o: ApplyOptions): Promise<Appl
     ...plan.files.filter((f) => f.private),
   ].map((f) => ({
     file: f,
-    hash: f.text !== undefined ? sha256(Buffer.from(f.text, "utf8")) : f.hash,
+    // Of the bytes as they are written (arriving), so an undo knows a file nobody changed.
+    hash:
+      f.text !== undefined
+        ? sha256(arriving(f.target, f.text, Buffer.alloc(0)))
+        : (f.plainHash ?? f.hash),
   }));
   const SUMMARY = summaryName(o.from);
   const { summary, publicCsv, privateCsv } = runFiles(ctx, o.from);
   const remind = (plan.choices.remindFolders ?? []).map((f) => f.replace(/^\/+|\/+$/g, ""));
-  const quiet = plan.files
-    .filter(
-      (f) =>
-        f.kind === "note" &&
-        f.tasks &&
-        !remind.some((r) => f.source === r || f.source.startsWith(`${r}/`)),
-    )
-    .map((f) => pathHash(f.target));
+  // Today's note, a later day's, and one that was open here already are written in again, so there
+  // only the arriving tasks are quiet, each by its words; what the user adds reminds.
+  const today = dayOn(ctx.now);
+  const byPath = new Map(o.listing.files.map((f) => [f.path, f]));
+  const quiet: string[] = [];
+  for (const f of plan.files) {
+    if (f.kind !== "note" || !f.tasks) continue;
+    if (remind.some((r) => f.source === r || f.source.startsWith(`${r}/`))) continue;
+    const goesOn = f.target === `Daily/${f.day}.md` && (f.fills || (f.day as string) >= today);
+    if (!goesOn) {
+      quiet.push(pathHash(f.target));
+      continue;
+    }
+    const listed = byPath.get(f.source);
+    if (!listed) throw new CommandError("conflict", `${f.source} is no longer in the notebook.`);
+    const raw = o.read(listed);
+    if (hashOf(raw) !== f.hash)
+      throw new CommandError("conflict", `${f.source} changed since the report.`);
+    // As the note will be written.
+    quiet.push(...taskHashes(f.target, arriving(f.target, f.text, raw).toString("utf8")));
+  }
   // 1. The run is recorded, and its lists written, before any file arrives: a run cut short by a
   // crash is still known, refused a second time, and undone by its lists.
   // Each file's place in the run: undoing a run cut short takes only the files that arrived.
@@ -275,7 +296,6 @@ async function applyNow(ctx: Context, plan: Plan, o: ApplyOptions): Promise<Appl
     bytes += w.file.text !== undefined ? Buffer.byteLength(w.file.text) : w.file.size;
   }
   if (batch.length) batches.push(batch);
-  const byPath = new Map(o.listing.files.map((f) => [f.path, f]));
   const record = (fields: Partial<MigrationRecord>) =>
     setSetting(
       writer,
@@ -310,10 +330,22 @@ async function applyNow(ctx: Context, plan: Plan, o: ApplyOptions): Promise<Appl
         // The file as it was read for the report, or the run stops.
         if (hashOf(raw) !== f.hash)
           throw new CommandError("conflict", `${f.source} changed since the report.`);
-        ops.push({ op: "create", path: f.target, content: arriving(f.target, f.text, raw) });
+        const content = arriving(f.target, f.text, raw);
+        // In the blank day's place, looked at again now: anything set or written there since the
+        // report, if only an id, stops the run.
+        const blank = f.fills ? writer.read(f.target) : null;
+        if (f.fills && !blank)
+          throw new CommandError("conflict", `${f.target} was taken away while importing.`);
+        if (blank && sha256(blank) !== f.fills) throw new WriteConflict(f.target, sha256(blank));
+        ops.push(
+          blank
+            ? // Another whole note: its first lines are its own, never words joined to the blank's.
+              { op: "write", path: f.target, content, expected: sha256(blank), whole: true }
+            : { op: "create", path: f.target, content },
+        );
       }
       // Recorded before the batch, so a crash after it lands never leaves its files out of an undo.
-      record({ done: landed + part.length });
+      record({ done: landed + part.length, landed });
       writer.change({
         kind: "migrate",
         author: AUTHOR,
@@ -332,7 +364,7 @@ async function applyNow(ctx: Context, plan: Plan, o: ApplyOptions): Promise<Appl
     // Stopped part way: the batch that failed was taken back by the journal, so only the batches
     // before it count; everything the run wrote goes to the trash, as an undo would.
     setMoving(vault.root, { id, done: landed, total: planned.length, phase: "undoing" });
-    record({ done: landed });
+    record({ done: landed, landed });
     undoHeld(ctx, id);
     if (error instanceof WriteConflict)
       throw new CommandError(
@@ -501,10 +533,25 @@ function undoHeld(ctx: Context, id: string): { trashed: number; kept: string[] }
   const run = settings.migrations.find((m) => m.id === id);
   if (!run) throw new CommandError("not_found", `No import is called ${id}.`);
   if (run.undone) throw new CommandError("refused", `${run.label} was undone already.`);
+  // Read for a day's note alone: any other kept file may be of any kind and size.
+  // Null if it cannot be, as one grown past what a string holds: undo is past its moves by then.
+  const textAt = (path: string): string | null => {
+    try {
+      return writer.read(path)?.toString("utf8") ?? null;
+    } catch {
+      return null;
+    }
+  };
   const markUndone = (kept: string[] = []) => {
     // Notes kept because the user changed them keep their quiet tasks quiet (Codex).
-    const keptHashes = new Set(kept.map((p) => pathHash(p)));
-    const keptQuiet = (run.quiet ?? []).filter((h) => keptHashes.has(h));
+    const days = kept.filter(dayOfPath).map((p) => [p, textAt(p)] as const);
+    const keptHashes = new Set([
+      ...kept.map(pathHash),
+      ...days.flatMap(([p, text]) => (text === null ? [] : taskHashes(p, text))),
+    ]);
+    // With a day that cannot be read, all stay: each hash names its own note, so no other is silenced.
+    const unread = days.some(([, text]) => text === null);
+    const keptQuiet = (run.quiet ?? []).filter((h) => unread || keptHashes.has(h));
     setSetting(
       writer,
       "migrations",
@@ -547,6 +594,7 @@ function undoHeld(ctx: Context, id: string): { trashed: number; kept: string[] }
       `The lists of what ${run.label} brought in have changed since it wrote them, so it cannot be undone file by file. Put them back from the trash or history first.`,
     );
   const entries: Entry[] = [];
+  const unsure = new Set<string>();
   const done = run.done ?? Number.POSITIVE_INFINITY;
   // The two lists together name every file of the run once, by its place: one cut short or edited
   // would leave files no record can find, so nothing moves (Codex).
@@ -564,6 +612,8 @@ function undoHeld(ctx: Context, id: string): { trashed: number; kept: string[] }
       if (!row[1] || !row[2] || !/^[0-9a-f]{64}$/.test(row[2])) continue;
       // Only files that arrived: a planned one never written may be someone else's now (Codex).
       if (row[3] !== undefined && /^\d+$/.test(row[3]) && Number(row[3]) >= done) continue;
+      // In the batch a stop cut short, which may not have landed.
+      if (run.partial && Number(row[3]) >= (run.landed ?? done)) unsure.add(row[1]);
       entries.push({ path: row[1], hash: row[2], private: l.priv });
     }
   }
@@ -577,8 +627,13 @@ function undoHeld(ctx: Context, id: string): { trashed: number; kept: string[] }
     if (hash && own.has(hash)) entries.push({ path, hash, private: priv });
   }
   const result = trashWritten(ctx, entries, from);
-  markUndone(result.kept);
-  return { trashed: result.trashed.length, kept: result.kept };
+  // Cut short in the batch that would have replaced a blank day's note: it was never the run's, nor
+  // changed. One of a batch known to have landed was, and is named.
+  const kept = result.kept.filter(
+    (p) => !(unsure.has(p) && dayOfPath(p) && isBlankNote(textAt(p) ?? "-")),
+  );
+  markUndone(kept);
+  return { trashed: result.trashed.length, kept };
 }
 
 /** The run's note and lists: the numbered set whose note names this run. */

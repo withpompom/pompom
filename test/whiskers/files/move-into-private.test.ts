@@ -5,6 +5,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { type Harness, openNote, settled, startHarness, watchedPage } from "../shared/harness.ts";
+import { withoutRacedRenders } from "../shared/raced-render.ts";
 
 let h: Harness;
 beforeAll(async () => {
@@ -66,7 +67,8 @@ describe("making something private never asks; a move out of Private still does 
         .poll(() => w.page.locator(".edit-notice").first().textContent())
         .toBe("Undone. It is private again: kept out of Ask Pompom and notifications.");
       expect(await w.page.getByRole("button", { name: /^Undo, and make it/ }).count()).toBe(0);
-      expect(w.problems.slice(asked)).toEqual([]);
+      // Going back, a render of the place it leaves can race the move (the Windows PC, 20 December 2026).
+      expect(withoutRacedRenders(w.problems.slice(asked), ["Shelf/Passports.md"])).toEqual([]);
     } finally {
       await w.page.close();
     }

@@ -26,6 +26,190 @@ const { parseHTML } = coreRequire("linkedom") as {
   parseHTML(html: string): { document: Document };
 };
 const markup = () => parseHTML(page).document;
+
+describe("the public install page", () => {
+  const html = readFileSync(join(pub, "install.html"), "utf8");
+  const doc = parseHTML(html).document;
+  const words = (el: Element | null | undefined) => el?.textContent?.replace(/\s+/g, " ").trim();
+  const line = (id: string) => doc.getElementById(id)?.textContent;
+
+  it("welcomes anyone and states the public system requirements", () => {
+    expect(doc.title).toBe("Install Pompom");
+    expect(words(doc.querySelector(".pill"))).toBe("For Mac, Linux and Windows");
+    expect(words(doc.querySelector("h1"))).toBe("Welcome to Pompom");
+    expect(words(doc.querySelector(".lede"))).toBe(
+      "Choose your computer to install Pompom and open your first daily note.",
+    );
+    expect([...doc.querySelectorAll(".facts > span")].map(words)).toEqual([
+      "macOS 14 or later on Apple silicon",
+      "Ubuntu 22.04 or later and Fedora 40 or later",
+      "Windows 11 64-bit (x64)",
+    ]);
+    expect(words(doc.querySelector("#panel-mac"))).toContain("Intel support is best effort.");
+  });
+
+  it("distinguishes daily checks from Homebrew updates", () => {
+    const promises = words(doc.querySelector(".promises"));
+    expect(promises).toContain(
+      "Unless you installed it with Homebrew, Pompom checks for updates once a day.",
+    );
+    expect(promises).toContain("You can turn this off in Settings.");
+    expect(promises).toContain("If you used the install script, Pompom keeps itself up to date.");
+    expect(promises).toContain("With Homebrew, run brew upgrade pompom.");
+  });
+
+  it("opens Homebrew setup on Mac and keeps both ways to remove Pompom folded", () => {
+    const mac = doc.querySelector("#panel-mac");
+    const brew = mac?.querySelector("details.brew");
+    const remove = mac?.querySelector("details.remove:not(.brew)");
+    expect(doc.querySelectorAll("details.brew")).toHaveLength(1);
+    expect(brew?.hasAttribute("open")).toBe(true);
+    expect(words(brew?.querySelector("summary"))).toBe("Or install with Homebrew");
+    expect(words(brew)).toContain("To update later, run brew upgrade pompom.");
+    expect(remove?.hasAttribute("open")).toBe(false);
+    expect(words(remove?.querySelector("summary"))).toBe("Removing Pompom");
+    expect(words(remove)).toContain("If you installed with Homebrew, run these two lines instead.");
+    const commands = (fold: Element | null | undefined) =>
+      [...(fold?.querySelectorAll("pre code > span[id]") ?? [])].map((s) => [s.id, s.textContent]);
+    expect(commands(brew)).toEqual([
+      ["brew-line", "brew install withpompom/tap/pompom"],
+      ["brew-init-line", "pompom init"],
+    ]);
+    expect(commands(remove)).toEqual([
+      ["remove-line-mac", line("remove-line-mac")],
+      ["brew-stop-line", "pompom stop"],
+      ["brew-remove-line", "brew uninstall pompom"],
+    ]);
+    for (const os of ["linux", "win"]) {
+      const panel = doc.querySelector(`#panel-${os}`);
+      expect(words(panel)).not.toMatch(/brew|pompom stop/i);
+      // Windows names `pompom init` once, for a missed question; Linux's installer says it itself.
+      expect(words(panel).split("pompom init")).toHaveLength(os === "win" ? 2 : 1);
+      expect(panel?.querySelector("details[open]")).toBeNull();
+      expect(commands(panel?.querySelector("details.remove"))).toEqual([
+        [`remove-line-${os}`, line(`remove-line-${os}`)],
+      ]);
+    }
+  });
+
+  it("describes the release setup choices and uses the names shown in Settings", () => {
+    expect(words(doc.querySelector("#panel-mac"))).not.toContain("It asks only once.");
+    expect(words(doc.querySelector(".after"))).toContain("when you sign in");
+    expect(words(doc.querySelector("#start-h")?.parentElement)).toContain("Import your notes");
+    const feedback = words(doc.querySelector(".ending"));
+    expect(feedback).toContain("Copy report under Feedback");
+    expect(feedback).toContain("GitHub issues are public");
+    expect(feedback).not.toContain("Settings ends with");
+  });
+
+  it("says only what this release does: the notes folder, certutil and the certificate", () => {
+    for (const os of ["mac", "linux", "win"])
+      expect(words(doc.querySelector(`#panel-${os} .steps`))).toContain("It must be new or empty");
+    expect(words(doc.querySelector("#panel-linux .steps"))).toContain(
+      "If it says certutil is missing",
+    );
+    expect(html).not.toMatch(/password<\/b> to install/);
+    expect(words(doc.querySelector("#panel-win .steps"))).toContain("choose Yes");
+    // The certificate is for the browser; the app itself is unsigned.
+    expect(words(doc.querySelector("#panel-win .steps"))).toContain(
+      "It lets your browser trust Pompom, for your Windows account only. It is not a signature on the app.",
+    );
+    expect(words(doc.querySelector("#panel-win .steps"))).toContain("No is already chosen");
+    expect(words(doc.querySelector("#panel-linux .steps"))).toContain(
+      "sudo apt install libnss3-tools on Ubuntu or sudo dnf install nss-tools on Fedora, then run pompom doctor --fix",
+    );
+    const home = readFileSync(join(pub, "index.html"), "utf8");
+    expect(home).not.toMatch(
+      /Mark a folder|never sent to any model|learn from experience, and|still opens at once|links, spelling and topics/,
+    );
+    expect(home).toContain("Spelling checks the English words");
+    expect(home).toContain("known-issues.md");
+  });
+
+  it("names the supported systems and explains unsigned Windows builds and longer history", () => {
+    const text = words(doc.querySelector("main"));
+    for (const detail of [
+      "macOS 14",
+      "Apple silicon",
+      "Intel",
+      "Ubuntu 22.04",
+      "Fedora 40",
+      "x64",
+      "arm64",
+      "Windows 11",
+      "seven days",
+    ])
+      expect(text).toContain(detail);
+    const win = words(doc.getElementById("panel-win"));
+    expect(win).toContain("This version is unsigned.");
+    expect(win).toContain("If Smart App Control is on, leave it on and wait for a signed build.");
+    expect(win).toContain("Git for Windows 2.41 or later");
+  });
+
+  it("has the friends' page's look, sections, pictures and steps", () => {
+    const friends = parseHTML(readFileSync(join(pub, "../preview/index.html"), "utf8")).document;
+    const parts = (d: Document, q: string) =>
+      [...d.querySelectorAll(q)].map((e) => e.getAttribute("src") ?? e.id ?? "");
+    for (const q of ["main img", ".ostabs > input", ".ostabs > label", ".ostabs > .panel"])
+      expect(parts(doc, q), q).toEqual(parts(friends, q));
+    for (const q of [".steps > li", ".kicker", ".promise", ".after", ".ending .button"])
+      expect(doc.querySelectorAll(q).length, q).toBe(friends.querySelectorAll(q).length);
+    expect(words(doc.querySelector(".after h3"))).toBe("Open your notebook");
+  });
+
+  it("shows the public command for each platform and links to its script", () => {
+    const readme = readFileSync(join(pub, "../../README.md"), "utf8");
+    const fetch = "curl --proto '=https' --tlsv1.2 -fsSL https://withpompom.com/install.sh | sh";
+    expect(readme.split("\n")).toContain(fetch);
+    expect(readme.split("\n")).toContain("irm https://withpompom.com/install.ps1 | iex");
+    for (const os of ["mac", "linux"]) {
+      expect(line(`install-line-${os}`)).toBe(fetch);
+      expect(line(`remove-line-${os}`)).toBe(`${fetch} -s -- --uninstall`);
+      expect(
+        doc.querySelector(`#panel-${os} .steps > li:first-child a`)?.getAttribute("href"),
+      ).toBe("/install.sh");
+    }
+    // Without an option the installer asks before it sets up a notebook, so the page says so.
+    for (const os of ["mac", "linux", "win"])
+      expect(words(doc.querySelector(`#panel-${os} .steps`))).toContain(
+        "When it asks Set up your notebook now?, press",
+      );
+    // On a first Windows install the command is found only in a new window.
+    for (const text of [readme.replaceAll("`", ""), words(doc.querySelector("#panel-win .steps"))])
+      expect(text).toMatch(
+        /if you miss the question, open a new PowerShell window and run pompom init/i,
+      );
+    const ps = "& ([scriptblock]::Create((irm https://withpompom.com/install.ps1)))";
+    expect(line("install-line-win")).toBe("irm https://withpompom.com/install.ps1 | iex");
+    expect(line("remove-line-win")).toBe(`${ps} -Uninstall`);
+    expect(doc.querySelector("#panel-win .steps > li:first-child a")?.getAttribute("href")).toBe(
+      "/install.ps1",
+    );
+  });
+
+  it("holds nothing of the friends' page: no link, code, form or notice to stay unlisted", () => {
+    expect(html).not.toMatch(/preview|friends|noindex|\/feedback/i);
+    const script = readFileSync(join(pub, "install-copy.js"), "utf8");
+    for (const source of [html, script]) {
+      expect(source).not.toMatch(
+        /\/preview(?:\/|\b)|@LINK@|[a-f\d]{32}|(?:files|release)\.json|\.sig\b|\.sha256\b|docs\.google\.com\/forms/i,
+      );
+    }
+    expect(doc.querySelector(".ending .button")?.getAttribute("href")).toBe(
+      "https://github.com/withpompom/pompom/issues/new/choose",
+    );
+    expect(doc.querySelectorAll("script")).toHaveLength(1);
+    expect(doc.querySelector("script")?.getAttribute("src")).toBe("/install-copy.js?v=2");
+    expect(doc.querySelector('meta[name="viewport"]')?.getAttribute("content")).toContain(
+      "width=device-width",
+    );
+    expect(html).toContain("(prefers-color-scheme: dark)");
+    for (const [, asset] of html.matchAll(/(?:src="|url\()\/([^"?)]*)/g)) {
+      expect(existsSync(join(pub, asset)), asset).toBe(true);
+    }
+  });
+});
+
 const paragraph =
   "My friend wants to go back to the little bakery with the yellow door in Lisbon for custard tarts.";
 
@@ -218,7 +402,7 @@ describe("the three promises under the lede", () => {
     expect(vows).toContain(
       "<span>Zero data collection.<br>Plain Markdown, on your machine.</span>",
     );
-    expect(vows).toContain("<span>Built-in search models.<br>Your own LLM, cloud or local.</span>");
+    expect(vows).toContain("<span>Built-in search models.<br>Ask needs a Claude API key.</span>");
     expect(vows).toContain("<span>Free to use.<br>Everything to verify.</span>");
     // The words sit close under each title (29 November 2026: "slightly closer together").
     expect(page).toMatch(/\.vows span \{ display: block; margin-top: 4px;/);
@@ -229,22 +413,35 @@ describe("Pompom elsewhere (27 November 2026): prominent, in the hero, the bar, 
   const block = (cls: string) =>
     page.match(new RegExp(`<div class="${cls}"[\\s\\S]*?</div>`))?.[0] ?? "";
   const places = ["follow", "marks nav-marks", "marks sheet-marks", "marks foot-marks"];
-  it.each(places)(
-    "%s links to X and Discord (not YouTube, 2 December 2026) and shows GitHub as coming this Christmas, not a link",
-    (cls) => {
-      const b = block(cls);
-      expect(b).toContain('href="https://x.com/withpompom_com"');
-      expect(b).toContain('href="https://discord.gg/GYVYFKv8v"');
-      expect(b).not.toContain("youtube.com");
-      const gh = b.match(/<span[^>]*class="[^"]*later[^"]*"[^>]*>/)?.[0] ?? "";
-      expect(gh).toContain('data-tip="Coming this Christmas"');
-      expect(gh).toContain('tabindex="0"');
-    },
-  );
-  it("never links to GitHub yet", () => {
-    expect(page).not.toMatch(/<a\b[^>]*\bhref="(?:https?:)?\/\/(?:www\.)?github\.com\//i);
+  it.each(places)("%s links to X, Discord and the public GitHub repository", (cls) => {
+    const b = block(cls);
+    expect(b).toContain('href="https://x.com/withpompom_com"');
+    expect(b).toContain('href="https://discord.gg/GYVYFKv8v"');
+    expect(b).not.toContain("youtube.com");
+    const doc = parseHTML(b).document;
+    const link = doc.querySelector('a[href="https://github.com/withpompom/pompom"]');
+    expect(link?.querySelector('use[href="#s-gh"]')).toBeTruthy();
+    expect(link?.getAttribute("aria-label") ?? link?.textContent).toContain("GitHub");
+    expect(b).not.toMatch(/coming this Christmas/i);
   });
-  it("puts the labelled buttons straight under the hero's Preview line", () => {
+  it("offers Install in the bar, phone menu, hero and closing section", () => {
+    const doc = markup();
+    for (const selector of [".nav .go", ".sheet-soon", ".hero .soon a", ".ending a"]) {
+      const link = doc.querySelector(selector);
+      expect(link?.getAttribute("href"), selector).toBe("/install");
+      expect(link?.textContent, selector).toContain("Install");
+    }
+    expect(doc.querySelectorAll('a[href="/install"]')).toHaveLength(4);
+    expect(doc.querySelector('a[href^="/preview"]')).toBeNull();
+    expect(doc.querySelector(".ending h2")?.textContent).toBe("Install Pompom");
+    expect(existsSync(join(pub, "..", "functions", "preview", "[[path]].js"))).toBe(true);
+  });
+  it("states the licence and the name and mark in the footer", () => {
+    expect(markup().querySelector("footer")?.textContent).toContain(
+      "Pompom's code is MIT; the hamster and its design pictures are CC BY 4.0. Pompom and the hamster are this project's name and mark.",
+    );
+  });
+  it("puts the labelled buttons straight under the hero's Install line", () => {
     const hero = page.slice(
       page.indexOf('<div class="hero">'),
       page.indexOf('<div class="hero-shot">'),
@@ -270,7 +467,7 @@ describe("Pompom's headline", () => {
     ["twitter:description", socialDescription],
     [
       "description",
-      `${headline} Pompom remembers what matters, turns knowledge into insight, and helps you think clearly and make better decisions. Preview now on Mac, Linux and Windows.`,
+      `${headline} Pompom remembers what matters, turns knowledge into insight, and helps you think clearly and make better decisions. Available for Mac, Linux and Windows.`,
     ],
     [
       "og:image:alt",
@@ -327,17 +524,20 @@ describe("the site's headline and install notice across files", () => {
     expect(stale.map(([name]) => name)).toEqual([]);
   });
 
-  it("keeps the notice off the home page and every file outside the preview", () => {
+  it("keeps the notice off the home page and every file but the two install pages", () => {
     const copies = texts.filter(
       ([name, text]) =>
         name !== join("preview", "index.html") &&
+        name !== join("public", "install.html") &&
         (text.includes(notice) || words(text).includes(notice)),
     );
     expect(copies.map(([name]) => name)).toEqual([]);
   });
 
-  it("shows the exact notice once on the preview page", () => {
+  it("shows the exact notice once on each install page", () => {
     expect(words(preview).split(notice)).toHaveLength(2);
+    const install = readFileSync(join(pub, "install.html"), "utf8");
+    expect(words(install).split(notice)).toHaveLength(2);
   });
 
   it("places the notice beside the install tabs, outside the command panels", () => {
@@ -364,6 +564,8 @@ describe("links that leave the site (27 November 2026)", () => {
   it("does the same on every page of the site, the friends' page included (a standing rule)", () => {
     const pages = [
       join(pub, "index.html"),
+      join(pub, "privacy", "index.html"),
+      join(pub, "install.html"),
       join(pub, "404.html"),
       join(pub, "..", "preview", "index.html"),
     ];
@@ -376,6 +578,121 @@ describe("links that leave the site (27 November 2026)", () => {
         expect(a, file).toContain('target="_blank"');
         expect(a, file).toMatch(/rel="[^"]*noopener/);
       }
+    }
+  });
+});
+
+describe("the privacy page", () => {
+  const html = () => readFileSync(join(pub, "privacy/index.html"), "utf8");
+  const privacy = () => parseHTML(html()).document;
+
+  it("links from the home footer and back from the page", () => {
+    expect(markup().querySelector('footer a[href="/privacy/"]')?.textContent).toBe("Privacy");
+    const doc = privacy();
+    expect(doc.querySelector("main h1")?.textContent).toBe("Privacy");
+    expect(doc.querySelector('header a[href="/"]')).toBeTruthy();
+  });
+
+  it("appears in the guide index", () => {
+    expect(llmsFiles()["llms.txt"]).toContain("[Privacy](https://withpompom.com/privacy/)");
+  });
+
+  it("explains downloads, provider messages and the limits of private notes", () => {
+    const doc = privacy();
+    const text = doc.querySelector("main")?.textContent;
+    expect(text).toContain("no one who makes Pompom can see your notes or how you use it.");
+    expect(text).toContain("Only the request for a one-time download of the models' files.");
+    expect(text).toContain("That website, and the sites its pictures or icon are on");
+    expect(text).toContain("earlier questions and answers in the same conversation, today's date");
+    expect(text).toContain("Check key in Settings sends one short fixed message");
+    expect(text).not.toContain("A question you type is sent as you wrote it.");
+    expect(doc.querySelector('a[href$="known-issues.md#private-notes"]')?.textContent).toBe(
+      "a few known gaps",
+    );
+  });
+
+  it("links to known gaps, file locations and the reporting policy on GitHub", () => {
+    const links = privacy().querySelectorAll('a[href^="https:"]');
+    expect([...links].map((a) => [a.textContent, a.getAttribute("href")])).toEqual([
+      [
+        "a few known gaps",
+        "https://github.com/withpompom/pompom/blob/main/docs/known-issues.md#private-notes",
+      ],
+      ["The README", "https://github.com/withpompom/pompom#where-pompom-keeps-things"],
+      ["SECURITY.md", "https://github.com/withpompom/pompom/blob/main/SECURITY.md"],
+    ]);
+  });
+
+  it("gives only the security address, as a mail link", () => {
+    const address = "security@withpompom.com";
+    const doc = privacy();
+    const mail = doc.querySelectorAll('a[href^="mailto:"]');
+    expect([...mail].map((a) => [a.textContent, a.getAttribute("href")])).toEqual([
+      [address, `mailto:${address}`],
+    ]);
+    expect(doc.body.textContent?.match(/[\w.+-]+@[\w.-]+\.[a-z]+/gi)).toEqual([address]);
+  });
+
+  it("keeps all five rows and their column headings available without script", () => {
+    const table = privacy().querySelector('table[role="table"]');
+    if (!table) throw new Error("Missing privacy table");
+    const headings = [...table.querySelectorAll('thead th[scope="col"]')].map(
+      (th) => th.textContent,
+    );
+    expect(headings).toEqual(["When", "What is sent", "To"]);
+    const rows = table.querySelectorAll('tbody tr[role="row"]');
+    expect(rows).toHaveLength(5);
+    for (const row of rows) {
+      const cells = row.querySelectorAll('td[role="cell"]');
+      expect([...cells].map((td) => td.querySelector('[aria-hidden="true"]')?.textContent)).toEqual(
+        headings,
+      );
+    }
+  });
+
+  it("uses only local assets and an external script under the site's policy", () => {
+    const source = html();
+    expect(source).toContain("prefers-color-scheme: dark");
+    expect(source).not.toMatch(
+      /\son\w+=|javascript:|<script(?! src="\/privacy\/copy\.js\?v=\w+" defer><\/script>)|(?:src="|url\(|<link [^>]*href=")(?!\/(?!\/))/i,
+    );
+    for (const [, asset] of source.matchAll(/(?:src="|url\(|<link [^>]*href=")(\/[^"?)]+)/g)) {
+      expect(statSync(join(pub, asset)).isFile(), asset).toBe(true);
+    }
+  });
+
+  it("copies exactly the adjacent uninstall line and refuses a changed line", () => {
+    const doc = privacy();
+    const script = readFileSync(join(pub, "privacy/copy.js"), "utf8");
+    expect(doc.querySelector('script[src^="/privacy/copy.js?v="]')).toBeTruthy();
+    expect(script).not.toMatch(/fetch\(|XMLHttpRequest|sendBeacon|localStorage|document\.cookie/);
+    const lines = [...doc.querySelectorAll("pre")];
+    expect(lines.map((line) => line.textContent)).toEqual([
+      "curl --proto '=https' --tlsv1.2 -fsSL https://withpompom.com/install.sh | sh -s -- --uninstall",
+      "brew uninstall pompom",
+      "& ([scriptblock]::Create((irm https://withpompom.com/install.ps1))) -Uninstall",
+    ]);
+    const buttons = [...doc.querySelectorAll("button[data-copy]")];
+    expect(buttons).toHaveLength(lines.length);
+    expect(buttons.every((button) => button.hidden)).toBe(true);
+    const writeText = vi.fn();
+    runInNewContext(script, {
+      document: doc,
+      navigator: { clipboard: { writeText } },
+      setTimeout: () => 0,
+      clearTimeout,
+    });
+    for (const [i, button] of buttons.entries()) {
+      const line = button.parentElement?.querySelector("pre");
+      expect(line).toBe(lines[i]);
+      const code = line?.querySelector("code");
+      expect(code?.textContent).toBe(line?.textContent);
+      expect(button.hidden).toBe(false);
+      button.click();
+      expect(writeText).toHaveBeenNthCalledWith(i + 1, line?.textContent);
+      if (code) code.textContent = "changed";
+      button.click();
+      expect(writeText).toHaveBeenCalledTimes(i + 1);
     }
   });
 });
@@ -712,6 +1029,23 @@ describe("the Command Bar example", () => {
   });
 });
 
+describe("feedback links", () => {
+  const form =
+    "https://docs.google.com/forms/d/e/1FAIpQLSc0kZ6nCJyHIcIKiJcSN4UW0VyKC3GdhFBQqVJkT9o53Muibw/viewform";
+  const rules = readFileSync(join(pub, "_redirects"), "utf8")
+    .split("\n")
+    .map((line) => line.trim().split(/\s+/));
+
+  it.each([
+    ["/feedback", form],
+    ["/preview-feedback", form],
+  ])("sends both spellings of %s to the right destination", (path, target) => {
+    for (const from of [path, `${path}/`]) {
+      expect(rules.filter(([name]) => name === from)).toEqual([[from, target, "302"]]);
+    }
+  });
+});
+
 describe("the public install addresses and the missing page", () => {
   it("redirects each installer to the same file on the latest release with a 302", () => {
     const redirects = readFileSync(join(pub, "_redirects"), "utf8")
@@ -754,4 +1088,281 @@ describe("the pictures' licence (D6, applied 3 December 2026)", () => {
       expect(licence.startsWith("Attribution 4.0 International")).toBe(true);
     },
   );
+});
+
+describe("the homepage Playground", () => {
+  function open(hash = "", state: unknown = null, narrow = false) {
+    const doc = markup();
+    const location = new URL(`https://withpompom.com/${hash}`);
+    const entries: { hash: string; state: unknown }[] = [];
+    const win = doc.defaultView;
+    if (!win) throw new Error("Missing browser window");
+    const history = {
+      state,
+      replaceState(next: unknown, _: string, href?: string) {
+        this.state = structuredClone(next);
+        if (href) location.href = new URL(href, location).href;
+      },
+      pushState(next: unknown, title: string, href: string) {
+        entries.push({ hash: location.hash, state: this.state });
+        this.replaceState(next, title, href);
+      },
+      back() {
+        const previous = entries.pop();
+        if (!previous) throw new Error("No earlier page");
+        this.state = previous.state;
+        location.hash = previous.hash;
+        win.dispatchEvent(Object.assign(new win.Event("popstate"), { state: this.state }));
+        win.dispatchEvent(new win.Event("hashchange"));
+      },
+    };
+    const compact = Object.assign(new win.EventTarget(), { matches: narrow });
+    const resize = (matches: boolean) => {
+      compact.matches = matches;
+      compact.dispatchEvent(new win.Event("change"));
+    };
+    const env = {
+      window: { location, history, addEventListener: win.addEventListener.bind(win) },
+      document: doc,
+      location,
+      history,
+      CustomEvent: win.CustomEvent,
+      matchMedia: (query: string) =>
+        query === "(max-width:860px)"
+          ? compact
+          : { matches: query.includes("reduced-motion"), addEventListener() {} },
+      IntersectionObserver: class {
+        observe() {}
+      },
+      clearTimeout,
+      innerHeight: 900,
+    };
+    const panel = doc.getElementById("playground");
+    expect(panel).toBeTruthy();
+    for (const el of doc.querySelectorAll<HTMLElement>("#playground, .pg-body"))
+      el.scrollIntoView = () => {};
+    for (const name of ["command-bar.js", "playground.js"]) {
+      runInNewContext(readFileSync(join(pub, name), "utf8"), env);
+    }
+    const click = (selector: string) => {
+      const button = doc.querySelector<HTMLButtonElement>(selector);
+      if (!button) throw new Error(`Missing ${selector}`);
+      button.dispatchEvent(
+        Object.assign(new win.Event("click", { bubbles: true, cancelable: true }), { button: 0 }),
+      );
+    };
+    const selected = (label: string, note: string) => {
+      for (const group of [".hero-stories", ".cb-stories", ".pg-stories"]) {
+        const chosen = doc.querySelectorAll(`${group} [aria-pressed=true]`);
+        expect([...chosen].map((b) => b.textContent)).toEqual([label]);
+      }
+      expect(doc.getElementById("cb-lab")?.hidden).toBe(label === "Daily life");
+      expect(doc.getElementById("pg-note")?.textContent).toBe(note);
+    };
+    return { doc, click, selected, history, location, resize };
+  }
+
+  function expectView(doc: Document, view: string) {
+    expect(doc.querySelector(".pg-body")?.getAttribute("data-view")).toBe(view);
+    const buttons = [...doc.querySelectorAll(".pg-views button")];
+    expect(buttons.map((b) => b.getAttribute("aria-pressed"))).toEqual(
+      buttons.map((b) => String(b.getAttribute("data-view") === view)),
+    );
+  }
+
+  it("puts Map first in reading and keyboard order before the script runs", () => {
+    const buttons = [...markup().querySelectorAll(".pg-views button")];
+    expect(buttons.map((b) => b.textContent)).toEqual(["Map", "List", "Note"]);
+    expect(buttons.every((b) => !b.hasAttribute("tabindex"))).toBe(true);
+  });
+
+  it("selects Map in the initial markup", () => {
+    expectView(markup(), "map");
+  });
+
+  it("opens on the Lisbon map on narrow screens", () => {
+    const { doc } = open("", null, true);
+    expectView(doc, "map");
+    expect(doc.querySelectorAll(".pg-pin")).toHaveLength(10);
+  });
+
+  it("opens a direct note link on a phone and returns to its notebook map on Start over", () => {
+    const { doc, click, selected } = open("#pg-guitar-lesson-p13", null, true);
+    expectView(doc, "note");
+    selected("Research", "Ruth says to slow down");
+    expect(doc.querySelector(".pg-mark")?.textContent).toContain("Slow down");
+    click("#playground [data-reset]");
+    selected("Research", "Marathons and patience");
+    expectView(doc, "map");
+  });
+
+  it.each([".hero-stories", ".cb-stories", ".pg-stories"])(
+    "opens each notebook on Map when switching through %s on a phone",
+    (group) => {
+      const { doc, click } = open("#pg-dads-cafe-p3", null, true);
+      click(`${group} button:last-child`);
+      expectView(doc, "map");
+      click(".pg-views [data-view=list]");
+      click(`${group} button:first-child`);
+      expectView(doc, "map");
+      expect(doc.getElementById("pg-note")?.textContent).toBe("Dad’s café");
+    },
+  );
+
+  it("goes Back to Map even when the first question opens the already selected passage", () => {
+    const { doc, click } = open("", null, true);
+    click(".pg-actions button:first-child");
+    expectView(doc, "note");
+    click("#playground [data-back]");
+    expectView(doc, "map");
+  });
+
+  it("restores Map, List and Note on Back and keeps an opened note across width changes", () => {
+    const { doc, click, resize, history } = open("", null, true);
+    click(".pg-views [data-view=map]");
+    click(".pg-pin");
+    expectView(doc, "note");
+    history.back();
+    expectView(doc, "map");
+    click(".pg-views [data-view=list]");
+    click(".pg-dots .pg-item");
+    expectView(doc, "note");
+    resize(false);
+    expectView(doc, "list");
+    resize(true);
+    expectView(doc, "note");
+    click("#playground [data-back]");
+    expectView(doc, "list");
+    click(".pg-actions button:first-child");
+    click(".pg-copy a");
+    expectView(doc, "note");
+    expect(doc.getElementById("pg-note")?.textContent).toBe("The train to Sintra");
+    history.back();
+    expectView(doc, "note");
+    expect(doc.getElementById("pg-note")?.textContent).toBe("The weekend plan");
+    history.back();
+    expectView(doc, "list");
+  });
+
+  it("uses the Lisbon notebook first and shares each choice across all three controls", () => {
+    const { doc, click, selected } = open();
+    selected("Daily life", "The weekend plan");
+    expect(doc.getElementById("pg-title")?.textContent).toBe("A weekend in Lisbon");
+    expect(
+      doc.querySelector("#playground input, #playground details, #playground dialog"),
+    ).toBeNull();
+    expect(doc.querySelector(".pg-copy")?.textContent).toContain("Sophie");
+    expect(doc.querySelectorAll(".pg-pin")).toHaveLength(10);
+    expect(doc.querySelectorAll(".pg-hit")).toHaveLength(11);
+    for (const group of [".hero-stories", ".cb-stories", ".pg-stories"]) {
+      click(`${group} button:last-child`);
+      selected("Research", "Marathons and patience");
+      expect(doc.querySelectorAll(".pg-hit")).toHaveLength(10);
+      click(`${group} button:first-child`);
+      selected("Daily life", "The weekend plan");
+    }
+    click(".pg-actions button:nth-child(3)");
+    selected("Daily life", "Dad’s café");
+    expect(doc.querySelector(".pg-mark")?.textContent).toContain("chipped tail");
+    click(".cb-stories button:last-child");
+    click(".pg-stories button:first-child");
+    selected("Daily life", "Dad’s café");
+  });
+
+  it.each([".hero-stories", ".cb-stories", ".pg-stories"])(
+    "writes a link to the selected notebook when switching through %s",
+    (group) => {
+      const daily = "#pg-weekend-plan-p3";
+      const research = "#pg-marathon-and-patience-p10";
+      const page = open(daily);
+      page.click(`${group} button:last-child`);
+      expect(page.location.hash).toBe(research);
+      open(page.location.hash, page.history.state).selected("Research", "Marathons and patience");
+      const shared = open(page.location.hash);
+      shared.selected("Research", "Marathons and patience");
+      shared.click(`${group} button:first-child`);
+      expect(shared.location.hash).toBe(daily);
+      open(shared.location.hash).selected("Daily life", "The weekend plan");
+    },
+  );
+
+  it.each(["#research", "#command-bar"])(
+    "keeps the chosen notebook after Back and reload from %s",
+    (hash) => {
+      const { click, selected, history, location } = open(hash);
+      const daily = hash === "#research";
+      const original = () =>
+        selected(
+          daily ? "Research" : "Daily life",
+          daily ? "Marathons and patience" : "The weekend plan",
+        );
+      original();
+      click(daily ? ".hero-stories button:first-child" : ".cb-stories button:last-child");
+      click(".pg-actions button:nth-child(2)");
+      click("#playground [data-back]");
+      selected(
+        daily ? "Daily life" : "Research",
+        daily ? "The weekend plan" : "Marathons and patience",
+      );
+      click(daily ? ".hero-stories button:last-child" : ".cb-stories button:first-child");
+      original();
+      open(location.hash, history.state).selected(
+        daily ? "Research" : "Daily life",
+        daily ? "Marathons and patience" : "The weekend plan",
+      );
+    },
+  );
+});
+
+describe("the Day 0 website copy", () => {
+  it("explains the official local address on the install page", () => {
+    const doc = parseHTML(readFileSync(join(pub, "install.html"), "utf8")).document;
+    const copy = doc.querySelector(".after")?.textContent?.replace(/\s+/g, " ");
+    expect(copy).toContain(
+      "If you choose to start Pompom automatically, your browser opens https://pompom.localhost:4747 after setup. This is Pompom's official address. localhost means your own computer, so the page comes from there and not from the internet. The number at the end may differ if someone else on the computer uses Pompom too.",
+    );
+    expect(doc.querySelector("main")?.textContent).not.toMatch(/safe to use/i);
+  });
+
+  it("explains how to connect the three apps in Settings", () => {
+    const row = [...markup().querySelectorAll(".feature-list li")].find(
+      (li) => li.querySelector("b")?.textContent === "Bring your own AI",
+    );
+    expect(row?.querySelector(".tag.now")?.textContent).toBe("Now");
+    expect(row?.querySelector("p")?.textContent).toBe(
+      "Connect Claude Desktop, Codex or Antigravity in Pompom’s Settings, or any tool that speaks MCP. They can read your notes and add their own, but never change yours. Private notes stay out unless you say so.",
+    );
+  });
+
+  it("marks find and replace with patterns as available now", () => {
+    const row = [...markup().querySelectorAll(".point h3")].find((h) =>
+      h.textContent?.startsWith("Find and replace, with patterns"),
+    );
+    expect(row?.querySelector(".tag.now")?.textContent).toBe("Now");
+  });
+
+  it("keeps the Topics description but marks it Coming", () => {
+    const heading = [...markup().querySelectorAll(".point h3")].find((h) =>
+      h.textContent?.startsWith("Topics, named for you"),
+    );
+    expect(heading?.querySelector(".tag.coming")?.textContent).toBe("Coming");
+    expect(heading?.nextElementSibling?.textContent).toBe(
+      "Notes grouped by what they are about, each group named in whichever language you wrote it.",
+    );
+  });
+
+  it("leads with Pompom's versions and gives the requirements for older ones separately", () => {
+    const history = markup().querySelector("#history");
+    expect(history?.querySelector("h3")?.textContent).toBe("Go back, in plain words.");
+    expect(history?.querySelector(".intro")?.textContent).toBe(
+      "Pompom keeps a version each time you finish writing in a note. It says what changed, so you can find the one you want and bring it back. For the past week, it keeps every save too.",
+    );
+    expect(history?.querySelector("small")?.textContent).toBe(
+      "Versions older than a week need Git 2.41 or later and, on a Mac, macOS 15.6 or later.",
+    );
+    expect(history?.querySelector(".feature-list")?.textContent).toContain(
+      "Pompom keeps the current version too.",
+    );
+    expect(history?.textContent).not.toMatch(/every version of every note/i);
+  });
 });

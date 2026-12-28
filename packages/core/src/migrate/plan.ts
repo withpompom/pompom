@@ -8,7 +8,9 @@ import { LinkResolver, type NoteNames } from "../links/resolve.ts";
 import { hidesProperties, type LinkRef, parseNote, privacyTags } from "../markdown/parse.ts";
 import { propertiesAt } from "../markdown/properties-at.ts";
 import { noteMarkedAsScreenshot } from "../privacy/classify.ts";
+import { defuseRepeats } from "../tasks/repeat.ts";
 import { clashKey } from "../vault/paths.ts";
+import { isBlankNote } from "../vault/settings.ts";
 import { SOURCE_NAME, type SourceKind } from "./kinds.ts";
 import { dateFromPath, dayFromName } from "./moment.ts";
 import type { ObsidianSettings } from "./obsidian.ts";
@@ -58,8 +60,12 @@ export interface PlannedFile {
   size: number;
   /** The hash of the source's bytes when read: checked again as it is copied. */
   hash: string;
+  /** For a note whose repeat markers become plain words as it is written (apply.ts, arriving): the hash it then has. */
+  plainHash?: string;
   /** The day it is the daily note of. */
   day?: string;
+  /** It goes in the place of the day's own note here, which has no words yet: that note's hash. */
+  fills?: string;
   /** For a note whose text changes on the way in (links rewritten): the new text. */
   text?: string;
   /** Whether the note has open tasks: they stay quiet unless its folder may remind. */
@@ -248,6 +254,7 @@ function buildPlan(input: PlanInput, spool: Spool): Plan {
   // 1. Read every note once: its text, links, tags and aliases.
   const notes = new Map<string, { text: string; parsed: Summary; hash: string }>();
   const hashes = new Map<string, string>();
+  const plainHashes = new Map<string, string>();
   const suggestFolders = new Set<string>();
   const suggestTags = new Set<string>();
   let wordMatches = 0;
@@ -264,6 +271,8 @@ function buildPlan(input: PlanInput, spool: Spool): Plan {
     const hash = hashOf(bytes);
     hashes.set(f.path, hash);
     const text = bytes.toString("utf8");
+    const plain = text.includes("🔁") ? defuseRepeats(text) : text;
+    if (plain !== text) plainHashes.set(f.path, hashOf(Buffer.from(plain, "utf8")));
     const parsed = parseNote(f.path, text);
     if (noteMarkedAsScreenshot(parsed)) marked.add(f.path);
     const summary: Summary = {
@@ -480,7 +489,20 @@ function buildPlan(input: PlanInput, spool: Spool): Plan {
         why = "inert";
       }
     }
-    if (taken(target)) {
+    // A day opened and nothing written in it: the arriving note is the day's, not a second one.
+    const there =
+      day !== undefined &&
+      target === `Daily/${day}.md` &&
+      !planned.has(key(target)) &&
+      existing.has(key(target)) &&
+      vault.files.includes(target)
+        ? vault.read(target)
+        : undefined;
+    const fills =
+      typeof there === "string" && isBlankNote(there)
+        ? hashOf(Buffer.from(there, "utf8"))
+        : undefined;
+    if (taken(target) && !fills) {
       const free = numbered(target, taken);
       if (day) dayClashes.push({ day, kept: free, first: target });
       target = free;
@@ -495,7 +517,9 @@ function buildPlan(input: PlanInput, spool: Spool): Plan {
       private: priv,
       size: f.size,
       hash: hashes.get(f.path) as string,
+      ...(plainHashes.has(f.path) ? { plainHash: plainHashes.get(f.path) as string } : {}),
       ...(day ? { day } : {}),
+      ...(fills ? { fills } : {}),
       ...(why ? { renamed: why } : {}),
       ...(notes.get(f.path)?.parsed.tasks.some((t) => !t.done) ? { tasks: true } : {}),
     };
@@ -529,12 +553,20 @@ function buildPlan(input: PlanInput, spool: Spool): Plan {
       LinkResolver.keyOf(nameOf(f.target)),
       ...(notes.get(f.source)?.parsed.aliases ?? []).map((a) => LinkResolver.keyOf(a)),
     ]);
+  // The vault as it will be: a blank day's note gives its place to the one arriving.
+  const resolverAfter = () => {
+    const filled = new Set(files.filter((f) => f.fills).map((f) => f.target));
+    return new LinkResolver(
+      [...vault.files.filter((p) => !filled.has(p)), ...files.map((f) => f.target)],
+      [
+        ...vault.notes.filter((n) => !filled.has(n.path)),
+        ...files.filter((f) => f.kind === "note").map((f) => namesOf(f, notes)),
+      ],
+    );
+  };
   const byName = new Set<string>();
   const checkExisting = () => {
-    const after = new LinkResolver(
-      [...vault.files, ...files.map((f) => f.target)],
-      [...vault.notes, ...files.filter((f) => f.kind === "note").map((f) => namesOf(f, notes))],
-    );
+    const after = resolverAfter();
     const found: Report["needs"]["existingLinks"] = [];
     byName.clear();
     for (const path of vault.linkSources([...new Set(arrivingNames(files))])) {
@@ -567,6 +599,7 @@ function buildPlan(input: PlanInput, spool: Spool): Plan {
         f.target = taken(wanted) ? numbered(wanted, taken) : wanted;
         planned.add(key(f.target));
         f.renamed = "existing link";
+        delete f.fills;
         renamed.push({ from: f.source, to: f.target, why: "existing link" });
       }
     existingLinks = checkExisting();
@@ -575,10 +608,7 @@ function buildPlan(input: PlanInput, spool: Spool): Plan {
   // 4. Every link, resolved in the source as Obsidian reads it (aliases never resolve there) and in
   // the vault as it will be; where they differ, rewritten to reach what it reached.
   const bySource = new Map(files.map((f) => [f.source, f]));
-  const vaultAfter = new LinkResolver(
-    [...vault.files, ...files.map((f) => f.target)],
-    [...vault.notes, ...files.filter((f) => f.kind === "note").map((f) => namesOf(f, notes))],
-  );
+  const vaultAfter = resolverAfter();
   const missingLinks: Report["needs"]["missingLinks"] = [];
   const unclearLinks: Report["needs"]["unclearLinks"] = [];
   let linksRewritten = 0;
@@ -857,6 +887,7 @@ function tokenOf(
   for (const f of listing.files) h.update(`${f.path}\0${f.size}\0${f.mtimeMs}\0${f.ino}\n`);
   for (const s of settings.read) h.update(`${s.path}\0${s.text}\n`);
   h.update(JSON.stringify(choices));
-  for (const f of files) h.update(`${f.source}\0${f.target}\0${f.hash}\n`);
+  for (const f of files)
+    h.update(`${f.source}\0${f.target}\0${f.hash}${f.fills ? `\0${f.fills}` : ""}\n`);
   return h.digest("hex").slice(0, 32);
 }

@@ -450,6 +450,18 @@ describe("Clip this page", () => {
     expect(safeName("   ")).toBe("Clipped page");
     expect(safeName(".hidden.")).toBe("hidden");
     expect(safeName("CON")).toBe("CON (page)");
+    // Nor a name an AI tool reads as its instructions (18 December 2026).
+    for (const n of [
+      "CLAUDE",
+      "Agents",
+      "gemini",
+      "CLAUDE.local",
+      "AGENTS.override",
+      "AGENTſ",
+      "AGENTS\u200d",
+    ])
+      expect(safeName(n)).toBe(`${n} (page)`);
+    expect(safeName("Claude and the sea")).toBe("Claude and the sea");
     expect(safeName("仓鼠：夜里的小动物")).toBe("仓鼠：夜里的小动物");
   });
 });

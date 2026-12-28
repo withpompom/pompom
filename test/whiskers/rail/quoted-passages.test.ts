@@ -328,7 +328,7 @@ const adapters: Record<string, Check> = {
         expect.soft(hit.title, `${at}/${n.path}: title`).toBe(n.title);
         expect.soft(hit.folder, `${at}/${n.path}: distinguishing folder`).toBe(dirname(n.path));
         expect.soft(hit.passage.headingPath, `${at}/${n.path}: heading path`).toEqual(trail(n));
-        pairs(hit.passage.text, n, `${at}/${n.path}`);
+        pairs((hit.passage.shown ?? hit.passage).text, n, `${at}/${n.path}`);
       }
     }
   },
@@ -339,7 +339,7 @@ const adapters: Record<string, Check> = {
       const row = out.matches[0];
       if (!row) throw new Error(`${at}/${n.path}: no table match`);
       expect.soft(row.headingPath, `${at}/${n.path}: heading path`).toEqual(trail(n));
-      pairs(row.text, n, `${at}/${n.path}`);
+      pairs((row.shown ?? row).text, n, `${at}/${n.path}`);
     }
   },
   "search/search.ts#around": (at) => {

@@ -100,10 +100,12 @@ describe("Unlinked mentions in the rail (23 November 2026)", () => {
         .toBe("# Dentist\n\n[[Elena]] asked for a check before the holidays.\n");
       // What was linked, in words, never the link's brackets.
       await expect
-        .poll(() => section.locator(".mention-linked").textContent())
+        .poll(() => section.locator(".mention-linked").textContent(), { timeout: 10_000 })
         .toBe("Linked “Elena” in Dentist. Undo");
       const undo = section.locator(".mention-linked").getByRole("button", { name: "Undo" });
-      await expect.poll(() => undo.evaluate((b) => b === document.activeElement)).toBe(true);
+      await expect
+        .poll(() => undo.evaluate((b) => b === document.activeElement), { timeout: 10_000 })
+        .toBe(true);
       await w.page.evaluate(() => {
         window.requestAnimationFrame = (
           window as unknown as { ownFrame: typeof requestAnimationFrame }
@@ -115,6 +117,9 @@ describe("Unlinked mentions in the rail (23 November 2026)", () => {
       await expect.poll(() => cards.count(), { timeout: 15_000 }).toBe(2);
       expect(w.problems).toEqual([]);
     } finally {
+      // Cut short, it left the mention linked, and the next test waited for a card that never came.
+      writeFileSync(join(h.vault, "Family/Dentist.md"), WORDS_NOTE);
+      await h.server.host.syncFiles(["Family/Dentist.md"]);
       await w.page.close();
     }
   });

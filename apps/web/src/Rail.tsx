@@ -4,8 +4,18 @@
 // strip at the card's edge, and the strip opens it as a drawer over the note, with no reflow of the
 // text. On a phone the strip is a row under the note. The rail
 // comes back beside the note by itself as the page widens.
-import { type ReactNode, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import {
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { countMark } from "./countSource.ts";
+import { imeEvent } from "./live/ime.ts";
+import { closePreview } from "./route.ts";
 
 /**
  * The note's card with its text at the full measure, 80ch of the note's 18 px type (816 px, 25 November 2026: "80ch everywhere it fits"; the card's margins 132 px), the gap, and the rail's
@@ -45,12 +55,19 @@ let pageFold: Fold = "";
 export function Rail({
   label,
   count,
+  preview,
   children,
 }: {
   /** What the rail holds, in plain words: the strip's label and the drawer's title. */
   label: string;
   /** A number worth seeing on the strip, such as the backlinks. */
   count?: number | undefined;
+  /**
+   * A note previewed in the rail: what was asked for (the note, and the place in it). Folded, the rail opens as its drawer to show it, the focus and the caret staying
+   * where they are; the drawer shut, the preview is closed with it, so it can be asked for again
+   * (17 December 2026: it opened out of sight in the folded rail).
+   */
+  preview?: string | undefined;
   children: ReactNode;
 }) {
   const id = useId();
@@ -58,6 +75,23 @@ export function Rail({
   const strip = useRef<HTMLButtonElement>(null);
   const [fold, setFold] = useState<Fold>(pageFold);
   const [open, setOpen] = useState(false);
+  /** The drawer was opened by a preview: the focus stayed where it was. */
+  const forPreview = useRef(false);
+  const isOpen = useRef(open);
+  isOpen.current = open;
+  /** What had the focus as a preview opened the drawer: Escape there closes the preview too. */
+  const askedFrom = useRef<Element | null>(null);
+  const previewed = useRef(false);
+  previewed.current = preview !== undefined;
+  /** Shuts the drawer, and the preview in it. `toStrip`: by a key or its button, not a click away. */
+  const shutDrawer = useCallback((toStrip: boolean) => {
+    const at = document.activeElement;
+    if (toStrip && (!forPreview.current || aside.current?.contains(at)))
+      strip.current?.focus({ preventScroll: true });
+    forPreview.current = false;
+    setOpen(false);
+    if (previewed.current) closePreview();
+  }, []);
 
   // The page's own width decides, measured before paint so a narrow window never shows the rail
   // beside first. The layout carries the fold, so its columns follow (styles.css, "The side rail").
@@ -82,33 +116,74 @@ export function Rail({
 
   // Back beside the note, the drawer has nothing to be.
   useEffect(() => {
-    if (!fold) setOpen(false);
+    if (fold) return;
+    setOpen(false);
+    forPreview.current = false;
   }, [fold]);
 
-  // Open: the focus goes in; Escape or a click outside closes it, and the focus returns to the strip.
+  // A preview asked for is seen at once, and stays seen as the window narrows. Read from the page's
+  // own fold too, as the first one measured is not drawn yet; and after the effect above, which
+  // would shut it again.
+  useEffect(() => {
+    if (preview === undefined) {
+      // Closed by its own button: a drawer opened only for it goes too.
+      if (forPreview.current) setOpen(false);
+      forPreview.current = false;
+    } else if ((fold || pageFold) && !isOpen.current) {
+      forPreview.current = true;
+      askedFrom.current = document.activeElement;
+      setOpen(true);
+    } else if (forPreview.current) {
+      // Another asked for with the drawer still open: Escape works where this one was asked.
+      askedFrom.current = document.activeElement;
+    }
+  }, [preview, fold]);
+  // In a drawer already open and scrolled down, the preview is brought into sight.
+  useEffect(() => {
+    if (open && preview !== undefined)
+      aside.current?.querySelector(".peek")?.scrollIntoView({ block: "nearest" });
+  }, [open, preview]);
+
+  // Open: the focus goes in, unless it opened for a preview, read beside the words being written.
+  // Escape or a click outside closes it, and the focus returns to the strip.
   useEffect(() => {
     if (!open) return;
-    aside.current?.querySelector<HTMLElement>(".rail-close")?.focus({ preventScroll: true });
+    if (!forPreview.current)
+      aside.current?.querySelector<HTMLElement>(".rail-close")?.focus({ preventScroll: true });
     const key = (e: KeyboardEvent) => {
-      if (e.key !== "Escape" || e.defaultPrevented || e.isComposing) return;
+      if (e.key !== "Escape" || e.defaultPrevented || imeEvent(e)) return;
       // In the drawer, or nowhere (a click on its plain words leaves the focus on the page).
       const at = document.activeElement;
       if (at && at !== document.body && !aside.current?.contains(at)) return;
       e.preventDefault();
-      setOpen(false);
-      strip.current?.focus({ preventScroll: true });
+      shutDrawer(true);
+    };
+    // Opened for a preview, with the focus still in the note, writing or come to rest since, or on
+    // the row it was asked from: Escape closes the preview first, and the next one is the note's
+    // own. A suggestion list open there has its Escape before that.
+    const keyInNote = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || imeEvent(e) || !forPreview.current) return;
+      const at = e.target as Element | null;
+      const inNote = at?.closest?.(".note-card .cm-content") || at?.matches?.(".note-card");
+      if (at !== askedFrom.current && !inNote) return;
+      if (document.querySelector(".cm-tooltip-autocomplete")) return;
+      e.preventDefault();
+      e.stopPropagation();
+      shutDrawer(true);
     };
     const away = (e: MouseEvent) => {
       const t = e.target as Node;
-      if (!aside.current?.contains(t) && !strip.current?.contains(t)) setOpen(false);
+      if (!aside.current?.contains(t) && !strip.current?.contains(t)) shutDrawer(false);
     };
     window.addEventListener("keydown", key);
+    window.addEventListener("keydown", keyInNote, { capture: true });
     window.addEventListener("mousedown", away);
     return () => {
       window.removeEventListener("keydown", key);
+      window.removeEventListener("keydown", keyInNote, { capture: true });
       window.removeEventListener("mousedown", away);
     };
-  }, [open]);
+  }, [open, shutDrawer]);
 
   const shut = fold !== "" && !open;
   return (
@@ -120,7 +195,7 @@ export function Rail({
           className="rail-strip"
           aria-expanded={open}
           aria-controls={id}
-          onClick={() => setOpen((o) => !o)}
+          onClick={() => (open ? shutDrawer(true) : setOpen(true))}
         >
           <span className="rail-strip-label">{label}</span>
           {count ? (
@@ -133,7 +208,7 @@ export function Rail({
       <aside
         ref={aside}
         id={id}
-        className={`rail${fold ? " folded" : ""}${open ? " open" : ""}`}
+        className={`rail${fold ? " folded" : ""}${open ? " open" : ""}${preview ? " previewing" : ""}`}
         aria-label={fold ? label : undefined}
         // Folded and shut, the rail keeps its state (history, related notes) but takes no focus.
         {...(shut ? { inert: true } : {})}
@@ -145,10 +220,7 @@ export function Rail({
               type="button"
               className="rail-close"
               aria-label="Close"
-              onClick={() => {
-                setOpen(false);
-                strip.current?.focus({ preventScroll: true });
-              }}
+              onClick={() => shutDrawer(true)}
             >
               ×
             </button>

@@ -9,8 +9,10 @@
 import { createHash } from "node:crypto";
 import {
   type Dep,
+  depKey,
   depPrivacy,
   HISTORY_CHANGED,
+  type LinkPass,
   privacyNow,
   screenshotText,
 } from "../privacy/boundary.ts";
@@ -87,18 +89,50 @@ const sameNote = (path: string, text: string, who: OriginIdentity) =>
   hashOf(text) === who.hash &&
   (who.id === undefined || noteFacts(path, text).id === who.id);
 
+/** Whether a link's target says anything once decoded, as the resolver reads it. */
+const reaches = (to: string): boolean => {
+  try {
+    return decodeURIComponent(to).trim() !== "";
+  } catch {
+    return to.trim() !== "";
+  }
+};
+
 /**
  * The notes a turn's receipt says it depended on: every item's sources (with the paragraph a
  * passage gave, so a note with no id is known again), the notes behind any history it carried,
- * and the receipt's own list of every note. Null when the receipt is not exactly that shape, which
- * counts as not public.
+ * the links its answer names, and the receipt's own list of every note. Null when the receipt is
+ * not exactly that shape, which counts as not public.
  */
 export function depsOf(sent: unknown): Dep[] | null {
   const isList = (x: unknown): x is unknown[] => Array.isArray(x) && x.length <= 10_000;
   if (typeof sent !== "object" || sent === null) return null;
-  const { items, sources } = sent as { items?: unknown; sources?: unknown };
-  if (!isList(items) || !isList(sources)) return null;
+  const {
+    items,
+    sources,
+    links = [],
+  } = sent as { items?: unknown; sources?: unknown; links?: unknown };
+  if (!isList(items) || !isList(sources) || !isList(links)) return null;
   const out: Dep[] = [];
+  const link = (l: Record<string, unknown>): boolean => {
+    const { from, to, markdown, words, at, id, hash } = l;
+    // An empty target would lead to the note it stands in, and pass as public.
+    if (typeof from !== "string" || !from || typeof to !== "string" || !reaches(to)) return false;
+    if (typeof words !== "string") return false;
+    for (const x of [at, id, hash])
+      if (x !== undefined && (typeof x !== "string" || !x)) return false;
+    out.push({
+      path: from,
+      kind: "link",
+      to,
+      words,
+      ...(markdown === true ? { markdown: true as const } : {}),
+      ...(typeof at === "string" ? { at } : {}),
+      ...(typeof id === "string" ? { id } : {}),
+      ...(typeof hash === "string" ? { hash } : {}),
+    });
+    return true;
+  };
   const dep = (d: unknown, para?: string): boolean => {
     if (typeof d !== "object" || d === null) return false;
     const { path, id, hash, kind } = d as {
@@ -160,14 +194,14 @@ export function depsOf(sent: unknown): Dep[] | null {
   }
   // The receipt's own list of every note is checked too, each entry on its own identity.
   for (const d of sources) if (!dep(d)) return null;
+  for (const l of links) if (!link((l ?? {}) as Record<string, unknown>)) return null;
   return uniqueDeps(out);
 }
 
 /** Each dependency once: earlier turns' notes are carried into later ones, and must not pile up. */
 export function uniqueDeps(deps: Dep[]): Dep[] {
   const seen = new Map<string, Dep>();
-  for (const d of deps)
-    seen.set(JSON.stringify([d.path, d.id ?? "", d.hash ?? "", d.para ?? "", d.kind ?? ""]), d);
+  for (const d of deps) seen.set(depKey(d), d);
   return [...seen.values()];
 }
 
@@ -206,16 +240,17 @@ function checkChainOnce(
   screenshots: ScreenshotsRule,
 ): TurnStatus[] {
   const seen = new Map<string, Privacy>();
+  const links: LinkPass = {};
   let on: boolean | undefined;
   const screenshotsOn = () => {
     on ??= screenshots === "setting" && readPolicy(vault).screenshots;
     return on;
   };
   const privacyOf = (d: Dep) => {
-    const key = JSON.stringify([d.path, d.id ?? "", d.hash ?? "", d.para ?? ""]);
+    const key = depKey(d);
     let p = seen.get(key);
     if (p === undefined) {
-      p = depPrivacy(vault, d, index);
+      p = depPrivacy(vault, d, index, undefined, links);
       seen.set(key, p);
     }
     return p;

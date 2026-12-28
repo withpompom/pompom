@@ -3,8 +3,9 @@
 // property that records the section is Pompom's, and the heading it put there. A note a tab holds
 // unsaved typing in waits for the next start, as night filing waits; so does a change that meets a
 // note changing twice: nothing is lost, the heading only keeps its old name a little longer.
-import { isUtf8 } from "node:buffer";
+
 import { sha256 } from "../write/records.ts";
+import { savedAsUtf8 } from "../write/saved-as-utf8.ts";
 import { type VaultWriter, WriteConflict } from "../write/writer.ts";
 import { SECTION, withSectionRenamed } from "./section.ts";
 
@@ -27,7 +28,7 @@ export function renameOldSections(
       const before = bytes.toString("utf8");
       const text = withSectionRenamed(path, before);
       // Nor one not saved as UTF-8, whose letters it would damage: it keeps the old heading.
-      if (text !== undefined && !isUtf8(bytes)) return [];
+      if (text !== undefined && !savedAsUtf8(bytes)) return [];
       // The writer would refuse the whole change for this one note (`VaultWriter`'s net).
       if (text !== undefined && writer.opens(path, before, text)) {
         skipped.add(path);

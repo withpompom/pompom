@@ -63,7 +63,7 @@ beforeAll(async () => {
 }, 180_000);
 afterAll(async () => {
   await h?.close();
-});
+}, 120_000);
 
 /**
  * Each anchor drawn when the frames end holds its place from its first frame. One not drawn at the

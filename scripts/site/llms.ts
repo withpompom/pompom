@@ -37,6 +37,7 @@ export function llmsFiles(): Record<"llms.txt" | "llms-full.txt", string> {
     "",
     `- [withpompom.com](${SITE}/): what Pompom is, with pictures`,
     `- [Mascot](${SITE}/mascot/): Pompom emoji, stickers, animations and 3D print files`,
+    `- [Privacy](${SITE}/privacy/): what leaves your computer, and when`,
     "",
   ].join("\n");
   return { "llms.txt": index, "llms-full.txt": guideMarkdown(commands, { full: true }) };

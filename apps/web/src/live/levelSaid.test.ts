@@ -1,18 +1,18 @@
 import { markdown, markdownLanguage } from "@codemirror/lang-markdown";
-import { ensureSyntaxTree } from "@codemirror/language";
 import { EditorState, type StateEffect } from "@codemirror/state";
 import { describe, expect, it } from "vitest";
 import { itemDepth, levelWords, sayLevel } from "./levelSaid.ts";
 import { enterEmpty } from "./listKeys.ts";
+import { parsed } from "./parsedForTests.ts";
 
 /** A state with the caret at `|`. */
 function at(marked: string): EditorState {
-  const state = EditorState.create({
+  let state = EditorState.create({
     doc: marked.replace("|", ""),
     selection: { anchor: marked.indexOf("|") },
     extensions: [markdown({ base: markdownLanguage })],
   });
-  ensureSyntaxTree(state, state.doc.length, 5000);
+  state = parsed(state);
   return state;
 }
 

@@ -1,6 +1,6 @@
 // Clip this page on the capture queue (docs/capture-step2-plan.md part F; docs/capture-plan.md
 // sections 3, 4, 5 and 19): an address you chose is fetched by the guarded fetcher, its article
-// read in a worker that can reach nothing, written literally as Markdown, its pictures fetched and
+// read in a process that can reach nothing, written literally as Markdown, its pictures fetched and
 // checked, and staged as a capture of kind `clip`, never in the vault, until you Keep it or Let it
 // go. The queue's checker reads its words as read, its hidden fields for keys of a known shape and
 // the addresses it was fetched at; Keep writes the note and its pictures as one change, like any

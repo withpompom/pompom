@@ -68,7 +68,9 @@ export const chosen = StateField.define<Span | null>({
     if (tr.docChanged) {
       const from = tr.changes.mapPos(v.from, 1);
       const to = tr.changes.mapPos(v.to, -1);
-      if (r.from === from && r.to === to) return { from, to };
+      // Taken away (from past to, or on it), nothing is selected, or the next Backspace took the
+      // block the cursor came to.
+      if (from < to && r.from === from && r.to === to) return { from, to };
       // Moved by Alt-Shift-Up or Down, or the block menu: it stays selected where it went.
       if (tr.isUserEvent("move") && r.to - r.from === v.to - v.from)
         return { from: r.from, to: r.to };
@@ -119,6 +121,9 @@ export const gapAt = StateField.define<number | null>({
   create: () => null,
   update(v, tr) {
     for (const e of tr.effects) if (e.is(setGap)) return e.value;
+    // A source shown from its start stands where the cursor above stood: the editor's own caret shows
+    // again, for the words there.
+    if (tr.effects.some((e) => e.is(openBlock) && e.value)) return null;
     if (v === null || tr.docChanged) return null;
     if (!tr.selection) return v;
     const r = tr.state.selection;
@@ -131,7 +136,8 @@ const CODE = new Set(["InlineCode", "FencedCode", "CodeBlock", "CodeText", "HTML
 
 /**
  * The drawn pictures on the lines from `from` to `to`, as the parser reads them: Markdown's `![…](…)`
- * (over lines, with brackets in its address) and `![[file.png]]`, never inside code.
+ * (over lines, with brackets in its address) and `![[file.png]]`, never inside code; in the order they
+ * stand in the note, whichever way each is written, and never one inside another's title.
  */
 export function picturesIn(state: EditorState, from: number, to: number): Span[] {
   const out: Span[] = [];
@@ -164,9 +170,10 @@ export function picturesIn(state: EditorState, from: number, to: number): Span[]
   for (const m of text.matchAll(/!\[\[([^\]|\n]*)[^\]\n]*\]\]/g)) {
     if (!PICTURE_FILE.test((m[1] ?? "").trim())) continue;
     const at = start + (m.index ?? 0);
-    if (!inCode(at)) out.push({ from: at, to: at + m[0].length });
+    const to = at + m[0].length;
+    if (!inCode(at) && !out.some((p) => p.from < to && p.to > at)) out.push({ from: at, to });
   }
-  return out;
+  return out.sort((a, b) => a.from - b.from);
 }
 
 /** A picture file's own width and height, as the server read them from its first bytes. */

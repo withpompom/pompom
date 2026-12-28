@@ -2,8 +2,10 @@
 // hash this reader has not seen go to the model; a note's vector is the length-weighted average of
 // its passages'. The model itself is behind `Embedder`, so core holds no native code and tests use
 // a small fake.
+
 import { createHash } from "node:crypto";
 import { parseNote } from "../markdown/parse.ts";
+import { withoutCodes } from "../tasks/shown-words.ts";
 import { DIM, quantise, unquantise, weightedMean } from "./maths.ts";
 import { type Count, passagesOf, SCRIPTS } from "./passages.ts";
 import { type NoteRow, type Stats, scriptOfRow, type VectorStore } from "./store.ts";
@@ -84,7 +86,11 @@ export async function readNote(
 }
 
 /** The first words of a passage, for the reason a related note is shown. */
-const preview = (text: string) => (text.length > 160 ? `${text.slice(0, 159)}…` : text);
+/** A passage's first words, cut after its codes are taken out, so none is left half cut. */
+const preview = (text: string) => {
+  const words = withoutCodes(text);
+  return words.length > 160 ? `${words.slice(0, 159)}…` : words;
+};
 
 /** A script's own average needs this many notes (or passages); fewer take the whole vault's. */
 export const MIN_PER_SCRIPT = 10;

@@ -2,7 +2,16 @@
 // store, renewal 30 days before the end, the lock against two terminals, and every authority ever
 // trusted taken out again when replaced.
 import { spawn } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { X509Certificate } from "node:crypto";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -287,6 +296,17 @@ describe("the keys and certificates", () => {
     secrets.map.delete(keyNames(machine).authority);
     await expect(serverTls({ machine, secrets, host: HOST })).rejects.toThrow(NoServerKey);
     await expect(serverTls({ machine, secrets, host: HOST })).rejects.toThrow(/doctor --fix/);
+    // A locked keyring is waited for: doctor --fix makes no new key while it is locked.
+    const locked = async () => {
+      throw new KeyringError(LOCKED);
+    };
+    const asked = serverTls({
+      machine,
+      secrets: { get: locked, lookup: locked, getBytes: locked, set: locked, delete: locked },
+      host: HOST,
+    });
+    await expect(asked).rejects.toMatchObject({ unanswered: true });
+    await expect(asked).rejects.not.toThrow(/doctor --fix/);
     await makeKeys({ machine, secrets, host: HOST });
     await expect(serverTls({ machine, secrets, host: "other.localhost" })).rejects.toThrow(
       /not for other.localhost/,
@@ -346,6 +366,23 @@ describe("keys that belong together", () => {
     const t = await serverTls({ machine, secrets, host: HOST });
     expect(t.renewed).toBe(true);
     expect(await checkKeys(machine, file, secrets)).toEqual({});
+  });
+
+  it("says a store that refuses the renewed key in Pompom's words, never the store's own, which reach the log", async () => {
+    const secrets = memorySecrets();
+    await makeKeys({ machine, secrets, host: HOST });
+    const cert = new X509Certificate(readFileSync(serverFile(machine), "utf8"));
+    const refusing = {
+      ...secrets,
+      set: async () => {
+        throw new Error("SENTINEL from the store");
+      },
+    };
+    const now = new Date(cert.validTo).getTime() - 10 * 86_400_000;
+    const t = await serverTls({ machine, secrets: refusing, host: HOST, now });
+    expect(t.renewed).toBe(false);
+    expect(t.renewFailed).toMatch(/secrets store did not answer/);
+    expect(t.renewFailed).not.toContain("SENTINEL");
   });
 
   it("serves the current certificate while another holds the lock, and renews another time", async () => {
@@ -451,6 +488,32 @@ describe("removal's keys (Windows HTTPS plan, section 8)", () => {
     expect(after === "none" || after === "unreadable" ? after : after.authorities).toEqual([
       expect.objectContaining({ current: false, stores: ["keychain:/test"] }),
     ]);
+  });
+
+  it("says the keyring is locked when that is why a key stays", async () => {
+    const locked = async () => {
+      throw new KeyringError(LOCKED);
+    };
+    const secrets = { get: locked, lookup: locked, getBytes: locked, set: locked, delete: locked };
+    const { left } = await removeHttps({ machine, secrets, trust: fakeTrust() });
+    expect(left).toHaveLength(2);
+    for (const l of left) expect(l).toMatch(/could not be removed .*: the keyring is locked$/);
+  });
+
+  it("never says the keys are gone when no keyring runs to be asked, unless this user never moved", async () => {
+    const none = () => Promise.reject(new NoSecretsStore());
+    const secrets = new SecretService({ backend: { get: none, set: none, delete: none } });
+    // Nothing recorded: the records may have been deleted, and the keys still be there.
+    expect((await removeHttps({ machine, secrets, trust: fakeTrust() })).left).toHaveLength(2);
+    // Recorded as never moved: nothing is in it, so nothing is left.
+    writeHttpsFile(machine, { v: 1, state: "plain", host: HOST, authorities: [] });
+    expect(await removeHttps({ machine, secrets, trust: fakeTrust() })).toEqual({ left: [] });
+    writeHttpsFile(machine, await makeKeys({ machine, secrets: memorySecrets(), host: HOST }));
+    const { left } = await removeHttps({ machine, secrets, trust: fakeTrust() });
+    expect(
+      left.filter((l) => /could not be removed .*: no keyring is running$/.test(l)),
+    ).toHaveLength(2);
+    expect(existsSync(httpsFile(machine))).toBe(true);
   });
 
   it("deletes the keys when the list cannot be read, and says a key it could not remove", async () => {

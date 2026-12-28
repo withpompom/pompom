@@ -15,13 +15,16 @@
 import { propertiesAt } from "../markdown/properties-at.ts";
 import {
   Document,
+  isAlias,
   isMap,
+  isNode,
   isScalar,
   isSeq,
   type Node,
   Pair,
   parseDocument,
   type ToStringOptions,
+  visit,
   YAMLMap,
 } from "../yaml-quiet.ts";
 import { propertiesOf, type YamlMap } from "./diff.ts";
@@ -36,9 +39,10 @@ export interface PropStep {
   after: PropertyMap | null;
   /** One of the bursts chosen to put back. */
   chosen: boolean;
-  /** For a chosen step: the burst's id, the text before it and where that text comes from. */
+  /** For a chosen step: the burst's id, the text before and after it, and where the first comes from. */
   burst?: number;
   beforeText?: string;
+  afterText?: string;
   source?: string;
 }
 
@@ -59,6 +63,10 @@ export interface PropPart {
   place?: "exact" | "end";
   /** Why it is left, placed at the end, or waits for a choice, in plain words. */
   reason?: string;
+  /** A comment goes with it, or does not come back: said in the preview, with its words. */
+  loses?: string;
+  /** Those comments' words. */
+  lost?: string[];
   /** A single value given back over another: the value there now. */
   replaces?: unknown;
   /** The version the value comes from, for the Private rule. */
@@ -75,11 +83,16 @@ export interface PropertyBack {
   parts: PropPart[];
   /** One click: something comes back, every part exactly, nothing left or to choose. */
   exact: boolean;
+  /** What came back was partly a guess (values moved, or alike) or written whole: shown first. */
+  unsure?: boolean;
 }
 
 const GAP_REASON =
   "Some of this note's history could not be read, so its properties are left as they are.";
 const UNREAD_NOW = "The note's properties cannot be read just now, so they are left as they are.";
+
+const referred = (f: string) =>
+  `${f} is tied to another property by a YAML reference, so it is left as it is.`;
 
 const keyOf = (v: unknown) => {
   try {
@@ -106,28 +119,45 @@ export function partWords(p: Pick<PropPart, "field" | "value" | "list" | "replac
   return p.replaces === undefined ? back : `${back}, now ${valueWords(p.replaces)}`;
 }
 
+/** The most pairs of values compared one by one: past it, values between are taken as moved. */
+const MOST_PAIRS = 4_000_000;
+
 /** Pairs of equal values, in order: which items of `a` are still in `b`, by their index in `b`. */
 function align(a: unknown[], b: unknown[]): Map<number, number> {
   const ka = a.map(keyOf);
   const kb = b.map(keyOf);
-  const n = ka.length;
-  const m = kb.length;
-  const L: number[][] = Array.from({ length: n + 1 }, () => new Array<number>(m + 1).fill(0));
-  for (let i = n - 1; i >= 0; i--)
-    for (let j = m - 1; j >= 0; j--)
-      (L[i] as number[])[j] =
-        ka[i] === kb[j]
-          ? ((L[i + 1] as number[])[j + 1] as number) + 1
-          : Math.max((L[i + 1] as number[])[j] as number, (L[i] as number[])[j + 1] as number);
   const out = new Map<number, number>();
   let i = 0;
   let j = 0;
+  while (i < ka.length && j < kb.length && ka[i] === kb[j]) out.set(i++, j++);
+  let n = ka.length;
+  let m = kb.length;
+  if ((n - i) * (m - j) > MOST_PAIRS) {
+    while (n > i && m > j && ka[n - 1] === kb[m - 1]) out.set(--n, --m);
+    if ((n - i) * (m - j) > MOST_PAIRS) return out;
+  }
+  const i0 = i;
+  const j0 = j;
+  const L: number[][] = Array.from({ length: n - i0 + 1 }, () =>
+    new Array<number>(m - j0 + 1).fill(0),
+  );
+  const at = (p: number, q: number) => (L[p - i0] as number[])[q - j0] as number;
+  for (let p = n - 1; p >= i0; p--)
+    for (let q = m - 1; q >= j0; q--)
+      (L[p - i0] as number[])[q - j0] =
+        ka[p] === kb[q] ? at(p + 1, q + 1) + 1 : Math.max(at(p + 1, q), at(p, q + 1));
   while (i < n && j < m) {
-    if (ka[i] === kb[j]) {
-      out.set(i++, j++);
-    } else if (((L[i + 1] as number[])[j] as number) >= ((L[i] as number[])[j + 1] as number)) i++;
+    if (ka[i] === kb[j]) out.set(i++, j++);
+    else if (at(i + 1, j) >= at(i, j + 1)) i++;
     else j++;
   }
+  return out;
+}
+
+/** How many times each value stands in a list. */
+function tally(l: unknown[]): Map<string, number> {
+  const out = new Map<string, number>();
+  for (const v of l) out.set(keyOf(v), (out.get(keyOf(v)) ?? 0) + 1);
   return out;
 }
 
@@ -149,15 +179,126 @@ const yamlOf = (t: string) => {
 };
 const docOf = (yaml: string) => parseDocument(yaml.trim() === "" ? "{}\n" : yaml);
 
+/** A key as the properties read it: a number as its digits, an empty one as no letters. */
+const keyText = (k: unknown) => (isScalar(k) ? String(k.value ?? "") : undefined);
+const pairsOf = (doc: Document, field: string): Pair[] =>
+  isMap(doc.contents) ? doc.contents.items.filter((x) => keyText(x.key) === field) : [];
+/** A field and its value as written. */
+const pairOf = (doc: Document, field: string): Pair | undefined => pairsOf(doc, field)[0];
 /** The node a field had in a version, to clone. */
 function nodeIn(doc: Document, field: string): Node | undefined {
-  const n = doc.get(field, true);
-  return n && typeof n === "object" ? (n as Node) : undefined;
+  const n = pairOf(doc, field)?.value;
+  return isNode(n) ? n : undefined;
 }
+/** Whether a value names itself for another property (`&a`) or stands for another's (`*a`). */
+function tied(n: unknown): boolean {
+  let found = false;
+  if (isNode(n))
+    visit(n, (_, x) => {
+      if (isAlias(x) || (isNode(x) && (x as { anchor?: string }).anchor)) {
+        found = true;
+        return visit.BREAK;
+      }
+    });
+  return found;
+}
+/** Why a field of the note now cannot be written: written twice, or tied to another property. */
+const stuck = (doc: Document, field: string): string | undefined => {
+  const [pair, second] = pairsOf(doc, field);
+  // "1" and 1 read as one field: which of the two is meant cannot be told.
+  if (second) return `${field} is written twice in the properties, so it is left as it is.`;
+  return tied(pair?.key) || tied(pair?.value) ? referred(field) : undefined;
+};
+/** Whether two keys of a map in a value read as one (`1` and `"1"`): as plain values, one is lost. */
+function collides(doc: Document, n: unknown, seen = new Set<unknown>()): boolean {
+  let found = false;
+  if (isNode(n) && !seen.has(n)) {
+    seen.add(n);
+    visit(n, {
+      // What it stands for is copied too.
+      Alias(_, x) {
+        if (collides(doc, x.resolve(doc), seen)) {
+          found = true;
+          return visit.BREAK;
+        }
+      },
+      Map(_, x) {
+        const keys = x.items.map((p) => keyText(p.key) ?? String(p.key));
+        if (new Set(keys).size < keys.length) {
+          found = true;
+          return visit.BREAK;
+        }
+      },
+    });
+  }
+  return found;
+}
+/** Why a field cannot be given back from a version: what it was there, or just after, is two things. */
+const unclear = (then: Document, after: Document, field: string): string | undefined => {
+  if (pairsOf(then, field).length > 1 || pairsOf(after, field).length > 1)
+    return `${field} was written twice in the properties then, so it is left as it is.`;
+  const was = pairOf(then, field)?.value;
+  return tied(was) && collides(then, was)
+    ? `${field} cannot be put back as it was written, so it is left as it is.`
+    : undefined;
+};
+/** A value as it was written; one tied to another property then, as plain values. */
 const cloned = (doc: Document, n: unknown, value: unknown): Node =>
-  n && typeof (n as { clone?: unknown }).clone === "function"
+  n && !tied(n) && typeof (n as { clone?: unknown }).clone === "function"
     ? ((n as { clone: () => Node }).clone() as Node)
-    : (doc.createNode(value) as Node);
+    : (doc.createNode(value, { aliasDuplicateObjects: false }) as Node);
+
+/** Every comment in a value, its own among them, each with its place in it. */
+function comments(n: unknown): string[] {
+  const out: string[] = [];
+  let at = 0;
+  if (isNode(n))
+    visit(n, (_, x) => {
+      at++;
+      if (!isNode(x)) return;
+      if (x.commentBefore) out.push(`${at} above ${x.commentBefore}`);
+      if (x.comment) out.push(`${at} beside ${x.comment}`);
+    });
+  return out;
+}
+/** Such a comment's own words. */
+const commentWords = (c: string) => c.replace(/^\d+ (?:above|beside) /, "").trim();
+/**
+ * The comments a field holds now that it did not hold, at their place, just after the change: yours,
+ * written since. The same words beside a second item are a second comment.
+ */
+function commentedSince(now: Pair | undefined, then: Pair | undefined, own: boolean): string[] {
+  const fresh = (a: unknown, b: unknown) => {
+    const had = new Set(comments(b));
+    return comments(a).filter((c) => !had.has(c));
+  };
+  const beside = own ? undefined : (now?.value as Node | null | undefined)?.comment;
+  return [...(own ? fresh(now?.key, then?.key) : []), ...fresh(now?.value, then?.value)]
+    .filter((c) => !beside || c !== `1 beside ${beside}`)
+    .map(commentWords);
+}
+
+/**
+ * Put a value in place of the one there. The comment beside it stays if it was written, changed or
+ * taken away since the change (`after` is the note just after it); else the old value's own comes
+ * back with it. Returns the comments lost by it: the old one, or those inside the value now.
+ */
+function replaceValue(doc: Document, field: string, node: Node, after: Document): string[] {
+  const pair = pairOf(doc, field);
+  if (!pair) {
+    doc.set(field, node);
+    return [];
+  }
+  const then = pairOf(after, field);
+  const now = (pair.value as Node | null)?.comment || undefined;
+  const lost = commentedSince(pair, then, false);
+  if (now !== ((then?.value as Node | null | undefined)?.comment || undefined)) {
+    if (node.comment && node.comment !== now) lost.push(node.comment.trim());
+    node.comment = now ?? null;
+  }
+  (pair as { value: unknown }).value = node;
+  return lost;
+}
 
 /** Put a field back in the map, after the field that was before it then, or first. */
 function insertPair(doc: Document, field: string, node: Node, order: string[]) {
@@ -167,7 +308,7 @@ function insertPair(doc: Document, field: string, node: Node, order: string[]) {
   let at = 0;
   for (let q = k - 1; q >= 0; q--) {
     const prev = order[q] as string;
-    const idx = map.items.findIndex((p) => isScalar(p.key) && p.key.value === prev);
+    const idx = map.items.findIndex((p) => isScalar(p.key) && keyText(p.key) === prev);
     if (idx >= 0) {
       at = idx + 1;
       break;
@@ -192,7 +333,7 @@ export function propertyBack(
   all = false,
 ): PropertyBack {
   const parts: PropPart[] = [];
-  /** A list's removal read by a guess (values moved, or alike): never made in one click. */
+  /** A list's removal read by a guess (values moved, or alike), or a comment lost: never in one click. */
   let unsure = false;
   const k0 = steps.findIndex((s) => s.chosen);
   if (k0 < 0) return { text: now, edit: null, parts, exact: false };
@@ -209,7 +350,10 @@ export function propertyBack(
     isMap(doc.contents);
   if (yamlOf(now).trim() === "" && isMap(doc.contents)) doc.contents.flow = false;
   const current = (): PropertyMap =>
-    propertiesOf(`---\n${String(doc.toString({ lineWidth: 0 }))}---\n`) ?? {};
+    // Broken properties cannot be written out: every part is left then.
+    !readable
+      ? (nowMap ?? {})
+      : (propertiesOf(`---\n${String(doc.toString({ lineWidth: 0 }))}---\n`) ?? {});
 
   // Worked newest first, each on the note as the later ones left it.
   for (let i = steps.length - 1; i >= k0; i--) {
@@ -220,11 +364,29 @@ export function propertyBack(
     const burst = step.burst ?? 0;
     const source = step.source ?? "";
     const thenDoc = docOf(yamlOf(step.beforeText ?? ""));
+    const afterDoc = docOf(yamlOf(step.afterText ?? ""));
+    /** An old value to write; one tied to another then loses the comments it held. */
+    const old = (n: unknown, value: unknown, p?: PropPart): Node => {
+      const lost = tied(n) ? comments(n).map(commentWords) : [];
+      if (lost.length > 0) unsure = true;
+      if (p) lose(p, lost);
+      return cloned(doc, n, value);
+    };
     const later = steps.slice(i + 1);
+    const held = (f: string) => stuck(doc, f) ?? unclear(thenDoc, afterDoc, f);
     const part = (p: Omit<PropPart, "burst" | "source" | "included">): PropPart => {
       const out: PropPart = { burst, source, included: false, ...p };
       parts.push(out);
       return out;
+    };
+    /** Comments lost with a part: never in one click, and said where the part is shown. */
+    const lose = (p: PropPart, lost: string[]) => {
+      if (lost.length === 0) return;
+      unsure = true;
+      const one = [...new Set([...(p.lost ?? []), ...lost])];
+      p.lost = one;
+      const said = one.map((c) => `“${c.replace(/\s+/g, " ")}”`);
+      p.loses = `The comment${said.length > 1 ? "s" : ""} ${said.join(", ")} beside it will be gone.`;
     };
     // A field gone in this change while another came with the same value: maybe renamed.
     const lookAlike = (f: string) =>
@@ -258,17 +420,20 @@ export function propertyBack(
         else if (gap) part({ ...p0, outcome: "left", reason: GAP_REASON });
         else if (touchedLater || !asLeft)
           part({ ...p0, outcome: "left", reason: `${f} was changed again since.` });
+        else if (held(f)) part({ ...p0, outcome: "left", reason: held(f) as string });
         else {
-          part({ ...p0, outcome: "back" }).included = true;
-          if (!had) doc.delete(f);
-          else {
-            const node = cloned(doc, nodeIn(thenDoc, f), B[f]);
+          const made = part({ ...p0, outcome: "back" });
+          made.included = true;
+          if (!had) {
+            const pair = pairOf(doc, f);
+            lose(made, commentedSince(pair, pairOf(afterDoc, f), true));
             const map = doc.contents;
-            const pair = isMap(map)
-              ? map.items.find((x) => isScalar(x.key) && x.key.value === f)
-              : undefined;
-            if (pair) (pair as { value: unknown }).value = node;
-            else insertPair(doc, f, node, Object.keys(B));
+            if (isMap(map)) map.items = map.items.filter((x) => x !== pair);
+          } else {
+            const node = old(nodeIn(thenDoc, f), B[f], made);
+            if (kept) {
+              lose(made, replaceValue(doc, f, node, afterDoc));
+            } else insertPair(doc, f, node, Object.keys(B));
           }
         }
       }
@@ -296,17 +461,19 @@ export function propertyBack(
         const pairs = align(was, La);
         // Removed: as many of each value as the list has fewer of now, never a value only moved
         // (Codex review: [a, b] to [b, a] removed nothing).
-        const count = (l: unknown[], k: string) => l.filter((x) => keyOf(x) === k).length;
+        const inWas = tally(was);
+        const inLa = tally(La);
         const left = new Map<string, number>();
         const removed: number[] = [];
+        let guess = false;
         for (let p = 0; p < was.length; p++) {
           if (pairs.has(p)) continue;
           const k = keyOf(was[p]);
-          const n = left.get(k) ?? Math.max(0, count(was, k) - count(La, k));
+          const n = left.get(k) ?? Math.max(0, (inWas.get(k) ?? 0) - (inLa.get(k) ?? 0));
           if (n > 0) removed.push(p);
           // Moved within the list, or one of two alike: which one went is a guess, so shown.
-          else unsure = true;
-          if (n > 0 && count(was, k) > 1) unsure = true;
+          else guess = true;
+          if (n > 0 && (inWas.get(k) ?? 0) > 1) guess = true;
           left.set(k, Math.max(0, n - 1));
         }
         if (removed.length === 0) continue;
@@ -346,7 +513,8 @@ export function propertyBack(
                 outcome: "left",
                 reason: `${partWords(p0)} was ${removedAgain ? "removed again" : "changed"} since.`,
               });
-          } else back.push(p);
+          } else if (held(f)) part({ ...p0, outcome: "left", reason: held(f) as string });
+          else back.push(p);
         }
         if (!back.length || !readable) continue;
         // Placed right after its old neighbour where the list is as this change left it.
@@ -355,7 +523,8 @@ export function propertyBack(
           : La.length === 0 && curList === undefined;
         const thenSeq = nodeIn(thenDoc, f);
         const thenItems = isSeq(thenSeq) ? thenSeq.items : [];
-        const clone = (p: number) => cloned(doc, thenItems[p], was[p]);
+        const partOf = new Map<number, PropPart>();
+        const clone = (p: number) => old(thenItems[p], was[p], partOf.get(p));
         const g = !kept ? lookAlike(f) : undefined;
         const chosenBack: number[] = [];
         for (const p of back) {
@@ -374,16 +543,18 @@ export function propertyBack(
           });
           if (g && !also.has(index)) continue;
           made.included = true;
+          partOf.set(p, made);
           chosenBack.push(p);
         }
         back.splice(0, back.length, ...chosenBack);
         if (!back.length) continue;
+        if (guess) unsure = true;
         const curNode = nodeIn(doc, f);
         if (!isSeq(curNode)) {
           // The whole list was removed: it comes back as it was, where it was.
           const whole = back.length === was.length && isSeq(thenSeq);
           const seq = whole
-            ? (cloned(doc, thenSeq, was) as Node)
+            ? old(thenSeq, was, partOf.get(back[0] as number))
             : (doc.createNode(back.map((p) => was[p])) as Node);
           if (!whole && isSeq(seq) && isSeq(thenSeq)) {
             seq.items = back.map((p) => clone(p));
@@ -439,6 +610,7 @@ export function propertyBack(
             ? `${f} was set again since: ${f} is now ${valueWords(cur[f])}.`
             : `${f} was removed since.`,
         });
+      else if (held(f)) part({ ...p0, outcome: "left", reason: held(f) as string });
       else {
         const g = !kept ? lookAlike(f) : undefined;
         const index = parts.length;
@@ -449,14 +621,9 @@ export function propertyBack(
         });
         if (g && !also.has(index)) continue;
         made.included = true;
-        const node = cloned(doc, nodeIn(thenDoc, f), was);
+        const node = old(nodeIn(thenDoc, f), was, made);
         if (has(cur, f)) {
-          const map = doc.contents;
-          const pair = isMap(map)
-            ? map.items.find((x) => isScalar(x.key) && x.key.value === f)
-            : undefined;
-          if (pair) (pair as { value: unknown }).value = node;
-          else doc.set(f, node);
+          lose(made, replaceValue(doc, f, node, afterDoc));
         } else insertPair(doc, f, node, Object.keys(B));
       }
     }
@@ -469,6 +636,12 @@ export function propertyBack(
   const out = written(doc, yamlOf(now), touched);
   // Written whole, the other fields may look different: shown first.
   if (out.whole) unsure = true;
+  const said = commentsAmiss(yamlOf(now), out.yaml, steps, all, parts);
+  const first = parts.find((p) => p.included);
+  if (said !== undefined && first) {
+    unsure = true;
+    first.loses = [first.loses, said].filter(Boolean).join(" ");
+  }
   let yaml = out.yaml;
   if (eol === "\r\n") yaml = yaml.replace(/\r?\n/g, "\r\n");
   const bom = now.startsWith("\uFEFF") ? "\uFEFF" : "";
@@ -479,7 +652,75 @@ export function propertyBack(
   if (at) edit = trimmed(now, edit);
   const text = now.slice(0, edit.from) + edit.insert + now.slice(edit.to);
   const exact = !unsure && parts.every((p) => p.outcome === "back" && p.place !== "end");
-  return { text, edit, parts, exact };
+  return { text, edit, parts, exact, unsure };
+}
+
+/** How often each comment stands in a front matter: one on its own line, one beside a value. */
+function commentCount(yaml: string): Map<string, number> {
+  const count = new Map<string, number>();
+  for (const line of yaml.split(/\r?\n/)) {
+    // Anything that may be a comment, a "#" in a value among them: at worst it is shown first.
+    const own = line.trim();
+    const beside = /[ \t](#.*)$/.exec(own)?.[1];
+    const c = own.startsWith("#") ? own : beside && `beside ${beside}`;
+    if (c !== undefined) count.set(c, (count.get(c) ?? 0) + 1);
+  }
+  return count;
+}
+
+/**
+ * What a put-back does to the comments that it should not, in words for its preview: the YAML
+ * reader gives a comment to the value beside it, so a field written anew may drop one or write it
+ * twice. Undo takes out what the change added and brings what it removed. A put-back takes out
+ * only what the change wrote beside a value. Nothing where every comment came through as it should
+ * (reviews, 24 December 2026); one the parts say already is not said again.
+ */
+function commentsAmiss(
+  now: string,
+  out: string,
+  steps: PropStep[],
+  all: boolean,
+  parts: PropPart[],
+): string | undefined {
+  const is = commentCount(now);
+  const then = commentCount(out);
+  const chosen = steps
+    .filter((s) => s.chosen)
+    .map((s) => ({
+      before: commentCount(yamlOf(s.beforeText ?? "")),
+      after: commentCount(yamlOf(s.afterText ?? "")),
+    }));
+  const known = new Set(parts.flatMap((p) => (p.lost ?? []).map((c) => c.trim())));
+  const say = new Set<string>();
+  const keys = [is, then, ...(all ? chosen.map((c) => c.before) : [])].flatMap((m) => [
+    ...m.keys(),
+  ]);
+  for (const w of new Set(keys)) {
+    const n = is.get(w) ?? 0;
+    const got = then.get(w) ?? 0;
+    let undone = n;
+    let most = n;
+    // Written again since, in the same words: which of them is the change's cannot be told.
+    let either = false;
+    for (const c of chosen) {
+      const was = c.before.get(w) ?? 0;
+      const left = c.after.get(w) ?? 0;
+      undone += was - left;
+      most = Math.max(most, was);
+      if (left > was && n > left) either = true;
+    }
+    undone = Math.max(0, undone);
+    const least = all ? undone : w.startsWith("beside ") ? Math.min(n, undone) : n;
+    if (all) most = undone;
+    const words = w.replace(/^(?:beside )?#+/, "").trim();
+    const name = words === "" ? "A comment" : `The comment “${words.replace(/\s+/g, " ")}”`;
+    if (got < least) {
+      if (known.has(words)) continue;
+      say.add(`${name} ${got < n ? "will be gone, or moved" : "will not come back"}.`);
+    } else if (got > most) say.add(`${name} ${got > 1 ? "will stand there twice" : "will stay"}.`);
+    else if (either) say.add(`${name} stands there more than once, and the wrong one may go.`);
+  }
+  return say.size ? [...say].join(" ") : undefined;
 }
 
 /**
@@ -533,7 +774,7 @@ function written(
   was.items.forEach((p, i) => {
     const end = lead[i + 1] ?? yaml.length;
     const body = yaml.slice(keyLine[i], end);
-    own.set(String((p.key as { value: unknown }).value), {
+    own.set(keyText(p.key) as string, {
       lead: yaml.slice(lead[i], keyLine[i]),
       body: body.endsWith("\n") ? body : `${body}\n`,
     });
@@ -541,7 +782,7 @@ function written(
   try {
     let out = yaml.slice(0, lead[0]);
     for (const pair of map.items) {
-      const key = isScalar(pair.key) ? String(pair.key.value) : undefined;
+      const key = keyText(pair.key);
       const had = key === undefined ? undefined : own.get(key);
       if (had && key !== undefined && !touched.has(key)) {
         out += had.lead + had.body;

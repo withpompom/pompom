@@ -125,6 +125,14 @@ describe("a note's privacy when the settings cannot be read (Stream D, 13 Novemb
   });
 });
 
+it("a note with a link and very many blank lines is drawn at once (24 December 2026)", async () => {
+  put("pompom.yaml", "version: 1\n");
+  put("Blank.md", `[[a]]${"\n".repeat(100_000)}end\n`);
+  const began = performance.now();
+  await render("Blank", "app");
+  expect(performance.now() - began).toBeLessThan(3000);
+}, 60_000);
+
 describe("a link to a daily note, on Pompom's own screens (21 November 2026)", () => {
   it("is its day's address, a place in it kept: the echo's two footer links, a heading, a block, a plain link", async () => {
     put("pompom.yaml", "version: 1\n");

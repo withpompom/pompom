@@ -5,13 +5,16 @@ import {
   mkdtempSync,
   readFileSync,
   realpathSync,
+  renameSync,
   rmSync,
   symlinkSync,
+  unlinkSync,
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterAll, afterEach, beforeEach, expect, test, vi } from "vitest";
+import { parseNote } from "../markdown/parse.ts";
 import { platform } from "../platform/platform.ts";
 import {
   approveClient,
@@ -407,6 +410,78 @@ test("a named app reads public notes, needs the Private warning, and adds its ow
     await expect(
       runForClient(noteAdd, guest, noteAdd.input.parse({ name: "Saved", text: "overwrite" })),
     ).rejects.toThrow(/already/);
+    // Its task lines are words: no task to tick, and nothing that could remind (18 December 2026).
+    const asked = (
+      await runForClient(
+        noteAdd,
+        guest,
+        noteAdd.input.parse({
+          name: "Asked",
+          text: "- [ ] Confirm your details (@2026-12-28 09:00)\n- - [ ] and these\n- [ ] Water 🔁 every day · k7q2xd · 2026-11-02\n",
+        }),
+      )
+    ).output as { path: string };
+    const askedText = readFileSync(join(home, "vault", asked.path), "utf8");
+    expect(askedText).toContain("- \\[ ] Confirm your details (@2026-12-28 09:00)");
+    expect(askedText).toContain("- \\[ ] Water 🔁 every day\n");
+    expect(parseNote("A.md", askedText).tasks).toEqual([]);
+    for (const name of [
+      "CLAUDE",
+      "claude.local",
+      "AGENTS.override",
+      "AGENTſ",
+      "claude.lo\u200dcal",
+    ])
+      await expect(
+        runForClient(noteAdd, guest, noteAdd.input.parse({ name, text: "x" })),
+      ).rejects.toThrow(/kept for instructions/);
+    // The same name in another case or Unicode form is the same note: a plain answer, nothing
+    // written (it failed with "Something went wrong" on a case-blind disk, 26 November 2026).
+    for (const name of ["SAVED", "saved"]) {
+      guest.beforeWrite.length = 0;
+      await expect(
+        runForClient(noteAdd, guest, noteAdd.input.parse({ name, text: "overwrite" })),
+      ).rejects.toThrow(/already has a note/);
+    }
+    // A name on disk in NFD (as another program may write it), asked for in NFC: the same note.
+    const nfd = join(home, "vault", "Agents/Codex", `${"Café".normalize("NFD")}.md`);
+    writeFileSync(nfd, "one\n");
+    guest.beforeWrite.length = 0;
+    await expect(
+      runForClient(noteAdd, guest, noteAdd.input.parse({ name: "Café", text: "two" })),
+    ).rejects.toThrow(/already has a note/);
+    expect(readFileSync(nfd, "utf8")).toBe("one\n");
+    // Greek final sigma: one name to a case-blind system, as the writer counts it.
+    guest.beforeWrite.length = 0;
+    await runForClient(noteAdd, guest, noteAdd.input.parse({ name: "λόγος", text: "one" }));
+    guest.beforeWrite.length = 0;
+    await expect(
+      runForClient(noteAdd, guest, noteAdd.input.parse({ name: "λόγοσ", text: "two" })),
+    ).rejects.toThrow(/already has a note/);
+    expect(readFileSync(join(home, "vault", made.path), "utf8")).toContain("中文 and English.");
+    // The client's folder made a link to Private: a private note's name and a name not there get
+    // the same refusal, so the answer says nothing of what Private holds (Codex review).
+    if (process.platform !== "win32") {
+      const own = join(home, "vault", "Agents/Codex");
+      renameSync(own, `${own}-kept`);
+      symlinkSync(join(home, "vault", "Private"), own);
+      const said: string[] = [];
+      for (const name of ["Secret", "secret", "Nothing here"]) {
+        guest.beforeWrite.length = 0;
+        said.push(
+          await runForClient(noteAdd, guest, noteAdd.input.parse({ name, text: "x" })).then(
+            () => "written",
+            (e: Error) => e.message,
+          ),
+        );
+      }
+      expect(said[0]).not.toBe("written");
+      expect(said).toEqual([said[0], said[0], said[0]]);
+      expect(readFileSync(join(home, "vault", "Private/Secret.md"), "utf8")).toContain("Hidden");
+      unlinkSync(own);
+      renameSync(`${own}-kept`, own);
+    }
+    guest.beforeWrite.length = 0;
     await runForClient(changeUndo, browser, changeUndo.input.parse({ id: made.change }));
     expect(existsSync(join(home, "vault", made.path))).toBe(false);
     await expect(runForClient(command("codex", "disconnect"), guest, {})).rejects.toThrow(

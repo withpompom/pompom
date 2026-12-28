@@ -7,12 +7,15 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 import { BUILD, type Piece } from "../features.ts";
+import { VaultHistory } from "../history/history.ts";
 import { keepThread } from "../models/ask-keep.ts";
 import { type ModelTransport, useTicket } from "../models/call.ts";
 import { runForClient } from "../privacy/egress.ts";
 import { setGrant } from "../privacy/grants.ts";
 import { QuoteFingerprints } from "../privacy/quotes.ts";
 import { Vault } from "../vault/vault.ts";
+import { sha256 } from "../write/records.ts";
+import { VaultWriter } from "../write/writer.ts";
 import {
   askCommand,
   askExport,
@@ -242,6 +245,85 @@ describe("Put in a note", () => {
     // Exactly what was shown, byte for byte, after the note's own words.
     expect(now).toBe(`# Notes\n\nSome notes of mine.\n\n${shown.text}\n`);
     expect(now.startsWith("# Notes\n\nSome notes of mine.\n\nThe friction was halved")).toBe(true);
+  });
+
+  test("a save point of its own, never one with your words just before or after it (24 December 2026)", async () => {
+    const a = await run(askCommand, "browser", { question: "What happened to the gripper?" });
+    const writer = new VaultWriter(new Vault(root), join(dir, "cache"));
+    const history = new VaultHistory(root, join(dir, "cache"), writer.records);
+    try {
+      expect((await history.open()).state).toBe("ready");
+      await history.catchUp();
+      const note = () => readFileSync(join(root, "Notes.md"), "utf8");
+      const type = (text: string) =>
+        writer.write({
+          path: "Notes.md",
+          content: text,
+          expected: sha256(Buffer.from(note())),
+          author: "you",
+          reason: "Edited",
+        });
+      const server = { writer, history };
+      const mine = `${note()}\nMy own paragraph.\n`;
+      type(mine);
+      const shown = await run(
+        askPut,
+        "browser",
+        { thread: a.thread, turn: 1, into: "Notes.md" },
+        server,
+      );
+      await run(askPutAccept, "browser", { id: shown.id }, server);
+      const put = note();
+      type(`${put}\nAnd one after.\n`);
+      await history.flushDue();
+      const log = (await history.log("Notes.md", 3)).reverse();
+      expect(log.map((c) => c.author)).toEqual(["You", "Ask", "You"]);
+      const held = await Promise.all(log.map((c) => history.show(c.commit, "Notes.md")));
+      expect(held.map(String)).toEqual([mine, put, note()]);
+    } finally {
+      await history.close();
+      writer.close();
+    }
+  });
+
+  test("answers as soon as the note is written, however long history then takes (25 December 2026)", async () => {
+    const a = await run(askCommand, "browser", { question: "What happened to the gripper?" });
+    const writer = new VaultWriter(new Vault(root), join(dir, "cache"));
+    const history = new VaultHistory(root, join(dir, "cache"), writer.records);
+    try {
+      expect((await history.open()).state).toBe("ready");
+      await history.catchUp();
+      const server = { writer, history };
+      const into = "Notes.md";
+      const shown = await run(askPut, "browser", { thread: a.thread, turn: 1, into }, server);
+      const flush = history.flushDue.bind(history);
+      let asked = 0;
+      let go = () => {};
+      const held = new Promise<void>((r) => {
+        go = r;
+      });
+      history.flushDue = async (o) => {
+        if (++asked === 2) await held;
+        return flush(o);
+      };
+      const order: string[] = [];
+      const answer = run(askPutAccept, "browser", { id: shown.id }, server).then((r) => {
+        order.push("answered");
+        return r;
+      });
+      // Under the two seconds the accept would wait at most, and as long as a slow computer needs.
+      setTimeout(() => {
+        order.push("history let go");
+        go();
+      }, 1800);
+      expect((await answer).hash).toBe(sha256(readFileSync(join(root, into))));
+      await held;
+      expect(asked).toBe(2);
+      expect(order).toEqual(["answered", "history let go"]);
+    } finally {
+      await history.close();
+      writer.close();
+    }
   });
 
   test("refused when the note, the words or the thread changed since it was shown", async () => {

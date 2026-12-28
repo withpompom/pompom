@@ -50,6 +50,7 @@ import {
 } from "../friends/check.ts";
 import { outRoot } from "../out-dir.ts";
 import { type Needle, readStrings, report, scanArchive, textViews } from "./private-strings.ts";
+import { prunePublicLock, publicLockFindings } from "./public-lock.ts";
 import { MINIMUM_UNIT_FILES, unitInventory } from "./unit-files.ts";
 
 const ROOT = join(import.meta.dirname, "../..");
@@ -458,6 +459,7 @@ export function runExport(options: ExportOptions): number {
       mkdirSync(dirname(join(out, f)), { recursive: true });
       cpSync(join(tree, f), join(out, f), { verbatimSymlinks: true });
     }
+    prunePublicLock(out, selected);
 
     // The notices, and every package's licence accepted.
     // The source's: no system's native parts, which each package's notices name for its own system.
@@ -807,6 +809,8 @@ function checkExport(
   commit: string,
   checkOnly: boolean,
 ): number {
+  const lockFindings = publicLockFindings(out, filesUnder(out));
+  findings.push(...lockFindings);
   const inventory = unitInventory(out);
   const home = join(work, "home");
   const temp = join(work, "tmp");
@@ -955,7 +959,7 @@ function checkExport(
       2,
     )}\n`,
   );
-  return stages.some((s) => s.status !== 0) ? 1 : 0;
+  return (!checkOnly && lockFindings.length) || stages.some((s) => s.status !== 0) ? 1 : 0;
 }
 
 export function main(args = process.argv.slice(2), root?: string): number {

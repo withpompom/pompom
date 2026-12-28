@@ -20,6 +20,7 @@ import {
 import { savedCopy, searchTrash, trashIndexAt } from "../files/trash-index.ts";
 import type { LinkRef } from "../markdown/parse.ts";
 import { parseNote } from "../markdown/parse.ts";
+import { privacyNow } from "../privacy/boundary.ts";
 import { type RenderEnvironment, renderNote } from "../render/render.ts";
 import { pathKey } from "../vault/paths.ts";
 import { WriteConflict } from "../write/writer.ts";
@@ -27,9 +28,14 @@ import type { Context } from "./context.ts";
 import { AUTHOR, READ, trashChanged, WRITE } from "./file-commands.ts";
 import { CommandError, defineCommand, PlainError } from "./registry.ts";
 
-const passage = z.object({
+const words = {
   text: z.string(),
   highlights: z.array(z.tuple([z.number(), z.number()])),
+};
+const passage = z.object({
+  ...words,
+  /** How it is shown, where that differs from the note's own words. */
+  shown: z.object(words).optional(),
   headingPath: z.array(z.string()),
   line: z.number(),
 });
@@ -90,7 +96,7 @@ export const trashSearch = defineCommand({
                     ? "  (removed with other notes)"
                     : `  (in ${r.group.path}, removed with the folder)`
                   : ""
-              }${r.passage.text ? `\n    ${r.passage.text}` : ""}`,
+              }${r.passage.text ? `\n    ${(r.passage.shown ?? r.passage).text}` : ""}`,
           )
           .join("\n"),
 });
@@ -113,7 +119,12 @@ const shown = z.object({
 });
 
 /** Where links point in a preview: drawn as in the app, but the trash's screen does not follow them. */
-const PREVIEW: Pick<RenderEnvironment, "noteHref" | "fileHref" | "tagHref" | "mermaid"> = {
+const PREVIEW: Pick<
+  RenderEnvironment,
+  "noteHref" | "fileHref" | "tagHref" | "mermaid" | "newNotes"
+> = {
+  // Read only: a link to a note that does not exist never offers to make it.
+  newNotes: false,
   noteHref: (p, anchor) =>
     `#/note/${p.split("/").map(encodeURIComponent).join("/")}${anchor ? `?at=${encodeURIComponent(anchor)}` : ""}`,
   fileHref: (p) => `/file/${p.split("/").map(encodeURIComponent).join("/")}`,
@@ -222,9 +233,26 @@ export const trashShow = defineCommand({
         `${pick} in the trash is missing or is not what was saved, so it is not shown.`,
       );
     const vault = ctx.vault();
+    const isPrivate =
+      (pick === undefined ? undefined : entriesOf(d).find((e) => e.path === pick)?.private) ??
+      d.private;
     return showOf(d, pick, bytes, {
       html,
       env: {
+        // A private note inside a public one is shown, marked, so a copy carries its link only, as
+        // on the note's own page (render-command.ts).
+        ...(isPrivate
+          ? {}
+          : {
+              marksPrivate: (p: string) => {
+                try {
+                  const now = vault.readExact(p).toString("utf8");
+                  return privacyNow(vault, p, now, ctx.index()) !== "public";
+                } catch {
+                  return true;
+                }
+              },
+            }),
         resolve: (link, from) => ctx.index().resolver().resolve(link, from),
         read: (p) => {
           try {

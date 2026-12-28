@@ -1,6 +1,6 @@
 # Acknowledgements
 
-To the friends who used Pompom before it was public, and to everyone who has tried the preview since: thank you. You gave it your time, your patience and your honest words, and there is something of yours in what it has become.
+To the friends who used Pompom before it was public, and to everyone who has tried the preview since: thank you. You gave it your time, your patience and your honest words, and there is something of yours in what it has become. Pompom is better because of you.
 
 - AJ
 - [Bichen Shi](https://github.com/claireshi)

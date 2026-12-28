@@ -4,7 +4,6 @@
 // right, as one journalled change. Everything is worked out first, on the texts as read, and read
 // again afterwards (rule 6); if anything would read differently than planned, nothing moves.
 
-import { isUtf8 } from "node:buffer";
 import { createHash } from "node:crypto";
 import type { Nodes } from "mdast";
 import { visit } from "unist-util-visit";
@@ -26,11 +25,20 @@ import {
 import { answerOf } from "../privacy/answers.ts";
 import { classifyNote, type Privacy, type PrivacyPolicy } from "../privacy/classify.ts";
 import type { SearchIndex } from "../search/store.ts";
+import { type DayNames, dayLinkIn, reachIn } from "../tasks/day-link.ts";
 import { reminderKeys } from "../tasks/reminders.ts";
 import { tailStart } from "../tasks/repeat.ts";
-import { dailyPathOf, dayOfPath, placeTasksOnTop, readTasks } from "../tasks/tasks.ts";
+import {
+  dailyPathOf,
+  dayOfPath,
+  isLinkBack,
+  placeTasksOnTop,
+  readTasks,
+  type Task,
+} from "../tasks/tasks.ts";
 import type { ChangeOp } from "../write/journal.ts";
 import { sha256 } from "../write/records.ts";
+import { savedAsUtf8 } from "../write/saved-as-utf8.ts";
 import { guardOf, type VaultWriter } from "../write/writer.ts";
 import { markdownTarget, offsetMap, readsBack, targetSpan, wikiTarget } from "./move.ts";
 
@@ -91,7 +99,11 @@ const fmLinesOf = (text: string) => {
 };
 /** The line ending a note writes: its own when it has one kind, otherwise LF. */
 const endingOf = (text: string) =>
-  text.includes("\r\n") && !/(^|[^\r])\n/.test(text) ? "\r\n" : "\n";
+  text.includes("\r\n") && !/(^|[^\r])\n/.test(text)
+    ? "\r\n"
+    : text.includes("\r") && !text.includes("\n")
+      ? "\r"
+      : "\n";
 const titleOf = (path: string) => path.slice(path.lastIndexOf("/") + 1).replace(/\.md$/i, "");
 const BLOCK_ID = /(?:^|\s)\^([A-Za-z0-9-]+)[ \t]*$/;
 
@@ -156,7 +168,7 @@ const plainLink = (l: LinkRef) =>
   l.source === "body" && !l.embed && !l.display && !l.anchor && l.raw.trim() === l.target;
 
 type BlockMoveDeps = {
-  index: Pick<SearchIndex, "resolver" | "linkSources"> & Partial<Pick<SearchIndex, "privacyByKey">>;
+  index: DayNames & Pick<SearchIndex, "linkSources"> & Partial<Pick<SearchIndex, "privacyByKey">>;
   writer: Pick<VaultWriter, "read">;
   policy: PrivacyPolicy;
 };
@@ -176,8 +188,8 @@ export function planBlockMove(d: BlockMoveDeps, req: BlockMoveRequest): BlockMov
   if (req.expected && req.expected !== sHash) throw REFUSE.changed(source);
   if (req.targetExpected && req.targetExpected !== tHash) throw REFUSE.changed(target);
   // Either way round: a damaged line moved out would be lost in both notes.
-  if (!isUtf8(sBytes)) throw REFUSE.encoding(source);
-  if (!isUtf8(tBytes)) throw REFUSE.encoding(target);
+  if (!savedAsUtf8(sBytes)) throw REFUSE.encoding(source);
+  if (!savedAsUtf8(tBytes)) throw REFUSE.encoding(target);
   const S0 = sBytes.toString("utf8");
   const T0 = tBytes.toString("utf8");
   if (S0.normalize("NFC") !== S0 || T0.normalize("NFC") !== T0) throw REFUSE.unicode();
@@ -463,31 +475,31 @@ export function planBlockMove(d: BlockMoveDeps, req: BlockMoveRequest): BlockMov
   }
 
   // Tasks keep their day; one moved into a daily note takes that day.
-  const resolveFrom = (from: string) => (l: LinkRef) => resolver.resolve(l, from).to ?? undefined;
+  const resolveFrom = (from: string) => reachIn(index, from);
   const tasksBefore = readTasks(source, S0, resolveFrom(source)).filter(
     (t) => !t.done && inUnit(t.line),
   );
   const targetDay = dayOfPath(target);
-  const want = new Map<number, string>();
+  const want = new Map<number, { day: string; was: Task }>();
+  // As `readTasks` reads it: a link to a daily note's path dates a task before the note is made.
+  const dayOf = dayLinkIn(index, target);
+  const dayHere = dayLinkIn(index, source);
   for (const t of tasksBefore) {
     const day = targetDay ?? t.day;
     if (!day) continue;
     const k = t.line - unit.first;
-    want.set(k, day);
+    want.set(k, { day, was: t });
     const lineText = moved[k] as string;
     const lead = /^[ \t]*/.exec(lineText)?.[0] ?? "";
     const body = lineText.slice(lead.length);
-    const links = parseNote("line.md", body).links.filter((l) => l.source !== "property");
-    // As `readTasks` reads it: a link to a daily note's path dates a task before the note is made.
-    const dayOf = (l: LinkRef) => {
-      const to = resolver.resolveTarget(l.target, target, l.source === "markdown").to;
-      return to ? dayOfPath(to) : dayOfPath(`${l.target.replace(/\.md$/i, "")}.md`);
-    };
+    const links = parseNote("line.md", body).links.filter(
+      (l) => l.source !== "property" && !l.embed && !isLinkBack(body, l),
+    );
     if (targetDay) {
       // The line names no other day: plain links to another day go.
       let next = body;
       for (const l of [...links].reverse()) {
-        const ld = l.embed ? undefined : dayOf(l);
+        const ld = dayOf(l);
         if (
           !ld ||
           ld === targetDay ||
@@ -504,7 +516,7 @@ export function planBlockMove(d: BlockMoveDeps, req: BlockMoveRequest): BlockMov
       moved[k] = lead + next;
       continue;
     }
-    const first = links.find((l) => !l.embed && dayOf(l));
+    const first = links.find((l) => dayOf(l));
     if (first && dayOf(first) === day) continue;
     const dated = `[[${dailyPathOf(day).replace(/\.md$/i, "")}]]`;
     if (!first) {
@@ -514,6 +526,12 @@ export function planBlockMove(d: BlockMoveDeps, req: BlockMoveRequest): BlockMov
       moved[k] = rest.trim()
         ? `${lead}${body.slice(0, at)} ${dated}${rest}`
         : `${lead}${body.slice(0, at)} ${dated}`;
+      continue;
+    }
+    // A reference in a daily note's task ("pack for [[...]]", the day before) is not what dates it: it
+    // stays, with the task's own day before it, since the first link to a day is the one read.
+    if (first.start !== undefined && dayHere(first) !== t.day) {
+      moved[k] = `${lead}${body.slice(0, first.start)}${dated} ${body.slice(first.start)}`;
       continue;
     }
     if (!plainLink(first) || first.start === undefined || first.end === undefined)
@@ -610,11 +628,15 @@ export function planBlockMove(d: BlockMoveDeps, req: BlockMoveRequest): BlockMov
   // Rule 6: nothing reads differently but what was meant.
   checkSource(S1, S2, unit, link);
   checkTarget(T1, T2, placed?.lines ?? moved, landedAt, unit, placed?.joined ?? !!join);
-  // Every open task that moved has the day it should.
+  // Every open task that moved has the day it should, its `!` as it was, and one that kept its day
+  // its time: a link put before a label that held them would take its reminder away, and one taken
+  // from before a `!` would let it through a Focus.
   const tasksAfter = readTasks(target, T2, resolveFrom(target));
-  for (const [k, day] of want) {
+  for (const [k, { day, was }] of want) {
     const t = tasksAfter.find((x) => x.line === landedAt[0] + k);
     if (!t || t.day !== day) throw REFUSE.day();
+    if (!!t.important !== !!was.important || (was.day === day && was.time && t.time !== was.time))
+      throw REFUSE.day();
   }
 
   // Privacy, judged on the texts as they would be.
@@ -665,7 +687,7 @@ export function planBlockMove(d: BlockMoveDeps, req: BlockMoveRequest): BlockMov
   for (const [path, bytes] of otherTexts) {
     const list = edits.get(path);
     if (!list?.length) continue;
-    if (!isUtf8(bytes)) throw REFUSE.encoding(path);
+    if (!savedAsUtf8(bytes)) throw REFUSE.encoding(path);
     const next = applyEdits(bytes.toString("utf8"), list);
     if (next === null) throw REFUSE.meaning();
     ops.push({ op: "write", path, content: next, expected: sha256(bytes) });
@@ -701,7 +723,9 @@ export function planBlockMove(d: BlockMoveDeps, req: BlockMoveRequest): BlockMov
  * The result has one operation per path, checked against the bytes first read, for one journal.
  */
 export function planBlockMoves(d: {
-  index: Pick<SearchIndex, "nameData" | "linkSources"> & Partial<Pick<SearchIndex, "privacyByKey">>;
+  index: Omit<DayNames, "resolver"> &
+    Pick<SearchIndex, "nameData" | "linkSources"> &
+    Partial<Pick<SearchIndex, "privacyByKey">>;
   writer: Pick<VaultWriter, "read">;
   policy: PrivacyPolicy;
 }) {
@@ -747,6 +771,9 @@ export function planBlockMoves(d: {
     ],
     // Each task of the batch asks as one moved alone does.
     privacyByKey: (path: string) => d.index.privacyByKey?.(path),
+    privacyOf: (path: string) => d.index.privacyOf(path),
+    publicNames: () => d.index.publicNames(),
+    attachmentLeaving: (path: string) => d.index.attachmentLeaving(path),
   };
   return {
     read,
@@ -762,7 +789,7 @@ export function planBlockMoves(d: {
     replaceLine(path: string, line: number, replace: (current: string) => string) {
       const bytes = read(path);
       if (!bytes) throw REFUSE.changed(path);
-      if (!isUtf8(bytes)) throw REFUSE.encoding(path);
+      if (!savedAsUtf8(bytes)) throw REFUSE.encoding(path);
       const rows = splitLines(bytes.toString("utf8"));
       const row = rows[lineNow(path, line) - 1];
       if (!row) throw REFUSE.span();

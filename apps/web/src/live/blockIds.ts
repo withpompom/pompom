@@ -8,7 +8,7 @@
 // Enter at a line's end, or over words ending there, starts the new line after its id: the id
 // never moves to the next line.
 
-import { syntaxTree } from "@codemirror/language";
+import { ensureSyntaxTree, syntaxTree } from "@codemirror/language";
 import {
   type Annotation,
   type ChangeSpec,
@@ -18,7 +18,7 @@ import {
   Transaction,
   type TransactionSpec,
 } from "@codemirror/state";
-import type { SyntaxNode } from "@lezer/common";
+import type { SyntaxNode, Tree } from "@lezer/common";
 
 /** A block id at a line's end, with the space before it. */
 export const BLOCK_ID_END = / \^[A-Za-z0-9-]+$/;
@@ -29,8 +29,8 @@ export const POMPOM_ID_END = / \^f-[a-z0-9]{4,}$/;
 const CODE = new Set(["FencedCode", "CodeBlock", "InlineCode", "CodeText"]);
 
 /** Whether a place is in code, where `^` is the code's own (`a ^b`). */
-function inCode(state: EditorState, pos: number): boolean {
-  for (let n: SyntaxNode | null = syntaxTree(state).resolveInner(pos, -1); n; n = n.parent)
+function inCode(state: EditorState, pos: number, tree: Tree = syntaxTree(state)): boolean {
+  for (let n: SyntaxNode | null = tree.resolveInner(pos, -1); n; n = n.parent)
     if (CODE.has(n.name)) return true;
   return false;
 }
@@ -54,6 +54,44 @@ export function blockIdOn(
   const m = shape.exec(line.text);
   if (!m) return undefined;
   return { from: line.from + m.index, to: line.to, line: line.from };
+}
+
+/** A block id as core reads one: at a line's end, or alone on a line under its block (a table's). */
+const ANY_ID = /(?:(?<![ \t])[ \t]+|\n(?:[ \t>]*\n)?[ \t>]*)\^[A-Za-z0-9-]+[ \t]*$/gm;
+
+/** Whether a paragraph goes on after a place: a `^word` at a line's end there is words, no id. */
+function goesOn(state: EditorState, pos: number, tree: Tree): boolean {
+  for (let n: SyntaxNode | null = tree.resolveInner(pos, -1); n; n = n.parent)
+    if (n.name === "Paragraph" || n.name === "Task")
+      return state.doc.sliceString(pos, n.to).trim() !== "";
+  return false;
+}
+
+/**
+ * Maths between `$$` and `$$`, as core draws it (tree.ts): never over a blank line, and one left
+ * open is words. Nor over the start of a list item, unless the maths began a line outside a list:
+ * `$$` as a price on two items (`- Dishoom $$`) is no maths.
+ */
+const DISPLAY_MATHS =
+  /^[ \t>]*\$\$(?!\$)(?:(?!\n[ \t>]*\n)[\s\S])*?\$\$|(?<![\\$])\$\$(?!\$)(?:(?!\n[ \t>]*(?:\n|(?:[-*+]|\d+[.)])[ \t]))[\s\S])*?\$\$/gm;
+
+/**
+ * A piece of the note to write a second time: its words without any block id (an id is one block's
+ * own), but code and maths whole, where ` ^ERROR` or ` ^T` at a line's end is their own. Its lines
+ * are parted by "\n", whatever the note's line ends are.
+ */
+export function withoutBlockIds(state: EditorState, from: number, to: number): string {
+  const text = state.doc.sliceString(from, to, "\n");
+  const tree = ensureSyntaxTree(state, to, 200) ?? syntaxTree(state);
+  const maths = [...text.matchAll(DISPLAY_MATHS)].map((m) => [m.index, m.index + m[0].length]);
+  return text.replace(ANY_ID, (id, at: number) => {
+    const end = at + id.length;
+    const own =
+      inCode(state, from + end, tree) ||
+      goesOn(state, from + id.trimEnd().length + at, tree) ||
+      maths.some(([a, b]) => end > (a as number) && end < (b as number));
+    return own ? id : "";
+  });
 }
 
 /**
@@ -215,7 +253,7 @@ export const blockIdGuard = EditorState.transactionFilter.of((tr) => {
 });
 
 /** What a rewritten change keeps of the one it replaces. */
-function keep(tr: Transaction): TransactionSpec {
+export function keep(tr: Transaction): TransactionSpec {
   const annotations: Annotation<unknown>[] = [];
   const event = tr.annotation(Transaction.userEvent);
   if (event !== undefined) annotations.push(Transaction.userEvent.of(event));

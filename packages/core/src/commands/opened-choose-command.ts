@@ -298,7 +298,7 @@ export const openedChoose = defineCommand({
   name: "opened choose",
   noNoteData: true,
   feature: "opened-files",
-  summary: "Choose a Markdown file or folder to open, in macOS's own window",
+  summary: "On a Mac: choose a Markdown file or folder to open, in macOS's own window",
   input: z.object({
     grant: z.string().optional().describe("Start inside this opened file's or folder's place"),
     link: z.string().max(2000).optional().describe("Start at this link, from the grant's place"),

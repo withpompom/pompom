@@ -9,7 +9,7 @@ import { needsShown, needYou, onNeeds } from "./needsStore.ts";
 import { ReminderBell } from "./ReminderBell.tsx";
 import type { Route } from "./route.ts";
 import { ThemeToggle } from "./ThemeToggle.tsx";
-import { TrashPanel } from "./TrashPanel.tsx";
+import { TrashSheet } from "./TrashSheet.tsx";
 
 const COLUMN_SCREENS = new Set<Route["screen"]>([
   "home",
@@ -72,7 +72,7 @@ export function TopBar({ route, changes }: { route: Route; changes: { version: n
       <div className="topbar-end">
         <CaptureTray />
         <ReminderBell version={changes.version} />
-        <TrashPanel version={changes.version} />
+        <TrashSheet version={changes.version} />
         <ThemeToggle version={changes.version} />
         <SettingsGear current={route.screen === "settings"} />
       </div>

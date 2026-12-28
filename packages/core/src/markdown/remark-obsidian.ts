@@ -1,6 +1,8 @@
 // A remark plugin for Obsidian syntax: wikilinks, embeds, inline maths, tags, block ids and callouts.
 import type {
   Blockquote,
+  Heading,
+  ListItem,
   Literal,
   Node,
   Nodes,
@@ -438,6 +440,31 @@ function readAgain(
   return root.children;
 }
 
+/**
+ * A checkbox that opened an item's words while they were read as a heading, where Markdown looks for
+ * none: the item is ticked or not, and the words start after the box, as in any other task.
+ */
+function taskAgain(item: ListItem, words: Heading, start: Position["start"], source: string) {
+  const head = words.children[0];
+  if (start.offset === undefined || head?.type !== "text") return;
+  // A box is on its item's own line, or it is words, as Markdown has it.
+  if (item.position?.start.line !== start.line) return;
+  // The note's own characters are asked too: `\[ ] words` is no checkbox, though its text reads so.
+  // The parser does not count a byte order mark at the file's start.
+  const at = start.offset + (source.startsWith("\uFEFF") ? 1 : 0);
+  const box = /^\[([ xX])\][ \t\n]/.exec(source.slice(at, at + 4));
+  if (!box || !head.value.startsWith(box[0])) return;
+  item.checked = box[1] !== " ";
+  head.value = head.value.slice(4);
+  if (!head.value) {
+    words.children.shift();
+    return;
+  }
+  start.column += 4;
+  start.offset += 4;
+  if (head.position) head.position.start = { ...start };
+}
+
 /** The column of `at` in a line, tabs to the next multiple of four, as Markdown counts. */
 function visualColumn(text: string, at: number): number {
   let col = 0;
@@ -496,6 +523,8 @@ function loneDashHeadings(tree: Root, source: string, parse: (text: string) => R
     // Inside a list item the dash is an empty item nested under the words, as the editor reads it
     // (`- a\n\t- `, which Enter then Tab writes; docs/list-writing-plan.md, section 3.1).
     if (parent.type === "listItem") {
+      // As the heading's first words, the item's checkbox was read as text: it is a task again.
+      if (index === 0) taskAgain(parent, node, start, source);
       const words = {
         type: "paragraph" as const,
         children: node.children,

@@ -9,6 +9,7 @@ import {
   readPolicy,
   storedPrivacyTags,
 } from "../privacy/classify.ts";
+import { drawnFiles } from "../render/render.ts";
 import { inAgentsFolder, type SearchIndex } from "../search/store.ts";
 import { decodeUrlPath } from "../vault/paths.ts";
 import { inPrivateFolder } from "../vault/private.ts";
@@ -220,9 +221,15 @@ function linksTo(view: PinView, path: string, text: string, target: string): boo
 /** The keys links are found under, in a note's words as they are about to be. */
 function linkKeys(path: string, text: string): string[] {
   try {
-    return parseNote(path, text).links.map((l) =>
+    const parsed = parseNote(path, text);
+    const keys = parsed.links.map((l) =>
       LinkResolver.keyOf(l.source === "markdown" ? decodeUrlPath(l.target) : l.target),
     );
+    // And what the page draws by raw HTML or by a reference, as the index keeps it.
+    if (parsed.drawsMore)
+      for (const d of drawnFiles(path, text))
+        keys.push(LinkResolver.keyOf(decodeUrlPath(d.target)));
+    return keys;
   } catch {
     return [];
   }

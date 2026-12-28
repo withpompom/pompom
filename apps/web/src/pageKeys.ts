@@ -161,6 +161,15 @@ export const PAGE_KEYS: PageKey[] = [
     event: ev("Escape"),
   },
   {
+    chord: "Escape (a preview open over the page's edge)",
+    context: "overlay",
+    does: "close the preview and the drawer opened for it, the focus staying in the note or on the row it was asked from",
+    file: "Rail.tsx",
+    event: ev("Escape"),
+    cooperates:
+      "only while a preview it opened the drawer for shows, and no suggestion list is open; the next Escape is the note's own",
+  },
+  {
     chord: "Escape",
     context: "overlay",
     does: "cancel a picture's resize, writing nothing, while its handle is dragged",
@@ -615,10 +624,12 @@ export const PAGE_KEYS: PageKey[] = [
     cooperates: "heard only on the Settings screen, where no note is open to find in",
   },
   {
-    chord: "Escape",
+    chord:
+      "ArrowUp / ArrowDown / ArrowLeft / ArrowRight / Enter / Mod-Enter / Shift-F10 / Mod-Z / Escape",
     context: "overlay",
-    does: "close the trash",
-    file: "TrashPanel.tsx",
+    does: "the Trash sheet: between rows (Shift chooses several), open and close a folder's row, put back, put back and open, the row's menu, undo the sheet's last action, then clear the search and close (docs/trash-plan.md 4.9); typing goes to its search box",
+    // Heard on the sheet itself, while the focus is in it; the page under it hears none of them.
+    file: "(TrashSheet.tsx, on the sheet)",
     event: ev("Escape"),
   },
   {

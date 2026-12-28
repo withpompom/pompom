@@ -5,6 +5,7 @@ import { afterAll, afterEach, beforeEach, describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import { VaultWriter, WriteConflict } from "../write/writer.ts";
 import {
+  checkSetting,
   ensureVaultId,
   noteId,
   readSettings,
@@ -93,6 +94,30 @@ describe("readSettings", () => {
     const r = readSettings(new Vault(vaultDir));
     expect(r.settings.dim_the_rest).toBe("off");
     expect(r.problems.join(" ")).toMatch(/dim_the_rest.*makes no sense/);
+  });
+
+  it("says a mistake in plain words: the values it can take, or nothing more", () => {
+    put("version: 1\ntheme: purple\nspelling: maybe\nprivate_tags: health\n");
+    expect(readSettings(new Vault(vaultDir)).problems).toEqual([
+      '"theme" makes no sense as written (it can be system, light or dark); the usual value is used until it is fixed.',
+      '"spelling" makes no sense as written (it can be on or off); the usual value is used until it is fixed.',
+      '"private_tags" makes no sense as written; the usual value is used until it is fixed.',
+    ]);
+    put(
+      "version: 2\nquiet_hours: 22-07\nmorning_notice: 19:00\nmigrations:\n  - {id: 0000-0000, label: a, source: 0123456789abcdef, at: 1, files: 1, from: nowhere}\n",
+    );
+    expect(readSettings(new Vault(vaultDir)).problems).toEqual([
+      '"version" makes no sense as written (it can only be 1); the usual value is used until it is fixed.',
+      '"quiet_hours" makes no sense as written (it can be off, or hours such as 22:00-07:30); the usual value is used until it is fixed.',
+      '"morning_notice" makes no sense as written (it can be off, or a time before 18:00 such as 09:00); the usual value is used until it is fixed.',
+      '"migrations" makes no sense as written; the usual value is used until it is fixed.',
+    ]);
+    expect(() => checkSetting("theme", "purple")).toThrow(
+      '"theme" cannot be "purple": it can be system, light or dark.',
+    );
+    expect(() => checkSetting("private_tags", "health")).toThrow(
+      '"private_tags" cannot be "health".',
+    );
   });
 
   it("reports what makes no sense, uses the usual value, and never changes the file", () => {

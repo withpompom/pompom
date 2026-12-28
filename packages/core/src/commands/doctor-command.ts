@@ -18,11 +18,13 @@ import { findNotebooks, type NotebooksFound } from "../https/notebooks.ts";
 import {
   authorityFile,
   checkKeys,
+  keptKey,
   keyNames,
   readHttps,
   recordNoKeyring,
   secretsKeep,
   serverFile,
+  storeTrouble,
 } from "../https/state.ts";
 import { moveOptionsFor } from "../https/terminal.ts";
 import { windowsHttpsNotes } from "../https/windows-doctor.ts";
@@ -43,6 +45,7 @@ import { notifierApp } from "../notifier/install.ts";
 import { defaultAppStatus, readDefaultApp } from "../opened/default-app.ts";
 import { listGrants } from "../opened/grants.ts";
 import { browserForProgId, type WindowsChoice, windowsChoice } from "../platform/browsers.ts";
+import { damagedDatabases, lastDamagedStart, TELL_US } from "../platform/damaged-database.ts";
 import { refreshLinuxDesktop, refreshWindowsHere } from "../platform/desktop-now.ts";
 import { dataHome, desktopState } from "../platform/linux-desktop.ts";
 import { platform } from "../platform/platform.ts";
@@ -62,7 +65,7 @@ import { updateReport } from "../update/updater.ts";
 import { clashKey, inside, notPortable } from "../vault/paths.ts";
 import { inPrivateFolder } from "../vault/private.ts";
 import { readSettings } from "../vault/settings.ts";
-import { LOCK_WAITING, lockHolder } from "../write/lock.ts";
+import { LOCK_WAITING, lockHolder, lockPathFor } from "../write/lock.ts";
 import { serverWaits } from "../write/writer.ts";
 import { vaultFor } from "./capture-commands.ts";
 import { machineDir } from "./config.ts";
@@ -80,6 +83,7 @@ const CHECKS = [
   "service",
   "server",
   "cache",
+  "databases",
   "index",
   "watch",
   "pictures",
@@ -166,6 +170,7 @@ const PUBLIC: Record<CheckId, Record<string, Allowed>> = {
     waiting: [...LOCK_WAITING],
     kind: KINDS,
   },
+  databases: { damaged: "number", lastStart: "boolean", running: "boolean", kind: KINDS },
   cache: {
     open: "number",
     closedIn: "number",
@@ -476,6 +481,60 @@ async function run(ctx: Context): Promise<Check[]> {
     );
   });
 
+  // Pompom's own databases that stop its start when damaged (the db probe, 21 December 2026):
+  // what the last start stopped on, and files whose first bytes are no database's. None is opened
+  // as a database, and no step by hand is given (docs/records-damaged-plan.md).
+  await step("databases", () => {
+    if (refused) {
+      add("databases", "skip", { kind: "unusable" }, "Not looked at: see the cache check.");
+      return;
+    }
+    // Only when no server runs: a running server opened them. Nothing here opens a database; it
+    // says what the last start met, and which files are not databases at all (Codex review).
+    const running =
+      ctx.options.index !== undefined || out.find((c) => c.id === "server")?.facts.running === true;
+    if (running) {
+      add(
+        "databases",
+        "skip",
+        { running: true },
+        "Pompom is running, so its databases opened. This check is for when Pompom will not start.",
+      );
+      return;
+    }
+    const last = lastDamagedStart(cache);
+    const found = damagedDatabases(cache, machineDir(), lockPathFor(vault.root));
+    if (!last && !found.length) {
+      add("databases", "ok", { damaged: 0, lastStart: false }, "Pompom's databases look whole.");
+      return;
+    }
+    add(
+      "databases",
+      "fail",
+      { damaged: found.length, lastStart: !!last },
+      [
+        last
+          ? `The last start, at ${new Date(last.at).toISOString()}, stopped: ${last.name} ${last.place === "lock" ? "in Pompom's folder for this computer" : "in this notebook's cache"} may be damaged. The file is Pompom's own; your notes are kept as their own files in your notebook folder. If you have changed a setting since, try pompom start once more.`
+          : "",
+        found.some((d) => !d.unreadable)
+          ? `Not a database: ${found
+              .filter((d) => !d.unreadable)
+              .map((d) => d.file)
+              .join(", ")}.`
+          : "",
+        found.some((d) => d.unreadable)
+          ? `Could not be read to check: ${found
+              .filter((d) => d.unreadable)
+              .map((d) => d.file)
+              .join(", ")}.`
+          : "",
+        TELL_US,
+      ]
+        .filter(Boolean)
+        .join(" "),
+    );
+  });
+
   // The index, as it stands: the server's own when doctor runs there, else opened to look only.
   const files = vault.files();
   let index: SearchIndex | undefined = ctx.options.index;
@@ -732,7 +791,6 @@ async function run(ctx: Context): Promise<Check[]> {
         : `${grants} files and folders are opened from outside the vault.`,
     ];
     if (p.system === "darwin") {
-      facts.asked = readDefaultApp().asked === true;
       const apps = ctx.options.defaultApps;
       if (!apps) facts.kind = "notYet";
       else {
@@ -1012,12 +1070,15 @@ async function run(ctx: Context): Promise<Check[]> {
     const current = file?.authorities.find((a) => a.current);
     const names = keyNames(machine);
     let key = false;
+    // The store could not be asked (a locked keyring, or none running): never said as a lost key,
+    // which doctor --fix would replace (Fedora, 19 December 2026).
+    let unread: ReturnType<typeof storeTrouble> | undefined;
     try {
       key =
-        (await ctx.keychain().get(names.authority)) !== null &&
-        (await ctx.keychain().get(names.server)) !== null;
-    } catch {
-      key = false;
+        (await keptKey(ctx.keychain(), names.authority)) !== null &&
+        (await keptKey(ctx.keychain(), names.server)) !== null;
+    } catch (error) {
+      unread = storeTrouble(error);
     }
     // The keys and files belong together and to what is listed: a crash part way through making
     // them, or a renewal stopped in between, leaves them out of step.
@@ -1026,8 +1087,9 @@ async function run(ctx: Context): Promise<Check[]> {
       try {
         const wrong = await checkKeys(machine, file, ctx.keychain());
         mismatch = wrong.authority ?? wrong.server;
-      } catch {
-        // The secrets store did not answer: said by the key's own line.
+      } catch (error) {
+        // The secrets store stopped answering meanwhile: said by the key's own line.
+        unread = storeTrouble(error);
       }
     const day = 86_400_000;
     let daysLeft: number | undefined;
@@ -1058,9 +1120,11 @@ async function run(ctx: Context): Promise<Check[]> {
       : [];
     const problems = [
       now.why ? `${now.why}; pompom doctor --fix sets it up again` : "",
-      key
-        ? ""
-        : "its key is not in the system's secrets store; pompom doctor --fix makes a new one",
+      unread
+        ? `its key cannot be read now (${unread.why})${now.state === "moved" ? ", so a Pompom that is starting waits for it, and tries again each minute" : `; once it can, ${now.state === "keyed" ? "pompom doctor --fix" : "pompom open"} finishes the move`}`
+        : key
+          ? ""
+          : "its key is not in the system's secrets store; pompom doctor --fix makes a new one",
       daysLeft === undefined
         ? "its certificate cannot be read; pompom doctor --fix makes a new one"
         : "",
@@ -1085,26 +1149,27 @@ async function run(ctx: Context): Promise<Check[]> {
         : "",
       ...windows.problems,
     ].filter(Boolean);
+    // What doctor --fix would put right needs the key first.
+    if (unread && problems.some((p) => p.includes("; pompom doctor --fix")))
+      problems.push("pompom doctor --fix can do that only once the key can be read");
     const words = {
-      keyed:
-        "Pompom's HTTPS keys are made but not trusted yet, so it serves plain HTTP; pompom doctor --fix finishes.",
-      trusted:
-        "Pompom's certificate is trusted but Pompom still serves plain HTTP; pompom open finishes the move.",
+      keyed: `Pompom's HTTPS keys are made but not trusted yet, so it serves plain HTTP${unread ? "" : "; pompom doctor --fix finishes"}.`,
+      trusted: `Pompom's certificate is trusted but Pompom still serves plain HTTP${unread ? "" : "; pompom open finishes the move"}.`,
       moved: `Pompom serves HTTPS at https://${file?.host ?? host}:${recordedServer(cache)?.port ?? knownPort(machine) ?? FIRST_PORT}.`,
     } as const;
     add(
       "https",
       now.state !== "moved"
         ? "warn"
-        : !key || daysLeft === undefined || trusted === false || now.why || mismatch
+        : (!key && !unread) || daysLeft === undefined || trusted === false || now.why || mismatch
           ? "fail"
           : problems.length
             ? "warn"
             : "ok",
       {
         state: now.state,
-        key,
-        ...(key && file ? { keysMatch: !mismatch } : {}),
+        ...(unread ? { kind: unread.kind } : { key }),
+        ...(key && file && !unread ? { keysMatch: !mismatch } : {}),
         ...(trusted !== undefined ? { trusted } : {}),
         ...(daysLeft !== undefined ? { daysLeft } : {}),
         ...(authorityDaysLeft !== undefined ? { authorityDaysLeft } : {}),

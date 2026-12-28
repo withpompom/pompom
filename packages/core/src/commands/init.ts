@@ -1,34 +1,20 @@
-import { randomBytes } from "node:crypto";
-import {
-  existsSync,
-  linkSync,
-  lstatSync,
-  mkdirSync,
-  readdirSync,
-  statSync,
-  unlinkSync,
-  writeFileSync,
-} from "node:fs";
+import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { homedir, userInfo } from "node:os";
 import { basename, dirname, join, resolve, sep } from "node:path";
 import { z } from "zod";
+import {
+  createOnly,
+  EXAMPLES_FOLDER,
+  type ExampleFile,
+  examplesRoot,
+  realFolders,
+  shippedList,
+  writeExamples,
+} from "../examples/bundle.ts";
 import { featuresAtStart } from "../features.ts";
 import { gitTrouble } from "../history/git.ts";
 import { readHttps, recordNoKeyring } from "../https/state.ts";
-import { linuxDefaultAppsHere, openParts } from "../macapp/open.ts";
-import {
-  type DefaultApps,
-  readDefaultApp,
-  recordAsked,
-  setDefaultApp,
-} from "../opened/default-app.ts";
-import { refreshLinuxDesktop, refreshWindowsHere } from "../platform/desktop-now.ts";
-import {
-  hereOf,
-  NO_WINDOWS_SETTINGS,
-  namesFor,
-  openingWindowsSettings,
-} from "../platform/names.ts";
+import { KEY_WAIT, STORE_WAIT } from "../https/waiting.ts";
 import { platform } from "../platform/platform.ts";
 import { refuseRealHomeInTests, underTests } from "../platform/test-guard.ts";
 import { diagnostic } from "../privacy/diagnostic.ts";
@@ -36,6 +22,7 @@ import { cachePathFor, vaultSyncedWarning } from "../search/cache.ts";
 import { inside, realOrParent } from "../vault/paths.ts";
 import { noteId, vaultId } from "../vault/settings.ts";
 import { vaultRootOf } from "../vault/vault.ts";
+import { sha256 } from "../write/records.ts";
 import {
   changeMachineConfig,
   type MachineConfig,
@@ -50,7 +37,6 @@ import { recordedServer } from "./server-file.ts";
 import {
   clearedLine,
   installFor,
-  KEY_WAIT,
   loginVaults,
   STILL_STARTING,
   STOPPED_STARTING,
@@ -81,24 +67,20 @@ Conventions for anyone, person or agent, working in this vault. Agents read this
 AI tools working in this folder from outside Pompom: run \`pompom guide\` first.
 `;
 
-/**
- * Write a new file, never replacing one: the text goes to a temporary file first, then a hard link
- * puts it in place, which fails if anything appeared at that path in the meantime.
- */
-function createFile(path: string, text: string) {
-  const tmp = `${path}.${process.pid}.${randomBytes(4).toString("hex")}.tmp`;
-  writeFileSync(tmp, text, { flag: "wx" });
-  try {
-    linkSync(tmp, path);
-  } finally {
-    unlinkSync(tmp);
-  }
-}
-
 /** Where the vault goes unless the user says: Notes in the home, never Documents (often synced). */
 const DEFAULT_FOLDER = "Notes";
 
-const isVault = (dir: string) => existsSync(join(dir, VAULT_MARKER));
+/**
+ * Whether a folder has its marker: a file, never a folder of the person's with that name. One that
+ * cannot be looked at (a closed folder, a disk gone) has none to show, and never stops init.
+ */
+const isVault = (dir: string) => {
+  try {
+    return statSync(join(dir, VAULT_MARKER)).isFile();
+  } catch {
+    return false;
+  }
+};
 
 /**
  * No Pompom ran on this computer before this vault: no other vault's cache in Pompom's folder of
@@ -159,6 +141,129 @@ function checkNotPompoms(root: string, home: string) {
   }
 }
 
+const anotherInit = (root: string) =>
+  `Another pompom init has just made ${root}. Run pompom init again to see what is set up.`;
+
+/** The Guidelines note as init writes it. */
+const agentsText = (id: string) => `---\nid: ${id}\ncreated_by: pompom\n---\n\n${GUIDELINES}`;
+
+/** The marker as init writes it. */
+const markerText = (id: string) =>
+  `# Pompom vault settings. This file marks the folder as a Pompom vault.\nversion: 1\n# This vault's id, so backups find their vault wherever it moves. Do not change it.\nid: ${id}\n`;
+
+/** Whether a Guidelines note is exactly as init writes it, whatever its id. */
+const ownAgents = (text: string) => {
+  const head = /^---\nid: [^\n]+\ncreated_by: pompom\n---\n\n/.exec(text);
+  return head !== null && text.slice(head[0].length) === GUIDELINES;
+};
+
+/** Where Claude Code looks for its own note, and what that note says: read the Guidelines. */
+const CLAUDE_FOLDER = ".claude";
+const CLAUDE_NOTE = "@../AGENTS.md\n";
+
+/**
+ * A temporary file of `createOnly`'s, left by a crash between writing it and taking it away. Named so
+ * for one of init's own files, it is passed over and left where it is, whatever it holds: no name and
+ * no bytes prove a file is not the person's, and there is no history yet to bring one back (Codex,
+ * 26 December 2026).
+ */
+const LEFT_TMP = /\.\d+\.[0-9a-f]{8}\.tmp$/;
+
+/**
+ * Whether `.claude` is the person's, never to be written in: it holds Claude Code's own settings,
+ * made by opening it in the folder first, and stays as it is, the vault made round it, also by an init
+ * run again after a stop part way; or it is no real folder, a link come since init looked, which its
+ * next look refuses.
+ */
+function claudesOwn(at: string): boolean {
+  if (!lstatSync(at).isDirectory()) return true;
+  try {
+    return readdirSync(at, { withFileTypes: true }).some((e) => {
+      if (LITTER.has(e.name)) return false;
+      if (!e.isFile()) return true;
+      if (e.name === "CLAUDE.md") return readFileSync(join(at, e.name), "utf8") !== CLAUDE_NOTE;
+      return e.name.replace(LEFT_TMP, "") !== "CLAUDE.md";
+    });
+  } catch {
+    // Closed to this account: not init's, whose own opens.
+    return true;
+  }
+}
+
+/**
+ * A vault init began and did not finish (stopped by a crash before its marker, which is written
+ * last): nothing in the folder but what init itself makes, each as init made it. The folders
+ * empty, the Guidelines note as written, `.claude/` with only the note init writes there or with the
+ * person's own settings, every file under `Examples/` one of the shipped examples with its bytes
+ * unchanged (a changed one means the person has been there: not ours), and leftover temporary files.
+ * Init then finishes it, creating only what is still absent and taking nothing away. Asked again as
+ * the vault is made, since what init has made by then is also only its own.
+ */
+function halfMade(root: string): boolean {
+  const names = readdirSync(root).filter((n) => !LITTER.has(n));
+  // The list is read only when there is an `Examples/` folder to judge, so with the examples piece
+  // off (or a list missing or broken) init is as it was. Unreadable: not a set init left.
+  let list: ExampleFile[] = [];
+  if (names.includes(EXAMPLES_FOLDER))
+    try {
+      list = shippedList(examplesRoot());
+    } catch {
+      return false;
+    }
+  const shipped = new Map(list.map((f) => [f.path, f.hash]));
+  const folders = new Set(
+    [...shipped.keys()].flatMap((p) =>
+      p
+        .split("/")
+        .slice(0, -1)
+        .map((_, i, parts) => parts.slice(0, i + 1).join("/")),
+    ),
+  );
+  /** Whether `rel` is named as a leftover of one of init's own files. */
+  const leftOf = (rel: string, own: (of: string) => boolean) =>
+    LEFT_TMP.test(rel) && own(rel.replace(LEFT_TMP, ""));
+  const examplesOk = (rel: string): boolean => {
+    for (const e of readdirSync(join(root, ...rel.split("/")), { withFileTypes: true })) {
+      if (LITTER.has(e.name)) continue;
+      const path = `${rel}/${e.name}`;
+      if (e.isDirectory()) {
+        if (!folders.has(path) || !examplesOk(path)) return false;
+      } else if (!e.isFile()) return false;
+      else if (
+        !leftOf(path, (p) => shipped.has(p)) &&
+        shipped.get(path) !== sha256(readFileSync(join(root, ...path.split("/"))))
+      )
+        return false;
+    }
+    return true;
+  };
+  for (const n of names) {
+    const st = lstatSync(join(root, n));
+    if (FOLDERS.includes(n)) {
+      if (!st.isDirectory() || readdirSync(join(root, n)).some((m) => !LITTER.has(m))) return false;
+    } else if (n === "AGENTS.md") {
+      if (!st.isFile() || !ownAgents(readFileSync(join(root, n), "utf8"))) return false;
+    } else if (n === CLAUDE_FOLDER) {
+      // What is in it is init's own, or the person's, which init never writes into.
+      if (!st.isDirectory()) return false;
+    } else if (n === EXAMPLES_FOLDER) {
+      if (!st.isDirectory() || !examplesOk(n)) return false;
+    } else if (!st.isFile() || !leftOf(n, (p) => p === "AGENTS.md" || p === VAULT_MARKER))
+      return false;
+  }
+  return true;
+}
+
+/** The vault a folder would sit inside, if any: the nearest folder above it with a vault marker. */
+function enclosingVault(root: string): string | undefined {
+  for (const start of new Set([resolve(root), realOrParent(root)]))
+    for (let dir = dirname(start); ; dir = dirname(dir)) {
+      if (isVault(dir)) return dir;
+      if (dirname(dir) === dir) break;
+    }
+  return undefined;
+}
+
 /** Refuse a folder Pompom must not make a vault in, before anything is made. */
 function checkFolder(root: string) {
   let st: ReturnType<typeof lstatSync> | undefined;
@@ -171,7 +276,7 @@ function checkFolder(root: string) {
     throw new PlainError("refused", `${root} is a link to a folder that is not there.`);
   if (!statSync(root).isDirectory())
     throw new PlainError("refused", `${root} is a file, not a folder.`);
-  if (readdirSync(root).some((n) => !LITTER.has(n)))
+  if (readdirSync(root).some((n) => !LITTER.has(n)) && !halfMade(root))
     throw new PlainError(
       "refused",
       `${root} is not empty. Pompom creates a vault only in an empty or new folder.`,
@@ -228,6 +333,12 @@ export const init = defineCommand({
       .optional()
       .describe("Start Pompom at login (asked, yes by default; not done when no one can be asked)"),
     open: z.boolean().default(true).describe("Open the browser once Pompom runs"),
+    examples: z
+      .boolean()
+      .optional()
+      .describe(
+        "Add the example notes to a new vault (yes when the examples piece is on; --no-examples leaves them out)",
+      ),
   }),
   output,
   positional: ["path"],
@@ -307,7 +418,42 @@ export const init = defineCommand({
     if (service && !shell)
       throw new PlainError("refused", "Only the pompom command can install the service.");
 
-    const created = makeVault(root);
+    // Looked at again: the questions may have waited while something was put in the folder.
+    checkNotPompoms(root, home);
+    if (isVault(root)) throw new PlainError("conflict", anotherInit(root));
+    checkFolder(root);
+    // The examples: a new vault only (never one already set up, an import or a restore, none of
+    // which reach here), with the piece on and not left out. Tests and generated vaults leave them
+    // out unless they ask (POMPOM_NO_EXAMPLES, set by test/setup.ts).
+    // Read and checked before anything is written. A list missing or broken (a broken install)
+    // leaves the examples out, said, rather than refusing the vault: the vault is init's work, the
+    // examples a welcome. Nor are they written into a folder inside another vault, where they
+    // would land among that vault's notes.
+    let examples: ExampleFile[] | undefined;
+    if (
+      (ctx.options.features ?? featuresAtStart()).examples === true &&
+      input.examples !== false &&
+      (input.examples === true || process.env.POMPOM_NO_EXAMPLES !== "1")
+    ) {
+      const outer = enclosingVault(root);
+      if (outer)
+        said.push(
+          `The example notes were left out: this folder is inside the vault at ${outer}, and they would land among its notes.`,
+        );
+      else
+        try {
+          examples = shippedList(examplesRoot());
+        } catch (error) {
+          // The reason is shippedList's own words, naming only Pompom's own files.
+          said.push(`The example notes were left out: ${(error as Error).message}.`);
+        }
+    }
+    const created = makeVault(root, examples);
+    // Left by an init that stopped part way, and no more are added now: said, with the way out.
+    if (!examples && existsSync(join(root, EXAMPLES_FOLDER)))
+      said.push(
+        `Some example notes from an earlier start are in ${EXAMPLES_FOLDER}/. Delete that folder if you do not want them.`,
+      );
     // From here the vault is made: what fails is said, never thrown, so the rest still happens.
     const isDefault = !config.defaultVault || !isVault(config.defaultVault);
     if (isDefault)
@@ -337,9 +483,10 @@ export const init = defineCommand({
           `History could not start yet (${diagnostic(error)}); Pompom starts it when it next opens the vault.`,
         );
       }
-      // History needs git 2.41 or later: where it is missing or older, said with how to get it.
+      // History needs git 2.41 or later: where it is missing or older, said with how to get it
+      // (the install script says it better, for its own system, and then says so).
       try {
-        const trouble = await gitTrouble();
+        const trouble = process.env.POMPOM_GIT_SAID ? undefined : await gitTrouble();
         if (trouble) said.push(trouble);
       } catch {
         // Only a note: the vault is made either way.
@@ -352,6 +499,8 @@ export const init = defineCommand({
         // As above.
       }
       if (service && shell) await startAndOpen(own, shell, input.open, out, first);
+      // Started by hand later, its server needs the same record, or it waits on a locked keyring.
+      else if (first && shell) await recordNewComputer(own, out);
       if (first && (!service || out.running)) shell?.firstNotebook?.();
       // Offered once, on a new vault: moving in from where the notes are now.
       said.push("Notes in Obsidian or Notion? Import a copy from Settings, or with pompom import.");
@@ -464,7 +613,7 @@ async function startAndOpen(
     if (status.serving === false) {
       out.running = false;
       out.said.push(
-        `${status.keyWait ? KEY_WAIT : status.starting ? STILL_STARTING : STOPPED_STARTING} If it does not start, run pompom doctor to see why. Its log: ${status.log}`,
+        `${status.keyWait ? (status.storeWait ? STORE_WAIT : KEY_WAIT) : status.starting ? STILL_STARTING : STOPPED_STARTING} If it does not start, run pompom doctor to see why. Its log: ${status.log}`,
       );
       return;
     }
@@ -476,7 +625,6 @@ async function startAndOpen(
   }
   let record = await runningServer(own);
   out.running = record !== undefined;
-  if (record) await askDefaultApp(own, shell, out);
   if (!record)
     out.said.push(
       `Pompom has not started yet. Try pompom open in a minute; if it still does not open, run pompom doctor to see why. Its log: ${log}`,
@@ -497,80 +645,14 @@ async function startAndOpen(
   }
 }
 
-/**
- * The first question (docs/markdown-reader-step3-plan.md, "The first question"): once Pompom runs
- * and can be the default app, asked once whether Pompom opens Markdown files on a double-click.
- * Return alone means no: Pompom never makes itself the default unasked. The answer is recorded so
- * it is never asked again; with no one at the terminal nothing is asked or recorded. On Linux and
- * Windows (step 4, parts 4 and 5) only at the computer's own screen, never over SSH, where no file
- * manager is double-clicked; on Windows a yes opens Settings, where alone the choice is made.
- */
-async function askDefaultApp(own: Context, shell: ShellPowers, out: Output) {
-  const system = platform().system;
-  if (!shell.ask) return;
-  if (system !== "darwin" && !platform().hasDesktop(process.env)) return;
-  if ((own.options.features ?? featuresAtStart())["opened-files"] !== true) return;
-  if (readDefaultApp().asked) return;
-  const apps =
-    own.options.defaultApps ??
-    (system === "linux" ? await linuxApps() : system === "win32" ? await windowsApps() : undefined);
-  if (!apps) return;
-  const names = namesFor(hereOf(system));
-  const yes = await askYes(
-    shell,
-    `Open Markdown files with Pompom when you double-click them in ${names.fileManager}?`,
-    "no",
-  );
-  if (yes === null) return;
-  recordAsked();
-  if (!yes) return;
-  if (apps.settings) {
-    const asked = await apps.settings();
-    out.said.push(
-      `${asked ? openingWindowsSettings("Pompom") : NO_WINDOWS_SETTINGS} Pompom's own Settings, under Markdown files, can open it again.`,
-    );
-    return;
-  }
-  try {
-    const r = await setDefaultApp(apps);
-    out.said.push(
-      r.failed.length === 0
-        ? `Pompom now opens Markdown files from ${names.fileManager}. Settings, under Markdown files, puts back the app before.`
-        : system === "darwin"
-          ? "macOS did not make Pompom the app for every Markdown file. Settings, under Markdown files, can try again."
-          : "Pompom could not be made the app for every Markdown file. Settings, under Markdown files, can try again.",
-    );
-  } catch (error) {
-    out.said.push(
-      `Pompom could not be made the app for Markdown files (${diagnostic(error)}). Settings, under Markdown files, can try again.`,
-    );
-  }
-}
-
-/** Windows' default app for the first question, its launcher and file type written first. */
-async function windowsApps(): Promise<DefaultApps | undefined> {
-  if (process.env.VITEST) return undefined;
-  await refreshWindowsHere();
-  return openParts().defaultApps;
-}
-
-/**
- * Linux's default app for the first question: the server writes Pompom's desktop entry as it
- * starts, but not before init asks, so it is written here first where it is missing (the same
- * writer, atomic, only where absent or Pompom's own; nothing in a development copy).
- */
-async function linuxApps(): Promise<DefaultApps | undefined> {
-  if (process.env.VITEST) return undefined;
-  const found = linuxDefaultAppsHere();
-  if (found) return found;
-  await refreshLinuxDesktop();
-  return linuxDefaultAppsHere();
-}
-
 const NOT_HERE = "Starting at login is not ready on this system yet.";
 
-/** Make the vault's folders, its guidelines note and its marker. Returns what was made. */
-function makeVault(root: string): string[] {
+/**
+ * Make the vault's folders, its guidelines note, Claude Code's note, the examples when asked, and its
+ * marker, last, so a vault stopped part way is not yet a vault: init run again finishes it (`halfMade`), creating
+ * only what is still absent and never replacing a file. Returns what was made.
+ */
+function makeVault(root: string, examples: ExampleFile[] | undefined): string[] {
   // A folder Pompom makes opens only for this account, which closes everything in it, Private/ and the
   // history included, to others on the computer (security card S4). The folders above it are made as
   // usual, and a folder already there keeps the rights the user gave it. On Windows the mode says
@@ -591,26 +673,49 @@ function makeVault(root: string): string[] {
     mkdirSync(dirname(root), { recursive: true });
     make();
   }
+  // Looked at again: the folder was judged before the questions, and a sync or another app may have
+  // put something in it since. Then nothing is made, and nothing taken away.
+  const changed = () =>
+    new PlainError(
+      "conflict",
+      existsSync(join(root, VAULT_MARKER))
+        ? anotherInit(root)
+        : `Something else was put in ${root} while Pompom was setting it up, so the vault was not made. Look in the folder, then run pompom init again.`,
+    );
+  if (!halfMade(root)) throw changed();
   const created: string[] = [];
   for (const f of FOLDERS) {
-    mkdirSync(join(root, f));
+    // Never through a link that came since: what is written there would land outside the vault.
+    if (!realFolders(root, [f])) throw changed();
     created.push(`${f}/`);
   }
-  createFile(
-    join(root, "AGENTS.md"),
-    `---\nid: ${noteId()}\ncreated_by: pompom\n---\n\n${GUIDELINES}`,
-  );
-  created.push("AGENTS.md");
+  if (createOnly(join(root, "AGENTS.md"), agentsText(noteId()))) created.push("AGENTS.md");
   // Claude Code reads AGENTS.md only when it finds no CLAUDE.md there or above, so a new vault has
   // one that says only to read the Guidelines. In a hidden folder, where Claude Code also looks: not
   // a note, so never in Files, search or the index (12 and 13 December 2026).
-  mkdirSync(join(root, ".claude"));
-  createFile(join(root, ".claude", "CLAUDE.md"), "@../AGENTS.md\n");
-  created.push(".claude/CLAUDE.md");
-  createFile(
-    join(root, VAULT_MARKER),
-    `# Pompom vault settings. This file marks the folder as a Pompom vault.\nversion: 1\n# This vault's id, so backups find their vault wherever it moves. Do not change it.\nid: ${vaultId()}\n`,
-  );
+  if (!realFolders(root, [CLAUDE_FOLDER])) throw changed();
+  // One already there with something of the user's in it stays as it is: nothing is written into it.
+  try {
+    const at = join(root, CLAUDE_FOLDER);
+    if (!claudesOwn(at) && createOnly(join(at, "CLAUDE.md"), CLAUDE_NOTE))
+      created.push(`${CLAUDE_FOLDER}/CLAUDE.md`);
+  } catch {
+    // Only a pointer for one tool: never a notebook left half made for it.
+  }
+  // Looked at again before the examples and before the marker: another init may have finished here
+  // without the examples, or a git repository or a note of the person's have come, which must never
+  // be taken for the vault's own. What comes after a look, while the examples or the marker are being
+  // written, is not seen.
+  if (examples) {
+    if (!halfMade(root)) throw changed();
+    const written = writeExamples(root, examplesRoot(), examples);
+    if (written === undefined) throw changed();
+    if (written.length > 0) created.push(`${EXAMPLES_FOLDER}/`);
+  }
+  if (!halfMade(root)) throw changed();
+  const marked = createOnly(join(root, VAULT_MARKER), markerText(vaultId()));
+  // Two of them at once, in two terminals: the one that marks it carries on, the other stops here.
+  if (!marked) throw new PlainError("conflict", anotherInit(root));
   created.push(VAULT_MARKER);
   return created;
 }

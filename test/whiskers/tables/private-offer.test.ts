@@ -68,7 +68,9 @@ describe("the private suggestion is the note's notice, and its Move asks nothing
       await settled(w.page);
       expect(await w.page.getByRole("button", { name: /make it private/i }).count()).toBe(0);
       await expect
-        .poll(() => w.page.locator(".draft-notice .draft-message").first().textContent())
+        .poll(() => w.page.locator(".draft-notice .draft-message").first().textContent(), {
+          timeout: 10_000,
+        })
         .toBe("Moved to Private. This note is now kept out of Ask Pompom and notifications.");
       await w.page.getByRole("button", { name: "Undo the move" }).waitFor();
       expect(await w.page.locator(".private-offer").count()).toBe(0);

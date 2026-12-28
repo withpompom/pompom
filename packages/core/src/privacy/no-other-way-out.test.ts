@@ -22,11 +22,11 @@ const ALLOWED: Record<string, string> = {
   "packages/core/src/capture/address.ts":
     "reads addresses with node:net's parser (BlockList, isIP) to refuse local ones; opens no connection",
   "packages/core/src/capture/extract-worker.ts":
-    "the clipper's reading worker: names fetch, XMLHttpRequest, WebSocket and EventSource only to replace them with ones that refuse, so the page library can reach nothing",
+    "the clipper's page reader, in a process under the guard: names fetch only to hand the page library one that refuses, so it can reach nothing",
   "packages/core/src/capture/pdf/guard.ts":
     "names child_process, net and the other ways out only to refuse them in each PDF process, before pdf.js loads; starts nothing and reaches nothing",
   "packages/core/src/capture/pdf/pdf-reader.ts":
-    "starts Node itself on Pompom's own pdf-text and pdf-picture scripts (under sandbox-exec and ulimit on a Mac, ulimit on Linux), with an empty environment, Node's permissions and the guard; and /bin/ps for the process's memory (macOS); nothing sent anywhere",
+    "starts Node itself on Pompom's own pdf-text, pdf-picture and extract-worker scripts (under sandbox-exec and ulimit on a Mac, ulimit on Linux), with an empty environment, Node's permissions and the guard; and /bin/ps for the process's memory (macOS); nothing sent anywhere",
   "packages/core/src/capture/read/picture-reader.ts":
     "runs /bin/ps once a second for the Mac picture reader's own processor time (its pid only), so a starved picture is not taken as a hard one; starts nothing else and sends nothing anywhere",
   "packages/core/src/capture/read/reader.ts":

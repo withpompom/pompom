@@ -13,10 +13,11 @@ import {
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { MIN_GIT } from "../packages/core/src/history/git.ts";
 import { GIT_INSTALL, GIT_KEYS, gitDirs } from "../packages/core/src/platform/windows.ts";
+import { copyShared } from "../scripts/bundle/shared.ts";
 import {
   PUBLIC_WINDOWS_LINE,
   stampInstallScript,
@@ -53,10 +54,104 @@ describe("the Windows install script", () => {
     expect(q).toContain("$answer = AskKept ([string]$offer.question)");
     // Nothing kept for a question nobody could answer (Codex finding 4).
     expect(q).toContain(
-      "if ($answer) { $null = Invoke-LauncherWithin $MeaningDeadline @('meaning', 'offer', '--answer', $answer) }",
+      "$answerKept = Invoke-LauncherWithin $MeaningDeadline @('meaning', 'offer', '--answer', $answer)",
+    );
+    expect(q).toContain("if ($answer) {");
+    // A yes says when the download comes, only once it was kept.
+    expect(q).toContain(
+      "if ($answer -eq 'yes' -and $null -ne $answerKept) { Say 'The download starts",
     );
     expect(q).not.toMatch(/& \$Launcher meaning/);
+    // The git advice is the script's own, so init is told not to say it again.
+    expect(main).toContain("$env:POMPOM_GIT_SAID = if ($GitSaid) { '1' } else { $null }");
+    // A git that cannot start ends nothing: the install is done by then, and init says what it finds.
+    expect(TEMPLATE).toContain("try { $v = & $git --version 2>$null } catch { return $false }");
+    // A version folder that is gone is said with what brings it back, before Node is looked for.
+    expect(at(main, "Pompom's program is missing here: run its install line again.")).toBeLessThan(
+      at(main, 'libexec\\node.exe`" `"%~dp0versions'),
+    );
   });
+
+  it.runIf(process.platform === "win32")(
+    "breaks a long line between words, and keeps a line to copy whole, in PowerShell 5.1 (Windows)",
+    () => {
+      const from = TEMPLATE.indexOf("function Wrap(");
+      const wrap = TEMPLATE.slice(from, TEMPLATE.indexOf("\n}\n", from) + 3);
+      const copy = "  irm https://example.com/install.ps1 | iex";
+      const work = mkdtempSync(join(tmpdir(), "pompom-ps1-wrap-"));
+      try {
+        writeFileSync(
+          join(work, "wrap.ps1"),
+          `${wrap}
+Wrap 'one two three four five six seven' 20
+'--'
+Wrap 'now you can run pompom open to see it' 20
+'--'
+Wrap '${copy}' 20
+'--'
+Wrap 'one two three four five six seven' 0
+`,
+        );
+        const r = spawnSync(
+          "powershell",
+          ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", join(work, "wrap.ps1")],
+          { encoding: "utf8", timeout: 60_000 },
+        );
+        expect(r.status, r.stderr).toBe(0);
+        expect(r.stdout.replace(/\r\n/g, "\n").trimEnd().split("\n--\n")).toEqual([
+          "one two three four\nfive six seven",
+          "now you can run\npompom open to see\nit",
+          copy,
+          "one two three four five six seven",
+        ]);
+      } finally {
+        rmSync(work, { recursive: true, force: true });
+      }
+    },
+    120_000,
+  );
+
+  it.runIf(process.platform === "win32")(
+    "the pompom command runs its version, and says what to do when that folder is gone (Windows)",
+    () => {
+      const work = mkdtempSync(join(tmpdir(), "pompom-cmd-a!b-"));
+      try {
+        const line = TEMPLATE.split("\n").find((l) => l.startsWith("$launcherText = ")) as string;
+        writeFileSync(
+          join(work, "write.ps1"),
+          `${line}\n[IO.File]::WriteAllText((Join-Path $PSScriptRoot 'pompom.cmd'), $launcherText, (New-Object Text.ASCIIEncoding))\n`,
+        );
+        const wrote = spawnSync(
+          "powershell",
+          ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", join(work, "write.ps1")],
+          { encoding: "utf8", timeout: 60_000 },
+        );
+        expect(wrote.status, wrote.stderr).toBe(0);
+        writeFileSync(join(work, "current.txt"), "0.1.0\r\n");
+        // With delayed expansion on, as some computers have it: a "!" in the path is kept.
+        const run = () =>
+          spawnSync("cmd.exe", ["/v:on", "/d", "/c", "pompom.cmd", "hello"], {
+            cwd: work,
+            encoding: "utf8",
+            timeout: 60_000,
+          });
+        const gone = run();
+        expect(gone.stdout).toContain("program is missing here: run its install line again");
+        expect(gone.status).toBe(1);
+        const at010 = join(work, "versions", "0.1.0");
+        mkdirSync(join(at010, "libexec"), { recursive: true });
+        mkdirSync(join(at010, "lib"));
+        copyFileSync(process.execPath, join(at010, "libexec", "node.exe"));
+        writeFileSync(join(at010, "lib", "main.js"), "console.log('ran', process.argv[2]);");
+        const there = run();
+        expect(there.stdout, there.stderr).toContain("ran hello");
+        expect(there.status).toBe(0);
+      } finally {
+        rmSync(work, { recursive: true, force: true });
+      }
+    },
+    120_000,
+  );
 
   // The same functions run for real on Windows, in Windows PowerShell 5.1 and in PowerShell 7 when
   // it is there (Codex finding 10): -NonInteractive is not a no, Return is yes, and a launcher that
@@ -220,7 +315,7 @@ $r = Invoke-LauncherWithin 2 @('x')
     expect(refuse).toBeLessThan(at(main, "if (-not (Test-Runs $New)) {"));
     expect(TEMPLATE).toContain("if ($Before -and -not $Rollback) {");
     expect(TEMPLATE).toContain(
-      "Pompom $Have is installed, newer than this installer's $Version. Nothing was changed. To go back to $Version on purpose, run this installer again with -Rollback.",
+      "Pompom $Have is installed, newer than this installer's $Version. Nothing was changed. To go back to $Version on purpose, run this installer again with -Rollback. If you pasted one line ending in | iex, paste this one instead: & ([scriptblock]::Create((irm $Line))) -Rollback",
     );
   });
 
@@ -732,7 +827,9 @@ $f.Close()
     expect(TEMPLATE).toContain("$forNew = ([int]$r.InheritanceFlags -band 3) -ne 0");
   });
 
-  it.runIf(spawnSync("pwsh", ["-v"]).status === 0)(
+  // Windows' own PowerShell 5.1 there, which is what reads the install line; elsewhere 7, if it is here.
+  const shell = process.platform === "win32" ? "powershell" : "pwsh";
+  it.runIf(process.platform === "win32" || spawnSync("pwsh", ["-v"]).status === 0)(
     "is read by PowerShell itself without an error, the template and the release",
     () => {
       const work = mkdtempSync(join(tmpdir(), "pompom-ps1-"));
@@ -744,11 +841,11 @@ $f.Close()
           const file = join(work, name);
           writeFileSync(file, text);
           const r = spawnSync(
-            "pwsh",
+            shell,
             [
               "-NoProfile",
               "-Command",
-              `$e = $null; [void][System.Management.Automation.Language.Parser]::ParseFile('${file}', [ref]$null, [ref]$e); $e | ForEach-Object { $_.Message }; exit @($e).Count`,
+              `$e = $null; [void][System.Management.Automation.Language.Parser]::ParseInput([IO.File]::ReadAllText('${file}'), [ref]$null, [ref]$e); $e | ForEach-Object { $_.Message }; exit @($e).Count`,
             ],
             { encoding: "utf8" },
           );
@@ -791,6 +888,57 @@ $f.Close()
     );
     expect(TEMPLATE).toMatch(/-not \$item\.PSIsContainer -and \(\$item\.Name -like '\*\.md'/);
   });
+
+  it("finds no notes in the example notes a version ships, by the rule as it is written", () => {
+    const body = TEMPLATE.slice(TEMPLATE.indexOf("function Test-HoldsNotes"));
+    // The names the rule goes by, read from it: -ieq and -like both pass over case.
+    const rule = body.slice(0, body.indexOf("\n}\n"));
+    const whole = [...rule.matchAll(/\$_\.Name -ieq '([^']+)'/g)].map((m) => m[1]);
+    const ends = [...rule.matchAll(/\$_\.Name -like '\*([^'*]+)'/g)].map((m) => m[1] as string);
+    expect(whole).toEqual(["pompom.yaml", ".git"]);
+    expect(ends).toEqual([".md"]);
+    const laid = mkdtempSync(join(tmpdir(), "pompom-ps1-examples-"));
+    try {
+      copyShared(join(import.meta.dirname, ".."), laid, ["packages/core/examples"]);
+      const names = readdirSync(laid, { recursive: true, encoding: "utf8" }).map((f) =>
+        basename(f).toLowerCase(),
+      );
+      expect(names).toContain("start here.md.example");
+      expect(names.filter((n) => whole.includes(n) || ends.some((e) => n.endsWith(e)))).toEqual([]);
+    } finally {
+      rmSync(laid, { recursive: true, force: true });
+    }
+  });
+
+  it.runIf(process.platform === "win32")(
+    "finds no notes in the example notes a version ships, and finds one put beside them, in PowerShell 5.1 (Windows)",
+    () => {
+      const from = TEMPLATE.indexOf("function Test-HoldsNotes");
+      const rule = TEMPLATE.slice(from, TEMPLATE.indexOf("\n}\n", from) + 3);
+      const work = mkdtempSync(join(tmpdir(), "pompom-ps1-holds-"));
+      try {
+        const laid = join(work, "0.1.1");
+        copyShared(join(import.meta.dirname, ".."), laid, ["packages/core/examples"]);
+        const script = join(work, "holds.ps1");
+        writeFileSync(script, `${rule}\nTest-HoldsNotes (Join-Path $PSScriptRoot '0.1.1')\n`);
+        const holds = () => {
+          const r = spawnSync(
+            "powershell",
+            ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", script],
+            { encoding: "utf8", timeout: 60_000 },
+          );
+          expect(r.status, r.stderr).toBe(0);
+          return r.stdout.trim();
+        };
+        expect(holds()).toBe("False");
+        writeFileSync(join(laid, "share/packages/core/examples/Examples/Mine.md"), "my words");
+        expect(holds()).toBe("True");
+      } finally {
+        rmSync(work, { recursive: true, force: true });
+      }
+    },
+    120_000,
+  );
 
   it("copes with no Run key when removing (Codex), and tells the desktop about a changed PATH", () => {
     const get = TEMPLATE.slice(TEMPLATE.indexOf("function Get-SignInValues"));

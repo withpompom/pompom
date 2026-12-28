@@ -118,8 +118,12 @@ export const NI_LABEL = /national insurance|\bNI\b|\bNINO\b/i;
 
 export function privateCheck(text: string, o: { random?: boolean } = {}): PrivateReason[] {
   const found = new Set<PrivateReason>();
-  // Card numbers: 13 to 19 digits, in groups of digits split by spaces or dashes, passing Luhn.
-  for (const m of text.matchAll(/(?<![\d.-])(?:\d[ -]?){12,18}\d(?![\d.-])/g)) {
+  // Card numbers: 13 to 19 digits, in groups of digits split by spaces or dashes, passing Luhn. A
+  // full stop after one ends a sentence, unless a digit follows it, a full-width one too; one before
+  // it must end an abbreviation (`No.`), or the number is a decimal's end, never a card.
+  for (const m of text.matchAll(
+    /(?<![\d-]|(?<!\p{L})\.)(?:\d[ -]?){12,18}\d(?![\d-]|\.\p{Nd})/gu,
+  )) {
     const digits = m[0].replace(/[ -]/g, "");
     if (digits.length >= 13 && digits.length <= 19 && issued(digits) && luhn(digits))
       found.add("card");

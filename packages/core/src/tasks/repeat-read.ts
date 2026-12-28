@@ -1,6 +1,8 @@
 // Repeat words are read before dates. Only their exact spans are set aside; nothing is written.
+import { ADDRESS_IN_LINE } from "../markdown/address-end.ts";
 import { dueAt, nextDay, wall } from "./clock.ts";
 import { type ReadWhenOptions, readWhenPlaced } from "./dates.ts";
+import { closeLead } from "./lead-time.ts";
 import { remindLengthIn } from "./remind-words.ts";
 import {
   dayNumber,
@@ -26,6 +28,11 @@ export type RepeatWords = {
 };
 export type Refused = { refused: string };
 
+/** As with date offers, code, links, tags and addresses are data, not words to take out. */
+const NOT_OWN = new RegExp(
+  String.raw`\x60[^\x60\n]*\x60|!?\[\[[^\]\n]*\]\]|!?\[[^\]\n]*\]\([^)\n]*\)|${ADDRESS_IN_LINE}|(?:^|\s)#[\p{L}\p{N}_/\-]+|\s\^[A-Za-z0-9\-]+\s*$`,
+  "gu",
+);
 const WEEKDAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
 // A day's full name in any case, or its short forms with a capital ("Mon", "Tues", "Weds",
 // "Thurs"), for "every Mon and Thu": "every sun" and "each wed" stay ordinary words.
@@ -376,14 +383,24 @@ const blank = (text: string, start: number, end: number) =>
   // Dots prevent the date reader joining a time and date across the hidden rule.
   text.slice(0, start) + "·".repeat(end - start) + text.slice(end);
 
-export function readRepeatWords(
-  text: string,
-  o: ReadWhenOptions & {
-    firstDate?: string;
-    /** The task has a time of its own (Change repeat): a notice in hours is checked against it later. */
-    taskHasTime?: boolean;
-  },
-): RepeatWords | Refused | null {
+type RepeatOptions = ReadWhenOptions & {
+  firstDate?: string;
+  /** The task has a time of its own (Change repeat): a notice in hours is checked against it later. */
+  taskHasTime?: boolean;
+};
+
+export function readRepeatWords(written: string, o: RepeatOptions): RepeatWords | Refused | null {
+  const { words, back } = closeLead(written);
+  const r = readClosed(words, o);
+  if (!r || "refused" in r || words === written) return r;
+  const spans = r.spans.map((s) => {
+    const [start, end] = [back(s.start), back(s.end)];
+    return { start, end, text: written.slice(start, end) };
+  });
+  return { ...r, spans };
+}
+
+function readClosed(text: string, o: RepeatOptions): RepeatWords | Refused | null {
   // Already accepted: never offer the live rule again, or read its scheduled date as a first date.
   if (withoutRepeat(text) !== text) return null;
   const links = [
@@ -391,11 +408,7 @@ export function readRepeatWords(
       .replace(/`[^`\n]*`|!\[\[[^\]\n]*\]\]|\(\[\[[^\]\n]*\]\]\)/g, "")
       .matchAll(/\[\[(?:Daily\/)?(\d{4}-\d{2}-\d{2})(?:\.md)?(?:[|#][^\]]*)?\]\]/g),
   ];
-  // As with date offers, code, links, tags and addresses are data, not words to take out.
-  let seen = text.replace(
-    /`[^`\n]*`|!?\[\[[^\]\n]*\]\]|!?\[[^\]\n]*\]\([^)\n]*\)|https?:\/\/\S+|(?:^|\s)#[\p{L}\p{N}_/-]+|\s\^[A-Za-z0-9-]+\s*$/gu,
-    (m) => m.replace(/\S/g, "·"),
-  );
+  let seen = text.replace(NOT_OWN, (m) => m.replace(/\S/g, "·"));
   if (
     /\bbiweekly\b|\bevery\s+\d+(?:st|nd|rd|th)\s+\w*day\b|双周|每隔(?![一1]天)[\d一二三四五六七八九十两]+天/i.test(
       seen,

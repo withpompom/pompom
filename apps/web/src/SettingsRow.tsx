@@ -16,6 +16,7 @@ import {
   settingById,
 } from "../../../packages/core/src/settings/catalogue.ts";
 import { changeWords, keptSentence } from "./keptWords.ts";
+import { keysHere } from "./keysHere.ts";
 
 const IS_MAC = typeof navigator !== "undefined" && /Mac/.test(navigator.platform);
 
@@ -141,6 +142,42 @@ function WhereItLives({
 }
 
 /**
+ * Where a value is kept shows while the keyboard is on a row's control (styles.css). A press with
+ * the pointer moves that focus as the button goes down, which hides the panel; the panel is in the
+ * page's flow, so its row and every row under it move up before the button comes up, and the click
+ * lands elsewhere (23 December 2026: Turn off, just after Change took a new key, 22 px). So a panel
+ * shown when a press begins stays shown until the press is over, wherever on the page it is.
+ */
+let whereHoldOn = false;
+function holdWhereThroughPresses() {
+  if (whereHoldOn || typeof window === "undefined") return;
+  whereHoldOn = true;
+  window.addEventListener(
+    "pointerdown",
+    (e) => {
+      if (e.button !== 0) return;
+      const shown = [
+        ...document.querySelectorAll<HTMLElement>(
+          ".settings-item:has(:focus-visible) .settings-where:not(.is-open)",
+        ),
+      ].filter((el) => getComputedStyle(el).display !== "none");
+      if (!shown.length) return;
+      for (const el of shown) el.classList.add("is-held");
+      const release = () => {
+        for (const t of ["pointerup", "pointercancel"])
+          window.removeEventListener(t, release, true);
+        // After the click the press makes, which comes just after the button is let go.
+        setTimeout(() => {
+          for (const el of shown) el.classList.remove("is-held");
+        }, 0);
+      };
+      for (const t of ["pointerup", "pointercancel"]) window.addEventListener(t, release, true);
+    },
+    true,
+  );
+}
+
+/**
  * One row: title and line from the catalogue, the control at the right edge, a state line, and
  * anything below (a confirmation, a list). Its title names the control.
  */
@@ -171,9 +208,10 @@ export function SettingRow({
   const [open, setOpen] = useState(false);
   const panel = useId();
   const hidden = finder.active && !finder.rows.has(id);
-  const line = lineOf(entry, IS_MAC);
+  const line = keysHere(lineOf(entry, IS_MAC));
   const more = lineInTip ? [line, tip].filter(Boolean).join(" ") : tip;
   const where = Boolean(entry.keptIn || entry.change || more);
+  useEffect(holdWhereThroughPresses, []);
   return (
     <div
       className={`settings-item${stacked ? " stacked" : ""}`}
@@ -207,7 +245,11 @@ export function SettingRow({
         >
           <Marked text={line} />
         </span>
-        {state ? <span className="settings-item-state">{state}</span> : null}
+        {state ? (
+          <span className="settings-item-state" id={`setting-${id}-state`}>
+            {state}
+          </span>
+        ) : null}
         {where ? <WhereItLives entry={entry} open={open} panel={panel} tip={more} /> : null}
       </div>
       {control ? <div className="settings-item-control">{control}</div> : null}

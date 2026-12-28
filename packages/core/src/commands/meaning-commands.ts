@@ -36,6 +36,7 @@ import {
   removeModel,
 } from "../related/model.ts";
 import { textHash } from "../related/read.ts";
+import { shownWords } from "../tasks/shown-words.ts";
 import { FetchFailed } from "../update/stage.ts";
 import { vaultFor } from "./capture-commands.ts";
 import { machineDir } from "./config.ts";
@@ -277,7 +278,7 @@ export function formatMeaning(o: SearchMeaningOut): string {
   }
   const lines = o.results.map(
     (r) =>
-      `${r.title}${r.private ? "  (private)" : ""}  (line ${r.line}, meaning ${r.score.toFixed(2)})\n  ${r.words.replace(/\s+/g, " ")}`,
+      `${r.title}${r.private ? "  (private)" : ""}  (line ${r.line}, meaning ${r.score.toFixed(2)})\n  ${shownWords(r.words).replace(/\s+/g, " ")}`,
   );
   if (lines.length === 0) lines.push("No notes close in meaning.");
   if (!o.complete && o.total > 0) lines.push(`Reading your notes: ${o.read} of ${o.total}.`);

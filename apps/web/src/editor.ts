@@ -9,9 +9,11 @@ import {
 } from "@codemirror/autocomplete";
 import { indentLess, indentMore, insertTab, isolateHistory } from "@codemirror/commands";
 import { ensureSyntaxTree, syntaxTree } from "@codemirror/language";
-import { EditorSelection, type EditorState } from "@codemirror/state";
+import { EditorSelection, type EditorState, type Line } from "@codemirror/state";
 import { EditorView, keymap, tooltips } from "@codemirror/view";
+import type { SyntaxNode } from "@lezer/common";
 import { linkHeading } from "./anchors.ts";
+import { blockOf, fenceLine, treeTo } from "./live/fences.ts";
 import { listImeKey } from "./live/listKeys.ts";
 import { listWriting } from "./live/listMarks.ts";
 import { menuIcon } from "./live/menuIcons.ts";
@@ -482,6 +484,56 @@ const LIST_ITEM = /^\s*(?:[-*+]|\d+[.)])\s/;
 /** The same, inside a quote or callout too (the list-writing piece, docs/list-writing-plan.md 3.11). */
 const QUOTED_ITEM = /^(?:[ \t]*>[ \t]?)*[ \t]*(?:[-*+]|\d+[.)])\s/;
 
+/**
+ * Whether the words of a line are source, where a tab is the writer's own: code, and the lines of an
+ * HTML block or a comment after its first (a tab before that one makes it code). Never a code
+ * block's fence: moved in, the rest of the note is in the code.
+ */
+function inSource(state: EditorState, line: Line, lead: number): boolean {
+  const code = blockOf(state, line);
+  if (code?.name === "FencedCode") return !fenceLine(state, code, line);
+  for (const side of [1, -1] as const)
+    for (
+      let n: SyntaxNode | null = treeTo(state, line).resolveInner(line.from + lead, side);
+      n;
+      n = n.parent
+    ) {
+      if (n.name === "CodeBlock") return !inFootnote(state, line);
+      if (n.name === "HTMLBlock" || n.name === "CommentBlock")
+        return state.doc.lineAt(n.from).number < line.number;
+    }
+  return false;
+}
+
+/**
+ * Whether a line is a later paragraph of a footnote, four to seven columns in: the editor's parser
+ * knows no footnotes and takes it for code. Code between fences in the footnote is code, also when
+ * it opens on the footnote's own line; its fences are not.
+ */
+function inFootnote(state: EditorState, at: Line): boolean {
+  if (!/^ {4,7}\S/.test(at.text)) return false;
+  let n = at.number - 1;
+  while (n >= 1 && !/^\S/.test(state.doc.line(n).text)) n--;
+  const own = n >= 1 ? /^\[\^[^\]\s]+\]:[ \t]*(.*)$/.exec(state.doc.line(n).text) : null;
+  if (!own) return false;
+  // The fence that is open, line by line: words in backticks are none, nor another kind inside it.
+  let open = "";
+  const read = (text: string): boolean => {
+    const m = /^(`{3,}(?!.*`)|~{3,})(.*)$/.exec(text);
+    if (!m?.[1]) return false;
+    if (!open) open = m[1];
+    else if (m[1].startsWith(open) && !m[2]?.trim()) open = "";
+    else return false;
+    return !open;
+  };
+  read(own[1] ?? "");
+  for (n++; n < at.number; n++) {
+    const text = state.doc.line(n).text;
+    if (/^ {4,7}\S/.test(text)) read(text.trimStart());
+  }
+  return !open || read(at.text.trimStart());
+}
+
 /** Tab indents, as in Obsidian: a list item, or the lines selected, move in a level; elsewhere a
  * tab is typed. Shift-Tab moves them back out. Escape still leaves the editor. */
 export const tabKeys = keymap.of([
@@ -494,6 +546,18 @@ export const tabKeys = keymap.of([
       // Tab while composing is the input method's (some pick candidates with it).
       if (on && (v.composing || listImeKey())) return false;
       const item = on ? QUOTED_ITEM : LIST_ITEM;
+      // Before a line's words a tab would make them code: the key is taken and writes nothing. In
+      // code it is the code's own.
+      const at = v.state.doc.lineAt(sel.head);
+      const lead = /^(?:[ \t]*>[ \t]?)*[ \t]*/.exec(line)?.[0].length ?? 0;
+      if (
+        on &&
+        sel.empty &&
+        !item.test(line) &&
+        sel.head - at.from <= lead &&
+        !inSource(v.state, at, lead)
+      )
+        return true;
       return sel.empty && !item.test(line) ? insertTab(v) : changeLevel(true)(v);
     },
     shift: (v) => (v.state.facet(listWriting) && listImeKey() ? false : changeLevel(false)(v)),

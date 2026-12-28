@@ -4,9 +4,9 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { SearchIndex, Vault } from "@pompom/core";
+import { DamagedDatabase, SearchIndex, schemaWords, Vault } from "@pompom/core";
 import Database from "better-sqlite3";
-import { afterAll, expect, it } from "vitest";
+import { afterAll, describe, expect, it } from "vitest";
 import { IndexHost } from "./index-host.ts";
 
 const dir = mkdtempSync(join(tmpdir(), "pompom-index-host-"));
@@ -149,3 +149,51 @@ it("a whole check nobody waits on reads 500 notes a slice; a save queued during 
     await host.close();
   }
 }, 120_000);
+
+// A damaged index.db is met by the worker first, and SQLite's own words must reach the start: a
+// schema this version cannot read counts towards going back to the version before, plain damage
+// does not (docs/records-damaged-plan.md).
+describe("a damaged index.db, met by the worker", () => {
+  const damagedStart = async (name: string, damage: (file: string) => void) => {
+    const root = join(dir, name);
+    mkdirSync(root, { recursive: true });
+    writeFileSync(join(root, "A.md"), "One note\n");
+    const cache = join(dir, `${name}-cache`);
+    const vault = new Vault(root);
+    const first = new SearchIndex(vault, cache);
+    first.sync();
+    first.close();
+    damage(join(cache, "index.db"));
+    const error = await IndexHost.start(vault, cache).then(
+      async (host) => {
+        await host.close();
+        return undefined;
+      },
+      (e: unknown) => e,
+    );
+    expect(error).toBeInstanceOf(DamagedDatabase);
+    return error as DamagedDatabase;
+  };
+
+  it("a schema SQLite calls malformed is still known as one", async () => {
+    const error = await damagedStart("schema", (file) => {
+      const db = new Database(file);
+      db.unsafeMode(true);
+      db.pragma("writable_schema = 1");
+      const changed = db
+        .prepare("update sqlite_master set sql = 'create table (nonsense' where name = 'meta'")
+        .run().changes;
+      db.close();
+      expect(changed).toBe(1);
+    });
+    expect(schemaWords(error)).toBe(true);
+  });
+
+  it("a file that is no database is damage, not a schema", async () => {
+    const error = await damagedStart("garbage", (file) => {
+      for (const end of ["-wal", "-shm"]) rmSync(file + end, { force: true });
+      writeFileSync(file, "not a database ".repeat(400));
+    });
+    expect(schemaWords(error)).toBe(false);
+  });
+});

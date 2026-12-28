@@ -193,6 +193,8 @@ const IMPORT = "an import into a new file, its text read without a mark and with
 const CAPTURED = "a captured text's own block, put in a new note's words";
 const RECORD = "renames the section's record where its line stands; adds and takes away nothing";
 const TABLE = "a table's row of dashes";
+const WHOLE =
+  "matches a whole note with no words, only an id Pompom made: any other note is no match";
 const KNOWN: Record<string, [number, string]> = {
   "apps/web/src/CommandBar.tsx": [2, READS],
   "apps/web/src/NotePage.tsx": [1, READS],
@@ -204,6 +206,7 @@ const KNOWN: Record<string, [number, string]> = {
   "apps/web/src/live/factMenus.ts": [1, READS],
   "apps/web/src/live/insert.ts": [1, TYPED],
   "apps/web/src/live/keys.ts": [6, TYPED],
+  "apps/web/src/live/listPaste.ts": [2, READS],
   "apps/web/src/live/listStarts.ts": [3, TYPED],
   "apps/web/src/live/livePreview.ts": [1, READS],
   "apps/web/src/live/noteIcon.ts": [1, FROM_READER],
@@ -216,7 +219,8 @@ const KNOWN: Record<string, [number, string]> = {
   "packages/core/src/capture/keep.ts": [3, CAPTURED],
   "packages/core/src/commands/client-commands.ts": [1, NEW_NOTE],
   "packages/core/src/commands/guidelines-commands.ts": [1, NEW_NOTE],
-  "packages/core/src/commands/init.ts": [1, NEW_NOTE],
+  // Its own new Guidelines note, and a look at whether the one there is exactly that (writes nothing).
+  "packages/core/src/commands/init.ts": [2, NEW_NOTE],
   "packages/core/src/commands/property-put-back.ts": [1, FROM_READER],
   "packages/core/src/commands/spell-commands.ts": [1, READS],
   "packages/core/src/files/aliases.ts": [1, FROM_READER],
@@ -230,7 +234,7 @@ const KNOWN: Record<string, [number, string]> = {
   "packages/core/src/markdown/code-guess.ts": [2, READS],
   "packages/core/src/markdown/mermaid-safe.ts": [2, READS],
   "packages/core/src/markdown/parse.ts": [4, THE_READER],
-  "packages/core/src/markdown/properties-at.ts": [1, THE_READER],
+  "packages/core/src/markdown/properties-at.ts": [2, THE_READER],
   "packages/core/src/migrate/apple-notes.ts": [1, IMPORT],
   "packages/core/src/migrate/documents.ts": [1, IMPORT],
   "packages/core/src/migrate/evernote.ts": [1, IMPORT],
@@ -245,7 +249,8 @@ const KNOWN: Record<string, [number, string]> = {
   "packages/core/src/render/render.ts": [2, READS],
   "packages/core/src/spell/sequence.ts": [2, READS],
   "packages/core/src/tables/make.ts": [1, TABLE],
-  "packages/core/src/write/writer.ts": [1, FROM_READER],
+  "packages/core/src/vault/settings.ts": [1, WHOLE],
+  "packages/core/src/write/writer.ts": [2, FROM_READER],
 };
 
 describe("where a note's properties are is asked of one reader", () => {

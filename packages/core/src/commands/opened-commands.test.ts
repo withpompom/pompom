@@ -219,6 +219,16 @@ describe("Desk's Outside the vault (8 November 2026)", () => {
 });
 
 describe("the opened commands (markdown-reader-plan, Commands)", () => {
+  it("a save whose answer was lost goes on from itself when tried again, in a file with Windows line ends", async () => {
+    const file = join(dir, "project", "README.md");
+    const { id } = (await run("open", { path: "project/README.md" })).opened.grant;
+    const r = await run("opened read", { id }, "browser");
+    const named = { id, hash: r.hash, save: "0".repeat(32) };
+    await run("opened write", { ...named, text: "# Project\n\nMore\n" }, "browser");
+    await run("opened write", { ...named, attempt: 2, text: r.text }, "browser");
+    expect(readFileSync(file, "utf8")).toBe("# Project\r\n\r\nWords\r\n");
+  });
+
   it("opens a file at the terminal, reads it, saves it byte for byte, and keeps the version it replaced", async () => {
     const o = await run("open", { path: "project/README.md" });
     expect(o.opened.made).toBe(true);
@@ -231,7 +241,7 @@ describe("the opened commands (markdown-reader-plan, Commands)", () => {
     expect(r.text).toBe("# Project\n\nWords\n");
     const w = await run(
       "opened write",
-      { id, text: "# Project\n\nMore words\n", hash: r.hash },
+      { id, text: "# Project\n\nMore words\n", hash: r.hash, save: "1".repeat(32) },
       "browser",
     );
     expect(readFileSync(join(dir, "project", "README.md"), "utf8")).toBe(
@@ -240,6 +250,10 @@ describe("the opened commands (markdown-reader-plan, Commands)", () => {
     // The old hash no longer saves.
     const stale = await refusal(run("opened write", { id, text: "x\n", hash: r.hash }, "browser"));
     expect(stale.code).toBe("conflict");
+    // Nor under another name than the save that was made.
+    const named = { id, hash: r.hash, save: "0".repeat(32) };
+    const other = await refusal(run("opened write", { ...named, text: "x\n" }, "browser"));
+    expect(other.code).toBe("conflict");
 
     const v = await run("opened versions", { id }, "browser");
     expect(v.versions).toHaveLength(1);
@@ -376,6 +390,25 @@ describe("the opened commands (markdown-reader-plan, Commands)", () => {
     expect(alone.html).toContain('data-out="docs/Guide.md"');
   });
 
+  it("names one file the same each time it is opened, and says nothing of where it is", async () => {
+    const place = async (id: string, file?: string) =>
+      (await run("opened render", { id, ...(file ? { file } : {}) }, "browser")).place;
+    const id = (await run("open", { path: "project" })).opened.grant.id;
+    const guide = await place(id, "docs/Guide.md");
+    expect(guide).toMatch(/^[0-9a-f]{32}$/);
+    expect(await place(id, "README.md")).not.toBe(guide);
+    const { top } = await run("opened render", { id, file: "README.md" }, "browser");
+    expect(top).toMatch(/^[0-9a-f]{32}$/);
+    // The folder's own name comes with the close, so words kept of its files are found and forgotten.
+    expect((await run("opened close", { id }, "browser")).top).toBe(top);
+    const again = (await run("open", { path: "project" })).opened.grant.id;
+    expect(again).not.toBe(id);
+    expect(await place(again, "docs/Guide.md")).toBe(guide);
+    // By a grant of the file alone too.
+    const alone = (await run("open", { path: "project/docs/Guide.md" })).opened.grant.id;
+    expect(await place(alone)).toBe(guide);
+  });
+
   it("never offers to make a vault note from a missing link in an opened file", async () => {
     writeFileSync(join(dir, "project", "docs", "Guide.md"), "# Guide\n\nSee [[Not there]].\n");
     const id = (await run("open", { path: "project" })).opened.grant.id;
@@ -468,6 +501,7 @@ describe("the opened commands (markdown-reader-plan, Commands)", () => {
     const r = await run("opened read", { id });
     await run("opened write", { id, text: "changed\n", hash: r.hash });
     expect(await run("opened close", { id, earlier: "forget" }, "browser")).toEqual({
+      top: expect.stringMatching(/^[0-9a-f]{32}$/),
       closed: true,
       count: 1,
       ids: [id],

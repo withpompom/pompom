@@ -8,6 +8,7 @@ import { join } from "node:path";
 import type { Page } from "playwright";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { WEBKIT } from "../../engine.ts";
+import { fetched, fulfilled } from "../../shared/route-guard.ts";
 import {
   editorText,
   type Harness,
@@ -268,6 +269,99 @@ describe("a note's file actions, the same in its menu and on its Files row", () 
       .toMatch(/Stays at the top, where AI tools look/);
     await page.keyboard.press("Escape");
     expect(problems).toEqual([]);
+    await page.close();
+  });
+
+  // The nightly's stray 404 (20 December 2026, on the PC and the cloud Mac): the render of words just
+  // typed was asked at the note's old path as Make private moved it, and was "no note".
+  /** A note open with its Make private made on the disk and the answer kept back until `letGo`. */
+  const slowMove = async (page: Page, path: string) => {
+    let letGo = () => {};
+    const kept = new Promise<void>((r) => {
+      letGo = r;
+    });
+    await page.route("**/api/note/move", async (route) => {
+      const answer = await fetched(route);
+      await kept;
+      if (answer) await fulfilled(route, { response: answer });
+    });
+    return {
+      letGo,
+      make: async () => {
+        await page.locator(".note-menu-button").click({ timeout: 8000 });
+        await page.getByRole("menuitem", { name: /Make private/ }).click({ timeout: 8000 });
+        await expect.poll(() => existsSync(join(h.vault, path)), { timeout: 10_000 }).toBe(true);
+      },
+    };
+  };
+  const TABLE = "\n| Seed | 种子 |\n| --- | --- |\n| Beans | 豆子 |\n\nAfter.";
+  const writeTable = async (page: Page) => {
+    await page.locator(".live-editor .cm-content").click({ timeout: 8000 });
+    await page.keyboard.press("ControlOrMeta+End");
+    await page.keyboard.insertText(TABLE);
+  };
+  /** The path of a render of the table's words, if the request is one. */
+  const tableAskedAt = (data: string | null) => {
+    const body = JSON.parse(data ?? "{}") as { note?: string; text?: string };
+    return body.text?.includes("| Beans | 豆子 |") ? (body.note ?? "") : undefined;
+  };
+
+  test("words typed while Make private is being answered are rendered where the note went, never at its old path (fails without the wait: asked at the old path, a 404)", async () => {
+    const { page, problems } = await watchedPage(h);
+    mkdirSync(join(h.vault, "Plans"), { recursive: true });
+    await openNote(h, page, "Plans/Slow seeds.md", "Slow seeds.\n");
+    const asked: string[] = [];
+    page.on("request", (r) => {
+      const at = r.url().endsWith("/api/render") ? tableAskedAt(r.postData()) : undefined;
+      if (at !== undefined) asked.push(at);
+    });
+    const move = await slowMove(page, "Private/Slow seeds.md");
+    await move.make();
+    await writeTable(page);
+    // Longer than the pause before a render (drawn.ts): one would have been asked by now.
+    await page.waitForTimeout(1500);
+    expect(asked).toEqual([]);
+    move.letGo();
+    await expect.poll(() => asked[0], { timeout: 10_000 }).toBe("Private/Slow seeds.md");
+    await page.locator(".live-editor td", { hasText: "豆子" }).waitFor({ timeout: 10_000 });
+    expect(asked).not.toContain("Plans/Slow seeds.md");
+    expect(problems).toEqual([]);
+    await page.close();
+  });
+
+  test("a render already on its way as Make private moves the note, and refused, is made again where it went", async () => {
+    const { page } = await watchedPage(h);
+    mkdirSync(join(h.vault, "Plans"), { recursive: true });
+    await openNote(h, page, "Plans/Early seeds.md", "Early seeds.\n");
+    let send = () => {};
+    const sent = new Promise<void>((r) => {
+      send = r;
+    });
+    const asked: string[] = [];
+    await page.route("**/api/render", async (route) => {
+      const at = tableAskedAt(route.request().postData());
+      if (at === undefined || asked.push(at) > 1) return route.continue();
+      await sent;
+      // As the server answers once its index has seen the note go.
+      await route.fulfill({
+        status: 404,
+        contentType: "application/json",
+        body: JSON.stringify({ error: { code: "not_found", message: "No note there." } }),
+      });
+    });
+    const move = await slowMove(page, "Private/Early seeds.md");
+    await writeTable(page);
+    await expect.poll(() => asked, { timeout: 10_000 }).toEqual(["Plans/Early seeds.md"]);
+    await move.make();
+    const refused = page.waitForResponse(
+      (r) => r.url().endsWith("/api/render") && r.status() === 404,
+      { timeout: 10_000 },
+    );
+    send();
+    await refused;
+    move.letGo();
+    await expect.poll(() => asked[1], { timeout: 10_000 }).toBe("Private/Early seeds.md");
+    await page.locator(".live-editor td", { hasText: "豆子" }).waitFor({ timeout: 10_000 });
     await page.close();
   });
 

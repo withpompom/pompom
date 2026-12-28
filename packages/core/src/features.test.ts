@@ -45,7 +45,7 @@ describe("which setting wins", () => {
       "build",
     );
   });
-  it("this build: every piece on but filing by meaning (off until its bench and the check) and the phone's drop folder (after 0.1), none cut (the user uploads a friends' package only once its pieces passed his try)", () => {
+  it("this build: every piece on but filing by meaning (off until its bench and the check), the phone's drop folder (after 0.1) and Remove the examples (off in 0.1.1), none cut (the user uploads a friends' package only once its pieces passed his try)", () => {
     expect(readFeatures({})).toEqual({
       "code-and-pictures": true,
       emoji: true,
@@ -71,6 +71,8 @@ describe("which setting wins", () => {
       "note-files": true,
       "dock-app": true,
       "find-replace": true,
+      examples: true,
+      "examples-remove": false,
     });
   });
 });

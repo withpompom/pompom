@@ -28,7 +28,7 @@ export async function linesWrittenAt(
     // Not there at all: the path was another note's, or none, so where the lines came from is
     // not known (a note moved in onto a name used before).
     if (bytes === null) break;
-    const there = new Set((bytes?.toString("utf8") ?? "").split(/\r?\n/));
+    const there = new Set((bytes?.toString("utf8") ?? "").split(/\r\n|\n|\r/));
     for (const line of [...open]) {
       if (there.has(line)) found.set(line, c.at);
       else open.delete(line);

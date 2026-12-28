@@ -30,7 +30,7 @@ import { type FileHandle, open, readdir } from "node:fs/promises";
 import { request as httpRequest, type IncomingMessage } from "node:http";
 import { get, Agent as HttpsAgent } from "node:https";
 import { BlockList, isIP, type Socket } from "node:net";
-import { basename, dirname, join, win32 } from "node:path";
+import { basename, dirname, isAbsolute, join, relative, sep, win32 } from "node:path";
 import { Readable } from "node:stream";
 import {
   type ConnectionOptions,
@@ -41,6 +41,7 @@ import {
 import { promisify } from "node:util";
 import { createGunzip } from "node:zlib";
 import { grantArgs, readerInstall } from "../capture/read/paddle/launch.ts";
+import { machineDir } from "../commands/config.ts";
 import { MACHINE_MONTHS, type OutboundKind, recordOutbound } from "../outbound/log.ts";
 import { platform } from "../platform/platform.ts";
 import type { ProxyAddress } from "./proxy.ts";
@@ -967,13 +968,24 @@ export async function stageVersion(
       throw new FetchFailed("The package could not be unpacked.");
     const unpacked = join(out, top);
     checkTree(unpacked);
+    listShipped(unpacked);
     await askVersion(unpacked, version, o.answerMs);
     // A version of that name not running is replaced; the running one never is (checked above).
     // A folder of that name another Pompom still runs is never replaced (Codex).
     if (existsSync(target)) {
       if (readPointer(install.data) === version || !(await notRunning(target)))
         throw new FetchFailed(`${version} is in use; it is left as it is.`);
-      rmSync(target, { recursive: true, force: true });
+      const left = removeVersion(install, version);
+      if (left === "notes")
+        throw new FetchFailed(
+          `${target} holds files of yours, so it is left as it is. Move them out, then update.`,
+        );
+      if (left === "late")
+        throw new FetchFailed(
+          `Something was saved in ${target} as it was being replaced, so it stays. Move it out, then update.`,
+        );
+      if (left === "unread")
+        throw new FetchFailed(`${target} could not be looked through, so it is left as it is.`);
     }
     await renameWaiting(unpacked, target);
     // On the disk before anything records it as staged (2.8 c).
@@ -1128,9 +1140,191 @@ export function zipUnpackedSize(bytes: Buffer): number {
   return total;
 }
 
+/** The list of a version's own files, kept in its folder: written as it is staged, removed last. */
+const SHIPPED = ".shipped.json";
+/** What a desktop writes into a folder by itself when it is looked at. */
+const LITTER = new Set([".ds_store", "thumbs.db"]);
+/** A version's folder is named by its number: a folder of any other name there is not Pompom's. */
+const NUMBERED = /^\d+\.\d+\.\d+([-+][0-9A-Za-z.+-]+)?$/;
+
+interface Entries {
+  /** Files and links, then folders with the deepest first, relative to the folder. */
+  files: string[];
+  folders: string[];
+}
+
+/** Everything in a folder, never through a link. Throws when a folder cannot be read. */
+function entriesOf(folder: string): Entries {
+  const found: Entries = { files: [], folders: [] };
+  const look = (dir: string) => {
+    for (const e of readdirSync(join(folder, dir), { withFileTypes: true })) {
+      const rel = dir ? `${dir}/${e.name}` : e.name;
+      if (e.isDirectory()) {
+        look(rel);
+        found.folders.push(rel);
+      } else found.files.push(rel);
+    }
+  };
+  look("");
+  return found;
+}
+
+/** A file's size and time, which a save over it changes and a rename of its folder does not. */
+function stampOf(path: string): string {
+  const st = lstatSync(path);
+  return `${st.size}:${Math.trunc(st.mtimeMs)}`;
+}
+
+/** Write down what a freshly unpacked version holds, so its removal takes that and nothing else. */
+function listShipped(folder: string): void {
+  const path = join(folder, SHIPPED);
+  const list = entriesOf(folder).files.map((f) => [f, stampOf(join(folder, f))]);
+  writeFileSync(path, JSON.stringify(list), { flag: "wx" });
+  // On the disk before the version has its name, so a power cut leaves no version with half a list.
+  flushPath(path);
+}
+
+/**
+ * The list written at staging; null for a version an install script put there, which has none, and
+ * for a damaged list, or a version with one could never be replaced. Throws when the disk refuses.
+ */
+function shippedIn(folder: string): Map<string, string> | null {
+  const path = join(folder, SHIPPED);
+  if (!existsSync(path)) return null;
+  const text = readFileSync(path, "utf8");
+  try {
+    const list: unknown = JSON.parse(text);
+    const pair = (f: unknown) =>
+      Array.isArray(f) && f.length === 2 && f.every((x) => typeof x === "string");
+    if (Array.isArray(list) && list.length > 0 && list.every(pair)) return new Map(list);
+  } catch {
+    // Damaged: as if there were none.
+  }
+  return null;
+}
+
+/**
+ * Whether a file is one of yours and not the version's. With its list: anything not on it, or saved
+ * over since, but for Pompom's own program, which a power cut can damage: kept, a version that no
+ * longer starts could never be replaced. Without a list, the install scripts' rule, `marksNotes`.
+ */
+function isYours(folder: string, file: string, shipped: Map<string, string> | null): boolean {
+  if (!shipped) return marksNotes(file);
+  if (file === SHIPPED || LITTER.has(basename(file).toLowerCase())) return false;
+  const stamp = shipped.get(file);
+  if (stamp === undefined) return true;
+  if (/^(bin|lib|libexec)\//.test(file) && !/\.md$/i.test(file)) return false;
+  return stamp !== stampOf(join(folder, file));
+}
+
+/**
+ * The install scripts' rule (`holds_notes`, `Test-HoldsNotes`), for a file or a folder: a notebook's
+ * marks wherever they are, and a name ending in .md, in any case, but for what Pompom's packages hold.
+ */
+function marksNotes(path: string): boolean {
+  const parts = path.toLowerCase().split("/");
+  const name = parts.at(-1) as string;
+  if (name === "pompom.yaml" || parts.includes(".git")) return true;
+  return name.endsWith(".md") && !path.startsWith("lib/node_modules/");
+}
+
+/** Whether the notebook set up on this computer is in this folder, or is it. Throws when unknown. */
+function holdsVault(folder: string): boolean {
+  // The machine's own folder: on Windows not the one the versions are in.
+  const config = join(machineDir(), "config.json");
+  if (!existsSync(config)) return false;
+  const vault: unknown = JSON.parse(readFileSync(config, "utf8"))?.defaultVault;
+  if (typeof vault !== "string" || vault === "") return false;
+  const real = (path: string) => (existsSync(path) ? realpathSync.native(path) : path);
+  const from = relative(real(folder), real(vault));
+  return from !== ".." && !from.startsWith(`..${sep}`) && !isAbsolute(from);
+}
+
+/**
+ * Remove a version's folder: "gone"; "notes" when it holds something of yours, and "unread" when it
+ * could not be looked through: both leave it whole. Only what was looked at is removed, file by
+ * file, and a folder only once empty, so a note saved there meanwhile stays: "late".
+ */
+export function removeVersion(
+  install: Install,
+  version: string,
+): "gone" | "notes" | "unread" | "late" {
+  const folder = join(install.data, "versions", version);
+  let found: Entries;
+  let shipped: Map<string, string> | null;
+  try {
+    const there = lstatSync(folder, { throwIfNoEntry: false });
+    if (!there) return "gone";
+    if (!NUMBERED.test(version) || !there.isDirectory()) return "notes";
+    if (holdsVault(folder)) return "notes";
+    found = entriesOf(folder);
+    shipped = shippedIn(folder);
+    if (found.files.some((f) => isYours(folder, f, shipped))) return "notes";
+    if (!shipped && found.folders.some(marksNotes)) return "notes";
+  } catch {
+    return "unread";
+  }
+  // Its program first, so a removal cut short never leaves what looks like a whole version; the list
+  // last, so it is taken up again by the same rule.
+  const program = "lib/main.js";
+  const first = found.files.filter((f) => f === program);
+  for (const f of [...first, ...found.files.filter((f) => f !== program && f !== SHIPPED)]) {
+    const path = join(folder, f);
+    // Looked at once more: one saved over since the look is yours, and stays.
+    if (lstatSync(path, { throwIfNoEntry: false }) && !isYours(folder, f, shipped))
+      rmSync(path, { force: true });
+  }
+  const emptied = (dir: string) => {
+    try {
+      rmdirSync(dir);
+      return true;
+    } catch (error) {
+      const code = (error as NodeJS.ErrnoException).code;
+      if (code === "ENOTEMPTY" || code === "EEXIST") return false;
+      throw error;
+    }
+  };
+  let whole = true;
+  for (const d of found.folders) whole = emptied(join(folder, d)) && whole;
+  if (!whole) return "late";
+  if (readdirSync(folder).some((n) => n !== SHIPPED)) return "late";
+  const path = join(folder, SHIPPED);
+  const list = existsSync(path) ? readFileSync(path) : null;
+  rmSync(path, { force: true });
+  let gone = false;
+  try {
+    gone = emptied(folder);
+  } finally {
+    // What came meanwhile is judged by the list next time too.
+    if (!gone && list) writeFileSync(path, list);
+  }
+  return gone ? "gone" : "late";
+}
+
+/**
+ * Whether a folder in the data folder is one staging made (`mkdtemp`), holding only its own parts:
+ * the package, and what it unpacked to with nothing of yours in it. Throws when it cannot be read.
+ */
+export function isStagingFolder(path: string): boolean {
+  if (!/^\.update-[0-9A-Za-z]{6}$/.test(basename(path))) return false;
+  if (!lstatSync(path).isDirectory()) return false;
+  const inside = readdirSync(path);
+  if (!inside.every((n) => n === "out" || /^pompom-.+\.(tar\.gz|zip)$/.test(n))) return false;
+  if (!inside.includes("out")) return true;
+  return readdirSync(join(path, "out")).every((n) => {
+    const top = join(path, "out", n);
+    if (!n.startsWith("pompom-") || !lstatSync(top).isDirectory()) return false;
+    const found = entriesOf(top);
+    const shipped = shippedIn(top);
+    if (!shipped && found.folders.some(marksNotes)) return false;
+    return !found.files.some((f) => isYours(top, f, shipped));
+  });
+}
+
 /**
  * Remove versions other than the one running, the one current leads to, those kept, and any a
- * Pompom process still runs (Codex: another server may still be on an older one).
+ * Pompom process still runs (Codex: another server may still be on an older one); nothing when it
+ * cannot tell which one current leads to. One that holds something of yours stays.
  */
 export async function tidyVersions(install: Install, keep: string[]): Promise<void> {
   const processes = await processList();
@@ -1139,10 +1333,13 @@ export async function tidyVersions(install: Install, keep: string[]): Promise<vo
   const versions = join(install.data, "versions");
   const running = basename(install.running);
   const current = currentName(install);
+  // Without knowing which version current leads to, nothing is removed either: on Windows a pointer
+  // another program holds for a moment reads as none, and the version just made current would go.
+  if (!current) return;
   for (const v of readdirSync(versions))
     if (v !== running && v !== current && !keep.includes(v) && !runs(processes, join(versions, v)))
       try {
-        rmSync(join(versions, v), { recursive: true, force: true, maxRetries: 3 });
+        removeVersion(install, v);
       } catch {
         // A file still in use (Windows): the version goes at the next update.
       }

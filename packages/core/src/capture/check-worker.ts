@@ -151,6 +151,14 @@ function savedPage(name: string | undefined, bytes: Uint8Array): boolean {
 }
 
 /**
+ * How much of a saved page is parsed for its name: its title is at its start. A page of 24 MB of
+ * tags took this worker past its memory, and V8 can then end the whole process, the server with it,
+ * not only the worker (25 December 2026). What the parser makes of these bytes has a cap of its own
+ * (page-title.ts, MOST_MADE). All of the page's text is still checked.
+ */
+const NAMED_BY = 2 * 1024 * 1024;
+
+/**
  * Text that is a whole page's source, as sent from the terminal or a program: it opens as an HTML
  * document does. Never text that only begins with markup, which keeps its own first heading.
  */
@@ -323,7 +331,10 @@ export function read(request: CheckRequest): CheckAnswer {
         !title && (p.as === "file" ? savedPage(p.name, bytes) : p.as === "text" && wholePage(text));
       if (page)
         title = savedPageName(
-          pageText("text/html", Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength)),
+          pageText(
+            "text/html",
+            Buffer.from(bytes.buffer, bytes.byteOffset, Math.min(bytes.byteLength, NAMED_BY)),
+          ),
           p.name ?? "",
         );
       else if (!title) title = p.as === "link" ? linkName(text.trim()) : firstLine(text);

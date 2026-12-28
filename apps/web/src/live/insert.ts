@@ -7,7 +7,7 @@
 import {
   acceptCompletion,
   type Completion,
-  type CompletionContext,
+  CompletionContext,
   type CompletionResult,
   type CompletionSource,
   closeCompletion,
@@ -246,6 +246,49 @@ export const slashSource: CompletionSource = (ctx: CompletionContext): Completio
     filter: false,
   };
 };
+
+/**
+ * The row Enter means when it comes before the / menu will take it: while the menu is still to show,
+ * or in its first moments, when CodeMirror refuses every row (its interactionDelay). "/rule" and a
+ * quick Enter was a new line and the words "/rule" (17 December 2026). The rows need no answer from
+ * anywhere, so nothing waits: the same row a slower Enter would take. A "/" alone names no row, and
+ * a menu closed with Escape stays closed.
+ */
+export function slashRowNow(
+  state: EditorState,
+  source: CompletionSource,
+  status: ReturnType<typeof completionStatus>,
+): { row: Completion; from: number; to: number } | null {
+  const { main, ranges } = state.selection;
+  if (status === null || state.readOnly || !main.empty || ranges.length > 1) return null;
+  const line = state.doc.lineAt(main.head);
+  if (!/^\s*\/[^\s/]+$/.test(state.sliceDoc(line.from, main.head))) return null;
+  const r = source(new CompletionContext(state, main.head, false));
+  if (!r || r instanceof Promise) return null;
+  // The menu showing is this very list, so its chosen row is the one seen.
+  const row = (status === "active" ? selectedCompletion(state) : null) ?? r.options[0];
+  return row ? { row, from: r.from, to: main.head } : null;
+}
+
+/** Enter in the / menu, however quickly it comes. Before the completion keys. */
+export const slashKeys = (source: CompletionSource) =>
+  Prec.highest(
+    EditorView.domEventHandlers({
+      keydown(e, view) {
+        // The Enter that confirms an input method's words is its own, also where it comes after the
+        // composition ended (Safari's keyCode 229).
+        if (e.key !== "Enter" || e.shiftKey || e.metaKey || e.ctrlKey || e.altKey) return false;
+        if (e.isComposing || e.keyCode === 229 || view.composing) return false;
+        const now = slashRowNow(view.state, source, completionStatus(view.state));
+        if (!now || typeof now.row.apply !== "function") return false;
+        e.preventDefault();
+        if (acceptCompletion(view)) return true;
+        closeCompletion(view);
+        now.row.apply(view, now.row, now.from, now.to);
+        return true;
+      },
+    }),
+  );
 
 /** The + beside a block: a new line after the block, and the menu open on it. */
 export function openMenuOn(view: EditorView, after: number, sibling: { indent: string } | null) {
@@ -675,11 +718,51 @@ const atWaitFirst = Prec.highest(
   }),
 );
 
-/** The @ menu's words end at the caret: its own question, not another menu's. */
+const WEEKDAY =
+  "(?:mon|tues?|weds?|thu(?:rs?)?|fri|sat|sun|(?:mon|tues|wednes|thurs|fri|satur|sun)day)";
+const MONTH =
+  "(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)";
+const NTH = "\\d{1,2}(?:st|nd|rd|th)?";
+const COUNT_ZH = "(?:\\d{1,3}|[一二两三四五六七八九十]{1,3})";
+/** One word of English that is a day, or a time of one, from its start to its end. */
+const DAY_EN = new RegExp(
+  `^(?:${[
+    "today|tonight|tomorrow|tmrw|tmr|tmw|2moro|2morrow|yesterday|now|noon|midday|midnight",
+    `(?:this|next|last)?(?:${WEEKDAY}|weekend)|(?:next|last)(?:week|month|year)`,
+    `${MONTH}-?${NTH}(?:-?\\d{4})?|${NTH}-?${MONTH}(?:-?\\d{4})?`,
+    "\\d{1,2}|\\d{1,4}(?:[-/.]\\d{1,4}){1,2}",
+    "\\d{1,2}(?::\\d{2})?(?:am|pm)|\\d{1,2}:\\d{2}",
+    "(?:in)?\\d{1,3}(?:d|w|days?|weeks?|months?|years?)",
+  ].join("|")})$`,
+  "i",
+);
+/** The same in Chinese, with the time that may follow the day (明天下午三点). */
+const DAY_ZH = new RegExp(
+  `^(?:${[
+    "[今明昨后][天日晚早晨夜]|大?[前后]天",
+    "(?:下下|[下上本这])?个?(?:周|星期|礼拜)[一二三四五六日天末]|下下?个?(?:周|星期|礼拜)",
+    `(?:下个?|这个?|本)?月[底末]|下个?月(?:${COUNT_ZH}[日号])?`,
+    `${COUNT_ZH}个?(?:天|日|周|星期|礼拜|月)(?:以后|之后|后)`,
+    `(?:\\d{4}年)?${COUNT_ZH}月${COUNT_ZH}[日号]|${COUNT_ZH}[日号]`,
+  ].join(
+    "|",
+  )})(?:(?:凌晨|清晨|早上|上午|中午|下午|傍晚|晚上)?${COUNT_ZH}[点时](?:半|[一三]刻|${COUNT_ZH}分?)?)?$`,
+);
+
+/**
+ * Whether a word after @ may name a day, as the date reader reads one whole (core's dates.ts, which
+ * the tests hold this to). Enter waits for the reader only then: after any other word (@alice,
+ * @Nextcloud, @7zip) it is a new line at once, since a key that waits is a bug (rule 15; 4 December
+ * 2026).
+ */
+export const mayNameDay = (word: string): boolean => DAY_EN.test(word) || DAY_ZH.test(word);
+
+/** The @ menu's words end at the caret and may be a day: its own question, not another menu's. */
 const atBefore = (state: EditorState) => {
   const pos = state.selection.main.head;
   const line = state.doc.lineAt(pos);
-  return /(?:^|[\s(（])@[^\n@[\]\s]{1,40}$/.test(state.sliceDoc(line.from, pos));
+  const word = /(?:^|[\s(（])@([^\n@[\]\s]{1,40})$/.exec(state.sliceDoc(line.from, pos))?.[1];
+  return word !== undefined && mayNameDay(word);
 };
 
 /**

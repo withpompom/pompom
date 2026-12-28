@@ -8,7 +8,7 @@
 // Windows, docs/windows-build.md) with its SHA-256.
 // By default for this computer; with --target, for another system, its Node and native parts
 // fetched and checked by sources.ts. Linux bundles are for glibc only (docs/linux-build.md).
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
   chmodSync,
@@ -29,6 +29,7 @@ import { build } from "esbuild";
 import { copyDataPackages, DATA_PACKAGES } from "./data-packages.ts";
 import { posixLauncher } from "./launcher.ts";
 import { addPictureReader } from "./reader.ts";
+import { copyShared, looksLikeNotes } from "./shared.ts";
 import {
   canvasPart,
   fetchedPackage,
@@ -98,7 +99,7 @@ await build({
   entryPoints: {
     main: join(ROOT, "apps/cli/src/main.ts"),
     "index-worker": join(ROOT, "packages/server/src/index-worker.ts"),
-    // The clipper reads each page in a worker of its own, which can reach nothing (capture/extract.ts).
+    // The clipper reads each page in a process of its own, which can reach nothing (capture/extract.ts).
     "extract-worker": join(ROOT, "packages/core/src/capture/extract-worker.ts"),
     // The capture checker reads each capture in a worker of its own (capture/check.ts).
     "check-worker": join(ROOT, "packages/core/src/capture/check-worker.ts"),
@@ -293,11 +294,29 @@ if (keyring) {
         return (
           rel === "" ||
           rel === "lib" ||
-          /^(package\.json|LICENSE|README\.md|versions\.json)$/.test(rel) ||
+          // index.cjs: since sharp 0.35 the part's `sharp.node` is this file, which loads lib's.
+          /^(package\.json|index\.cjs|LICENSE|README\.md|versions\.json)$/.test(rel) ||
           /^lib\/[\w.+-]+\.(node|dll|dylib|so(\.[\d.]+)?|js)$/.test(rel)
         );
       },
     });
+    // Every file the part's package says it serves is here: a new layout fails the build, never
+    // the previews in a release (sharp 0.35 moved `sharp.node` to index.cjs).
+    const files = (e: unknown): string[] =>
+      typeof e === "string"
+        ? [e]
+        : e && typeof e === "object"
+          ? Object.values(e).flatMap(files)
+          : [];
+    const served = JSON.parse(readFileSync(join(partOut, "package.json"), "utf8")).exports;
+    for (const file of files(served))
+      if (!existsSync(join(partOut, file))) throw new Error(`${part} serves ${file}, not copied.`);
+    // And the native part itself, which `index.cjs` loads by a versioned name.
+    if (
+      !part.includes("libvips") &&
+      !readdirSync(join(partOut, "lib")).some((f) => f.endsWith(".node"))
+    )
+      throw new Error(`${part} has no native part in lib.`);
   }
 }
 
@@ -328,10 +347,26 @@ if (windows) {
     for (const dll of WINDOWS_RUNTIME)
       copyFileSync(join(ROOT, "vendor/windows-crt", dll), join(dir, dll));
 }
+// The picture library loads, as main.js loads it, when this computer can run the bundle's Node.
+if (target === hostTarget()) {
+  const loads = spawnSync(
+    join(out, nodeName),
+    [
+      "-e",
+      `require("node:module").createRequire(process.argv[1])("@img/sharp-${target}/sharp.node")`,
+      join(out, "lib/main.js"),
+    ],
+    { encoding: "utf8" },
+  );
+  if (loads.status !== 0) throw new Error(`The bundle cannot load sharp: ${loads.stderr}`);
+}
 // Pompom's own licences go with what they cover: the code's (MIT) and the pictures' (CC BY 4.0, which
 // asks for its notice wherever the hamster is passed on, as in the app's icons; D6, applied 3 December
 // 2026). The friends' check refuses a bundle without them.
 const shared = ["apps/web/dist", "design/mascot/pompom.png", "LICENSE", "design/LICENSE"];
+// The example notes a new vault gets, with their list of paths and hashes (examples/bundle.ts); the
+// notes under their shipped names (shared.ts).
+shared.push("packages/core/examples");
 // The desktop entry's icons, written into the user's own icon folder (step 4, part 3).
 if (linux) shared.push("design/mascot/linux");
 // The Markdown file type's and the Start menu shortcut's icon (step 4, part 4).
@@ -346,10 +381,7 @@ if (!linux && !windows)
     "apps/read/main.swift",
     "apps/capture/main.swift",
   );
-for (const p of shared) {
-  mkdirSync(dirname(join(out, "share", p)), { recursive: true });
-  cpSync(join(ROOT, p), join(out, "share", p), { recursive: true });
-}
+copyShared(ROOT, out, shared);
 
 // 5. The command: its own Node and code, wherever the folder is or however it is linked to. The path
 // it was started by is kept, since a link the package manager keeps (Homebrew's bin) is the stable
@@ -374,6 +406,12 @@ exit /b %ERRORLEVEL%\r
 else writeFileSync(join(out, "bin/pompom"), posixLauncher(version, CLEARED));
 if (!windows) chmodSync(join(out, "bin/pompom"), 0o755);
 writeFileSync(join(out, "VERSION"), `${version}\n`);
+
+// Nothing in it may look like a note of the person's to the install scripts or the updater: such a
+// version could never be tidied, replaced or uninstalled.
+const notes = looksLikeNotes(out);
+if (notes.length > 0)
+  throw new Error(`The package holds what looks like notes: ${notes.join(", ")}`);
 
 // 6. The archive and its checksum: owned by no one in particular, with nothing of this computer's
 // (its user's name, extended attributes, access lists, Mac metadata) beside the files.

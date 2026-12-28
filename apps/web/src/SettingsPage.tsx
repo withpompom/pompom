@@ -1,5 +1,6 @@
-// Pompom's one settings page (rule 11; docs/settings-plan.md): six groups in the order a person thinks
-// of them (Writing, Privacy, Model, Connected apps, Bringing notes in, General), a search that
+// Pompom's one settings page (rule 11; docs/settings-plan.md): seven groups from the most often and
+// most personal to the rarest (Writing, Privacy, Model, Connected apps, Bringing notes in, Your
+// computer, About Pompom; docs/settings-order-plan.md), drawn here in the catalogue's order, a search that
 // narrows the page in place, and Needs you at the top when something waits for an answer. Every
 // part is a command underneath; the key is typed here and goes to the system's secret store, never
 // back to the page. Each row's title and line come from the catalogue in core, by id.
@@ -33,17 +34,20 @@ import {
   type Extra,
   searchSettings,
 } from "../../../packages/core/src/settings/match.ts";
-import { CommandFailed, call, onChange } from "./api.ts";
+import { CommandFailed, call, keyGlyphs, onChange } from "./api.ts";
 import { refreshAtHand } from "./atHand.ts";
+import { CAPTURE_KEY_EVENT, captureKeyName, onlyModifier } from "./captureKeyName.ts";
 import { type CompletionStats, type Helped, helpedOf } from "./completionStats.ts";
 import { countMark } from "./countSource.ts";
-import { type Restored, restoredLine } from "./defaultAppWords.ts";
+import { opensNowLine, type Restored, restoredLine } from "./defaultAppWords.ts";
 import { dimOn, loadDim, onDim, setDim } from "./dimStore.ts";
+import { ExamplesSettings } from "./ExamplesCard.tsx";
 import { FEEDBACK_FORM, isFormAddress } from "./feedback.ts";
 import { revealOnDisk } from "./fileActions.ts";
 import { GuidelinesNeed, type GuidelinesState } from "./GuidelinesNeed.tsx";
 import { AppWindowSection } from "./InstallApp.tsx";
 import { askWhere, tryAsk } from "./KeyCard.tsx";
+import { drafts } from "./live/drafts.ts";
 import { forgetOpenedTargets } from "./live/opened.ts";
 import { MoveInSection } from "./MoveIn.tsx";
 import { asksLine, asksToPutBack, asksToUse } from "./macAsks.ts";
@@ -114,6 +118,10 @@ const PURPOSE: Record<string, string> = {
 
 const dollars = (micro: number) =>
   micro === 0 ? "$0" : micro < 10_000 ? "under $0.01" : `$${(micro / 1_000_000).toFixed(2)}`;
+
+/** A sum as a rough figure: "about $1.20", but never "about under $0.01". */
+export const aboutDollars = (micro: number) =>
+  micro > 0 && micro < 10_000 ? dollars(micro) : `about ${dollars(micro)}`;
 
 const when = (at: number) =>
   new Date(at).toLocaleString(undefined, {
@@ -221,6 +229,179 @@ function ScreenshotsSection({ shown }: { shown: Shown | undefined }) {
 
 // ——— Captures ———
 
+interface CaptureKey {
+  key: string | null;
+  default: string;
+  held?: boolean;
+}
+
+/**
+ * The key that captures the screen, the one way to it outside the terminal (19 December 2026): shown
+ * as macOS writes it, with Change, which takes the next keys pressed, and Turn off.
+ */
+function CaptureKeyRow() {
+  const [now, setNow] = useState<CaptureKey | undefined>();
+  const [choosing, setChoosing] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState<string | undefined>();
+  const changeButton = useRef<HTMLButtonElement>(null);
+  const field = useRef<HTMLButtonElement>(null);
+  /** The newest answer wins: a read asked before a save never puts the old key back. */
+  const asked = useRef(0);
+  /** A save is under way: a read waits for its end, so it never hides what was saved. */
+  const saving = useRef(false);
+  const readAfter = useRef(false);
+  const read = useCallback(() => {
+    if (saving.current) {
+      readAfter.current = true;
+      return;
+    }
+    const mine = ++asked.current;
+    call<CaptureKey>("capture key", {}).then(
+      (got) => mine === asked.current && setNow(got),
+      (e) => mine === asked.current && setProblem(problemOf(e)),
+    );
+  }, []);
+  useEffect(() => {
+    read();
+    // Changed in the tray, or in the terminal while this page was behind.
+    window.addEventListener(CAPTURE_KEY_EVENT, read);
+    window.addEventListener("focus", read);
+    return () => {
+      window.removeEventListener(CAPTURE_KEY_EVENT, read);
+      window.removeEventListener("focus", read);
+    };
+  }, [read]);
+  const glyphs = now?.key ? keyGlyphs(now.key) : undefined;
+  useSettingValues("capture-key", [now ? (glyphs ?? "off") : undefined]);
+  const done = () => {
+    // Back to Change, which the field took the place of, once it is drawn again; never taken from
+    // somewhere the user has gone since.
+    const here = () =>
+      [field.current, changeButton.current, document.body, null].includes(
+        document.activeElement as HTMLButtonElement | null,
+      );
+    const back = here();
+    setChoosing(false);
+    if (back) requestAnimationFrame(() => here() && changeButton.current?.focus());
+  };
+  const set = async (input: { key: string } | { off: true } | { default: true }) => {
+    setBusy(true);
+    setProblem(undefined);
+    saving.current = true;
+    // A read asked before this answers with the old key: not taken.
+    asked.current++;
+    try {
+      setNow(await call<CaptureKey>("capture key", input));
+      done();
+    } catch (e) {
+      // Still choosing: the words say what a key needs, and the next one pressed is tried, unless
+      // the user has gone elsewhere, where the field would hear nothing.
+      setProblem(problemOf(e));
+      if (document.activeElement !== field.current) setChoosing(false);
+    } finally {
+      setBusy(false);
+      saving.current = false;
+      if (readAfter.current) {
+        readAfter.current = false;
+        read();
+      }
+    }
+  };
+  return (
+    <SettingRow
+      id="capture-key"
+      control={
+        !now ? undefined : choosing ? (
+          <span className="capture-key-control">
+            <button
+              ref={field}
+              type="button"
+              className="capture-key-field"
+              aria-describedby="setting-capture-key-title setting-capture-key-state"
+              // biome-ignore lint/a11y/noAutofocus: Change was just pressed, and this takes its keys
+              autoFocus
+              onBlur={() => !busy && setChoosing(false)}
+              onKeyDown={(e) => {
+                // Tab leaves, as from any field.
+                if (e.key === "Tab" && !e.metaKey && !e.ctrlKey) return;
+                e.preventDefault();
+                e.stopPropagation();
+                if (e.repeat || busy) return;
+                if (e.key === "Escape") {
+                  setProblem(undefined);
+                  done();
+                  return;
+                }
+                const key = captureKeyName(e);
+                if (key) void set({ key });
+                else if (!onlyModifier(e))
+                  setProblem("That key cannot be used. Press a letter, a digit or F1 to F20.");
+              }}
+            >
+              Press the new keys
+            </button>
+          </span>
+        ) : (
+          <span className="capture-key-control">
+            {glyphs ? <kbd className="keycap">{glyphs}</kbd> : null}
+            <button
+              ref={changeButton}
+              type="button"
+              className="settings-button"
+              aria-describedby="setting-capture-key-title"
+              disabled={busy}
+              onClick={() => {
+                setProblem(undefined);
+                if (glyphs) setChoosing(true);
+                else void set({ default: true });
+              }}
+            >
+              {glyphs ? "Change" : "Turn on"}
+            </button>
+            {glyphs ? (
+              <button
+                type="button"
+                className="settings-button"
+                aria-describedby="setting-capture-key-title"
+                disabled={busy}
+                onClick={() => void set({ off: true })}
+              >
+                Turn off
+              </button>
+            ) : null}
+          </span>
+        )
+      }
+      state={
+        choosing
+          ? "Hold two of ⌃ ⌥ ⇧ ⌘, with ⌘ or ⌃ among them, and press a letter, a digit or F1 to F20. Esc cancels."
+          : now && !glyphs
+            ? "Off. Only the terminal captures the screen: pompom capture screen."
+            : undefined
+      }
+    >
+      {problem ? (
+        <p className="edit-notice" role="alert">
+          {problem}
+        </p>
+      ) : now?.key && now.held === false && !choosing ? (
+        <p className="edit-notice" role="alert">
+          Pompom couldn’t take {glyphs} just now. Another app may be using it.{" "}
+          <button
+            type="button"
+            className="text-button"
+            disabled={busy}
+            onClick={() => void set({ key: now.key as string })}
+          >
+            Try again
+          </button>
+        </p>
+      ) : null}
+    </SettingRow>
+  );
+}
+
 /**
  * Always copy captures (docs/capture-step5-plan.md, item 17): on until turned off (6 December
  * 2026). With it off, the key with Control copies one capture.
@@ -247,6 +428,7 @@ function CapturesSection({ shown }: { shown: Shown | undefined }) {
   };
   return (
     <SettingSection id="captures">
+      <CaptureKeyRow />
       <SettingRow
         id="captures-copy"
         control={
@@ -1310,7 +1492,14 @@ function costOf(c: Call): string {
   return "cost unknown";
 }
 
-function ModelSections({ shown, version }: { shown: Shown | undefined; version: number }) {
+function ModelSections({
+  shown,
+  onCalled,
+}: {
+  shown: Shown | undefined;
+  /** A call was made here (saving, trying or removing the key): Recent calls, in Privacy, reloads. */
+  onCalled: () => void;
+}) {
   const [status, setStatus] = useState<ProviderStatus | undefined>();
   const [key, setKey] = useState("");
   const [busy, setBusy] = useState(false);
@@ -1319,12 +1508,6 @@ function ModelSections({ shown, version }: { shown: Shown | undefined; version: 
   const [removing, setRemoving] = useState(false);
   const [model, setModel] = useState<string | undefined>();
   const [modelProblem, setModelProblem] = useState<string | undefined>();
-  const [calls, setCalls] = useState<(Call | OutboundCall)[] | undefined>();
-  const [callsIncomplete, setCallsIncomplete] = useState(false);
-  const [cleared, setCleared] = useState(0);
-  const [callsClearable, setCallsClearable] = useState(false);
-  const [callsProblem, setCallsProblem] = useState<string | undefined>();
-  const [called, setCalled] = useState(0);
 
   const load = useCallback(
     () =>
@@ -1337,29 +1520,6 @@ function ModelSections({ shown, version }: { shown: Shown | undefined; version: 
   useEffect(() => {
     if (shown) setModel(shown.settings.ask_model);
   }, [shown]);
-  const [callsOnly] = useState(newest);
-  // biome-ignore lint/correctness/useExhaustiveDependencies: reloaded when a call was made here
-  useEffect(() => {
-    callsOnly(
-      call<{ calls: (Call | OutboundCall)[]; incomplete?: boolean; clearable?: boolean }>(
-        "calls list",
-        { limit: 50 },
-      ),
-    ).then(
-      (r) => {
-        setCalls(r.calls);
-        setCallsIncomplete(r.incomplete === true);
-        setCallsClearable(r.clearable === true);
-      },
-      (e) => setCallsProblem(problemOf(e)),
-    );
-  }, [called, version, cleared]);
-  const clearOutbound = () => {
-    call("calls clear", {}).then(
-      () => setCleared((n) => n + 1),
-      (e) => setCallsProblem(problemOf(e)),
-    );
-  };
 
   const answerName = ANSWER_MODELS.find(([id]) => id === model)?.[1];
   useSettingValues("answer-model", [model, answerName]);
@@ -1377,7 +1537,7 @@ function ModelSections({ shown, version }: { shown: Shown | undefined; version: 
     } finally {
       // A call that failed is in the log too, and may have cost something.
       await load();
-      setCalled((n) => n + 1);
+      onCalled();
       setBusy(false);
     }
   };
@@ -1530,7 +1690,7 @@ function ModelSections({ shown, version }: { shown: Shown | undefined; version: 
           id="month-cost"
           control={
             status ? (
-              <span className="settings-figure">about {dollars(status.month.costMicro)}</span>
+              <span className="settings-figure">{aboutDollars(status.month.costMicro)}</span>
             ) : null
           }
           state={
@@ -1540,71 +1700,109 @@ function ModelSections({ shown, version }: { shown: Shown | undefined; version: 
           }
         />
       </SettingSection>
-      <SettingSection id="calls">
-        <SettingRow
-          id="call-log"
-          stacked
-          state={calls?.length === 0 ? "No calls recorded." : undefined}
-        >
-          {calls?.length ? (
-            <ul className="settings-calls">
-              <ShowFive
-                items={calls}
-                render={(c) => {
-                  if ("kind" in c)
-                    return (
-                      <li key={c.id} className="settings-call">
-                        <span className="settings-call-head">
-                          <span>{when(c.at)}</span>
-                          <span>{OUTBOUND_WHAT[c.what]}</span>
-                          <span className="settings-call-model">{outboundSite(c)}</span>
-                          <span className="settings-call-cost">
-                            {c.requests} {c.requests === 1 ? "request" : "requests"}
-                          </span>
-                        </span>
-                      </li>
-                    );
-                  const notes = [...new Set((c.notes ?? []).map((n) => n.path))];
+    </>
+  );
+}
+
+/**
+ * Recent calls: everything Pompom sent over the internet, in Privacy (docs/settings-order-plan.md):
+ * it answers "what has left this computer?". Reloads when the page's version moves or a call was made
+ * from the key's buttons in Model (`called`).
+ */
+function CallsSection({ called, version }: { called: number; version: number }) {
+  const [calls, setCalls] = useState<(Call | OutboundCall)[] | undefined>();
+  const [callsIncomplete, setCallsIncomplete] = useState(false);
+  const [cleared, setCleared] = useState(0);
+  const [callsClearable, setCallsClearable] = useState(false);
+  const [callsProblem, setCallsProblem] = useState<string | undefined>();
+  const [callsOnly] = useState(newest);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: reloaded when a call was made, or cleared
+  useEffect(() => {
+    callsOnly(
+      call<{ calls: (Call | OutboundCall)[]; incomplete?: boolean; clearable?: boolean }>(
+        "calls list",
+        { limit: 50 },
+      ),
+    ).then(
+      (r) => {
+        setCalls(r.calls);
+        setCallsIncomplete(r.incomplete === true);
+        setCallsClearable(r.clearable === true);
+      },
+      (e) => setCallsProblem(problemOf(e)),
+    );
+  }, [called, version, cleared]);
+  const clearOutbound = () => {
+    call("calls clear", {}).then(
+      () => setCleared((n) => n + 1),
+      (e) => setCallsProblem(problemOf(e)),
+    );
+  };
+  return (
+    <SettingSection id="calls">
+      <SettingRow
+        id="call-log"
+        stacked
+        state={calls?.length === 0 ? "No calls recorded." : undefined}
+      >
+        {calls?.length ? (
+          <ul className="settings-calls">
+            <ShowFive
+              items={calls}
+              render={(c) => {
+                if ("kind" in c)
                   return (
                     <li key={c.id} className="settings-call">
                       <span className="settings-call-head">
                         <span>{when(c.at)}</span>
-                        <span>{PURPOSE[c.purpose] ?? c.purpose}</span>
-                        <span className="settings-call-model">{c.model}</span>
-                        <span>{c.state}</span>
-                        <span className="settings-call-cost">{costOf(c)}</span>
-                      </span>
-                      {notes.length ? (
-                        <span className="settings-call-notes">
-                          {notes.map((p) => (
-                            <a key={p} href={noteHref(p)}>
-                              {p.replace(/\.md$/i, "")}
-                            </a>
-                          ))}
+                        <span>{OUTBOUND_WHAT[c.what]}</span>
+                        <span className="settings-call-model">{outboundSite(c)}</span>
+                        <span className="settings-call-cost">
+                          {c.requests} {c.requests === 1 ? "request" : "requests"}
                         </span>
-                      ) : null}
+                      </span>
                     </li>
                   );
-                }}
-              />
-            </ul>
-          ) : null}
-          {callsClearable ? (
-            <button
-              type="button"
-              className="settings-link-button settings-calls-clear"
-              onClick={clearOutbound}
-            >
-              Clear web pages, updates and site icons
-            </button>
-          ) : null}
-          {callsIncomplete ? (
-            <p className="edit-notice">Some calls may be missing from this list.</p>
-          ) : null}
-          {callsProblem ? <p className="edit-notice">{callsProblem}</p> : null}
-        </SettingRow>
-      </SettingSection>
-    </>
+                const notes = [...new Set((c.notes ?? []).map((n) => n.path))];
+                return (
+                  <li key={c.id} className="settings-call">
+                    <span className="settings-call-head">
+                      <span>{when(c.at)}</span>
+                      <span>{PURPOSE[c.purpose] ?? c.purpose}</span>
+                      <span className="settings-call-model">{c.model}</span>
+                      <span>{c.state}</span>
+                      <span className="settings-call-cost">{costOf(c)}</span>
+                    </span>
+                    {notes.length ? (
+                      <span className="settings-call-notes">
+                        {notes.map((p) => (
+                          <a key={p} href={noteHref(p)}>
+                            {p.replace(/\.md$/i, "")}
+                          </a>
+                        ))}
+                      </span>
+                    ) : null}
+                  </li>
+                );
+              }}
+            />
+          </ul>
+        ) : null}
+        {callsClearable ? (
+          <button
+            type="button"
+            className="settings-link-button settings-calls-clear"
+            onClick={clearOutbound}
+          >
+            Clear web pages, updates and site icons
+          </button>
+        ) : null}
+        {callsIncomplete ? (
+          <p className="edit-notice">Some calls may be missing from this list.</p>
+        ) : null}
+        {callsProblem ? <p className="edit-notice">{callsProblem}</p> : null}
+      </SettingRow>
+    </SettingSection>
   );
 }
 
@@ -1952,7 +2150,7 @@ function AppsSection({ clients }: { clients: Clients }) {
   );
 }
 
-// ——— General ———
+// ——— Your computer and About Pompom (General until 7 December 2026) ———
 
 function NotificationsSection({ version, mac }: { version: number; mac: boolean }) {
   const [on, setOn] = useState<boolean | undefined>();
@@ -2171,10 +2369,10 @@ interface TypeState {
 }
 /**
  * Markdown files (docs/markdown-reader-step3-plan.md, "Settings: Markdown files"): Pompom as the
- * app the file manager opens them with, made only here or by `pompom init`'s question and put back
- * as easily; and every file and folder Pompom may reach outside the vault, each closed in one
- * click. On Linux as on a Mac (step 4, part 5); on Windows, where only its own Settings may choose
- * the default app, a button opens Settings there and nothing is put back (part 4).
+ * app the file manager opens them with, made only here and put back as easily; and every file and
+ * folder Pompom may reach outside the vault, each closed in one click. On Linux as on a Mac (step
+ * 4, part 5); on Windows, where only its own Settings may choose the default app, a button opens
+ * Settings there and nothing is put back (part 4).
  */
 function MarkdownFilesSection({ here }: { here: Here }) {
   const names = namesFor(here);
@@ -2253,7 +2451,7 @@ function MarkdownFilesSection({ here }: { here: Here }) {
     : !md
       ? undefined
       : isDefault
-        ? "Pompom opens them now."
+        ? opensNowLine(types ?? [], !windows)
         : windows
           ? // A ProgId is no name to show ("Applications\notepad.exe", "AppX…").
             "Right now another app does."
@@ -2277,7 +2475,7 @@ function MarkdownFilesSection({ here }: { here: Here }) {
     notReady || !md ? undefined : windows ? (
       <button
         type="button"
-        className={isDefault ? "settings-button" : "settings-button primary"}
+        className={isDefault && !anyOther ? "settings-button" : "settings-button primary"}
         disabled={busy !== undefined}
         onClick={() => void act("set")}
       >
@@ -2314,16 +2512,23 @@ function MarkdownFilesSection({ here }: { here: Here }) {
   const [closeProblem, setCloseProblem] = useState<string | undefined>();
   useEffect(() => {
     let live = true;
-    const read = () =>
-      call<{ grants: OpenedGrantRow[] }>("opened list", {}).then(
+    let reads = 0;
+    let shown = 0;
+    const read = () => {
+      const mine = ++reads;
+      return call<{ grants: OpenedGrantRow[] }>("opened list", {}).then(
         (r) => {
-          if (live) setGrants(r.grants);
+          // The newest answer that came: a later read that failed takes nothing from this one.
+          if (!live || mine < shown) return;
+          shown = mine;
+          setGrants(r.grants);
         },
         () => {},
       );
+    };
     void read();
     const off = onChange((c) => {
-      if (c.type === "opened") void read();
+      if (c.type === "opened" || (c.type === "changed" && c.all)) void read();
     });
     return () => {
       live = false;
@@ -2337,8 +2542,12 @@ function MarkdownFilesSection({ here }: { here: Here }) {
   const close = async (g: OpenedGrantRow, earlier: "keep" | "forget") => {
     setCloseProblem(undefined);
     try {
-      const r = await call<{ forgetFailed?: boolean }>("opened close", { id: g.id, earlier });
+      const r = await call<{ forgetFailed?: boolean; top?: string }>("opened close", {
+        id: g.id,
+        earlier,
+      });
       forgetOpenedTargets(g.id);
+      if (earlier === "forget") drafts.forgetGrant(g.id, r.top);
       setGrants((was) => was?.filter((x) => x.id !== g.id));
       setAsking(undefined);
       // Asked for and not done is said (Claude's review r2): the close itself stands.
@@ -2426,12 +2635,12 @@ function MarkdownFilesSection({ here }: { here: Here }) {
       <SettingRow id="default-app" state={defaultState} control={defaultControl}>
         {windows && !notReady ? (
           <p className="settings-help">
-            {isDefault
+            {isDefault && !anyOther
               ? "To use another app, choose it in Settings."
               : "Windows lets only you choose the app for Markdown files, in its own Settings."}
           </p>
         ) : null}
-        {!windows && isDefault && !replaced ? (
+        {!windows && isDefault && !anyOther && !replaced ? (
           <p className="settings-help">
             No app opened them before Pompom. To choose another, {names.chooseApp}.
           </p>
@@ -2439,7 +2648,7 @@ function MarkdownFilesSection({ here }: { here: Here }) {
         {asks ? <p className="settings-help">{asks}</p> : null}
         {opening ? (
           <p className="settings-state">
-            {openingWindowsSettings(isDefault ? "another app" : "Pompom")}
+            {openingWindowsSettings(isDefault && !anyOther ? "another app" : "Pompom")}
           </p>
         ) : null}
         {said ? <p className="settings-state">{said}</p> : null}
@@ -2677,6 +2886,22 @@ interface DoctorCheck {
   facts: Record<string, string | number | boolean>;
 }
 
+/** The example notes a new vault starts with: Remove the examples (docs/examples-day0-plan.md). */
+function ExamplesSection({ version }: { version: number }) {
+  return (
+    <SettingSection id="examples">
+      <ExamplesSettings
+        version={version}
+        row={({ state, control, more }) => (
+          <SettingRow id="examples-remove" state={state} control={control}>
+            {more}
+          </SettingRow>
+        )}
+      />
+    </SettingSection>
+  );
+}
+
 /**
  * Feedback: a report of this setup that holds no note text, names or paths (`doctor --public`),
  * shown before it is copied, and the form to paste it into. Nothing is sent from here.
@@ -2709,7 +2934,11 @@ function FeedbackSection() {
     setReport(r);
     try {
       await navigator.clipboard.writeText(r);
-      setSaid("Copied. Paste it into the form.");
+      setSaid(
+        form
+          ? "Copied. Paste it into the form."
+          : "Copied. Paste it into an issue on GitHub, with what you found.",
+      );
     } catch {
       // No clipboard here: the report is shown, selected, to copy by hand.
       requestAnimationFrame(() => text.current?.select());
@@ -2725,7 +2954,7 @@ function FeedbackSection() {
           Pompom sends nothing by itself.{" "}
           {form
             ? "To tell us something, copy a report about this setup and paste it into the feedback form with what you found."
-            : "A report about this setup helps when something goes wrong: copy it and send it with what you found."}
+            : "A report about this setup helps when something goes wrong: copy it, and paste it into an issue at github.com/withpompom/pompom with what you found."}
         </p>
         <div className="settings-row">
           <button type="button" className="settings-button" onClick={() => void copy()}>
@@ -2969,6 +3198,8 @@ const THEME_SHORT: Record<string, string> = {
 export function SettingsPage({ version = 0, target }: { version?: number; target?: string }) {
   // Read again after the Needs you row changed something itself.
   const [again, setAgain] = useState(0);
+  // A call made from the key's buttons in Model: Recent calls, in Privacy, reads its list again.
+  const [called, setCalled] = useState(0);
   const shown = useShown(version, again);
   const clients = useClients();
   const spellOn = usePiece("spelling");
@@ -2977,6 +3208,7 @@ export function SettingsPage({ version = 0, target }: { version?: number; target
   const captureOn = usePiece("capture");
   const meaningOn = usePiece("search-meaning");
   const dockAppOn = usePiece("dock-app");
+  const examplesRemoveOn = usePiece("examples-remove");
   const [update, setUpdate] = useState<UpdateStatus | undefined>();
   // What is in the field, and what search uses: the same, except while an input method composes.
   const [raw, setRaw] = useState(() => (cameBack() ? (keptHere()?.q ?? "") : ""));
@@ -3023,11 +3255,12 @@ export function SettingsPage({ version = 0, target }: { version?: number; target
         "at-hand": atHandOn,
         "search-meaning": meaningOn,
         "dock-app": dockAppOn,
+        "examples-remove": examplesRemoveOn,
       },
       mac: IS_MAC,
       ownInstall: update?.own === true,
     }),
-    [spellOn, openedOn, captureOn, atHandOn, meaningOn, dockAppOn, update?.own],
+    [spellOn, openedOn, captureOn, atHandOn, meaningOn, dockAppOn, examplesRemoveOn, update?.own],
   );
   const isHere = useCallback((e: SettingEntry) => present(e, here), [here]);
   const putValues = useCallback((id: string, v: string[]) => {
@@ -3392,12 +3625,13 @@ export function SettingsPage({ version = 0, target }: { version?: number; target
         <Group id="privacy">
           <PrivateTagsSection shown={shown} />
           <PrivateAccessSection clients={clients} />
-          {atHandOn ? <RememberedSection shown={shown} /> : null}
           {captureOn ? <ScreenshotsSection shown={shown} /> : null}
           <PictureReaderSection />
+          {atHandOn ? <RememberedSection shown={shown} /> : null}
+          <CallsSection called={called} version={version} />
         </Group>
         <Group id="model">
-          <ModelSections shown={shown} version={version} />
+          <ModelSections shown={shown} onCalled={() => setCalled((n) => n + 1)} />
           {meaningOn ? <MeaningSection /> : null}
         </Group>
         <Group id="apps">
@@ -3409,15 +3643,18 @@ export function SettingsPage({ version = 0, target }: { version?: number; target
               <MoveInSection />
             </SettingRow>
           </SettingSection>
+          {examplesRemoveOn ? <ExamplesSection version={version} /> : null}
           {captureOn && IS_MAC ? <CapturesSection shown={shown} /> : null}
         </Group>
         <Group id="general">
           <NotificationsSection version={version} mac={IS_MAC} />
           {dockAppOn ? <AppWindowSection here={HERE} /> : null}
           {openedOn ? <MarkdownFilesSection here={HERE} /> : null}
+        </Group>
+        <Group id="about">
+          <VersionSection version={update?.version} />
           {update?.own ? <UpdatesSection status={update} setStatus={setUpdate} /> : null}
           <FeedbackSection />
-          <VersionSection version={update?.version} />
         </Group>
       </div>
     </FinderContext.Provider>

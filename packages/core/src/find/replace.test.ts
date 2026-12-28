@@ -189,6 +189,16 @@ async function replaced(
 }
 
 describe("what is replaced and what is left", () => {
+  test("a note with a byte order mark: its words are found, and the mark stays", async () => {
+    for (const eol of ["\n", "\r\n"]) {
+      const raw = ["\uFEFF---", "id: a1", "---", "Beta roses and roses.", ""].join(eol);
+      const plan = await replaceInNote(raw, { find: "roses", replace: "tulips", only: 1 });
+      if (!("changes" in plan)) throw new Error("not planned");
+      expect(plan.matches).toHaveLength(2);
+      expect(applyChanges(raw, plan.changes)).toBe(raw.replace("and roses", "and tulips"));
+    }
+  });
+
   test("cat to cats never matches inside its own result", async () => {
     const { plan, after } = await replaced("cat, cat and scatter\n", "cat", "cats");
     expect(after).toBe("cats, cats and scatster\n");

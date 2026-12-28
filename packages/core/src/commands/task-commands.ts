@@ -19,7 +19,11 @@ import {
 } from "../tables/coming.ts";
 import { dueAt, macZone, nextDay, wall } from "../tasks/clock.ts";
 import { readWhen } from "../tasks/dates.ts";
+import { reachIn } from "../tasks/day-link.ts";
+import { closeLead } from "../tasks/lead-time.ts";
 import { dayWords, type Offer, offerFor, repeatRefusal, splitNotice } from "../tasks/offer.ts";
+import { notOwnBoxes } from "../tasks/outside.ts";
+import { isQuiet, quietIn } from "../tasks/quiet.ts";
 import { missedKeys, reminderKeys, subKey } from "../tasks/reminders.ts";
 import { describeLong, describeRepeat, previewDates, stripRepeat } from "../tasks/repeat.ts";
 import { nextFor, repeatOfLine } from "../tasks/repeat-line.ts";
@@ -47,7 +51,7 @@ import {
   withoutTaskTime,
   wordsOf,
 } from "../tasks/tasks.ts";
-import { pathHash, randomId, readSettings } from "../vault/settings.ts";
+import { randomId, readSettings } from "../vault/settings.ts";
 
 /** The time of day on this Mac's clock, as HH:MM. */
 const timeOn = (at: number) =>
@@ -340,14 +344,16 @@ const deps = (ctx: Context): TaskDeps => ({
 });
 
 /** Every open task in the vault, each note read as it is now. */
-function allTasks(ctx: Context): (Task & { hash: string; private: boolean; key: string })[] {
+function allTasks(
+  ctx: Context,
+): (Task & { hash: string; private: boolean; key: string; notOwn?: true })[] {
   const index = ctx.index();
   const rows = index.db
     .prepare(
       "select distinct n.path from tasks t join notes n on n.id = t.note where t.done = 0 order by n.path",
     )
     .all() as { path: string }[];
-  const out: (Task & { hash: string; private: boolean; key: string })[] = [];
+  const out: (Task & { hash: string; private: boolean; key: string; notOwn?: true })[] = [];
   for (const { path } of rows) {
     let bytes: Buffer;
     try {
@@ -358,9 +364,17 @@ function allTasks(ctx: Context): (Task & { hash: string; private: boolean; key: 
     const hash = sha256(bytes);
     const hidden = index.privacyOf(path) !== "public";
     const text = bytes.toString("utf8");
-    const tasks = readTasks(path, text, (l) => index.resolver().resolve(l, path).to ?? undefined);
+    const tasks = readTasks(path, text, reachIn(index, path));
     const keys = reminderKeys(path, text, tasks);
-    for (const t of tasks) out.push({ ...t, hash, private: hidden, key: keys.get(t) as string });
+    const notOwn = notOwnBoxes(path, text);
+    for (const t of tasks)
+      out.push({
+        ...t,
+        hash,
+        private: hidden,
+        key: keys.get(t) as string,
+        ...(notOwn ? { notOwn: true as const } : {}),
+      });
   }
   return out;
 }
@@ -383,7 +397,7 @@ const latestOf = (all: Task[]): Map<string, string> => {
 function markedTime(source: string): boolean {
   const words = source.slice(source.indexOf("]") + 1);
   const rest = words.replace(/\[\[([^[\]]+)\]\]/g, (link, label: string) => {
-    if (/^Daily\/\d{4}-\d{2}-\d{2}$/.test(label)) return "";
+    if (/^(?:Daily\/)?\d{4}-\d{2}-\d{2}$/.test(label)) return "";
     return /[\d点时時]|noon|midday/i.test(label) ? link : "";
   });
   return /[[`<]/.test(rest);
@@ -430,19 +444,14 @@ const shownTask = (
   };
 };
 
-/** Notes moved in quietly (the migration plan's decision 1), by their path's hash. */
-const quietOf = (ctx: Context) =>
-  new Set(
-    readSettings(ctx.vault())
-      .settings.migrations.filter((m) => !m.undone)
-      .flatMap((m) => m.quiet ?? []),
-  );
+/** Notes and tasks moved in quietly (the migration plan's decision 1), by their hashes. */
+const quietOf = (ctx: Context) => quietIn(readSettings(ctx.vault()).settings.migrations);
 
 /** Not dated's first ones, listed unless more are asked for. */
 const UNDATED_SHOWN = 20;
 
 const listsOf = (
-  all: (Task & { hash: string; private?: boolean; key: string })[],
+  all: (Task & { hash: string; private?: boolean; key: string; notOwn?: true })[],
   date: string,
   missed: Set<string>,
   at: number,
@@ -487,7 +496,7 @@ const listsOf = (
         t.remind !== undefined &&
         t.day > now.day &&
         !missed.has(ownKey(t) as string) &&
-        !(quiet.size && quiet.has(pathHash(t.path))) &&
+        !isQuiet(quiet, t) &&
         dueAt(t.remind.day, t.remind.time) <= nowMs &&
         dueAt(t.remind.day, t.remind.time) < dueAt(t.day, t.time ?? "00:00"),
     )
@@ -503,7 +512,7 @@ const listsOf = (
     later = all
       .flatMap((t) => {
         if (t.done || t.day === undefined || listed.has(t)) return [];
-        if (quiet.size && quiet.has(pathHash(t.path))) return [];
+        if (isQuiet(quiet, t)) return [];
         if (t.day > now.day && t.day <= last) return [{ ...shown(t), on: t.day }];
         const r = t.remind;
         if (t.day > last && r && r.day > now.day && r.day <= last && dueAt(r.day, r.time) > nowMs)
@@ -516,17 +525,15 @@ const listsOf = (
         ),
       );
   }
-  // Not dated, with Later: open tasks with no day, a missed reminder's already listed above.
+  // Not dated, with Later: open tasks with no day, a missed reminder's already listed above; a
+  // clip's, an Inbox's or a saved answer's boxes are not the person's list (notOwnBoxes).
   const undatedAll =
     later === undefined
       ? undefined
       : all
           .filter(
             (t) =>
-              !t.done &&
-              t.day === undefined &&
-              !isMissed(t) &&
-              !(quiet.size && quiet.has(pathHash(t.path))),
+              !t.done && t.day === undefined && !t.notOwn && !isMissed(t) && !isQuiet(quiet, t),
           )
           .sort((a, b) => (a.path === b.path ? a.line - b.line : a.path < b.path ? -1 : 1));
   const undated = undatedAll?.slice(0, undatedShown).map(shown);
@@ -639,7 +646,7 @@ export const todayCommand = defineCommand({
               : ["  Nothing in those days."]),
           ]
         : []),
-      ...(o.undated?.length
+      ...(o.undated && o.undatedTotal
         ? [
             `Not dated: ${o.undatedTotal === 1 ? "1 task" : `${o.undatedTotal} tasks`}`,
             ...o.undated.map(line),
@@ -1239,7 +1246,7 @@ function lineReason(line: string, at: number, zone = macZone()): string | undefi
 
 /** Why a line asked about by hand has nothing to offer (part C3), in the words the editor shows. */
 function whyNoOffer(line: string, now: number, zone: string, noteDay?: string): string {
-  const words = line.replace(/^\s*(?:[-*+]|\d+[.)])\s+\[.\]\s*/, "");
+  const { words } = closeLead(line.replace(/^\s*(?:[-*+]|\d+[.)])\s+\[.\]\s*/, ""));
   let r: ReturnType<typeof readWhen> = null;
   try {
     r = readWhen(words, { now: new Date(now), timeZone: zone });

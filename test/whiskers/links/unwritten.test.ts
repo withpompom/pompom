@@ -4,7 +4,7 @@
 // back (Put back, Look at it, Make a new note; docs/trash-plan.md, 4.6); the `[[` list's Create row
 // writes the link and makes the note at once, the writer staying where they were, and Cmd-Z takes
 // the link back while the note stays ("a, make it right away").
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Page } from "playwright";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
@@ -99,6 +99,67 @@ describe("a link to a note not written yet", () => {
     }
   }, 60_000);
 
+  // An outside check, 16 December 2026: the date test above clicks a future day only.
+  test("a click on today's date opens Today and makes the day's one note, in Daily; Back comes home", async () => {
+    const w = await watchedPage(h);
+    try {
+      const today = await w.page.evaluate(() => {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      });
+      const daily = join(h.vault, "Daily", `${today}.md`);
+      const named = () =>
+        readdirSync(h.vault, { recursive: true, encoding: "utf8" }).filter(
+          (f) => !/^\.(git|pompom)\b/.test(f) && f.includes(today),
+        );
+      const text = `Home today.\n\nSee [[${today}]] next.\n`;
+      await openNote(h, w.page, "Unwritten home today.md", text);
+      // Opening Pompom opened Today, which made the note. Taken away, and the page loaded afresh on
+      // the note with the link, since a day's note gone since Today was open is left gone.
+      rmSync(daily, { force: true });
+      await expect
+        .poll(
+          async () => JSON.stringify(await api(w.page, "note read", { path: `Daily/${today}.md` })),
+          { timeout: 10_000 },
+        )
+        .toMatch(/not_found|no note/i);
+      await w.page.reload();
+      // The note with the link again, not Today (said by name when it is not).
+      await expect
+        .poll(async () => `${await w.page.evaluate(() => location.hash)} ${await shown(w.page)}`, {
+          timeout: 10_000,
+        })
+        .toMatch(/ Unwritten home today\.md$/);
+      await w.page.locator(".live-editor .cm-lp-wikilink").first().waitFor({ timeout: 10_000 });
+      expect(named()).toEqual([]);
+      await w.page.locator(".live-editor .cm-lp-wikilink").first().click();
+      await expect.poll(() => existsSync(daily), { timeout: 10_000 }).toBe(true);
+      await w.page.locator(".live-editor .cm-content").waitFor();
+      expect(named()).toEqual([join("Daily", `${today}.md`)]);
+      // The day's note on screen, not the one left, whose editor is still there for a moment.
+      await expect
+        .poll(() => w.page.evaluate(() => document.body.dataset.noteShown), { timeout: 10_000 })
+        .toBe(`Daily/${today}.md`);
+      // Today itself, not the day's note as a plain page.
+      expect(await w.page.evaluate(() => location.hash)).toBe("#/");
+      await w.page.keyboard.type("First words.");
+      await expect
+        .poll(() => readFileSync(daily, "utf8"), { timeout: 10_000 })
+        .toContain("First words.");
+      await w.page.goBack();
+      await expect.poll(() => shown(w.page), { timeout: 10_000 }).toBe("Unwritten home today.md");
+      await expect.poll(() => editorText(w.page)).toBe(text);
+      expect(named()).toEqual([join("Daily", `${today}.md`)]);
+      // This vault has no id, so Today's list of captures is refused (403, and its console line).
+      const captures = w.problems.filter((p) => /status 403: .*\/api\/capture\/list$/.test(p));
+      const others = allowed(w.problems).filter((p) => !captures.includes(p));
+      expect(others.filter((p) => !/^console: .* status of 403/.test(p))).toEqual([]);
+      expect(others.length).toBe(captures.length);
+    } finally {
+      await w.page.close();
+    }
+  }, 60_000);
+
   test("Enter on the link reached by Tab makes it and opens it; Back comes home", async () => {
     const w = await watchedPage(h);
     try {
@@ -162,26 +223,74 @@ describe("a link whose note is in the trash (trash plan 4.6)", () => {
     }
   }, 60_000);
 
+  test("Look at it, for a note removed with others, chooses that note: Put back there brings back it alone", async () => {
+    const w = await watchedPage(h);
+    try {
+      const card = await trashedLink(
+        w.page,
+        "Blue boat",
+        "Trash home one.md",
+        "Red boat",
+        "Green boat",
+      );
+      await card.getByRole("button", { name: "Look at it" }).click();
+      const asked = w.page.locator(".trash-sheet .trash-row.is-active");
+      await expect
+        .poll(async () => (await asked.getAttribute("data-key"))?.startsWith("e:"), {
+          timeout: 10_000,
+        })
+        .toBe(true);
+      expect(await asked.textContent()).toContain("Blue boat");
+      // Its key is e:<the group's id>:<its path>.
+      const id = (await asked.getAttribute("data-key"))?.split(":")[1];
+      await expect
+        .poll(() => w.page.evaluate(() => document.activeElement?.className))
+        .toBe("trash-list");
+      await w.page.keyboard.press("Enter");
+      await expect
+        .poll(() => existsSync(join(h.vault, "Blue boat.md")), { timeout: 10_000 })
+        .toBe(true);
+      // The others stay in the trash: asked of it, not only of the folder. The list gives a group's
+      // numbers only; what it holds is read from the group itself.
+      // Asked until it says so: the note is back on the disk a moment before the group is written.
+      const left = async () => {
+        const r = (await api(w.page, "trash show", { id })) as { entries?: { path: string }[] };
+        return r.entries?.map((e) => e.path).sort();
+      };
+      await expect.poll(left, { timeout: 10_000 }).toEqual(["Green boat.md", "Red boat.md"]);
+      for (const f of ["Red boat.md", "Green boat.md"])
+        expect(existsSync(join(h.vault, f)), f).toBe(false);
+      expect(allowed(w.problems)).toEqual([]);
+    } finally {
+      await w.page.close();
+    }
+  }, 60_000);
+
   test("Look at it opens the trash at it; Make a new note makes a fresh one", async () => {
     const w = await watchedPage(h);
     try {
       let card = await trashedLink(w.page, "Old sketch", "Trash home look.md");
+      // Another removed since, so the row asked for is not the list's first, chosen anyway.
+      writeFileSync(join(h.vault, "Newer sketch.md"), "Words of Newer sketch.\n");
+      await h.server.host.syncFiles(["Newer sketch.md"]);
+      expect((await api(w.page, "note trash", { note: "Newer sketch.md" })).error).toBeUndefined();
       await card.getByRole("button", { name: "Look at it" }).click();
-      const asked = w.page.locator(".trash-panel li.is-asked");
-      await asked.waitFor({ timeout: 10_000 });
-      expect(await asked.textContent()).toContain("Old sketch");
-      // The keys go on there: its Put back has the focus, never the page's body (Stream E's recheck).
+      const asked = w.page.locator(".trash-sheet .trash-row.is-active");
+      await expect.poll(() => asked.textContent(), { timeout: 10_000 }).toContain("Old sketch");
+      // The keys go on there: the list has the focus at its row, never the page's body (Stream E's
+      // recheck), so Enter would put it back.
       await expect
-        .poll(() =>
-          w.page.evaluate(() =>
-            document.activeElement?.closest(".trash-panel li.is-asked")
-              ? document.activeElement.textContent
-              : document.activeElement?.tagName,
-          ),
-        )
-        .toBe("Put back");
+        .poll(() => w.page.evaluate(() => document.activeElement?.className))
+        .toBe("trash-list");
+      expect(await w.page.locator(".trash-sheet .trash-row").first().textContent()).toContain(
+        "Newer sketch",
+      );
       await w.page.keyboard.press("Escape");
-      await w.page.locator(".trash-panel").waitFor({ state: "detached" });
+      await w.page.locator(".trash-sheet").waitFor({ state: "detached" });
+      // Escape gives the focus back to the note, never to the page's body.
+      await expect
+        .poll(() => w.page.evaluate(() => document.activeElement?.tagName))
+        .not.toBe("BODY");
       await link(w.page, "Old sketch").click();
       card = w.page.locator(".trash-card");
       await card.waitFor({ timeout: 10_000 });

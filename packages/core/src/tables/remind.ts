@@ -1,3 +1,4 @@
+import { LEAD_TIME } from "../tasks/lead-time.ts";
 import { taskLine } from "../tasks/task-line.ts";
 import { columnKinds, kindDate, tableCells } from "./kinds.ts";
 import type { LineSource, Table } from "./reader.ts";
@@ -20,6 +21,7 @@ export interface RemindOptions {
 }
 
 const task = /^ {0,3}(?:[-*+]|\d+[.)])\s+\[[ xX]\]\s+(.*)$/;
+const LEAD = new RegExp(`^${LEAD_TIME}\\s+`);
 const dayLink = /\s*\[\[Daily\/\d{4}-\d{2}-\d{2}(?:\.md)?(?:\|[^\]]*)?\]\]/g;
 const leadingEmoji =
   /^(?:\p{Regional_Indicator}{2}|[#*0-9]\uFE0F?\u20E3|\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})*(?:\u200D\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})*)*)\s*/u;
@@ -82,7 +84,7 @@ function taskWords(text: string): string {
     .replace(/\s+\^[\w-]+\s*$/, "")
     .replace(/\s*\(@\d{4}-\d{2}-\d{2}(?:\s+\d{1,2}:\d{2})?\)\s*$/, "")
     .replace(dayLink, "")
-    .replace(/^\d{1,2}:\d{2}\s+/, "")
+    .replace(LEAD, "")
     .replace(/\s+/g, " ")
     .trim();
 }

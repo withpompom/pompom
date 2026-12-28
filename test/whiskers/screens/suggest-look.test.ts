@@ -27,6 +27,8 @@ const CASES: Array<{
   look: "agent" | "ink" | "solid";
   /** Ink text in a solid line (a taken offer's pill). */
   inkLine?: true;
+  /** No line at all: words that say what happened, never in the shape of a button. */
+  noLine?: true;
 }> = [
   {
     name: "the private offer on a note (Move this note to Private?)",
@@ -89,17 +91,12 @@ const CASES: Array<{
     look: "solid",
   },
   {
-    name: "Use page title's mark",
-    html: '<div class="title-offer"><span class="title-mark"></span>Use page title</div>',
-    judge: ".title-mark",
-    look: "agent",
-  },
-  {
-    name: "a reminder offer taken (Set), yours now",
-    html: '<div class="live-editor"><span class="cm-offer-set">Set</span></div>',
+    // Plain words, no line: a status, never a button's shape (1 December 2026).
+    name: "a reminder offer taken (Reminder set), yours now",
+    html: '<div class="live-editor"><span class="cm-offer-set">✓ Reminder set</span></div>',
     judge: ".cm-offer-set",
     look: "ink",
-    inkLine: true,
+    noLine: true,
   },
   {
     name: "the Guidelines note is back, said in ink",
@@ -132,6 +129,7 @@ const looks = (page: Page) =>
         name: c.name,
         look: c.look,
         inkLine: c.inkLine ?? false,
+        noLine: c.noLine ?? false,
         style: s.borderTopStyle,
         border: s.borderTopColor,
         color: s.color,
@@ -160,6 +158,7 @@ describe("what Pompom raises unasked is dashed agent blue; what you did is ink (
           expect(l.color, `${l.name}: ink`).toBe(l.ink);
           // Taken, it is yours: ink in a solid line.
           if (l.inkLine) expect(l.style, `${l.name}: solid`).toBe("solid");
+          if (l.noLine) expect(l.style, `${l.name}: no line, not a button`).toBe("none");
         }
       }
       expect(w.problems).toEqual([]);

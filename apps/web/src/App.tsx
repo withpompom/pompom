@@ -1,5 +1,14 @@
 import { useEffect, useLayoutEffect, useMemo, useState } from "react";
-import { type Change, heardVaultChange, loadSiteIcons, onChange, onSignedOut } from "./api.ts";
+import {
+  type Change,
+  FEED_EVENT,
+  feedDropsNow,
+  feedUnbroken,
+  heardVaultChange,
+  loadSiteIcons,
+  onChange,
+  onSignedOut,
+} from "./api.ts";
 import { startAtHand } from "./atHand.ts";
 import { DropOutline } from "./DropCapture.tsx";
 import type { Current } from "./FilesPanel.tsx";
@@ -25,6 +34,7 @@ import { ShowLine } from "./ShowLine.tsx";
 import { SignedOut } from "./SignedOut.tsx";
 import { TodayPage } from "./TodayPage.tsx";
 import { TopBar } from "./TopBar.tsx";
+import { typedInto } from "./typed-into.ts";
 import { tellWindowTitle } from "./windowLinks.ts";
 
 /** The vault's change feed, as a counter screens can depend on to refetch. */
@@ -43,6 +53,19 @@ function useChanges(): {
   }>({ version: 0, history: 0, opened: 0 });
   // With the app's first data, and never held for: a note's opening does not wait for icons.
   useEffect(() => void loadSiteIcons(), []);
+  // Needs you and the captures' count are asked for as the page loads, before its feed is open, and
+  // what the server said in between reached no one: both are asked for once more when it opens.
+  // Before the feed's own effect below, so its opening is never missed.
+  useEffect(() => {
+    const opened = () => {
+      if (!feedUnbroken(feedDropsNow())) return;
+      window.removeEventListener(FEED_EVENT, opened);
+      window.dispatchEvent(new CustomEvent("pompom-needs"));
+      window.dispatchEvent(new CustomEvent("pompom-captures"));
+    };
+    window.addEventListener(FEED_EVENT, opened);
+    return () => window.removeEventListener(FEED_EVENT, opened);
+  }, []);
   useEffect(
     () =>
       onChange((c) => {
@@ -70,8 +93,12 @@ function useChanges(): {
           window.dispatchEvent(new CustomEvent("pompom-captures"));
           return;
         }
-        // Back after the feed dropped: the tray asks for the count again too.
-        if (c.type === "changed" && c.all) window.dispatchEvent(new CustomEvent("pompom-captures"));
+        // Changes the feed did not hear (it dropped, or opened after them): the tray asks for the
+        // count again too, and the sites' icons are asked for.
+        if (c.type === "changed" && c.all) {
+          window.dispatchEvent(new CustomEvent("pompom-captures"));
+          void loadSiteIcons();
+        }
         if (c.type === "reminders answered") {
           window.dispatchEvent(new CustomEvent("pompom-reminders-answered", { detail: c.keys }));
           return setState((s) => ({ ...s, version: s.version + 1 }));
@@ -167,6 +194,11 @@ export function App() {
                 : "today",
     });
   }, [route.screen]);
+  const notePath = route.screen === "note" ? route.path : undefined;
+  const typedBefore = useMemo(
+    () => (notePath === undefined ? undefined : typedInto(notePath)),
+    [notePath],
+  );
   if (useSignedOut()) return <SignedOut />;
   return (
     <>
@@ -192,6 +224,7 @@ export function App() {
               {...(route.hl ? { hl: route.hl } : {})}
               {...(route.pic ? { pic: route.pic } : {})}
               {...(route.row ? { row: route.row } : {})}
+              {...(typedBefore ? { typedBefore } : {})}
               changes={changes}
             />
           ) : route.screen === "opened" ? (
@@ -226,6 +259,7 @@ export function App() {
               {...(route.pic ? { pic: route.pic } : {})}
               {...(route.row ? { row: route.row } : {})}
               {...(route.peek ? { peek: route.peek } : {})}
+              {...(route.words ? { words: route.words } : {})}
             />
           ) : (
             <TodayPage
@@ -235,6 +269,7 @@ export function App() {
               {...(route.screen === "home" && route.pic ? { pic: route.pic } : {})}
               {...(route.screen === "home" && route.row ? { row: route.row } : {})}
               {...(route.screen === "home" && route.peek ? { peek: route.peek } : {})}
+              {...(route.screen === "home" && route.words ? { words: route.words } : {})}
             />
           )}
         </main>

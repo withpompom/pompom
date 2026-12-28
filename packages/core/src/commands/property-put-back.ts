@@ -10,7 +10,7 @@ import {
   type PropertyMap,
   type PropertyStep,
 } from "../history/property-claims.ts";
-import { propertiesAt } from "../markdown/properties-at.ts";
+import { propertiesAt, type TextEdit, withoutBlock, wordsFrom } from "../markdown/properties-at.ts";
 import { isCollection, isMap, isScalar, parseDocument } from "../yaml-quiet.ts";
 import type { Context } from "./context.ts";
 import { putBackRefusal } from "./history-commands.ts";
@@ -33,7 +33,7 @@ const CHECKED = 20 * 1024 * 1024;
  * record. A version with no record (older than the records, or not yet filled) is judged, as
  * before, by its own words under the settings of its time.
  */
-async function recordedAt(
+export async function recordedAt(
   ctx: Context,
   path: string,
   commit: string,
@@ -41,10 +41,21 @@ async function recordedAt(
   try {
     const h = ctx.history();
     const tip = (await h.tip()) ?? commit;
-    const facts = await h.privacy.versionFacts(path, commit, tip);
+    // A record that is listed but cannot be read is not the same as none. Read once, so the answer
+    // and the check are of the same reading.
+    const listed = await h.privacy.has(commit);
+    const record = listed ? await h.privacy.read(commit) : null;
+    if (listed && !record) return "private";
+    const facts = await h.privacy.versionFacts(
+      path,
+      commit,
+      tip,
+      record?.files[path] ? { savedIn: commit, record } : {},
+    );
     return facts.was === "private" ? "private" : undefined;
   } catch {
-    return undefined;
+    // A record that cannot be read may say private: nothing is put back from it until it can be.
+    return "private";
   }
 }
 
@@ -149,7 +160,7 @@ export async function claimedProperties(
 /** The front matter at the top of a note's text: where its YAML starts and ends, and its line ending. */
 export function frontMatterAt(
   text: string,
-): { from: number; to: number; end: number; eol: string } | null {
+): { start: number; from: number; to: number; end: number; eol: string } | null {
   // Where the parser reads them, after a byte order mark too, as propertiesOf does (Codex review):
   // else Undo would put a second block above the note's own.
   const at = propertiesAt(text);
@@ -252,9 +263,19 @@ export function propertiesBack(text: string, wasText: string, claims: ClaimedPro
   const bom = text.startsWith("\uFEFF") ? "\uFEFF" : "";
   const body = at ? text.slice(at.end) : text.slice(bom.length);
   // A note that had no properties then, and has none left, gets no empty block.
+  // Words under it that start with a fence line stay words: the block is kept, empty, then, as
+  // taking out an icon or an alias does (Codex's read of every writer, 18 December 2026).
   return empty && !wasAt && !commentsOnly
-    ? bom + body
-    : `${bom}---${eol}${yaml}${at ? text.slice(at.to, at.end) : `---${eol}`}${body}`;
+    ? at
+      ? withoutBlock(text, at)
+      : text
+    : `${at ? text.slice(0, at.from) : `${bom}---${eol}`}${yaml}${at ? text.slice(at.to, at.end) : `---${eol}`}${body}`;
+}
+
+/** The put-back as one edit on the properties, every word under them left (`joinsProperties`). */
+export function propertiesEdit(text: string, next: string): TextEdit {
+  const to = wordsFrom(text);
+  return { from: 0, to, insert: next.slice(0, next.length - (text.length - to)) };
 }
 
 /** The whole block written by the YAML library; refused when it cannot be written (an alias left

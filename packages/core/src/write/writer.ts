@@ -25,7 +25,13 @@ import {
 import { basename, dirname, join } from "node:path";
 import { OpenRecord, recordFile } from "../athand/record.ts";
 import { CommandError, PlainError } from "../commands/registry.ts";
-import { propertiesAt } from "../markdown/properties-at.ts";
+import {
+  joinsProperties,
+  propertiesAt,
+  type TextEdit,
+  WORDS_JOIN,
+} from "../markdown/properties-at.ts";
+import { DamagedDatabase, isDamage } from "../platform/damaged-database.ts";
 import { platform } from "../platform/platform.ts";
 import {
   classifyNote,
@@ -46,7 +52,8 @@ import {
   type Rebase,
 } from "./journal.ts";
 import { type LockHolder, type LockWaiting, VaultLock } from "./lock.ts";
-import { Records, sha256 } from "./records.ts";
+import { madeOf, Records, sha256 } from "./records.ts";
+import { savedAsUtf8 } from "./saved-as-utf8.ts";
 
 /**
  * The private-tag settings as a short fingerprint: what a block move's change is guarded by. A
@@ -141,6 +148,13 @@ export interface WriteRequest {
   lastCheck?: () => void;
   /** Why this write may make a private note public; without it such a write is refused. */
   mayOpen?: MayOpen;
+  /**
+   * The whole text as the user gave it, or a whole earlier version: the one kind of write not asked
+   * whether it puts words into the properties (`joinsProperties`).
+   */
+  whole?: boolean;
+  /** What this write changes, for that question, when it changes the properties too. */
+  edits?: readonly TextEdit[];
 }
 
 /**
@@ -361,8 +375,10 @@ export class VaultWriter {
     const st = statSync(vault.root);
     this.#folder = { dev: st.dev, ino: st.ino };
     if (options.hold) this.#lock = this.#acquire();
+    let opened: Records | undefined;
     try {
-      this.records = new Records(cacheDir);
+      opened = new Records(cacheDir);
+      this.records = opened;
       // Each recent save is classified as it is saved, under the private tags of that moment.
       // A file that is not a note is classified without decoding it (a folder move of many large
       // pictures runs this for each side, inside the journal's transaction).
@@ -394,6 +410,14 @@ export class VaultWriter {
       });
       if (this.#lock) this.#recover();
     } catch (error) {
+      // Damage met in journal recovery (said by #recover): the records' handle closed too.
+      if (error instanceof DamagedDatabase) {
+        try {
+          opened?.close();
+        } catch {
+          // Closing a damaged handle can fail too; the damage is the one to say.
+        }
+      }
       this.#lock?.release();
       throw error;
     }
@@ -441,10 +465,18 @@ export class VaultWriter {
 
   /** Remove crash leftovers and finish or set aside unfinished changes. Needs the lock. */
   #recover(): void {
-    this.#removeStaleTemps();
-    this.#journal.recover();
-    this.#settlePending();
-    this.#openRecordCatchesUp();
+    try {
+      this.#removeStaleTemps();
+      this.#journal.recover();
+      this.#settlePending();
+      this.#openRecordCatchesUp();
+    } catch (error) {
+      // Damage met past the records' own opening (recovery reads pages the opening did not), at
+      // the start or at a headless writer's first write: said in Pompom's words, naming the file.
+      if (isDamage(error) && !(error instanceof DamagedDatabase))
+        throw new DamagedDatabase(join(this.#cacheDir, "records.db"), "cache", { cause: error });
+      throw error;
+    }
   }
 
   /**
@@ -478,6 +510,8 @@ export class VaultWriter {
       return this.#locked(() => {
         this.#keepsLetters(request.path, request.expected, request.content, request.mayOpen);
         if (!request.mayOpen) this.#keepsPrivate(request.path, request.expected, request.content);
+        if (!request.whole)
+          this.#keepsWords(request.path, request.expected, request.content, request.edits);
         return this.#write(request);
       });
     } catch (error) {
@@ -502,9 +536,10 @@ export class VaultWriter {
   /**
    * A net under every writer of a note (18 December 2026): text read from a note that is not saved as
    * UTF-8 (GBK, Latin-1) has lost its letters, and a link rewritten in it would write replacement
-   * marks over them all. Judged on the bytes that would land: those of an earlier version the user
-   * asked to put back pass, as do a note's own. A note not at the version the caller read is refused
-   * here: it could be back at that version by the time of the write, unjudged (Codex).
+   * marks over them all; one in UTF-16 with no mark reads as letters with low bytes between. Judged
+   * on the bytes that would land: those of an earlier version the user asked to put back pass, as do
+   * a note's own. A note not at the version the caller read is refused here: it could be back at that
+   * version by the time of the write, unjudged (Codex).
    */
   #keepsLetters(
     path: string,
@@ -515,14 +550,49 @@ export class VaultWriter {
     if (expected === null || !/\.md$/i.test(path)) return;
     if (typeof content !== "string" && mayOpen === "put back") return;
     const landing = Buffer.from(content as Uint8Array);
-    if (!landing.includes("\uFFFD") || sha256(landing) === expected) return;
+    if (sha256(landing) === expected) return;
+    const marks = landing.includes("\uFFFD");
     const { bytes, hash } = this.#current(path, this.#checkPath(path).target);
-    if (!bytes || hash !== expected) throw new WriteConflict(path, hash);
-    if (isUtf8(bytes)) return;
+    // A note that is not there at all: the write itself says so.
+    if (hash !== expected && (bytes || marks)) throw new WriteConflict(path, hash);
+    // UTF-16 shows no mark in what would land, so there the note itself is asked.
+    if (!bytes || savedAsUtf8(bytes) || (!marks && !isUtf8(bytes))) return;
     throw new PlainError(
       "refused",
       "Nothing was changed. The text of a note this would write to is not saved as UTF-8, so writing to it here would damage its letters. Save it as UTF-8 in the app that made it, then try again.",
     );
+  }
+
+  /**
+   * A net under every writer that changes part of a note (19 December 2026): its words never end up
+   * in its properties, where nothing shows them, nor are the properties left with no closing line.
+   */
+  #keepsWords(
+    path: string,
+    expected: string | null,
+    content: string | Uint8Array,
+    edits?: readonly TextEdit[],
+  ): void {
+    if (expected === null || !/\.md$/i.test(path)) return;
+    const after = typeof content === "string" ? content : Buffer.from(content).toString("utf8");
+    // With no properties above them, no words can be in them.
+    if (!/^\uFEFF?---/.test(after)) return;
+    const { bytes, hash } = this.#current(path, this.#checkPath(path).target);
+    if (!bytes || hash !== expected) throw new WriteConflict(path, hash);
+    if (joinsProperties(bytes.toString("utf8"), after, edits))
+      throw new PlainError("refused", WORDS_JOIN);
+  }
+
+  /** The same over a change to several files, a note made anew in another place among them. */
+  #changeKeepsWords(ops: ChangeOp[]): void {
+    const fromOf = movedFrom(ops);
+    ops.forEach((op, i) => {
+      if (op.op === "write" && !op.whole)
+        this.#keepsWords(op.path, op.expected, op.content, op.edits);
+      const from = op.op === "create" ? fromOf(i) : undefined;
+      if (from && op.op === "create" && !op.whole)
+        this.#keepsWords(from.path, from.expected, op.content);
+    });
   }
 
   /** The same over a change to several files, a note made anew in another place among them. */
@@ -644,6 +714,7 @@ export class VaultWriter {
       // Before anything is journalled, so a change refused leaves every file as it was.
       this.#changeKeepsLetters(asked.ops, mayOpen);
       this.#changeKeepsPrivate(asked.ops, mayOpen, mayOpenPaths);
+      this.#changeKeepsWords(asked.ops);
       return this.#journal.apply(asked);
     });
     // A note moved by being made anew with its own links changed: its kept offers go too.
@@ -712,6 +783,11 @@ export class VaultWriter {
   /** A file's hash as it is now, or null if it is not there. */
   hashOf(path: string): string | null {
     return this.#hashOf(path);
+  }
+
+  /** Which file is at this path now (`madeOf`). */
+  madeOf(path: string): string | undefined {
+    return madeOf(this.#checkPath(path).target);
   }
 
   /** Undo a finished change as one, if every file is still as it left it. */

@@ -85,6 +85,7 @@ release/
 !scripts/suggest-echoes-shots.ts
 !scripts/today-auto-shots.ts
 !scripts/toggle-shots.ts
+!scripts/trash-sheet-shots.ts
 !scripts/undo-words-shots.ts
 
 # Working notes that sit beside the code: a task's progress log, two briefs for a test's writers, and

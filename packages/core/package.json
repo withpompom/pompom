@@ -1,6 +1,6 @@
 {
   "name": "@pompom/core",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "exports": {
@@ -33,6 +33,11 @@
       "source": "./src/page-protocol.ts",
       "types": "./dist/page-protocol.d.ts",
       "default": "./dist/page-protocol.js"
+    },
+    "./address-end": {
+      "source": "./src/markdown/address-end.ts",
+      "types": "./dist/markdown/address-end.d.ts",
+      "default": "./dist/markdown/address-end.js"
     },
     "./tag-word": {
       "source": "./src/markdown/tag-word.ts",
@@ -89,7 +94,7 @@
     "remark-math": "^6.0.0",
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
-    "sharp": "~0.34.5",
+    "sharp": "~0.35.6",
     "unified": "^11.0.5",
     "unist-util-visit": "^5.1.0",
     "yaml": "^2.9.1",

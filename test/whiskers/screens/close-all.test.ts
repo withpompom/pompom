@@ -257,7 +257,9 @@ describe("Close all: Settings acceptance", () => {
     const first = grants[0]!;
     await page.goto(`${server!.url}/#/opened/${first.id}`);
     await page.locator(".live-editor .cm-content").waitFor();
-    await expect.poll(() => page.locator(".live-editor").textContent()).toContain(WORDS);
+    await expect
+      .poll(() => page.locator(".live-editor").textContent(), { timeout: 10_000 })
+      .toContain(WORDS);
     await page.keyboard.press("Escape");
     await settings(page);
     await ask(page);

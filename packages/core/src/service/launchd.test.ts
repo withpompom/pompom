@@ -12,6 +12,7 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { PlainError } from "../commands/registry.ts";
 import { BUNDLE_IDS } from "../macapp/app.ts";
 import {
   APP_BUNDLE_ID,
@@ -170,7 +171,7 @@ echo "$@" >> "${calls}"
 case "$1" in
   bootout) touch "${stopped}"; exit 0 ;;
   print)
-    ${fault === "initial lookup fails" ? "echo 'Cannot reach launchd' >&2; exit 5" : ""}
+    ${fault === "initial lookup fails" ? "echo 'Could not print domain: 125: Domain does not support specified action' >&2; exit 125" : ""}
     if [ -e "${stopped}" ]; then
       ${fault === "still loaded after bootout" ? "echo 'pid = 4242'; exit 0" : "echo 'Cannot reach launchd' >&2; exit 5"}
     fi
@@ -181,9 +182,13 @@ esac
       // Expire the polling deadline immediately, without waiting 30 seconds or changing timers.
       const now = vi.spyOn(Date, "now").mockReturnValueOnce(0).mockReturnValue(30_001);
       try {
-        await expect(removeService(o)).rejects.toThrow(
+        const error = await removeService(o).catch((e) => e);
+        expect(error.message).toMatch(
           fault === "initial lookup fails" ? /could not be asked/ : /did not stop in time/,
         );
+        // Fixed words the terminal shows as written, never "Something went wrong (Error)" (as over
+        // ssh, where launchctl answers 125 for the gui domain; Day 0, 23 December 2026).
+        expect(error).toBeInstanceOf(PlainError);
         expect(readFileSync(plist, "utf8")).toBe("original definition");
         expect(existsSync(stopped)).toBe(fault !== "initial lookup fails");
       } finally {

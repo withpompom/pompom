@@ -18,8 +18,12 @@ type Pressed =
   | { kind: "open" }
   | { kind: "refused"; why: string };
 
-const SENTENCE =
-  "A window opens to set it up, and Windows asks you to confirm. Pompom's address becomes https://pompom.localhost:4747.";
+/**
+ * What the button does, with the address Pompom gets: the port is this page's own, which the move
+ * keeps (a second person on the computer has another than 4747; Claude's review, 19 December 2026).
+ */
+export const safeAddressSentence = (port: string) =>
+  `A window opens to set it up, and Windows asks you to confirm. Pompom's address becomes https://pompom.localhost${port ? `:${port}` : ""}.`;
 const BY_HAND = "Run pompom open in PowerShell to give Pompom a safe address.";
 const label = (offer: Offer) =>
   offer === "finish" ? "Finish giving Pompom a safe address" : "Give Pompom a safe address";
@@ -89,7 +93,7 @@ export function SafeAddressCard() {
       <h2 id="safe-address-heading" className="rail-title">
         A safe address
       </h2>
-      <p className="filing-lead">{SENTENCE}</p>
+      <p className="filing-lead">{safeAddressSentence(location.port)}</p>
       <div className="filing-actions">
         <button
           type="button"
@@ -120,7 +124,7 @@ export function SafeAddressNeed({ offered }: { offered: Offered | undefined }) {
     );
   return (
     <li className="safe-address-need">
-      <span>Pompom's address is not safe yet. {SENTENCE}</span>{" "}
+      <span>Pompom's address is not safe yet. {safeAddressSentence(location.port)}</span>{" "}
       <button
         type="button"
         className="settings-needs-reveal"

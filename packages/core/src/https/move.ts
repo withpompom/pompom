@@ -41,6 +41,8 @@ export interface MoveOptions {
   port?(): number | undefined;
   /** A line for the user at the terminal. */
   say(line: string): void;
+  /** Nobody reads what is said (a file opened from the desktop): see the old certificates below. */
+  unread?: boolean;
   /** A question at the terminal; null when no one can be asked (then it is not asked). */
   ask?(question: string, fallback: string): Promise<string | null>;
   /** Other Pompom servers running for this user, by vault: all must move together. */
@@ -572,18 +574,34 @@ export async function moveToHttps(o: MoveOptions): Promise<MoveResult> {
         const { restartDue: _due, ...done } = file as HttpsFile;
         write(done);
       }
-      const old = await removeOldAuthorities({
-        machine: o.machine,
-        file: file as HttpsFile,
-        trust: o.trust,
-        ...(o.trustOptions ? { trustOptions: o.trustOptions } : {}),
-      });
-      if (old.file.authorities.length !== (file as HttpsFile).authorities.length || old.left.length)
-        write(old.file);
-      for (const store of old.left)
-        o.say(
-          `An old Pompom certificate is still trusted in ${store}; pompom doctor names it until it is gone.`,
-        );
+      // Windows asks about each old one in a window of its own. With nobody told why, it waits for
+      // the next pompom open at a terminal; doctor names it meanwhile. After a No it would
+      // otherwise be asked, unexplained, at every file opened (Claude's review, 19 December 2026).
+      if (!(o.unread && o.system === "win32")) {
+        const old = await removeOldAuthorities({
+          machine: o.machine,
+          file: file as HttpsFile,
+          trust: o.trust,
+          trustOptions: {
+            ...o.trustOptions,
+            // Left from before (a No at an earlier removal, or a replaced key): Windows asks with no
+            // word of its own on why (the PC check, 19 December 2026).
+            beforeRemoval: () =>
+              o.say(
+                "Windows now asks to delete an old Pompom certificate that is no longer used: choose Yes.",
+              ),
+          },
+        });
+        if (
+          old.file.authorities.length !== (file as HttpsFile).authorities.length ||
+          old.left.length
+        )
+          write(old.file);
+        for (const store of old.left)
+          o.say(
+            `An old Pompom certificate is still trusted in ${store}; pompom doctor names it until it is gone.`,
+          );
+      }
     }
     // Windows: asked at the end, once the tabs are saved and moved (never before the gate, since
     // closing Firefox would close a tab still holding words), and before the browser is opened.

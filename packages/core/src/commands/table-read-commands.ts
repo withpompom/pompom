@@ -14,7 +14,9 @@ import {
   type ColumnKind,
   columnKinds,
   columnValues,
+  type EmptyCells,
   holdsDocumentNumbers,
+  MOST_EMPTY_CELLS,
   matchValues,
   sortedRows,
   sumCells,
@@ -22,6 +24,7 @@ import {
   tableCells,
   tableOrder,
   tableRecords,
+  tooSparse,
 } from "../tables/index.ts";
 import { readTable } from "../tables/reader.ts";
 import { sourceLines, tableLines, useBlockParser } from "../tables/transform.ts";
@@ -116,6 +119,11 @@ function findTable(
   const last = tableLines(text).get(first) ?? src.lines;
   const t = readTable(src, first, last);
   if (!t) throw new PlainError("refused", "There is no table on that line.");
+  if (tooSparse(t))
+    throw new PlainError(
+      "refused",
+      "That table is too wide for the few cells it holds to be read.",
+    );
   const cells = tableCells(text, t);
   return { table: at + 1, line: first, cells, kinds: columnKinds(cells) };
 }
@@ -548,11 +556,13 @@ export const tablesList = defineCommand({
 /** All top-level tables, with the same privacy boundary as every table read. */
 function privateHints(r: Read, asked: boolean, privateNote: boolean) {
   const src = sourceLines(r.text);
+  const allowance: EmptyCells = { left: MOST_EMPTY_CELLS };
   const tables = parseTree(r.text).children.flatMap((node) => {
     if (node.type !== "table" || !node.position) return [];
     const line = node.position.start.line;
     const table = readTable(src, line, node.position.end.line);
-    if (!table) return [];
+    // One far too wide for the few cells it holds is not read, and so not named: this is advice alone.
+    if (!table || tooSparse(table, allowance)) return [];
     const cells = tableCells(r.text, table);
     return [
       {

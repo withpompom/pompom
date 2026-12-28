@@ -20,7 +20,7 @@ import { sha256 } from "../write/records.ts";
 import { SERVER_PURPOSE, VaultWriter } from "../write/writer.ts";
 import { COMMANDS } from "./all.ts";
 import { Context } from "./context.ts";
-import { changeBetween, forget } from "./history-commands.ts";
+import { changeBetween, forget, replaceLines } from "./history-commands.ts";
 
 let dir: string;
 let vault: string;
@@ -164,6 +164,21 @@ describe("history commands", { timeout: 30000 }, () => {
     await approve("history revert", { note: "Gripper", commit: first });
     expect(read("Gripper.md")).toBe(V1);
     expect(subjects()[0]).toMatch(/^You\|Put back Gripper as it was on /);
+  });
+
+  it("puts a note back over one another app saved in UTF-16: as bytes, never as an edit the editor could not save", async () => {
+    await write("Gripper.md", V1, "Rewritten.\n");
+    const first = ((await run("history list", { note: "Gripper" })) as Listed).checkpoints[1]
+      ?.commit as string;
+    writeFileSync(join(vault, "Gripper.md"), Buffer.from("# Gripper\n", "utf16le"));
+    const seen = (await run("history revert", {
+      note: "Gripper.md",
+      commit: first,
+      preview: true,
+    })) as { base: string; edits?: unknown };
+    expect(seen.edits).toBeUndefined();
+    await run("history revert", { note: "Gripper.md", commit: first, base: seen.base });
+    expect(read("Gripper.md")).toBe(V1);
   });
 
   it("keeps a trashed note's checkpoints readable by its old path", async () => {
@@ -684,6 +699,35 @@ describe("forget --path, the title in messages (12 December 2026)", { timeout: 6
   });
 });
 
+describe("forget --path, what it says of earlier names (25 December 2026)", {
+  timeout: 60000,
+}, () => {
+  it("promises only the name it was given, and says how to reach the others", async () => {
+    put("Old name.md", "words only this note has\n");
+    await run("history checkpoint", {});
+    await run("note rename", { note: "Old name", name: "New name" });
+    await run("note trash", { note: "New name" });
+    const held = () =>
+      spawnSync("git", ["log", "--all", "--format=%h", "-S", "words only this note has"], {
+        cwd: vault,
+        encoding: "utf8",
+      }).stdout.trim();
+    const seen = await run("forget", { path: "New name.md", preview: true });
+    expect(forget.format?.(seen as never)).toContain("under an earlier name");
+    const said = forget.format?.((await run("forget", { path: "New name.md" })) as never) ?? "";
+    // Known, and mended next: history keeps the words where the note was before.
+    expect(held()).not.toBe("");
+    expect(said).toContain("History no longer holds it under this name.");
+    expect(said).toContain("under an earlier name");
+    // The way it names clears them, and promises the whole of history.
+    const all = await run("forget", { text: "words only this note has" });
+    expect(held()).toBe("");
+    const words = forget.format?.(all as never) ?? "";
+    expect(words).toContain("History no longer holds it.");
+    expect(words).not.toContain("under an earlier name");
+  });
+});
+
 describe("forget, after Codex's review (12 December 2026)", { timeout: 60000 }, () => {
   const git = (args: string[], input?: string | Buffer) =>
     spawnSync("git", args, { cwd: vault, encoding: "utf8", input }).stdout.trim();
@@ -1104,5 +1148,19 @@ describe("recent saves say what each changed (agent users, K0004)", { timeout: 3
     expect(changeBetween("A *bold* word", "A **bold** word")).toBe("Changed spacing or marks");
     expect(changeBetween("one two three", "one too three")).toBe("Changed 1 word");
     expect(changeBetween(null, "x")).toBe("Made the note");
+  });
+});
+
+describe("replaceLines", () => {
+  it("counts the lines as the comparison does, and writes the note's own line ends", () => {
+    expect(replaceLines("New\r\rKeep", 1, 1, "")).toBe("\rKeep");
+    expect(replaceLines("New\rKeep\r", 1, 1, "Old\nOlder")).toBe("Old\rOlder\rKeep\r");
+    expect(replaceLines("A\r\nNew\r\nB", 2, 2, "Old\nOlder")).toBe("A\r\nOld\r\nOlder\r\nB");
+    expect(replaceLines("A\nNew\nB", 2, 2, "Old")).toBe("A\nOld\nB");
+    expect(replaceLines("A", 2, 1, "B")).toBe("A\nB");
+    // A note with two kinds of line end: the words as they were.
+    expect(replaceLines("A\r\n\nNew\n\nB\n", 3, 3, "Old\nOlder\n")).toBe(
+      "A\r\n\nOld\nOlder\n\nB\n",
+    );
   });
 });

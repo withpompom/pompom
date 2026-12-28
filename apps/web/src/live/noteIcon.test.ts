@@ -1,5 +1,6 @@
+import { EditorState } from "@codemirror/state";
 import { describe, expect, it } from "vitest";
-import { iconEdit, iconIn } from "./noteIcon.ts";
+import { iconEdit, iconIn, inLines } from "./noteIcon.ts";
 
 const apply = (text: string, icon: string | null) => {
   const c = iconEdit(text, icon);
@@ -100,6 +101,71 @@ describe("a note's icon, written in the open editor (docs/emoji-plan.md, section
   it("an empty block ends where the parser ends it: a rule under it is words", () => {
     const text = "---\n---\n\nicon: my example\n---\nMore.";
     expect(iconEdit(text, "🌱")).toEqual({ from: 4, to: 4, insert: "icon: 🌱\n" });
+  });
+  it("keeps a comment under the icon, indented or not, and takes a # that is the value's own word", () => {
+    const text = "---\nicon: 📝\n  # keep these words\n标题: 家\n---\nBody";
+    expect(apply(text, "🚀")).toBe("---\nicon: 🚀\n  # keep these words\n标题: 家\n---\nBody");
+    const cleared = "---\n  # keep these words\n标题: 家\n---\nBody";
+    expect(apply(text, null)).toBe(cleared);
+    // And the note that comment now starts can still be given an icon.
+    expect(apply(cleared, "🚀")).toBe("---\n  # keep these words\n标题: 家\nicon: 🚀\n---\nBody");
+    expect(apply("---\nicon:\n  - x\n  # mine\n  - y\n  # kept\na: b\n---\nT", "🚀")).toBe(
+      "---\nicon: 🚀\n  # kept\na: b\n---\nT",
+    );
+    expect(apply("---\nicon: |\n  words\n  # more words\na: b\n---\nT", "🚀")).toBe(
+      "---\nicon: 🚀\na: b\n---\nT",
+    );
+    expect(apply('---\nicon: "one\n  # two"\na: b\n---\nT', "🚀")).toBe(
+      "---\nicon: 🚀\na: b\n---\nT",
+    );
+  });
+  it("knows a # that is the value's word in a list, and a comment after quotes that closed", () => {
+    expect(apply("---\nicon:\n  - |\n    first\n    # second\na: b\n---\nT", "🚀")).toBe(
+      "---\nicon: 🚀\na: b\n---\nT",
+    );
+    expect(apply('---\nicon:\n  - "one\n    # two"\na: b\n---\nT', "🚀")).toBe(
+      "---\nicon: 🚀\na: b\n---\nT",
+    );
+    // Less far in than the value's own words, it is a comment again (Codex, 19 December 2026).
+    expect(apply("---\nicon:\n  - |\n      text\n    # keep\nid: x\n---\nT", "🚀")).toBe(
+      "---\nicon: 🚀\n    # keep\nid: x\n---\nT",
+    );
+    for (const value of ["📝 # old >", "A |"])
+      expect(apply(`---\nicon: ${value}\n  # mine\na: b\n---\nT`, "🚀"), value).toContain(
+        "\n  # mine\na: b\n---\nT",
+      );
+    for (const value of ['"one\n  two"', "'it''s\n  two'", "\n  - |\n    first\n  - y"])
+      expect(apply(`---\nicon: ${value}\n  # mine\na: b\n---\nT`, "🚀"), value).toBe(
+        "---\nicon: 🚀\n  # mine\na: b\n---\nT",
+      );
+  });
+  it("writes a Windows file's own line breaks in the open editor", () => {
+    const state = EditorState.create({
+      doc: "---\r\nid: a\r\n---\r\nBody",
+      extensions: EditorState.lineSeparator.of("\r\n"),
+    });
+    const change = iconEdit(state.doc.toString(), "🚀");
+    if (!change) throw new Error("no edit");
+    expect(state.update({ changes: inLines(change) }).state.sliceDoc()).toBe(
+      "---\r\nid: a\r\nicon: 🚀\r\n---\r\nBody",
+    );
+  });
+  // Codex and Claude reviews, 19 December 2026.
+  it("refuses an icon whose value a tag may refer to, and to leave a comment in another's words", () => {
+    const tagged = "---\n  # mine\na: &x garden\nicon: &x health\ntags: [*x]\n---\nT";
+    expect(iconEdit(tagged, "🌱")).toBeNull();
+    expect(iconEdit(tagged, null)).toBeNull();
+    const under = "---\nsummary: |\n  words\nicon: 🌱\n  # keep\n---\nT";
+    expect(iconEdit(under, null)).toBeNull();
+    expect(apply(under, "🚀")).toBe(under.replace("🌱", "🚀"));
+    // Blank lines between change nothing: the comment would still be the summary's words (an outside
+    // read, 24 December 2026).
+    for (const gap of ["\n", "  \n\n"]) {
+      const apart = `---\nsummary: |\n  words\nicon: 🌱\n${gap}  # keep\n---\nT`;
+      expect(iconEdit(apart, null)).toBeNull();
+      expect(iconEdit(apart.replaceAll("\n", "\r\n"), null)).toBeNull();
+      expect(apply(apart, "🚀")).toBe(apart.replace("🌱", "🚀"));
+    }
   });
   it("leaves properties indented whole, or nothing closes, to be edited by hand", () => {
     expect(iconEdit("---\n  title: a\n---\nT", "🌱")).toBeNull();

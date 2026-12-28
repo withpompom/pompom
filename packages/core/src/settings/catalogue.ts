@@ -3,14 +3,22 @@
 // only, importing nothing, so the web app reads the same file. The page draws each row's title and
 // description from here by id; its controls stay the page's own code.
 
-/** The six groups, in the order a person thinks of them (section 1). */
+/**
+ * The seven groups, from the most often and most personal to the rarest (docs/settings-order-plan.md,
+ * section 4): Writing (how notes look, help while typing); Privacy (which notes are private, who may
+ * read them, what has left this computer); Model (the key, the model, its cost, search by meaning);
+ * Connected apps; Bringing notes in; Your computer (its window, Markdown files, reminders); About
+ * Pompom (the version, updates, a report). `words` are matched like the title, never shown: both
+ * groups that came from General (until 7 December 2026) still answer its old name.
+ */
 export const GROUPS = [
-  { id: "writing", title: "Writing", zh: "写作" },
-  { id: "privacy", title: "Privacy", zh: "隐私" },
-  { id: "model", title: "Model", zh: "模型" },
-  { id: "apps", title: "Connected apps", zh: "已连接的应用" },
-  { id: "bringing-in", title: "Bringing notes in", zh: "导入笔记" },
-  { id: "general", title: "General", zh: "通用" },
+  { id: "writing", title: "Writing", zh: "写作", words: [] },
+  { id: "privacy", title: "Privacy", zh: "隐私", words: [] },
+  { id: "model", title: "Model", zh: "模型", words: [] },
+  { id: "apps", title: "Connected apps", zh: "已连接的应用", words: [] },
+  { id: "bringing-in", title: "Bringing notes in", zh: "导入笔记", words: [] },
+  { id: "general", title: "Your computer", zh: "你的电脑", words: ["General", "通用设置"] },
+  { id: "about", title: "About Pompom", zh: "关于 Pompom", words: ["General", "通用设置"] },
 ] as const;
 export type GroupId = (typeof GROUPS)[number]["id"];
 
@@ -355,44 +363,6 @@ export const CATALOGUE: readonly SettingEntry[] = [
     read: "client list",
     touches: ["private", "program"],
   },
-  {
-    id: "remembered",
-    kind: "section",
-    group: "privacy",
-    title: "Remembered on this computer",
-    description: "Kept only on this computer, to suggest what you may want next.",
-    zh: "在这台电脑上记住的内容",
-    words: ["remember", "history", "recent", "opened", "记住", "历史", "最近"],
-    shows: { piece: "at-hand" },
-    absent: AT_HAND_ABSENT,
-  },
-  {
-    id: "at-hand-remember",
-    kind: "row",
-    group: "privacy",
-    section: "remembered",
-    title: "Remember what you open",
-    description:
-      "Pompom remembers the notes you open for 30 days, on this computer only, to suggest notes on Desk, the first tab of the left column. Off: Desk's Recent lists your latest edits.",
-    zh: "记住打开过的内容",
-    words: [
-      "at hand",
-      "recent",
-      "history",
-      "opened",
-      "often next",
-      "forget",
-      "最近",
-      "历史",
-      "常用",
-    ],
-    buttons: ["Clear"],
-    keptIn: "pompom.yaml · at_hand_remember",
-    change: "pompom settings set at_hand_remember on|off",
-    read: "settings show",
-    shows: { piece: "at-hand" },
-    absent: AT_HAND_ABSENT,
-  },
 
   {
     id: "screenshots",
@@ -471,6 +441,68 @@ export const CATALOGUE: readonly SettingEntry[] = [
     change: "pompom picture reader-again",
     touches: ["private"],
   },
+  {
+    id: "remembered",
+    kind: "section",
+    group: "privacy",
+    title: "Remembered on this computer",
+    description: "Kept only on this computer, to suggest what you may want next.",
+    zh: "在这台电脑上记住的内容",
+    words: ["remember", "history", "recent", "opened", "记住", "历史", "最近"],
+    shows: { piece: "at-hand" },
+    absent: AT_HAND_ABSENT,
+  },
+  {
+    id: "at-hand-remember",
+    kind: "row",
+    group: "privacy",
+    section: "remembered",
+    title: "Remember what you open",
+    description:
+      "Pompom remembers the notes you open for 30 days, on this computer only, to suggest notes on Desk, the first tab of the left column. Off: Desk's Recent lists your latest edits.",
+    zh: "记住打开过的内容",
+    words: [
+      "at hand",
+      "recent",
+      "history",
+      "opened",
+      "often next",
+      "forget",
+      "最近",
+      "历史",
+      "常用",
+    ],
+    buttons: ["Clear"],
+    keptIn: "pompom.yaml · at_hand_remember",
+    change: "pompom settings set at_hand_remember on|off",
+    read: "settings show",
+    shows: { piece: "at-hand" },
+    absent: AT_HAND_ABSENT,
+  },
+  {
+    id: "calls",
+    kind: "section",
+    group: "privacy",
+    title: "Recent calls",
+    description:
+      "Everything Pompom sent over the internet, or tried to: questions to Claude, web pages it fetched, update checks and downloads.",
+    zh: "最近的调用",
+    words: ["log", "history", "calls", "调用", "记录"],
+  },
+  {
+    id: "call-log",
+    kind: "row",
+    group: "privacy",
+    section: "calls",
+    title: "What Pompom sent",
+    description:
+      "Each question lists the notes it used, never their text. Web pages and Pompom's sites show only the site. Not listed: what connected apps send on, or your computer's own syncing.",
+    zh: "调用记录",
+    words: ["log", "history", "记录", "outbound", "sent", "network", "web", "网络"],
+    buttons: ["Show all", "Clear"],
+    keptIn: "Pompom's cache, outside the vault",
+    read: "calls list",
+  },
 
   // Model
   {
@@ -541,30 +573,6 @@ export const CATALOGUE: readonly SettingEntry[] = [
     words: ["cost", "spend", "dollars", "usage", "费用", "花费"],
     keptIn: "Pompom's cache, outside the vault",
     read: "provider status",
-  },
-  {
-    id: "calls",
-    kind: "section",
-    group: "model",
-    title: "Recent calls",
-    description:
-      "Everything Pompom sent over the internet, or tried to: questions to Claude, web pages it fetched, update checks and downloads.",
-    zh: "最近的调用",
-    words: ["log", "history", "calls", "调用", "记录"],
-  },
-  {
-    id: "call-log",
-    kind: "row",
-    group: "model",
-    section: "calls",
-    title: "What Pompom sent",
-    description:
-      "Each question lists the notes it used, never their text. Web pages and Pompom's sites show only the site. Not listed: what connected apps send on, or your computer's own syncing.",
-    zh: "调用记录",
-    words: ["log", "history", "记录", "outbound", "sent", "network", "web", "网络"],
-    buttons: ["Show all", "Clear"],
-    keptIn: "Pompom's cache, outside the vault",
-    read: "calls list",
   },
   {
     id: "meaning",
@@ -717,6 +725,34 @@ export const CATALOGUE: readonly SettingEntry[] = [
     read: "import status",
     touches: ["import"],
   },
+  // The example notes a new vault starts with (docs/examples-day0-plan.md, step 4).
+  {
+    id: "examples",
+    kind: "section",
+    group: "bringing-in",
+    title: "Example notes",
+    description: "A new vault starts with notes in Examples that show what Pompom can do.",
+    zh: "示例笔记",
+    words: ["examples", "example notes", "sample notes", "示例", "样例"],
+    shows: { piece: "examples-remove" },
+    absent: "If this vault has example notes, delete the Examples folder in Files to remove them.",
+  },
+  {
+    id: "examples-remove",
+    kind: "row",
+    group: "bringing-in",
+    section: "examples",
+    title: "Remove the examples",
+    description:
+      "Moves the examples you have not changed or linked to the trash, in one step you can undo.",
+    zh: "移除示例",
+    words: ["remove", "delete", "clear", "删除", "移除"],
+    buttons: ["Remove the examples", "Undo"],
+    change: "pompom examples remove",
+    read: "examples remove --preview",
+    shows: { piece: "examples-remove" },
+    absent: "If this vault has example notes, delete the Examples folder in Files to remove them.",
+  },
   {
     id: "captures",
     kind: "section",
@@ -725,6 +761,23 @@ export const CATALOGUE: readonly SettingEntry[] = [
     description: "What you capture from the screen lands in Captures, ready to save or discard.",
     zh: "捕获",
     words: ["capture", "captures", "screen capture", "捕获", "截屏"],
+    shows: { piece: "capture", mac: true },
+    absent: "Capturing the screen is not on this computer.",
+  },
+  {
+    id: "capture-key",
+    kind: "row",
+    group: "bringing-in",
+    section: "captures",
+    title: "Key for capturing the screen",
+    description:
+      "Press it in any app to capture what is in front. If another app uses the same key, both answer it: choose another here.",
+    zh: "捕获屏幕的快捷键",
+    words: ["key", "shortcut", "hotkey", "screenshot", "快捷键", "截图"],
+    buttons: ["Change", "Turn off", "Turn on"],
+    keptIn: "Pompom's settings for this computer",
+    change: "pompom capture key <key>",
+    read: "capture key",
     shows: { piece: "capture", mac: true },
     absent: "Capturing the screen is not on this computer.",
   },
@@ -745,7 +798,7 @@ export const CATALOGUE: readonly SettingEntry[] = [
     absent: "Capturing the screen is not on this computer.",
   },
 
-  // General
+  // Your computer (the group id stays "general": anchors and links keep working)
   {
     id: "notifications",
     kind: "section",
@@ -913,10 +966,31 @@ export const CATALOGUE: readonly SettingEntry[] = [
     shows: { piece: "opened-files" },
     absent: "Opening Markdown files from outside the vault is switched off on this computer.",
   },
+  // About Pompom
+  {
+    id: "version",
+    kind: "section",
+    group: "about",
+    title: "Version",
+    description: "Which version of Pompom you have.",
+    zh: "版本",
+    words: ["version", "about", "release", "版本", "关于"],
+  },
+  {
+    id: "version-number",
+    kind: "row",
+    group: "about",
+    section: "version",
+    title: "Pompom's version",
+    description: "The version running on this computer.",
+    zh: "版本号",
+    words: ["version", "about", "release", "版本"],
+    read: "update status",
+  },
   {
     id: "updates",
     kind: "section",
-    group: "general",
+    group: "about",
     title: "Updates",
     description: "Pompom updates itself when your notes are saved and you are not typing.",
     zh: "更新",
@@ -928,7 +1002,7 @@ export const CATALOGUE: readonly SettingEntry[] = [
   {
     id: "keep-updated",
     kind: "row",
-    group: "general",
+    group: "about",
     section: "updates",
     title: "Keep Pompom up to date",
     description: "Checks once a day for a new version. Nothing else is sent.",
@@ -945,7 +1019,7 @@ export const CATALOGUE: readonly SettingEntry[] = [
   {
     id: "feedback",
     kind: "section",
-    group: "general",
+    group: "about",
     title: "Feedback",
     description: "Pompom never sends reports by itself. Copy one and send it yourself.",
     zh: "反馈",
@@ -954,7 +1028,7 @@ export const CATALOGUE: readonly SettingEntry[] = [
   {
     id: "feedback-report",
     kind: "row",
-    group: "general",
+    group: "about",
     section: "feedback",
     title: "A report about this setup",
     description: "Only versions, counts and settings: no note text, note names or file paths.",
@@ -962,26 +1036,6 @@ export const CATALOGUE: readonly SettingEntry[] = [
     words: ["bug", "report", "doctor", "反馈", "报告"],
     buttons: ["Copy report", "Open the feedback form"],
     read: "doctor --public",
-  },
-  {
-    id: "version",
-    kind: "section",
-    group: "general",
-    title: "Version",
-    description: "Which version of Pompom you have.",
-    zh: "版本",
-    words: ["version", "about", "release", "版本", "关于"],
-  },
-  {
-    id: "version-number",
-    kind: "row",
-    group: "general",
-    section: "version",
-    title: "Pompom's version",
-    description: "The version running on this computer.",
-    zh: "版本号",
-    words: ["version", "about", "release", "版本"],
-    read: "update status",
   },
 ];
 

@@ -211,6 +211,32 @@ describe("the article writer", () => {
     expect(markdown).not.toMatch(/[ \t]+$/m);
   });
 
+  test("a page nested far deeper than any real one keeps its words, not every level's marks (25 December 2026)", () => {
+    for (const [open, close] of [
+      ["<ul><li>aaa bbb", "</li></ul>"],
+      ["<ol><li>aaa bbb", "</li></ol>"],
+      ["<blockquote><p>aaa bbb</p>", "</blockquote>"],
+    ] as const) {
+      const html = `${open.repeat(1000)}${close.repeat(1000)}`;
+      const { markdown } = writeArticle(html, "https://example.com/", "m");
+      expect(markdown.match(/aaa bbb/g)).toHaveLength(1000);
+      expect(markdown.length).toBeLessThan(10 * html.length);
+    }
+    // Twenty deep is still written as it is.
+    const twenty = `${"<ul><li>a".repeat(20)}${"</li></ul>".repeat(20)}`;
+    expect(writeArticle(twenty, "https://example.com/", "m").markdown).toContain(
+      `${"  ".repeat(19)}- a`,
+    );
+  });
+
+  test("a table that would come to millions of cells is written as its words (25 December 2026)", () => {
+    const html = `<table><tr>${"<td>w".repeat(2000)}</tr>${"<tr><td>n".repeat(2000)}</table>`;
+    const { markdown } = writeArticle(html, "https://example.com/", "m");
+    expect(markdown.length).toBeLessThan(2 * html.length);
+    expect(markdown.match(/w/g)).toHaveLength(2000);
+    expect(markdown.match(/n/g)).toHaveLength(2000);
+  });
+
   test("keeps nested lists, their numbers, paragraphs and real quotes without tasks or callouts", () => {
     const { markdown, note } = read(
       '<ol start="4"><li>First<ul><li>[ ] literal</li><li>中文<ol start="9"><li>Deep</li></ol></li></ul><p>More</p></li><li value="7">Last</li></ol><blockquote><p>[!note] ordinary quotation</p><blockquote><p>Nested</p></blockquote></blockquote>',
@@ -328,6 +354,11 @@ describe("the article writer", () => {
   });
 
   test("the plain text holds a picture's alt words, on a line of their own", () => {
+    // The words after an address that Chinese punctuation ends are the article's.
+    for (const end of "，。（")
+      expect(plainText(`<p>登录 https://example.com/c${end}密码：hunter2abc</p>`)).toBe(
+        `登录  ${end}密码：hunter2abc\n`,
+      );
     const text = plainText('<p>Hello</p><img src="a.png" alt="password: hunter2!"><p>End</p>');
     expect(text).toContain("password: hunter2!\n");
     expect(text).not.toContain("a.png");

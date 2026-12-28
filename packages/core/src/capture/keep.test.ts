@@ -17,6 +17,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, test, vi } from "vitest";
 import { captureList, captureShow } from "../commands/capture-commands.ts";
+import { escapeTasks } from "../tasks/inert.ts";
 import { dayOn } from "../tasks/task-writes.ts";
 import { dailyPathOf } from "../tasks/tasks.ts";
 import { Vault } from "../vault/vault.ts";
@@ -31,7 +32,6 @@ import {
   cancelKeep,
   carryOut,
   type Destination,
-  escapeTasks,
   fenceProperties,
   keepCapture,
   keepWhenChecked,
@@ -887,6 +887,9 @@ describe("withoutAdded: what a Keep added, taken out of the note as it is now", 
     expect(withoutAdded(B("a\nZed\n"), B("a\nb\n"), B("a\nb\nZ\n"))).toBeNull();
     expect(withoutAdded(B("a\nZ\n"), B("a\nb\n"), B("a\nZ\n"))).toBeNull();
     expect(withoutAdded(B("a\n"), B("a\n"), B("a\n"))).toBeNull();
+    // Nor from a note another app has since saved in UTF-16: those bytes are other letters there.
+    expect(withoutAdded(B(`${"A\0".repeat(6)}Z\n`), B("a\n"), B("a\nZ\n"))).toBeNull();
+    expect(withoutAdded(B(`${"A ".repeat(6)}Z\n`), B("a\n"), B("a\nZ\n"))).not.toBeNull();
   });
   test("a day note the Keep made keeps its properties: with a BOM and CRLF, and when they are empty", () => {
     const made = B("\uFEFF---\r\nid: x\r\n---\r\n09:42 · Z\r\n");

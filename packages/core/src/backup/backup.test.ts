@@ -21,7 +21,7 @@ import { COMMANDS } from "../commands/all.ts";
 import { Context } from "../commands/context.ts";
 import { Keychain } from "../secrets/keychain.ts";
 import { Records, sha256 } from "../write/records.ts";
-import { type BackupFile, toKeep } from "./backup.ts";
+import { BACKUPS, type BackupFile, privateWork, toKeep } from "./backup.ts";
 import { fromRecoveryKey, open, recoveryKey, seal, WrongKey } from "./seal.ts";
 
 describe("sealing", () => {
@@ -96,6 +96,75 @@ describe("what is kept", () => {
     expect(
       older.filter((b) => b.kind === "incremental").every((b) => b.at > (lastFullBefore?.at ?? 0)),
     ).toBe(true);
+  });
+});
+
+describe("the folder for unencrypted working files", () => {
+  let dir: string;
+  beforeEach(() => {
+    dir = realpathSync(mkdtempSync(join(tmpdir(), "pompom-backup-work-")));
+  });
+  afterEach(() => rmSync(dir, { recursive: true, force: true }));
+
+  it("is emptied of leftovers, but never when the vault or its backups are in it", () => {
+    const cache = join(dir, "cache");
+    const apart = join(dir, "Notes");
+    mkdirSync(apart);
+    const work = privateWork(cache, apart, "backup-work");
+    for (const f of [".db", ".db-wal", ".db-shm"])
+      writeFileSync(join(work, `records-0123456789ab${f}`), "x");
+    writeFileSync(join(work, "history-0123456789ab.bundle.lock"), "x");
+    writeFileSync(join(work, "restore-0123456789ab.bundle"), "x");
+    privateWork(cache, apart, "backup-work");
+    expect(readdirSync(work)).toEqual([]);
+
+    const within = join(work, "Notes");
+    mkdirSync(within);
+    writeFileSync(join(within, "Plan.md"), "# Plan\n");
+    expect(() => privateWork(cache, within, "backup-work")).toThrow(/nothing is done/);
+    expect(readFileSync(join(within, "Plan.md"), "utf8")).toBe("# Plan\n");
+
+    // The same folder spelt in another case, where the disk takes the two for one.
+    const spelt = join(dir, "CACHE", "backup-work", "Notes");
+    if (existsSync(spelt)) {
+      expect(() => privateWork(cache, spelt, "backup-work")).toThrow(/nothing is done/);
+      expect(existsSync(join(within, "Plan.md"))).toBe(true);
+    }
+
+    // The vault elsewhere, its backup folder a link into the work folder.
+    const copies = join(work, "copies");
+    mkdirSync(copies);
+    writeFileSync(join(copies, "a copy"), "x");
+    symlinkSync(copies, join(dir, BACKUPS), "junction");
+    expect(() => privateWork(cache, apart, "backup-work")).toThrow(/nothing is done/);
+    expect(existsSync(join(copies, "a copy"))).toBe(true);
+  });
+
+  it("is left alone when one vault's own backup folder is a link to it", () => {
+    const cache = join(dir, "cache");
+    const apart = join(dir, "Notes");
+    mkdirSync(apart);
+    const work = privateWork(cache, apart, "backup-work");
+    writeFileSync(join(work, "a copy"), "x");
+    mkdirSync(join(dir, BACKUPS));
+    symlinkSync(work, join(dir, BACKUPS, "some-vault"), "junction");
+    expect(() => privateWork(cache, apart, "backup-work")).toThrow(/nothing is done/);
+    expect(existsSync(join(work, "a copy"))).toBe(true);
+  });
+
+  it("is never emptied through a folder in it, where another disk or the vault may be mounted", () => {
+    const cache = join(dir, "cache");
+    const apart = join(dir, "Notes");
+    mkdirSync(apart);
+    const work = privateWork(cache, apart, "backup-work");
+    mkdirSync(join(work, "Notes"));
+    writeFileSync(join(work, "Notes", "Plan.md"), "# Plan\n");
+    // Or at the folder itself: a note there is not one of Pompom's working files.
+    writeFileSync(join(work, "history-notes.md"), "# Fern\n");
+    writeFileSync(join(work, "records-0123456789ab.db"), "x");
+    privateWork(cache, apart, "backup-work");
+    expect(readdirSync(work).sort()).toEqual(["Notes", "history-notes.md"]);
+    expect(readFileSync(join(work, "Notes", "Plan.md"), "utf8")).toBe("# Plan\n");
   });
 });
 
@@ -342,6 +411,50 @@ describe.skipIf(!mac)("backups", { timeout: 60000 }, () => {
     const again = (await run("backup", {})) as { kind: string; recoveryKey?: string };
     expect(again.kind).toBe("full");
     expect(again.recoveryKey).toMatch(/^PPK1-/);
+  });
+
+  it("starts again with a full copy when one the last builds on is gone, even with nothing changed", async () => {
+    const { makeBackup } = await import("./backup.ts");
+    const { readSettings } = await import("../vault/settings.ts");
+    const ctx = new Context({
+      vault,
+      cacheDir: join(dir, "cache"),
+      keychain: new Keychain({ keychain: kfile, service }),
+    });
+    try {
+      const history = await ctx.historyReady();
+      const deps = {
+        root: ctx.vault().root,
+        vaultId: readSettings(ctx.vault()).settings.id as string,
+        cacheDir: join(dir, "cache"),
+        records: ctx.writer().records,
+        history,
+        keychain: ctx.keychain(),
+      };
+      const first = await makeBackup(deps, { create: true, force: true });
+      const { markRecoveryKept } = await import("./backup.ts");
+      await markRecoveryKept(deps);
+      const second = await makeBackup(deps, { force: true });
+      const third = await makeBackup(deps, { force: true });
+      expect([first.kind, second.kind, third.kind]).toEqual(["full", "incremental", "incremental"]);
+      expect((await makeBackup(deps)).file).toBeNull();
+      renameSync(first.file as string, join(dir, "moved away"));
+      const fresh = await makeBackup(deps);
+      expect(fresh.file).not.toBeNull();
+      expect(fresh.kind).toBe("full");
+      // That one is whole again: the next builds on it, and unchanged makes none.
+      expect((await makeBackup(deps)).file).toBeNull();
+      const last = await makeBackup(deps, { force: true });
+      expect(last.kind).toBe("incremental");
+      // Its full copy moved away and itself renamed as a full one: it still builds on what is gone.
+      renameSync(fresh.file as string, join(dir, "moved away too"));
+      renameSync(last.file as string, (last.file as string).replace("-incremental.", "-full."));
+      const again = await makeBackup(deps);
+      expect(again.file).not.toBeNull();
+      expect(again.kind).toBe("full");
+    } finally {
+      ctx.close();
+    }
   });
 
   it("writes nothing unencrypted into a work folder that is a link", async () => {

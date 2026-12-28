@@ -1,0 +1,2 @@
+# The examples ship byte for byte: their hashes are in list.json, so no checkout may change line endings.
+* -text

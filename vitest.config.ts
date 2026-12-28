@@ -14,7 +14,8 @@ export default defineConfig({
     // busy (load 11 to 20; private run notes, item 2). A test that sets its own
     // limit keeps it; a hung test now fails after 30 seconds instead of 5.
     testTimeout: 30_000,
-    hookTimeout: 30_000,
+    // Windows takes longer to close a browser and clear its folder in a whole run (19 December 2026).
+    hookTimeout: process.platform === "win32" ? 120_000 : 30_000,
     // Node 24's V8 can free a WebAssembly import wrapper twice while its code GC runs and abort the
     // process ("Check failed: jit_page_->allocations_.erase(addr) == 1", exit 0x80000003 on
     // Windows): 19 of 183 Windows unit stages from 13 to 21 November 2026, in test files that load

@@ -1166,6 +1166,18 @@ describe("what mutation testing found unguarded", () => {
       agent: "Scout",
     });
     expect(about("A.md", { created_by: "x".repeat(70) }).agent).toBe("x".repeat(60));
+    // A file's address holds its key, however the parameter is written.
+    for (const k of [
+      "?k=",
+      "?%6b=",
+      "?%6B=",
+      "%3fk=",
+      "&k%3d",
+      "%26%6b%3D",
+      "%3F%256b%3D",
+      "%253f%25256B%253d",
+    ])
+      expect(about("A.md", { created_by: `/f${k}${"a".repeat(43)}` }).agent, k).toBe("an agent");
     expect(about("A.md", { created_by: 7 })).not.toHaveProperty("agent");
     expect(about("A.md", { created_by: 7 }).from).toBe("yours");
     expect(about("AGENTS.md", { created_by: "Pompom" })).toMatchObject({ from: "yours" });

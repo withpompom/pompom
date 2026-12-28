@@ -259,9 +259,9 @@ describe("graph print on Pompom's own screen", () => {
 
   it("refuses a past day and Around this note with the button's words", async () => {
     const e = await refusal(screen("graph print", { past: "2026-10-01" }));
-    expect(e.message).toBe("Back to today's map to print it.");
+    expect(e.message).toBe("Back to today's graph to print it.");
     const a = await refusal(screen("graph print", { around: "Cameras/Film 1.md" }));
-    expect(a.message).toBe("Back to today's map to print it.");
+    expect(a.message).toBe("Back to today's graph to print it.");
   });
 
   it("prints the same view byte for byte the same", async () => {

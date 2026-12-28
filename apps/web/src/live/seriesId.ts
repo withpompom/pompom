@@ -136,7 +136,9 @@ const keepIdentity = EditorState.transactionFilter.of((tr) => {
   tr.changes.iterChanges((from, to, _f, _t, inserted) =>
     changes.push({ from, to, insert: inserted.toString() }),
   );
+  const main = start.selection.main;
   let moved = false;
+  let atCursor = false;
   const out: Change[] = [];
   const cursors: { at: number; plus: number }[] = [];
   for (const c of changes) {
@@ -146,16 +148,18 @@ const keepIdentity = EditorState.transactionFilter.of((tr) => {
       continue;
     }
     moved = true;
+    if (start.selection.ranges.length === 1 && c.from <= main.from && main.to <= c.to)
+      atCursor = true;
     out.push(...kept.changes);
     if (kept.cursor !== undefined) cursors.push(kept.cursor);
   }
   if (!moved) return tr;
   const set = start.changes(out as ChangeSpec[]);
-  // A single cursor goes where its moved change says; several follow their changes.
-  // A single cursor goes where its moved change says; several follow their changes.
+  // A single cursor goes where its moved change says, other changes made with it or not (Enter in an
+  // item counts the numbers under it on); several follow their changes.
   const one = cursors[0];
   const selection =
-    changes.length === 1 && cursors.length === 1 && one
+    (changes.length === 1 || atCursor) && cursors.length === 1 && one
       ? EditorSelection.cursor(set.mapPos(one.at, -1) + one.plus)
       : start.selection.map(set, 1);
   return {

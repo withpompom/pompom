@@ -12,6 +12,7 @@ import {
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
+import { asBody } from "../capture/keep.ts";
 import { Context } from "../commands/context.ts";
 import {
   taskAdd,
@@ -91,6 +92,20 @@ describe("reading tasks", () => {
     expect(dayOfPath("Daily/2026-02-30.md")).toBeUndefined();
     expect(timeOf("9:05 call")).toBe("09:05");
     expect(timeOf("25:00 call")).toBeUndefined();
+    // A space after the colon, two figures before it (a first install, 18 December 2026).
+    expect(timeOf("15: 25 test the bell again")).toBe("15:25");
+    expect(wordsOf("15: 25 test the bell again")).toBe("test the bell again");
+    for (const words of [
+      "1: 10 press-ups",
+      "15: 250 sheets",
+      "15: 75 x",
+      "15: 25-30 people",
+      "15: 25.5 kg",
+      "15: 25% done",
+      "25: 10 x",
+      "10: 30 pm x",
+    ])
+      expect(timeOf(words)).toBeUndefined();
     const t = readTasks("Robot.md", read("Robot.md"), (l) =>
       l.target === "Daily/2026-10-09" ? "Daily/2026-10-09.md" : undefined,
     );
@@ -302,6 +317,160 @@ describe("reading tasks", () => {
     cli.close();
     expect(JSON.stringify(out.output)).toMatch(/Buy the hinges/);
     expect(JSON.stringify(out.output)).not.toMatch(/SECRET/);
+  });
+
+  test("Not dated leaves out boxes that are not your words: a clipped page, an Inbox, a saved answer (bug hunt r8, 4 December 2026)", async () => {
+    put("Projects/Mine.md", "# Mine\n\n- [ ] MINE-UNDATED one\n");
+    // A clipped page's properties (capture/clip.ts), either Inbox, a saved answer.
+    put(
+      "Clips/Roadmap.md",
+      '---\ntitle: "Roadmap"\nsource: "web"\nurl: "https://example.com/readme"\nclipped: "2026-12-04"\n---\n- [ ] CLIP-UNDATED a\n- [ ] CLIP-UNDATED b\n',
+    );
+    // Yours all the same: a note moved in, one that names an address, a follow-up typed in a kept
+    // capture, whose own boxes are written escaped (Codex review, 17 December 2026).
+    put("Projects/Calls.md", "---\nsource: markdown\n---\n- [ ] MOVED-UNDATED a\n");
+    put("Projects/Site.md", "---\nurl: https://example.com\n---\n- [ ] URL-UNDATED b\n");
+    put(
+      "Projects/Vendor.md",
+      `---\nsource: "paste"\nfrom: "ChatGPT"\n---\n${asBody("- [ ] CHAT-UNDATED c")}\n- [ ] TYPED-UNDATED d\n`,
+    );
+    // The person's own list of what to clip, and a clip whose day another app wrote without quotes.
+    put("Projects/Reading.md", "---\nclipped: false\n---\n- [ ] UNCLIPPED-UNDATED e\n");
+    put("Clips/Bare.md", "---\nclipped: 2026-12-04\n---\n- [ ] CLIP-UNDATED c\n");
+    put("Private/Inbox/Scrap.md", "- [ ] INBOX-UNDATED private\n");
+    put("Inbox/Note.md", "- [ ] INBOX-UNDATED d\n");
+    put("Answers/Steps.md", "---\nkind: answer\n---\n- [ ] ANSWER-UNDATED e\n");
+    // A dated box in a clip is still the person's to see in its day: only Not dated leaves them out.
+    put(
+      "Clips/Dated.md",
+      '---\nsource: "web"\nclipped: "2026-12-04"\n---\n- [ ] CLIP-DATED [[Daily/2026-10-09]]\n',
+    );
+    const ctx = ctxOf();
+    const o = (await as(ctx, todayCommand, { ahead: 14 })) as {
+      undated: { text: string }[];
+      undatedTotal: number;
+      overdue: { text: string }[];
+    };
+    const cli = ctxOf({ granted: false });
+    const scoped = (await runForClient(todayCommand, cli, todayCommand.input.parse({ ahead: 14 })))
+      .output as { undated: { text: string }[]; undatedTotal: number };
+    ctx.close();
+    cli.close();
+    for (const out of [o, scoped]) {
+      const words = JSON.stringify(out.undated);
+      for (const mine of ["MINE", "MOVED", "URL", "TYPED", "UNCLIPPED"])
+        expect(words).toContain(`${mine}-UNDATED`);
+      expect(words).not.toMatch(/CLIP-UNDATED|CHAT-UNDATED|INBOX-UNDATED|ANSWER-UNDATED/);
+      expect(out.undatedTotal).toBe(out.undated.length);
+    }
+    expect(JSON.stringify(o)).toMatch(/CLIP-DATED/);
+  });
+
+  test("Not dated's count without the grant never moves for a private note: the Private folder, a private tag, one made private after indexing, whatever its properties (bug hunt r8, Codex)", async () => {
+    type Out = { undated: { text: string; path: string }[]; undatedTotal: number };
+    const scopedOf = async (cli: Context, undated?: number) =>
+      (
+        await runForClient(
+          todayCommand,
+          cli,
+          todayCommand.input.parse({ ahead: 14, ...(undated === undefined ? {} : { undated }) }),
+        )
+      ).output as Out;
+    const seen = (o: Out) => ({
+      list: o.undated.map((t) => [t.path, t.text]),
+      total: o.undatedTotal,
+    });
+    const all = async (cli: Context) => ({
+      full: seen(await scopedOf(cli)),
+      none: seen(await scopedOf(cli, 0)),
+      one: seen(await scopedOf(cli, 1)),
+    });
+    put("Projects/Mine.md", "- [ ] MINE-UNDATED one\n- [ ] MINE-UNDATED two\n");
+    const granted0 = ctxOf();
+    const grantedBefore = ((await as(granted0, todayCommand, { ahead: 14 })) as Out).undatedTotal;
+    granted0.close();
+    const cli0 = ctxOf({ granted: false });
+    const baseline = await all(cli0);
+    cli0.close();
+    expect(baseline.full.total).toBeGreaterThan(1);
+    expect(baseline.none).toEqual({ list: [], total: baseline.full.total });
+    expect(baseline.one.list).toHaveLength(1);
+    expect(baseline.one.total).toBe(baseline.full.total);
+
+    // Private notes of every shape: the folder, a tag in the properties or the words, with a
+    // clip's, a chat's or a saved answer's properties, one box or many.
+    put("Private/One.md", "- [ ] SECRET-UNDATED a\n");
+    put(
+      "Private/Many.md",
+      `${Array.from({ length: 7 }, (_, i) => `- [ ] SECRET-UNDATED many ${i}`).join("\n")}\n`,
+    );
+    put(
+      "Private/Clip.md",
+      '---\nsource: "web"\nurl: "https://example.com"\n---\n- [ ] SECRET-UNDATED clip\n',
+    );
+    put(
+      "Private/Answer.md",
+      '---\nkind: answer\ncites_version: 2\ncites:\n  - "[[Robot]]"\n---\n- [ ] SECRET-UNDATED answer\n- [ ] SECRET-UNDATED answer 2\n',
+    );
+    put(
+      "Tagged.md",
+      "---\ntags: [health]\n---\n- [ ] SECRET-UNDATED tagged\n- [ ] SECRET-UNDATED tagged 2\n- [ ] SECRET-UNDATED tagged 3\n",
+    );
+    put(
+      "Chat.md",
+      '---\nsource: "paste"\nfrom: "ChatGPT"\n---\n- [ ] SECRET-UNDATED chat #health\n',
+    );
+    put(
+      "Kind.md",
+      "---\nkind: note\n---\n- [ ] SECRET-UNDATED kind #health\n- [ ] SECRET-UNDATED kind 2\n",
+    );
+    // One more, public when indexed, then made private before the list is asked for again.
+    put("Turned.md", "- [ ] TURNED-UNDATED a\n- [ ] TURNED-UNDATED b\n");
+    const cli = ctxOf({ granted: false });
+    const withTurned = await scopedOf(cli);
+    expect(JSON.stringify(withTurned.undated)).toMatch(/TURNED-UNDATED/);
+    expect(withTurned.undatedTotal).toBe(baseline.full.total + 2);
+    put("Turned.md", "- [ ] TURNED-UNDATED a #health\n- [ ] TURNED-UNDATED b\n");
+    const after = await all(cli);
+    cli.close();
+    expect(after).toEqual(baseline);
+    const fresh = ctxOf({ granted: false });
+    const again = await all(fresh);
+    fresh.close();
+    expect(again).toEqual(baseline);
+    expect(JSON.stringify(again)).not.toMatch(/SECRET|TURNED/);
+    // Pompom's own screen does count them: the fixture is not empty.
+    const granted = ctxOf();
+    const own = (await as(granted, todayCommand, { ahead: 14 })) as Out;
+    granted.close();
+    expect(own.undatedTotal).toBeGreaterThan(grantedBefore);
+  });
+
+  test("a saved answer readable without the grant, its cites valid and public: its undated box and count stay out of Not dated on both routes, its dated box still shows (bug hunt r8, Codex)", async () => {
+    type Out = { undated: { text: string }[]; undatedTotal: number; today: { text: string }[] };
+    const both = async () => {
+      const ctx = ctxOf();
+      const own = (await as(ctx, todayCommand, { ahead: 14 })) as Out;
+      ctx.close();
+      const cli = ctxOf({ granted: false });
+      const scoped = (
+        await runForClient(todayCommand, cli, todayCommand.input.parse({ ahead: 14 }))
+      ).output as Out;
+      cli.close();
+      return [own, scoped] as const;
+    };
+    const before = await both();
+    put(
+      "Answers/Steps.md",
+      '---\nkind: answer\ncites_version: 2\ncites:\n  - "[[Robot]]"\n  - "[[Shared]]"\n---\n\nFrom the robot note.\n\n- [ ] ANSWER-UNDATED step\n- [ ] ANSWER-DATED step [[Daily/2026-10-08]]\n',
+    );
+    const after = await both();
+    for (const [i, out] of after.entries()) {
+      expect(JSON.stringify(out.undated)).not.toMatch(/ANSWER-UNDATED/);
+      expect(out.undatedTotal).toBe(before[i]?.undatedTotal);
+      // The answer is read on both routes: its dated box is in the day's list.
+      expect(JSON.stringify(out.today)).toMatch(/ANSWER-DATED/);
+    }
   });
 
   test("Coming up's dates from tables (smart tables step 9): the next 30 days, soonest first, a date with a reminder under its table left out, private ones for Pompom's own screen only", async () => {
@@ -729,6 +898,8 @@ describe("writing tasks", () => {
   test("line helpers keep the note's line endings", () => {
     expect(withLineAdded("a\r\n- [ ] x\r\n", "- [ ] y")).toBe("a\r\n- [ ] x\r\n- [ ] y\r\n");
     expect(withLineAdded("para\n", "- [ ] y")).toBe("para\n\n- [ ] y\n");
+    // A lone CR ends a line for the parser, so it does here too.
+    expect(withLineAdded("a\r- [ ] x\r", "- [ ] y")).toBe("a\r- [ ] x\r- [ ] y\r");
     expect(withLineRemoved("a\r\nb\r\nc\r\n", 2)).toBe("a\r\nc\r\n");
   });
 
@@ -849,6 +1020,33 @@ describe("through the commands", () => {
     const h = sha256(Buffer.from(read("Daily/2026-10-09.md")));
     await as(ctx, taskMove, { path: added.path, line: added.line, hash: h, to: "2026-10-10" });
     expect(read("Daily/2026-10-10.md")).toMatch(/buy milk/);
+    ctx.close();
+  });
+});
+
+describe("task add with a space after the time's colon (19 December 2026)", () => {
+  test("the same task as without it, to the same day", async () => {
+    const { whenOf } = await import("./task-writes.ts");
+    const now = new Date(2026, 9, 8, 10).getTime();
+    for (const words of ["09: 25 call Ann", "15: 25 call Ann", "15: 25 call Ann tomorrow"]) {
+      const got = whenOf(words, { now });
+      const want = whenOf(words.replace(": ", ":"), { now });
+      expect(got).toEqual(want);
+      expect(got.when?.time).toBe(words.slice(0, 5).replace(": ", ":") + (words[5] as string));
+      expect(got.words).toBe("call Ann");
+    }
+    // The words between a time first and a day further on are the task's own.
+    for (const words of ["15:25 vet 12 Oct", "15: 25 vet 12 Oct", "15:25 vet on Monday"])
+      expect(whenOf(words, { now })).toMatchObject({
+        when: { date: "2026-10-12", time: "15:25" },
+        words: "vet",
+      });
+    const ctx = ctxOf();
+    const added = (await as(ctx, taskAdd, {
+      words: "15: 25 vet Saturday, remind me Saturday at 08:00",
+    })) as { path: string };
+    expect(added.path).toBe("Daily/2026-10-10.md");
+    expect(read("Daily/2026-10-10.md")).toContain("- [ ] 15:25 vet (@2026-10-10 08:00)");
     ctx.close();
   });
 });

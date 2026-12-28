@@ -140,15 +140,16 @@ async function watched(): Promise<{ page: Page; problems: string[] }> {
   return { page, problems };
 }
 
-test("Overdue puts table rows oldest first after tasks and counts both kinds in its fold", async () => {
+test("Overdue puts table rows oldest first after tasks and names both kinds in its fold", async () => {
   await put("Household papers.md", renewals([-2, -20, 7]));
   await put("Chores.md", `# Chores\n\n- [ ] Call the insurer [[Daily/${day(-1)}]]\n`);
   const { page, problems } = await watched();
   const asked = Date.now();
   const list = page.getByRole("list", { name: "Overdue", exact: true });
   const rows = list.locator("li.do-table-date");
-  // The day's first opening makes Today's note before To do is drawn: 0.9 s alone on the Windows
-  // PC, 1.7 s beside other tests (16 December 2026). Printed, so the wait never hides a slow one.
+  // To do no longer waits for Today's note, but it is read while the page opens: 0.6 s alone on the
+  // Windows PC, up to 1.7 s beside other tests (20 December 2026; 2.3 s when it waited). Printed, so
+  // the wait never hides a slow one.
   await expect.poll(() => rows.count(), { timeout: 8000 }).toBe(2);
   console.log(
     `overdue-dates on ${process.platform}: the rows shown after ${Date.now() - asked} ms`,
@@ -161,13 +162,13 @@ test("Overdue puts table rows oldest first after tasks and counts both kinds in 
   expect(await items.nth(1).getAttribute("class")).toContain("do-table-date");
   expect(await items.nth(2).getAttribute("class")).toContain("do-table-date");
   const fold = page.locator(".do-overdue-head .do-fold");
-  expect(await fold.textContent()).toBe("3 overdue");
+  expect(await fold.textContent()).toBe("1 overdue task, 2 overdue dates");
   expect(
     await page.getByRole("button", { name: "Move all to today", exact: true }).isVisible(),
   ).toBe(true);
   await fold.click();
   await expect.poll(() => list.count()).toBe(0);
-  expect(await fold.textContent()).toBe("3 overdue");
+  expect(await fold.textContent()).toBe("1 overdue task, 2 overdue dates");
   await fold.click();
   await expect.poll(() => rows.count()).toBe(2);
   expect(problems).toEqual([]);
@@ -189,7 +190,7 @@ test("only overdue table dates still show Overdue without Move all to today", as
     "Cover 3",
     "Cover 1",
   ]);
-  expect(await page.locator(".do-overdue-head .do-fold").textContent()).toBe("3 overdue");
+  expect(await page.locator(".do-overdue-head .do-fold").textContent()).toBe("3 overdue dates");
   expect(await page.getByRole("button", { name: "Move all to today", exact: true }).count()).toBe(
     0,
   );
@@ -207,7 +208,7 @@ test("an overdue link opens its row with the renewal cell already focused", asyn
   expect(await link.getAttribute("href")).toMatch(/Household%20papers\.md.*L6/);
   await link.click();
   const cell = page.locator(".cm-lp-drawn-table .cm-table-cell .cm-content");
-  await expect.poll(() => cell.count()).toBe(1);
+  await expect.poll(() => cell.count(), { timeout: 10_000 }).toBe(1);
   expect(decodeURIComponent(new URL(page.url()).hash)).toContain("Household papers.md");
   expect(await cell.textContent()).toBe(day(-20));
   // No click or focus() on the cell: opening the overdue link must have put the caret here.
@@ -228,7 +229,9 @@ test("typing a future date in the opened cell saves only that date and removes t
     .getByRole("link", { name: "Cover 1", exact: true })
     .click();
   const cell = page.locator(".cm-lp-drawn-table .cm-table-cell .cm-content");
-  await expect.poll(() => cell.textContent()).toBe(day(-2));
+  // Beside other tests the cell came after more than poll's default 1 s in over half the tries, on
+  // main as well (21 December 2026).
+  await expect.poll(() => cell.textContent(), { timeout: 10_000 }).toBe(day(-2));
   expect(
     await cell.evaluate(
       (el) => el === document.activeElement || el.contains(document.activeElement),
@@ -277,7 +280,7 @@ test("with two columns of one header, the second's date opens its own cell (revi
     .getByRole("link", { name: "Boiler", exact: true })
     .click();
   const cell = page.locator(".cm-lp-drawn-table .cm-table-cell .cm-content");
-  await expect.poll(() => cell.textContent()).toBe(day(-4));
+  await expect.poll(() => cell.textContent(), { timeout: 10_000 }).toBe(day(-4));
   expect(problems).toEqual([]);
 });
 
@@ -299,11 +302,11 @@ test("a date in today's own note opens its cell again on a second press, after E
     .getByRole("link", { name: "Card", exact: true });
   const cell = page.locator(".cm-lp-drawn-table .cm-table-cell .cm-content");
   await link.click();
-  await expect.poll(() => cell.count()).toBe(1);
+  await expect.poll(() => cell.count(), { timeout: 10_000 }).toBe(1);
   await page.keyboard.press("Escape");
   await expect.poll(() => cell.count()).toBe(0);
   await link.click();
-  await expect.poll(() => cell.count()).toBe(1);
+  await expect.poll(() => cell.count(), { timeout: 10_000 }).toBe(1);
   expect(await cell.textContent()).toBe(day(-3));
   expect(problems).toEqual([]);
 });
@@ -312,7 +315,7 @@ test("the card's heading counts tasks, not table dates; a past year's date says 
   await put("Household papers.md", renewals([-2, -400, 7]));
   const { page, problems } = await watched();
   const list = page.getByRole("list", { name: "Overdue", exact: true });
-  await expect.poll(() => list.locator("li.do-table-date").count()).toBe(2);
+  await expect.poll(() => list.locator("li.do-table-date").count(), { timeout: 8000 }).toBe(2);
   expect(await page.locator(".do-count").textContent()).toBe("2 overdue dates");
   await put("Chores.md", `# Chores\n\n- [ ] Call the insurer [[Daily/${day(-1)}]]\n`);
   // Printed, so the longer wait never hides a slow To do (a saved change shows within a second).

@@ -33,12 +33,18 @@ export {
   CaptureHelper,
   type CaptureStatus,
   type ScreenRefusal,
+  screenSettingName,
 } from "./capture/screen/helper.ts";
 export { sweepScreenFiles, takeScreenFile } from "./capture/screen/take.ts";
 export { journalOf } from "./capture/settle.ts";
 export { COMMANDS, commandsOn, onlyOn } from "./commands/all.ts";
 export { AUTHOR } from "./commands/author.ts";
-export { machineDir, readMachineConfig, writeMachineConfig } from "./commands/config.ts";
+export {
+  machineDir,
+  readMachineConfig,
+  readMachineConfigToChange,
+  writeMachineConfig,
+} from "./commands/config.ts";
 export { repointApps } from "./commands/connect-app-commands.ts";
 export {
   Context,
@@ -94,7 +100,6 @@ export {
   wayInText,
 } from "./commands/server-file.ts";
 export {
-  KEY_WAIT,
   START_THEN_OPEN,
   STILL_STARTING,
   STOPPED_STARTING,
@@ -226,6 +231,7 @@ export {
   writeHttpsFile,
 } from "./https/state.ts";
 export { type HttpsOptions, moveOptionsFor, serverHttps } from "./https/terminal.ts";
+export { KEY_WAIT, STORE_WAIT } from "./https/waiting.ts";
 export { type Backlink, LinkGraph } from "./links/graph.ts";
 export { type Mention, mentions, unlinkedMentions } from "./links/mentions.ts";
 export { headingKey, LinkResolver, type LinkStatus, type ResolvedLink } from "./links/resolve.ts";
@@ -320,7 +326,6 @@ export {
   type DefaultApps,
   openDefaultApps,
   readDefaultApp,
-  recordAsked,
 } from "./opened/default-app.ts";
 export { EarlierSaves } from "./opened/earlier.ts";
 export {
@@ -351,6 +356,15 @@ export {
   windowsChoice,
 } from "./platform/browsers.ts";
 export { timeCloseStep } from "./platform/close-step.ts";
+export {
+  clearDamagedStart,
+  DamagedDatabase,
+  damagedWords,
+  isDamage,
+  lastDamagedStart,
+  recordDamagedStart,
+  schemaWords,
+} from "./platform/damaged-database.ts";
 export { refreshLinuxDesktop, refreshWindowsHere } from "./platform/desktop-now.ts";
 export { plainText } from "./platform/dialog-text.ts";
 export { writeAtomic } from "./platform/linux-desktop.ts";

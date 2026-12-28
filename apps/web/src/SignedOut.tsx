@@ -4,6 +4,8 @@
 // and this one follows by reloading once the new tab has kept its two parts.
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { holdUnsaved } from "./api.ts";
+import { markUnkept, unkeptWords } from "./live/drafts.ts";
 import { ownWindow } from "./ownWindow.ts";
 import {
   appRunning,
@@ -18,11 +20,14 @@ import {
 
 /** How long the page waits for the new tab before saying what may have happened. */
 const WAIT_MS = 15_000;
+/** This page's name among what holds unsaved words. */
+const HOLDER = "signed-out";
 
 type State =
   | { at: "idle" }
   | { at: "opening" }
   | { at: "late" }
+  | { at: "elsewhere" }
   | { at: "refused"; answer: OpenHereAnswer & { opened: false } };
 
 export function SignedOut() {
@@ -32,6 +37,18 @@ export function SignedOut() {
   const webApp = useMemo(() => isSafariWebApp(navigator.userAgent, ownWindow()), []);
   const [state, setState] = useState<State>({ at: "idle" });
   const timer = useRef<number | undefined>(undefined);
+  // Words only this page has: read as it is first drawn, before the editor that held them goes.
+  const [only] = useState(unkeptWords);
+  // Held as unsaved, as an editor holds its own: no update reload, no move, no quiet quit takes them.
+  useEffect(() => {
+    if (!only.length) return;
+    holdUnsaved(HOLDER, true);
+    markUnkept(HOLDER, only.map((w) => w.text).join("\n\n"));
+    return () => {
+      holdUnsaved(HOLDER, false);
+      markUnkept(HOLDER, undefined);
+    };
+  }, [only]);
   // Pompom's own app, offered only while it runs (dock-steps4-6-plan 6.4); asking starts nothing.
   const [ownApp, setOwnApp] = useState(false);
   const [appSaid, setAppSaid] = useState("");
@@ -65,7 +82,11 @@ export function SignedOut() {
   useEffect(() => {
     const first = read();
     const check = () => {
-      if (read() !== first) location.reload();
+      if (read() === first) return;
+      if (!only.length) return location.reload();
+      // A reload would drop the words on this page: it stays, and says where Pompom is.
+      window.clearTimeout(timer.current);
+      setState({ at: "elsewhere" });
     };
     const onStorage = (e: StorageEvent) => {
       if (e.key === "pompom.header") check();
@@ -79,7 +100,7 @@ export function SignedOut() {
       document.removeEventListener("visibilitychange", check);
       window.clearTimeout(timer.current);
     };
-  }, []);
+  }, [only]);
 
   const open = async (browser = browserForSignIn(ua, hints)) => {
     if (state.at === "opening") return;
@@ -88,7 +109,7 @@ export function SignedOut() {
     // Counted from the press, so the words come 15 seconds after it however slow the answer.
     timer.current = window.setTimeout(() => setState({ at: "late" }), WAIT_MS);
     const asked = ++pressed.current;
-    const answer = await askToOpenHere(browser);
+    const answer = await askToOpenHere(browser, !only.length);
     // The app's button pressed meanwhile: its words stay (Codex recheck).
     if (asked !== pressed.current) return;
     if (!answer.opened) {
@@ -110,6 +131,7 @@ export function SignedOut() {
             the Dock, open it in Chrome and add it to the Dock from that tab: Chrome's Dock app
             stays open.
           </p>
+          <OnlyHere words={only} />
           <div className="signed-out-do">
             <button
               type="button"
@@ -129,6 +151,8 @@ export function SignedOut() {
             {state.at === "opening" && "Opening Pompom in Safari…"}
             {state.at === "late" &&
               "Opened in Safari? Use Pompom there. Nothing opened? This may be another person's Pompom on this computer."}
+            {state.at === "elsewhere" &&
+              "Pompom is open here again. Copy your words before you close or reload this page."}
             {refusedHere && refusedHere.why}
             {appSaid && state.at === "idle" && appSaid}
           </p>
@@ -151,9 +175,14 @@ export function SignedOut() {
           Pompom opens once in each browser and web app. You have not opened it in this one yet, or
           not in the last 30 days.
         </p>
+        <OnlyHere words={only} />
         {elsewhere ? (
           <p className="signed-out-said" role="status">
-            Pompom is at <a href={elsewhere}>{elsewhere.replace(/^https?:\/\//, "")}</a>.
+            Pompom is at{" "}
+            <a href={elsewhere} {...(only.length ? { target: "_blank", rel: "noreferrer" } : {})}>
+              {elsewhere.replace(/^https?:\/\//, "")}
+            </a>
+            .
           </p>
         ) : (
           <>
@@ -169,6 +198,8 @@ export function SignedOut() {
             </div>
             <p className="signed-out-said" role="status" aria-live="polite">
               {state.at === "opening" && "Opening Pompom in a new tab…"}
+              {state.at === "elsewhere" &&
+                "Pompom is open in another tab. Copy your words from here before you close this one."}
               {state.at === "late" &&
                 "Nothing opened? This may be another person's Pompom on this computer, or Pompom opened in another browser, window or profile."}
               {refused && refused.why}
@@ -186,6 +217,41 @@ export function SignedOut() {
   );
 }
 
+/** What an entry is called: its note, an opened file's name (its key is never shown), or a new note. */
+function nameOf(path: string): string {
+  if (!path) return "A new note";
+  const opened = path.startsWith("//opened/");
+  const name = opened ? path.replace(/^.*\//, "") : path.replace(/\.md$/i, "");
+  return name || "An opened file";
+}
+
+/** Words that may not be saved and that this browser keeps no copy of, to be copied out. */
+function OnlyHere({ words }: { words: { path: string; text: string }[] }) {
+  if (!words.length) return null;
+  return (
+    <section className="signed-out-only" aria-labelledby="signed-out-only">
+      {/* Said at once: the editor being typed in has just gone. */}
+      <div role="alert">
+        <h2 id="signed-out-only">Copy these words first</h2>
+        <p>They may not be saved, and this page may have the only copy.</p>
+      </div>
+      {words.map(({ path, text }, i) => (
+        // biome-ignore lint/suspicious/noArrayIndexKey: the list never changes while the page shows
+        <div key={i}>
+          <div className="signed-out-only-name">
+            <h3>{nameOf(path)}</h3>
+            <CopyButton text={text} what={`the words of ${nameOf(path)}`} />
+          </div>
+          {/* biome-ignore lint/a11y/noNoninteractiveTabindex: a long text is scrolled by keys too */}
+          <section className="signed-out-only-text" tabIndex={0} aria-label={nameOf(path)}>
+            <pre>{text}</pre>
+          </section>
+        </div>
+      ))}
+    </section>
+  );
+}
+
 function read(): string {
   try {
     return localStorage.getItem("pompom.header") ?? "";
@@ -194,25 +260,31 @@ function read(): string {
   }
 }
 
-function CopyButton({ text }: { text: string }) {
+function CopyButton({ text, what = "the command" }: { text: string; what?: string }) {
   const [copied, setCopied] = useState(false);
+  const [failed, setFailed] = useState(false);
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
+      setFailed(false);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      // No clipboard here (an older browser on a plain address): the command stays to select.
+      // No clipboard here (an older browser on a plain address): the words stay to select.
+      setFailed(true);
+      setCopied(false);
     }
   };
   return (
     <button
       type="button"
       className="text-button"
-      aria-label={copied ? "Copied" : "Copy the command"}
+      aria-label={
+        copied ? "Copied" : failed ? `Not copied: select ${what} and copy` : `Copy ${what}`
+      }
       onClick={() => void copy()}
     >
-      {copied ? "Copied" : "Copy"}
+      {copied ? "Copied" : failed ? "Not copied: select and copy" : "Copy"}
     </button>
   );
 }

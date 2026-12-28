@@ -12,8 +12,10 @@ import {
   privacyRefusal,
   tokenOf,
 } from "../files/block-move.ts";
+import { lineRange } from "../history/reverse.ts";
 import type { LinkRef } from "../markdown/parse.ts";
 import { parseNote, withParseCache } from "../markdown/parse.ts";
+import { propertiesAt } from "../markdown/properties-at.ts";
 import { type Unit, unitAt } from "../markdown/units.ts";
 import { privacyNow as boundaryPrivacy } from "../privacy/boundary.ts";
 import { classifyNote, readPolicy } from "../privacy/classify.ts";
@@ -23,7 +25,9 @@ import type { Vault } from "../vault/vault.ts";
 import { sha256 } from "../write/records.ts";
 import { guardOf, type VaultWriter } from "../write/writer.ts";
 import { dueAt } from "./clock.ts";
-import { readWhen, type When } from "./dates.ts";
+import { readWhen, readWhenPlaced, type When } from "./dates.ts";
+import { dayLinkIn, reachIn } from "./day-link.ts";
+import { afterLead, closeLead } from "./lead-time.ts";
 import { offerFor, splitNotice } from "./offer.ts";
 import { reminderKeys, subKey } from "./reminders.ts";
 import { describeLong, tailStart } from "./repeat.ts";
@@ -39,6 +43,7 @@ import {
   CHECKBOX,
   dailyPathOf,
   dayOfPath,
+  isLinkBack,
   readTasks,
   type Task,
   taskLine,
@@ -224,6 +229,7 @@ export function whenOf(
     if (at && !t) throw new CommandError("usage", `"${at}" is not a time I can read.`);
     return { when: { date, ...(t ? { time: t } : {}), matched: "" }, words };
   }
+  words = closeLead(words).words;
   const r = read(words);
   if (!r) {
     if (DATE_LIKE.test(words))
@@ -238,6 +244,14 @@ export function whenOf(
       "usage",
       `That could mean ${r.choices.map((c) => `${c.date}${c.time ? ` ${c.time}` : ""}`).join(", or ")}. Say which.`,
     );
+  // A time first and a day further on are two places, with the task's own words between them: "15:25
+  // vet 12 Oct" read as one lost "vet" (19 December 2026).
+  const lead = afterLead(words);
+  if (lead && lead.time === r.time && !CHOICE.test(words)) {
+    const day = read(lead.rest);
+    if (day && !("ambiguous" in day) && !day.time && day.date === r.date)
+      return { when: r, words: tidy(without(lead.rest, day.matched)) || words };
+  }
   // The words that named the day and time come out of the task, each as its own span.
   let rest = without(words, r.matched);
   if (r.matchedTime) rest = without(rest, r.matchedTime);
@@ -312,7 +326,7 @@ export function addTask(
   const content = existing
     ? withLineAdded(existing.text, line)
     : withNoteId(withLineAdded("", line)).text;
-  const lineNo = content.replace(/(\r?\n)+$/, "").split(/\r?\n/).length;
+  const lineNo = content.replace(/[\r\n]+$/, "").split(/\r\n|\n|\r/).length;
   const dated = target !== dailyPathOf(day) ? dayNoteOps(d, day) : [];
   let hash: string;
   if (dated.length && existing) {
@@ -347,8 +361,14 @@ function taskAt(d: TaskDeps, path: string, line: number, hash: string) {
   mayChange(d, path, note.text);
   if (sha256(note.bytes) !== hash)
     throw new PlainError("conflict", "The note changed since the list was made. Look again.");
-  const source = note.text.split(/\r?\n/)[line - 1];
-  if (source === undefined || !CHECKBOX.test(source))
+  const source = note.text.split(/\r\n|\n|\r/)[line - 1];
+  // A checkbox inside the properties is a property's words, never a task.
+  const at = propertiesAt(note.text);
+  if (
+    source === undefined ||
+    !CHECKBOX.test(source) ||
+    (at.kind === "block" && lineRange(note.text, line, line).from < at.end)
+  )
     throw new CommandError("usage", "There is no task on that line.");
   return { note, source };
 }
@@ -508,7 +528,7 @@ export function changeRepeat(
     throw new PlainError("refused", "Repeating tasks are turned off on this computer.");
   const { note } = taskAt(d, o.path, o.line, o.hash);
   const now = d.now ?? Date.now();
-  const source = note.text.split(/\r?\n/)[o.line - 1] ?? "";
+  const source = note.text.split(/\r\n|\n|\r/)[o.line - 1] ?? "";
   const { repeat } = repeatOfLine(source);
   if (!repeat) throw new PlainError("refused", "This task does not repeat.");
   const to = readChangeWords(o.words, repeat.scheduled, {
@@ -517,11 +537,9 @@ export function changeRepeat(
   });
   if ("refused" in to) throw new PlainError("refused", to.refused);
   // The task's time as the task reader reads it, at the start or in its words, for a notice in hours.
-  const task = readTasks(
-    o.path,
-    note.text,
-    (l) => d.index.resolver().resolve(l, o.path).to ?? undefined,
-  ).find((t) => t.line === o.line);
+  const task = readTasks(o.path, note.text, reachIn(d.index, o.path)).find(
+    (t) => t.line === o.line,
+  );
   const plan = planChangeRepeat(note.text, o.line, to, dayOn(now), lineDays(d, o.path), task?.time);
   if (plan.kind === "refused") throw new PlainError("refused", plan.reason);
   // The line's words change, and with them its reminder's key: the old key's open reminder is
@@ -547,7 +565,7 @@ export function changeRepeat(
 
 /** The reminder keys (and earlier-notice keys) of the open tasks in a note's text that pass `pick`. */
 function openKeysOf(d: TaskDeps, path: string, text: string, pick: (t: Task) => boolean) {
-  const tasks = readTasks(path, text, (l) => d.index.resolver().resolve(l, path).to ?? undefined);
+  const tasks = readTasks(path, text, reachIn(d.index, path));
   const keys = reminderKeys(path, text, tasks);
   const out = new Set<string>();
   for (const task of tasks) {
@@ -590,19 +608,19 @@ export function setBracket(
   o: { path: string; line: number; hash: string; day: string; time: string },
 ): { path: string; hash: string } {
   const { note } = taskAt(d, o.path, o.line, o.hash);
-  const lines = note.text.split("\n");
-  const src = lines[o.line - 1] ?? "";
-  const cr = src.endsWith("\r") ? "\r" : "";
-  const body = cr ? src.slice(0, -1) : src;
+  // Counted as `taskAt` counts them, or another task's reminder is the one changed.
+  const parts = note.text.split(/(\r\n|\n|\r)/);
+  const at = (o.line - 1) * 2;
+  const body = parts[at] ?? "";
   const next = body.replace(
     /\(@\d{4}-\d{2}-\d{2}(?:\s+\d{1,2}:\d{2})?\)(?=\s*(?:\^[A-Za-z0-9-]+)?\s*$)/,
     `(@${o.day} ${o.time})`,
   );
   if (next === body) throw new CommandError("usage", "There is no reminder on that line.");
-  lines[o.line - 1] = next + cr;
+  parts[at] = next;
   const r = d.writer.write({
     path: o.path,
-    content: lines.join("\n"),
+    content: parts.join(""),
     expected: o.hash,
     author: AUTHOR,
     reason: "Moved a reminder",
@@ -615,8 +633,7 @@ export function setBracket(
  * a daily note's path before that note is made (a repeating task's next occurrence links to one).
  */
 function linkDay(d: TaskDeps, l: LinkRef, path: string): string | undefined {
-  const to = d.index.resolver().resolve(l, path).to;
-  return to ? dayOfPath(to) : dayOfPath(`${l.target.replace(/\.md$/i, "")}.md`);
+  return dayLinkIn(d.index, path)(l);
 }
 
 /** What moving one task does: change a link in its line, or carry the line to the day's note. */
@@ -647,11 +664,45 @@ function planMove(
   if (unit?.kind !== "item" || unit.first !== o.line || unit.label !== "Task")
     throw new CommandError("usage", "There is no task on that line.");
   const own = dayOfPath(o.path);
-  const task = readTasks(
-    o.path,
-    note.text,
-    (l: LinkRef) => d.index.resolver().resolve(l, o.path).to ?? undefined,
-  ).find((t) => t.line === o.line);
+  const reach = reachIn(d.index, o.path);
+  const task = readTasks(o.path, note.text, reach).find((t) => t.line === o.line);
+  const byHand = () =>
+    new PlainError(
+      "refused",
+      "This task's day is written in a way I cannot change. Change it by hand.",
+    );
+  // The link in its line that dates it, with what it is written as: once in the line, and to no
+  // heading of the day's note, which another day's has not.
+  const dating = () => {
+    const link = parseNote(o.path, note.text).links.find(
+      (l) =>
+        l.line === o.line &&
+        !l.embed &&
+        !isLinkBack(source, l) &&
+        linkDay(d, l, o.path) === task?.day,
+    );
+    const wrote = link?.source === "body" ? `[[${link.raw}]]` : undefined;
+    if (!link || !wrote || link.anchor || source.split(wrote).length !== 2) throw byHand();
+    const bar = link.raw.indexOf("|");
+    return { wrote, label: bar < 0 ? undefined : link.raw.slice(bar + 1) };
+  };
+  // The task is read again with the line as it will be: due on the day asked for and its `!` as it
+  // was, or nothing is changed. A second link to a day would date it once the first is gone, one
+  // taken from before a `!` would let it through a Focus, and one added inside a code span that ends
+  // on a later line is no link: a line with a mark that may run on is read in its whole note.
+  const relink = (line: string): MovePlan => {
+    const right = (text: string, at: number) => {
+      const after = readTasks(o.path, text, reach).find((t) => t.line === at);
+      return after?.day === to && !!after.important === !!task?.important;
+    };
+    const alone = !/[`$<%\\]/.test(line) && right(`${line.trimStart()}\n`, 1);
+    if (!alone) {
+      const rows = note.text.split("\n");
+      rows[o.line - 1] = line;
+      if (!right(rows.join("\n"), o.line)) throw byHand();
+    }
+    return { kind: "relink", line };
+  };
   // In a daily note, a task moved on by a link to a later day (docs/task-reminder-offer-plan.md):
   // to a day after the note's own, that link changes in place; to the note's own day or an earlier
   // one, the link goes and the line moves as any daily task does, so it is never left due on the
@@ -660,21 +711,17 @@ function planMove(
   if (!own || (forward && to > own)) {
     // Dated by a link: the wikilink that reaches its day's note becomes one to the new day; an
     // undated task gets one. A day given any other way is changed by hand.
-    const parsed = parseNote(o.path, note.text);
-    const link = task?.day
-      ? parsed.links.find(
-          (l) => l.line === o.line && !l.embed && linkDay(d, l, o.path) === task.day,
-        )
-      : undefined;
-    const newLink = `[[${dailyPathOf(to).replace(/\.md$/i, "")}]]`;
+    const target = dailyPathOf(to).replace(/\.md$/i, "");
     if (task?.day) {
-      const wrote = link && link.source === "body" ? `[[${link.raw}]]` : null;
-      if (!wrote || source.split(wrote).length !== 2)
-        throw new PlainError(
-          "refused",
-          "This task's day is written in a way I cannot change. Change it by hand.",
-        );
-      return { kind: "relink", line: source.replace(wrote, newLink) };
+      const { wrote, label } = dating();
+      // The words it shows are the user's and stay; words that name a day would name the old one.
+      const named =
+        label === undefined
+          ? null
+          : readWhenPlaced(label, { now: new Date(d.now ?? Date.now()), timeZone: timeZone() });
+      if (named && ("ambiguous" in named || named.named)) throw byHand();
+      const next = `[[${target}${label === undefined ? "" : `|${label}`}]]`;
+      return relink(source.replace(wrote, () => next));
     }
     // An undated task with a reminder: the reminder moves to that day, at its time, and the task
     // stays undated (docs/task-reminder-offer-plan.md, part B).
@@ -686,33 +733,36 @@ function planMove(
           `(@${to} ${task.remind.time})`,
         ),
       };
-    return { kind: "relink", line: withDayLink(source, newLink) };
+    return relink(withDayLink(source, `[[${target}]]`));
   }
   if (forward) {
-    const parsed = parseNote(o.path, note.text);
-    const link = parsed.links.find(
-      (l) =>
-        l.line === o.line && !l.embed && l.source === "body" && linkDay(d, l, o.path) === forward,
-    );
-    const wrote = link ? `[[${link.raw}]]` : null;
-    if (!wrote || source.split(wrote).length !== 2)
-      throw new PlainError(
-        "refused",
-        "This task's day is written in a way I cannot change. Change it by hand.",
-      );
-    source = source
-      .replace(wrote, "")
-      .replace(/[ \t]{2,}/g, " ")
-      .replace(/[ \t]+(\s\^[A-Za-z0-9-]+)?$/, "$1");
+    const { wrote, label } = dating();
+    if (label !== undefined) throw byHand();
+    // The link goes, with one of the two spaces round it, or the one before it where the line or a
+    // clause ends there. Every other space stays, the line's indent too, and two words it stood
+    // between are never joined, but in Chinese and Japanese, which put no space there.
+    const at = source.indexOf(wrote);
+    const before = source.slice(0, at);
+    const after = source.slice(at + wrote.length);
+    const spaced = /[ \t]$/.test(before);
+    if (spaced && /^[ \t]/.test(after)) source = before + after.slice(1);
+    else if (/[^\s\]][ \t]$/.test(before) && /^(?:$|[,.;:!?，。；：！？、)）])/.test(after))
+      source = before.slice(0, -1) + after;
+    else if (
+      /(?![\p{scx=Han}\p{scx=Hira}\p{scx=Kana}])[\p{L}\p{M}\p{N}]$/u.test(before) &&
+      /^(?![\p{scx=Han}\p{scx=Hira}\p{scx=Kana}])[\p{L}\p{M}\p{N}]/u.test(after)
+    )
+      source = `${before} ${after}`;
+    else source = before + after;
     // Back to the note's own day: the line stays where it is, without the link.
-    if (to === own) return { kind: "relink", line: source };
+    if (to === own) return relink(source);
   }
   // Already here, including its descendants: no carry and no cross-note checks are needed.
   if (dailyPathOf(to) === o.path) return { kind: "carry", line: source };
   // Check all descendant ids before consulting backlinks, so a restricted caller cannot learn
   // anything about hidden referring notes. The feature switch still gates carried backlinks.
   const ids = note.text
-    .split(/\r?\n/)
+    .split(/\r\n|\n|\r/)
     .slice(unit.first - 1, unit.last)
     .flatMap((line) => /(?:^|\s)\^([A-Za-z0-9-]+)[ \t]*$/.exec(line)?.[1] ?? []);
   if (ids.length && d.restricted && dailyPathOf(to) !== o.path)
@@ -741,11 +791,9 @@ function planMove(
         );
     }
   // Unselected open descendants travel too. Refuse an incompatible later day as a whole.
-  const descendants = readTasks(
-    o.path,
-    note.text,
-    (l) => d.index.resolver().resolve(l, o.path).to ?? undefined,
-  ).filter((t) => !t.done && t.line > unit.first && t.line <= unit.last);
+  const descendants = readTasks(o.path, note.text, reachIn(d.index, o.path)).filter(
+    (t) => !t.done && t.line > unit.first && t.line <= unit.last,
+  );
   if (dailyPathOf(to) !== o.path && descendants.some((t) => t.day && t.day > to))
     throw new PlainError(
       "refused",
@@ -753,14 +801,12 @@ function planMove(
     );
   // Carried into the day's note, a link in the line to a later day would make it due then, not on
   // the day asked for (the later-day rule): moved by hand instead.
-  const rows = note.text.split(/\r?\n/);
+  const rows = note.text.split(/\r\n|\n|\r/);
   const later = [source, ...descendants.map((t) => rows[t.line - 1] as string)].some((line) =>
     parseNote(o.path, `${line.trimStart()}\n`).links.some((l) => {
-      if (l.embed || line.includes(`([[${l.raw}]])`)) return false;
+      if (l.embed || isLinkBack(line, l)) return false;
       // A daily note not made yet counts too: it would date the task once it is.
-      const day =
-        dayOfPath(d.index.resolver().resolve(l, o.path).to ?? "") ??
-        dayOfPath(`${l.target.replace(/\.md$/i, "")}.md`);
+      const day = linkDay(d, l, o.path);
       return day !== undefined && day > to;
     }),
   );
@@ -831,6 +877,9 @@ function moveTasksUncached(
     index: {
       nameData: () => d.index.nameData(),
       privacyByKey: (path) => d.index.privacyByKey(path),
+      privacyOf: (path) => d.index.privacyOf(path),
+      publicNames: () => d.index.publicNames(),
+      attachmentLeaving: (path) => d.index.attachmentLeaving(path),
       linkSources: (keys, dest) =>
         d.index
           .linkSources(keys, dest)
@@ -914,7 +963,7 @@ function moveTasksUncached(
         done.push({ path: t.path, carried: true });
         continue;
       }
-      const source = t.text.split(/\r?\n/)[t.line - 1] as string;
+      const source = t.text.split(/\r\n|\n|\r/)[t.line - 1] as string;
       // Before any planning, so what is past the limit costs nothing.
       if (steps >= MOVE_LIMIT && t.path !== target)
         throw new PlainError(
@@ -963,7 +1012,7 @@ function moveTasksUncached(
       } else {
         // Re-plan on the current line so earlier block-link edits cannot be overwritten.
         batch.replaceLine(t.path, t.line, (current) => {
-          const rows = t.text.split(/\r?\n/);
+          const rows = t.text.split(/\r\n|\n|\r/);
           rows[t.line - 1] = current;
           return planMove(d, t, { text: rows.join("\n") }, current, to).line;
         });
@@ -1125,6 +1174,7 @@ export function setAsked(
   if (!note) throw new CommandError("not_found", `No note called "${o.path}".`);
   mayChange(d, o.path, note.text);
   if (sha256(note.bytes) !== o.hash) return no("The note changed meanwhile, so nothing was set.");
+  // The line number is the editor's, not the parser's: there a stray `\r` ends no line.
   const source = note.text.split(/\r?\n/)[o.line - 1];
   if (source !== o.text) return no("The line changed meanwhile, so nothing was set.");
   const noteDay = dayOfPath(o.path);

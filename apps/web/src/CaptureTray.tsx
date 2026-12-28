@@ -8,17 +8,7 @@
 // Every answer is a `capture` command; the count follows the server's `captures` messages.
 import { captureKind } from "@pompom/core/capture-kind";
 import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  CAPTURE_SCREEN_EVENT,
-  CommandFailed,
-  call,
-  capturePictureHref,
-  captureScreen,
-  pieceOn,
-  SCREEN_WAIT_SECONDS,
-  screenCaptureState,
-  typedSince,
-} from "./api.ts";
+import { CommandFailed, call, capturePictureHref, pieceOn, screenCaptureState } from "./api.ts";
 import { CaptureCards, type CardStart, serially } from "./CaptureCard.tsx";
 import { CaptureCopy } from "./CaptureCopy.tsx";
 import { CountPill } from "./CountPill.tsx";
@@ -34,6 +24,7 @@ import {
   secondCheckSaved,
   waiting,
 } from "./captureData.ts";
+import { CAPTURE_KEY_EVENT } from "./captureKeyName.ts";
 import { countMark } from "./countSource.ts";
 import { FilesMenu, type MenuItem } from "./FilesMenu.tsx";
 import { inPrivate } from "./filesGroup.ts";
@@ -149,18 +140,27 @@ export function CaptureTray() {
   const [screenKeyName, setScreenKeyName] = useState<string>();
   /** False when Capture said it could not take the key (another app may have it). */
   const [screenHeld, setScreenHeld] = useState<boolean>();
-  const askScreen = useCallback(
-    () =>
-      screenCaptureState().then((s) => {
-        setScreenOn(s.available);
-        setScreenKey(s.key);
-        setScreenKeyName(s.keyName);
-        setScreenHeld(s.held);
-      }),
-    [],
-  );
+  /** The setting macOS keeps, once a capture was tried and Pompom was not let record the screen. */
+  const [allowIn, setAllowIn] = useState<string>();
+  /** The newest answer wins: one asked before a capture was refused never takes the words away. */
+  const screenAsked = useRef(0);
+  const askScreen = useCallback(async () => {
+    const mine = ++screenAsked.current;
+    const s = await screenCaptureState();
+    if (mine !== screenAsked.current) return;
+    setScreenOn(s.available);
+    setScreenKey(s.key);
+    setScreenKeyName(s.keyName);
+    setScreenHeld(s.held);
+    setAllowIn(s.allowIn);
+  }, []);
   useEffect(() => {
-    if (on && open) void askScreen();
+    if (!on || !open) return;
+    void askScreen();
+    // A capture made or refused while the tray is open: the server tells the page, and it asks again.
+    const again = () => void askScreen();
+    window.addEventListener("pompom-captures", again);
+    return () => window.removeEventListener("pompom-captures", again);
   }, [on, open, askScreen]);
   /** The key turned on again from the tray: Pompom's default key, as `capture key --default`. */
   const [keyProblem, setKeyProblem] = useState<string>();
@@ -178,6 +178,8 @@ export function CaptureTray() {
       } catch (e) {
         setKeyProblem(e instanceof CommandFailed ? e.message : "The key could not be turned on.");
       }
+      // Settings may be open behind the tray: its row reads the key again.
+      window.dispatchEvent(new Event(CAPTURE_KEY_EVENT));
       await askScreen();
     },
     [askScreen],
@@ -209,69 +211,6 @@ export function CaptureTray() {
     },
     [load],
   );
-
-  // The crosshair, from the tray's button or the bar's command: the tray closes first so nothing
-  // of Pompom's covers the screen, the new capture's card opens after, and a refusal reopens the
-  // tray saying why. Escape in the crosshair says nothing.
-  const capturing = useRef(false);
-  /** A capture refused while writing: said quietly on the button until the tray is opened. */
-  const [missed, setMissed] = useState(false);
-  useEffect(() => {
-    if (open) setMissed(false);
-  }, [open]);
-  /**
-   * Seconds left before the crosshair of "Capture in 5 seconds" ("a", 2 December 2026), counted
-   * down by a line under the tray's button; undefined when no timed capture waits.
-   */
-  const [left, setLeft] = useState<number>();
-  const screenNow = useCallback(async () => {
-    if (capturing.current) return;
-    capturing.current = true;
-    show(false);
-    setProblem(undefined);
-    const asked = Date.now();
-    // The page steps back for a few seconds, so the user can switch to what they want to take;
-    // whether it is in front is checked now, as they clicked (captureScreen reads it first).
-    // Counted from the click by the clock, not by the timer's own calls, which a busy page delays
-    // (Codex review): the number is always the whole seconds still to wait.
-    // performance.now, so a change of the computer's clock never moves it; the timer stops at the
-    // end, so the number never comes back during the crosshair (Codex recheck).
-    const due = performance.now() + SCREEN_WAIT_SECONDS * 1000;
-    setLeft(SCREEN_WAIT_SECONDS);
-    const tick = window.setInterval(() => {
-      const n = Math.ceil((due - performance.now()) / 1000);
-      setLeft(n >= 1 ? n : undefined);
-      if (n < 1) window.clearInterval(tick);
-    }, 200);
-    try {
-      const got = await captureScreen(SCREEN_WAIT_SECONDS);
-      window.clearInterval(tick);
-      setLeft(undefined);
-      // Writing taken up again while the answer came: nothing takes the focus (rule 15). The
-      // capture waits in the tray, and a refusal is said there when it is next opened.
-      const quiet = typedSince(asked);
-      if ("id" in got) {
-        if (!quiet)
-          window.dispatchEvent(new CustomEvent("pompom-capture-open", { detail: got.id }));
-        return;
-      }
-      if ("cancelled" in got) return;
-      setProblem(screenRefusedWords(got.refused, got.message));
-      // Writing: a quiet word on the tray's button instead, taking nothing (Codex recheck).
-      if (quiet) setMissed(true);
-      else show(true);
-    } finally {
-      window.clearInterval(tick);
-      setLeft(undefined);
-      capturing.current = false;
-    }
-  }, [show]);
-  useEffect(() => {
-    if (!on) return;
-    const go = () => void screenNow();
-    window.addEventListener(CAPTURE_SCREEN_EVENT, go);
-    return () => window.removeEventListener(CAPTURE_SCREEN_EVENT, go);
-  }, [on, screenNow]);
 
   // At hand's captures row opens the tray.
   useEffect(() => {
@@ -608,7 +547,7 @@ export function CaptureTray() {
         className="cap-button"
         {...countMark("captures")}
         aria-expanded={open}
-        aria-label={`${n ? `Captures, ${n} waiting` : "Captures"}${missed ? ", the screen was not captured" : ""}`}
+        aria-label={n ? `Captures, ${n} waiting` : "Captures"}
         title="Captures (C)"
         onClick={() => show(!open)}
       >
@@ -626,21 +565,7 @@ export function CaptureTray() {
         </svg>
         <span className="cap-word">Captures</span>
         <CountPill n={n} className="cap-count" />
-        {missed ? <span className="cap-missed"> · not captured</span> : null}
       </button>
-      {left !== undefined ? (
-        <>
-          {/* Seen counting down; said once, as the wait starts, never again each second. */}
-          <p className="cap-wait" aria-hidden="true">
-            <span className="cap-left">{left}</span> Switch to what you want to capture. At the
-            crosshair, Esc cancels.
-          </p>
-          <p className="sr-only cap-wait-said" role="status">
-            Capture in {SCREEN_WAIT_SECONDS} seconds. Switch to what you want to capture. At the
-            crosshair, Esc cancels.
-          </p>
-        </>
-      ) : null}
       {open ? (
         <div ref={panel} className="cap-panel" role="dialog" aria-label="Captures">
           <header className="bell-head">
@@ -665,7 +590,15 @@ export function CaptureTray() {
               ) : screenKey && screenHeld ? (
                 <p className="cap-key-line">
                   Press <kbd className="keycap">{screenKey}</kbd> in any app to capture what’s in
-                  front.
+                  front.{" "}
+                  <span className="cap-key-more">
+                    If another app uses that key too, choose another in{" "}
+                    {/* biome-ignore lint/a11y/useValidAnchor: a real link to the row; following it closes the tray */}
+                    <a href="#/settings/capture-key" onClick={() => setOpen(false)}>
+                      Settings
+                    </a>
+                    .
+                  </span>
                 </p>
               ) : screenKey ? null : (
                 <p className="cap-key-line cap-key-off">
@@ -675,15 +608,14 @@ export function CaptureTray() {
                   </button>
                 </p>
               )}
+              {allowIn ? (
+                <p className="cap-key-problem">
+                  macOS hasn’t let Pompom record the screen, so a capture can fail or show only the
+                  desktop. Allow Pompom in System Settings, Privacy &amp; Security, {allowIn}, and
+                  choose Quit &amp; Reopen if macOS asks.
+                </p>
+              ) : null}
               {keyProblem ? <p className="cap-key-problem">{keyProblem}</p> : null}
-              <button
-                type="button"
-                className="text-button cap-timed"
-                title="Then drag across what to keep, or click a window. Esc cancels."
-                onClick={() => void screenNow()}
-              >
-                Capture in {SCREEN_WAIT_SECONDS} seconds
-              </button>
             </div>
           ) : null}
           {listing?.full ? (
@@ -961,14 +893,4 @@ export function CaptureTray() {
       ) : null}
     </>
   );
-}
-
-/** Why the crosshair made no picture, in plain words. */
-export function screenRefusedWords(why: string, message?: string): string {
-  if (why === "no-permission")
-    return "Pompom needs Screen Recording. Allow Pompom in System Settings, Privacy & Security, Screen Recording, then try again.";
-  if (why === "busy") return "A capture is already open. Finish it or press Esc first.";
-  if (why === "refused") return "Click Pompom's page first, then try again.";
-  // The server's own plain words when it gave some (restarting, not on here); else a plain line.
-  return message ?? "The screen could not be captured just now. Try again.";
 }

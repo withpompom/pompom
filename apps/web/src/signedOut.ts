@@ -71,8 +71,14 @@ export type OpenHereAnswer =
       address?: string;
     };
 
-/** Ask the server to open Pompom in this browser. */
-export async function askToOpenHere(browser: string | undefined): Promise<OpenHereAnswer> {
+/**
+ * Ask the server to open Pompom in this browser. `mayReload` is false while the page has the only
+ * copy of words: it then says where Pompom went instead of reloading over them.
+ */
+export async function askToOpenHere(
+  browser: string | undefined,
+  mayReload = true,
+): Promise<OpenHereAnswer> {
   try {
     const res = await fetch("/signin/open", {
       method: "POST",
@@ -83,6 +89,12 @@ export async function askToOpenHere(browser: string | undefined): Promise<OpenHe
     });
     // The server moved to a new address or version: the page reloads into it.
     if (res.status === 410) {
+      if (!mayReload)
+        return {
+          opened: false,
+          reason: "busy",
+          why: "Pompom has changed since this page opened. Copy your words, then reload this page.",
+        };
       location.reload();
       return { opened: false, reason: "busy", why: "" };
     }

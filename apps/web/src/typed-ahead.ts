@@ -6,9 +6,10 @@
 // cannot be made they are shown with why (TodayPage), and if the page is left they are added to
 // the day, or kept here and counted as unsaved.
 
-import { call, holdUnsaved } from "./api.ts";
+import { CommandFailed, call, holdUnsaved } from "./api.ts";
 import { markUnkept } from "./live/drafts.ts";
 import { foldFor, TEXT_MEASURE } from "./Rail.tsx";
+import { untilRead } from "./readAgain.ts";
 
 const HOLDER = "typed-ahead";
 /** Somewhere that takes keys itself: the focus is never taken from it. */
@@ -22,9 +23,18 @@ export interface TypedBefore {
   settled: () => Promise<void> | undefined;
   /** Where the cursor is in the words, while someone is typing them: the editor goes on from there. */
   typing: () => { anchor: number; head: number } | undefined;
-  /** Escape was pressed in the field: the note opens at rest, though it was left being written in. */
+  /** Escape was pressed in the field, or the user is in the To do card: the note opens at rest. */
   left: () => boolean;
   take: () => string;
+  /** Someone is at the field to write, though it may be empty just now: the next key is a letter. */
+  writing: () => boolean;
+  /** The note could not be read: a field with no words goes, and the keys are the page's. */
+  unread: () => void;
+  /**
+   * Asked once they are taken: they go on from the cursor (typed as the note just made opened), not in
+   * a paragraph of their own (a day's, and words kept from an earlier visit).
+   */
+  atCursor?: () => boolean;
 }
 
 interface Open {
@@ -239,6 +249,18 @@ export const typedAhead = {
     (typedAhead.composing() ||
       (!!open?.el.value && document.activeElement === open.el && Date.now() - open.typedAt < ms)),
 
+  atField: (date: string) =>
+    open?.date === date && !open.keys && !open.left && document.activeElement === open.el,
+
+  /** The note at `from` is now at `to`: its field and its words are for that. */
+  follow(from: string, to: string) {
+    if (from === to) return;
+    const were = kept.get(from);
+    kept.delete(from);
+    if (were) kept.set(to, join(kept.get(to), were));
+    if (open?.date === from) open.date = to;
+  },
+
   /** The day's words, for its note's editor, which has them from here on. */
   take(date: string): string {
     const text = words(date);
@@ -248,8 +270,12 @@ export const typedAhead = {
     return text;
   },
 
-  /** The page was left with words no note had taken: added to the day, or kept as unsaved. */
-  async leave(date: string) {
+  /**
+   * The page was left with words no note had taken: added to the day, or kept as unsaved. With no
+   * answer, or one lost, nobody knows whether they are in: asked again under the same name until it
+   * is known, so they go in once, and until then they are counted as unsaved and given to no editor.
+   */
+  async leave(date: string): Promise<void> {
     const text = typedAhead.take(date);
     if (!text.trim() || going.has(date)) {
       if (text.trim()) kept.set(date, text);
@@ -258,13 +284,25 @@ export const typedAhead = {
     }
     going.set(date, text);
     tell();
-    const added = await call("daily append", { date, text }).then(
+    const once = crypto.randomUUID();
+    const added = await untilRead(
+      (_first, signal) => call("daily append", { date, text, once }, signal),
+      {
+        closed: () => false,
+        // Not while only the day's note can say whether they are in, and it cannot be read.
+        final: (e) =>
+          e instanceof CommandFailed && e.code !== "unavailable" && e.data.ask !== "again",
+        waiting: () => {},
+      },
+    ).then(
       () => true,
       () => false,
     );
     going.delete(date);
     // Kept, and counted as unsaved: the day's note takes them, or its page shows them, when next opened.
     if (!added) kept.set(date, join(text, kept.get(date)));
+    // Left again meanwhile: those words go in now. Not while the day's field is open, which has them.
+    else if (kept.has(date) && open?.date !== date) return typedAhead.leave(date);
     tell();
   },
 };

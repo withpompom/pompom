@@ -10,6 +10,10 @@ export interface SaveRow {
   id: number;
   at: number;
   before: string;
+  /** Nothing was there before it: this save made the note. One emptied is there, and empty. */
+  made?: boolean;
+  /** Not a save of Pompom's: another app changed the note here, between two of them. */
+  foreign?: boolean;
 }
 
 export interface Burst {
@@ -23,11 +27,14 @@ export interface Burst {
   /** The note just before it and just after it. */
   before: string;
   after: string;
+  /** The change that made the note: nothing was there before it. */
+  made?: boolean;
 }
 
 /**
  * The bursts of a run of saves, oldest first. Each save holds the text from before it, so a burst
  * runs from its first save's text to the next burst's first save's text, or to `end` for the last.
+ * What another app changed is never part of a burst of Pompom's saves, however close in time.
  */
 export function burstsOf(saves: SaveRow[], end: string, gap = BURST_GAP_MS): Burst[] {
   const sorted = [...saves].sort((a, b) => a.at - b.at || a.id - b.id);
@@ -35,7 +42,7 @@ export function burstsOf(saves: SaveRow[], end: string, gap = BURST_GAP_MS): Bur
   for (const s of sorted) {
     const last = groups[groups.length - 1];
     const prev = last?.[last.length - 1];
-    if (last && prev && s.at - prev.at < gap) last.push(s);
+    if (last && prev && s.at - prev.at < gap && !s.foreign && !prev.foreign) last.push(s);
     else groups.push([s]);
   }
   return groups.map((g, k) => {
@@ -48,6 +55,7 @@ export function burstsOf(saves: SaveRow[], end: string, gap = BURST_GAP_MS): Bur
       saves: g.map((s) => s.id),
       before: first.before,
       after: next ? next.before : end,
+      ...(first.made ? { made: true } : {}),
     };
   });
 }

@@ -301,10 +301,16 @@ for (const alpha of ALPHAS) {
     });
 
     test("the server starts on it and catches up", async () => {
+      // An hour after the alpha's own deletion, whatever today is: a start empties the trash of what
+      // is 30 days old, and from 27 December 2026 on that was the note these archives trashed.
+      const deleted = expected("trash").deletions.map((d: { deletedAt: number }) => d.deletedAt);
+      const now = Math.max(...deleted) + 3_600_000;
+      expect(now).toBeGreaterThan(3_600_000);
       const server = await startServer({
         vault,
         cacheDir: cache,
         port: 0,
+        now: () => now,
         // The fixture's home sits deep in the temporary folder: a Unix socket's path there would
         // pass the 104 bytes macOS allows, so the CLI's door is the loopback one, as on Windows.
         cliOverLoopback: true,

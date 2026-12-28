@@ -14,7 +14,7 @@
   "devEngines": {
     "runtime": {
       "name": "node",
-      "version": "24",
+      "version": "24.22.3",
       "onFail": "download"
     }
   },
@@ -38,6 +38,7 @@
     "release:check": "sh scripts/release/check.sh",
     "release:audit": "node --conditions=source --import tsx scripts/release/export.ts --audit",
     "release:export": "tsx --conditions=source scripts/release/export.ts",
+    "release:export-changes": "tsx --conditions=source scripts/release/export-changes.ts",
     "release:export-check": "node --import tsx --conditions=source scripts/release/export.ts --check-only --no-gitleaks",
     "emoji-data": "tsx packages/emoji/scripts/emoji-data.ts",
     "gen-vault": "tsx --conditions=source packages/testkit/src/cli.ts",

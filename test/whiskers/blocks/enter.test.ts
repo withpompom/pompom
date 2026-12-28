@@ -920,4 +920,104 @@ describe("every Enter shows, and the first key never moves the line (23 November
       await w.page.close();
     }
   }, 180_000);
+
+  // A rule typed as the note's first line jumped on Enter: flush against the top, it was drawn
+  // 16 px above the middle of its dashes' line, where after a paragraph it is drawn in that line's
+  // place (2 December 2026, by hand: "if '---' is the first text of a note, the line jumps
+  // after Enter"). Wherever it is typed, the rule and the new line land the same way.
+  test("a rule typed as the note's first line lands on Enter as one typed after words does", async () => {
+    const w = await watchedPage(h);
+    /** Types `---` where the note ends, presses Enter: the rule and the caret's line, from the dashes' line top. */
+    const typeRule = async (path: string, text: string) => {
+      await openNote(h, w.page, path, text);
+      await placeCursor(w.page, text.length);
+      await w.page.keyboard.type("---", { delay: 60 });
+      await settled(w.page);
+      const dashes = await w.page.evaluate(() => {
+        const sel = window.getSelection();
+        const node = sel?.focusNode;
+        const el = (node instanceof Element ? node : node?.parentElement)?.closest(".cm-line");
+        return el ? el.getBoundingClientRect().top : null;
+      });
+      await w.page.keyboard.press("Enter");
+      await settled(w.page);
+      await w.page.waitForTimeout(200);
+      const after = await w.page.evaluate(() => {
+        const hrs = document.querySelectorAll(".live-editor .cm-lp-hr");
+        const hr = hrs[hrs.length - 1];
+        const sel = window.getSelection();
+        const node = sel?.focusNode;
+        const el = (node instanceof Element ? node : node?.parentElement)?.closest(".cm-line");
+        return {
+          rule: hr ? hr.getBoundingClientRect().top : null,
+          line: el ? el.getBoundingClientRect().top : null,
+        };
+      });
+      expect(dashes, path).not.toBeNull();
+      expect(after.rule, `${path}: drawn as a rule`).not.toBeNull();
+      expect(after.line, `${path}: the caret's line`).not.toBeNull();
+      return {
+        rule: Math.round((after.rule as number) - (dashes as number)),
+        line: Math.round((after.line as number) - (dashes as number)),
+      };
+    };
+    try {
+      const first = await typeRule("Rule first.md", "");
+      const afterWords = await typeRule("Rule after words.md", "Some words.\n\n");
+      expect(first.rule, "the rule, from its dashes' line, as after words").toBe(afterWords.rule);
+      expect(first.line, "the new line, from the dashes' line, as after words").toBe(
+        afterWords.line,
+      );
+      expect(w.problems).toEqual([]);
+    } finally {
+      await w.page.close();
+    }
+  }, 60_000);
+
+  // The same room when the note opens on a rule, and under properties: the rule and the words below
+  // hold still as the cursor comes onto the rule and leaves it (18 November 2026), and under a
+  // note's properties the rule adds what it adds at the top, no more (Desk, 2 December 2026).
+  test("a rule that opens a note, or follows its properties, holds still and adds only its own room", async () => {
+    const w = await watchedPage(h);
+    /** The rule's top and the words' line top, from the editor's content top. */
+    const tops = () =>
+      w.page.evaluate(() => {
+        const content = document.querySelector(".live-editor .cm-content") as HTMLElement;
+        const base = content.getBoundingClientRect().top;
+        const rule = content.querySelector(".cm-lp-hr, .cm-line.cm-lp-hr-held");
+        const words = [...content.querySelectorAll(".cm-line")].find((l) =>
+          (l.textContent ?? "").startsWith("Words below"),
+        );
+        const top = (e: Element | null | undefined) =>
+          e ? Math.round(e.getBoundingClientRect().top - base) : null;
+        return { rule: top(rule), words: top(words) };
+      });
+    try {
+      const props = "---\ntags: [a]\n---\n";
+      const plain = "Words below.\n";
+      await openNote(h, w.page, "Opens plain.md", plain);
+      const plainWords = (await tops()).words as number;
+      await openNote(h, w.page, "Opens on a rule.md", `---\n${plain}`);
+      await placeCursor(w.page, 0);
+      const opened = await tops();
+      expect(opened.rule, "drawn").not.toBeNull();
+      await w.page.keyboard.press("ArrowDown");
+      await settled(w.page);
+      expect(await tops(), "the cursor gone below: nothing moves").toEqual(opened);
+      await w.page.keyboard.press("ArrowUp");
+      await settled(w.page);
+      expect(await tops(), "the cursor back on the rule: nothing moves").toEqual(opened);
+      await openNote(h, w.page, "Props plain.md", props + plain);
+      const propsWords = (await tops()).words as number;
+      await openNote(h, w.page, "Props rule.md", `${props}---\n${plain}`);
+      const propsRule = await tops();
+      expect(
+        (propsRule.words as number) - propsWords,
+        "the rule adds the same room under properties",
+      ).toBe((opened.words as number) - plainWords);
+      expect(w.problems).toEqual([]);
+    } finally {
+      await w.page.close();
+    }
+  }, 60_000);
 });

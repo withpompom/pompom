@@ -902,7 +902,12 @@ function noteThere(ctx: Context, path: string): boolean {
  * from the same path was of another note that once stood there (the Claude review, 6 November
  * 2026).
  */
-function movedTo(ctx: Context, path: string, since: number): string | undefined {
+function movedTo(
+  ctx: Context,
+  path: string,
+  since: number,
+  mayFollow: (to: string) => boolean = () => true,
+): string | undefined {
   const step = ctx
     .writer()
     .records.db.prepare(
@@ -916,7 +921,7 @@ function movedTo(ctx: Context, path: string, since: number): string | undefined 
   for (let i = 0; i < 20; i++) {
     const row = step.get(at, since, after) as { to_path: string; change: number } | undefined;
     if (!row) break;
-    if (seen.has(row.to_path)) return undefined;
+    if (seen.has(row.to_path) || !mayFollow(row.to_path)) return undefined;
     after = row.change;
     at = row.to_path;
     seen.add(at);
@@ -924,6 +929,32 @@ function movedTo(ctx: Context, path: string, since: number): string | undefined 
   if (at === path || inTrash(at) || !isNotePath(at)) return undefined;
   return noteThere(ctx, at) ? at : undefined;
 }
+
+/**
+ * Whether one note alone was moved from this path, and Pompom has recorded nothing there since (its
+ * seven days): a path used again may have held another note. Read from the versions, which hold a
+ * note made there too; the journal's steps do not.
+ */
+const movedOnce = (ctx: Context, path: string): boolean => {
+  const moved = ctx
+    .writer()
+    .records.db.prepare("select moved from versions where path = ? order by id desc")
+    .pluck()
+    .all(path) as (number | null)[];
+  return moved[0] != null && moved.filter((m) => m !== null).length === 1;
+};
+
+/**
+ * Whether one note alone has come to this path in those seven days, the one moved here: where
+ * another was made or moved in too, whichever stands there now may not be the one asked for
+ * (Codex, 17 December 2026). A version with no words is kept as a note comes to a path.
+ */
+const cameOnce = (ctx: Context, path: string): boolean =>
+  (ctx
+    .writer()
+    .records.db.prepare("select count(*) from versions where path = ? and hash is null")
+    .pluck()
+    .get(path) as number) === 1;
 
 export const recentCheck = defineCommand({
   name: "recent check",
@@ -934,18 +965,25 @@ export const recentCheck = defineCommand({
     path: z.string().min(1).max(4096),
     /** When the row's answer was given (its `now`): only Pompom's moves since then are followed. */
     since: z.number().int().nonnegative().optional(),
+    /**
+     * An address with no time of its own (Back, a capture's note, another tab): followed only where
+     * one note alone was moved from here and nothing was made here since, so it is that note's.
+     */
+    once: z.boolean().default(false),
   }),
   output: z.object({ there: z.boolean(), movedTo: z.string().optional() }),
   effects: { vault: "read", cache: "read" },
   clients: ["browser"],
   needsVault: true,
-  run(ctx, { path, since }) {
+  run(ctx, { path, since: asked, once }) {
     if (!isNotePath(path)) return { there: false };
     if (noteThere(ctx, path)) return { there: true };
     let to: string | undefined;
     try {
-      // Without a time, nothing is followed: a row's note is never guessed.
-      to = since === undefined ? undefined : movedTo(ctx, path, since);
+      // Without a time, nothing is followed but a move no other note's can be mistaken for: a
+      // row's note is never guessed.
+      if (asked !== undefined) to = movedTo(ctx, path, asked);
+      else if (once && movedOnce(ctx, path)) to = movedTo(ctx, path, 0, (at) => cameOnce(ctx, at));
     } catch {
       to = undefined;
     }

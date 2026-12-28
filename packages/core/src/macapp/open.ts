@@ -84,9 +84,6 @@ function windowsParts(): { defaultApps?: DefaultApps } {
     : {};
 }
 
-/** Linux's default app now, if Pompom's desktop entry is written (init's first question, part 5). */
-export const linuxDefaultAppsHere = (): DefaultApps | undefined => linuxParts().defaultApps;
-
 type OpenParts = ReturnType<typeof openParts>;
 
 /**

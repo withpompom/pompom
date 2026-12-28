@@ -1,4 +1,5 @@
-// Loaded first in each PDF process (`--import`), before pdf.js: every module and global that
+// Loaded first in each PDF process (`--import`), before pdf.js, and in the clipper's page reader
+// (capture/extract.ts), before the page library: every module and global that
 // reaches the network, starts code from strings, opens files outside `node:fs`, or starts another
 // process is refused (docs/capture-step4-plan.md, part A item 2). A seat belt, said as such: Node's
 // own permission model does not restrict the network, and native code is outside it. On macOS the
@@ -30,13 +31,13 @@ const REFUSED = new Set([
 registerHooks({
   resolve(specifier, context, next) {
     const bare = specifier.startsWith("node:") ? specifier.slice(5) : specifier;
-    if (REFUSED.has(bare)) throw new Error(`A PDF process may not load ${bare}`);
+    if (REFUSED.has(bare)) throw new Error(`A reading process may not load ${bare}`);
     return next(specifier, context);
   },
 });
 
 const refuse = (name: string) => () => {
-  throw new Error(`A PDF process may not use ${name}`);
+  throw new Error(`A reading process may not use ${name}`);
 };
 for (const name of ["fetch", "WebSocket", "EventSource", "XMLHttpRequest"])
   Object.defineProperty(globalThis, name, {

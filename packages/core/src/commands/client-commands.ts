@@ -3,9 +3,10 @@
 // alone. An approved client reads through the strong boundary (`context`, `note read`) and, with the
 // append scope, adds notes of its own in `Agents/<its name>/` (`note add`). Core's guest branch in
 // runForClient decides what a client may run, from its record, never from what it says.
-import { statSync } from "node:fs";
+import { lstatSync, readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
 import { z } from "zod";
-import { portableName } from "../files/names.ts";
+import { isInstructionName, portableName } from "../files/names.ts";
 import { BoundaryError, type Source, send, stillSendable } from "../privacy/boundary.ts";
 import {
   approveClient,
@@ -21,7 +22,8 @@ import {
   setClientPrivate,
 } from "../privacy/clients.ts";
 import { withGrantLock } from "../privacy/grants.ts";
-import { notPortable } from "../vault/paths.ts";
+import { inertTasks } from "../tasks/inert.ts";
+import { clashKey, notPortable, openedAsKey, pathKey } from "../vault/paths.ts";
 import { readSettings, withNoteId } from "../vault/settings.ts";
 import type { Context } from "./context.ts";
 import { CommandError, defineCommand, PlainError } from "./registry.ts";
@@ -277,7 +279,9 @@ export const noteRead = defineCommand({
   needsVault: true,
   async run(ctx, { path }) {
     const { id, vaultId } = guestOf(ctx);
-    const want = /\.md$/i.test(path) ? path : `${path}.md`;
+    const asked = /\.md$/i.test(path) ? path : `${path}.md`;
+    // Read and judged under the disk's own name, which is the one the index knows it by.
+    const want = ctx.vault().statAsSpelt(asked)?.path ?? asked;
     let sent: Source[] = [];
     const got = await send({
       audience: { kind: "client", id, granted: true },
@@ -398,6 +402,37 @@ function folderFor(ctx: Context, name: string): string {
   return made;
 }
 
+/**
+ * Whether the folder already holds a note of this name spelt differently only in case or Unicode
+ * form, which Pompom counts as the same name (D7): on a case-blind disk the write would land on it
+ * and fail without a plain answer (the security review's writer dry run, 26 November 2026).
+ */
+function sameNameThere(ctx: Context, path: string): boolean {
+  const cut = path.lastIndexOf("/");
+  const name = path.slice(cut + 1);
+  // The writer's own two keys (vault/paths.ts): one spelling in case and Unicode form, and the
+  // stricter clash of names a case-blind system takes as one (ς, σ and Σ).
+  const same = (n: string) => pathKey(n) === pathKey(name) || clashKey(n) === clashKey(name);
+  const folder = path.slice(0, cut);
+  try {
+    // Never through a link: a folder that is a link (to Private, say) is the writer's to refuse,
+    // with the same words whatever name is asked, so the answer tells nothing of what is there
+    // (Codex review, 26 November 2026).
+    // The vault's path rules first; `resolve` gives the real place, so each part is looked at
+    // as it is named, unfollowed.
+    const real = ctx.vault().resolve(folder);
+    const parts = folder.split("/");
+    for (let i = 1; i <= parts.length; i++)
+      if (lstatSync(join(ctx.vault().root, ...parts.slice(0, i))).isSymbolicLink()) return false;
+    return readdirSync(real).some(same);
+  } catch (e) {
+    // No folder yet: nothing of that name. Anything else is the writer's to answer.
+    const code = (e as NodeJS.ErrnoException).code;
+    if (code === "ENOENT" || code === "ENOTDIR") return false;
+    throw e;
+  }
+}
+
 export const noteAdd = defineCommand({
   name: "note add",
   summary: "Add a note of the client's own, in Agents/<its name>/ (append scope)",
@@ -418,8 +453,9 @@ export const noteAdd = defineCommand({
     if (rights?.scope !== "append" || !client)
       throw new PlainError("refused", "This client may not add notes.");
     const base = name.replace(/\.md$/i, "").normalize("NFC").trim();
-    // Names other AI tools read as instructions are never a client's to write.
-    if (/^(agents|claude|gemini|readme|guidelines)$/i.test(base.normalize("NFC")))
+    // Names other AI tools read as instructions are never a client's to write, nor a name the disk
+    // opens as one of them.
+    if (isInstructionName(base) || /^(readme|guidelines)$/.test(openedAsKey(base)))
       throw new CommandError("usage", "That name is kept for instructions. Choose another.");
     if (
       !base ||
@@ -435,12 +471,14 @@ export const noteAdd = defineCommand({
     const path = `Agents/${folderFor(ctx, client.name)}/${base}.md`;
     // The client's own properties first, so nothing in its text can set them.
     const head = `---\ncreated_by: ${JSON.stringify(client.name)}\n---\n\n`;
-    const { text: content } = withNoteId(`${head}${text}`);
+    // Its task lines are words, never live: a page the app read could have it set a reminder, which
+    // Pompom would then say in its own name (the security review's area 2, 26 November 2026).
+    const { text: content } = withNoteId(`${head}${inertTasks(text)}`);
     // Checked again under the lock, in the same step as the write: a revocation cannot fall between.
     const change = withGrantLock(vaultId, () => {
       if (!rightsUnchanged(vaultId, id, rights))
         throw new PlainError("refused", "This client's access changed while this ran. Try again.");
-      if (ctx.writer().hashOf(path) !== null)
+      if (sameNameThere(ctx, path) || ctx.writer().hashOf(path) !== null)
         throw new PlainError("conflict", "This client already has a note with that name.");
       return ctx.writer().change({
         kind: "app note",

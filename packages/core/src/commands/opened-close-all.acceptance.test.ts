@@ -239,7 +239,9 @@ describe("Close all: registry acceptance", () => {
     async ({ all }) => {
       const g = file("Only.md");
       const result = await run("opened close", all ? { all } : { id: g.id, all });
-      expect(result).toEqual({ closed: true, count: 1, ids: [g.id], forgotten: 0 });
+      // Closed by its id, its name for the words kept of it comes too.
+      const top = all ? {} : { top: expect.stringMatching(/^[0-9a-f]{32}$/) };
+      expect(result).toEqual({ closed: true, count: 1, ids: [g.id], forgotten: 0, ...top });
       expect(format(result)).toBe("Closed.");
     },
   );

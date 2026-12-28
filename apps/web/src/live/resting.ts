@@ -20,6 +20,7 @@ import {
   Transaction,
 } from "@codemirror/state";
 import { EditorView, keymap, ViewPlugin } from "@codemirror/view";
+import { ADDRESS_ENDS } from "@pompom/core/address-end";
 import { setCursor } from "./cursorState.ts";
 import { control, endFresh, isFresh, renderNow } from "./focus.ts";
 import { inEchoes } from "./stay.ts";
@@ -437,7 +438,10 @@ const restOutside = ViewPlugin.fromClass(
     down = (e: MouseEvent) => {
       const v = this.view;
       const t = e.target as HTMLElement | null;
-      if (!t?.isConnected || v.dom.contains(t) || v.composing) return;
+      // The editor's scroller reaches into the column's left margin (styles.css, a list's wide
+      // numbers): a press on that strip is beside the words, as one on the column's own space is.
+      const strip = t === v.scrollDOM && e.clientX < v.contentDOM.getBoundingClientRect().left;
+      if (!t?.isConnected || (v.dom.contains(t) && !strip) || v.composing) return;
       // The window's own scroll bar: scrolling is not leaving the words.
       const root = document.documentElement;
       if (t === root && (e.clientX >= root.clientWidth || e.clientY >= root.clientHeight)) return;
@@ -471,7 +475,7 @@ const restOutside = ViewPlugin.fromClass(
         column?.contains(t) &&
         e.button === 0 &&
         !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) &&
-        !t.closest(`${ACTS}, ${NOT_GROUND_BESIDE}`)
+        (strip || !t.closest(`${ACTS}, ${NOT_GROUND_BESIDE}`))
       ) {
         const text = v.contentDOM.getBoundingClientRect();
         if (
@@ -602,8 +606,10 @@ const restTab = ViewPlugin.fromClass(
 /**
  * Links and task boxes in the text, as a rough guide to where the next stop is drawn.
  */
-const STOP =
-  /\[\[[^\]\n]+\]\]|\[[^\]\n]+\]\([^)\s]*\)|https?:\/\/[^\s<>)\]]+|^\s*[-*+] \[[ xX]\]/gm;
+const STOP = new RegExp(
+  String.raw`\[\[[^\]\n]+\]\]|\[[^\]\n]+\]\([^)\s]*\)|https?:\/\/[^\s<>)\]${ADDRESS_ENDS}]+|^\s*[-*+] \[[ xX]\]`,
+  "gm",
+);
 function firstStopAfter(text: string, pos: number): number | null {
   STOP.lastIndex = Math.max(0, pos + 1);
   for (let m = STOP.exec(text); m; m = STOP.exec(text))

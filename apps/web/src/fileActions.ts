@@ -12,7 +12,9 @@ import {
   GUIDELINES_TRASH,
   isGuidelines,
 } from "./guidelines.ts";
+import { drafts } from "./live/drafts.ts";
 import { forgetKept, forgetUnder } from "./live/kept.ts";
+import { newRowsGone } from "./live/newRowWatch.ts";
 import {
   announceMoved,
   announceUndone,
@@ -29,6 +31,7 @@ import { NAMES } from "./systemNames.ts";
 
 /** Home after what was on screen went (docs/stale-page-plan.md, 3): Pompom's own move, in place. */
 function goHome() {
+  newRowsGone();
   moveInPlace("#/");
   location.hash = "#/";
 }
@@ -528,6 +531,7 @@ async function doFolderChange(
     const count = plural(r.notes, "note");
     // Back brings back nothing of the editors of notes that were in it.
     forgetUnder(folder);
+    drafts.askWhereAgain();
     followFolderOnGraph(folder, r.kind === "trash" ? null : r.to);
     if (open) {
       if (r.kind === "trash") {
@@ -783,6 +787,7 @@ async function doGroupChange(
     // An empty folder something arrived in meanwhile stayed where it was: not gone, not followed.
     const stayed = new Set(r.left ?? []);
     const went = r.roots.filter((x) => !stayed.has(x.path));
+    drafts.askWhereAgain();
     for (const root of went) {
       if (root.folder) {
         forgetUnder(root.path);

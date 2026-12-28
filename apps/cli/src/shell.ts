@@ -60,6 +60,35 @@ function hint(fallback: string): string {
 }
 
 /**
+ * Words broken between them, never inside, to fit a window `columns` wide (a terminal breaks
+ * anywhere). A line to copy stays whole: set in by two spaces, with a quotation mark, an option, sudo or a path
+ * (which may hold a space); pompom and its command stay together.
+ * No width, no window: as it is.
+ */
+export function wrapWords(text: string, columns: number | undefined): string {
+  if (!columns || columns < 20) return text;
+  return text
+    .split("\n")
+    .flatMap((line) => {
+      if (line.length <= columns || /^ {2}|"| --|(^| )sudo |(^| )(~?\/|[A-Za-z]:\\)/.test(line))
+        return [line];
+      const lines: string[] = [];
+      let now = "";
+      for (const word of line.split(/ +/)) {
+        if (now === "") now = word;
+        else if (/(^| )pompom$/.test(now) || now.length + 1 + word.length <= columns)
+          now += ` ${word}`;
+        else {
+          lines.push(now);
+          now = word;
+        }
+      }
+      return [...lines, now];
+    })
+    .join("\n");
+}
+
+/**
  * Ask at the terminal, on standard error so the answer never mixes with a command's result. Null
  * when standard input is not a terminal. Ctrl-C or Ctrl-D stops, before anything asked about is done.
  */
@@ -77,7 +106,11 @@ export async function askTerminal(
   });
   try {
     return await answered(
-      () => rl.question(`${question} ${hint(fallback)}`, signal ? { signal } : {}),
+      () =>
+        rl.question(
+          `${wrapWords(`${question} ${hint(fallback)}`.trimEnd(), process.stderr.columns)} `,
+          signal ? { signal } : {},
+        ),
       fallback,
       signal,
     );

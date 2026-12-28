@@ -17,7 +17,7 @@ import {
 } from "../models/ask.ts";
 import { checkChain, routeFor } from "../models/ask-chain.ts";
 import { exportThread, KeepChanged, keepThread } from "../models/ask-keep.ts";
-import { PutRefused, putAcceptId, putPreview } from "../models/ask-put.ts";
+import { PutRefused, putAcceptId, putInto, putPreview } from "../models/ask-put.ts";
 import {
   askInThread,
   ThreadBusy,
@@ -422,7 +422,7 @@ function sameTitles(
 
 export const askList = defineCommand({
   name: "ask list",
-  summary: "Your recent conversations with Claude, kept 7 days on this Mac",
+  summary: "Your recent conversations with Claude, kept 7 days on this computer",
   input: z.object({}),
   output: z.object({ threads: z.array(listing) }),
   effects: { vault: "read", cache: "read" },
@@ -467,7 +467,7 @@ export const askList = defineCommand({
 
 export const askForget = defineCommand({
   name: "ask forget",
-  summary: "Erase one of your conversations with Claude from this Mac now",
+  summary: "Erase one of your conversations with Claude from this computer now",
   input: z.object({ id: z.string().min(1).max(40) }),
   output: z.object({ forgotten: z.boolean() }),
   effects: { vault: "none", cache: "read" },
@@ -527,12 +527,26 @@ export const askPutAccept = defineCommand({
   clients: ["browser"],
   needsVault: true,
   feature: "ask-followups",
-  run(ctx: Context, { id }) {
+  async run(ctx: Context, { id }) {
     try {
-      return putAcceptId(
+      // A checkpoint of its own, never one with what you wrote just before or after it: one save
+      // point has one name, and the margin would draw your paragraphs as Ask's, or the answer as
+      // yours. A history busy for long is not waited for.
+      const into = putInto({ owner: ownerOf(ctx) }, id);
+      const settled = async () => {
+        if (into !== undefined && !ctx.options.typingIn?.([into]).length)
+          await soon(ctx.settleHistory([into]));
+      };
+      await settled();
+      const r = putAcceptId(
         { ...putDeps(ctx), ...(ctx.options.typingIn ? { typingIn: ctx.options.typingIn } : {}) },
         id,
       );
+      // As the note stands when history gets to it, so an older text never goes in over a later one.
+      // Begun now and not waited for: until the page has this answer, a Cmd-Z in the note would take
+      // back your own last words and leave the answer in.
+      if (!r.waiting) void settled();
+      return r;
     } catch (error) {
       throw fail(error);
     }
@@ -542,6 +556,18 @@ export const askPutAccept = defineCommand({
       ? `Waiting for the unsaved typing in ${visible(o.path)}.`
       : `Put in ${visible(o.path)}.`,
 });
+
+/** Done, failed, or two seconds gone. */
+async function soon(work: Promise<unknown>): Promise<void> {
+  let timer: NodeJS.Timeout | undefined;
+  await Promise.race([
+    work.catch(() => {}),
+    new Promise((r) => {
+      timer = setTimeout(r, 2000);
+    }),
+  ]);
+  clearTimeout(timer);
+}
 
 const putDeps = (ctx: Context) => ({
   threads: ctx.writer().records.threads,

@@ -5,9 +5,13 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
   chmodSync,
+  cpSync,
+  existsSync,
   mkdirSync,
   mkdtempSync,
+  readdirSync,
   readFileSync,
+  renameSync,
   rmSync,
   symlinkSync,
   writeFileSync,
@@ -17,6 +21,8 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { afterAll, afterEach, beforeEach, describe, expect, it } from "vitest";
+import { shippedName } from "../packages/core/src/examples/shipped-name.ts";
+import { copyShared } from "../scripts/bundle/shared.ts";
 import {
   checkBundle,
   type Finding,
@@ -35,6 +41,7 @@ import {
   windowsLibvips,
   withFileLicence,
 } from "../scripts/friends/check.ts";
+import { ARM64, build, packed, thin } from "./macho-craft.ts";
 import { blocks, crafted, header, pax } from "./tar-craft.ts";
 
 // gitleaks is installed on the Macs that build a friends' bundle, not on CI's runners; the bundle
@@ -99,10 +106,15 @@ beforeEach(() => {
   bundle = join(dir, "pompom-0.1.0-darwin-arm64");
   upstream = join(dir, "upstream");
   for (const root of [bundle, upstream]) {
-    put(root, "libexec/node", "node binary");
+    // A Mac bundle's native parts are Mach-O files that declare Pompom's minimum macOS.
+    put(root, "libexec/node", thin(ARM64, [build(packed(13, 5))]));
     put(root, "lib/node_modules/better-sqlite3/package.json", '{"name":"better-sqlite3"}');
     put(root, "lib/node_modules/better-sqlite3/LICENSE", "MIT");
-    put(root, "lib/node_modules/better-sqlite3/prebuilds/darwin-arm64.node", "native");
+    put(
+      root,
+      "lib/node_modules/better-sqlite3/prebuilds/darwin-arm64.node",
+      thin(ARM64, [build(packed(14))]),
+    );
   }
   put(bundle, "VERSION", "0.1.0\n");
   put(bundle, "bin/pompom", "#!/bin/sh\nexec node main.js\n");
@@ -151,7 +163,43 @@ describe.skipIf(process.platform === "win32")("the friends' bundle check", () =>
     expect(run()).toEqual([]);
   });
 
+  it("refuses another system's native part in a Mac bundle, even one the upstream package holds", () => {
+    const part = "lib/node_modules/better-sqlite3/prebuilds/linux-x64.node";
+    for (const root of [bundle, upstream]) put(root, part, "MZ, a Windows file");
+    expect(run().map((f) => `${f.check} ${f.path}: ${f.detail}`)).toEqual([
+      `macos ${part}: is not a Mach-O file, though a Mac bundle's native part`,
+    ]);
+  });
+
+  it("refuses a Linux program in a Mac bundle whatever its name, and a Mac bundle without Node", () => {
+    // reader/pompom-wall is a Linux bundle's extensionless helper; the allowlist admits the path.
+    put(bundle, "reader/pompom-wall", "\x7fELF and the rest");
+    for (const root of [bundle, upstream]) rmSync(join(root, "libexec/node"));
+    expect(run().map((f) => `${f.check} ${f.path}: ${f.detail}`)).toEqual(
+      expect.arrayContaining([
+        "macos reader/pompom-wall: a Linux program (ELF), which a Mac bundle never holds",
+        "macos libexec/node: missing: a Mac bundle starts Node from here",
+      ]),
+    );
+  });
+
+  it("refuses a Mac bundle's native file that needs a later macOS or is not Mach-O at all", () => {
+    const part = "lib/node_modules/better-sqlite3/prebuilds/darwin-arm64.node";
+    for (const root of [bundle, upstream]) {
+      put(root, part, thin(ARM64, [build(packed(15))]));
+      put(root, "libexec/node", "node binary");
+    }
+    expect(run().map((f) => `${f.check} ${f.path}: ${f.detail}`)).toEqual([
+      `macos ${part}: needs macOS 15.0.0, later than 14.0.0`,
+      "macos libexec/node: is not a Mach-O file, though a Mac bundle's native part",
+    ]);
+  });
+
   it("passes a Linux bundle's keyring module and thread, and only its glibc part", () => {
+    // A Linux bundle by name: in a Mac bundle any native part that is not Mach-O is a finding.
+    const linux = join(dir, "pompom-0.1.0-linux-arm64");
+    renameSync(bundle, linux);
+    bundle = linux;
     for (const root of [bundle, upstream]) {
       put(root, "lib/node_modules/@napi-rs/keyring/index.js", "module.exports = {};");
       put(root, "lib/node_modules/@napi-rs/keyring/package.json", '{"name":"@napi-rs/keyring"}');
@@ -194,6 +242,48 @@ describe.skipIf(process.platform === "win32")("the friends' bundle check", () =>
     expect(kinds(run()).filter((k) => k.startsWith("allowlist"))).toEqual([]);
   });
 
+  it("passes the example notes as the build copies them, their pictures looked at, and never their drawings", () => {
+    const repo = join(import.meta.dirname, "..");
+    const examples = join(repo, "packages/core/examples");
+    copyShared(repo, bundle, ["packages/core/examples"]);
+    const list = JSON.parse(readFileSync(join(examples, "list.json"), "utf8")) as {
+      path: string;
+    }[];
+    expect(list.some((f) => f.path.endsWith(".png"))).toBe(true);
+    for (const f of list)
+      expect(existsSync(join(bundle, "share/packages/core/examples", shippedName(f.path)))).toBe(
+        true,
+      );
+    looked = {
+      ...looked,
+      ...JSON.parse(readFileSync(join(repo, "release/pictures-looked-at.json"), "utf8")),
+    };
+    expect(kinds(run())).toEqual([]);
+    // The drawings too, so the allowlist alone is seen to keep them out should the build's filter
+    // ever go.
+    cpSync(
+      join(examples, "pictures-source"),
+      join(bundle, "share/packages/core/examples/pictures-source"),
+      { recursive: true },
+    );
+    const drawings = readdirSync(join(examples, "pictures-source")).map(
+      (n) => `allowlist share/packages/core/examples/pictures-source/${n}`,
+    );
+    expect(kinds(run()).sort()).toEqual(drawings.sort());
+  });
+
+  it("refuses a .md file anywhere outside lib/node_modules, an example's own name included", () => {
+    // The install scripts and the updater would take each for a note of the person's.
+    const named = [
+      "Guide.md",
+      "lib/README.MD",
+      "share/apps/web/dist/About.md",
+      "share/packages/core/examples/Examples/Start here.md",
+    ];
+    for (const path of named) put(bundle, path, "words\n");
+    expect(kinds(run()).sort()).toEqual(named.map((path) => `allowlist ${path}`).sort());
+  });
+
   it("refuses a file not on the allowlist, a source map, a link and an empty folder", () => {
     put(bundle, "lib/main.js.map", "{}");
     put(bundle, "notes/Diary.md", "dear diary");
@@ -228,6 +318,8 @@ describe.skipIf(process.platform === "win32")("the friends' bundle check", () =>
     put(bundle, "libexec/node", "a node someone changed");
     rmSync(join(upstream, "lib/node_modules/better-sqlite3/LICENSE"));
     expect(kinds(run()).sort()).toEqual([
+      // Changed, it is no longer the Mach-O file a Mac bundle's Node must be.
+      "macos libexec/node",
       "upstream lib/node_modules/better-sqlite3/LICENSE",
       "upstream libexec/node",
     ]);
@@ -540,7 +632,11 @@ describe.skipIf(process.platform === "win32")("the friends' bundle check", () =>
       license: "Unknown",
       path,
     });
-    const mit = "The MIT License (MIT)\n\nCopyright (c) someone\n";
+    // khroma 2.1.0's own licence file, as installed from the lockfile (the check holds its hash).
+    const mit = readFileSync(
+      join(import.meta.dirname, "../node_modules/.pnpm/khroma@2.1.0/node_modules/khroma/license"),
+      "utf8",
+    );
     // Where pnpm saw no licence field and no file (a disk that tells case apart): the file is read.
     expect(withFileLicence(unknown("khroma", "2.1.0", at("2.1.0", mit))).license).toBe("MIT");
     expect(
@@ -552,6 +648,19 @@ describe.skipIf(process.platform === "win32")("the friends' bundle check", () =>
       withFileLicence(unknown("khroma", "2.1.0", at("2.1.0", "Proprietary, all rights reserved\n")))
         .license,
     ).toBe("Unknown");
+    // The same first line over another body, or one byte added, is not the text that was read.
+    expect(
+      withFileLicence(
+        unknown(
+          "khroma",
+          "2.1.0",
+          at("2.1.0", "The MIT License (MIT)\n\nExcept for commercial use.\n"),
+        ),
+      ).license,
+    ).toBe("Unknown");
+    expect(withFileLicence(unknown("khroma", "2.1.0", at("2.1.0", `${mit}\n`))).license).toBe(
+      "Unknown",
+    );
     expect(withFileLicence(unknown("khroma", "2.1.0", join(dir, "nowhere"))).license).toBe(
       "Unknown",
     );

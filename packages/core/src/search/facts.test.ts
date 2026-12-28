@@ -1,12 +1,14 @@
 // Completion's six additions read facts from each note (docs/completion-plan.md, sections 15.2 to
 // 15.5 and 15.7): what a note gives, the Pinyin keys of a term, and the index's tables, their
 // running totals, their privacy and the background fill that works them out for older indexes.
+import { createHash } from "node:crypto";
 import { chmodSync, mkdirSync, mkdtempSync, rmSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import Database from "better-sqlite3";
 import { afterAll, describe, expect, it } from "vitest";
 import { parseNote } from "../markdown/parse.ts";
+import { policyRevision } from "../privacy/classify.ts";
 import { pinyinKeys, readingsOf } from "../spell/pinyin.ts";
 import { Vault } from "../vault/vault.ts";
 import { longFormFor, noteFacts } from "./facts.ts";
@@ -270,6 +272,35 @@ describe("the facts' tables in the index", () => {
     expect(db.prepare("select 1 from prop_totals where value = 'done'").get()).toBeUndefined();
     db.close();
     index.close();
+  });
+
+  it("judges an older index's notes again under today's test for the Private folder, before anyone reads by it", () => {
+    // Its own name on this disk; a Mac OS Extended disk opens Private by it (21 December 2026).
+    const v = makeVault("folder-rule", {
+      "Pri\u200dvate/A.md": "Secret words\n",
+      "pompom.yaml": "private_tags: []\n",
+      "B.md": "Plain\n",
+    });
+    v.open().sync();
+    const db = new Database(join(v.cache, "index.db"));
+    const held = () => db.prepare("select path, private, own from notes order by path").all();
+    const right = held();
+    expect(right).toMatchObject([
+      { path: "B.md", private: 0 },
+      { private: 1, own: 1 },
+    ]);
+    // As a version before the change left it, also one run again after this one: judged public,
+    // under the tags alone.
+    const tags = createHash("sha256").update("[]").digest("hex").slice(0, 16);
+    db.exec(
+      `update notes set private = 0, own = 0; update meta set v = '${tags}' where k = 'privacy'`,
+    );
+    const index = v.open();
+    expect(index.policyRevision()).not.toBe(policyRevision([]));
+    index.sync();
+    expect(held()).toEqual(right);
+    expect(index.policyRevision()).toBe(policyRevision([]));
+    db.close();
   });
 
   it("drops a term's Pinyin keys when no note holds it any more", () => {

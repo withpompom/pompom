@@ -10,9 +10,11 @@ import {
   useRef,
   useState,
 } from "react";
+import { createPortal } from "react-dom";
 import { NOT_ANSWERING, NotAnswering, useAgain } from "./again.tsx";
 import { CommandFailed, call } from "./api.ts";
 import { DoZone } from "./DoZone.tsx";
+import { ExamplesCard } from "./ExamplesCard.tsx";
 import { FilingCard } from "./FilingCard.tsx";
 import { InstallAppCard } from "./InstallApp.tsx";
 import { Calendar, ChevronLeft, ChevronRight, Dots, Magnifier, Pin } from "./icons.tsx";
@@ -23,7 +25,7 @@ import { Mascot } from "./mascot/Mascot.tsx";
 import { signal } from "./mascot/signals.ts";
 import { useMinute } from "./minute.ts";
 import { NeedsCard } from "./NeedsCard.tsx";
-import { NotePage } from "./NotePage.tsx";
+import { NotePage, Peek } from "./NotePage.tsx";
 import { Opening } from "./Opening.tsx";
 import { PendingChanges } from "./PendingChanges.tsx";
 import { Rail } from "./Rail.tsx";
@@ -222,6 +224,33 @@ function useHereOn(today: string): boolean {
   return on === today;
 }
 
+/**
+ * Where the To do card stands on the page. There is one card, drawn into `card`, and each page Today
+ * shows (the day's note being made, the note, an empty day) puts it in its own rail: going from one
+ * to the next, the card keeps its lists, what is typed in it and the focus.
+ */
+function TodoPlace({ card, onThere }: { card: HTMLElement; onThere: () => void }) {
+  const place = useRef<HTMLDivElement>(null);
+  const there = useRef(onThere);
+  there.current = onThere;
+  useLayoutEffect(() => {
+    place.current?.append(card);
+    const had = focusIn.get(card);
+    focusIn.delete(card);
+    // Given back only if nothing else has it: someone may have gone on to write, or to the bar.
+    if (had?.isConnected && document.activeElement === document.body)
+      had.focus({ preventScroll: true });
+    there.current();
+    return () => {
+      const at = document.activeElement;
+      if (at instanceof HTMLElement && card.contains(at)) focusIn.set(card, at);
+    };
+  }, [card]);
+  return <div className="todo-place" ref={place} />;
+}
+/** What had the focus in a To do card as it was taken from one page to the next. */
+const focusIn = new WeakMap<HTMLElement, HTMLElement>();
+
 export function TodayPage({
   day,
   changes,
@@ -230,6 +259,7 @@ export function TodayPage({
   pic,
   row,
   peek,
+  words,
 }: {
   day?: string;
   changes: Changes;
@@ -242,6 +272,8 @@ export function TodayPage({
   row?: string;
   /** A note previewed in the side rail, above the To do card (17 November 2026). */
   peek?: string;
+  /** An Ask citation's words, lit in the preview. */
+  words?: string;
 }) {
   // Looked at each minute, so an open Today turns to the new day at midnight, but never from under
   // someone writing in it: while the day's note has the focus, Today stays on its day, so the next
@@ -348,16 +380,22 @@ export function TodayPage({
   const start = () => {
     setProblem(undefined);
     setLeftField(undefined);
+    // Nor is the focus elsewhere now, wherever it was as an earlier note of the day arrived.
+    setElsewhere(undefined);
     // The note started here takes the cursor, even on a day reached by a key: cleared before the
     // call, so a note drawn by the vault's change before the answer does not open at rest.
     setKeyedRest(false);
     const asked = date;
     const visit = visits.current;
+    // The page stays, To do with it, also if the vault's change shows the note before the answer.
+    setFramed(visit);
     call("note new", { name: asked, folder: "Daily" }).then(
       () => {
         // Only on the same visit to the day asked for: a ] pressed meanwhile moved on, at rest,
         // and a [ back to it is a visit by key, at rest too (an outside review, 8 December 2026).
-        if (dayNow.current === asked && visits.current === visit) setStarted(true);
+        if (dayNow.current === asked && visits.current === visit) {
+          setStarted(true);
+        }
         setAdded((n) => n + 1);
       },
       // Shown on the visit that asked only (12 December 2026): never on a day moved to
@@ -441,6 +479,16 @@ export function TodayPage({
   // A day put in the trash, or gone since, is left gone; its page and button are there.
   const hereOn = useHereOn(today);
   const [making, setMaking] = useState<string>();
+  /** The visit its note was made on: the page it was made under stays till the note is read. */
+  const [framed, setFramed] = useState<number>();
+  /** The To do card's own place, and the day it is drawn for: once a page has put it somewhere. */
+  const [todoCard] = useState(() => {
+    const card = document.createElement("div");
+    card.className = "todo-place";
+    return card;
+  });
+  const [todoFor, setTodoFor] = useState<string>();
+  const todo = <TodoPlace key={date} card={todoCard} onThere={() => setTodoFor(date)} />;
   /** The day whose note is long in being made: said, never "Opening…" for good. */
   const [slow, setSlow] = useState<string>();
   useEffect(() => {
@@ -490,10 +538,15 @@ export function TodayPage({
     if (waiting.current === visit) return;
     waiting.current = visit;
     setMaking(date);
+    setFramed(visit);
     // Reached by [ or ], the day opens at rest and its keys are commands still.
     if (keyed.current === undefined && !touchOnly()) field();
     const there = () => {
       answered.current = date;
+      // Gone to the To do card or the bar meanwhile: the note opens without taking the focus.
+      const at = document.activeElement;
+      if (at && at !== document.body && !at.matches(".typed-ahead") && visits.current === visit)
+        if (at.closest("input, textarea, .do-zone, [role='dialog']")) setElsewhere(date);
       setAdded((n) => n + 1);
     };
     makeToday(date).then(there, (e: unknown) => {
@@ -529,8 +582,20 @@ export function TodayPage({
       today: date === today,
       settled: typedAhead.settled,
       typing: () => typedAhead.typing(date),
-      left: () => leftOn.current === visits.current,
+      // Or someone is in the To do card as the note opens, on a button no less than in a field.
+      left: () =>
+        leftOn.current === visits.current || !!document.activeElement?.closest(".do-zone"),
       take: () => typedAhead.take(date),
+      writing: () => typedAhead.atField(date),
+      unread: () => {
+        const empty = () => {
+          if (!typedAhead.words(date).trim()) typedAhead.stop(date);
+        };
+        // A word an input method is in is finished first.
+        const composing = typedAhead.settled();
+        if (composing) void composing.then(empty);
+        else empty();
+      },
     }),
     [date, today],
   );
@@ -671,162 +736,107 @@ export function TodayPage({
   ) : null;
   // Today's note being made: the blank page it opens as, for the moment that takes.
   const beingMade = shown?.date === date && !shown.exists && making === date;
-  if (!shown || shown.date !== date || beingMade)
-    return again.failed ? (
-      <NotAnswering again={again} />
-    ) : refused?.date === date ? (
-      <div className="status" role="status">
-        <p>{refused.words}</p>
-        {keptWords}
-        <button
-          type="button"
-          className="text-button"
-          onClick={() => {
-            // The words back in their field while it is asked again, to be gone on with.
-            setRefused(undefined);
-            if (date === today && !touchOnly()) field();
-            again.now();
-          }}
-        >
-          Try again
-        </button>
-      </div>
-    ) : beingMade && slow === date ? (
-      <p className="status" role="status">
-        {NOT_ANSWERING}
-      </p>
-    ) : (
-      <Opening key={date} className="status" />
-    );
-  if (!shown.exists)
-    return (
-      // The same panels as a written day, so nothing on the page moves between days.
-      <div className="note-layout today">
-        <article className="note-card">
-          <PendingChanges version={changes.version} />
-          {heading()}
-          <Mascot mood="sleepy" size={112} title="" />
-          {keptWords ?? (
-            <p className="day-empty">
-              {date === today
-                ? "Nothing written today yet."
-                : date < today
-                  ? "Nothing was written on this day."
-                  : "Nothing for this day yet."}
-            </p>
-          )}
-          {/* Ways to start, each one click; Clip a page where the clipper and Captures are on. */}
-          <div className="day-starts">
-            <button type="button" className="day-start" onClick={start}>
-              {keptWords
-                ? "Try again"
-                : date === today
-                  ? "Write a thought"
-                  : "Start this day's note"}
-            </button>
-            {date === today ? (
-              <button
-                type="button"
-                className="day-start"
-                onClick={() => window.dispatchEvent(new Event("pompom-paste"))}
-              >
-                Paste something
+  // Today's note being made and first read: the page it opens as, with what is due beside it at once
+  // (19 December 2026: To do waited for the note to be made and read).
+  const frame = (
+    <div className="note-layout today">
+      <article className="note-card day-making">
+        {heading()}
+        {slow === date ? (
+          <p className="rail-empty" role="status">
+            {NOT_ANSWERING}
+          </p>
+        ) : (
+          <Opening key={date} className="rail-empty" />
+        )}
+      </article>
+      <Rail label="To do, links and history">{todo}</Rail>
+    </div>
+  );
+  const page = (): ReactNode => {
+    if (!shown || shown.date !== date || beingMade)
+      return again.failed ? (
+        <NotAnswering again={again} />
+      ) : refused?.date === date ? (
+        <div className="status" role="status">
+          <p>{refused.words}</p>
+          {keptWords}
+          <button
+            type="button"
+            className="text-button"
+            onClick={() => {
+              // The words back in their field while it is asked again, to be gone on with.
+              setRefused(undefined);
+              if (date === today && !touchOnly()) field();
+              again.now();
+            }}
+          >
+            Try again
+          </button>
+        </div>
+      ) : beingMade ? (
+        frame
+      ) : (
+        <Opening key={date} className="status" />
+      );
+    if (!shown.exists)
+      return (
+        // The same panels as a written day, so nothing on the page moves between days.
+        <div className="note-layout today">
+          <article className="note-card">
+            <PendingChanges version={changes.version} />
+            {heading()}
+            <Mascot mood="sleepy" size={112} title="" />
+            {keptWords ?? (
+              <p className="day-empty">
+                {date === today
+                  ? "Nothing written today yet."
+                  : date < today
+                    ? "Nothing was written on this day."
+                    : "Nothing for this day yet."}
+              </p>
+            )}
+            {/* Ways to start, each one click; Clip a page where the clipper and Captures are on. */}
+            <div className="day-starts">
+              <button type="button" className="day-start" onClick={start}>
+                {keptWords
+                  ? "Try again"
+                  : date === today
+                    ? "Write a thought"
+                    : "Start this day's note"}
               </button>
+              {date === today ? (
+                <button
+                  type="button"
+                  className="day-start"
+                  onClick={() => window.dispatchEvent(new Event("pompom-paste"))}
+                >
+                  Paste something
+                </button>
+              ) : null}
+              {/* Clip a page opens the bar ready for a web page's address, as the Captures tray's
+                  button does (an empty vault shows how to start; Desk's claims audit #22). */}
+              {date === today && clipperOn ? (
+                <button
+                  type="button"
+                  className="day-start"
+                  onClick={() => window.dispatchEvent(new Event("pompom-clip"))}
+                >
+                  Clip a page
+                </button>
+              ) : null}
+            </div>
+            {why && !keptWords ? <p className="edit-notice">{why}</p> : null}
+          </article>
+          <Rail
+            label="To do, links and history"
+            {...(peek ? { preview: JSON.stringify([peek, words, row]) } : {})}
+          >
+            {peek ? (
+              <Peek path={peek} {...(words ? { words } : {})} {...(row ? { row } : {})} />
             ) : null}
-            {/* Clip a page opens the bar ready for a web page's address, as the Captures tray's
-                button does (an empty vault shows how to start; Desk's claims audit #22). */}
-            {date === today && clipperOn ? (
-              <button
-                type="button"
-                className="day-start"
-                onClick={() => window.dispatchEvent(new Event("pompom-clip"))}
-              >
-                Clip a page
-              </button>
-            ) : null}
-          </div>
-          {why && !keptWords ? <p className="edit-notice">{why}</p> : null}
-        </article>
-        <Rail label="To do, links and history">
-          {/* What is due or overdue shows even before the day has a note. */}
-          <DoZone date={date} version={changes.version} />
-          {date === today ? (
-            <>
-              <NeedsCard />
-              <SafeAddressCard />
-              <InstallAppCard />
-              <FilingCard />
-              <KeyCard />
-              <MeaningCard />
-            </>
-          ) : null}
-          <section>
-            <h2 className="rail-title">Backlinks</h2>
-            <p className="rail-empty">No notes link here yet.</p>
-          </section>
-        </Rail>
-      </div>
-    );
-  return (
-    <div className="today">
-      <PendingChanges version={changes.version} />
-      <NotePage
-        key={restored}
-        path={shown.path}
-        changes={changes}
-        heading={heading}
-        {...(at ? { at } : {})}
-        {...(hl ? { hl } : {})}
-        {...(pic ? { pic } : {})}
-        {...(row ? { row } : {})}
-        {...(peek ? { peek, peekFirst: true, peekClose: dayHref(date, today) } : {})}
-        onEdit={typedInToday}
-        onGone={() => setGone(shown.path)}
-        unsaved={unsaved}
-        typedBefore={typedBefore}
-        {...(date === today
-          ? {
-              // Shown until the first word (styles.css, .day-quiet).
-              after: (
-                <div className="day-quiet" aria-hidden="true">
-                  <Mascot mood="sleepy" size={72} title="" />
-                </div>
-              ),
-            }
-          : {})}
-        keepAction={{
-          label: "Save them as this day's note again",
-          // Made afresh with the words kept, at the path the day was at; a note another app has
-          // put there meanwhile is never written over ("note new" refuses), and the page says so.
-          run: (text, stillHere) => {
-            const asked = date;
-            const visit = visits.current;
-            return call("note new", {
-              name: shown.path.replace(/^.*\//, "").replace(/\.md$/i, ""),
-              folder: shown.path.includes("/") ? shown.path.replace(/\/[^/]*$/, "") : "",
-              text,
-            }).then(() => {
-              // The page opens afresh on the saved day, the cursor in it, as a day started here;
-              // the cursor only on the same visit to that day, as for start(): a day moved to
-              // meanwhile is left as it is, and the day come back to by key opens at rest (Gemini
-              // review of batch Q; Fable review, 10 December 2026).
-              if (dayNow.current === asked && visits.current === visit) {
-                setStarted(true);
-                setLeftField(undefined);
-              }
-              // Opened afresh only while the editor held still is the one on the page: a day left
-              // and come back to was opened afresh on its return, and opening it again would take
-              // words typed there (Gemini review of a-q-review-fixes, 11 December 2026); but ]
-              // then [ before the day between is drawn leaves the held editor in place, which
-              // would otherwise stay read-only (Codex review, 13 December 2026).
-              if (stillHere()) setRestored((n) => n + 1);
-              setAdded((n) => n + 1);
-            });
-          },
-        }}
-        railTop={
-          <>
-            <DoZone date={date} version={changes.version} notePath={shown.path} />
+            {/* What is due or overdue shows even before the day has a note. */}
+            {todo}
             {date === today ? (
               <>
                 <NeedsCard />
@@ -835,18 +845,116 @@ export function TodayPage({
                 <FilingCard />
                 <KeyCard />
                 <MeaningCard />
+                <ExamplesCard changes={changes} />
               </>
             ) : null}
-          </>
-        }
-        {...(elsewhere === date || leftField === visits.current
-          ? { focus: false }
-          : started
-            ? { focus: true }
-            : keyedRest
-              ? { focus: false }
-              : {})}
-      />
-    </div>
+            <section>
+              <h2 className="rail-title">Backlinks</h2>
+              <p className="rail-empty">No notes link here yet.</p>
+            </section>
+          </Rail>
+        </div>
+      );
+    return (
+      <div className="today">
+        <PendingChanges version={changes.version} />
+        <NotePage
+          key={restored}
+          path={shown.path}
+          changes={changes}
+          heading={heading}
+          {...(at ? { at } : {})}
+          {...(hl ? { hl } : {})}
+          {...(pic ? { pic } : {})}
+          {...(row ? { row } : {})}
+          {...(peek ? { peek, peekFirst: true } : {})}
+          {...(peek && words ? { words } : {})}
+          onEdit={typedInToday}
+          onGone={() => setGone(shown.path)}
+          unsaved={unsaved}
+          typedBefore={typedBefore}
+          {...(framed === visits.current ? { opening: frame } : {})}
+          {...(date === today
+            ? {
+                // Shown until the first word (styles.css, .day-quiet).
+                after: (
+                  <div className="day-quiet" aria-hidden="true">
+                    <Mascot mood="sleepy" size={72} title="" />
+                  </div>
+                ),
+              }
+            : {})}
+          keepAction={{
+            label: "Save them as this day's note again",
+            // Made afresh with the words kept, at the path the day was at; a note another app has
+            // put there meanwhile is never written over ("note new" refuses), and the page says so.
+            run: (text, stillHere) => {
+              const asked = date;
+              const visit = visits.current;
+              return call("note new", {
+                name: shown.path.replace(/^.*\//, "").replace(/\.md$/i, ""),
+                folder: shown.path.includes("/") ? shown.path.replace(/\/[^/]*$/, "") : "",
+                text,
+              }).then(() => {
+                // The page opens afresh on the saved day, the cursor in it, as a day started here;
+                // the cursor only on the same visit to that day, as for start(): a day moved to
+                // meanwhile is left as it is, and the day come back to by key opens at rest (Gemini
+                // review of batch Q; Fable review, 10 December 2026).
+                if (dayNow.current === asked && visits.current === visit) {
+                  setStarted(true);
+                  setLeftField(undefined);
+                }
+                // Opened afresh only while the editor held still is the one on the page: a day left
+                // and come back to was opened afresh on its return, and opening it again would take
+                // words typed there (Gemini review of a-q-review-fixes, 11 December 2026); but ]
+                // then [ before the day between is drawn leaves the held editor in place, which
+                // would otherwise stay read-only (Codex review, 13 December 2026).
+                if (stillHere()) setRestored((n) => n + 1);
+                setAdded((n) => n + 1);
+              });
+            },
+          }}
+          railTop={
+            <>
+              {todo}
+              {date === today ? (
+                <>
+                  <NeedsCard />
+                  <SafeAddressCard />
+                  <InstallAppCard />
+                  <FilingCard />
+                  <KeyCard />
+                  <MeaningCard />
+                  <ExamplesCard changes={changes} />
+                </>
+              ) : null}
+            </>
+          }
+          {...(elsewhere === date || leftField === visits.current
+            ? { focus: false }
+            : started
+              ? { focus: true }
+              : keyedRest
+                ? { focus: false }
+                : {})}
+        />
+      </div>
+    );
+  };
+  return (
+    <>
+      {page()}
+      {todoFor === date
+        ? createPortal(
+            <DoZone
+              key={date}
+              date={date}
+              version={changes.version}
+              {...(shown?.date === date && shown.exists ? { notePath: shown.path } : {})}
+            />,
+            todoCard,
+          )
+        : null}
+    </>
   );
 }

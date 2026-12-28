@@ -258,6 +258,24 @@ function writeFlushed(path: string, bytes: Buffer) {
   }
 }
 
+/**
+ * Whether a copy can still be put back: it and every copy it builds on, back to a full one, are
+ * there. Someone may have moved or deleted one by hand.
+ */
+function chainThere(copies: BackupFile[], state: State): boolean {
+  const byId = new Map(copies.map((b) => [b.id, b]));
+  let id: string | null | undefined = state.last;
+  for (let guard = 0; id && guard <= copies.length; guard++) {
+    const copy = byId.get(id);
+    if (!copy) return false;
+    // What it builds on as recorded when it was made: a file's name can be changed by hand.
+    const parent: string | null | undefined = state.parents?.[id];
+    if (parent === null || (!state.parents && copy.kind === "full")) return true;
+    id = parent;
+  }
+  return false;
+}
+
 /** Folders a sync service watches. Pompom's plain working files must never be in one. */
 const SYNCED = [
   `${sep}Library${sep}Mobile Documents${sep}`,
@@ -271,17 +289,26 @@ const SYNCED = [
 /**
  * A private folder in the cache for unencrypted working files: owner-only, not a link, and outside
  * the vault, the backup folder and any synced folder, so nothing unencrypted is ever mirrored.
- * Leftovers from work a crash interrupted are removed.
+ * Files left over from work a crash interrupted are removed.
  */
 export function privateWork(cacheDir: string, root: string, name: string): string {
   // On a new Mac the cache is not there yet: made owner-only, then checked like any other.
   // Checked as private, with no folder above it others can change, before anything is written.
   makePrivateDir(cacheDir);
-  const cache = realpathSync(cacheDir);
-  const vault = realpathSync(root);
+  // As the disk spells each name: a Mac takes Cache and cache for one folder, so paths that differ
+  // only in case are the same place.
+  const real = realpathSync.native;
+  const cache = real(cacheDir);
+  const vault = real(root);
   const named = join(dirname(vault), BACKUPS);
   // Where the backup folder really is, if it is a link to somewhere else.
-  const backups = [named, ...(existsSync(named) ? [realpathSync(named)] : [])];
+  const backups = [named];
+  if (existsSync(named)) {
+    backups.push(real(named));
+    // Each vault's own folder in it may be such a link too.
+    for (const f of readdirSync(named, { withFileTypes: true }))
+      if (!f.isFile() && existsSync(join(named, f.name))) backups.push(real(join(named, f.name)));
+  }
   // Compared as the system compares names (Windows ignores case), a drive's own folder included.
   const within = (a: string, b: string) => inside(b, a);
   const folded = (p: string) => (sep === "\\" ? p.toLowerCase() : p);
@@ -294,15 +321,26 @@ export function privateWork(cacheDir: string, root: string, name: string): strin
       "Pompom's cache is in the vault, the backup folder or a synced folder: unencrypted records would be synced, so nothing is done.",
     );
   const work = join(cache, name);
+  // This folder is emptied below: never when the vault or its copies are in it.
+  if ([vault, ...backups].some((p) => within(p, work)))
+    throw new Error(
+      `The vault or its backups are in ${work}, which Pompom empties as it works, so nothing is done.`,
+    );
   const st = lstatSync(work, { throwIfNoEntry: false });
   if (st && (st.isSymbolicLink() || !st.isDirectory()))
     throw new Error(`${work} is not a plain folder, so nothing unencrypted is written there.`);
   makePrivateDir(work);
-  if (realpathSync(work) !== work || unsafe(work))
+  if (real(work) !== work || unsafe(work))
     throw new Error(`${work} is not where it seems, so nothing unencrypted is written there.`);
-  for (const f of readdirSync(work)) rmSync(join(work, f), { force: true, recursive: true });
+  // Only the files Pompom makes here, by their names: the vault or another disk may be mounted at
+  // this folder, or at one in it.
+  for (const f of readdirSync(work, { withFileTypes: true }))
+    if (!f.isDirectory() && WORK_FILE.test(f.name)) rmSync(join(work, f.name), { force: true });
   return work;
 }
+
+/** The working files of a backup and a restore, with what SQLite and git put beside them. */
+const WORK_FILE = /^(records|history|restore)-[0-9a-f]{12}\.(db|bundle)([-.][a-z]+)?$/;
 
 /** Flush a folder, so names just made, renamed or removed in it survive a power cut. */
 function flushFolder(dir: string): void {
@@ -401,12 +439,13 @@ export function makeBackup(
       }
       const sorted = (r: Record<string, string>) => JSON.stringify(Object.entries(r).sort());
       const sameRefs = !!state && sorted(state.refs) === sorted(refs);
-      if (!o.force && state && state.recordsHash === recordsHash && sameRefs)
+      const folder = backupFolder(d.root, d.vaultId);
+      const lastThere = !!state && chainThere(listBackups(folder), state);
+      // Unchanged is enough only while the last copy can still be put back.
+      if (!o.force && state && lastThere && state.recordsHash === recordsHash && sameRefs)
         return { file: null, reason: "Nothing changed since the last copy." };
       // The first copy of each day holds all of history; later ones only what is new since the
-      // last, which must still be there to build on.
-      const folder = backupFolder(d.root, d.vaultId);
-      const lastThere = !!state && listBackups(folder).some((b) => b.id === state?.last);
+      // last, which must still be there to build on, with all that one builds on.
       const full = !state || !lastThere || state.fullDay !== dayOf(now);
       const known: string[] = [];
       if (!full && state)

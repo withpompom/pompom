@@ -64,6 +64,8 @@ const WRAPPERS = new Set([
   // untilRead: a read that fails is asked again, or rejects its own promise, which both of Today's
   // uses handle (18 December 2026).
   "apps/web/src/TodayPage.tsx:untilRead",
+  // And the words left behind, kept and counted as unsaved if they are refused (19 December 2026).
+  "apps/web/src/typed-ahead.ts:untilRead",
 ]);
 /** Callers whose result is the arrows' promises, judged where that result goes. */
 const PASSERS = new Set(["map", "flatMap"]);

@@ -19,9 +19,22 @@ import type { Context } from "./context.ts";
 import { AUTHOR, fileFor, WRITE } from "./file-commands.ts";
 import { madePublicRefusal, putBackRefusal, replaceLines } from "./history-commands.ts";
 import {
+  blocksNow,
+  isAgentName,
+  openBefore,
+  openRun,
+  runsIn,
+  standingOf,
+  versionAt,
+  type Was,
+  wasOf,
+} from "./margin-runs.ts";
+import {
   claimedProperties,
   propertiesBack,
+  propertiesEdit,
   propertiesRefusal,
+  recordedAt,
   settingsAt,
 } from "./property-put-back.ts";
 
@@ -47,8 +60,12 @@ const STEPS = 8;
 const CLAIMED = 100_000;
 /** How many checkpoint steps' answers are kept between asks. */
 const CACHED = 300;
+/** How many runs of an agent's saves, older than the checkpoint compared with, are looked at. */
+const RUNS = 20;
 /** Who wrote what in one checkpoint step, kept per (commit before, commit, path, author). */
 const stepClaims = new Map<string, [string, string][] | null>();
+/** The most characters compared in one ask to find what older runs left; what is kept costs none. */
+const COMPARED = 2_500_000;
 
 /** The most work (characters looked through, plus places found) spent on one version's blocks. */
 const WORK = 4_000_000;
@@ -113,8 +130,6 @@ function notText(now: Buffer, was: Buffer | null): string | undefined {
     ? undefined
     : "This note, or its earlier version, is not plain text that can be put back exactly.";
 }
-/** A block's earlier text is sent for a put-back only up to this many characters. */
-const KEPT = 4000;
 const NOTES_LISTED = 8;
 /** Distinct anchors, and reminders, the margin looks at for one note. */
 const ANCHORS = 500;
@@ -122,9 +137,6 @@ const ANCHORS = 500;
 const SHOWN_IN = 2000;
 const REMINDERS = 200;
 
-/** Checkpoints name authors for display ("You", "Another app"); saves use the plain names. */
-const isAgentName = (author: string) =>
-  !["you", "another app", "pompom"].includes(author.toLowerCase());
 const byOf = (author: string): ChangedBy =>
   author.toLowerCase() === "you" || author.toLowerCase() === "pompom"
     ? "you"
@@ -137,6 +149,41 @@ function contentLine(b: DiffBlock): number {
   const lead = b.text.match(/^(?:[ \t]*\r?\n)*/)?.[0].split("\n").length ?? 1;
   return b.lines.from + Math.min(lead - 1, b.lines.to - b.lines.from);
 }
+
+/** What a put-back would write in a block's place, as a hash: nothing, for one it takes out. */
+const backOf = (words: string) => sha256(Buffer.from(words, "utf8"));
+const TOO_SOON =
+  "The newest saves of this note are not in its history yet, so your own words could be lost. Try again in a few minutes.";
+
+/** What a margin says of a block that changed, whoever changed it. */
+function standing(
+  after: DiffBlock,
+  was: Was,
+  /** The Private rule's reason: nothing is said of it where no words would come back. */
+  hidden: string | undefined,
+  /** A reason that holds for a block taken out too. */
+  unsure: string | undefined,
+) {
+  const refused = unsure ?? (was.before !== null ? hidden : undefined);
+  return {
+    line: contentLine(after),
+    lines: after.lines,
+    ...was,
+    after: after.text,
+    ...(was.kind === "moved" || (was.kind !== "added" && was.before === null)
+      ? {}
+      : { back: backOf(was.before ?? "") }),
+    ...(refused ? { refused } : {}),
+  };
+}
+
+/** Whether a put-back of `insert` would take words someone saved before the agent's, not in history yet. */
+const tooSoon = (found: ReturnType<typeof openBefore>, after: DiffBlock, insert: string) =>
+  found === "all" || [...(found.get(after.text) ?? [])].some((words) => words !== insert);
+/** An older change whose words stood twice in the note since: whose each is cannot be sure. */
+const TWICE =
+  "The same words have stood elsewhere in this note since, so Pompom cannot be sure which are whose. Change them by hand.";
+const UNSURE = { twice: TWICE, soon: TOO_SOON };
 
 const change = z.object({
   /** The line (from 1) the block's words start on, in the note as saved. */
@@ -151,9 +198,32 @@ const change = z.object({
   before: z.string().nullable(),
   /** The block as saved now, so a put-back is only made over the same words. */
   after: z.string(),
+  /** What a put-back of it writes, as a hash: given with it, nothing else is ever written. */
+  back: z.string().optional(),
   /** Why it may not be put back (the Private rule), in plain words; left out when it may. */
   refused: z.string().optional(),
+  /** For a change not yours: the same for as long as it stands, so a screen can keep what was seen. */
+  id: z.string().optional(),
+  /** The checkpoint this change is compared with, when it is an older one than the note's. */
+  from: z
+    .object({
+      commit: z.string(),
+      at: z.number(),
+      /** The end of that agent's saves: their last checkpoint, or "open:" and a number for saves not in one yet. */
+      until: z.string(),
+    })
+    .optional(),
 });
+
+/**
+ * A change's id: whose it is, its words, the checkpoint that agent's saves started from (so the same
+ * words written again after a change of the user's are a new change), and which block with those words.
+ */
+const changeId = (author: string | null, text: string, start: string, twin: string) =>
+  sha256(Buffer.from(`${author ?? ""}\u0000${start}\u0000${twin}\u0000${text}`, "utf8")).slice(
+    0,
+    20,
+  );
 
 /** A property an agent changed that is still as it left it (docs/props-agent-line-plan.md). */
 const propertyChange = z.object({
@@ -195,6 +265,18 @@ export const margin = defineCommand({
       .string()
       .optional()
       .describe("An agent's changes up to this checkpoint have been seen: not marked"),
+    unseen: z.coerce
+      .number()
+      .int()
+      .min(0)
+      .optional()
+      .describe(
+        "Also agents' changes since this time (in milliseconds) that nobody has looked at, whatever was saved after them",
+      ),
+    seenProperties: z
+      .string()
+      .optional()
+      .describe("An agent's property changes up to this checkpoint have been seen: not listed"),
   }),
   output: z.object({
     path: z.string(),
@@ -205,6 +287,8 @@ export const margin = defineCommand({
     /** The newest checkpoint of the note: an agent's changes up to it count as seen once looked at. */
     tip: z.string().nullable(),
     changes: z.array(change),
+    /** Older changes of agents' are still to be compared: asked again, the margin has more of them. */
+    more: z.boolean().optional(),
     /** The agents' property changes since the checkpoint still standing, field by field. */
     properties: z.array(propertyChange),
     /** Why the properties' Undo may not be done (the Private rule), in plain words. */
@@ -245,7 +329,7 @@ export const margin = defineCommand({
   forAgents: "use",
   clients: ["cli", "browser"],
   needsVault: true,
-  async run(ctx, { note, since, seen }) {
+  async run(ctx, { note, since, seen, unseen, seenProperties }) {
     const path = fileFor(ctx, note);
     const writer = ctx.writer();
     // One bounded read of the file as it is: too big to read here at all means no marks, and a
@@ -279,18 +363,73 @@ export const margin = defineCommand({
     // The checkpoint to compare with: the one asked for, or the last one before any agent's
     // changes that have not been seen, so those show until looked at.
     const log = await ctx.history().log(path, 200);
+    /** The agents' changes seen already: up to this place in the log (-1: none, or not in it). */
+    const placeOf = (commit: string | undefined) =>
+      commit ? log.findIndex((l) => l.commit.startsWith(commit)) : -1;
+    const seenAt = placeOf(seen);
+    /** The last checkpoint before any agent's changes not seen, where those up to `at` are. */
+    const beforeAgents = (at: number) => {
+      let i = 0;
+      while (i < log.length && (at < 0 || i < at) && isAgentName(log[i]?.author ?? "")) i++;
+      return log[i] ?? log[log.length - 1];
+    };
+    /** The checkpoint an author's saves in a row, up to the one at `i`, started from. */
+    const startOf = (i: number, author: string) => {
+      let j = i + 1;
+      while (j < log.length && j !== seenAt && log[j]?.author === author) j++;
+      return log[j]?.commit ?? "";
+    };
+    /** Who wrote what between two versions, by each block's words and place among the same words. */
+    const claim = (
+      before: string | "big",
+      after: string | "big",
+      author: string,
+    ): [string, string][] | null => {
+      if (before === "big" || after === "big") return null;
+      if (before.length > CLAIMED || after.length > CLAIMED) return null;
+      const places = new Occurrences(after);
+      const out: [string, string][] = [];
+      const step = diffNotes(before, after);
+      for (const b of step.blocks)
+        if (b.type === "added" || b.type === "changed") {
+          const k = places.key(b.after);
+          if (k === null) return null;
+          out.push([k, author]);
+        }
+      return out;
+    };
+    /** The same between two checkpoints, worked out once. */
+    const claimBetween = async (prev: string, commit: string, author: string) => {
+      const id = `${prev}:${commit}:${path}:${author}`;
+      let claims = stepClaims.get(id);
+      if (claims === undefined) {
+        const a = await ctx.history().showWithin(prev, path, CLAIMED);
+        const b = await ctx.history().showWithin(commit, path, CLAIMED);
+        claims =
+          a !== "big" && b !== "big"
+            ? claim(a?.toString("utf8") ?? "", b?.toString("utf8") ?? "", author)
+            : null;
+        stepClaims.set(id, claims);
+        if (stepClaims.size > CACHED) stepClaims.delete(stepClaims.keys().next().value as string);
+      }
+      return claims;
+    };
     let from = since ? log.find((l) => l.commit.startsWith(since)) : undefined;
     // A checkpoint pinned further back than the log reaches falls back to the usual one.
-    if (!from && log.length) {
-      const seenAt = seen ? log.findIndex((l) => l.commit.startsWith(seen)) : -1;
-      let i = 0;
-      while (i < log.length && (seenAt < 0 || i < seenAt) && isAgentName(log[i]?.author ?? "")) i++;
-      from = log[i] ?? log[log.length - 1];
-    }
+    from ??= beforeAgents(seenAt);
 
+    /** Why words of a version may not come back into the note as it is now. */
+    const refusedFrom = (v: Awaited<ReturnType<typeof versionAt>>) =>
+      v.bytes === "big"
+        ? "Its earlier version is too large to put back from."
+        : (notText(bytes, v.bytes) ??
+          putBackRefusal(ctx, path, bytes, v.bytes, v.settings, v.recorded));
     const changes: z.infer<typeof change>[] = [];
     const properties: z.infer<typeof propertyChange>[] = [];
     let propertiesRefused: string | undefined;
+    /** The checkpoint whose step gave a change its agent, by the change's first line. */
+    const byStep = new Map<number, string>();
+    const times = new Map<string, number>();
     // The checkpoint's text, read only up to the limit: a bigger one is not compared.
     const fromBytes = from ? await ctx.history().showWithin(from.commit, path, CLAIMED * 4) : null;
     if (from && fromBytes !== "big") {
@@ -299,7 +438,7 @@ export const margin = defineCommand({
       // Who wrote what: each step of the note's story since then names its author, matched to the
       // block it left by its words and its place among blocks with the same words. What no step
       // claims was written by you, unless a step was left unread: then it is not known.
-      const owners = new Map<string, string>();
+      const owners = new Map<string, { author: string; start: string; step: string | undefined }>();
       let unknown = false;
       const steps = log.slice(0, log.indexOf(from)).reverse();
       // The steps nearest the checkpoint are read; the rest only count when someone else wrote them.
@@ -314,27 +453,11 @@ export const margin = defineCommand({
       const saved = (v: { id: number; hash: string | null }) =>
         v.hash ? records.contentWithin(v.id, CLAIMED) : null;
       const textOf = (b: Buffer | null | "big") => (b === "big" ? b : (b?.toString("utf8") ?? ""));
-      const claim = (
-        before: string | "big",
-        after: string | "big",
-        author: string,
-      ): [string, string][] | null => {
-        if (before === "big" || after === "big") return null;
-        if (before.length > CLAIMED || after.length > CLAIMED) return null;
-        const places = new Occurrences(after);
-        const out: [string, string][] = [];
-        const step = diffNotes(before, after);
-        for (const b of step.blocks)
-          if (b.type === "added" || b.type === "changed") {
-            const k = places.key(b.after);
-            if (k === null) return null;
-            out.push([k, author]);
-          }
-        return out;
-      };
-      const take = (claims: [string, string][] | null) => {
+      const take = (claims: [string, string][] | null, at: number, writer: string) => {
         if (!claims) unknown = true;
-        else for (const [k, who] of claims) owners.set(k, who);
+        else
+          for (const [k, author] of claims)
+            owners.set(k, { author, start: startOf(at, writer), step: log[at]?.commit });
       };
       // Checkpoints by another author: the change from the checkpoint before to that one.
       const commits = [from, ...newer];
@@ -342,19 +465,7 @@ export const margin = defineCommand({
         const c = commits[i];
         if (!c || byOf(c.author) === "you") continue;
         const prev = (commits[i - 1] as { commit: string }).commit;
-        const id = `${prev}:${c.commit}:${path}:${c.author}`;
-        let claims = stepClaims.get(id);
-        if (claims === undefined) {
-          const a = await ctx.history().showWithin(prev, path, CLAIMED);
-          const b = await ctx.history().showWithin(c.commit, path, CLAIMED);
-          claims =
-            a !== "big" && b !== "big"
-              ? claim(a?.toString("utf8") ?? "", b?.toString("utf8") ?? "", c.author)
-              : null;
-          stepClaims.set(id, claims);
-          if (stepClaims.size > CACHED) stepClaims.delete(stepClaims.keys().next().value as string);
-        }
-        take(claims);
+        take(await claimBetween(prev, c.commit, c.author), log.indexOf(c), c.author);
       }
       for (let i = 0; i < open.length; i++) {
         const v = open[i];
@@ -364,48 +475,48 @@ export const margin = defineCommand({
         // The last read save is followed by the unread ones, so its result is not known.
         const after = next ? textOf(saved(next)) : more ? null : text;
         if (after === null) unknown = true;
-        else take(claim(before, after, v.author));
+        else take(claim(before, after, v.author), -1, v.author);
       }
       const places = new Occurrences(text);
-      // The Private rule for a put-back: the same check History's restore makes.
-      const then = from
-        ? await ctx.history().showWithin(from.commit, "pompom.yaml", 1024 * 1024)
-        : null;
-      const refused =
-        notText(bytes, fromBytes) ??
-        putBackRefusal(ctx, path, bytes, fromBytes, then === "big" ? "unknown" : then);
+      // The Private rule for a put-back: the same check the put-back makes.
+      const refused = refusedFrom(await versionAt(ctx, path, from.commit));
+      const found = openBefore(ctx, path, text);
       for (const b of d.blocks) {
         if (b.type !== "added" && b.type !== "changed" && b.type !== "moved") continue;
         const after = b.after;
         const key = places.key(after);
-        const author =
-          (key === null ? undefined : owners.get(key)) ?? (unknown || key === null ? null : "you");
-        // A block that only moved is reported as moved, with nothing to put back.
-        const kind =
-          b.type === "added"
-            ? "added"
-            : b.type === "moved" && !b.parts?.length
-              ? "moved"
-              : "changed";
-        const beforeText = b.type === "changed" || b.type === "moved" ? b.before.text : null;
+        const owner = key === null ? undefined : owners.get(key);
+        const author = owner?.author ?? (unknown || key === null ? null : "you");
         const by = author === null ? "unknown" : byOf(author);
-        const before =
-          kind !== "moved" && beforeText !== null && beforeText.length <= KEPT ? beforeText : null;
+        const start = owner?.start ?? "";
+        const same = `${author}\u0000${start}\u0000${after.text}`;
+        const nth = times.get(same) ?? 0;
+        times.set(same, nth + 1);
+        if (by === "agent" && owner?.step) byStep.set(after.lines.from, owner.step);
         changes.push({
-          line: contentLine(after),
-          lines: after.lines,
-          kind,
+          ...standing(
+            after,
+            wasOf(b),
+            refused,
+            tooSoon(found, after, b.type === "added" ? "" : b.before.text) ? TOO_SOON : undefined,
+          ),
           by,
           ...(by === "agent" ? { name: author as string } : {}),
-          before,
-          after: after.text,
-          ...(refused && before !== null ? { refused } : {}),
+          ...(by === "agent" || by === "unknown"
+            ? { id: changeId(author, after.text, start, nth ? `${nth}` : "") }
+            : {}),
         });
       }
       // The agents' property changes, from every step since the checkpoint (property-put-back.ts):
       // the same reading the put-back makes, so the line and its Undo never disagree.
       const claims = await claimedProperties(ctx, path, from, log, text);
-      for (const c of claims)
+      // Those looked at are not listed again; the rest say the whole of what their Undo takes back.
+      const unseenFrom = seenProperties && !since ? beforeAgents(placeOf(seenProperties)) : from;
+      const listed =
+        unseenFrom && unseenFrom !== from
+          ? new Set((await claimedProperties(ctx, path, unseenFrom, log, text)).map((c) => c.field))
+          : undefined;
+      for (const c of claims.filter((c) => !listed || listed.has(c.field)))
         properties.push({
           field: c.field,
           kind: c.kind,
@@ -427,6 +538,59 @@ export const margin = defineCommand({
           propertiesRefused = error.message;
         }
       }
+    }
+
+    // The agents' changes nobody has looked at, however far back: saves of the user's, Pompom's own and
+    // another app's do not hide them (17 December 2026). Each is compared with the checkpoint before
+    // that agent's saves, so a put-back takes back only them, never words of the user's from before
+    // or after. The newest first: the last to write a block has it.
+    let more = false;
+    if (unseen !== undefined && from) {
+      const blocks = blocksNow(text);
+      const taken = new Set<number>();
+      const compared = new Set<string>();
+      const stands: z.infer<typeof change>[] = [];
+      let read = 0;
+      for (const run of runsIn(log, openRun(ctx, path, text), unseen, seenAt, RUNS)) {
+        if (read > COMPARED) {
+          more = true;
+          break;
+        }
+        // Each takes a moment on a long note: a save or a page never waits for them all.
+        await new Promise((r) => setImmediate(r));
+        const got = await standingOf(ctx, path, text, log, run, blocks);
+        if (!got) continue;
+        read += got.read;
+        for (const c of run.commits) compared.add(c);
+        const mine = got.standing.filter((s) => !taken.has(s.after.lines.from));
+        if (!mine.length) continue;
+        const refused = refusedFrom(await versionAt(ctx, path, run.prev.commit));
+        for (const { after, was, twin, unsure } of mine) {
+          taken.add(after.lines.from);
+          stands.push({
+            ...standing(after, was, refused, unsure && UNSURE[unsure]),
+            by: "agent",
+            name: run.author,
+            id: changeId(run.author, after.text, run.prev.commit, twin),
+            from: { ...run.prev, until: run.until },
+          });
+        }
+      }
+      // What was worked out since the checkpoint alone gives way: the same block, and one taken for
+      // an agent's by its words when the agent's own is elsewhere.
+      const looked = new Set(seenAt < 0 ? [] : log.slice(seenAt).map((l) => l.commit));
+      const rest = changes
+        .filter((c) => !taken.has(c.lines.from))
+        // Looked at before ids were kept, by the checkpoint up to which all was.
+        .filter((c) => c.by !== "agent" || !looked.has(byStep.get(c.lines.from) ?? ""))
+        .map((c) => {
+          const step = byStep.get(c.lines.from);
+          if (!step || !compared.has(step)) return c;
+          const { name: _name, id: _id, ...own } = c;
+          return { ...own, by: "you" as const };
+        });
+      changes.splice(0, changes.length, ...rest, ...stands);
+      changes.sort((a, b) => a.line - b.line);
     }
 
     // Links to a heading or a block of this note, from other notes, by the line they land on.
@@ -540,6 +704,7 @@ export const margin = defineCommand({
       checkpoint: from ? { commit: from.commit, at: from.at } : null,
       tip: log[0]?.commit ?? null,
       changes,
+      ...(more ? { more } : {}),
       properties,
       ...(propertiesRefused ? { propertiesRefused } : {}),
       linksHere,
@@ -584,6 +749,18 @@ export const marginPutBack = defineCommand({
       .string()
       .regex(/^[0-9a-f]{40}$/)
       .describe("The checkpoint the margin compared with"),
+    until: z
+      .string()
+      .regex(/^(?:[0-9a-f]{40}|open:\d+)$/)
+      .optional()
+      .describe("The end of the agent's saves the change came from, as the margin gave it"),
+    back: z
+      .string()
+      .regex(/^[0-9a-f]{64}$/)
+      .optional()
+      .describe(
+        "The change's `back` as the margin gave it. Refused if anything else would be written",
+      ),
   }),
   output: z.object({
     path: z.string(),
@@ -597,7 +774,7 @@ export const marginPutBack = defineCommand({
   forAgents: "ask",
   clients: ["cli", "browser"],
   needsVault: true,
-  async run(ctx, { note, block, base, since }) {
+  async run(ctx, { note, block, base, since, until, back }) {
     const path = fileFor(ctx, note);
     const w = ctx.writer();
     // Read here, through the safe-write path and within the limit: never text sent by a screen.
@@ -618,25 +795,55 @@ export const marginPutBack = defineCommand({
     const unexact = notText(bytes, was);
     if (unexact) throw new CommandError("refused", unexact);
     const [, a, z] = BLOCK.exec(block) as RegExpExecArray;
-    const d = diffNotes(was?.toString("utf8") ?? "", text);
-    const hit = d.blocks.find(
-      (b) =>
-        (b.type === "added" || b.type === "changed") &&
-        b.after.lines.from === Number(a) &&
-        b.after.lines.to === Number(z),
-    );
-    if (!hit || (hit.type !== "added" && hit.type !== "changed"))
-      throw new CommandError("not_found", "That block has not changed since then.");
-    const insert = hit.type === "added" ? "" : hit.before.text;
-    const next = replaceLines(text, hit.after.lines.from, hit.after.lines.to, insert);
+    const there = (b: DiffBlock) => b.lines.from === Number(a) && b.lines.to === Number(z);
+    const gone = () => new CommandError("not_found", "That block has not changed since then.");
+    let lines: { from: number; to: number };
+    let insert: string;
+    let added: boolean;
+    if (until) {
+      // An agent's change from further back: worked out again exactly as the margin did for its
+      // card, so what is written is what the card says.
+      const log = await ctx.history().log(path, 200);
+      const run = { prev: { commit: since, at: 0 }, until };
+      const got = await standingOf(ctx, path, text, log, run, blocksNow(text));
+      const hit = got?.standing.find((s) => there(s.after));
+      if (!hit) throw gone();
+      if (hit.unsure) throw new CommandError("refused", UNSURE[hit.unsure]);
+      added = hit.was.kind === "added";
+      if (!added && hit.was.before === null)
+        throw new CommandError("refused", "That block is too long to put back from here.");
+      insert = hit.was.before ?? "";
+      lines = hit.after.lines;
+    } else {
+      const d = diffNotes(was?.toString("utf8") ?? "", text);
+      const hit = d.blocks.find(
+        (b) => (b.type === "added" || b.type === "changed") && there(b.after),
+      );
+      if (!hit || (hit.type !== "added" && hit.type !== "changed")) throw gone();
+      added = hit.type === "added";
+      insert = hit.type === "added" ? "" : hit.before.text;
+      lines = hit.after.lines;
+      if (tooSoon(openBefore(ctx, path, text), hit.after, insert))
+        throw new CommandError("refused", TOO_SOON);
+    }
+    // Only what the card said is ever written, whatever was saved or checkpointed since it was drawn.
+    if (back !== undefined && back !== backOf(insert))
+      throw new CommandError("conflict", `${path} changed since the margin looked. Look again.`);
+    const next = replaceLines(text, lines.from, lines.to, insert);
     // The Private rule, on the note as it would be after: the words as they stood then, and the note
     // never made public by it.
     const after = Buffer.from(next, "utf8");
     const refusal =
       (insert === ""
         ? undefined
-        : putBackRefusal(ctx, path, after, was, await settingsAt(ctx, since))) ??
-      madePublicRefusal(ctx, path, after, bytes);
+        : putBackRefusal(
+            ctx,
+            path,
+            after,
+            was,
+            await settingsAt(ctx, since),
+            await recordedAt(ctx, path, since),
+          )) ?? madePublicRefusal(ctx, path, after, bytes);
     if (refusal) throw new CommandError("refused", refusal);
     let r: ReturnType<typeof w.write>;
     try {
@@ -645,7 +852,7 @@ export const marginPutBack = defineCommand({
         content: next,
         expected,
         author: AUTHOR,
-        reason: hit.type === "added" ? "Took out an added block" : "Put back a block",
+        reason: added ? "Took out an added block" : "Put back a block",
         mayOpen: "put back",
       });
     } catch (error) {
@@ -655,7 +862,7 @@ export const marginPutBack = defineCommand({
     }
     await ctx.checkpoint([path], {
       author: AUTHOR,
-      message: `${hit.type === "added" ? "Took out an added block of" : "Put back a block of"} ${path.slice(path.lastIndexOf("/") + 1).replace(/\.md$/i, "")}`,
+      message: `${added ? "Took out an added block of" : "Put back a block of"} ${path.slice(path.lastIndexOf("/") + 1).replace(/\.md$/i, "")}`,
       contents: new Map([[path, Buffer.from(next, "utf8")]]),
     });
     return { path, base: r.hash, text: next };
@@ -748,6 +955,7 @@ export const marginPutBackProperties = defineCommand({
         author: AUTHOR,
         reason: "Put back properties",
         mayOpen: "put back",
+        edits: [propertiesEdit(text, next)],
       });
     } catch (error) {
       if (error instanceof WriteConflict)

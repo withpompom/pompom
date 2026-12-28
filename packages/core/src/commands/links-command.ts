@@ -9,6 +9,8 @@ import { propertyWords } from "../markdown/remark-obsidian.ts";
 import { matchingNotes } from "../search/search.ts";
 import type { SearchIndex } from "../search/store.ts";
 import { backlinkRows } from "../tables/backlink-row.ts";
+import { taskBacklinks } from "../tasks/day-backlinks.ts";
+import { shownWords } from "../tasks/shown-words.ts";
 import { clashKey, hasHiddenPart, isStagingPath } from "../vault/paths.ts";
 import { sha256 } from "../write/records.ts";
 import { AUTHOR } from "./author.ts";
@@ -188,6 +190,11 @@ export const links = defineCommand({
       .default(200)
       .describe("How many backlinks to list"),
     mentions: z.boolean().default(true).describe("Also find unlinked mentions"),
+    /** Asked by Today and a day's page alone, which have the To do card beside the links. */
+    withoutTodo: z
+      .boolean()
+      .default(false)
+      .describe("For a day: leave out, and count, the open tasks its To do lists"),
   }),
   output: z.object({
     note: z.string(),
@@ -216,6 +223,8 @@ export const links = defineCommand({
      * showing"): said beside the count (review of the Echoes section, 21 November 2026).
      */
     echoed: z.number().optional(),
+    /** A day's backlinks left out because its To do card lists them: open tasks due that day. */
+    inTodo: z.number().optional(),
     /** The passages shown in this note's own Echoes section, said in its header as "6 echoes"
      *  (24 November 2026: "how about just '6 echoes'?"). */
     echoes: z.number().optional(),
@@ -226,7 +235,7 @@ export const links = defineCommand({
   forAgents: "use",
   clients: ["cli", "browser"],
   needsVault: true,
-  run(ctx, { note: name, limit, mentions: findMentions }) {
+  run(ctx, { note: name, limit, mentions: findMentions, withoutTodo }) {
     const idx = ctx.index();
     // A note not read yet has no links in the index: its page shows none until it is (Part D).
     const note = findNoteOrFile(ctx, name);
@@ -254,15 +263,26 @@ export const links = defineCommand({
     // Passages this note already shows through its embeds are left out of its backlinks, before
     // counting and paging (night filing, no double showing).
     const covered = coveredBacklinks(idx, (p) => readText(ctx, p), note);
-    const isCovered = (b: { path: string; line: number }) =>
+    const echoed = (b: { path: string; line: number }) =>
       covered.some((c) => c.from === b.path && c.line === b.line);
+    // On a day's page, the open tasks its To do card lists are there and not here as well.
+    // One already left out as an echo is counted there.
+    const inTodo = (withoutTodo ? taskBacklinks(idx, (p) => readText(ctx, p), note) : []).filter(
+      (t) => !echoed({ path: t.from, line: t.line }),
+    );
+    const todoLinks = new Set(inTodo.map((t) => t.link));
+    const todoTasks = new Set(inTodo.map((t) => `${t.task}\0${t.from}`)).size;
+    const isCovered = (b: { link: number; path: string; line: number }) =>
+      echoed(b) || todoLinks.has(b.link);
+    const left = covered.length + inTodo.length;
     // The first page of backlinks comes sorted from SQLite, and the full count separately.
     const back = (
       idx.db
         .prepare(
-          "select n.id, n.path, l.raw, l.line, l.source, l.embed, l.target, l.anchor, l.display from links l join notes n on n.id = l.src where l.dest = ? and l.status = 'ok' and n.id != ? order by n.path, l.line limit ?",
+          "select l.rowid link, n.id, n.path, l.raw, l.line, l.source, l.embed, l.target, l.anchor, l.display from links l join notes n on n.id = l.src where l.dest = ? and l.status = 'ok' and n.id != ? order by n.path, l.line limit ?",
         )
-        .all(note.path, note.id, limit + covered.length) as {
+        .all(note.path, note.id, limit + left) as {
+        link: number;
         id: number;
         path: string;
         raw: string;
@@ -281,7 +301,7 @@ export const links = defineCommand({
         idx.db
           .prepare("select count(*) n from links where dest = ? and status = 'ok' and src != ?")
           .get(note.path, note.id) as { n: number }
-      ).n - covered.length;
+      ).n - left;
     // Each linking note is read at most once, and only when a link is in no paragraph of its own.
     const texts = new Map<string, string | undefined>();
     const textOfNote = (path: string) => {
@@ -328,11 +348,14 @@ export const links = defineCommand({
       backlinks,
       backlinkCount,
       ...(covered.length ? { echoed: covered.length } : {}),
+      ...(todoTasks ? { inTodo: todoTasks } : {}),
       ...(echoes ? { echoes } : {}),
       unlinked,
     };
   },
-  scoped({ scope }, { note, limit, mentions: findMentions }) {
+  scoped({ scope }, { note, limit, mentions: findMentions, withoutTodo }) {
+    if (withoutTodo)
+      throw new CommandError("refused", "Leaving out the day's To do needs Private access.");
     return scope.links(note, { limit, mentions: findMentions });
   },
   format: (o) => {
@@ -343,8 +366,9 @@ export const links = defineCommand({
     ];
     for (const b of o.backlinks)
       lines.push(
-        `  ${b.from}: ${b.row ? `a row in ${b.row.in}: ` : ""}${b.text.replace(/\s+/g, " ").slice(0, 100)}`,
+        `  ${b.from}: ${b.row ? `a row in ${b.row.in}: ` : ""}${shownWords(b.text).replace(/\s+/g, " ").slice(0, 100)}`,
       );
+    if (o.inTodo) lines.push(`  ${o.inTodo} more in that day's To do`);
     lines.push("", `Links out (${o.outgoing.length})`);
     for (const l of o.outgoing)
       lines.push(
@@ -353,7 +377,7 @@ export const links = defineCommand({
     lines.push("", `Unlinked mentions (${o.unlinked.length})`);
     for (const u of o.unlinked)
       lines.push(
-        `  ${u.from}${u.line ? `:${u.line}` : ""}: ${u.row ? `a row in ${u.row.in}: ` : ""}${u.text.replace(/\s+/g, " ").slice(0, 100)}`,
+        `  ${u.from}${u.line ? `:${u.line}` : ""}: ${u.row ? `a row in ${u.row.in}: ` : ""}${shownWords(u.text).replace(/\s+/g, " ").slice(0, 100)}`,
       );
     return lines.join("\n");
   },

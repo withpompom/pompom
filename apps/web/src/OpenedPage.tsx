@@ -6,14 +6,16 @@
 
 import { Fragment, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { CommandFailed, call } from "./api.ts";
+import { CommandFailed, call, onChange } from "./api.ts";
 import { countOpen } from "./atHand.ts";
 import { Breakable } from "./breakable.tsx";
 import { copyOf, noteBrought } from "./brought.ts";
 import { Contents, type ContentsRow } from "./Contents.tsx";
 import { useContentsSlot } from "./contentsSlot.ts";
 import { showInLabel } from "./fileActions.ts";
+import { inPrivate } from "./filesGroup.ts";
 import { useLeft } from "./leftColumn.ts";
+import { drafts } from "./live/drafts.ts";
 import type { Heading } from "./live/LiveEditor.tsx";
 import { type LiveControl, LiveEditor } from "./live/LiveEditor.tsx";
 import { type OpenedPlace, openedKey, renderOpened } from "./live/opened.ts";
@@ -31,8 +33,6 @@ const lastStep = (where: string) => {
   const step = where.split(/[\\/]/).filter(Boolean).pop();
   return step && step !== "~" ? `${step}/` : "";
 };
-const inPrivate = (folder: string) => /^private(\/|$)/.test(folder.normalize("NFC").toLowerCase());
-
 /** A grant as `opened list` gives it. */
 export interface OpenedGrantRow {
   id: string;
@@ -104,6 +104,12 @@ export function OpenedPage({
           Pompom can no longer open this file: it was closed. Open it again from {NAMES.fileManager}
           , or with <code>pompom open</code> in {NAMES.terminal}.
         </p>
+        {drafts.typedIn(openedKey({ grant, file }), "").length > 0 && (
+          <p>
+            The last words you typed may not have been saved. They are kept in this browser, and are
+            offered to you when you open the file again.
+          </p>
+        )}
       </div>
     );
   if (folder !== undefined || (g.kind === "folder" && file === ""))
@@ -807,10 +813,28 @@ function OpenedFolder({ g, folder, q }: { g: OpenedGrantRow; folder: string; q?:
   /** The folder cannot be listed: nothing of it shows, its search included. */
   const [shut, setShut] = useState(false);
   const [folderPage, setFolderPage] = useState(0);
+  /** Goes up when something changed in the folder: the list and the search ask again. */
+  const [changes, setChanges] = useState(0);
+  useEffect(
+    () =>
+      onChange((c) => {
+        if (c.type === "opened" && c.grant === g.id) setChanges((n) => n + 1);
+      }),
+    [g.id],
+  );
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a change in the folder asks again.
   useEffect(() => {
     let live = true;
     call<FolderListing>("opened files", { id: g.id, ...(folder ? { folder } : {}) }).then(
-      (r) => live && setFiles(r),
+      (r) => {
+        if (!live) return;
+        setFiles(r);
+        // A folder that could not be listed a moment ago and can now.
+        setShut((was) => {
+          if (was) setProblem(undefined);
+          return false;
+        });
+      },
       (e: Error) => {
         if (!live) return;
         setProblem(e.message);
@@ -820,8 +844,9 @@ function OpenedFolder({ g, folder, q }: { g: OpenedGrantRow; folder: string; q?:
     return () => {
       live = false;
     };
-  }, [g.id, folder]);
+  }, [g.id, folder, changes]);
   useEffect(() => setQuery(q ?? ""), [q]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a change in the folder searches again.
   useEffect(() => {
     const words = query.trim();
     if (!words || shut) return setHits(undefined);
@@ -841,7 +866,7 @@ function OpenedFolder({ g, folder, q }: { g: OpenedGrantRow; folder: string; q?:
       live = false;
       clearTimeout(t);
     };
-  }, [query, g.id, folder, shut]);
+  }, [query, g.id, folder, shut, changes]);
   const { md, own, start } = useMemo(() => {
     const md = files?.files.filter((f) => /\.(md|markdown|mdown|mkd)$/i.test(f)) ?? [];
     // This folder's own files, after the folders below it (outside files plan, Navigating).

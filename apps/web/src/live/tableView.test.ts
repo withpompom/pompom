@@ -1,9 +1,11 @@
 import { EditorState } from "@codemirror/state";
 import { describe, expect, test } from "vitest";
 import {
+  carryEnds,
   carryRows,
   carryView,
   lineWords,
+  rowsWent,
   setTableView,
   type TableView,
   tableViews,
@@ -19,6 +21,48 @@ const view = (o: Partial<TableView> = {}): TableView => ({
   hidden: [],
   find: "",
   ...o,
+});
+
+describe("a cell selection's ends once rows went (Cmd-Z), 21 December 2026", () => {
+  const h = "| T |";
+  /** The rows marked after `old` became `next`, a selection from `anchor` to `head` before it. */
+  const marked = (old: string[], next: string[], anchor: number, head: number, was?: number[]) => {
+    const drawn = next.map((_, i) => i);
+    const rows = was ?? old.map((_, i) => i);
+    const ends = carryEnds(anchor, head, rows, carryRows(old, next), drawn);
+    return ends && ends.map((r) => next[r]);
+  };
+
+  test("both ends on rows that went: one row, never the two around them", () => {
+    expect(marked([h, "A", "B", "C", "D"], [h, "A", "D"], 2, 3)).toEqual(["D", "D"]);
+    expect(marked([h, "A", "B", "C", "D"], [h, "A", "D"], 3, 2)).toEqual(["D", "D"]);
+    expect(marked([h, "A", "B", "C"], [h, "A"], 2, 3)).toEqual(["A", "A"]);
+    expect(marked([h, "A", "B", "D"], [h, "A", "D"], 2, 2)).toEqual(["D", "D"]);
+  });
+
+  test("a row that was selected and is still there keeps the selection, whichever end went", () => {
+    expect(marked([h, "A", "B", "C", "D"], [h, "A", "B", "D"], 2, 3)).toEqual(["B", "B"]);
+    expect(marked([h, "A", "B", "C", "D"], [h, "A", "B", "D"], 3, 1)).toEqual(["B", "A"]);
+    expect(marked([h, "A", "B", "C", "D"], [h, "A", "D"], 1, 4)).toEqual(["A", "D"]);
+  });
+
+  test("only the header left: nothing is selected, unless the header was", () => {
+    expect(marked([h, "A"], [h], 1, 1)).toBeNull();
+    expect(marked([h, "A"], [h], 0, 1)).toEqual([h, h]);
+  });
+
+  test("in a sorted view, the nearest row is the nearest as drawn; a row Show only hides is never it", () => {
+    // Drawn C, B, A; B goes.
+    const went = carryRows([h, "A", "B", "C"], [h, "A", "C"]);
+    expect(carryEnds(2, 2, [0, 3, 2, 1], went, [0, 2, 1])).toEqual([1, 1]);
+    // A hidden: C is left.
+    expect(carryEnds(2, 2, [0, 3, 2], went, [0, 2])).toEqual([2, 2]);
+  });
+
+  test("rows that only changed places are followed; cells changed where they stand are not moved", () => {
+    expect(rowsWent([h, "B", "A", "C"], [h, "A", "B", "C"])).toEqual([0, 2, 1, 3]);
+    expect(rowsWent([h, "A", "", "C"], [h, "", "", "C"])).toEqual([0, 1, 2, 3]);
+  });
 });
 
 describe("a view held as drawn while the table changes (smart tables, step 5)", () => {

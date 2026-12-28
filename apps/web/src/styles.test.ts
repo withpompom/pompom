@@ -34,3 +34,14 @@ test("no stylesheet draws a data: picture, which the page's own policy refuses",
     expect(refused, `${name} has a data: picture the page cannot load`).toEqual([]);
   }
 });
+
+// A screen reader's words showed in the top bar, as their rule held only inside notes, the search
+// panel and the capture card (18 December 2026).
+test("words for a screen reader alone are hidden everywhere, by one rule", () => {
+  const css = readFileSync(join(import.meta.dirname, "styles.css"), "utf8").replace(
+    /\/\*[\s\S]*?\*\//g,
+    "",
+  );
+  const rules = [...css.matchAll(/([^{}]*\.sr-only[^{}]*)\{/g)].map((m) => (m[1] ?? "").trim());
+  expect(rules).toEqual([".sr-only.sr-only"]);
+});

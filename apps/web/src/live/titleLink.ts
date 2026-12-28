@@ -253,11 +253,8 @@ function offerTip(view: EditorView, target: Target): HTMLElement {
   const dom = document.createElement("button");
   dom.type = "button";
   dom.className = "title-offer";
-  // A small mark, the words in ink and the key that presses it (17 November 2026: the button
-  // was too quiet to see). Still Pompom's own control: never an agent's blue and dashed.
-  const mark = document.createElement("span");
-  mark.className = "title-mark";
-  mark.setAttribute("aria-hidden", "true");
+  // The words in ink and the key that presses it (17 November 2026: the button was too quiet to
+  // see). No mark before them: its small T read as the key to press (16 December 2026).
   const words = document.createElement("span");
   words.textContent = "Use page title";
   const key = document.createElement("kbd");
@@ -265,7 +262,7 @@ function offerTip(view: EditorView, target: Target): HTMLElement {
   key.textContent = MAC ? "⌥↵" : "Alt ↵";
   key.setAttribute("aria-hidden", "true");
   dom.setAttribute("aria-keyshortcuts", "Alt+Enter");
-  dom.append(mark, words, key);
+  dom.append(words, key);
   // The press keeps the focus where it is; a click from the keyboard works too.
   dom.addEventListener("mousedown", (e) => e.preventDefault());
   dom.addEventListener("click", () => press(view, target));

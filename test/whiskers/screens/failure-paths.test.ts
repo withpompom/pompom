@@ -20,7 +20,7 @@ const KNOWN: Record<string, number> = {
   "apps/web/src/NotePage.tsx factSource await-no-try": 3,
   "apps/web/src/NotePage.tsx findLinkHeadings await-no-try": 1,
   // Handed on: noteInUsualAccents (otherAccents.ts) asks with it, and its caller says the failure.
-  "apps/web/src/NotePage.tsx failed then-no-reject": 1,
+  "apps/web/src/NotePage.tsx otherwise then-no-reject": 1,
   "apps/web/src/NotePage.tsx findLinkTargets await-no-try": 1,
   "apps/web/src/SettingsPage.tsx check await-no-try": 1,
   "apps/web/src/SettingsPage.tsx remove await-no-try": 1,
@@ -34,9 +34,12 @@ const KNOWN: Record<string, number> = {
   "apps/web/src/fileActions.ts revealOnDisk await-no-try": 1,
   // Handed on: the [[ list catches it and then offers no Create row (editor.ts, linkCompletion).
   "apps/web/src/live/LiveEditor.tsx LiveEditor then-no-reject": 1,
+  // Handed on: carryMoved takes a refused `recent check` as not known (drafts.ts), and asks again.
+  "apps/web/src/live/LiveEditor.tsx LiveEditor await-no-try": 1,
   "apps/web/src/live/opened.ts renderOpened await-no-try": 1,
   "apps/web/src/live/opened.ts writeOpened await-no-try": 1,
-  "apps/web/src/live/tableNewRow.ts noteHost await-no-try": 1,
+  // Handed on: the fields' own submit catches it and says it beside them.
+  "apps/web/src/live/tableNewRow.ts write await-no-try": 1,
   "apps/web/src/live/tablePrivate.ts notThisNote await-no-try": 1,
   "apps/web/src/meaningBar.ts useMeaning await-no-try": 1,
 };

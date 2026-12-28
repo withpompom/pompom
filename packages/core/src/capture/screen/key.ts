@@ -150,5 +150,5 @@ export const KEY_WORDS = {
   /** The key works while Pompom runs: it starts at login as a service. */
   running: "The key works while Pompom is running.",
   // No Dock menu here: the Dock app is not switched on in 0.1 (CLAUDE.md rule 3; first-hour review, 4 Dec 2026).
-  off: "No key: capture the screen from the Captures tray, the search box or the terminal (pompom capture screen).",
+  off: "No key: turn it on in Settings, Captures, or capture from the terminal (pompom capture screen).",
 } as const;

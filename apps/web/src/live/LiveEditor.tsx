@@ -12,7 +12,9 @@ import {
   historyKeymap,
   isolateHistory,
   redo,
+  redoSelection,
   undo,
+  undoSelection,
 } from "@codemirror/commands";
 import { markdown, markdownLanguage } from "@codemirror/lang-markdown";
 import {
@@ -42,6 +44,7 @@ import { fileEmbed } from "../../../../packages/core/src/links/file-link.ts";
 import { findAnchorBlock } from "../anchors.ts";
 import {
   askBeforeReload,
+  askOver,
   CommandFailed,
   call,
   fileHref,
@@ -53,6 +56,7 @@ import {
   RELOAD_EVENT,
   type Rendered,
   reloadAskAgain,
+  reloadAskedFor,
   reloadKeepsWords,
   reloadState,
 } from "../api.ts";
@@ -75,11 +79,12 @@ import {
   wrapSelection,
 } from "../editor.ts";
 import { NOTE_ICON_ASK, type NoteIconAsk } from "../folderIcons.tsx";
-import { saverFor } from "../handover.ts";
+import { saverFor, sheetOpen } from "../handover.ts";
 import { followingTo } from "../Move.tsx";
 import { signal, typed } from "../mascot/signals.ts";
 import { attachFile, factSource, findLinkHeadings, findLinkTargets } from "../NotePage.tsx";
 import { choosePanel, droppedMarkdown } from "../openPanel.ts";
+import { besideAfter, untilRead } from "../readAgain.ts";
 import { findCursor, keepCursor, readCursor, textHash } from "../resume.ts";
 import {
   addressShown,
@@ -93,8 +98,9 @@ import {
 import type { TypedBefore } from "../typed-ahead.ts";
 import { openInNewWindow, windowHandler } from "../windowLinks.ts";
 import { loadWriting, onWriting, writingNow } from "../writingStore.ts";
+import { closingLine } from "./afterProperties.ts";
 import type { PropertyChange } from "./agentProperties.ts";
-import { assist, setAssist } from "./assist.ts";
+import { announce, assist, setAssist } from "./assist.ts";
 import {
   blockMover,
   moveSectionTo,
@@ -112,11 +118,14 @@ import {
   additions,
   additionUndoneBy,
   guardSteps,
+  redoSelectionStep,
   redoStep,
+  undoSelectionStep,
   undoStep,
   withAddition,
 } from "./captureStep.ts";
 import { clicks } from "./clicks.ts";
+import { COMPOSE_LOOK_MS, composeWait } from "./composeWait.ts";
 import { richCopy } from "./copy.ts";
 import { blockCursor } from "./cursor.ts";
 import { daysAsk, daysNow, daysSection, placeBeside } from "./daysSection.ts";
@@ -156,6 +165,7 @@ import {
   atSource,
   blankToday,
   endAtWait,
+  slashKeys,
   slashSource,
   slashSourceOf,
   writingHint,
@@ -169,6 +179,7 @@ import { listGuides } from "./listGuides.ts";
 import { listKeys } from "./listKeys.ts";
 import { listMarks } from "./listMarks.ts";
 import { listNumbers } from "./listNumbers.ts";
+import { listPasted } from "./listPaste.ts";
 import { listStarts } from "./listStarts.ts";
 import {
   embedsIn,
@@ -188,8 +199,9 @@ import {
   propertiesTo,
   putBackVia,
   remote,
-  seenTip,
+  seenOf,
   showMargin,
+  unseenFrom,
   writtenBy,
 } from "./margin.ts";
 import { markerClicks } from "./markerClicks.ts";
@@ -205,6 +217,7 @@ import {
   writeOpened,
 } from "./opened.ts";
 import { headingsForReaders } from "./outline.ts";
+import { placeFiles } from "./pictureDrop.ts";
 import { usePictureMenu } from "./pictureMenu.tsx";
 import { outlinePicture } from "./pictureOutline.ts";
 import { editorPlace, type Place, showEditorPlace } from "./place.ts";
@@ -225,7 +238,13 @@ import {
   writeOnFocus,
 } from "./resting.ts";
 import { restKeys } from "./restKeys.ts";
-import { finishRhythm, openProperties, propertiesEnd, propertiesShown } from "./rhythm.ts";
+import {
+  finishRhythm,
+  lastPropertyEnd,
+  openProperties,
+  propertiesEnd,
+  propertiesShown,
+} from "./rhythm.ts";
 import {
   addSectionAfter,
   copySectionLink,
@@ -247,8 +266,10 @@ import { loneDashLine } from "./setext.ts";
 import { nextMark, setSpelling, spelling } from "./spelling.ts";
 import { addShapes, blocksStay, choose, echoRuns, pictureTargets } from "./stay.ts";
 import { steadyLine } from "./steady.ts";
-import { openCellAt, tableEditingOn } from "./tableCell.ts";
+import { heldTable, openCellAt, tableEditingOn } from "./tableCell.ts";
+import { newRowLetsGo, newRowTyped, showNewRow, watchNewRows } from "./tableNewRow.ts";
 import { tableViews, trOf } from "./tableView.ts";
+import { difference, lineChanges } from "./textChanges.ts";
 import { titleLinks } from "./titleLink.ts";
 import { trashCard } from "./trashCard.ts";
 
@@ -525,6 +546,23 @@ const heldStill = EditorState.transactionFilter.of((tr) =>
     : tr,
 );
 
+/** Leaving, while files put in are being stored: what it waits for; and after a while, a way out. */
+const STILL_ADDING = "Adding your files, then leaving this note.";
+const LEAVE_WITHOUT =
+  "Your files are still being added, so the note stays open. Leave again to go without them.";
+const LEAVE_WITHOUT_MS = 20_000;
+/** Leaving, or Reload pressed, with words in + New row's fields: said once, then they go. */
+const ROW_NOT_ADDED =
+  "You began a new row and did not add it. Add it, or leave again to go without it.";
+const ROW_NOT_ADDED_RELOAD =
+  "You began a new row and did not add it. Add it, or press Reload again to go without it.";
+/** Lines that say what is waited for, not a problem: in ink. */
+const SAID = new Set([STILL_ADDING, ROW_NOT_ADDED, ROW_NOT_ADDED_RELOAD]);
+/** Lines after which the next leave goes: kept in view however far down the note is. */
+const ASKED = new Set([LEAVE_WITHOUT, ROW_NOT_ADDED, ROW_NOT_ADDED_RELOAD]);
+/** The class of the line above the note. */
+const noticeClass = (n: string) =>
+  `edit-notice${SAID.has(n) ? " is-said" : ""}${ASKED.has(n) ? " is-asked" : ""}`;
 /** Cmd-Z on a capture's addition, when the note is not as the addition left it. */
 const NOT_UNDONE = "Not undone: the note changed since. Undo it from History.";
 /** Where pasted files will go once stored, carried along as the text around them changes. */
@@ -551,51 +589,6 @@ let spotIds = 0;
 function frontMatterEnd(text: string): number {
   const fm = /^\uFEFF?---[ \t]*\r?\n[\s\S]*?\r?\n---[ \t]*(?:\r?\n|$)/.exec(text.slice(0, 20000));
   return fm ? fm[0].length : 0;
-}
-
-/** The smallest change that turns `from` into `to`, so the cursor and the rest stay where they are. */
-function difference(from: string, to: string) {
-  let a = 0;
-  while (a < from.length && a < to.length && from[a] === to[a]) a++;
-  let b = 0;
-  while (
-    b < from.length - a &&
-    b < to.length - a &&
-    from[from.length - 1 - b] === to[to.length - 1 - b]
-  )
-    b++;
-  return { from: a, to: from.length - b, insert: to.slice(a, to.length - b) };
-}
-
-/**
- * What turns `from` into `to`, as changes at each line that differs when the line count is the same
- * (a move rewrites links in place), else as one change; so words typed between two rewritten links
- * stay where they are when the changes are laid over them.
- */
-function lineChanges(from: string, to: string, lineSep?: string): ChangeSet {
-  const a = from.split("\n");
-  const b = to.split("\n");
-  const specs: { from: number; to: number; insert: string }[] = [];
-  if (a.length === b.length) {
-    let at = 0;
-    for (let i = 0; i < a.length; i++) {
-      const x = a[i] as string;
-      const y = b[i] as string;
-      if (x !== y) {
-        const d = difference(x, y);
-        specs.push({ from: at + d.from, to: at + d.to, insert: d.insert });
-      }
-      at += x.length + 1;
-    }
-  } else {
-    const d = difference(from, to);
-    // Its line breaks in the editor's own separator: `from` and `to` count one character per break.
-    if (d.from !== d.to || d.insert !== "")
-      specs.push({ ...d, insert: lineSep ? d.insert.split("\n").join(lineSep) : d.insert });
-  }
-  // Split by the editor's own line separator, as its own updates are: a lone "\r" in a line
-  // stays in the line (Claude's review).
-  return ChangeSet.of(specs, from.length, lineSep);
 }
 
 function headingsOf(state: EditorState, tree = syntaxTree(state)): Heading[] {
@@ -798,6 +791,8 @@ export function LiveEditor({
   if (movedTo.current && movedTo.current.from !== path) movedTo.current = undefined;
   pathNow.current = movedTo.current?.from === path ? movedTo.current.to : path;
   const [state, setState] = useState<SaveState>("saved");
+  /** Ends the watch of the rows begun in this editor (tableNewRow.ts). */
+  const unwatchRows = useRef<(() => void) | undefined>(undefined);
   /** This editor, to the tab's report of unsaved words (api.ts). */
   const editorId = useRef(`${Math.random()}`);
   /**
@@ -826,6 +821,9 @@ export function LiveEditor({
   const base = useRef<{ text: string; hash: string } | undefined>(undefined);
   /** The note as another app left it, when both changed it. */
   const [theirs, setTheirs] = useState<{ text: string; hash: string } | undefined>();
+  /** "Use the other version" is being carried out: neither choice acts until it is done. */
+  const taking = useRef(false);
+  const [takingNow, setTakingNow] = useState(false);
   const resolved = useRef(new Map<string, string | null>());
   /** Links whose note exists but whose heading or block does not: Reading draws them as missing. */
   const broken = useRef(new Set<string>());
@@ -847,7 +845,8 @@ export function LiveEditor({
   /** The next save's own words and checkpoint, for a put-back. */
   const named = useRef<{ reason: string; checkpoint?: string } | undefined>(undefined);
   const engine = useRef<{
-    flush(): Promise<Outcome>;
+    /** `byItself`: no one asked for it, so a word begun meanwhile is not written half typed. */
+    flush(byItself?: boolean): Promise<Outcome>;
     reconcile(): void;
     replace(text: string, by?: "you" | "agent" | "another app" | "unknown"): void;
   }>(undefined);
@@ -1210,20 +1209,18 @@ export function LiveEditor({
       const v = view.current;
       if (!v) return;
       const now = v.state.doc.toString();
-      const d = difference(now, inDoc(text));
-      // Line by line when no line came or went (an id added at several paragraphs' ends, as
-      // filing does): one span from the first difference to the last would take in every block
-      // between, and the drawing over them with it (19 November 2026: filed paragraphs vanished).
       const next = inDoc(text);
+      const d = difference(now, next);
+      // Only at the lines that differ (an id added at several paragraphs' ends, as filing does, or
+      // lines added in two places): one span from the first difference to the last would take in every
+      // block between, and the drawing over them with it (19 November 2026: filed paragraphs
+      // vanished; 17 December 2026: a picture, under a Chinese word being composed).
       // A capture's addition stays one span: its step remembers where its words are.
       const spanned = { ...d, insert: d.insert.split("\n").join(sep) };
-      const changes =
-        capture || v.state.doc.lines !== next.split("\n").length
-          ? spanned
-          : lineChanges(now, next, v.state.lineBreak);
+      const changes = capture ? spanned : lineChanges(now, next, v.state.lineBreak);
       // The words being read or written stay where they are on the screen while lines arrive or go
       // above them (rule 15; Move all to today writes at the top of the day's note).
-      const place = placeOf(v, d);
+      const place = placeOf(v, d, capture ? undefined : (changes as ChangeSet));
       const tr = v.state.update({
         // A capture's addition is remembered where its words are (captureStep.ts).
         ...(capture ? withAddition(v.state, spanned, capture) : { changes }),
@@ -1236,7 +1233,7 @@ export function LiveEditor({
       v.dispatch(tr);
       // Never while an input method composes: the page is not moved under its words (rule 15).
       if (place && !v.composing && !v.compositionStarted)
-        keepAt(v, tr.changes.mapPos(place.pos, 1), place.top);
+        keepAt(v, tr.changes.mapPos(place.pos, place.side), place.top);
     };
     const inGrant = opened && openedLinks(opened);
     const links: LiveLinks = {
@@ -1317,10 +1314,14 @@ export function LiveEditor({
       if (opened || !v || !cur || closed || waiting() || v.state.sliceDoc() !== cur.text) return;
       const doc = v.state.doc;
       const ask = ++marginAsk;
-      const seen = seenTip(pathNow.current);
+      const seen = seenOf(pathNow.current);
+      const unseen = unseenFrom();
       void call<MarginData>("margin", {
         note: pathNow.current,
-        ...(pinned ? { since: pinned } : seen ? { seen } : {}),
+        ...(pinned ? { since: pinned } : {}),
+        ...(seen.tip ? { seen: seen.tip } : {}),
+        ...(seen.properties ? { seenProperties: seen.properties } : {}),
+        ...(unseen === undefined ? {} : { unseen }),
       }).then(
         (d) => {
           if (closed || ask !== marginAsk || view.current !== v || v.state.doc !== doc) return;
@@ -1328,6 +1329,8 @@ export function LiveEditor({
           if (d.base !== base.current?.hash) return;
           if (!pinned && d.checkpoint) pinned = d.checkpoint.commit;
           showMargin(v, d, doc);
+          // What was compared is kept, so each ask goes further until all is told.
+          if (d.more) askMarginSoon();
         },
         () => {},
       );
@@ -1533,7 +1536,8 @@ export function LiveEditor({
           // A failed Undo too: the words are saved whatever happened (Codex review), the hash check
           // guarding against a write the answer did not report.
           const now = base.current;
-          if (view.current === v && !closed && now && textNow() !== now.text) void flush();
+          if (view.current === v && !closed && now && (textNow() !== now.text || unsettled()))
+            void flush();
           else if (view.current === v && !closed && (missed || recheck.current)) {
             missed = false;
             reconcile();
@@ -1606,7 +1610,7 @@ export function LiveEditor({
       /** What changed in the editor since this undo, so the words can come back where they are. */
       const since = { changes: ChangeSet.empty(tr.state.doc.length) };
       const back = async (why: string) => {
-        while (view.current === v && !closed && (v.composing || v.compositionStarted))
+        while (view.current === v && !closed && wordWait.waits())
           await new Promise((r) => setTimeout(r, 40));
         if (view.current === v && !closed) {
           // As no one's change: the note on disk has them still. Your own capture's words, never
@@ -1620,16 +1624,25 @@ export function LiveEditor({
         recheck.current = true;
       };
       undoing.add(since);
-      if (putting) {
-        // Another Undo or put-back is being made (an undo that came another way than Cmd-Z). What
-        // is typed while the words wait to come back is still followed (Claude's review).
-        await back("Not undone: another change was being made. Undo it from History.");
+      if (putting || waiting()) {
+        // Another Undo or put-back is being made (an undo that came another way than Cmd-Z), or the
+        // note is held for a move. What is typed while the words wait to come back is still followed
+        // (Claude's review).
+        returning++;
+        await back("Not undone: another change was being made. Undo it from History.").finally(
+          () => returning--,
+        );
         undoing.delete(since);
+        // Waiting for an input method, they may come back after the other Undo has saved the note
+        // without them: no one's change, they start no save of their own.
+        if (view.current === v && !closed) void flush();
         return;
       }
       putting = true;
       generation.current++;
       let done = false;
+      /** Whether the disk held the editor's whole text just before the Undo, nothing here unsaved. */
+      let whole = false;
       try {
         // A save on its way ends at its next turn (`putting`), with the note as it was then.
         if (running) await running;
@@ -1637,17 +1650,36 @@ export function LiveEditor({
         // Refused here, it still ends below: saving and leaving wait on `putting` (Codex recheck).
         if (!cur || conflict.current) await back(NOT_UNDONE);
         else {
-          if (cur.hash !== a.hash) {
+          // Also when a save after it had no answer: the note may hold words undone here since.
+          const lost = unsettled();
+          if (cur.hash !== a.hash || lost) {
             // The addition's own version, as the editor had it before this undo.
             const itself = tr.startState.sliceDoc();
             const w = await call<{ hash: string }>("note write", {
               note: pathNow.current,
               text: itself,
               expected: cur.hash,
+              ...saveName(cur),
+            }).catch(async (e: unknown) => {
+              if (e instanceof CommandFailed && (e.code === "unavailable" || e.code === "failed"))
+                await mayBeMade(cur, itself);
+              // Saves do not get through just now, but the note was at the addition's version: the
+              // Undo is still made, and the save after it settles what the note holds.
+              if (
+                lost &&
+                cur.hash === a.hash &&
+                e instanceof CommandFailed &&
+                e.code !== "conflict"
+              )
+                return undefined;
+              throw e;
             });
-            base.current = { text: itself, hash: w.hash };
-            remember(base.current);
+            if (w) {
+              base.current = { text: itself, hash: w.hash };
+              remember(base.current);
+            }
           }
+          whole = !unsettled() && base.current?.text === tr.startState.sliceDoc();
           const r = await call<{ state: string }>("capture unkeep", { id: a.id });
           if (r.state !== "ready") await back("Not undone in full: it waits for you in History.");
           else done = true;
@@ -1662,36 +1694,42 @@ export function LiveEditor({
         undoing.delete(since);
       }
       // Undone on disk: the note as the Undo left it is the editor's base, once read.
-      let read = false;
-      if (done)
-        try {
-          const src = (await renderSaved()).source;
-          if (src && inDoc(src.text) === tr.state.doc.toString()) {
-            read = true;
-            base.current = src;
-            remember(src);
+      if (done) {
+        const left = tr.state.sliceDoc();
+        const src = await renderSaved().then(
+          (n) => n.source,
+          () => undefined,
+        );
+        if (src && inDoc(src.text) === tr.state.doc.toString()) {
+          base.current = src;
+          remember(src);
+          generation.current++;
+          saved.current?.();
+          void loadLinks();
+          askMarginSoon();
+        } else {
+          // Not read, or changed elsewhere since: the Undo itself went through, so its own version is
+          // the text the editor had then, by that text's hash. The disk is looked at below, or once
+          // what was typed is saved; a change from elsewhere is then taken in, or said as a conflict.
+          // With words here the disk never had (a save that failed before the Undo), that text is no
+          // version of the note: the base stays, so they still count as unsaved, and are never
+          // replaced by what the disk holds (Gemini's review, 17 December 2026).
+          const hash = whole ? await fingerprint(left) : undefined;
+          // No hash could be made (fingerprint's other answer is no version the server knows).
+          if (hash !== undefined && !hash.startsWith("text:")) {
+            base.current = { text: left, hash };
+            remember(base.current);
             generation.current++;
-            saved.current?.();
-            void loadLinks();
-            askMarginSoon();
-          } else recheck.current = true;
-        } catch {
-          // Read again below: the Undo itself went through.
+          }
           recheck.current = true;
         }
+      }
       putting = false;
-      // What was typed meanwhile is saved now, over the base as it is known (not when the Undo went
-      // through but its result could not be read: then it is read again first). A look at the disk
-      // still owed from before must not hold it back: the look waits on unsaved words, so they were
-      // never saved until the next key (17 December 2026).
+      // What was typed meanwhile is saved now, whatever is still to be looked at: the hash it is
+      // saved over guards a note that is not as thought here, which is then said as a conflict. Left
+      // to wait for a look, it was never saved, as a look waits on unsaved words (17 December 2026).
       const cur = base.current;
-      if (
-        view.current === v &&
-        !closed &&
-        cur &&
-        (textNow() !== cur.text || unsure()) &&
-        !(done && !read)
-      )
+      if (view.current === v && !closed && cur && (textNow() !== cur.text || unsettled()))
         void flush();
       else if (missed || recheck.current) {
         missed = false;
@@ -1721,13 +1759,13 @@ export function LiveEditor({
         !closed &&
         reloadState() !== undefined
       )
-        void flush();
+        saveByItself();
     };
     window.addEventListener(RELOAD_EVENT, wakeRefused);
     // Focus, or the reload asked again (the page in sight, Reload pressed, an editor settled): a
     // retry waiting at the slow pace goes now, once, so a server back is not left for 5 minutes.
     const wakeWaiting = () => {
-      if (refusedAsSent && !running && !closed && refused.wake()) void flush();
+      if (refusedAsSent && !running && !closed && refused.wake()) saveByItself();
     };
     window.addEventListener("focus", wakeWaiting);
     window.addEventListener(RELOAD_ASK_EVENT, wakeWaiting);
@@ -1745,10 +1783,35 @@ export function LiveEditor({
      */
     let unanswered: { over: object; hashes: Set<string> } | undefined;
     /**
-     * Whether the disk may hold a save of ours over this base that was never answered: then even the
-     * base's own text (words deleted, then undone) is not known to be saved until a save is answered.
+     * The name each save over this version goes by, every try of it the same: the server then knows
+     * a try that was made, its answer lost, from another window's save of the same words.
      */
-    const unsure = () => unanswered !== undefined && unanswered.over === base.current;
+    const names = new WeakMap<object, { save: string; attempt: number }>();
+    const saveName = (over: object) => {
+      const save =
+        names.get(over)?.save ??
+        Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) =>
+          b.toString(16).padStart(2, "0"),
+        ).join("");
+      const named = { save, attempt: (names.get(over)?.attempt ?? 0) + 1 };
+      names.set(over, named);
+      return named;
+    };
+    /** A save over `over` whose answer does not say whether it was made. */
+    const mayBeMade = async (over: object, text: string) => {
+      const hash = await fingerprint(text);
+      if (unanswered?.over !== over) unanswered = { over, hashes: new Set() };
+      unanswered.hashes.add(hash);
+      // An opened file's hash is of its own bytes, its line ends and byte mark as they were; its
+      // text is read without them, as the editor's is: known by the text too (Gemini's review).
+      if (opened) unanswered.hashes.add(`text:${text}`);
+    };
+    /** Whether such a save may be what the disk holds: the base is then no proof of what is saved. */
+    const unsettled = () => unanswered !== undefined && unanswered.over === base.current;
+    /** Whether the note on disk is this one, sent by a save whose answer was lost. */
+    const sentBefore = (src: { text: string; hash: string }) =>
+      unsettled() &&
+      (unanswered?.hashes.has(src.hash) || unanswered?.hashes.has(`text:${src.text}`)) === true;
     /** A text's hash as Pompom gives a note's (SHA-256 of its UTF-8), or the text itself without one. */
     const fingerprint = async (text: string) => {
       try {
@@ -1758,7 +1821,53 @@ export function LiveEditor({
         return `text:${text}`;
       }
     };
+    /**
+     * Whether there is a note here to save to or choose about: with none (gone, too large, no longer
+     * readable) you may leave, your words set aside. A note handed over (`detach`) stays gone.
+     */
+    const noneHere = (none: boolean) => {
+      gone = none || detached;
+    };
+    /**
+     * Whether a note gone from here may be left with its words unsaved: a vault note's are set aside
+     * as it closes (`note keep`); an opened file's only copy is this browser's, so it is left once
+     * that is there, read back the same (an outside read, 24 December 2026).
+     */
+    const leftSafely = () => {
+      if (!gone) return false;
+      const text = textNow();
+      if (!opened || text === undefined) return true;
+      keepTyping(pathNow.current, text);
+      if (copy.holds(pathNow.current, text)) return true;
+      failure = "this browser has no room to keep a copy, so copy your words before leaving";
+      return false;
+    };
+    /** The two versions are here to choose between: nothing is tried again until you do. */
+    const chooseWith = (src: { text: string; hash: string }) => {
+      noneHere(false);
+      conflict.current = true;
+      // Read here, from elsewhere: Keep mine or Take theirs makes it the base, and a put-back worked
+      // out before it is shown, never made silently (review, 22 November).
+      remember(src, true);
+      setTheirs(src);
+      // The line about a save to try again, or a page kept open for it, has had its answer.
+      failedNotice = undefined;
+      retryMs = 1000;
+      setNotice((n) => (n?.startsWith("Not saved") ? undefined : n));
+    };
+    /** A word being composed, in the note or in a table's cell, holds the saves made by themselves. */
+    const wordWait = composeWait(() => {
+      const v = view.current;
+      return (
+        !!v && (v.composing || v.compositionStarted || !!v.state.field(heldTable, false)?.composing)
+      );
+    });
+    const around = host.current;
+    around.addEventListener("compositionstart", wordWait.began, true);
+    /** Somebody asked for the save that is running, or joined it: it goes on to the end. */
+    let waitedOn = false;
     const savedAgain = () => {
+      noneHere(false);
       refused.saved();
       refusedAsSent = false;
       keptForReload.current = undefined;
@@ -1769,38 +1878,67 @@ export function LiveEditor({
       failedNotice = undefined;
       if (!closed) setNotice((n) => (n === was ? undefined : n));
     };
+    /** Nothing here is unsaved: the server has confirmed it. */
+    const settled = (text: string): Outcome => {
+      // The browser's copy is no longer needed, unless it is newer typing, perhaps in another
+      // editor on this note.
+      copy.clearIfSaved(pathNow.current, text);
+      savedAgain();
+      show("saved");
+      return "saved";
+    };
+    const tryAgain = (ms: number) => {
+      clearTimeout(retry);
+      if (!closed) retry = setTimeout(saveByItself, ms);
+    };
+    /** Held back while the note is moved or written by a command: asked again in a moment. */
+    const saveLater = (): Outcome => {
+      if (textNow() !== base.current?.text || unsettled()) tryAgain(1000);
+      return "failed";
+    };
     /**
      * Save until what is on disk is what is typed: always the text as it is now, never an older
      * copy, so typing during a save, or undoing back to the saved text, is saved in its turn.
      */
-    const flush = (): Promise<Outcome> => {
+    const flush = (byItself = false): Promise<Outcome> => {
       clearTimeout(timer);
       clearTimeout(retry);
       refused.trying();
+      if (!byItself) waitedOn = true;
       if (running) return running;
       if (detached) return Promise.resolve("failed");
       // Held for a move: the note is leaving this path, so nothing is written here. What is typed
       // stays in the editor and is saved at the new path once the move is over.
-      if (waiting() && !closed) return Promise.resolve("failed");
+      if (waiting() && !closed) return Promise.resolve(saveLater());
       // A command is writing the note on purpose (a put-back, a capture's addition undone): its
       // answer is the note's next version, and the editor takes it in then.
-      if (putting && !closed) return Promise.resolve("failed");
-      running = (async (): Promise<Outcome> => {
-        for (;;) {
+      // So are words an undo took out and is putting back: the note is never saved without them.
+      if ((putting || returning > 0) && !closed) return Promise.resolve(saveLater());
+      waitedOn = !byItself;
+      const run: Promise<Outcome> = (async (): Promise<Outcome> => {
+        for (let turn = 1; ; turn++) {
           if (detached) return "failed";
           // A command writing the note on purpose: this save ends here, at its next turn.
-          if (putting && !closed) return "failed";
+          if (putting && !closed) return saveLater();
           const text = textNow();
           const cur = base.current;
           if (text === undefined || !cur) return "saved";
           if (conflict.current) return "conflict";
-          if (text === cur.text && !unsure()) {
-            // Saved, as confirmed by the server: the browser's copy is no longer needed, unless it
-            // is newer typing, perhaps in another editor on this note.
-            copy.clearIfSaved(pathNow.current, text);
-            savedAgain();
-            show("saved");
-            return "saved";
+          // Undone or typed back to the base while an answer is missing: that save may have been made,
+          // so the base may not be what the disk holds. Sent again over the base, which writes
+          // nothing if it is, and finds the save that was made if not (Codex, 17 December 2026).
+          if (text === cur.text && !unsettled()) {
+            return settled(text);
+          }
+          // A word begun while the save before was on its way: this one waits for it too, unless
+          // somebody asked for a save. Given up here and now, so that one asked for finds none
+          // running and makes its own.
+          if (turn > 1 && !waitedOn && !closed && wordWait.waits()) {
+            running = null;
+            show("editing");
+            clearTimeout(timer);
+            timer = setTimeout(saveByItself, COMPOSE_LOOK_MS);
+            return "failed";
           }
           // Words typed since they were kept for the reload: held again, and saving goes on.
           if (keptForReload.current !== undefined && keptForReload.current !== text) {
@@ -1812,11 +1950,12 @@ export function LiveEditor({
           const naming = named.current;
           try {
             const r: { hash: string; changedAfter: boolean; checkpoint?: string } = opened
-              ? await writeOpened(opened, text, cur.hash)
+              ? await writeOpened(opened, text, cur.hash, saveName(cur))
               : await call("note write", {
                   note: pathNow.current,
                   text,
                   expected: cur.hash,
+                  ...saveName(cur),
                   ...(naming ? { reason: naming.reason, checkpoint: true } : {}),
                 });
             if (naming && named.current === naming) {
@@ -1838,31 +1977,44 @@ export function LiveEditor({
             askMarginSoon();
           } catch (e) {
             if (e instanceof CommandFailed && e.code === "conflict") {
-              const now = await renderSaved().catch(() => undefined);
-              // The note holds exactly what an unanswered save of ours sent: that save was made,
-              // and only its answer was lost. Taken as the base, and what is typed now saved on.
-              if (
-                now?.source &&
-                !closed &&
-                base.current === cur &&
-                unanswered?.over === cur &&
-                (unanswered.hashes.has(now.source.hash) ||
-                  unanswered.hashes.has(`text:${now.source.text}`))
-              ) {
-                unanswered = undefined;
-                base.current = { text: now.source.text, hash: now.source.hash };
-                remember(base.current);
-                generation.current++;
-                continue;
+              // Not a try of this save's that landed, as far as the server can tell.
+              let unread: unknown;
+              const now = await renderSaved().catch((e: unknown) => {
+                unread = e;
+                return undefined;
+              });
+              // With the words back at the version they were typed on and the note holding those very
+              // words, there is nothing to choose between. Holding any others, you choose: a try
+              // whose answer was lost may have been made, by itself or with another app's change on
+              // top of it, and then what was put back here is not on the disk; what was typed last
+              // is never dropped unsaid (Codex, 17 December 2026; an outside read, 24 December 2026).
+              if (text === cur.text && now?.source && !closed && now.source.text === text) {
+                if (textNow() !== text) {
+                  unanswered = undefined;
+                  continue;
+                }
+                recheck.current = true;
+                return settled(text);
               }
-              // Changed elsewhere too: nothing is overwritten, either way, until the user chooses.
+              // Changed elsewhere too, but that version could not be read just now: there is
+              // nothing to choose between yet, so it is a save to try again. The next try is
+              // refused the same way, changing nothing, and reads it then.
+              if (!now?.source && !closed) {
+                // Too large, or no longer readable: that may never pass, so you may leave.
+                noneHere(unread instanceof CommandFailed && unread.code !== "unavailable");
+                failure = "it was changed somewhere else, and that version could not be read";
+                refusedAsSent = false;
+                failedNotice =
+                  "Not saved yet: this was changed somewhere else, and that version could not be read just now. Your text is kept here, and saving is tried again.";
+                setNotice(failedNotice);
+                tryAgain(retryMs);
+                retryMs = Math.min(retryMs * 2, 30_000);
+                show("editing");
+                return "failed";
+              }
+              // Nothing is overwritten, either way, until the user chooses.
               conflict.current = true;
-              if (now?.source && !closed) {
-                // Read here, from elsewhere: Keep mine or Take theirs makes it the base, and a
-                // put-back worked out before it is shown, never made silently (review, 22 November).
-                remember(now.source, true);
-                setTheirs(now.source);
-              }
+              if (now?.source && !closed) chooseWith(now.source);
               show("conflict");
               return "conflict";
             }
@@ -1874,9 +2026,30 @@ export function LiveEditor({
             // Every attempt over this very base, however many, by its hash (Codex: a few kept could
             // lose the one that landed); a base taken in since, even with the same hash, is another
             // object and ends them all.
-            if (passing) {
-              if (unanswered?.over !== cur) unanswered = { over: cur, hashes: new Set() };
-              unanswered.hashes.add(await fingerprint(text));
+            // "failed" too: the note may be written and only what follows have failed.
+            if (passing || (e instanceof CommandFailed && e.code === "failed"))
+              await mayBeMade(cur, text);
+            // Refused, with the words back at the version they were typed on and an earlier answer
+            // missing: the note itself says whether that save was made.
+            if (
+              !passing &&
+              !closed &&
+              base.current === cur &&
+              unsettled() &&
+              textNow() === cur.text
+            ) {
+              const src = (await renderSaved().catch(() => undefined))?.source;
+              if (src && base.current === cur && !closed) {
+                if (src.hash === cur.hash) {
+                  unanswered = undefined;
+                  continue;
+                }
+                chooseWith(src);
+                show("conflict");
+                return "conflict";
+              }
+              tryAgain(retryMs);
+              retryMs = Math.min(retryMs * 2, 30_000);
             }
             const said = passing
               ? "Not saved yet: Pompom is not answering just now. Your text is kept here, and saving is tried again."
@@ -1886,7 +2059,7 @@ export function LiveEditor({
               failedNotice = said;
             }
             if (passing && !closed) {
-              retry = setTimeout(() => void flush(), retryMs);
+              tryAgain(retryMs);
               retryMs = Math.min(retryMs * 2, 30_000);
             }
             // Pompom answered and refused, with an update reload waiting (a page older or newer
@@ -1909,17 +2082,24 @@ export function LiveEditor({
                 keptForReload.current = text;
                 holdUnsaved(editorId.current, false);
                 reloadKeepsWords();
-              } else retry = setTimeout(() => void flush(), next);
+              } else tryAgain(next);
             }
             show("editing");
             return "failed";
           }
         }
       })().finally(() => {
-        running = null;
+        if (running === run) running = null;
         if (recheck.current) reconcile();
       });
-      return running;
+      running = run;
+      return run;
+    };
+    /** A save on a timer: never in the middle of a word an input method is composing. */
+    const saveByItself = () => {
+      if (closed || !wordWait.waits()) return void flush(true);
+      clearTimeout(timer);
+      timer = setTimeout(saveByItself, COMPOSE_LOOK_MS);
     };
 
     /**
@@ -1939,26 +2119,75 @@ export function LiveEditor({
         return setNotice(NO_ATTACHING);
       }
       const id = ++spotIds;
+      // Said of files before these: these are waited for.
+      goWithout = false;
       ed.dispatch({ effects: addSpot.of({ id, pos }) });
       void Promise.all(files.map(attachFile)).then(
-        (embeds) => {
+        async (embeds) => {
+          // Held still (a put-back, a version being taken), the note takes nothing in: the links
+          // wait for it, or they would be lost and their place never let go (21 December 2026).
+          while (view.current === ed && !closed && ed.state.readOnly)
+            await new Promise((r) => setTimeout(r, 40));
           if (view.current !== ed) return;
           const at = ed.state.field(spots).get(id);
           if (at === undefined) return;
-          ed.dispatch({
-            // Dropped on the Echoes section, which is read-only: above it.
-            changes: placeBeside(ed.state, Math.min(at, ed.state.doc.length), embeds.join(sep)),
-            effects: dropSpot.of(id),
-            // Pasted while writing: it lands even if the note was put at rest meanwhile, as a step
-            // of its own.
-            annotations: [restControl.of(true), isolateHistory.of("full")],
-          });
+          // Let go above the first line, its place is in the properties out of sight: under them.
+          const under = propertiesShown(ed.state) ? 0 : propertiesEnd(ed.state);
+          const place = Math.min(Math.max(at, under), ed.state.doc.length);
+          try {
+            ed.dispatch({
+              // Pictures put in together make one row (pictureDrop.ts). Dropped on the Echoes
+              // section, which is read-only: above it.
+              changes: placeFiles(ed.state, place, embeds, sep),
+              effects: dropSpot.of(id),
+              // Pasted while writing: it lands even if the note was put at rest meanwhile, as a step
+              // of its own.
+              annotations: [restControl.of(true), isolateHistory.of("full")],
+            });
+            // All in: the question about leaving without them is over.
+            if (!adding(ed)) setNotice((n) => (n === LEAVE_WITHOUT ? undefined : n));
+          } catch (e) {
+            // The place is let go whatever happens: leaving waits for it.
+            ed.dispatch({ effects: dropSpot.of(id) });
+            notAdded++;
+            setNotice(`Not added: ${(e as Error).message}`);
+          }
         },
         (err: Error) => {
           if (view.current === ed) ed.dispatch({ effects: dropSpot.of(id) });
+          notAdded++;
           setNotice(`Not added: ${err.message}`);
         },
       );
+    };
+
+    /** How many times files put in could not be stored: leaving stays, for the reason to be read. */
+    let notAdded = 0;
+    /** The last leave asked for was let go of the words in + New row's fields, or there were none. */
+    let rowsLeft = false;
+    /** Storing them has taken long, and that was said: the next leave goes without them. */
+    let goWithout = false;
+    const adding = (v: EditorView) => v.state.field(spots).size > 0;
+    /**
+     * Leaving waits for files being stored, which are in the note only once their link is written
+     * (21 December 2026): false if one could not be since `before`, so the page stays and says why.
+     */
+    const added = async (v: EditorView, before: number): Promise<boolean> => {
+      if (!adding(v)) goWithout = false;
+      if (goWithout) return true;
+      const slow = setTimeout(() => setNotice(STILL_ADDING), 400);
+      const until = Date.now() + LEAVE_WITHOUT_MS;
+      while (view.current === v && !closed && adding(v) && Date.now() < until)
+        await new Promise((r) => setTimeout(r, 40));
+      clearTimeout(slow);
+      if (view.current === v && !closed && adding(v)) {
+        goWithout = true;
+        setNotice(LEAVE_WITHOUT);
+        announce(LEAVE_WITHOUT);
+        return false;
+      }
+      setNotice((n) => (n === STILL_ADDING ? undefined : n));
+      return notAdded === before;
     };
 
     /** Held by a rename or move: no save and no look at the disk until it is over, then one. */
@@ -1978,6 +2207,8 @@ export function LiveEditor({
     let handingOver = false;
     /** A put-back is being made by the command: the disk changes under the editor on purpose. */
     let putting = false;
+    /** Words an undo took out that wait to come back (an input method is composing). */
+    let returning = 0;
     /** A change heard before the view was made, as its text was read: looked at once it is. */
     let beforeView = false;
     const reconcile = () => {
@@ -1990,7 +2221,9 @@ export function LiveEditor({
       }
       if (!v && !closed) beforeView = true;
       if (!v || !cur || closed) return;
-      if (conflict.current || running || textNow() !== cur.text || unsure()) {
+      // A save whose answer is missing may be what the disk holds: no one else's change, so it is
+      // settled by the next save, never taken in over what is typed (flush).
+      if (conflict.current || running || textNow() !== cur.text || unsettled()) {
         recheck.current = true;
         return;
       }
@@ -2008,7 +2241,7 @@ export function LiveEditor({
             missed = true;
             return;
           }
-          if (ticket !== generation.current || textNow() !== base.current?.text || unsure()) {
+          if (ticket !== generation.current || textNow() !== base.current?.text || unsettled()) {
             recheck.current = true;
             return;
           }
@@ -2055,12 +2288,19 @@ export function LiveEditor({
         if (!v || !cur || closed) return;
         const n = await renderSaved().catch(() => undefined);
         const src = n?.source;
-        // Not while words are being composed: the layout stays put until they are in.
-        while (view.current === v && !closed && (v.composing || v.compositionStarted))
+        // Not while words are being composed: the layout stays put until they are in (10 seconds at
+        // most, as for a save: Safari can forget to say that a word ended).
+        while (view.current === v && !closed && wordWait.waits())
           await new Promise((r) => setTimeout(r, 40));
         if (view.current !== v || closed) return;
-        // Not while the disk may hold a save of ours never answered: the save below settles that first.
-        if (src && src.hash !== cur.hash && sinceBase && !unsure()) {
+        // Your own save, its answer lost: the words it held are no one else's change to lay over.
+        if (src && src.hash !== cur.hash && base.current === cur && sentBefore(src)) {
+          base.current = src;
+          remember(src);
+          generation.current++;
+          // Nor while the disk may hold such a save, not told from another app's: the save below asks,
+          // and theirs is then taken in, or the two are offered.
+        } else if (src && src.hash !== cur.hash && sinceBase && !unsettled()) {
           const was = inDoc(cur.text);
           const theirs = lineChanges(was, inDoc(src.text), v.state.lineBreak);
           // What the move changed in the file, mapped over what was typed, so each lands where its
@@ -2111,12 +2351,7 @@ export function LiveEditor({
     };
     engine.current = { flush, reconcile, replace };
     // Copy for another AI builds from the note as saved: its sheet saves this editor's typing first.
-    const unsaver = opened
-      ? undefined
-      : saverFor(
-          () => pathNow.current,
-          () => flush().then((o) => o === "saved"),
-        );
+    const unsaver = opened ? undefined : saverFor(() => pathNow.current, flush);
 
     /**
      * Leaving the note waits for its words (docs/one-page-plan.md, section 4): a link followed, Back
@@ -2126,6 +2361,7 @@ export function LiveEditor({
     const unguard = guardLeaving((to, from) => {
       const v = view.current;
       if (!v || closed) return true;
+      rowsLeft = false;
       placeBeforeLeaving();
       // The same note at another place, or beside a peek: the same editor stays. Only on the Note
       // screen itself: from Today or a day's page, the Note screen given the same note opens another
@@ -2139,6 +2375,19 @@ export function LiveEditor({
       if (to.screen === "day" && from.screen === "day" && to.date === from.date) return true;
       if (opened && to.screen === "opened" && to.grant === opened.grant && to.file === opened.file)
         return true;
+      // Words in + New row's fields go with the page: said once, and the next leave goes. Not when
+      // the page follows this note where it moved, its editor with it, or the note itself is gone.
+      const rowsGo = (waited = false): boolean => {
+        if (gone || followingTo(to.screen === "note" ? to.path : "")) return true;
+        rowsLeft = newRowLetsGo(v, waited);
+        if (!rowsLeft) {
+          setNotice(ROW_NOT_ADDED);
+          announce(ROW_NOT_ADDED);
+          showNewRow(v);
+        }
+        return rowsLeft;
+      };
+      if (!rowsGo()) return false;
       // Held for a rename or move (setLocked): the page may follow the note, or go elsewhere while
       // the move is answered, as Move.tsx designs it. With nothing typed since the hold began there
       // is nothing to carry; words typed meanwhile wait for the move's answer and are saved where
@@ -2146,15 +2395,31 @@ export function LiveEditor({
       if (waiting()) {
         if (
           followingTo(to.screen === "note" ? to.path : "") ||
-          ((!sinceBase || sinceBase.empty) && !unsure())
+          ((!sinceBase || sinceBase.empty) && !unsettled() && !adding(v))
         )
           return true;
         return (async () => {
+          // Before the wait: a file refused during it is a reason to stay, to be read.
+          const before = notAdded;
           while (view.current === v && !closed && waiting())
             await new Promise((r) => setTimeout(r, 40));
-          if (closed || view.current !== v) return true;
-          const o = await flush();
-          if (o === "saved" || gone || closed) return true;
+          let o: Awaited<ReturnType<typeof flush>>;
+          do {
+            if (!(await added(v, before))) return false;
+            if (closed || view.current !== v) return true;
+            o = await flush();
+          } while (
+            o === "saved" &&
+            !closed &&
+            !gone &&
+            view.current === v &&
+            adding(v) &&
+            !goWithout
+          );
+          // One refused while the save was on its way: its reason stays to be read.
+          if (o === "saved" && !gone && !closed && notAdded !== before) return false;
+          // One begun or written on while the save was on its way is asked about too.
+          if (o === "saved" || closed || leftSafely()) return closed || rowsGo(true);
           setNotice(
             o === "conflict"
               ? "This note was changed in two places. Choose which version to keep before leaving it."
@@ -2169,18 +2434,35 @@ export function LiveEditor({
         !composing() &&
         !running &&
         !putting &&
+        !returning &&
         !propsUndo &&
         !conflict.current &&
-        textNow() === base.current?.text &&
-        !unsure()
+        !unsettled() &&
+        !adding(v) &&
+        textNow() === base.current?.text
       )
         return true;
       return (async () => {
-        // An Undo or put-back being made: its answer first, then what was typed is saved.
-        while (view.current === v && (composing() || putting || propsUndo))
-          await new Promise((r) => setTimeout(r, 40));
-        const o = await flush();
-        if (o === "saved" || gone || closed) return true;
+        const before = notAdded;
+        let o: Awaited<ReturnType<typeof flush>>;
+        // Files put in while the save was on its way are waited for too, then saved.
+        do {
+          if (!(await added(v, before))) return false;
+          // An Undo or put-back being made: its answer first, then what was typed is saved.
+          // A word being composed is waited for too, 10 seconds at most, then saved as it is.
+          while (view.current === v && (wordWait.waits() || putting || returning || propsUndo))
+            await new Promise((r) => setTimeout(r, 40));
+          o = await flush();
+        } while (
+          o === "saved" &&
+          !closed &&
+          !gone &&
+          view.current === v &&
+          adding(v) &&
+          !goWithout
+        );
+        if (o === "saved" && !gone && !closed && notAdded !== before) return false;
+        if (o === "saved" || closed || leftSafely()) return closed || rowsGo(true);
         setNotice(
           o === "conflict"
             ? "This note was changed in two places. Choose which version to keep before leaving it."
@@ -2200,7 +2482,8 @@ export function LiveEditor({
       pathNow.current = m.to;
       // Words not yet saved go with the note to its new path; saved ones need no copy.
       const text = textNow();
-      if (text !== undefined && (text !== base.current?.text || unsure())) keepTyping(m.to, text);
+      if (text !== undefined && (text !== base.current?.text || unsettled()))
+        keepTyping(m.to, text);
       copy.clear(m.from);
       forgetKept(m.from);
     };
@@ -2312,11 +2595,16 @@ export function LiveEditor({
 
     let stopDim: (() => void) | undefined;
     let stopWriting: (() => void) | undefined;
-    const asked = () =>
+    // Left while its text is still on the way: the reads are broken off, and hold no connection.
+    const readsOff = new AbortController();
+    const asked = (first: boolean, signal: AbortSignal) =>
+      // Shared with the page's own only the first time: one that hangs would be shared for good.
+      opened
+        ? renderOpened(opened, undefined, first, signal)
+        : call<Rendered>("render", { note: pathNow.current, target: "app", parts: "text" }, signal);
+    // What is on, asked once however often the text is: they share one answer (`pieces`).
+    const piecesOn = () =>
       Promise.all([
-        opened
-          ? renderOpened(opened, undefined, true)
-          : call<Rendered>("render", { note: pathNow.current, target: "app", parts: "text" }),
         // Whether drawn blocks stay drawn (docs/code-and-pictures-plan.md, section 1): the piece
         // is read with the note, so the editor is made once, with it or without it.
         pieceOn("code-and-pictures").catch(() => false),
@@ -2335,14 +2623,39 @@ export function LiveEditor({
     // since before the focus moves to the editor: never broken off.
     // With none, the note is asked for at once: what the page asks for next never goes before it.
     const composing = typedBefore?.settled();
-    const answer = (composing ? composing.then(asked) : asked()).then(
+    // Asked until it answers: a first read that failed or hung left nothing to write in.
+    const noWords = "This note's words have not come yet. Trying again.";
+    const slow = "Pompom is slow to answer. This note opens as soon as it does.";
+    let slowTimer: ReturnType<typeof setTimeout> | undefined;
+    const text = () =>
+      untilRead(asked, {
+        closed: () => closed,
+        final: (e) =>
+          e instanceof CommandFailed && !["unavailable", "busy", "failed"].includes(e.code),
+        waiting: () => setNotice(noWords),
+        left: readsOff.signal,
+      });
+    const read = async () => {
+      // In this order: the text's request goes first.
+      const words = text();
+      const on = piecesOn();
+      const n = await words;
+      // The text is here and only what is on is not: said too, or the place stays blank in silence.
+      slowTimer = setTimeout(() => setNotice(slow), besideAfter(1));
+      if (closed) clearTimeout(slowTimer);
+      const settings = await on.finally(() => clearTimeout(slowTimer));
+      return [n, ...settings] as const;
+    };
+    const answer = (composing ? composing.then(read) : read()).then(
       (r) => typedBefore?.settled()?.then(() => r) ?? r,
     );
-    answer.then(
+    const opening = answer.then(
       ([n, stay, spell, repeating, lists, emoji, linksOn]) => {
         if (emoji) loadEmojiWhenIdle();
         const src = n.source;
-        if (!src || !host.current || closed) return;
+        if (!host.current || closed) return;
+        if (!src) throw new Error("The note's answer held no text for its editor");
+        setNotice((now) => (now === noWords || now === slow ? undefined : now));
         base.current = src;
         remember(src);
         sep = src.text.includes("\r\n") && !/(^|[^\r])\n/.test(src.text) ? "\r\n" : "\n";
@@ -2464,7 +2777,7 @@ export function LiveEditor({
             : [
                 titleLinks({
                   path: () => (pieceKnown("link-titles") ? pathNow.current : null),
-                  flush,
+                  flush: () => flush(),
                   saved: () => base.current,
                 }),
               ]),
@@ -2485,7 +2798,9 @@ export function LiveEditor({
             : taskOffers(
                 () => pathNow.current,
                 async () =>
-                  (await engine.current?.flush()) === "saved" ? (base.current?.hash ?? null) : null,
+                  (await engine.current?.flush(true)) === "saved"
+                    ? (base.current?.hash ?? null)
+                    : null,
               ),
           // Cmd-Shift-O: a short list of this note's headings to jump to (headingJump.ts).
           headingSource.of({
@@ -2512,12 +2827,27 @@ export function LiveEditor({
                 html: r.html,
               }));
             const days = view.current && daysNow(view.current.state);
-            return call<Rendered>("render", {
-              note: pathNow.current,
-              target: "app",
-              text,
-              ...(days ? { days } : {}),
-            }).then((r) => ({
+            // While the note is moved or renamed its old path may be gone at any moment, and a
+            // render asked there is "no note". So it is asked once the note is let go, where the
+            // note is by then, and only if its words are still the editor's: words typed in a
+            // private note and taken out again are never sent under a public path. One already on
+            // its way and refused is made up for by the render that follows the move.
+            const ed = view.current;
+            const doc = ed?.state.doc;
+            const ask = async (): Promise<Rendered> => {
+              if (held) {
+                while (held && !closed) await new Promise((r) => setTimeout(r, 40));
+                if (ed?.state.doc !== doc) throw new Error("The words have changed since.");
+              }
+              if (closed || detached) throw new Error("The note is not open here any more.");
+              return call<Rendered>("render", {
+                note: pathNow.current,
+                target: "app",
+                text,
+                ...(days ? { days } : {}),
+              });
+            };
+            return ask().then((r) => ({
               blocks: r.blocks,
               links: r.links,
               html: r.partial ? undefined : r.html,
@@ -2567,6 +2897,7 @@ export function LiveEditor({
           // The suggestion list's keys first, so Enter accepts a note offered after `[[`; the
           // @ menu's own Enter rule comes before them.
           ...(emoji ? [emojiKeys] : []),
+          slashKeys(emoji ? slashSourceOf({ emoji: true }) : slashSource),
           atKeys,
           Prec.highest(keymap.of(completionKeymap)),
           obsidianKeys,
@@ -2631,7 +2962,11 @@ export function LiveEditor({
                 ? { ...b, run: redoStep }
                 : b.run === undo
                   ? { ...b, run: undoStep }
-                  : b,
+                  : b.run === undoSelection
+                    ? { ...b, run: undoSelectionStep }
+                    : b.run === redoSelection
+                      ? { ...b, run: redoSelectionStep }
+                      : b,
             ),
           ]),
           EditorView.lineWrapping,
@@ -2718,7 +3053,7 @@ export function LiveEditor({
             }
             if (!conflict.current) show("editing");
             clearTimeout(timer);
-            timer = setTimeout(() => void flush(), opened ? OPENED_SAVE_AFTER_MS : SAVE_AFTER_MS);
+            timer = setTimeout(saveByItself, opened ? OPENED_SAVE_AFTER_MS : SAVE_AFTER_MS);
           }),
           EditorView.domEventHandlers({
             paste: (e, ed) => {
@@ -2727,7 +3062,20 @@ export function LiveEditor({
                 // Text with line breaks takes the note's own line ending.
                 const text = e.clipboardData?.getData("text/plain") ?? "";
                 if (isResting(ed.state)) return true;
-                if (!/[\r\n]/.test(text) || ed.state.readOnly) return false;
+                if (ed.state.readOnly) return false;
+                // Copied list lines take the level of the empty line or item they land on.
+                const listed = listPasted(ed.state, text.replace(/\r\n?/g, "\n"));
+                if (listed) {
+                  const insert = ed.state.toText(listed.insert.replace(/\n/g, sep));
+                  e.preventDefault();
+                  ed.dispatch({
+                    changes: { from: listed.from, to: ed.state.selection.main.to, insert },
+                    selection: { anchor: listed.from + insert.length },
+                    userEvent: "input.paste",
+                  });
+                  return true;
+                }
+                if (!/[\r\n]/.test(text)) return false;
                 e.preventDefault();
                 ed.dispatch(ed.state.replaceSelection(text.replace(/\r\n?|\n/g, sep)), {
                   userEvent: "input.paste",
@@ -2851,7 +3199,7 @@ export function LiveEditor({
             made ?? EditorState.create({ doc: src.text, selection: keptSelection, extensions }),
         });
         view.current = v;
-        guardSteps(v, { busy: () => putting, say: setNotice });
+        guardSteps(v, { busy: () => putting || waiting(), say: setNotice });
         // An update reload is about to come (api.ts): kept as Back keeps it, only when everything
         // here is saved and settled, and never for an opened file, which holds the reload instead
         // (docs/update-reload-plan.md); a private note's too, as decided (2 November 2026). Kept, the editor stops taking keys until the
@@ -2876,18 +3224,31 @@ export function LiveEditor({
               !!running ||
               putting ||
               v.state.field(spots).size > 0 ||
-              ((v.state.sliceDoc() !== base.current.text || unsure()) &&
+              ((v.state.sliceDoc() !== base.current.text || unsettled()) &&
                 !(
                   keptForReload.current === v.state.sliceDoc() &&
                   typingRef.current?.holds(pathNow.current, keptForReload.current)
                 )),
           });
           if (hold) return hold;
+          // Fields being filled under a table: a reload no one asked for waits for Add or Cancel;
+          // a move's goes only where leaving was let go of them; Reload pressed asks, once.
+          if (newRowTyped(v)) {
+            if (move ? !rowsLeft : !reloadAskedFor()) return "held";
+            if (!move && !newRowLetsGo(v)) {
+              setNotice(ROW_NOT_ADDED_RELOAD);
+              announce(ROW_NOT_ADDED_RELOAD);
+              showNewRow(v);
+              // This press is answered: the next one is another.
+              askOver();
+              return "held";
+            }
+          }
           if (!base.current) return "wait";
           // Words kept for the reload (draft 4): nothing of this editor is carried over, so the
           // new page opens the note as it is on disk and offers the kept words back, never
           // putting them in the note by itself.
-          const unsavedKept = v.state.sliceDoc() !== base.current.text || unsure();
+          const unsavedKept = v.state.sliceDoc() !== base.current.text || unsettled();
           const entry = unsavedKept
             ? undefined
             : {
@@ -2921,7 +3282,7 @@ export function LiveEditor({
             conflict.current ||
             running ||
             waiting() ||
-            unsure() ||
+            unsettled() ||
             v.state.sliceDoc() !== base.current.text ||
             ![...privacies.current].every((p) => p === wasPrivate)
           )
@@ -3035,6 +3396,11 @@ export function LiveEditor({
         // Reachable from the page, for the benchmark against Obsidian's editor and the tests.
         (host.current as HTMLElement & { liveView?: EditorView }).liveView = v;
         outline(v, sendHeads, true);
+        unwatchRows.current = watchNewRows(v, () => {
+          setNotice((n) => (n === ROW_NOT_ADDED || n === ROW_NOT_ADDED_RELOAD ? undefined : n));
+          // Added or cancelled: an update's reload that waited for it looks again.
+          if (!newRowTyped(v)) reloadAskAgain();
+        });
         // For the speed checks: the note is on screen, ready to write in.
         document.body.dataset.noteShown = path;
         // Typed here earlier and never saved: moved to its own slot and offered back, until put
@@ -3069,9 +3435,7 @@ export function LiveEditor({
         };
         // Words another editor still open is typing in this note (another tab) are that editor's,
         // on its screen: neither offered here as text from earlier nor taken from it (finding 7).
-        const kept = drafts.typedIn(path, editor.owner);
-        if (kept.length === 0) showWaiting();
-        else
+        const offerKept = (kept: KeptDraft[]) =>
           void Promise.all(kept.map((d) => drafts.heldByOpenEditor(d, editor.owner))).then(
             (held) => {
               if (closed || view.current !== v) return;
@@ -3089,6 +3453,26 @@ export function LiveEditor({
               showWaiting();
             },
           );
+        const kept = drafts.typedIn(path, editor.owner);
+        if (kept.length === 0) showWaiting();
+        else offerKept(kept);
+        // Words left under the address this note had before it moved while it was not open: found by
+        // Pompom's own record of the move, and offered here (21 December 2026).
+        if (!opened)
+          void drafts
+            .carryMoved(path, async (from) => {
+              // The record of moves is At hand's: with that piece off there is no one to ask.
+              if (!(await pieceOn("at-hand"))) return null;
+              const r = await call<{ movedTo?: string }>("recent check", {
+                path: from,
+                once: true,
+              });
+              return r.movedTo;
+            })
+            .then((carried) => {
+              if (!carried || closed || view.current !== v || pathNow.current !== path) return;
+              offerKept(drafts.typedIn(path, editor.owner));
+            });
         /**
          * The heading at a row of Contents, if its line still holds it. Contents may show the list
          * from before an edit that changed the headings (it is worked out again on a pause): then
@@ -3134,11 +3518,7 @@ export function LiveEditor({
                 return true;
               }
               // At the end of the last property, ready to change it or add one: never in the id.
-              // The closing --- is the last line the properties' end reaches (it takes its newline).
-              const close = v.state.doc.lineAt(
-                v.state.sliceDoc(end - 1, end) === "\n" ? end - 1 : end,
-              );
-              const at = v.state.doc.lineAt(Math.max(0, close.from - 1));
+              const at = v.state.doc.lineAt(lastPropertyEnd(v.state, end));
               propsBefore = { selection: v.state.selection, resting: readingOnly(v.state) };
               // Focused first, so the browser's own cursor cannot be read back over this one;
               // shown next, then the cursor: while hidden they are stepped over whole.
@@ -3296,9 +3676,10 @@ export function LiveEditor({
             // Not the hold itself: a move with nothing typed has nothing to keep (Codex's review).
             unsaved: () =>
               !!running ||
-              unsure() ||
+              unsettled() ||
               v.composing ||
               v.compositionStarted ||
+              returning > 0 ||
               (base.current !== undefined && v.state.sliceDoc() !== base.current.text),
             sectionPlaces: (line) => sectionPlaces(v, line),
             moveSection: (line, index) => moveSectionTo(v, line, index),
@@ -3388,6 +3769,10 @@ export function LiveEditor({
             detach() {
               detached = true;
               gone = true;
+              // Nothing is tried again from here: the page says what happened to the note.
+              const was = failedNotice;
+              failedNotice = undefined;
+              if (was !== undefined) setNotice((n) => (n === was ? undefined : n));
             },
             setLocked(locked) {
               if (locked) {
@@ -3411,11 +3796,11 @@ export function LiveEditor({
               (host.current as HTMLElement | null)?.removeAttribute("data-held");
               // Typed meanwhile: laid over the note as the move left it, then saved. Otherwise a
               // look at the disk skipped while held is made now.
-              if (sinceBase && textNow() !== base.current?.text) void handOver();
+              if (sinceBase && (textNow() !== base.current?.text || unsettled())) void handOver();
               else {
                 sinceBase = null;
                 // A save of ours still unanswered, its next try skipped by the hold: tried now.
-                if (unsure()) void flush();
+                if (unsettled()) void flush();
                 if (missed) {
                   missed = false;
                   reconcile();
@@ -3434,7 +3819,7 @@ export function LiveEditor({
         // title or menu (Codex review), nor from the Files tree while it holds the focus (its Enter,
         // or a click after its key put the focus there): the focus stays in the tree
         // (docs/files-panel-plan.md, keyboard and focus; found by the Linux runner, where the
-        // note came in before the test looked). A note just made to be written in takes it as before.
+        // note came in before the test looked). A note just made to be written in takes it from those.
         const free = () => {
           const on = document.activeElement;
           return (
@@ -3445,8 +3830,13 @@ export function LiveEditor({
         };
         // Before the focus is judged: the field they were typed in goes as they are taken.
         const typing = typedBefore?.typing();
+        const writing = typedBefore?.writing();
         const ahead = typedBefore?.take();
-        const take = autoFocus && !typedBefore?.left() && (!fresh || free());
+        // Nor does a note just made take it from the command bar, opened again while it was coming,
+        // or from the sheet opened over it (Copy for another AI): the next keys, Cmd-Enter among
+        // them, are theirs (18 December 2026).
+        const inBar = sheetOpen() || !!document.activeElement?.closest(".bar-backdrop");
+        const take = autoFocus && !inBar && !typedBefore?.left() && (!fresh || free());
         if (autoFocus && !take && !back) rest(v);
         if (fresh && take && !back) v.dispatch({ effects: openFresh.of(null) });
         if (back) {
@@ -3549,14 +3939,21 @@ export function LiveEditor({
         // dropped, and never written over a selection.
         if (ahead) {
           // After the words the day has already, as a paragraph of its own, as it was typed: never
-          // in the middle of a line where the cursor was last.
+          // in the middle of a line where the cursor was last. In a note just made they go on from
+          // the cursor, in the words they were typed after (typed-into.ts).
+          const onFrom = typedBefore?.atCursor?.() ? v.state.selection.main.head : undefined;
           const last = v.state.doc.toString().trimEnd().length;
           const start = wordsStart(v.state);
-          const after = last > start;
+          const after = onFrom === undefined && last > start;
           // The whole of the last line: two spaces at its end are a line break the user wrote.
-          const from = after ? v.state.doc.lineAt(last).to : start;
-          // A file of properties or a title alone may end without a new line.
-          const glued = from > 0 && v.state.doc.lineAt(from).from < from;
+          const from = onFrom ?? (after ? v.state.doc.lineAt(last).to : start);
+          // A file of properties or a title alone may end without a new line; after properties the
+          // editor makes it itself (afterProperties.ts).
+          const glued =
+            onFrom === undefined &&
+            from > 0 &&
+            v.state.doc.lineAt(from).from < from &&
+            !closingLine(v.state);
           // In lines, whatever the file's own line endings (toText splits only on those).
           const gap = after ? "\n\n" : glued ? "\n" : "";
           // Above a section Pompom keeps at the day's end (the echoes), as typing there goes.
@@ -3583,18 +3980,34 @@ export function LiveEditor({
           });
           // Still being typed, though the note was left at rest before: the next letters go in too.
           if (typing && free()) v.focus();
-        }
+        } else if (writing && free()) v.focus();
         void loadLinks();
         loadMargin();
       },
-      (e: Error) =>
+      (e: Error) => {
+        // Closed since: the field may be a later visit's, its own read still to come.
+        if (closed) return;
+        typedBefore?.unread();
         setNotice(
           e instanceof CommandFailed && e.code === "not_found"
             ? `There is no note at ${path}.`
             : e.message,
-        ),
+        );
+      },
     );
+    // The editor could not be made: said, never a blank place with "Saved" over it. Never "reload":
+    // words typed while Today opened are in its field only, and going to another page adds them to
+    // the day (typed-ahead.ts, `leave`). The fault itself still reaches the console.
+    opening.catch((e: unknown) => {
+      if (!closed && !view.current)
+        setNotice(
+          "This note could not be opened for writing. Go to another note and come back to try again.",
+        );
+      throw e;
+    });
     return () => {
+      readsOff.abort();
+      clearTimeout(slowTimer);
       unguard();
       unsaver?.();
       askBeforeReload(editorId.current, undefined);
@@ -3622,7 +4035,7 @@ export function LiveEditor({
         base.current &&
         !conflict.current &&
         !running &&
-        !unsure() &&
+        !unsettled() &&
         !waiting() &&
         v.state.sliceDoc() === base.current.text &&
         // Its privacy changed while it was open: the undo history may hold words written under
@@ -3647,6 +4060,8 @@ export function LiveEditor({
       window.removeEventListener("focus", wakeWaiting);
       window.removeEventListener(RELOAD_ASK_EVENT, wakeWaiting);
       editor.release();
+      unwatchRows.current?.();
+      around.removeEventListener("compositionstart", wordWait.began, true);
       clearTimeout(retry);
       clearTimeout(marginTimer);
       if (ticking) clearInterval(ticking);
@@ -3677,7 +4092,8 @@ export function LiveEditor({
     // what Back would bring back.
     forgetKept(firstPath.current);
     typingRef.current?.clear(firstPath.current);
-    drafts.clearOffered(firstPath.current);
+    // Words offered and not answered yet go along: this may be their only copy.
+    drafts.moveOffered(firstPath.current, path);
     firstPath.current = path;
     document.body.dataset.noteShown = path;
     view.current?.dispatch({ effects: surfaceName.reconfigure(nameOf(path)) });
@@ -3731,46 +4147,53 @@ export function LiveEditor({
   /** Keep this version, over the other app's; theirs stays in the note's history. */
   const keepMine = () => {
     const v = view.current;
-    if (!v || !theirs) return;
+    if (!v || !theirs || taking.current) return;
     base.current = theirs;
     setTheirs(undefined);
     conflict.current = false;
     reloadAskAgain();
     generation.current++;
+    // What was said about the clash, or a try that failed, is over with it.
+    setNotice(undefined);
     setState("editing");
     void engine.current?.flush();
     // Back to writing, where the user was; a note at rest stays at rest.
     if (!isResting(v.state)) v.focus();
   };
-  /** Take the other app's version, once this one is safely kept in recent saves. */
+  /**
+   * Take the other app's version, once this one is safely kept in recent saves. One choice at a
+   * time: until it is answered neither button acts, so a late answer never lands on a newer clash.
+   */
   const takeTheirs = async () => {
     const v = view.current;
-    if (!v || !theirs) return;
+    if (!v || !theirs || taking.current) return;
+    taking.current = true;
+    setTakingNow(true);
+    try {
+      await takeVersion(v, theirs);
+    } finally {
+      taking.current = false;
+      setTakingNow(false);
+    }
+  };
+  const takeVersion = async (v: EditorView, theirs: { text: string; hash: string }) => {
     // Nothing can be typed while this version is being set aside, so nothing typed is left out.
     v.dispatch({ effects: editing.reconfigure(writable(false)) });
-    const offeredBefore = opened ? drafts.offered(path) : undefined;
-    let offeredNow = false;
     try {
       // A task ticked or an image arriving meanwhile still changes the text: set that aside too.
       let mine = v.state.sliceDoc();
+      const aside = opened ? drafts.aside(path) : undefined;
       for (let round = 0; ; round++) {
         // An opened file's version waits in this browser, offered back when it next opens.
-        // No room there (storage full): this editor holds the only copy, so nothing is replaced.
-        if (opened) {
-          if (!drafts.offer(path, mine)) throw new Error("this browser has no room to keep it");
-          offeredNow = true;
+        // Not kept there (no room), nothing is taken: the words on screen may be the only copy.
+        if (aside) {
+          if (!aside(mine)) throw new Error("this browser has no room to keep it.");
         } else await call("note keep", { note: path, text: mine });
         if (view.current !== v || v.state.sliceDoc() === mine) break;
         if (round >= 3) throw new Error("the text kept changing");
         mine = v.state.sliceDoc();
       }
     } catch (e) {
-      // An earlier round's copy is not left to be offered over the words still here.
-      if (
-        offeredNow &&
-        !(offeredBefore && drafts.offer(path, offeredBefore.text, offeredBefore.at))
-      )
-        drafts.clearOffered(path);
       if (view.current === v) v.dispatch({ effects: editing.reconfigure(writable(!readOnly)) });
       setNotice(`Your version could not be set aside, so nothing changed: ${(e as Error).message}`);
       return;
@@ -3784,7 +4207,11 @@ export function LiveEditor({
     generation.current++;
     engine.current?.replace(theirs.text);
     typingRef.current?.clear(path);
+    setNotice(undefined);
     setState("saved");
+    signal({ conflict: false });
+    // Changed again while the choice was open or being made: what is on disk now comes in.
+    engine.current?.reconcile();
     if (!isResting(v.state)) v.focus();
   };
   /** Put back text typed here earlier and never saved; it is saved over the note as it is now. */
@@ -3799,7 +4226,7 @@ export function LiveEditor({
     if (!v.state.doc.eq(v.state.toText(draft.text)))
       return setNotice("Not put back. Your text is still kept here.");
     offered.current = false;
-    drafts.clearOffered(path);
+    drafts.settle(path, draft);
     setDraft(undefined);
     if (!isResting(v.state)) v.focus();
   };
@@ -3822,10 +4249,10 @@ export function LiveEditor({
             until you choose.
           </p>
           <div className="draft-actions">
-            <button type="button" onClick={keepMine}>
+            <button type="button" disabled={takingNow} onClick={keepMine}>
               Keep my version
             </button>
-            <button type="button" onClick={() => void takeTheirs()}>
+            <button type="button" disabled={takingNow} onClick={() => void takeTheirs()}>
               Use the other version
             </button>
           </div>
@@ -3845,7 +4272,7 @@ export function LiveEditor({
               type="button"
               onClick={() => {
                 offered.current = false;
-                drafts.clearOffered(path);
+                drafts.settle(path, draft);
                 setDraft(undefined);
               }}
             >
@@ -3854,7 +4281,10 @@ export function LiveEditor({
           </div>
         </div>
       ) : null}
-      {notice ? <p className="edit-notice">{notice}</p> : null}
+      {notice ? (
+        // A wait is not a problem: said in ink.
+        <p className={noticeClass(notice)}>{notice}</p>
+      ) : null}
       <div className="live-editor" ref={host} />
       {pictureMenu}
     </>

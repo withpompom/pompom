@@ -6,7 +6,7 @@ import { lstatSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { CommandError } from "../commands/registry.ts";
 import { followRename } from "../graph/own-names.ts";
-import type { LinkResolver } from "../links/resolve.ts";
+import { LinkResolver } from "../links/resolve.ts";
 import { parseNote } from "../markdown/parse.ts";
 import { answerOf } from "../privacy/answers.ts";
 import { classifyNote, type PrivacyPolicy, readPolicy } from "../privacy/classify.ts";
@@ -188,6 +188,9 @@ export function judgeMoves(
     return afterResolver;
   };
   const linksNow = new Map<string, Set<string>>();
+  // A file left where it is, of a name that a file moved now will have too.
+  const names = new Set(moves.filter((m) => !isNote(m.to)).map((m) => LinkResolver.keyOf(m.to)));
+  const taken = (f: string) => !moved.has(f) && names.has(LinkResolver.keyOf(f));
   // `at` is the note's place after the move. A move rewrites a moving note's own Markdown and wiki
   // links that reached something so each reaches what it reached before (move.ts), but never its
   // raw HTML or a reference, nor a link broken before, which is left as written: those resolve
@@ -198,7 +201,16 @@ export function judgeMoves(
     const cached = `${note}\u0000${at}\u0000${after && trashed ? 1 : 0}`;
     let to = linksNow.get(cached);
     if (!to) {
-      to = filesReached(resolverFor(after), note, text, at);
+      // A public note's Markdown links count from its new place too: rather a question too many.
+      const every = at !== note && classifyNote(at, text, policyNow) === "public";
+      to = filesReached(
+        resolverFor(after),
+        note,
+        text,
+        at,
+        every,
+        at === note || every ? undefined : taken,
+      );
       linksNow.set(cached, to);
     }
     return to;

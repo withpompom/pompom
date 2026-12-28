@@ -115,6 +115,14 @@ export function putPreview(
   return shown;
 }
 
+/** The note a preview of this caller's named, if it is still kept. */
+export function putInto(d: Pick<PutDeps, "owner">, id: string): string | undefined {
+  const kept = shownPreviews.get(id);
+  return kept?.owner.vault === d.owner.vault && kept.owner.client === d.owner.client
+    ? kept.shown.into
+    : undefined;
+}
+
 /** Accept a preview by its id: exactly what it showed, into the note it named. */
 export function putAcceptId(
   d: PutDeps & { typingIn?: (paths: string[]) => string[] },

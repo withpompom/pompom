@@ -1,11 +1,20 @@
 import { CommandError } from "../commands/registry.ts";
-import { notPortable } from "../vault/paths.ts";
+import { notPortable, openedAsKey } from "../vault/paths.ts";
 
 /**
  * Characters a note or file name cannot have: a path separator, and the characters links use,
  * which Obsidian refuses too, so a name always works inside `[[ ]]`.
  */
 const BAD = /[/\\:*?"<>|#^[\]]/;
+
+/**
+ * A note's name, without its folder or ending, that AI tools read as their instructions
+ * (docs/decisions.md, 29 November 2026): never given to words from outside. Compared as
+ * any disk might open it: `AGENTſ`, or `AGENTS` with a character that does not show, opens the
+ * same file on some.
+ */
+export const isInstructionName = (name: string): boolean =>
+  /^(?:agents|claude|gemini)(?:\.(?:local|override))?$/.test(openedAsKey(name.trim()));
 
 /**
  * Check a name a person chose for a new note, file or folder, without its folder. It must work on

@@ -1,4 +1,3 @@
-import { isUtf8 } from "node:buffer";
 import { posix } from "node:path";
 import { CommandError } from "../commands/registry.ts";
 import { LinkResolver, type NoteNames } from "../links/resolve.ts";
@@ -11,6 +10,7 @@ import type { SearchIndex } from "../search/store.ts";
 import { pathKey } from "../vault/paths.ts";
 import type { ChangeOp } from "../write/journal.ts";
 import { sha256 } from "../write/records.ts";
+import { savedAsUtf8 } from "../write/saved-as-utf8.ts";
 import type { VaultWriter } from "../write/writer.ts";
 import { isMap, isScalar, type Node, parseDocument, Scalar, visit } from "../yaml-quiet.ts";
 import { folderOf } from "./names.ts";
@@ -239,7 +239,7 @@ export function planMoves(
     }
 
     if (count === 0) continue;
-    if (!isUtf8(bytes)) {
+    if (!savedAsUtf8(bytes)) {
       failures.push(
         `${path}, whose text is not saved as UTF-8 (save it so in the app that made it)`,
       );

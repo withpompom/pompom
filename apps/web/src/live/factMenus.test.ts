@@ -8,7 +8,6 @@ import {
 } from "@codemirror/autocomplete";
 import { isolateHistory } from "@codemirror/commands";
 import { markdown, markdownLanguage } from "@codemirror/lang-markdown";
-import { ensureSyntaxTree } from "@codemirror/language";
 import { EditorState, type TransactionSpec } from "@codemirror/state";
 import { describe, expect, it } from "vitest";
 import {
@@ -21,6 +20,7 @@ import {
   type ValueRow,
 } from "./factMenus.ts";
 import { tabRows } from "./menuRows.ts";
+import { parsed } from "./parsedForTests.ts";
 import { openProperties, propertiesOpen } from "./rhythm.ts";
 
 const TAGS: TagRow[] = [
@@ -73,7 +73,7 @@ function stateOf(doc: string, open = true, pos = doc.length) {
     extensions: [markdown({ base: markdownLanguage }), propertiesOpen],
   });
   if (open) state = state.update({ effects: openProperties.of(true) }).state;
-  ensureSyntaxTree(state, state.doc.length, 5000);
+  state = parsed(state);
   return state;
 }
 

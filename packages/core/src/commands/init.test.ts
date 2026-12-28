@@ -17,8 +17,9 @@ import {
 import { createServer, type Server } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { type DefaultApps, readDefaultApp, recordAsked } from "../opened/default-app.ts";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { type DefaultApps, readDefaultApp } from "../opened/default-app.ts";
+import { platform } from "../platform/platform.ts";
 import { syncedBy } from "../search/cache.ts";
 import { KeyringError, LOCKED, NoSecretsStore } from "../secrets/secret-service.ts";
 import { Context, type ShellPowers } from "./context.ts";
@@ -320,6 +321,14 @@ describe.skipIf(!mac)("the whole first run", { timeout: 30_000 }, () => {
       });
     }
 
+    it("records it with no start at login too, so pompom start serves on a locked keyring", async () => {
+      const keychain = failing(new KeyringError(LOCKED));
+      const o = await run([join(dir, "Notes")], { service: false }, cache, { keychain });
+      const file = JSON.parse(readFileSync(join(dir, "machine", "https.json"), "utf8"));
+      expect(file.state).toBe("plain");
+      expect(o.startsAtLogin).toBe(false);
+    });
+
     it("never records it when the certificates' folder says Pompom may have moved here", async () => {
       mkdirSync(join(dir, "machine", "https"), { recursive: true });
       const o = await run([join(dir, "Notes"), ""], {}, cache, {
@@ -500,8 +509,9 @@ describe.skipIf(!mac)("the whole first run", { timeout: 30_000 }, () => {
     expect(greeted).toBe(1);
   });
 
-  describe("the first question: Pompom as Finder's app for Markdown files (step 3)", () => {
-    let sets: string[][];
+  // 18 December 2026: the question is gone; Settings' button is the way (decisions.md).
+  it("never asks about Markdown files, and leaves the default app alone", async () => {
+    const sets: string[][] = [];
     const defaultApps: DefaultApps = {
       status: async (exts) =>
         exts.map((ext) => ({ ext, type: `t.${ext}`, app: { bundle: "abnerworks.Typora" } })),
@@ -511,85 +521,11 @@ describe.skipIf(!mac)("the whole first run", { timeout: 30_000 }, () => {
       },
       restore: async () => true,
     };
-    const finder = () => asked.filter((q) => /double-click them in Finder/.test(q));
-    beforeEach(() => {
-      sets = [];
-    });
-
-    it("Return alone means no: nothing changes, and the answer is kept so it is never asked again", async () => {
-      const o = await run([join(dir, "one"), "", ""], {}, cache, { defaultApps });
-      expect(finder()).toHaveLength(1);
-      expect(sets).toEqual([]);
-      expect(readDefaultApp().asked).toBe(true);
-      expect(o.said.join("\n")).not.toMatch(/Markdown files/);
-    });
-
-    it("yes makes Pompom the app for every Markdown type, and says where to put it back", async () => {
-      const o = await run([join(dir, "yes"), "", "y"], {}, cache, { defaultApps });
-      expect(sets).toEqual([["t.md", "t.markdown", "t.mdown", "t.mkd"]]);
-      expect(o.said.join("\n")).toMatch(/Pompom now opens Markdown files from Finder/);
-      expect(readDefaultApp().asked).toBe(true);
-      expect(readDefaultApp().types["t.md"]?.before).toEqual({ bundle: "abnerworks.Typora" });
-    });
-
-    it.each([
-      [true, /^Opening Windows Settings: choose Pompom .* can open it again\.$/m],
-      [false, /^Pompom could not open Windows Settings\. .* can open it again\.$/m],
-    ])(
-      "where only the system's Settings may choose, yes asks for them (taken: %s) and never says they are open",
-      async (taken, line) => {
-        const o = await run([join(dir, "settings"), "", "y"], {}, cache, {
-          defaultApps: { ...defaultApps, settings: async () => taken },
-        });
-        expect(o.said.join("\n")).toMatch(line);
-        expect(sets).toEqual([]);
-      },
-    );
-
-    it("is not asked once answered", async () => {
-      recordAsked();
-      await run([join(dir, "again"), ""], {}, cache, { defaultApps });
-      expect(finder()).toHaveLength(0);
-      expect(sets).toEqual([]);
-    });
-
-    it("with no one at the terminal, nothing is asked or recorded", async () => {
-      await run(null, { path: join(dir, "quiet"), service: true, open: false }, cache, {
-        defaultApps,
-      });
-      expect(readDefaultApp().asked).toBeUndefined();
-      expect(sets).toEqual([]);
-    });
-
-    it("asks once the service install has built the app, though init started without it", async () => {
-      // As withOpenParts gives them: no default apps until the service install (here, its agent
-      // file) has built the app, after init's own start.
-      writeFileSync(join(dir, "cache-at"), cache);
-      const options = { cacheDir: cache, shell: shell([join(dir, "built"), "", "y"]) };
-      Object.defineProperty(options, "service", {
-        value: { launchctl, agentsDir: agents, uid: 501 },
-        enumerable: true,
-      });
-      Object.defineProperty(options, "defaultApps", {
-        get: () => (existsSync(agents) && readdirSync(agents).length > 0 ? defaultApps : undefined),
-        enumerable: true,
-      });
-      const ctx = new Context(options);
-      try {
-        await init.run(ctx, init.input.parse({}));
-      } finally {
-        ctx.close();
-      }
-      expect(finder()).toHaveLength(1);
-      expect(sets).toHaveLength(1);
-    });
-
-    it("without Pompom's app for Finder there is nothing to ask", async () => {
-      const o = await run([join(dir, "no-app"), ""]);
-      expect(o.running).toBe(true);
-      expect(finder()).toHaveLength(0);
-      expect(readDefaultApp().asked).toBeUndefined();
-    });
+    const o = await run([join(dir, "one"), "", "y"], {}, cache, { defaultApps });
+    expect(o.running).toBe(true);
+    expect(asked.filter((q) => /Markdown files/.test(q))).toEqual([]);
+    expect(sets).toEqual([]);
+    expect(readDefaultApp().types).toEqual({});
   });
 
   it("with no one to ask: ~/Notes, and no service unless asked for", async () => {
@@ -692,6 +628,66 @@ describe.skipIf(!mac)("the whole first run", { timeout: 30_000 }, () => {
     mkdirSync(join(dir, "seen"));
     writeFileSync(join(dir, "seen", ".DS_Store"), "x");
     expect((await run(null, { path: join(dir, "seen") })).made).toBe(true);
+  });
+
+  it("takes a folder Claude Code was opened in, and leaves what is in its .claude", async () => {
+    const path = join(dir, "claude");
+    mkdirSync(join(path, ".claude"), { recursive: true });
+    writeFileSync(join(path, ".claude", "CLAUDE.md"), "mine");
+    const r = await run(null, { path });
+    expect(r.made).toBe(true);
+    expect(r.created).not.toContain(".claude/CLAUDE.md");
+    expect(readFileSync(join(path, ".claude", "CLAUDE.md"), "utf8")).toBe("mine");
+    expect(existsSync(join(path, "AGENTS.md"))).toBe(true);
+    // With no CLAUDE.md of its own either: nothing is put beside what is there.
+    const other = join(dir, "settings");
+    mkdirSync(join(other, ".claude"), { recursive: true });
+    writeFileSync(join(other, ".claude", "settings.json"), "{}");
+    expect((await run(null, { path: other }, join(dir, "c3"))).made).toBe(true);
+    expect(readdirSync(join(other, ".claude"))).toEqual(["settings.json"]);
+  });
+
+  it("says what git needs once: not when the install script has said it", async () => {
+    const program = vi.spyOn(platform().git, "program").mockImplementation(() => {
+      throw new Error("git was not found here.");
+    });
+    const before = process.env.POMPOM_GIT_SAID;
+    delete process.env.POMPOM_GIT_SAID;
+    try {
+      const alone = await run(null, { path: join(dir, "alone"), open: false });
+      expect(alone.said.filter((l) => l === "git was not found here.")).toHaveLength(1);
+      process.env.POMPOM_GIT_SAID = "1";
+      const after = await run(null, { path: join(dir, "after"), open: false }, join(dir, "c2"));
+      expect(after.said).not.toContain("git was not found here.");
+    } finally {
+      if (before === undefined) delete process.env.POMPOM_GIT_SAID;
+      else process.env.POMPOM_GIT_SAID = before;
+      program.mockRestore();
+    }
+  });
+
+  it("makes nothing when the folder fills while a question waits, never half a notebook", async () => {
+    const path = join(dir, "filling");
+    mkdirSync(path);
+    const ask = async () => {
+      writeFileSync(join(path, "theirs.md"), "x");
+      return "no";
+    };
+    const filling = run(null, { path, open: false }, cache, { shell: { ...shell([]), ask } });
+    await expect(filling).rejects.toThrow(/not empty/);
+    expect(readdirSync(path)).toEqual(["theirs.md"]);
+  });
+
+  it("says another init made it, when one did while a question waited, and leaves it as it is", async () => {
+    const path = join(dir, "both");
+    mkdirSync(path);
+    const ask = async () => {
+      writeFileSync(join(path, "pompom.yaml"), "version: 1\nid: theirs\n");
+      return "no";
+    };
+    const second = run(null, { path, open: false }, cache, { shell: { ...shell([]), ask } });
+    await expect(second).rejects.toThrow(/Another pompom init/);
+    expect(readdirSync(path)).toEqual(["pompom.yaml"]);
   });
 
   it("refuses a vault inside Pompom's own folders, whose records may be deleted, and makes nothing", async () => {
@@ -820,6 +816,20 @@ describe.skipIf(!mac)("the whole first run", { timeout: 30_000 }, () => {
     expect(again.recorded).toBeUndefined();
     expect(JSON.parse(readFileSync(join(dir, "machine", "config.json"), "utf8")).defaultVault).toBe(
       join(dir, "unplugged"),
+    );
+  });
+
+  it("makes a new vault, and this computer's, when the recorded one cannot be looked at", async () => {
+    // A name too long to ask the disk about fails as a closed folder does: not merely absent.
+    const recorded = join(dir, "x".repeat(300));
+    mkdirSync(join(dir, "machine"), { recursive: true });
+    writeFileSync(join(dir, "machine", "config.json"), JSON.stringify({ defaultVault: recorded }));
+    const vault = join(dir, "notes");
+    const made = await run(null, { path: vault, service: false });
+    expect(made).toMatchObject({ vault, made: true, isDefault: true });
+    expect(existsSync(join(vault, ".git"))).toBe(true);
+    expect(JSON.parse(readFileSync(join(dir, "machine", "config.json"), "utf8")).defaultVault).toBe(
+      vault,
     );
   });
 

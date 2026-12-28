@@ -58,9 +58,11 @@ export function makeFresh(
   );
 }
 
-/** The trash, open at the deletion the card names. */
+/** The trash, open at the note the card names, in its folder's or group's row when removed with others. */
 const openTrash = (m: TrashMatch) =>
-  window.dispatchEvent(new CustomEvent("pompom-open-trash", { detail: { id: m.id } }));
+  window.dispatchEvent(
+    new CustomEvent("pompom-open-trash", { detail: { id: m.id, path: m.path } }),
+  );
 
 /**
  * The link from `from` to `to` names a note not made yet: make it and open it; if its name is in

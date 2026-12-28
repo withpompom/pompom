@@ -6,7 +6,7 @@ import { X509Certificate } from "node:crypto";
 import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { makeAuthority, makeServer } from "../https/certs.ts";
 import {
   linuxTrust,
@@ -827,10 +827,15 @@ exit $(cat "${wdir}/code-$n" 2>/dev/null || echo 9)
         { answer: { done: true } },
         { answer: looked({ root: false }) },
       ]);
-      expect(await windowsTrust.remove(authority, [WINDOWS_ROOT], { powershell: ps })).toEqual({
-        removed: [WINDOWS_ROOT],
-        left: [],
-      });
+      // Said once, after the look found it there and before Windows' window.
+      const before: number[] = [];
+      expect(
+        await windowsTrust.remove(authority, [WINDOWS_ROOT], {
+          powershell: ps,
+          beforeRemoval: () => before.push(callCount()),
+        }),
+      ).toEqual({ removed: [WINDOWS_ROOT], left: [] });
+      expect(before).toEqual([1]);
       expect(inputOf(1)).toEqual({ op: "remove", thumbprint: thumb() });
       expect(argsOf(1)).toContain("-STA");
     });
@@ -861,11 +866,14 @@ exit $(cat "${wdir}/code-$n" 2>/dev/null || echo 9)
       "asks nothing when it is already gone, and leaves a store it does not know",
       async () => {
         const ps = powershellAnswering([{ answer: looked({ root: false }) }]);
+        const beforeRemoval = vi.fn();
         expect(
           await windowsTrust.remove(authority, [WINDOWS_ROOT, "nss:/somewhere"], {
             powershell: ps,
+            beforeRemoval,
           }),
         ).toEqual({ removed: [WINDOWS_ROOT], left: ["nss:/somewhere"] });
+        expect(beforeRemoval).not.toHaveBeenCalled();
         expect(callCount()).toBe(1);
       },
     );

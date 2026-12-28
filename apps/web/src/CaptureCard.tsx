@@ -18,9 +18,11 @@ import {
   textCopyable,
   waiting,
 } from "./captureData.ts";
+import { inPrivate } from "./filesGroup.ts";
 import { todayKey } from "./filesModel.ts";
 import { focusPage } from "./focusEditor.ts";
 import { Close } from "./icons.tsx";
+import { newRowsGone } from "./live/newRowWatch.ts";
 import { noteCaptureAdd, versionTaken } from "./live/putInto.ts";
 import { FolderRows, folderLabel, folderRows, holdFor, pickable, useFolders } from "./Move.tsx";
 import { moveInPlace, noteHref, noteWords, parseRoute } from "./route.ts";
@@ -78,9 +80,6 @@ type Again = "keep" | "keep-private" | "note" | "today" | "asking" | "let-go";
 
 /** A key that is part of an input method's composing (a Chinese candidate chosen, say): not ours. */
 const composing = (e: React.KeyboardEvent) => e.nativeEvent.isComposing || e.keyCode === 229;
-
-/** Whether a folder is in Private, as core judges it (case and Unicode form aside). */
-const inPrivate = (folder: string) => /^private(\/|$)/.test(folder.normalize("NFC").toLowerCase());
 
 /** The core's line for a kind Pompom does not read, said on the card's privacy line instead. */
 const OTHER_NOT_READ = /^Pompom does not read this kind of file$/;
@@ -1441,6 +1440,7 @@ export function CaptureCards() {
         said("Not undone in full: it waits for you in History.");
       // Its note, opened by the Keep, is gone: back to where the page was, if still on it.
       else if (a.back && location.hash === a.back.note) {
+        newRowsGone();
         moveInPlace(a.back.from);
         location.hash = a.back.from;
       }

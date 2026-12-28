@@ -209,6 +209,20 @@ async function saved(page: Page, path: string): Promise<string> {
   return text;
 }
 
+/**
+ * Wait until the editor's text is no longer `was`, at most 5 s: how long it took, or undefined if it
+ * never changed. `saved` alone passes at once while a press is still on its way, as the file and the
+ * editor both hold the old words; after this, words unchanged mean the press was lost, not late.
+ */
+async function changedFrom(page: Page, was: string): Promise<number | undefined> {
+  const from = Date.now();
+  while (Date.now() - from < 5000) {
+    if ((await editorText(page)) !== was) return Date.now() - from;
+    await page.waitForTimeout(20);
+  }
+  return undefined;
+}
+
 /** The key the screens name for the system's modifier: Cmd on a Mac, Ctrl elsewhere. */
 async function modKey(page: Page): Promise<string> {
   return (await page.evaluate("/Mac|iPhone|iPad/.test(navigator.platform)")) ? "Cmd" : "Ctrl";
@@ -457,6 +471,23 @@ async function coords(page: Page, pos: number): Promise<{ x: number; y: number }
   }, pos);
 }
 
+/**
+ * Where a place in the note is drawn once the page has settled: the words show before the note's
+ * render comes and may move with it, so a click at the place first read can land lines away.
+ */
+async function settledCoords(page: Page, pos: number): Promise<{ x: number; y: number }> {
+  let at = await coords(page, pos);
+  let same = 0;
+  for (let i = 0; same < 5 && i < 100; i++) {
+    await page.waitForTimeout(50);
+    const now = await coords(page, pos);
+    same = now.x === at.x && now.y === at.y ? same + 1 : 0;
+    at = now;
+  }
+  expect(same, "the page never settled").toBe(5);
+  return at;
+}
+
 /** Where a piece of the source starts, in the editor's own text. */
 const posOf = async (page: Page, piece: string, offset = 0) =>
   ((await page.evaluate(
@@ -505,6 +536,13 @@ const selection = (page: Page) =>
 async function select(page: Page, l: Line, way: Way) {
   // Into the text, on the line before: writing has begun, as it has when someone selects.
   await page.mouse.click(...xy(await coords(page, await posOf(page, "Before the lines.", 3))));
+  // Seen on Linux in Safari's engine (15 December 2026): the editor gone after this click.
+  const gone = await page.evaluate(() =>
+    document.querySelector(".live-editor")
+      ? null
+      : { hash: location.hash, ready: document.readyState, shown: document.body.innerText.slice(0, 300) },
+  );
+  if (gone) throw new Error(`the editor went away after a click in it: ${JSON.stringify(gone)}`);
   const start = await posOf(page, l.target);
   const middle = start + Math.floor(l.target.trimEnd().length / 2);
   switch (way) {
@@ -710,6 +748,9 @@ describe("check 3, every way of selecting", () => {
                 });
                 break;
             }
+            // The whole note has nowhere to move to; every other command changes the text.
+            const changes = !(way === "Cmd-A" && command === "Alt-Shift-Up, then Down");
+            const took = changes ? await changedFrom(page, original) : 0;
             const after = await saved(page, path);
             const overLink =
               command === "a URL pasted over it" && /\]\(|\[\[|https?:|mailto:/i.test(sel.text);
@@ -745,8 +786,14 @@ describe("check 3, every way of selecting", () => {
             } else if (command === "Alt-Shift-Up, then Down")
               await page.keyboard.press("Alt+Shift+ArrowDown");
             else await page.keyboard.press("ControlOrMeta+z");
+            const tookBack = after === original ? 0 : await changedFrom(page, after);
             const back = await saved(page, path);
-            if (back !== original) found.push(`not undone: ${JSON.stringify(back)}`);
+            if (back !== original)
+              found.push(
+                `not undone${tookBack === undefined ? ", the press lost (5 s)" : ""}: ${JSON.stringify(back)}`,
+              );
+            if ((took ?? 0) > 200 || (tookBack ?? 0) > 200)
+              console.log(`Late: ${name}: ${took} ms, back ${tookBack} ms`);
             found.push(...w.problems);
             findings.push(...found.map((f) => `${name}: ${f}`));
           }
@@ -758,6 +805,33 @@ describe("check 3, every way of selecting", () => {
       const unexpected = findings.filter((f) => !KNOWN_SELECTING.some((k) => k.test(f)));
       expect(unexpected.length, `selecting:\n${unexpected.join("\n")}`).toBe(0);
     }, 120_000);
+
+  // Safari's engine can report the selection once more between a press and its release (seen as
+  // "not undone" on the Linux lane): the bar was drawn anew, and the click lost.
+  test("the selection reported again while a button of the bar is pressed: the click still counts", async () => {
+    const w = await watched();
+    const { page } = w;
+    await openNote(page, "Pressed twice.md", "Soft fingers hold an egg.\n");
+    await page.locator(".live-editor .cm-content").click();
+    const again = () =>
+      page.evaluate(() => {
+        // biome-ignore lint/suspicious/noExplicitAny: the editor, as the page keeps it for tests
+        const v = (document.querySelector(".live-editor") as any).liveView;
+        v.dispatch({ selection: { anchor: 0, head: 4 } });
+      });
+    await again();
+    const bold = page.locator(".sel-bar").getByRole("button", { name: "Bold" });
+    const box = await bold.boundingBox();
+    if (!box) throw new Error("no Bold on the bar");
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await again();
+    await page.mouse.up();
+    await changedFrom(page, "Soft fingers hold an egg.\n");
+    expect(await saved(page, "Pressed twice.md")).toBe("**Soft** fingers hold an egg.\n");
+    expect(w.problems).toEqual([]);
+    await page.close();
+  }, 60_000);
 
   test("each known failure is still seen", () => {
     const fixed = KNOWN_SELECTING.filter((k) => !allFindings.some((f) => k.test(f)));
@@ -1125,6 +1199,27 @@ describe("check 4, typing what people type", () => {
     await done(w);
   }, 30_000);
 
+  test("a day inside a typed task's brackets is linked where it stands once accepted, one Cmd-Z to undo (23 December 2026)", async () => {
+    const t = daysFromNow(1);
+    const p2 = (n: number) => String(n).padStart(2, "0");
+    const day = `[[Daily/${t.getFullYear()}-${p2(t.getMonth() + 1)}-${p2(t.getDate())}]]`;
+    for (const [name, typed, want] of [
+      ["Offer brackets", "- [ ] ring Ana (check on tomorrow)", `- [ ] ring Ana (check on ${day})`],
+      ["Offer brackets zh", "- [ ] 看牙医（明天看看）", `- [ ] 看牙医（${day}看看）`],
+    ] as const) {
+      const w = await start(`${name}.md`, `# ${name}\n\n`);
+      await w.page.keyboard.type(typed);
+      await w.page.keyboard.press("Escape");
+      const chip = w.page.locator(".cm-offer-chip");
+      await expect.poll(() => chip.count(), { timeout: 5000 }).toBe(1);
+      await chip.click();
+      await expect.poll(() => editorText(w.page)).toBe(`# ${name}\n\n${want}`);
+      await w.page.keyboard.press("ControlOrMeta+z");
+      await expect.poll(() => editorText(w.page)).toBe(`# ${name}\n\n${typed}`);
+      await done(w);
+    }
+  }, 30_000);
+
   test("a reminder asked for in words on a daily note's own task is set by itself at rest: the bracket written, the words taken out, the confirmation in the chip's slot, one Cmd-Z to undo (part D; A3)", async () => {
     const p2 = (n: number) => String(n).padStart(2, "0");
     const ymd = (t: Date) => `${t.getFullYear()}-${p2(t.getMonth() + 1)}-${p2(t.getDate())}`;
@@ -1147,7 +1242,14 @@ describe("check 4, typing what people type", () => {
     // (flaky on the cloud Mac on six branches, 9 to 13 November 2026).
     await expect
       .poll(() => set.evaluate((el) => el.getAttribute("aria-label") ?? el.textContent))
-      .toMatch(/^Reminder \w{3} \d{1,2} \w{3}, 15:00 · due \w{3} \d{1,2} \w{3}, 15:00$/);
+      .toMatch(/^Reminder \w{3} \d{1,2} \w{3}, 15:00, 1 day before · due \w{3} \d{1,2} \w{3}, 15:00$/);
+    // Said in words where it is set, how the words were read (1 December 2026).
+    expect(await set.textContent()).toMatch(/^✓ Reminder \w{3} \d{1,2} \w{3}, 15:00, 1 day before$/);
+    // Announced once by the note's one live region, never by a status re-made on each draw.
+    expect(await set.getAttribute("role")).toBeNull();
+    await expect
+      .poll(() => w.page.locator(".cm-offer-said").textContent())
+      .toMatch(/^Set: Reminder \w{3} \d{1,2} \w{3}, 15:00, 1 day before$/);
     expect(await w.page.locator(".cm-offer-chip").count()).toBe(0);
     // The time in its words still reminds, and its bell shows.
     await expect
@@ -1190,8 +1292,10 @@ describe("check 4, typing what people type", () => {
       await set.evaluate((el) => el.closest(".cm-line")?.textContent?.includes("call the vet")),
     ).toBe(true);
     expect((await set.getAttribute("aria-label")) ?? (await set.textContent())).toMatch(
-      /^Remind \w{3} \d{1,2} \w{3}, 15:00$/,
+      /^Reminder \w{3} \d{1,2} \w{3}, 15:00$/,
     );
+    // A set from the line's day link says its day and time too, never a bare "Reminder set".
+    expect(await set.textContent()).toMatch(/^✓ Reminder \w{3} \d{1,2} \w{3}, 15:00$/);
     // Undo puts the words back, as their own step, and they are not set again.
     await w.page.locator(".cm-offer-undo").click();
     await expect.poll(() => editorText(w.page)).toBe(`# Set vet\n\n${typed}\n- [ ] feed the cat`);
@@ -1860,8 +1964,10 @@ describe("check 4, typing what people type", () => {
       const text = `# Task above\n\nIntro.\n\n${body}\n\nMore.\n`;
       await openNote(page, path, text);
       const at = await posOf(page, word);
-      const c = await coords(page, at);
+      const c = await settledCoords(page, at);
       await page.mouse.click(c.x - 1, c.y);
+      // The click landed at the words, so what Enter does next is what is checked.
+      await expect.poll(async () => (await selection(page)).from).toBe(at);
       await page.keyboard.press("Enter");
       await page.keyboard.press("Enter");
       expect(await editorText(page)).toBe(`# Task above\n\nIntro.\n\n${after}\n\nMore.\n`);
@@ -6285,6 +6391,13 @@ describe("Editor kit", () => {
     await page.keyboard.press("Enter");
     await page.keyboard.press("Enter");
     await expect.poll(() => editorText(page)).toBe(`${SLASH}@明天\n\n`);
+    // A word that names no day never waits: the new line is there at once, though the reader is slow.
+    for (const word of ["@alice", "@mark", "@小王"]) {
+      await setDoc(page, SLASH);
+      await page.keyboard.type(word);
+      await page.keyboard.press("Enter");
+      expect(await editorText(page)).toBe(`${SLASH}${word}\n`);
+    }
     // Backspace during the wait: Enter first, then the Backspace takes the new line back.
     await setDoc(page, SLASH);
     await page.keyboard.type("@明天");
@@ -6490,6 +6603,95 @@ describe("Editor kit", () => {
     await done(w);
   }, 60_000);
 
+  test("a quick Enter in the / menu takes the row it names, before the menu shows and as it shows", async () => {
+    const w = await open("Kit quick.md", SLASH);
+    const { page } = w;
+    /** Types `words` and presses Enter inside the page, so no machine's speed can move the moment. */
+    const quick = (words: string, when: "before" | "as it shows", keyCode = 13) =>
+      page.evaluate(
+        async ([text, moment, code]) => {
+          const content = document.querySelector(".live-editor .cm-content") as HTMLElement;
+          const enter = () =>
+            content.dispatchEvent(
+              new KeyboardEvent("keydown", {
+                key: "Enter",
+                code: "Enter",
+                keyCode: code,
+                bubbles: true,
+                cancelable: true,
+              }),
+            );
+          const shown = () => document.querySelector(".cm-tooltip-autocomplete li[aria-selected]");
+          const view = (
+            document.querySelector(".live-editor") as HTMLElement & {
+              liveView: {
+                state: { selection: { main: { head: number } } };
+                dispatch(t: unknown): void;
+              };
+            }
+          ).liveView;
+          if (shown()) throw new Error("a menu was already open");
+          const showing = new Promise<void>((done) => {
+            if (moment === "before") return done();
+            new MutationObserver((_m, o) => {
+              if (!shown()) return;
+              o.disconnect();
+              enter();
+              done();
+            }).observe(document.body, { childList: true, subtree: true, attributes: true });
+          });
+          const at = view.state.selection.main.head;
+          view.dispatch({
+            changes: { from: at, insert: text },
+            selection: { anchor: at + text.length },
+            userEvent: "input.type",
+          });
+          if (moment === "before") enter();
+          await showing;
+        },
+        [words, when, keyCode] as const,
+      );
+    await page.locator(".live-editor .cm-content").click();
+    await page.keyboard.press(DOC_END);
+    for (const when of ["before", "as it shows"] as const) {
+      for (const [typed, written] of [
+        ["/h2", "## "],
+        ["/rule", "---\n"],
+        ["/task", "- [ ] "],
+      ] as const) {
+        await setDoc(page, SLASH);
+        await quick(typed, when);
+        expect(await editorText(page), `${typed}, ${when}`).toBe(SLASH + written);
+        // The menu that was on its way does not come after.
+        await page.waitForTimeout(300);
+        expect(await menu(page).count(), `${typed}, ${when}`).toBe(0);
+        // One Cmd-Z gives the words back.
+        await page.keyboard.press("ControlOrMeta+z");
+        expect(await editorText(page), `${typed}, ${when}, undone`).toBe(SLASH + typed);
+        await page.keyboard.press("Escape");
+      }
+      await setDoc(page, SLASH);
+      await quick("/Table", when);
+      await expect
+        .poll(() => editorText(page), { message: `/Table, ${when}` })
+        .toBe(`${SLASH}|     |     |     |\n| --- | --- | --- |\n|     |     |     |`);
+      await page.keyboard.press("Escape");
+      // Words no row has, and a "/" alone, are words: Enter is a new line.
+      await setDoc(page, SLASH);
+      await quick("/", "before");
+      expect(await editorText(page)).toBe(`${SLASH}/\n`);
+    }
+    await setDoc(page, SLASH);
+    await quick("/zzz", "before");
+    expect(await editorText(page)).toBe(`${SLASH}/zzz\n`);
+    // The Enter that confirms an input method's words, sent after the composition ended (Safari):
+    // the words stay, and no row is taken for them.
+    await setDoc(page, SLASH);
+    await quick("/公式", "before", 229);
+    expect(await editorText(page)).toContain(`${SLASH}/公式`);
+    await done(w);
+  }, 60_000);
+
   test("/rule on the first line leaves a blank line first, so it cannot open a properties block", async () => {
     const w = await open("Kit rule.md", "");
     const { page } = w;
@@ -6509,6 +6711,26 @@ describe("Editor kit", () => {
   const MENU = "# Menu\n\nA paragraph of words.\n\n- one\n- two\n\n> a quote\n";
   const rowOf = (page: Page, name: string) =>
     page.locator(".block-menu-item", { hasText: name }).first();
+
+  test("the block menu's Duplicate in a note with Windows line ends: no id on the copy, code whole, no line end doubled", async () => {
+    const text = "# Twice\r\n\r\nWords here. ^a1b2c3\r\n\r\n```\r\ngrep ^ERROR\r\nx\r\n```\r\n";
+    const w = await open("Kit twice.md", text);
+    const { page } = w;
+    const file = () => readFileSync(join(vault, "Kit twice.md"), "utf8");
+    const again = async (words: string) => {
+      await page.locator(".cm-line", { hasText: words }).first().click();
+      await page.keyboard.press("ControlOrMeta+/");
+      await page.locator(".block-menu").waitFor();
+      await rowOf(page, "Duplicate").click();
+    };
+    await again("Words here.");
+    const one = text.replace("^a1b2c3\r\n", "^a1b2c3\r\n\r\nWords here.\r\n");
+    await expect.poll(file, { timeout: 10_000 }).toBe(one);
+    await again("grep");
+    const code = "```\r\ngrep ^ERROR\r\nx\r\n```\r\n";
+    await expect.poll(file, { timeout: 10_000 }).toBe(`${one}\r\n${code}`);
+    await done(w);
+  }, 60_000);
 
   test("the block menu: Turn into each kind, Duplicate, and Copy link to block, each one Cmd-Z", async () => {
     const w = await open("Kit menu.md", MENU);
@@ -9127,8 +9349,9 @@ describe("One page: drawn from the note's render", () => {
     // The first key after the quiet may still meet a drawing begun in it; the keys of writing on,
     // with pauses long enough for a render after each (600 ms) but short of the quiet, never do.
     await page.keyboard.type(" a");
-    await page.evaluate(() => {
+    const from = await page.evaluate(() => {
       (globalThis as { __lags?: number[] }).__lags?.splice(0);
+      return performance.now();
     });
     const times: number[] = [];
     for (let round = 0; round < 10; round++) {
@@ -9140,6 +9363,13 @@ describe("One page: drawn from the note's render", () => {
       }
     }
     const lags = await page.evaluate(() => (globalThis as { __lags?: number[] }).__lags ?? []);
+    const drawn = await page.evaluate(
+      (from) =>
+        ((globalThis as { __pompomDiagramBusyAt?: number[] }).__pompomDiagramBusyAt ?? []).filter(
+          (at) => at >= from,
+        ),
+      from,
+    );
     const held = await page.evaluate(() => {
       const g = globalThis as {
         __pompomDiagramBusyAt?: number[];
@@ -9148,11 +9378,17 @@ describe("One page: drawn from the note's render", () => {
       };
       return `drawings at ${(g.__pompomDiagramBusyAt ?? []).map(Math.round).join(", ")}; long tasks ${(g.__long ?? []).join(", ")}; keys at ${(g.__keysAt ?? []).join(", ")}`;
     });
+    // The budget's 100 ms is the reference Mac's, in Chromium (bench/typing.ts). WebKit and the
+    // cloud's other machines held a key 104 to 194 ms with nothing drawn (5 to 16 December 2026):
+    // there, less than one drawing's 250 ms.
+    const LIMIT = WEBKIT || process.platform !== "darwin" ? 249 : 100;
+    // The rule itself: none begun while the keys came, whatever else held a key.
+    expect(drawn, held).toEqual([]);
     const worst = Math.max(...times, ...lags);
     expect(
       worst,
       `the slowest key ${Math.round(worst)} ms (presses ${times.map(Math.round).join(", ")}; in page ${lags.map(Math.round).join(", ")}; ${held})`,
-    ).toBeLessThanOrEqual(100);
+    ).toBeLessThanOrEqual(LIMIT);
     expect(await editorText(page)).toContain(`Opening words. a${"xyz".repeat(10)}`);
     expect(w.problems).toEqual([]);
     await page.close();
@@ -12471,8 +12707,11 @@ describe("Keyboard", () => {
       await watchOutputs(page);
       const printed = () =>
         page.evaluate(() => (window as unknown as { __printed: number }).__printed);
-      // At rest.
+      // At rest: a note just opened is ready to write, so Escape first. (Until 17 December 2026 the
+      // bar lost the focus of a note being written, and the Enter below only gave it back.)
       await page.keyboard.press("ArrowDown");
+      await page.keyboard.press("Escape");
+      await expect.poll(async () => (await cur(page)).resting).toBe(true);
       // What the browser would do with the chord: a listener added after the page is up sees
       // whether it was prevented (so no print dialog).
       await page.evaluate(() => {
@@ -15078,6 +15317,32 @@ describe("with code, pictures and maths on, every drawn block stays drawn", () =
     (await page.locator(".cm-lp-drawn-callout").count()) === 1 &&
     (await page.locator(".cm-lp-drawn-math").count()) === 1;
 
+  test("words kept here for another note ask nothing of At hand while that piece is off (25 December 2026)", async () => {
+    // Left by a page closed before its save, as on a slow computer: where that note went is
+    // At hand's to say, and here it has no one to answer.
+    const seed = await ctx.newPage();
+    await seed.goto(`${on.url}/`);
+    await seed.evaluate(() =>
+      localStorage.setItem(
+        "pompom.draft~gone:Stay elsewhere.md",
+        JSON.stringify({ text: "Words left.", at: Date.now(), owner: "gone" }),
+      ),
+    );
+    await seed.close();
+    const asked: string[] = [];
+    const watch = (r: { url(): string }) => {
+      if (r.url().includes("/api/recent/check")) asked.push(r.url());
+    };
+    ctx.on("request", watch);
+    const w = await open("Stay asks nothing.md", NOTE);
+    await w.page.waitForTimeout(500);
+    ctx.off("request", watch);
+    expect(asked).toEqual([]);
+    expect(w.problems).toEqual([]);
+    await w.page.evaluate(() => localStorage.removeItem("pompom.draft~gone:Stay elsewhere.md"));
+    await w.page.close();
+  });
+
   test("the arrows select a drawn block as one piece and step past it, its source never showing", async () => {
     const w = await open("Stay arrows.md", NOTE);
     const p = w.page;
@@ -15232,6 +15497,38 @@ describe("with code, pictures and maths on, every drawn block stays drawn", () =
     await expect.poll(() => editorText(p)).toBe(NOTE);
     expect(w.problems).toEqual([]);
     await p.close();
+  });
+
+  test("an embed amid a line's words, come to by the arrows, goes alone: the words beside it stay (23 December 2026)", async () => {
+    const text = "Before.\n\nSee ![[No such note]] for more.\n\n$$\nx\n$$\n";
+    const embed = { from: text.indexOf("![["), to: text.indexOf("]]") + 2 };
+    const got: string[] = [];
+    for (const key of ["Backspace", "Delete", WORD_BACK]) {
+      const w = await open(`Stay amid ${key.replace("+", " ")}.md`, text);
+      const p = w.page;
+      await place(p, embed.from - 1);
+      await p.keyboard.press("ArrowRight");
+      expect(await selection(p)).toEqual(embed);
+      await p.keyboard.press(key);
+      got.push(`${key}: ${await editorText(p)}`);
+      await p.keyboard.press("ControlOrMeta+z");
+      await expect.poll(() => editorText(p)).toBe(text);
+      // Pressed twice, the second takes a character, not the paragraph.
+      if (key === "Backspace") {
+        await p.keyboard.press(key);
+        await p.keyboard.press(key);
+        got.push(`twice: ${await editorText(p)}`);
+      }
+      expect(w.problems).toEqual([]);
+      await p.close();
+    }
+    const left = text.slice(0, embed.from) + text.slice(embed.to);
+    expect(got).toEqual([
+      `Backspace: ${left}`,
+      `twice: ${text.slice(0, embed.from - 1)}${text.slice(embed.to)}`,
+      `Delete: ${left}`,
+      `${WORD_BACK}: ${left}`,
+    ]);
   });
 
   test("Alt-Backspace with a block selected takes it away, as Backspace does; one Cmd-Z puts it back (Codex review)", async () => {
@@ -17042,11 +17339,14 @@ describe("Use page title (docs/link-titles-plan.md)", () => {
         ink,
         color: getComputedStyle(b).color,
         key: b.querySelector(".title-key")?.textContent,
+        // Nothing before the words that could be taken for a key (16 December 2026).
+        first: b.firstElementChild?.textContent,
         focused: document.activeElement === b,
       };
     });
     expect(look.color).toBe(look.ink);
     expect(look.key).toMatch(/↵/);
+    expect(look.first).toBe("Use page title");
     expect(look.focused).toBe(false);
     // Option-Enter fetches the title (fails without the key: the block menu opens instead).
     await w.page.keyboard.press("Alt+Enter");
@@ -17616,6 +17916,25 @@ describe("Use page title (docs/link-titles-plan.md)", () => {
     expect(render?.width).toBeCloseTo(200 * (960 / 640), 0);
     expect(Math.abs(render?.offset ?? 99)).toBeLessThan(2);
     expect(Math.abs((render?.offset ?? 99) - (live?.offset ?? 0))).toBeLessThan(2);
+    expect(w.problems).toEqual([]);
+    await w.page.close();
+  });
+
+  test("a note opens and draws a picture whose words run over two lines, as other apps wrap them, and a link whose title does (25 December 2026)", async () => {
+    // Before the fix the editor refused the note as it opened: nothing of it was shown.
+    writePictures(vault);
+    await server.host.syncFiles(["Pictures.png"]);
+    const text =
+      'Before.\n\n![A gull\nflying](Pictures.png)\n\nSee [a page](https://example.com\n"Its title") there.\n\nAfter.\n';
+    const w = await watched();
+    await openNote(w.page, "Picture over two lines.md", text);
+    const live = w.page.locator(".live-editor .cm-content");
+    await expect.poll(() => live.locator(".cm-lp-picture img").count()).toBe(1);
+    await expect.poll(() => live.innerText()).toContain("After.");
+    await toRest(w.page);
+    await expect.poll(() => live.locator(".cm-lp-picture img").count()).toBe(1);
+    // Its words may stand under it as its caption; its source does not show.
+    expect(await live.innerText()).not.toContain("](Pictures.png)");
     expect(w.problems).toEqual([]);
     await w.page.close();
   });
@@ -20505,7 +20824,8 @@ describe("smart tables: a note's text never scrolls in a box of its own", () => 
     expect(await boxes(), "hovered").toEqual([]);
     expect(w.problems).toEqual([]);
     await page.close();
-  });
+    // Past 30 s on the Windows PC in a whole run (20 December 2026).
+  }, 90_000);
 
   test('a daily note with a large picture and then a table being typed has no scroll bar inside its card (15 November 2026: "why is there a scroll bar there?")', async () => {
     const day = "2031-07-14";
@@ -21271,11 +21591,13 @@ describe("smart tables: + New row (docs/smart-table-plan.md, step 6)", () => {
   const open = async (page: Page, path: string, text: string) => {
     await openNote(page, path, text);
     await toRest(page);
-    await page.locator(".cm-lp-drawn-table .cm-table-handles").waitFor({ state: "attached" });
+    await page.locator(".cm-lp-drawn-table .cm-table-handles").first().waitFor({ state: "attached" });
   };
   const newRow = async (page: Page) => {
-    await page.locator(".cm-lp-drawn-table tbody tr").first().locator("td").first().hover();
-    await page.locator(".cm-table-handle.is-new-row").click();
+    // The first table's own handle: with two tables on the page, each has one.
+    const table = page.locator(".cm-lp-drawn-table").first();
+    await table.locator("tbody tr").first().locator("td").first().hover();
+    await table.locator(".cm-table-handle.is-new-row").click();
     await page.locator(".cm-table-newrow").waitFor();
   };
   /** Pictures of the open fields, light and dark, when POMPOM_SHOTS names a folder. */
@@ -21480,6 +21802,185 @@ describe("smart tables: + New row (docs/smart-table-plan.md, step 6)", () => {
       expect(w.problems).toEqual([]);
     });
 
+  // Found by an outside read of the code (OpenAI, 19 December 2026), but for the three named below.
+  for (const then of ["Cancel", "a field corrected"])
+    test(`Add under way, then ${then}: the row as it was is not added`, async () => {
+      const w = await watched();
+      await open(w.page, `New row ${then}.md`, inOrder);
+      await newRow(w.page);
+      await w.page.keyboard.type("Boat licence");
+      const answer = Promise.withResolvers<void>();
+      let asked = 0;
+      await w.page.route("**/api/table/row/add", async (route) => {
+        if (asked++ === 0) await answer.promise;
+        await route.continue();
+      });
+      const done = w.page.waitForResponse("**/api/table/row/add");
+      await w.page.keyboard.press("Enter");
+      await expect.poll(() => asked).toBe(1);
+      if (then === "Cancel") await w.page.locator(".cm-table-newrow-cancel").click();
+      else await w.page.keyboard.type("s");
+      answer.resolve();
+      await done;
+      await w.page.waitForTimeout(500);
+      expect(await editorText(w.page)).toBe(inOrder);
+      if (then !== "Cancel") {
+        expect(await w.page.locator(".cm-table-newrow-said").textContent()).toBe(
+          "The row changed; press Add again",
+        );
+        await w.page.locator(".cm-table-newrow-add").click();
+        await expect.poll(() => editorText(w.page)).toContain("| Boat licences |");
+      } else expect(await w.page.locator(".cm-table-newrow").count()).toBe(0);
+      expect(w.problems).toEqual([]);
+    });
+
+  test("a column deleted while the fields are open: each word goes in under its own column", async () => {
+    const w = await watched();
+    const plain = "| Item | Type | Owner |\n| --- | --- | --- |\n| Tax | Home | Ann |\n";
+    await open(w.page, "New row column.md", plain);
+    await newRow(w.page);
+    await w.page.keyboard.type("Boat");
+    await w.page.keyboard.press("Tab");
+    await w.page.keyboard.type("Paris");
+    await w.page.keyboard.press("Tab");
+    await w.page.keyboard.type("Alice");
+    await w.page.locator(".cm-lp-drawn-table tbody tr").first().locator("td").nth(1).hover();
+    await w.page.locator(".cm-table-handle.is-col").click();
+    await w.page.getByRole("menuitem", { name: "Delete column" }).click();
+    await expect.poll(() => editorText(w.page)).toContain("| Item | Owner |");
+    await expect.poll(() => w.page.locator(".cm-table-newrow-field").count()).toBe(2);
+    await w.page.locator(".cm-table-newrow-add").click();
+    await expect.poll(() => editorText(w.page)).toContain("| Boat | Alice |");
+    expect(w.problems).toEqual([]);
+  });
+
+  // The next three from Claude's review (20 December 2026).
+  test("two columns of one name, the first deleted while the fields are open, then Cmd-Z: each word stays with its column", async () => {
+    const w = await watched();
+    const twins = "| Item | Note | Note |\n| --- | --- | --- |\n| Tax | one | two |\n";
+    await open(w.page, "New row twins.md", twins);
+    await newRow(w.page);
+    await w.page.keyboard.type("Boat");
+    await w.page.keyboard.press("Tab");
+    await w.page.keyboard.type("first");
+    await w.page.keyboard.press("Tab");
+    await w.page.keyboard.type("second");
+    const words = () =>
+      w.page.locator(".cm-table-newrow-field .cm-content").evaluateAll((f) =>
+        f.map((e) => (e.querySelector(".cm-placeholder") ? "" : e.textContent)),
+      );
+    await w.page.locator(".cm-lp-drawn-table tbody tr").first().locator("td").nth(1).hover();
+    await w.page.locator(".cm-table-handle.is-col").click();
+    await w.page.getByRole("menuitem", { name: "Delete column" }).click();
+    await expect.poll(words).toEqual(["Boat", "second"]);
+    await w.page.evaluate(() => {
+      const host = document.querySelector(".live-editor") as HTMLElement & {
+        liveView: { focus(): void };
+      };
+      host.liveView.focus();
+    });
+    await w.page.keyboard.press("ControlOrMeta+z");
+    await expect.poll(() => editorText(w.page)).toBe(twins);
+    await expect.poll(words).toEqual(["Boat", "first", "second"]);
+    expect(w.problems).toEqual([]);
+  });
+
+  test("a table cut while its fields are open: its words never go under the table that follows", async () => {
+    const w = await watched();
+    const one = "| Item | Type |\n| --- | --- |\n| Tax | Home |\n\n";
+    const two = "| Book | By |\n| --- | --- |\n| Emma | Austen |\n";
+    await open(w.page, "New row cut.md", `${one}${two}`);
+    await newRow(w.page);
+    await w.page.keyboard.type("Boat licence");
+    await w.page.evaluate((to) => {
+      const host = document.querySelector(".live-editor") as HTMLElement & {
+        liveView: { focus(): void; dispatch(tr: object): void };
+      };
+      // A cut is made while writing: at rest the note takes no change but a control's.
+      host.liveView.focus();
+      host.liveView.dispatch({ changes: { from: 0, to } });
+    }, one.length);
+    await expect.poll(() => editorText(w.page)).toBe(two);
+    await expect.poll(() => w.page.locator(".cm-table-newrow").count()).toBe(0);
+    const table = w.page.locator(".cm-lp-drawn-table").first();
+    await table.locator("tbody td").first().hover();
+    await table.locator(".cm-table-handle.is-new-row").click();
+    await table.locator(".cm-table-newrow").waitFor();
+    expect(await table.locator(".cm-table-newrow").textContent()).not.toContain("Boat licence");
+    await w.page.locator(".cm-table-newrow-cancel").click();
+    // Put back, it has its words again.
+    await w.page.evaluate(() => {
+      const host = document.querySelector(".live-editor") as HTMLElement & {
+        liveView: { focus(): void };
+      };
+      host.liveView.focus();
+    });
+    await w.page.keyboard.press("ControlOrMeta+z");
+    await expect.poll(() => editorText(w.page)).toBe(`${one}${two}`);
+    await newRow(w.page);
+    expect(await w.page.locator(".cm-table-newrow").textContent()).toContain("Boat licence");
+    expect(w.problems).toEqual([]);
+  });
+
+  test("Add under way, then another table's fields opened: the row asked for goes in, and is not there to add again", async () => {
+    const w = await watched();
+    const one = "| Item | Type |\n| --- | --- |\n| Tax | Home |\n";
+    const two = "| Book | By |\n| --- | --- |\n| Emma | Austen |\n";
+    await open(w.page, "New row under way.md", `${one}\nBetween.\n\n${two}`);
+    const fieldsOf = async (n: number) => {
+      const table = w.page.locator(".cm-lp-drawn-table").nth(n);
+      await table.locator("tbody td").first().hover();
+      await table.locator(".cm-table-handle.is-new-row").click();
+      await table.locator(".cm-table-newrow").waitFor();
+      return table.locator(".cm-table-newrow-field .cm-content");
+    };
+    await fieldsOf(0);
+    await w.page.keyboard.type("Boat licence");
+    const answer = Promise.withResolvers<void>();
+    let asked = 0;
+    await w.page.route("**/api/table/row/add", async (route) => {
+      asked++;
+      await answer.promise;
+      await route.continue();
+    });
+    await w.page.keyboard.press("Enter");
+    await expect.poll(() => asked).toBe(1);
+    await fieldsOf(1);
+    await w.page.keyboard.type("Persu");
+    answer.resolve();
+    await expect.poll(() => editorText(w.page)).toContain("| Boat licence |");
+    await w.page.keyboard.type("asion");
+    expect(
+      await w.page.locator(".cm-table-newrow-field .cm-content").first().textContent(),
+    ).toBe("Persuasion");
+    expect(await (await fieldsOf(0)).first().textContent()).not.toContain("Boat licence");
+    expect(w.problems).toEqual([]);
+  });
+
+  test("fields begun under one table are there again after another table's were opened", async () => {
+    const w = await watched();
+    const one = "| Item | Type |\n| --- | --- |\n| Tax | Home |\n";
+    const two = "| Book | By |\n| --- | --- |\n| Emma | Austen |\n";
+    await open(w.page, "New row two tables.md", `${one}\nBetween.\n\n${two}`);
+    const fieldsOf = async (n: number) => {
+      const table = w.page.locator(".cm-lp-drawn-table").nth(n);
+      await table.locator("tbody td").first().hover();
+      await table.locator(".cm-table-handle.is-new-row").click();
+      await table.locator(".cm-table-newrow").waitFor();
+      return table.locator(".cm-table-newrow-field .cm-content");
+    };
+    await fieldsOf(0);
+    await w.page.keyboard.type("Boat licence");
+    await fieldsOf(1);
+    await w.page.keyboard.type("Persuasion");
+    expect(await (await fieldsOf(0)).first().textContent()).toBe("Boat licence");
+    expect(await (await fieldsOf(1)).first().textContent()).toBe("Persuasion");
+    // Cancelled, they are let go.
+    await w.page.locator(".cm-table-newrow-cancel").click();
+    expect(await (await fieldsOf(1)).first().textContent()).not.toContain("Persuasion");
+    expect(w.problems).toEqual([]);
+  });
+
   // Found by: an outside read of the code (OpenAI, 19 December 2026), before Day 0.
   test("cells selected from a row that Cmd-Z then takes out: Delete empties only the cells still marked, never the header or the rows above", async () => {
     const w = await watched();
@@ -21510,6 +22011,72 @@ describe("smart tables: + New row (docs/smart-table-plan.md, step 6)", () => {
     await expect.poll(() => editorText(w.page)).not.toBe(inOrder);
     expect(await editorText(w.page)).toBe(inOrder.replace("| Passport |", "|  |"));
     expect(left).toBe(1);
+    expect(w.problems).toEqual([]);
+  });
+
+  // An outside read of that change, 21 December 2026: the ends went to the rows on either side.
+  test("cells selected in two rows that one Cmd-Z takes out: one row is marked, never the two around them, and Delete is one Cmd-Z", async () => {
+    const w = await watched();
+    const text = "| Item | Type |\n| --- | --- |\n| A | x |\n| D | y |\n\nAfter.\n";
+    const more = text.replace("| D |", "| B | x |\n| C | y |\n| D |");
+    // Opened ready to write: at rest the text takes no such change.
+    await openNote(w.page, "Two rows undone under a selection.md", text);
+    // Two rows written in one step, the cursor under the table. Not told as a paste: one inside a
+    // drawn table is kept out of it (stayKeys.ts).
+    await w.page.evaluate((at) => {
+      const v = (document.querySelector(".live-editor") as HTMLElement & { liveView: never })
+        .liveView as { dispatch(s: unknown): void };
+      v.dispatch({
+        changes: { from: at, insert: "| B | x |\n| C | y |\n" },
+        selection: { anchor: 78 },
+      });
+    }, text.indexOf("| D |"));
+    await expect.poll(() => editorText(w.page)).toBe(more);
+    const rows = w.page.locator(".cm-lp-drawn-table tbody tr");
+    await expect.poll(() => rows.count()).toBe(4);
+    await rows.nth(1).locator("td").first().click();
+    await w.page.locator(".cm-table-cell").waitFor();
+    await w.page.keyboard.press("Escape");
+    await w.page.keyboard.press("Shift+ArrowDown");
+    const marked = () => w.page.locator(".cm-lp-drawn-table .is-selected").allInnerTexts();
+    await expect.poll(marked).toEqual(["B", "C"]);
+    await w.page.keyboard.press("ControlOrMeta+z");
+    await expect.poll(() => editorText(w.page)).toBe(text);
+    await expect.poll(marked).toEqual(["D"]);
+    await w.page.keyboard.press("Delete");
+    await expect.poll(() => editorText(w.page)).toBe(text.replace("| D |", "|  |"));
+    await w.page.keyboard.press("ControlOrMeta+z");
+    await expect.poll(() => editorText(w.page)).toBe(text);
+    expect(w.problems).toEqual([]);
+  });
+
+  test("the only row, selected, then taken out by Cmd-Z: nothing is marked, the header never, and the keys still reach the note", async () => {
+    const w = await watched();
+    const text = "| Item | Type |\n| --- | --- |\n\nAfter.\n";
+    const row = "| A | x |\n";
+    await openNote(w.page, "Only row undone.md", text);
+    await w.page.evaluate(
+      ([at, insert]) => {
+        const v = (document.querySelector(".live-editor") as HTMLElement & { liveView: never })
+          .liveView as { dispatch(s: unknown): void };
+        v.dispatch({
+          changes: { from: at, insert },
+          selection: { anchor: 48 },
+          userEvent: "input.paste",
+        });
+      },
+      [text.indexOf("\nAfter"), row] as const,
+    );
+    const rows = w.page.locator(".cm-lp-drawn-table tbody tr");
+    await expect.poll(() => rows.count()).toBe(1);
+    await rows.first().locator("td").first().click();
+    await w.page.locator(".cm-table-cell").waitFor();
+    await w.page.keyboard.press("Escape");
+    await w.page.keyboard.press("ControlOrMeta+z");
+    await expect.poll(() => editorText(w.page)).toBe(text);
+    await expect.poll(() => w.page.locator(".cm-lp-drawn-table .is-selected").count()).toBe(0);
+    await w.page.keyboard.press("ControlOrMeta+Shift+z");
+    await expect.poll(() => editorText(w.page)).toBe(text.replace("\n\nAfter", `\n${row}\nAfter`));
     expect(w.problems).toEqual([]);
   });
 
@@ -25099,6 +25666,49 @@ describe("older faults found by the leave-guard sweep (8 December 2026)", () => 
     expect(await same(v)).toBe(true);
     expect(await editorText(page)).toBe(base + added);
     await page.locator(".live-editor .cm-line").filter({ hasText: base + added }).waitFor();
+  }, 60_000);
+
+  test("E. The line saying a note went from under its words stays while that note is open, and never stands over the next one (19 December 2026; fails without: the line over the other note)", async () => {
+    const other = "Older gone line B.md";
+    const otherWords = "Words of another note.";
+    writeFileSync(join(vault, other), otherWords);
+    await server.host.syncFiles([other]);
+    const n = await open("Older gone line A.md");
+    const { page, path, v } = n;
+    const added = " Never saved anywhere.";
+    const save = await heldSave(n, added);
+    rmSync(join(vault, path));
+    await server.host.syncFiles([path]);
+    const gone = page.locator(".edit-notice").filter({ hasText: "no longer at" });
+    const missing = await render(page, path, true);
+    await n.changed(path);
+    await missing.seen();
+    missing.release();
+    await missing.read();
+    expect(missing.answers[0]?.body.error).toMatchObject({ code: "not_found" });
+    await gone.waitFor();
+    save.release();
+    await save.read();
+    expect(save.answers[0]?.body.error).toMatchObject({ code: "not_found" });
+
+    // Read again with the same note open, its words still unsaved: the line stays.
+    const again = await render(page, path, true);
+    await n.changed("Another note.md");
+    await again.seen();
+    again.release();
+    await again.read();
+    expect(await gone.count()).toBe(1);
+    expect(await same(v)).toBe(true);
+    expect(await editorText(page)).toBe(base + added);
+
+    // Another note in the same page: the line was never about this one.
+    await page.clock.resume();
+    await go(page, hashOf(other));
+    await poll(() => page.evaluate(() => document.body.dataset.noteShown)).toBe(other);
+    await poll(() => editorText(page)).toBe(otherWords);
+    expect(await gone.count()).toBe(0);
+    expect(disk(other)).toBe(otherWords);
+    expect(existsSync(join(vault, path))).toBe(false);
   }, 60_000);
 });
 

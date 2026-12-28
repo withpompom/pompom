@@ -13,12 +13,13 @@ import type { SearchIndex } from "../search/store.ts";
  * show it, a PDF or picture too (`staysHere`, search/file-type.ts).
  */
 export function publicOnly(
-  index: SearchIndex,
+  index: Pick<SearchIndex, "privacyOf" | "attachmentLeaving"> &
+    Partial<Pick<SearchIndex, "attachmentPrivacy">>,
   o: { words?: boolean } = {},
 ): (path: string) => boolean {
   return (path) => {
     if (/\.md$/i.test(path)) return index.privacyOf(path) === "public";
-    return (o.words ? index.attachmentPrivacy(path) : index.attachmentLeaving(path)) === "public";
+    return (o.words ? index.attachmentPrivacy?.(path) : index.attachmentLeaving(path)) === "public";
   };
 }
 

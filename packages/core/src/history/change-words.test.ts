@@ -14,6 +14,20 @@ describe("what one change did, body and properties (docs/history-props-plan.md, 
     expect(bodyWords(before, after)).toBe("");
   });
 
+  it("A reported case: a change that took only a space is never quoted as empty words", () => {
+    const list = "- [ ] one\n- [ ] two\n- [ ] three\n";
+    const more = `\n\n${list}`;
+    const added = "added part of a paragraph and a list";
+    expect(
+      bodyWords("# D\n\nCall at 15: 25 today\n", `# D\n\nCall at 15:25 today, please${more}`),
+    ).toBe(added);
+    expect(bodyWords("# D\n\nWords here \n", `# D\n\nWords here, and on${more}`)).toBe(added);
+    // Words cut from inside a paragraph are still quoted.
+    expect(bodyWords(`# D\n\n${P1}\n`, "# D\n\nThe gripper closes.\n")).toBe(
+      "deleted “on the cup”",
+    );
+  });
+
   it("says the body first, then the properties", () => {
     const before = note("tags: [travel, work]");
     const after = note("tags: [work]", `# TCD\n\n${P1}\n`);

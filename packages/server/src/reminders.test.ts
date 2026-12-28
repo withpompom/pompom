@@ -201,6 +201,81 @@ describe("Pompom Notifier, as the server's child (notifications plan)", () => {
   );
 });
 
+// An outside check, 16 December 2026: from the edited file to the hand-over to the system. Either way
+// a notice leaves: the platform's own (AppleScript, notify-send, a Windows toast), and the Mac's
+// notifier, whose stand-in is a shebang script, so not on Windows.
+describe("a reminder whose date and time are changed is handed over once, at its new moment", () => {
+  test.each([
+    ["the platform's own", false],
+    ...(process.platform === "win32" ? [] : [["Pompom Notifier", true] as const]),
+  ] as const)("%s", { timeout: 90_000 }, async (_, helper) => {
+    const { chmodSync, existsSync } = await import("node:fs");
+    const dir2 = mkdtempSync(join(tmpdir(), "pompom-edited-"));
+    const v2 = join(dir2, "vault");
+    cpSync(SAMPLE, v2, { recursive: true, verbatimSymlinks: true });
+    const note = join(v2, "Cat.md");
+    writeFileSync(note, "- [ ] Feed the cat (@2031-06-04 09:30)\n");
+    const log2 = join(dir2, "helper.log");
+    const fake = join(dir2, "fake-helper");
+    writeFileSync(
+      fake,
+      `#!${process.execPath}
+process.stdout.write(JSON.stringify({ ev: "ready", auth: "allowed" }) + "\\n");
+require("node:readline").createInterface({ input: process.stdin }).on("line", (l) => {
+  const m = JSON.parse(l);
+  if (m.op !== "show") return;
+  require("node:fs").appendFileSync(${JSON.stringify(log2)}, m.key + " " + m.body + "\\n");
+  process.stdout.write(JSON.stringify({ ev: "shown", req: m.req }) + "\\n");
+});
+`,
+    );
+    chmodSync(fake, 0o755);
+    const plain: string[] = [];
+    const said: string[] = [];
+    let now = Date.UTC(2031, 5, 4, 8, 0);
+    const s2 = await startServer({
+      vault: v2,
+      cacheDir: join(dir2, "cache"),
+      port: 0,
+      keychain,
+      log: (m: string) => void said.push(m),
+      now: () => now,
+      remindEvery: 60_000,
+      ...(helper ? { notifierProgram: fake } : {}),
+      notifyMac: async (_title, body) => void plain.push(body),
+    });
+    helpers.set(s2, dir2);
+    while (!s2.host.status.lastSync) await new Promise((r) => setTimeout(r, 50));
+    if (helper)
+      await expect
+        .poll(() => said.includes("Pompom's notifier: allowed."), { timeout: 10_000 })
+        .toBe(true);
+    // By key: a send the helper was slow to acknowledge goes again under the same one, replacing it.
+    const cats = () =>
+      helper
+        ? new Set(
+            (existsSync(log2) ? readFileSync(log2, "utf8") : "")
+              .split("\n")
+              .filter((l) => l.endsWith(" Feed the cat")),
+          ).size
+        : plain.filter((b) => b === "Feed the cat").length;
+    await s2.remindNow();
+    writeFileSync(note, "- [ ] Feed the cat (@2031-06-05 11:00)\n");
+    for (const t of [Date.UTC(2031, 5, 4, 8, 30, 10), Date.UTC(2031, 5, 5, 9, 59)]) {
+      now = t;
+      await s2.remindNow();
+    }
+    expect(cats()).toBe(0);
+    now = Date.UTC(2031, 5, 5, 10, 0, 10);
+    await s2.remindNow();
+    expect(cats()).toBe(1);
+    now += 60_000;
+    await s2.remindNow();
+    expect(cats()).toBe(1);
+    if (helper) expect(plain).not.toContain("Feed the cat");
+  });
+});
+
 describe("Pompom Notifier, when things go wrong (Codex review)", () => {
   /** A server with a stand-in helper that behaves as told; returns what it heard and what the Mac's AppleScript showed. */
   const withHelper = async (

@@ -15,6 +15,7 @@ import {
   Facet,
   StateEffect,
   StateField,
+  type Transaction,
   type TransactionSpec,
 } from "@codemirror/state";
 import { EditorView, showTooltip, type Tooltip } from "@codemirror/view";
@@ -680,6 +681,17 @@ function barFor(state: EditorState): Tooltip | null {
 /** Whether the text has the focus: the bar shows only while you are in it. */
 const focused = StateEffect.define<boolean>();
 
+/**
+ * Set again as it was, with nothing else changed: the bar on screen stays. Drawn anew, its button
+ * under a pressed mouse would be another one by the time it is let go, and the click lost. Not over
+ * an embedded passage, whose own words the bar counts: they can change with no change here.
+ */
+const sameSelection = (tr: Transaction): boolean =>
+  !tr.docChanged &&
+  tr.startState.selection.eq(tr.state.selection) &&
+  tr.startState.field(chosen, false) === tr.state.field(chosen, false) &&
+  !/^\s*!\[\[/.test(tr.state.sliceDoc(tr.state.selection.main.from, tr.state.selection.main.to));
+
 const field = StateField.define<{ on: boolean; quiet: boolean; bar: Tooltip | null }>({
   create: () => ({ on: false, quiet: false, bar: null }),
   update: (v, tr) => {
@@ -688,7 +700,8 @@ const field = StateField.define<{ on: boolean; quiet: boolean; bar: Tooltip | nu
     // Quiet while a right-click on a link settles (quietBar.ts).
     const quiet = barQuiet(tr.state);
     const rested = isResting(tr.state) !== isResting(tr.startState);
-    if (on === v.on && quiet === v.quiet && !tr.selection && !tr.docChanged && !rested) return v;
+    if (on === v.on && quiet === v.quiet && !rested && !tr.docChanged)
+      if (!tr.selection || sameSelection(tr)) return v;
     // At rest, a selection shows its bar too: Copy and Ask about this.
     return { on, quiet, bar: !quiet && (on || isResting(tr.state)) ? barFor(tr.state) : null };
   },

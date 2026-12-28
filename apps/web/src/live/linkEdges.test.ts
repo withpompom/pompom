@@ -1,5 +1,4 @@
 import { markdown, markdownLanguage } from "@codemirror/lang-markdown";
-import { ensureSyntaxTree } from "@codemirror/language";
 import { EditorSelection, EditorState, type TransactionSpec } from "@codemirror/state";
 import { describe, expect, it } from "vitest";
 import { drawnEdit, type Hit } from "./clicks.ts";
@@ -15,6 +14,7 @@ import {
   noteKey,
   titleSelected,
 } from "./linkEdges.ts";
+import { parsed } from "./parsedForTests.ts";
 import { webLink } from "./selectionBar.ts";
 
 // docs/links-drawn-plan.md, sections 4.1 to 4.3: the helper, the normaliser and the rewriter,
@@ -34,12 +34,12 @@ const stateOf = (marked: string) => {
     doc = marked.replace(mark, "");
     selection = EditorSelection.create([EditorSelection.cursor(at)]);
   }
-  const state = EditorState.create({
+  let state = EditorState.create({
     doc,
     selection,
     extensions: [markdown({ base: markdownLanguage }), linksDrawn.of(true), linkFilter, openedLink],
   });
-  ensureSyntaxTree(state, state.doc.length, 5000);
+  state = parsed(state);
   return state;
 };
 const show = (s: EditorState) => {
@@ -215,7 +215,7 @@ describe("escapes, several cursors, a word at a time and copying (section 4.3)",
         linkFilter,
       ],
     });
-    ensureSyntaxTree(s, s.doc.length, 5000);
+    s = parsed(s);
     s = s.update({
       changes: [
         { from: 7, to: 8 },
@@ -328,7 +328,7 @@ describe("round 1 review: edges, Shift-arrows, whole pieces, graphemes, pastes, 
 
 describe("round 2 review: pairs, two links, several cursors, drops, wrapping", () => {
   const many = (doc: string, carets: number[]) => {
-    const s = EditorState.create({
+    let s = EditorState.create({
       doc,
       selection: EditorSelection.create(carets.map((c) => EditorSelection.cursor(c))),
       extensions: [
@@ -338,7 +338,7 @@ describe("round 2 review: pairs, two links, several cursors, drops, wrapping", (
         linkFilter,
       ],
     });
-    ensureSyntaxTree(s, s.doc.length, 5000);
+    s = parsed(s);
     return s;
   };
   it("a pair typed just after a link passes as typed, the caret between", () => {

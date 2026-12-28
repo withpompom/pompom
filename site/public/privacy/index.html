@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy | Pompom</title>
+<meta name="description" content="Pompom runs on your computer and keeps your notes there.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Newsreader"; font-weight: 500; font-display: swap; src: url(/fonts/newsreader-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-display: swap; src: url(/fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 600; font-display: swap; src: url(/fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: swap; src: url(/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2"); }
+
+:root {
+  --ground: #F2F3F5; --card: #FFFFFF; --line: #D9DCE3; --ink: #16181D;
+  --muted: #3A4050; --soft: #5A6070; --blue: #2F4FD0;
+  --serif: "Newsreader", Georgia, "Songti SC", serif;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "PingFang SC", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101216; --card: #181B21; --line: #2D323C; --ink: #E8E6E1;
+    --muted: #B6BAC4; --soft: #9CA2AE; --blue: #8FA4FF;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 96px; }
+body {
+  margin: 0; background: var(--ground); color: var(--ink);
+  font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-underline-offset: .2em; }
+a:hover { color: var(--blue); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.wrap { width: min(1040px, 100% - 32px); margin-inline: auto; }
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--ground) 78%, transparent);
+  -webkit-backdrop-filter: saturate(1.6) blur(16px); backdrop-filter: saturate(1.6) blur(16px);
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+}
+.nav-in { display: flex; align-items: center; height: 76px; }
+.brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+.brand img { width: 58px; height: 58px; transform: translateY(2px) scale(1.16); }
+.brand span { font: 500 29px/1 var(--serif); letter-spacing: -.01em; }
+@media (max-width: 860px) {
+  .nav-in { height: 64px; }
+  .brand { gap: 12px; }
+  .brand img { width: 50px; height: 50px; }
+  .brand span { font-size: 25px; }
+}
+
+main { width: min(920px, 100% - 40px); margin: clamp(32px, 5vw, 64px) auto 0; color: var(--muted); overflow-wrap: anywhere; }
+main > * { max-width: 680px; margin: 0 auto; }
+h1, h2 { color: var(--ink); font: 500 clamp(31px, 4vw, 38px)/1.12 var(--serif); letter-spacing: -.025em; text-wrap: balance; }
+h1 { display: flex; align-items: center; gap: 18px; font-size: clamp(54px, 7vw, 76px); }
+h1 img { width: 1.15em; height: auto; }
+h1 + p { font-size: clamp(18px, 2vw, 20px); }
+h2 { margin-top: clamp(38px, 5vw, 56px); }
+p, ul { margin-top: 14px; text-wrap: pretty; }
+ul { padding-left: 1.2em; }
+li + li { margin-top: 10px; }
+li::marker { color: var(--soft); }
+strong, th { font-weight: 600; color: var(--ink); }
+
+table {
+  width: 100%; max-width: none; margin-block: 22px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+  border-spacing: 0; text-align: left; font-size: 16px; line-height: 1.55;
+}
+th, td { padding: 16px 20px; vertical-align: top; }
+th:first-child { width: 30%; }
+th:last-child { width: 24%; }
+td { border-top: 1px solid var(--line); }
+td span { display: none; }
+/* Keep column headings for screen readers when the rows stack. */
+@media (max-width: 760px) {
+  table, tbody, tr, td { display: block; }
+  table { max-width: 680px; border: 0; background: none; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  tbody tr { padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+  tr + tr { margin-top: 12px; }
+  td { border: 0; padding: 0; }
+  td + td { margin-top: 12px; }
+  td span { display: block; font-size: 14px; font-weight: 600; color: var(--ink); }
+}
+
+.remove { padding: 0; list-style: none; margin-block: 20px; }
+.remove li + li { margin-top: 22px; }
+code { font: 14px/1.6 var(--mono); color: var(--ink); }
+.command { display: flex; align-items: center; margin-top: 8px; }
+pre {
+  min-width: 0; margin: 0; padding: 12px 16px; overflow-x: auto; white-space: pre;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--card);
+}
+button {
+  flex: none; cursor: pointer; margin-left: 12px; border: 0; border-radius: 99px; padding: 0 14px; min-height: 44px;
+  background: var(--ink); color: var(--ground); font: 600 14px/1 var(--sans);
+}
+button:hover { background: var(--blue); }
+footer { margin-top: 60px; padding: 26px 0 40px; border-top: 1px solid var(--line); color: var(--soft); text-align: center; font-size: 14px; }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="40" height="40"><span>Pompom</span></a>
+  </div>
+</header>
+<main>
+  <h1>Privacy<img src="/moods/secret.svg" alt="" width="184" height="200"></h1>
+  <p>Pompom runs on your computer and keeps your notes there. There is no account, and no one who makes Pompom can see your notes or how you use it.</p>
+
+  <h2>What never happens</h2>
+  <ul>
+    <li><strong>No telemetry.</strong> No usage reports, no crash reports, no counting.</li>
+    <li><strong>Pompom listens only to your own computer.</strong> Other computers cannot reach it.</li>
+    <li><strong>Nothing leaves by surprise.</strong> Each request below is there because you asked for it or left a setting on.</li>
+  </ul>
+
+  <h2 id="requests">What leaves your computer, and when</h2>
+  <table role="table" aria-labelledby="requests">
+    <thead role="rowgroup">
+      <tr role="row">
+        <th role="columnheader" scope="col">When</th>
+        <th role="columnheader" scope="col">What is sent</th>
+        <th role="columnheader" scope="col">To</th>
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      <tr role="row">
+        <td role="cell"><span aria-hidden="true">When</span>Once a day, to look for a new version. On at first; switch it off in Settings</td>
+        <td role="cell"><span aria-hidden="true">What is sent</span>Only the request: no version, no account, nothing about you or your notes. A new version is then fetched the same way</td>
+        <td role="cell"><span aria-hidden="true">To</span>GitHub, or withpompom.com if GitHub has not answered for seven days</td>
+      </tr>
+      <tr role="row">
+        <td role="cell"><span aria-hidden="true">When</span>You ask for search by meaning or related notes</td>
+        <td role="cell"><span aria-hidden="true">What is sent</span>Only the request for a one-time download of the models' files. The models then run on your computer</td>
+        <td role="cell"><span aria-hidden="true">To</span>withpompom.com</td>
+      </tr>
+      <tr role="row">
+        <td role="cell"><span aria-hidden="true">When</span>You clip a web page, or ask for a link's title</td>
+        <td role="cell"><span aria-hidden="true">What is sent</span>The page's address; for a clip, its pictures' addresses; for a title, its site's icon's</td>
+        <td role="cell"><span aria-hidden="true">To</span>That website, and the sites its pictures or icon are on</td>
+      </tr>
+      <tr role="row">
+        <td role="cell"><span aria-hidden="true">When</span>You add a model provider and ask a question</td>
+        <td role="cell"><span aria-hidden="true">What is sent</span>Your question, earlier questions and answers in the same conversation, today's date, and passages from your notes that may answer it, never from private ones. <strong>Check key</strong> in Settings sends one short fixed message</td>
+        <td role="cell"><span aria-hidden="true">To</span>The provider you chose</td>
+      </tr>
+      <tr role="row">
+        <td role="cell"><span aria-hidden="true">When</span>You connect an AI app to Pompom</td>
+        <td role="cell"><span aria-hidden="true">What is sent</span>What the app asks for and you allowed. Private notes only if you allowed that app to see them. What it does with them is between you and its maker</td>
+        <td role="cell"><span aria-hidden="true">To</span>That app</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>As with any web request, the server on the other side sees your internet address.</p>
+  <p>Settings lists what Pompom sent, under <strong>What Pompom sent</strong>: what kind of request, when, and to which site.</p>
+
+  <h2>Private notes</h2>
+  <p>Notes in the <strong>Private</strong> folder, or with a tag you marked private, stay on Pompom's own screens. They leave only when you send a passage yourself, export or print a note, or allow one named app to see them.</p>
+  <p>This version has <a href="https://github.com/withpompom/pompom/blob/main/docs/known-issues.md#private-notes" target="_blank" rel="noopener">a few known gaps</a>.</p>
+
+  <h2>Your files</h2>
+  <p>Your notes are ordinary Markdown files in the folder you chose, with their history beside them. API keys are in your system's own secret store, never in a file. <a href="https://github.com/withpompom/pompom#where-pompom-keeps-things" target="_blank" rel="noopener">The README</a> lists every place Pompom uses.</p>
+  <p>A program you run as yourself can read your files, Pompom's included, as it can with any app. If your notes folder is inside a synced folder, such as iCloud Drive, that service has a copy.</p>
+
+  <h2>Removing Pompom</h2>
+  <p>Your notes stay where they are.</p>
+  <ul class="remove" role="list">
+    <li><strong id="mac-label">Mac or Linux</strong>, installed with the script:
+      <div class="command">
+        <pre tabindex="0"><code id="mac">curl --proto '=https' --tlsv1.2 -fsSL https://withpompom.com/install.sh | sh -s -- --uninstall</code></pre>
+        <button type="button" hidden data-copy="mac" aria-describedby="mac-label" aria-live="polite">Copy</button>
+      </div>
+    </li>
+    <li><strong id="brew-label">Homebrew</strong>: <code>pompom stop</code>, then
+      <div class="command">
+        <pre tabindex="0"><code id="brew">brew uninstall pompom</code></pre>
+        <button type="button" hidden data-copy="brew" aria-describedby="brew-label" aria-live="polite">Copy</button>
+      </div>
+    </li>
+    <li><strong id="windows-label">Windows</strong>, in PowerShell:
+      <div class="command">
+        <pre tabindex="0"><code id="windows">&amp; ([scriptblock]::Create((irm https://withpompom.com/install.ps1))) -Uninstall</code></pre>
+        <button type="button" hidden data-copy="windows" aria-describedby="windows-label" aria-live="polite">Copy</button>
+      </div>
+    </li>
+  </ul>
+  <p>On a Mac or Linux the script asks whether to delete Pompom's own records too (its search index, a week of undo, captures you have not kept, its logs). Otherwise they stay in the folder the README names until you delete them. Any API key stays in your system's secret store, under Pompom, until you remove it there.</p>
+
+  <h2>Questions</h2>
+  <p>Write to <a href="mailto:security@withpompom.com">security@withpompom.com</a>. <a href="https://github.com/withpompom/pompom/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md</a> says how to report a security problem.</p>
+</main>
+<footer class="wrap"><a href="/">Back to Pompom</a></footer>
+<script src="/privacy/copy.js?v=1" defer></script>
+</body>
+</html>

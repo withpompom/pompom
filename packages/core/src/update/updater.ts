@@ -44,8 +44,10 @@ import {
   fetchLimited,
   HOSTS,
   type Install,
+  isStagingFolder,
   moveCurrent,
   type OutboundLog,
+  removeVersion,
   stageVersion,
   tidyVersions,
   versionIsWhole,
@@ -681,7 +683,7 @@ function dropStaged(install: Install, state: UpdateState): void {
     state.staged !== basename(install.running) &&
     state.staged !== currentVersion(install)
   )
-    rmSync(join(install.data, "versions", state.staged), { recursive: true, force: true });
+    removeVersion(install, state.staged);
   clearStaged(state);
   writeState(install, state);
 }
@@ -810,8 +812,12 @@ async function houseKeeping(install: Install, now: number): Promise<void> {
     for (const name of readdirSync(install.data)) {
       if (!name.startsWith(".update-")) continue;
       const path = join(install.data, name);
-      if (now - statSync(path).mtimeMs > 24 * 60 * 60 * 1000)
-        rmSync(path, { recursive: true, force: true, maxRetries: 3 });
+      try {
+        if (now - statSync(path).mtimeMs > 24 * 60 * 60 * 1000 && isStagingFolder(path))
+          rmSync(path, { recursive: true, force: true, maxRetries: 3 });
+      } catch {
+        // This one stays; the others are still looked at.
+      }
     }
   } catch {
     // Tried again at the next check.
@@ -970,10 +976,17 @@ async function check(o: CheckOptions, now: number, signal: AbortSignal): Promise
         said: `${release.version} has no package for this computer yet.`,
         about: release.version,
       });
+    // Already downloaded and waiting for its move: the check says so, never "ready to install" as if
+    // nothing had come (found on Windows on Day 0, 23 December 2026). Only a running server moves
+    // it, so the words say so (Claude review). The state stays "newer", so
+    // `pompom update --check` never moves anything.
     if (o.checkOnly)
       return done({
         state: "newer",
-        said: `${release.version} is ready to install.`,
+        said:
+          state.staged === release.version
+            ? `${release.version} is ready; Pompom moves to it once it is running and nobody has written for half an hour.`
+            : `${release.version} is ready to install.`,
         version: release.version,
       });
     if (state.staged !== release.version) {
@@ -1036,7 +1049,7 @@ async function check(o: CheckOptions, now: number, signal: AbortSignal): Promise
       state.stageFailed = undefined;
       // Switched off while it was staged: what was staged goes (Codex).
       if (!readConfig(o.install)?.enabled) {
-        rmSync(join(o.install.data, "versions", release.version), { recursive: true, force: true });
+        removeVersion(o.install, release.version);
         return { state: "off", said: "Updates were switched off; nothing was installed." };
       }
       state.staged = release.version;
@@ -1323,7 +1336,7 @@ export async function activateStaged(
         await (o.ask ?? askVersion)(join(install.data, "versions", to), to);
       } catch (error) {
         if (!(error instanceof FetchFailed)) throw error;
-        rmSync(join(install.data, "versions", to), { recursive: true, force: true });
+        removeVersion(install, to);
         clearStaged(state);
         // Tried again a week later, as a version that failed staging is (2.4), not fetched daily.
         state.stageFailed = { version: to, at: Date.now() };

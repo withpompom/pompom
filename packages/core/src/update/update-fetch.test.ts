@@ -100,6 +100,13 @@ const response = (statusCode = 200) =>
     },
   });
 const coded = (code: string) => Object.assign(new Error(code), { code });
+const redirectTo =
+  (location: string): Behave =>
+  (_req, respond) => {
+    const res = response(302);
+    res.headers = { location };
+    respond(res);
+  };
 const refuses: Behave = (req) => req.emit("error", coded("ECONNREFUSED"));
 const works: Behave = (_req, respond) => {
   const res = response();
@@ -324,14 +331,6 @@ describe("the update fetch's own address rule", () => {
 // an update's download and a model's download each record their site before their lookup.
 describe("the Call log's record of updates and downloads", () => {
   const rows = () => readOutbound(net.logDir, Date.now(), MACHINE_MONTHS).rows;
-  const redirectTo =
-    (location: string): Behave =>
-    (_req, respond) => {
-      const res = response(302);
-      res.headers = { location };
-      respond(res);
-    };
-
   it("records each attempt before its lookup, by site alone, and a retry is a second request", async () => {
     at(V4);
     behave(V4, works);
@@ -434,5 +433,53 @@ describe("the Call log's record of updates and downloads", () => {
     }).catch((x) => x);
     expect(none).toBeInstanceOf(FetchFailed);
     expect(entries(net.logDir)).toHaveLength(1);
+  });
+});
+
+describe("what a request carries, and where it may be sent on to", () => {
+  it("carries a fixed name and nothing about this computer", async () => {
+    at(V4);
+    behave(V4, works);
+    await fetchIt();
+    expect(net.options[0]?.headers).toEqual({ "user-agent": "Pompom", accept: "*/*" });
+    expect(net.options[0]?.auth).toBeUndefined();
+  });
+
+  it("follows five redirects and no more", async () => {
+    at(V4);
+    behave(V4, redirectTo("https://withpompom.com/again"));
+    await fetchIt().catch(() => {});
+    expect(net.requests).toHaveLength(6);
+  });
+
+  it.each([
+    ["another host", "https://example.com/release.json"],
+    ["plain HTTP", "http://withpompom.com/release.json"],
+    ["another port", "https://withpompom.com:8443/release.json"],
+    // Put together here, so the export's one-contact-address check does not read it as an email address.
+    ["an address with a name and password", `https://a:b${"@"}withpompom.com/release.json`],
+  ])("is not sent on to %s", async (_name, to) => {
+    at(V4);
+    behave(V4, redirectTo(to));
+    await expect(fetchIt()).rejects.toThrow("Pompom does not fetch updates from that address.");
+    expect(net.requests).toHaveLength(1);
+  });
+
+  it("the friends' own folder: nothing outside it, and no redirect even inside it", async () => {
+    at(V4);
+    const friends = { prefix: "https://withpompom.com/folder/", redirects: false };
+    for (const out of [
+      "https://withpompom.com/release.json",
+      "https://withpompom.com/folder/../release.json",
+    ])
+      await expect(fetchIt(out, friends)).rejects.toThrow(
+        "does not fetch updates from that address",
+      );
+    expect(net.requests).toHaveLength(0);
+    behave(V4, redirectTo("https://withpompom.com/folder/other.json"));
+    await expect(fetchIt("https://withpompom.com/folder/release.json", friends)).rejects.toThrow(
+      "sent Pompom elsewhere, which it does not follow",
+    );
+    expect(net.requests).toHaveLength(1);
   });
 });

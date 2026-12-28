@@ -323,7 +323,9 @@ describe("emoji matches, cut and ordered right (Codex review)", () => {
     expect(seen.filter((p) => p.startsWith("A"))).toHaveLength(2001);
     expect(seen).toContain("Z 🚀 circle red.md");
     index.db.close();
-  });
+    // 2,003 notes written and indexed: 24 to 31 s of the usual 30 on the Windows PC in a whole run
+    // (20 December 2026).
+  }, 120_000);
 
   it("a title holding the emoji stays below a note whose words say it", () => {
     const index = open(

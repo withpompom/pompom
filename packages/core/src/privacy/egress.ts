@@ -27,6 +27,7 @@ import { askInThread } from "../models/ask-thread.ts";
 import { contextBundle } from "../models/context.ts";
 import { buildHandover } from "../models/handover.ts";
 import { outboundCallRows } from "../outbound/log.ts";
+import { quietIn } from "../tasks/quiet.ts";
 import { missedKeys } from "../tasks/reminders.ts";
 import {
   addTask,
@@ -382,12 +383,7 @@ async function runForCli(
             authors: (paths) => lastAuthors(ctx.writer().records.db, paths),
           },
           missedKeys: () => missedKeys(ctx.writer().records),
-          quiet: () =>
-            new Set(
-              readSettings(ctx.vault())
-                .settings.migrations.filter((m) => !m.undone)
-                .flatMap((m) => m.quiet ?? []),
-            ),
+          quiet: () => quietIn(readSettings(ctx.vault()).settings.migrations),
           notifications: () => readSettings(ctx.vault()).settings.notifications,
           openReminders: () => ctx.writer().records.openReminders(),
           focus: () => ctx.writer().records.focusAt(ctx.now ?? Date.now()),

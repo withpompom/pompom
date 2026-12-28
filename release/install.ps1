@@ -92,7 +92,7 @@ function Get-TestArchive([string]$Name, [string]$To) {
 # <<< test only
 
 $NotDone = 'Pompom was not installed'
-function Say([string]$Text) { Write-Host $Text }
+function Say([string]$Text) { Write-Host (Wrap $Text (Get-Width)) }
 function Stop-Install([string]$Why) {
   [Console]::Error.WriteLine("${NotDone}: $Why")
   throw "${NotDone}: $Why"
@@ -102,7 +102,7 @@ function Stop-Install([string]$Why) {
 function Ask([string]$Question) {
   if ($TestAnswer) { Say "$Question [y/N] $TestAnswer"; return $TestAnswer -eq 'yes' }
   if (-not [Environment]::UserInteractive) { return $false }
-  try { $a = Read-Host "$Question [y/N]" } catch { return $false }
+  try { $a = Read-Host (Wrap "$Question [y/N]" (Get-Width)) } catch { return $false }
   return $a -match '^(y|yes)$'
 }
 # For the usual answer, where Return alone says yes, as install.sh's ask_yes. With nobody to ask, the
@@ -122,9 +122,30 @@ function AskKept([string]$Question) {
     if ($TestAnswer -eq 'yes') { return 'yes' } else { return 'no' }
   }
   if (-not $Interactive) { return $null }
-  try { $a = Read-Host "$Question [Y/n]" } catch { return $null }
+  try { $a = Read-Host (Wrap "$Question [Y/n]" (Get-Width)) } catch { return $null }
   if ($null -eq $a) { return $null }
   if ($a -match '^(|y|yes)$') { return 'yes' } else { return 'no' }
+}
+# Lines as wide as this window at most, broken between words, as install.sh's wrapped: a line to copy
+# (set in by two spaces, with a quotation mark, an option or a path) stays whole, and pompom with its
+# command. 0 is no window.
+function Get-Width {
+  if ([Console]::IsOutputRedirected) { return 0 }
+  try { return [int]$Host.UI.RawUI.WindowSize.Width - 1 } catch { return 0 }
+}
+function Wrap([string]$Text, [int]$Width) {
+  if ($Width -lt 20) { return $Text }
+  $lines = foreach ($whole in ($Text -split "`n")) {
+    if ($whole.Length -le $Width -or $whole -match '^  |"| -\w| --|(^| )([A-Za-z]:\\|~?/)') { $whole; continue }
+    $line = ''
+    foreach ($word in ($whole -split ' +')) {
+      if (-not $line) { $line = $word }
+      elseif ($line -cmatch '(^| )pompom$' -or $line.Length + 1 + $word.Length -le $Width) { $line += " $word" }
+      else { $line; $line = $word }
+    }
+    $line
+  }
+  return ($lines -join "`n")
 }
 # Runs the launcher for at most $Seconds: its output (at most 64 KB), or $null when it failed or took
 # too long, and then it is stopped with everything it started (the batch file and its Node), so an
@@ -529,20 +550,28 @@ function Find-Git {
   return $null
 }
 
+# Whether it said anything.
 function Show-GitNote {
   $git = Find-Git
   if (-not $git) {
     Say "Pompom works, but keeps no history until Git for Windows is installed: $GitInstall"
     Say 'Then pompom doctor checks it.'
-    return
+    return $true
   }
-  $v = & $git --version 2>$null
+  # A git that cannot start, or writes to stderr (5.1 makes that fatal under 'Stop'), never ends an
+  # install that is already done.
+  $ErrorActionPreference = 'Continue'
+  try { $v = & $git --version 2>$null } catch { return $false }
   if ($v -match 'git version (\d+)\.(\d+)') {
     $major = [int]$Matches[1]; $minor = [int]$Matches[2]
     if ($major -lt $GitMinMajor -or ($major -eq $GitMinMajor -and $minor -lt $GitMinMinor)) {
       Say "Pompom works, but keeps no history until git is $GitMinMajor.$GitMinMinor or newer (this one is $major.$minor): $GitInstall"
+      return $true
     }
+    return $false
   }
+  # A git that does not say its version: nothing was said, so init says what it finds.
+  return $false
 }
 
 # ---------------------------------------------------------------------------------------------
@@ -953,7 +982,7 @@ if (-not $First) { $Before = Get-CurrentFolder }
 if ($Before -and -not $Rollback) {
   $Have = Split-Path -Leaf $Before
   if ((Test-ReleaseName $Have) -and (Test-ReleaseName $Version) -and (Test-ReleaseBefore $Version $Have)) {
-    Stop-Install "Pompom $Have is installed, newer than this installer's $Version. Nothing was changed. To go back to $Version on purpose, run this installer again with -Rollback."
+    Stop-Install "Pompom $Have is installed, newer than this installer's $Version. Nothing was changed. To go back to $Version on purpose, run this installer again with -Rollback. If you pasted one line ending in | iex, paste this one instead: & ([scriptblock]::Create((irm $Line))) -Rollback"
   }
 }
 # A copy of a version that Pompom runs from now is never replaced (its files are in use, and
@@ -1091,7 +1120,9 @@ foreach ($v in @(Get-ChildItem -LiteralPath $Versions -Force)) {
 foreach ($k in $Kept) { Say "Kept ${k}: it holds notes." }
 
 # 6. The command, through current.txt, and the folder on your PATH.
-$launcherText = "@echo off`r`nrem Pompom: runs the current version. Written by Pompom's install script.`r`nsetlocal`r`nfor %%v in (NODE_OPTIONS NODE_PATH NODE_PRESERVE_SYMLINKS NODE_COMPILE_CACHE NODE_V8_COVERAGE NODE_REPL_EXTERNAL_MODULE UV_THREADPOOL_SIZE NAPI_RS_NATIVE_LIBRARY_PATH NAPI_RS_ENFORCE_VERSION_CHECK) do set `"%%v=`"`r`nset `"V=`"`r`nif exist `"%~dp0current.txt`" set /p V=<`"%~dp0current.txt`"`r`nif not defined V (echo Pompom is not installed here: run its install line again.& exit /b 1)`r`nfor /f `"delims=0123456789.abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-`" %%x in (`"%V%`") do (echo Pompom: current.txt does not name a version.& exit /b 1)`r`n`"%~dp0versions\%V%\libexec\node.exe`" `"%~dp0versions\%V%\lib\main.js`" %*`r`nexit /b %ERRORLEVEL%`r`n"
+$launcherText = "@echo off`r`nrem Pompom: runs the current version. Written by Pompom's install script.`r`nsetlocal DisableDelayedExpansion`r`nfor %%v in (NODE_OPTIONS NODE_PATH NODE_PRESERVE_SYMLINKS NODE_COMPILE_CACHE NODE_V8_COVERAGE NODE_REPL_EXTERNAL_MODULE UV_THREADPOOL_SIZE NAPI_RS_NATIVE_LIBRARY_PATH NAPI_RS_ENFORCE_VERSION_CHECK) do set `"%%v=`"`r`nset `"V=`"`r`nif exist `"%~dp0current.txt`" set /p V=<`"%~dp0current.txt`"`r`nif not defined V (echo Pompom is not installed here: run its install line again.& exit /b 1)`r`nfor /f `"delims=0123456789.abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-`" %%x in (`"%V%`") do (echo Pompom: current.txt does not name a version.& exit /b 1)`r`nif not exist `"%~dp0versions\%V%\lib\main.js`" (echo Pompom's program is missing here: run its install line again. Your notes are not touched.& exit /b 1)`r`n`"%~dp0versions\%V%\libexec\node.exe`" `"%~dp0versions\%V%\lib\main.js`" %*`r`nexit /b %ERRORLEVEL%`r`n"
+# One left over goes first, never written through: it could be a link to something of yours.
+if (Test-Path -LiteralPath "$Launcher.new" -PathType Leaf) { Remove-Item -LiteralPath "$Launcher.new" -Force }
 [IO.File]::WriteAllText("$Launcher.new", $launcherText, (New-Object Text.ASCIIEncoding))
 Move-Item -LiteralPath "$Launcher.new" -Destination $Launcher -Force
 
@@ -1132,7 +1163,7 @@ $addedPath = Add-ToPath $Root
 
 Say "Pompom $Version is installed in $Root."
 if ($addedPath) { Say 'Open a new terminal window to use the pompom command.' }
-Show-GitNote
+$GitSaid = Show-GitNote
 
 # 6b. Keeping up to date (docs/auto-update-plan.md): on, from the link this came from, said plainly.
 # A choice made before (switched off in Settings) is kept. A test install keeps nothing.
@@ -1186,14 +1217,22 @@ if ($First -and ($TestAnswer -or [Environment]::UserInteractive)) {
     if ($offer -and $offer.ask) {
       Say ''
       $answer = AskKept ([string]$offer.question)
-      if ($answer) { $null = Invoke-LauncherWithin $MeaningDeadline @('meaning', 'offer', '--answer', $answer) }
+      if ($answer) {
+        $answerKept = Invoke-LauncherWithin $MeaningDeadline @('meaning', 'offer', '--answer', $answer)
+        if ($answer -eq 'yes' -and $null -ne $answerKept) { Say 'The download starts when Pompom first opens. Settings, under Search by meaning, shows how far it is.' }
+      }
     }
   } catch { }
 }
 
 # 7. A notebook, only when asked: on a first install Return is yes (11 December 2026).
 $doInit = $Init -or ($First -and -not $NoInit -and (AskYes 'Set up your notebook now?'))
-if ($doInit) { & $Launcher init }
+# What git this computer needs, where it was said above, is not said a second time by init.
+if ($doInit) {
+  $gitSaidBefore = $env:POMPOM_GIT_SAID
+  $env:POMPOM_GIT_SAID = if ($GitSaid) { '1' } else { $null }
+  try { & $Launcher init } finally { $env:POMPOM_GIT_SAID = $gitSaidBefore }
+}
 
 # A server of an older version moves to this one by itself, once it is not busy and nobody has
 # written for two minutes (its update watch). The browser is opened only once the new one serves:

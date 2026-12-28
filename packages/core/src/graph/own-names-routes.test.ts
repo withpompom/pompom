@@ -147,7 +147,10 @@ describe("nothing else reads them", () => {
     /^commands\/graph-[a-z-]+\.ts$/,
     /^files\/(folder|group)\.ts$/,
     /^commands\/file-commands\.ts$/,
+    // Remove the examples keeps an example a name holds; it reads which notes, never a name's words.
+    /^examples\/remove\.ts$/,
   ];
+  const NOTES_ONLY = /^examples\/remove\.ts$/;
   const READERS = /from "[./]+(graph\/)?(owner|own-names)\.ts"|\bownerFacts\b|\breadOwnNames\b/;
   const FOLLOW_ONLY = /^(files\/(folder|group)\.ts|commands\/file-commands\.ts)$/;
 
@@ -182,6 +185,13 @@ describe("nothing else reads them", () => {
         expect(
           f.text.match(/import \{([^}]*)\} from "\.\.\/graph\/own-names\.ts"/)?.[1].trim(),
         ).toBe("followRename");
+      if (NOTES_ONLY.test(f.rel)) {
+        expect(
+          f.text.match(/import \{([^}]*)\} from "\.\.\/graph\/own-names\.ts"/)?.[1].trim(),
+        ).toBe("namesOf, readNameFiles");
+        // Of each name, only the notes it holds are read.
+        expect(f.text.match(/\bname\.(\w+)/g) ?? []).toEqual(["name.notes"]);
+      }
     }
   });
 });

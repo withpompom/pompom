@@ -88,4 +88,5 @@ test("part C: recheck has an HTTP route and a failed deferred save returns throu
     await closeAndWait(server);
     rmSync(dir, { recursive: true, force: true });
   }
-});
+  // It took over 30 seconds on the Windows PC in a whole run (20 December 2026).
+}, 120_000);

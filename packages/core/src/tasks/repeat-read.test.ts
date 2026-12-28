@@ -16,6 +16,13 @@ const monday: Rule = { kind: "weeks", every: 1, weekday: 1 };
 const fortnight: Rule = { kind: "weeks", every: 2, weekday: 4 };
 
 describe("repeat words", () => {
+  it("are read after an address that Chinese punctuation ends, never in one", () => {
+    expect(readRepeatWords("看 https://example.com/a，每天跑步", o)).toMatchObject({
+      rule: { kind: "days", every: 1 },
+    });
+    for (const line of ["看 <https://example.com/a，每天>", "看 <https://example.com/a，每小时>"])
+      expect(readRepeatWords(line, o), line).toBeNull();
+  });
   it.each([
     ["09:00 weekly review every Monday", monday, "2026-11-02", "09:00"],
     ["每周一上午九点 周回顾", monday, "2026-11-02", "09:00"],
@@ -223,6 +230,26 @@ describe("repeat words", () => {
       id: "k7q2xd",
     });
     expect(accepted?.time).toBe(time);
+  });
+
+  it.each([
+    "15: 25 gym every Monday",
+    "09: 25 gym every day",
+    "!09: 25 gym every day from 5 Nov",
+    "15: 25 gym every Monday remind me an hour before",
+    "15: 25 gym at 18:00 every Monday",
+    "每周一 gym",
+  ])("a time at the start with a space after its colon is read as without it: %s", (words) => {
+    const closed = words.replace(": ", ":");
+    const { spans: _s, ...want } = { spans: [], ...readRepeatWords(closed, o) };
+    const got = { spans: [], ...readRepeatWords(words, o) } as {
+      spans: { start: number; end: number; text: string }[];
+    };
+    const { spans, ...rest } = got;
+    expect(rest).toEqual(want);
+    for (const s of spans) expect(words.slice(s.start, s.end)).toBe(s.text);
+    const plain = (line: string) => ({ ...offer(`- [ ] ${line}`), own: undefined });
+    expect(plain(words)).toEqual(plain(closed));
   });
 
   it.each([

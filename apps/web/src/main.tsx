@@ -15,11 +15,12 @@ import "katex/dist/katex.min.css";
 import "./styles.css";
 import { createRoot } from "react-dom/client";
 import { App } from "./App.tsx";
-import { moveLoad, onSignedOut, pieces, tabName, unsavedCount } from "./api.ts";
+import { moveLoad, onSignedOut, pieces, reloadOnItsWay, tabName, unsavedCount } from "./api.ts";
 import { captureDrop, watchDrags } from "./DropCapture.tsx";
 import { watchInstallOffer } from "./installApp.ts";
 import { followLaunches } from "./launches.ts";
 import { draftsKept } from "./live/drafts.ts";
+import { newRowsHeld, showNewRows } from "./live/newRowWatch.ts";
 import { keepPrivateOutOfCopies } from "./live/privateCopy.ts";
 import { dropOnWindow } from "./openPanel.ts";
 import { watchPictureTone } from "./pictureTone.ts";
@@ -39,7 +40,20 @@ loadOnMove(moveLoad);
 // The Dock app's window asks the page, before it quits or retires, whether words are unsaved
 // (docs/dock-step2-plan.md, 2.6): the main frame answers, with a count only, and whether every such
 // word is kept in this browser to be offered back (2.8).
-installWindowHook(window, unsavedCount, draftsKept, tabName);
+installWindowHook(
+  window,
+  () => unsavedCount() + newRowsHeld(),
+  () => draftsKept() && !newRowsHeld(),
+  tabName,
+);
+// Words in + New row's fields are kept nowhere but here: closing the tab asks first, as the browser
+// asks. Not a load of Pompom's own, which has asked by itself.
+window.addEventListener("beforeunload", (e) => {
+  if (!newRowsHeld() || reloadOnItsWay()) return;
+  // In sight if the answer is to stay.
+  showNewRows();
+  e.preventDefault();
+});
 // In the Dock app's window, outside links go to the browser from their click (Dock step 3.2).
 routeOutsideLinks();
 // In the window, a page signed out under it (its cookie lost with WebKit's network process) tells

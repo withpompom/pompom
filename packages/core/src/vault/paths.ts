@@ -1,5 +1,6 @@
-import { lstatSync, readdirSync, realpathSync } from "node:fs";
+import { lstatSync, readdirSync, realpathSync, statSync } from "node:fs";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
+import { platform } from "../platform/platform.ts";
 
 export class PathError extends Error {
   readonly path: string;
@@ -40,6 +41,15 @@ export function clashKey(name: string): string {
     out += (up.length === c.length ? up : c).toLowerCase();
   }
   return out;
+}
+
+/**
+ * The widest key: what any disk on a Mac, Windows or Linux might open `name` as. Characters that do
+ * not show are left out (Mac OS Extended), and `ſ` or `ﬁ` count as the letters they stand for
+ * (APFS). Used only to refuse a name kept for something else, never to find a file.
+ */
+export function openedAsKey(name: string): string {
+  return clashKey(name.replace(/\p{Default_Ignorable_Code_Point}/gu, "").normalize("NFKC"));
 }
 
 /** Folders and files whose names start with a dot are not part of the vault: `.git`, `.obsidian`, `.pompom`. */
@@ -133,7 +143,93 @@ export function resolveInVault(realRoot: string, path: string): string {
   // by hand, without a `~`): the name on disk, spelt out in full, must be the one asked for.
   if (sep === "\\" && !nameIsItself(realRoot, real, path))
     throw new PathError("Windows cannot open this name as itself", path);
+  // Some disks on a Mac also open a file by a name that is not its own, passing over characters in
+  // it or taking one letter for another: every check on the name would then be checking another one.
+  if (sep !== "\\" && !nameAsOnDisk(realRoot, real, toVaultPath(realRoot, full)))
+    throw new PathError("The disk has this under another name", path);
   return real;
+}
+
+/** A name as `pathKey` has it, a final sigma as any other: a disk that ignores case takes both. */
+const sameName = (name: string) => pathKey(name).replaceAll("ς", "σ");
+
+/** Each vault's folder as the disk spells it: asked once, and again before anything is refused. */
+const nativeRoots = new Map<string, string>();
+
+/**
+ * Whether the disk has `path` under that name, but for case and Unicode form, as the index's own
+ * lookups compare names: `real` is what it leads to, in Node's spelling. A link, or one of several
+ * names of one file, lands under another name; then each name on the way there, and each where it
+ * lands, must be listed in its folder. Only a Mac answers with the disk's own spelling: elsewhere,
+ * and on a drive that cannot say even for the vault's folder, the names are looked up in their
+ * folders where one of them takes a character that does not show (`takesOtherNames`).
+ */
+export function nameAsOnDisk(
+  realRoot: string,
+  real: string,
+  path: string,
+  disk: SpellingDisk = realDisk,
+): boolean {
+  const landing = toVaultPath(realRoot, real);
+  const listed = (d: NameDisk) =>
+    spelledOnDisk(realRoot, path, d, sameName) &&
+    (landing === path || spelledOnDisk(realRoot, landing, d, sameName));
+  const lookedUp = () =>
+    (!takesOtherNames(realRoot, path, disk) &&
+      (landing === path || !takesOtherNames(realRoot, landing, disk))) ||
+    listed({ ...disk, real: disk.followed });
+  if (!disk.spells) return lookedUp();
+  const same = (root: string) =>
+    sameName(toVaultPath(root, realOrParent(real, disk.real))) === sameName(path);
+  try {
+    const known = disk === realDisk ? nativeRoots.get(realRoot) : undefined;
+    if (known !== undefined && same(known)) return true;
+  } catch {
+    // Asked again below.
+  }
+  let root: string;
+  try {
+    root = disk.real(realRoot);
+  } catch {
+    return lookedUp();
+  }
+  if (disk === realDisk) nativeRoots.set(realRoot, root);
+  try {
+    if (same(root)) return true;
+  } catch {
+    return false;
+  }
+  return listed(disk);
+}
+
+/** The vault's folder as the disk spells it, as last asked; undefined before a path was. */
+export const nativeRootOf = (realRoot: string) => nativeRoots.get(realRoot);
+
+/** A name in the other case, each letter alone. */
+const otherCase = (name: string) =>
+  [...name].map((c) => (c === c.toLowerCase() ? c.toUpperCase() : c.toLowerCase())).join("");
+
+/**
+ * Whether a folder on the way to `path` opens the next name in other ways too: with a zero-width
+ * joiner put to it, as a Mac OS Extended disk does, and a Linux folder that ignores case; in the
+ * other case; or with a dot at its end, which a FAT drive passes over, short names (`PRIVAT~1`) and
+ * all. Such a disk may have the file under another name. A question that cannot be answered counts
+ * as yes.
+ */
+function takesOtherNames(realRoot: string, path: string, disk: SpellingDisk): boolean {
+  let at = realRoot;
+  try {
+    for (const part of path.split("/")) {
+      at = join(at, part);
+      if (part === "") continue;
+      const other = otherCase(part);
+      if (disk.isAlso(at, `${at}\u200d`) || disk.isAlso(at, `${at}.`)) return true;
+      if (other !== part && disk.isAlso(at, join(dirname(at), other))) return true;
+    }
+    return false;
+  } catch {
+    return true;
+  }
 }
 
 /** What `spelledOnDisk` asks of the disk. */
@@ -144,8 +240,72 @@ export interface NameDisk {
   real(path: string): string;
 }
 
-const realDisk: NameDisk = {
-  names: (dir) => readdirSync(dir),
+/** What `nameAsOnDisk` asks of it too. */
+export interface SpellingDisk extends NameDisk {
+  /** Whether `real` gives the disk's own spelling: Linux gives back the one asked for. */
+  spells: boolean;
+  /** Links followed by Pompom's own steps, each name kept as asked for. */
+  followed(path: string): string;
+  /** Whether `other` opens the very file `path` does. */
+  isAlso(path: string, other: string): boolean;
+}
+
+/**
+ * The folders listed last, for a vault read note by note: each is used again only while its folder
+ * has not changed, and only if it had been still for two seconds when it was listed, so a change
+ * the clock could not tell from the one before is never missed.
+ */
+const lastListed = new Map<string, { stamp: string; names: string[] }>();
+
+function listedNames(dir: string): string[] {
+  const stampOf = () => {
+    const st = statSync(dir, { bigint: true });
+    return { st, stamp: `${st.dev}:${st.ino}:${st.mtimeNs}:${st.ctimeNs}` };
+  };
+  const { st, stamp } = stampOf();
+  const kept = lastListed.get(dir);
+  if (kept?.stamp === stamp) return kept.names;
+  lastListed.delete(dir);
+  const names = readdirSync(dir);
+  // Linux gives the top folder of a FAT drive no time at all: one with none is never kept.
+  const timed = st.mtimeMs > 0n;
+  const still = Date.now() - Number(st.mtimeMs) > 2000 && Date.now() - Number(st.ctimeMs) > 2000;
+  if (timed && still && stampOf().stamp === stamp) {
+    if (lastListed.size >= 16) lastListed.delete(lastListed.keys().next().value as string);
+    lastListed.set(dir, { stamp, names });
+  }
+  return names;
+}
+
+/** Each listing's names as compared, worked out once: a big folder is asked about note by note. */
+const listedKeys = new WeakMap<string[], Map<(name: string) => string, Set<string>>>();
+
+function keysOf(names: string[], keyOf: (name: string) => string): Set<string> {
+  let by = listedKeys.get(names);
+  if (!by) {
+    by = new Map();
+    listedKeys.set(names, by);
+  }
+  let keys = by.get(keyOf);
+  if (!keys) {
+    keys = new Set(names.map(keyOf));
+    by.set(keyOf, keys);
+  }
+  return keys;
+}
+
+const realDisk: SpellingDisk = {
+  get spells() {
+    return platform().system === "darwin";
+  },
+  followed: (path) => realpathSync(path),
+  isAlso: (path, other) => {
+    const there = lstatSync(other, { bigint: true, throwIfNoEntry: false });
+    if (!there) return false;
+    const own = lstatSync(path, { bigint: true, throwIfNoEntry: false });
+    return own !== undefined && own.dev === there.dev && own.ino === there.ino;
+  },
+  names: (dir) => listedNames(dir),
   there: (path) => {
     try {
       lstatSync(path);
@@ -182,21 +342,28 @@ export function nameIsItself(
   }
 }
 
+const inCapitals = (name: string) => name.toUpperCase();
+
 /**
  * Whether every name in `path` is listed as itself in its folder, links followed between one part
  * and the next: a link inside the vault leads to another name (`sameLongName` fails), though each
  * name asked for is its own. A short form is not listed, so it is still refused. A part not there
  * yet is a new name, and has no short form.
  */
-export function spelledOnDisk(realRoot: string, path: string, disk: NameDisk = realDisk): boolean {
+export function spelledOnDisk(
+  realRoot: string,
+  path: string,
+  disk: NameDisk = realDisk,
+  // Compared as NTFS does, by capitals alone: pathKey's NFC would make a look-alike the same.
+  keyOf: (name: string) => string = inCapitals,
+): boolean {
   try {
     let at = disk.real(realRoot);
     for (const part of path.split("/")) {
       const next = join(at, part);
       if (!disk.there(next)) return true;
-      // Compared as NTFS does, by capitals alone: pathKey's NFC would make a look-alike the same.
-      const key = part.toUpperCase();
-      if (!disk.names(at).some((n) => n.toUpperCase() === key)) return false;
+      const key = keyOf(part);
+      if (!keysOf(disk.names(at), keyOf).has(key)) return false;
       at = disk.real(next);
     }
     return true;

@@ -6,7 +6,7 @@
 
 import { parseNote } from "../markdown/parse.ts";
 import { answerOf, citable, citesFor } from "../privacy/answers.ts";
-import { depPathNow } from "../privacy/boundary.ts";
+import { depPathNow, linkPathNow } from "../privacy/boundary.ts";
 import type { SearchIndex } from "../search/store.ts";
 import { dayOn } from "../tasks/task-writes.ts";
 import { noteId } from "../vault/settings.ts";
@@ -98,6 +98,14 @@ export function keepThread(d: KeepDeps, id: string): { path: string; private: bo
     if (deps === null) toPrivate = true;
     else
       for (const dep of deps) {
+        // A name a link gave stays in the kept words: the note it leads to is cited, so the answer
+        // is private once that note is.
+        if (dep.kind === "link") {
+          const to = linkPathNow(d.vault, dep, d.index);
+          if (to === null) toPrivate = true;
+          else if (to !== undefined) paths.push(to);
+          continue;
+        }
         // Where the chain check finds it now, by its id if it moved: never the note that took its
         // old path. One that cannot be told cannot be cited: the thread goes to Private/Answers/.
         const at = depPathNow(d.vault, dep, d.index);

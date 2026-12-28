@@ -69,3 +69,45 @@ describe("a link to a daily note opens its day (21 November 2026)", () => {
       }
     });
 });
+
+// With no words of its own such a link reads as its day, and is a link all the same: underlined, and
+// opened by a click and by Tab and Enter (22 December 2026: it was drawn as plain words).
+describe("a link that reads as its day is a link", () => {
+  const UNWRITTEN = "2033-02-03";
+  const ways: [string, string, string, string][] = [
+    ["by its date", "[[2026-03-04]]", "Wed 4 Mar", "2026-03-04"],
+    ["to a heading", "[[2026-03-04#Morning]]", "Wed 4 Mar", "2026-03-04"],
+    ["by its place in Daily, not written yet", `[[Daily/${UNWRITTEN}]]`, "Thu 3 Feb", UNWRITTEN],
+  ];
+  for (const [k, [name, written, words, day]] of ways.entries())
+    test(`${name}: underlined, opened by a click, and by Tab and Enter`, async () => {
+      const w = await watchedPage(h);
+      try {
+        await openNote(h, w.page, `Day link ${k}.md`, `First line.\n\nSee ${written} next.\n`);
+        const said = w.page.locator(".live-editor .cm-line").filter({ hasText: words });
+        const link = said.locator(".cm-lp-wikilink").first();
+        await link.waitFor({ timeout: 10_000 });
+        expect(await link.textContent()).toContain(words);
+        expect(await link.evaluate((e) => getComputedStyle(e).textDecorationLine)).toBe(
+          "underline",
+        );
+        await link.click();
+        const there = new RegExp(`#/day/${day}`);
+        await expect.poll(() => w.page.url(), { timeout: 10_000 }).toMatch(there);
+        await w.page.goBack();
+        await link.waitFor({ timeout: 10_000 });
+        // At rest Tab steps through the links; in the text it is the text's own.
+        if (await w.page.evaluate(() => document.activeElement?.classList.contains("cm-content")))
+          await w.page.keyboard.press("Escape");
+        const on = () =>
+          w.page.evaluate(() => document.activeElement?.getAttribute("data-lp-target") ?? "");
+        for (let i = 0; i < 60 && !(await on()).includes(day); i++)
+          await w.page.keyboard.press("Tab");
+        expect(await on()).toContain(day);
+        await w.page.keyboard.press("Enter");
+        await expect.poll(() => w.page.url(), { timeout: 10_000 }).toMatch(there);
+      } finally {
+        await w.page.close();
+      }
+    });
+});

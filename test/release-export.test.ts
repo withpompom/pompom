@@ -559,7 +559,13 @@ withLinks.each([
   mkdirSync(join(root, "scripts/cloud"), { recursive: true });
   writeFileSync(
     join(root, "release/export.txt"),
-    "README.md\nscripts/\nrelease/\ntest/\nfixtures/\n",
+    "README.md\nscripts/\nrelease/\ntest/\nfixtures/\npackage.json\npnpm-lock.yaml\npnpm-workspace.yaml\n",
+  );
+  writeFileSync(join(root, "package.json"), "{}");
+  writeFileSync(join(root, "pnpm-workspace.yaml"), "packages: [absent]\n");
+  writeFileSync(
+    join(root, "pnpm-lock.yaml"),
+    "lockfileVersion: '9.0'\nimporters: {.: {}, absent: {}}\n",
   );
   writeFileSync(join(root, "release/pictures-looked-at.json"), "{}");
   writeFileSync(join(root, "release/secret-fixtures.json"), "[]");
@@ -639,8 +645,11 @@ withLinks.each([
     expect(args).toContain("--config.verifyDepsBeforeRun=false");
     expect(args).toContain("--config.offline=true");
     expect(args).toContain("--store-dir");
-    if (stage === "install")
+    if (stage === "install") {
       expect(args).toEqual(expect.arrayContaining(["--frozen-lockfile", "--offline"]));
+      for (const file of ["pnpm-lock.yaml", "pnpm-workspace.yaml"])
+        expect(readFileSync(join(String(options?.cwd), file), "utf8")).not.toContain("absent");
+    }
     if (stage === "unit") expect(args).toContain("vitest.unit.config.ts");
     expect(options?.env?.ANTHROPIC_API_KEY).toBeUndefined();
     expect(options?.env?.GH_TOKEN).toBeUndefined();
@@ -1077,7 +1086,8 @@ function privateUses(
 ): string[] {
   // Named on purpose: the never list and this test of it; another test's exemption by name; the
   // install lines' tests, which read the private build notes only where they are; and the
-  // .claude/CLAUDE.md that init makes in a new vault, which is not this repository's own.
+  // .claude/CLAUDE.md that init makes in a new vault, and the settings.json its tests put beside it,
+  // which are not this repository's own.
   const allowed = new Set([
     "scripts/release/export.ts",
     "test/release-export.test.ts",
@@ -1091,7 +1101,11 @@ function privateUses(
     "packages/core/src/commands/init.ts .claude",
     "packages/core/src/commands/init.ts CLAUDE.md",
     "packages/core/src/commands/init.test.ts .claude",
+    "packages/core/src/commands/init.test.ts .claude/settings.json",
     "packages/core/src/commands/init.test.ts CLAUDE.md",
+    "packages/core/src/commands/init-examples.test.ts .claude",
+    "packages/core/src/commands/init-examples.test.ts .claude/settings.json",
+    "packages/core/src/commands/init-examples.test.ts CLAUDE.md",
     "apps/cli/src/cli.test.ts .claude",
     "apps/cli/src/cli.test.ts CLAUDE.md",
   ]);

@@ -59,6 +59,10 @@ export interface PutBackAsk {
   base: string;
   /** The checkpoint the marks were compared with. */
   since: string;
+  /** For an older change of an agent's: the end of the saves it came from. */
+  until?: string;
+  /** What the card said comes back, as the margin gave it: nothing else is written. */
+  back?: string;
   /**
    * What the put-back will do in the editor's text, shown at once while the command writes it, so
    * the click is answered within a frame; taken back if the command refuses.
@@ -87,14 +91,22 @@ export interface MarginData {
   base: string;
   checkpoint: { commit: string; at: number } | null;
   tip: string | null;
+  /** Older changes of agents' are still to come: ask again. */
+  more?: boolean;
   changes: {
     line: number;
     lines: { from: number; to: number };
     kind: "added" | "changed" | "moved";
     by: "you" | "another app" | "agent" | "unknown";
     name?: string;
+    /** For a change not yours: the same for as long as it stands. */
+    id?: string;
+    /** The older checkpoint this one is compared with: saves after it have not hidden it. */
+    from?: { commit: string; at: number; until: string };
     before: string | null;
     after: string;
+    /** What a put-back of it writes, as a hash. */
+    back?: string;
     /** The Private rule's reason this may not be put back. */
     refused?: string;
   }[];
@@ -139,6 +151,8 @@ export interface Item {
   /** Why the last try at a put-back was refused, in plain words. */
   problem?: string;
   change?: MarginData["changes"][number];
+  /** What the margin said when the change was drawn: its put-back is of that text alone. */
+  told?: MarginData;
   /** An agent's change you have looked at. */
   seen?: boolean;
   reminder?: {
@@ -165,7 +179,7 @@ export interface Group {
 }
 
 /** Tell the margin what the command said, for the text as it stands (nothing typed since). */
-export const setMargin = StateEffect.define<{ data: MarginData; doc: Text; seen?: string }>();
+export const setMargin = StateEffect.define<{ data: MarginData; doc: Text }>();
 /**
  * Whether the Escape being handled just closed the margin's hint: the note's own Escape then leaves
  * the note as it is, since the key's one job was the hint (WCAG 1.4.13). Asked after anything else
@@ -187,33 +201,89 @@ const WORDS = {
 };
 
 const seenKey = (path: string) => `pompom.margin.seen.${path}`;
-/** The newest checkpoint of a note whose agent changes you have looked at, on this Mac only. */
-export function seenTip(path: string): string | undefined {
+/** The most changes kept one by one for a note: past it the oldest show again. */
+const SEEN_KEPT = 500;
+/** What you have looked at of a note's agent changes, on this Mac only. */
+export interface Seen {
+  /** Every one up to this checkpoint: how it was kept until 17 December 2026, still honoured. */
+  tip?: string;
+  /** The property changes up to this checkpoint: their line goes once the note was looked at. */
+  properties?: string;
+  /** These, one by one, by the ids the margin gave them. */
+  ids: string[];
+}
+/** The record as kept: a checkpoint alone is the older way. */
+export function readSeen(kept: string | null): Seen {
+  if (!kept) return { ids: [] };
+  if (!kept.startsWith("{")) return { tip: kept, properties: kept, ids: [] };
   try {
-    return localStorage.getItem(seenKey(path)) ?? undefined;
+    const r = JSON.parse(kept) as { tip?: unknown; properties?: unknown; ids?: unknown };
+    return {
+      ...(typeof r.tip === "string" ? { tip: r.tip } : {}),
+      ...(typeof r.properties === "string" ? { properties: r.properties } : {}),
+      ids: Array.isArray(r.ids) ? r.ids.filter((x): x is string => typeof x === "string") : [],
+    };
   } catch {
-    return undefined;
+    return { ids: [] };
   }
 }
-function keepSeen(path: string, tip: string) {
+/**
+ * The record once the changes `now` are looked at: added to what is kept, never in place of it, so
+ * neither another window's nor one still waiting is lost.
+ */
+export function seenAfter(was: Seen, now: string[], tip: string | null): Seen {
+  return {
+    ...was,
+    ...(tip ? { properties: tip } : {}),
+    ids: [...new Set([...was.ids, ...now])].slice(-SEEN_KEPT),
+  };
+}
+/** What was looked at of a note's agent changes, on this Mac only. */
+export function seenOf(path: string): Seen {
   try {
-    localStorage.setItem(seenKey(path), tip);
+    return readSeen(localStorage.getItem(seenKey(path)));
+  } catch {
+    return { ids: [] };
+  }
+}
+function keepSeen(path: string, seen: Seen) {
+  try {
+    localStorage.setItem(seenKey(path), JSON.stringify(seen));
   } catch {
     // Not kept: the changes show again next time.
+  }
+}
+const UNSEEN_KEY = "pompom.margin.unseen-from";
+const WEEK_MS = 7 * 86_400_000;
+/**
+ * From when an agent's change waits to be looked at, whatever is saved after it: the week before this
+ * browser first asked, so a note's long story does not turn blue at once. None where nothing is kept.
+ */
+export function unseenFrom(now = Date.now()): number | undefined {
+  try {
+    const kept = Number(localStorage.getItem(UNSEEN_KEY));
+    if (Number.isSafeInteger(kept) && kept > 0) return kept;
+    localStorage.setItem(UNSEEN_KEY, String(now - WEEK_MS));
+    return now - WEEK_MS;
+  } catch {
+    return undefined;
   }
 }
 /** A note renamed or moved keeps what was seen of it: the record follows it to its new path. */
 export function carrySeen(from: string, to: string) {
   try {
-    const tip = localStorage.getItem(seenKey(from));
-    if (tip && from !== to) {
-      localStorage.setItem(seenKey(to), tip);
+    const kept = localStorage.getItem(seenKey(from));
+    if (kept && from !== to) {
+      localStorage.setItem(seenKey(to), kept);
       localStorage.removeItem(seenKey(from));
     }
   } catch {
     // Not carried: the changes show again.
   }
 }
+
+/** What a change looked at is remembered by: its id, or its words where it has none. */
+const seenAs = (c: { id?: string; after: string }) => c.id ?? c.after;
 
 /** A change that is not yours, or whose author could not be told: shown as an agent's until looked at. */
 const notYours = (c: { by: string }) => c.by === "agent" || c.by === "unknown";
@@ -280,7 +350,7 @@ export function changeWords(
 ): string {
   const lead = c.kind === "added" ? "New" : c.kind === "moved" ? "Moved" : "Changed";
   const did = c.kind === "added" ? "added" : c.kind === "moved" ? "moved" : "changed";
-  const at = data?.checkpoint?.at;
+  const at = (c.from ?? data?.checkpoint)?.at;
   const since =
     at === undefined ? "" : ` since the version saved at ${clock(at)} ${dayWords(at, now)}`;
   // Not told apart from the saves kept: said plainly, not credited to you.
@@ -506,6 +576,7 @@ function itemsFrom(state: EditorState, data: MarginData): Item[] {
       ownTo: last.to < doc.length ? last.to + 1 : last.to,
       dirty: false,
       change: c,
+      told: data,
     });
   }
   for (const l of data.linksHere)
@@ -579,9 +650,10 @@ const marginPlugin = ViewPlugin.fromClass(
     idle: ReturnType<typeof setTimeout> | undefined;
     frame = 0;
     minute: number | undefined;
-    seenTexts = new Set<string>();
+    /** The agents' changes looked at, by their ids. */
+    seenIds = new Set<string>();
     /** Facts that came while typing, shown at the pause if the text is still what they were worked out on. */
-    waiting: { data: MarginData; doc: Text; seen?: string } | null = null;
+    waiting: { data: MarginData; doc: Text } | null = null;
     /**
      * A story asked for before the facts came (Option-Shift-I just after the note opened): it opens
      * when they do, if the text and the caret are as they were. Until then the card would only say
@@ -687,7 +759,7 @@ const marginPlugin = ViewPlugin.fromClass(
     }
 
     // The facts.
-    set(state: EditorState, v: { data: MarginData; doc: Text; seen?: string }) {
+    set(state: EditorState, v: { data: MarginData; doc: Text }) {
       // Facts worked out on another text are not carried over: the next save asks again.
       if (v.doc !== state.doc) return;
       // Reading the note's blocks can take a while on a long one: not while a key may be waiting.
@@ -705,9 +777,9 @@ const marginPlugin = ViewPlugin.fromClass(
         // Asked for long ago: it would be a surprise now.
         if (Date.now() - since < STORY_WAIT_MS) setTimeout(() => this.openCard(at), 0);
       }
-      if (v.seen) keepSeen(v.data.path, v.seen);
+      for (const id of seenOf(v.data.path).ids) this.seenIds.add(id);
       this.served = itemsFrom(state, v.data).filter(
-        (i) => !(i.change && notYours(i.change) && this.seenTexts.has(i.change.after)),
+        (i) => !(i.change && notYours(i.change) && this.seenIds.has(seenAs(i.change))),
       );
       window.clearInterval(this.minute);
       if (this.served.some((i) => i.kind === "reminder"))
@@ -1047,13 +1119,22 @@ const marginPlugin = ViewPlugin.fromClass(
       fitCard(card, this.view.dom, at.top, at.lineH || 28);
       this.card = card;
       this.cardFrom = group.from;
-      // An agent's change looked at: seen, here and on later visits.
-      for (const i of group.items)
-        if (i.kind === "change" && i.change && notYours(i.change) && !i.seen) {
-          i.seen = true;
-          this.seenTexts.add(i.change.after);
-          if (this.data?.tip) keepSeen(this.data.path, this.data.tip);
-        }
+      // An agent's change looked at: seen, here and on later visits; the note's others still wait.
+      const waits = (i: Item) => !!i.change && notYours(i.change) && !i.seen;
+      const now = group.items.filter(waits);
+      for (const i of now) {
+        i.seen = true;
+        if (i.change) this.seenIds.add(seenAs(i.change));
+      }
+      if (this.data && now.length)
+        keepSeen(
+          this.data.path,
+          seenAfter(
+            seenOf(this.data.path),
+            now.flatMap((i) => i.change?.id ?? []),
+            this.data.tip,
+          ),
+        );
       // The card itself has the focus: Escape works from it, and nothing is pressed by accident.
       card.tabIndex = -1;
       card.focus();
@@ -1085,7 +1166,8 @@ const marginPlugin = ViewPlugin.fromClass(
       this.flush();
       const v = this.view;
       const c = item.change;
-      const data = this.data;
+      // What the card was drawn from, not what came since: its lines belong to that text only.
+      const data = item.told;
       const via = v.state.facet(putBackVia);
       if (!c || !data?.checkpoint || !via || item.dirty || v.state.readOnly || this.putting) return;
       const now = v.state.sliceDoc(item.ownFrom, item.ownTo);
@@ -1104,7 +1186,9 @@ const marginPlugin = ViewPlugin.fromClass(
         answer = await via({
           block: `${c.lines.from}-${c.lines.to}`,
           base: data.base,
-          since: data.checkpoint.commit,
+          since: (c.from ?? data.checkpoint).commit,
+          ...(c.from ? { until: c.from.until } : {}),
+          ...(c.back ? { back: c.back } : {}),
           shown: {
             from: item.ownFrom,
             to: item.ownTo,
@@ -1205,8 +1289,8 @@ export const margin: Extension = [
 ];
 
 /** Show what the `margin` command said, if the note is still the text it was worked out on. */
-export function showMargin(view: EditorView, data: MarginData, doc: Text, seen?: string) {
-  view.dispatch({ effects: setMargin.of({ data, doc, ...(seen ? { seen } : {}) }) });
+export function showMargin(view: EditorView, data: MarginData, doc: Text) {
+  view.dispatch({ effects: setMargin.of({ data, doc }) });
 }
 
 /** Open the card for the block at a position. */

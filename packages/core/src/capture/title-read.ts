@@ -1,5 +1,5 @@
 // A page's title and icons for a link (docs/link-titles-plan.md, 4.3), read in a worker with a time
-// and memory limit that is ended after each page, as a clip's article is (extract.ts). Parsing an
+// and memory limit that is ended after each page, as a clip's article was (extract.ts: since 25 December 2026 a process). Parsing an
 // untrusted page in the server's own thread let a hostile one hold it for seconds or keep hundreds of
 // megabytes (Codex review, 16 November 2026; the user: "cap it before the freeze").
 import { Worker } from "node:worker_threads";

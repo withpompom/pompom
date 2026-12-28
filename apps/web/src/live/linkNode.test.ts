@@ -1,13 +1,13 @@
 // Core's render reaches the spell checker, whose package has no types of its own.
 /// <reference path="../../../../packages/core/src/spell/nspell.d.ts" />
 import { markdown, markdownLanguage } from "@codemirror/lang-markdown";
-import { ensureSyntaxTree } from "@codemirror/language";
+import { ensureSyntaxTree, syntaxTree } from "@codemirror/language";
 import { EditorState } from "@codemirror/state";
 import { describe, expect, it } from "vitest";
 import type { ResolvedLink } from "../../../../packages/core/src/links/resolve.ts";
 import { parseNote } from "../../../../packages/core/src/markdown/parse.ts";
 import { type RenderEnvironment, renderNote } from "../../../../packages/core/src/render/render.ts";
-import { isLink } from "./linkNode.ts";
+import { isLink, restsOnUnread } from "./linkNode.ts";
 
 /** The `[...]` of a text that are links, as written. */
 function links(doc: string): string[] {
@@ -51,6 +51,7 @@ const WORDS = [
   "[Speaker 1]: hello there all",
   "[a]\n\n```\n[a]: /b\n```",
   "[a]\n\nwords\n[a]: /b",
+  '[a]\n\n[a]: /b "First part\n\nsecond part"',
   "see [https://example.com/a] x",
 ];
 
@@ -67,6 +68,9 @@ const LINKS: [string, string[]][] = [
   ["[a]\n\n[a]:\n  https://example.com", ["[a]"]],
   ['[a]\n\n[a]: https://example.com "A title"', ["[a]"]],
   ['[a]\n\n[a]: https://example.com "Say \\"hi\\""', ["[a]"]],
+  ['[a]\n\n[a]: https://example.com "First part\nsecond part"', ["[a]"]],
+  ['[a]\n\n[a]: https://example.com "C:\\\ntemp"', ["[a]"]],
+  ["[a]\n\n> [a]: https://example.com (First part\n> second part)", ["[a]"]],
   ["> [a\n> b]\n\n[a b]: https://example.com", ["[a\n> b]"]],
   ["[注一]\n\n[注一]: https://example.com", ["[注一]"]],
 ];
@@ -94,5 +98,28 @@ describe("which [words] are links", () => {
 
   it.each(LINKS)("reads %j as a link", (text, want) => {
     expect(links(text)).toEqual(want);
+  });
+
+  it("a name whose definition is past what the parser has read is asked about again", () => {
+    const text = `See [a] here\n\n${"Words of the note. ".repeat(400)}\n\n\`\`\`\n[a]: https://example.com\n\`\`\`\n`;
+    let state = EditorState.create({
+      doc: text,
+      extensions: [markdown({ base: markdownLanguage })],
+    });
+    const drawn = () => {
+      for (let n = syntaxTree(state).resolveInner(6, 1); ; ) {
+        if (n.name === "Link") return isLink(state, n);
+        if (!n.parent) throw new Error("no [a]");
+        n = n.parent;
+      }
+    };
+    // Nothing is asked of the note until it shows a name.
+    expect(restsOnUnread(state)).toBe(false);
+    expect(drawn()).toBe(true);
+    expect(restsOnUnread(state)).toBe(true);
+    ensureSyntaxTree(state, text.length, 5000);
+    state = state.update({}).state;
+    expect(drawn()).toBe(false);
+    expect(restsOnUnread(state)).toBe(false);
   });
 });

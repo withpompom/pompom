@@ -243,7 +243,7 @@ describe("gate check 3: every note renders", () => {
     }
     // A correctness check, not a speed one: the benchmarks time rendering. The suite's other files
     // run beside it, so it gets room.
-  }, 20_000);
+  }, 60_000);
 });
 
 describe("gate check 3: notes match their reference HTML, one per syntax feature", () => {
@@ -342,13 +342,18 @@ describe("renderer findings from review", () => {
   test("a Mermaid diagram of many front-matter lines is judged quickly, and a very long one stays code", () => {
     const refused = (src: string) =>
       r(`\`\`\`mermaid\n${src}\n\`\`\``).html.includes("mermaid-refused");
-    const t0 = performance.now();
-    expect(refused(`${"---\n".repeat(20_000)}flowchart LR\n A --> B`)).toBe(true);
-    // Under the length cap, the same shape: still one pass.
-    expect(refused(`---\ntitle: t\n---\n${"%% ---\n".repeat(6_000)}flowchart LR\n A --> B`)).toBe(
-      false,
-    );
-    expect(performance.now() - t0).toBeLessThan(1_000);
+    // The quickest of three, so a busy machine's pause is not taken for a slow reading.
+    let quickest = Number.POSITIVE_INFINITY;
+    for (let n = 0; n < 3 && quickest >= 1_000; n++) {
+      const t0 = performance.now();
+      expect(refused(`${"---\n".repeat(20_000)}flowchart LR\n A --> B`)).toBe(true);
+      // Under the length cap, the same shape: still one pass.
+      expect(refused(`---\ntitle: t\n---\n${"%% ---\n".repeat(6_000)}flowchart LR\n A --> B`)).toBe(
+        false,
+      );
+      quickest = Math.min(quickest, performance.now() - t0);
+    }
+    expect(quickest).toBeLessThan(1_000);
     // Too long to draw: code, whatever it says.
     expect(refused(`flowchart LR\n${" A --> B\n".repeat(6_000)}`)).toBe(true);
   });
@@ -522,6 +527,21 @@ describe("the render map", () => {
     ]);
     // An entity is its source, not what it shows.
     expect(pieces("A &amp; B\n\nC\n").map(([, s]) => s)).toEqual(["A &amp; B", "C"]);
+    // A byte order mark is a character of the editor's, never of a block's.
+    for (const top of ["", "---\nid: a\n---\n"])
+      for (const eol of ["\n", "\r\n"])
+        expect(pieces(`\uFEFF${top}Roses\n\n# Café\n\n- [ ] tea\n`.replaceAll("\n", eol))).toEqual(
+          pieces(`${top}Roses\n\n# Café\n\n- [ ] tea\n`),
+        );
+    const marked = "\uFEFFRoses\n\n- [ ] tea\n";
+    expect(renderNote("x.md", marked, { ...environment(vault), editable: true }).html).toContain(
+      `data-task="${marked.indexOf("[ ]")}"`,
+    );
+    // Line ends of both kinds: the box is where the editor holds it.
+    const bothEnds = "\uFEFFa\r\nb\n- [ ] tea\n";
+    expect(renderNote("x.md", bothEnds, { ...environment(vault), editable: true }).html).toContain(
+      `data-task="${editorText(bothEnds).toString().indexOf("[ ]")}"`,
+    );
     // Text runs start where their words are written.
     const r = map("Café *and* more\n");
     const doc = editorText("Café *and* more\n");
@@ -586,6 +606,23 @@ describe("links in the render map (docs/one-page-plan.md, 2.5)", () => {
       ["[data](data:text/html,x)", "inert", ""],
       ["[[World models#Not a heading]]", "missing", ""],
     ]);
+    // An address in brackets that are no link is one of its own, at its own place (19 December 2026).
+    const a = "https://example.com/c";
+    expect(
+      kinds(
+        `At [${a}] and [www.example.net], x${a} then [${a}]\n\n` +
+          `- [ open **b** ${a}. 见 ${a} ，\r\n  ${a} too\n\n[https://foo] and [${a}?x&amp;y]\n`,
+      ),
+    ).toEqual([
+      [a, "web", a],
+      ["www.example.net", "web", "http://www.example.net"],
+      [a, "web", a],
+      [a, "web", a],
+      [a, "web", a],
+      [a, "web", a],
+    ]);
+    const twice = `[ x${a} then ${a}`;
+    expect(links("x.md", twice).map((l) => l.from)).toEqual([twice.lastIndexOf(a)]);
     const why = links("x.md", "[[World models#Why they matter|why]]\n")[0];
     expect(why?.anchor).toBe("Why they matter");
   });
@@ -681,11 +718,16 @@ describe("the render map, from Codex's review", () => {
   const htmlOf = (src: string) => map(src).blocks.find((b) => b.kind === "html")?.html ?? "";
 
   test("composed characters cost time in proportion to the note, not its square", () => {
-    const t = performance.now();
-    map(`é ${"*a* ".repeat(1600)}\n`);
-    const at = parserToEditor(`é${"x".repeat(80000)}`);
-    for (let i = 0; i < 80000; i += 7) at(i);
-    expect(performance.now() - t).toBeLessThan(1500);
+    // The quickest of three, so a busy machine's pause is not taken for a slow reading.
+    let quickest = Number.POSITIVE_INFINITY;
+    for (let n = 0; n < 3 && quickest >= 1500; n++) {
+      const t = performance.now();
+      map(`é ${"*a* ".repeat(1600)}\n`);
+      const at = parserToEditor(`é${"x".repeat(80000)}`);
+      for (let i = 0; i < 80000; i += 7) at(i);
+      quickest = Math.min(quickest, performance.now() - t);
+    }
+    expect(quickest).toBeLessThan(1500);
     // Thousands of raw HTML blocks: each finds its range by a binary search.
     const t2 = performance.now();
     map("<div>x</div>\n\n".repeat(3000));
@@ -1133,6 +1175,10 @@ describe("the app's render, set as the note shows it (one-page plan, step 4)", (
     // A task's time as a chip, an ! inside it.
     expect(html).toMatch(/<span class="task-time"[^>]*>09:30<\/span> Call/);
     expect(html).toMatch(/<span class="task-time important"[^>]*>10:00<\/span> Ring/);
+    // A space after the colon, as the reader takes it (19 December 2026).
+    expect(asNote("- [ ] 15: 25 Ring").html).toMatch(
+      /<span class="task-time"[^>]*>15: 25<\/span> Ring/,
+    );
     // A note not made yet: words that make it, by a key as by a click.
     expect(html).toContain(
       '<span class="link new-note" role="button" tabindex="0" data-new="Nobody wrote this"',

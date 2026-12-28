@@ -26,6 +26,7 @@ import {
   chosen,
   gapAt,
   inEchoes,
+  openedBlock,
   picked,
   pick as pickPicture,
   picturesIn,
@@ -102,6 +103,10 @@ export function gapTarget(state: EditorState, at: number): GapTarget | null {
   const pic = pics.find((p) => p.from === line.from && p.to === line.from + source.length);
   if (pic) return { ...pic, kind: "picture" };
   const first = pics[0];
+  // A picture of the row shown as written: words being changed, not a row to stand above. The cursor
+  // at its start went above it, and what was typed there with it (Show the source, 17 December 2026).
+  const open = state.field(openedBlock, false);
+  if (open && state.doc.lineAt(open.from).from === line.from) return null;
   return first && first.from === line.from && rowOf(state, line.from, line.to, pics)
     ? { ...first, kind: "picture", row: true }
     : null;
@@ -116,6 +121,26 @@ function rowOf(state: EditorState, from: number, to: number, pics: Span[]): bool
     at = p.to;
   }
   return !state.sliceDoc(at, to).trim();
+}
+
+/**
+ * The row of pictures the cursor stands at the start of, by itself: a click on the blank line before
+ * a row leaves it there without the cursor above. What is written there goes above the row too.
+ */
+export function rowAtCursor(state: EditorState): GapTarget | null {
+  const sel = state.selection;
+  if (sel.ranges.length > 1 || !sel.main.empty) return null;
+  const t = gapTarget(state, sel.main.head);
+  return t?.row ? t : null;
+}
+
+/** A line holding one picture or a row of them, and nothing else. */
+export function onlyPictures(state: EditorState, line: { from: number; to: number }): boolean {
+  const pics = picturesIn(state, line.from, line.to);
+  const one = pics.length === 1 ? pics[0] : undefined;
+  return one
+    ? state.sliceDoc(line.from, line.to).trim() === state.sliceDoc(one.from, one.to)
+    : rowOf(state, line.from, line.to, pics);
 }
 
 /**
@@ -241,15 +266,16 @@ function aboveCode(view: EditorView, up: boolean): boolean {
 }
 
 /** Down or Right from the cursor above: the block or the picture under it, selected. */
-function onto(view: EditorView): boolean {
+function onto(view: EditorView, right = false): boolean {
   if (!stayOn(view)) return false;
   const at = view.state.field(gapAt, false);
   if (at === null || at === undefined) return false;
   const t = gapTarget(view.state, at);
   if (!t) return false;
-  // Over an album: on to the line after it, as past any line; picking one of its pictures here
-  // would leave the caret amid the row's source, where a letter would break it apart (Claude review).
-  if (t.row) {
+  // Over an album: Down goes on to the line after it, as past any line; Right selects its first
+  // picture, the first step through the row (21 December 2026: it went past them all); a letter typed
+  // with it selected goes after the row.
+  if (t.row && !right) {
     const line = view.state.doc.lineAt(t.from);
     view.dispatch({
       selection: { anchor: Math.min(line.to + 1, view.state.doc.length) },
@@ -364,8 +390,8 @@ const keys = Prec.highest(
   keymap.of([
     { key: "ArrowUp", run: (v) => before(v) || aboveCode(v, true) },
     { key: "ArrowLeft", run: (v) => before(v) || aboveCode(v, false) },
-    { key: "ArrowDown", run: onto },
-    { key: "ArrowRight", run: onto },
+    { key: "ArrowDown", run: (v) => onto(v) },
+    { key: "ArrowRight", run: (v) => onto(v, true) },
     { key: "Enter", run: enter },
     { key: "Backspace", run: (v) => erase(v, -1) },
     { key: "Delete", run: (v) => erase(v, 1) },
@@ -403,10 +429,14 @@ function targetElement(view: EditorView, t: GapTarget): HTMLElement | null {
   );
 }
 
-/** Words typed at the cursor above: in at its place, and the guard (stayKeys.ts) puts them before it. */
+/**
+ * Words typed at the cursor above, or at a row's start without it (the browser wrote them into the
+ * row's line): in at its place, and the guard (stayKeys.ts) puts them before it.
+ */
 function typeAtGap(view: EditorView, text: string, e: Event): boolean {
-  const at = view.state.field(gapAt, false);
-  if (at === null || at === undefined || !stayOn(view) || view.state.readOnly) return false;
+  if (!stayOn(view) || view.state.readOnly) return false;
+  const at = view.state.field(gapAt, false) ?? rowAtCursor(view.state)?.from;
+  if (at === undefined) return false;
   if (!gapTarget(view.state, at)) return false;
   e.preventDefault();
   view.dispatch({
@@ -436,6 +466,28 @@ const ABOVE = 4;
 const PICTURE_AWAY = 9;
 
 /**
+ * Words typed with a picture of a row selected: the browser has no place in the page between two
+ * pictures, so it dropped them (17 December 2026). In here, and the guard puts them after the row.
+ */
+function typeAtRow(view: EditorView, text: string, e: Event): boolean {
+  const { state } = view;
+  const p = state.field(picked, false);
+  const sel = state.selection;
+  if (!p || !stayOn(view) || state.readOnly) return false;
+  if (sel.ranges.length > 1 || !sel.main.empty || sel.main.head !== p.to) return false;
+  const line = state.doc.lineAt(p.to);
+  if (picturesIn(state, line.from, line.to).length < 2 || !onlyPictures(state, line)) return false;
+  e.preventDefault();
+  view.dispatch({
+    changes: { from: p.to, insert: text },
+    selection: { anchor: p.to + text.length },
+    userEvent: "input.type",
+    scrollIntoView: true,
+  });
+  return true;
+}
+
+/**
  * A press in the space just above a block or a picture (its top margin, the editor's padding above
  * the note's first line): the cursor above it, not a place in the line before.
  */
@@ -447,12 +499,12 @@ const press = EditorView.domEventHandlers({
     const altGr = e.getModifierState?.("AltGraph") === true;
     if (e.isComposing || e.keyCode === 229 || e.metaKey || (e.ctrlKey && !altGr)) return false;
     if ([...e.key].length !== 1) return false;
-    return typeAtGap(view, e.key, e);
+    return typeAtGap(view, e.key, e) || typeAtRow(view, e.key, e);
   },
   // Text that comes with no key of its own: the emoji viewer, dictation, a character palette.
   beforeinput(e, view) {
     if (e.inputType !== "insertText" || !e.data) return false;
-    return typeAtGap(view, e.data, e);
+    return typeAtGap(view, e.data, e) || typeAtRow(view, e.data, e);
   },
   mousedown(e, view) {
     if (e.defaultPrevented) return false;

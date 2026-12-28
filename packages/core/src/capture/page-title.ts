@@ -156,7 +156,21 @@ const NOT_THE_PAGES = new Set(["svg", "math", "noscript", "template", "iframe", 
  * sooner. */
 export const MOST_DEPTH = 500;
 
+/**
+ * How many elements, attributes and comments a page's tree may hold; what comes after is left out,
+ * and the page keeps the title it gave by then. The parser opens every unclosed `<b>` again in each
+ * new paragraph, so 100 KB could make millions, and a worker thread that far past its memory can end
+ * the whole process, the server with it (Claude review, 25 December 2026). No cap on bytes stops
+ * that. A real page's title and icons come long before the 50,000th, even on a page of more.
+ */
+export const MOST_MADE = 50_000;
+/** The only elements whose attributes are kept: nothing else's are read here, and a long list of
+ * classes on a tag opened again and again came to more than all the rest (Claude review 2). */
+const ATTRIBUTES_OF = new Set(["base", "link", "meta", "annotation-xml"]);
+
 class StopParsing extends Error {}
+/** Thrown past `MOST_MADE`: what was made so far is the page. */
+class Enough extends Error {}
 
 /** Whether a parsed tree nests deeper than `most`, counted by a list, not by recursion. The parser's
  * open elements are not the tree's depth: a `</form>` closes its form on the stack but leaves it an
@@ -178,12 +192,32 @@ function deeperThan(root: DefaultTreeAdapterMap["parentNode"], most: number): bo
  * parser's own count of open elements, told to the tree as each is opened and closed, ends a deep
  * page while it is parsed, however it is written (stray end tags, "<div/>", drawings, comments);
  * the finished tree's depth is then measured too, since elements a parser has closed can still
- * hold what follows.
+ * hold what follows. A page of more than `MOST_MADE` pieces is its first ones.
  */
 export function parsePage(html: string, most = MOST_DEPTH): Root | null {
   let depth = 0;
+  let made = 0;
+  let doc: ReturnType<typeof defaultTreeAdapter.createDocument> | undefined;
+  const make = (pieces: number) => {
+    made += pieces;
+    if (made > MOST_MADE) throw new Enough();
+  };
   const treeAdapter: typeof defaultTreeAdapter = {
     ...defaultTreeAdapter,
+    createDocument() {
+      doc = defaultTreeAdapter.createDocument();
+      return doc;
+    },
+    createElement(name, space, attrs) {
+      make(1 + attrs.length);
+      return defaultTreeAdapter.createElement(name, space, ATTRIBUTES_OF.has(name) ? attrs : []);
+    },
+    createCommentNode(data) {
+      make(1);
+      return defaultTreeAdapter.createCommentNode(data);
+    },
+    // A second <html> or <body> tag's attributes, added to the first's: none is read.
+    adoptAttributes() {},
     onItemPush() {
       if (++depth > most) throw new StopParsing();
     },
@@ -193,8 +227,12 @@ export function parsePage(html: string, most = MOST_DEPTH): Root | null {
   };
   try {
     // As hast-util-from-html parses: scripting off, so <noscript> holds markup, as a reader sees it.
-    const doc = parse(html, { treeAdapter, scriptingEnabled: false });
-    if (deeperThan(doc, most)) return null;
+    try {
+      parse(html, { treeAdapter, scriptingEnabled: false });
+    } catch (e) {
+      if (!(e instanceof Enough)) throw e;
+    }
+    if (!doc || deeperThan(doc, most)) return null;
     return fromParse5(doc) as Root;
   } catch {
     return null;

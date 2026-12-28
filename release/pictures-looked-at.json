@@ -1453,5 +1453,90 @@
     "where": "design/readme/command-bar-small-dark.gif",
     "by": "Codex reviewed the research animation with fictional notes, two citations and a task for tomorrow from Today. No personal details.",
     "on": "2026-12-20"
+  },
+  "1f1f9fb004efbc618b4ffb6bac9cb58b6c4b2539b577c1eeff1be6268ee549fb": {
+    "where": "share/packages/core/examples/Examples/Pictures/trip-1.png (a steep street of tiled houses, a cat on the steps)",
+    "by": "Claude (Opus), for the example notes; drawn here, nothing personal, no words or brands",
+    "on": "2026-12-07"
+  },
+  "35ea00f25c993106a5944c8e83f54bb1163e5c90ecc1faf2efe5ba5ec53fa8b6": {
+    "where": "packages/core/examples/pictures-source/trip-1.svg (a steep street of tiled houses, a cat on the steps) (its drawing, looked at as the PNG it renders)",
+    "by": "Claude (Opus), for the example notes; drawn here, nothing personal, no words or brands",
+    "on": "2026-12-07"
+  },
+  "de1f19fcd2acd44ff3cb28c0c27fe5b70e60ca86d866b296a822d7160cf42603": {
+    "where": "share/packages/core/examples/Examples/Pictures/trip-2.png (a yellow tram above red roofs)",
+    "by": "Claude (Opus), for the example notes; drawn here, nothing personal, no words or brands",
+    "on": "2026-12-07"
+  },
+  "902072b2a235b558be1ab89066e6a6bb0d0b4dc29df33ed7b4838d63de08856b": {
+    "where": "packages/core/examples/pictures-source/trip-2.svg (a yellow tram above red roofs) (its drawing, looked at as the PNG it renders)",
+    "by": "Claude (Opus), for the example notes; drawn here, nothing personal, no words or brands",
+    "on": "2026-12-07"
+  },
+  "92326763ac7d1dc0d292d94aef7e237e971870d2104f431a82b0b4798a3d2af0": {
+    "where": "share/packages/core/examples/Examples/Pictures/trip-3.png (a river at dusk, a ferry and a sail)",
+    "by": "Claude (Opus), for the example notes; drawn here, nothing personal, no words or brands",
+    "on": "2026-12-07"
+  },
+  "8fa01e0383ec3bbbfec630ebc71e23d97831397146855a497f7a4697a92f9300": {
+    "where": "packages/core/examples/pictures-source/trip-3.svg (a river at dusk, a ferry and a sail) (its drawing, looked at as the PNG it renders)",
+    "by": "Claude (Opus), for the example notes; drawn here, nothing personal, no words or brands",
+    "on": "2026-12-07"
+  },
+  "250c0ed6a5155f639a9311285480dc4366336ab8efa5d9e6a27a1a877ab8d914": {
+    "where": "share/packages/core/examples/Examples/Pictures/cooking-1.png (a sourdough loaf on a board, one slice cut)",
+    "by": "Claude (Opus), for the example notes; drawn here, nothing personal, no words or brands",
+    "on": "2026-12-07"
+  },
+  "01e8ac0156ee9972043b801c22ec668c48a7d706719175a1cad1ccdef9c56ddb": {
+    "where": "packages/core/examples/pictures-source/cooking-1.svg (a sourdough loaf on a board, one slice cut) (its drawing, looked at as the PNG it renders)",
+    "by": "Claude (Opus), for the example notes; drawn here, nothing personal, no words or brands",
+    "on": "2026-12-07"
+  },
+  "d9da9536af17684e6236fbbb8285c7998887f62a44055d952a75bbcac900071e": {
+    "where": "packages/core/examples/pictures-source/check-light-dark.png (the four example pictures on light and dark grounds; repository only)",
+    "by": "Claude (Opus), for the example notes; drawn here, nothing personal, no words or brands",
+    "on": "2026-12-07"
+  },
+  "020ff2df9b4d3fa9b5a2c14cd7fac3badb259627ec4d3d1523bc4a9b78763fe4": {
+    "where": "design/mockups/trash-sheet-empty-dark-1280.png (the Trash sheet, empty, with the hamster asleep; a drawn mockup with made-up notes)",
+    "by": "Claude (Opus), for 0.1.1's export; nothing personal",
+    "on": "2026-12-28"
+  },
+  "a0af6271fcc4f697b4e7feef15ea2461464a21119aa7f54ed1d9527c93b01e54": {
+    "where": "design/mockups/trash-sheet-empty-light-1280.png (the Trash sheet, empty, with the hamster asleep; a drawn mockup with made-up notes)",
+    "by": "Claude (Opus), for 0.1.1's export; nothing personal",
+    "on": "2026-12-28"
+  },
+  "8c1172c545def35d3d609f9ba4d0ec6790b06c53cc7c1971b82a3741e4a7add5": {
+    "where": "design/mockups/trash-sheet-list-dark-1280.png (the Trash sheet's list and preview; a drawn mockup with made-up notes)",
+    "by": "Claude (Opus), for 0.1.1's export; nothing personal",
+    "on": "2026-12-28"
+  },
+  "9eedf1e135ee3d83788857dd4fcf76bf13332e5d7cfdf9fa8750ad561d706877": {
+    "where": "design/mockups/trash-sheet-list-dark-390.png (the Trash sheet's list and preview; a drawn mockup with made-up notes)",
+    "by": "Claude (Opus), for 0.1.1's export; nothing personal",
+    "on": "2026-12-28"
+  },
+  "96aa39efb73a5c74cf403612b719815b74e291e35c86541ed011740b79f70e54": {
+    "where": "design/mockups/trash-sheet-list-light-1280.png (the Trash sheet's list and preview; a drawn mockup with made-up notes)",
+    "by": "Claude (Opus), for 0.1.1's export; nothing personal",
+    "on": "2026-12-28"
+  },
+  "d9153ceabaf1855f1e73358465dfbf9b96f11e8f1829c019bb51b510a16b85ff": {
+    "where": "design/mockups/trash-sheet-list-light-390.png (the Trash sheet's list and preview; a drawn mockup with made-up notes)",
+    "by": "Claude (Opus), for 0.1.1's export; nothing personal",
+    "on": "2026-12-28"
+  },
+  "92aad0ce26b675cbabf774709a1c49836898d620628ac37bc3b98f9ae7caeab0": {
+    "where": "design/mockups/trash-sheet-search-dark-1280.png (the Trash sheet's search, with the card for a name already taken; a drawn mockup with made-up notes)",
+    "by": "Claude (Opus), for 0.1.1's export; nothing personal",
+    "on": "2026-12-28"
+  },
+  "7fccd74063e869e3f1f146277a9089ddac47afa89e5d0dca24a217e80cbc2b22": {
+    "where": "design/mockups/trash-sheet-search-light-1280.png (the Trash sheet's search, with the card for a name already taken; a drawn mockup with made-up notes)",
+    "by": "Claude (Opus), for 0.1.1's export; nothing personal",
+    "on": "2026-12-28"
   }
 }

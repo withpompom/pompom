@@ -13,13 +13,16 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
+  closeSync,
   cpSync,
   existsSync,
   lstatSync,
   mkdirSync,
   mkdtempSync,
+  openSync,
   readdirSync,
   readFileSync,
+  readSync,
   realpathSync,
   rmSync,
 } from "node:fs";
@@ -45,6 +48,7 @@ import {
   readZip,
   textViews,
 } from "../release/private-strings.ts";
+import { looksElf, looksMachO, machoProblems, mustBeMachO } from "./macho.ts";
 
 export { readStrings };
 
@@ -60,7 +64,8 @@ export interface Finding {
     | "picture"
     | "notices"
     | "licence"
-    | "strings";
+    | "strings"
+    | "macos";
   path?: string;
   detail: string;
 }
@@ -136,7 +141,7 @@ const ALLOWED: RegExp[] = [
   /^lib\/node_modules\/@napi-rs\/keyring-win32-x64-msvc\/(package\.json|keyring\.win32-x64-msvc\.node)$/,
   // The picture library's native part for one system (sharp, its JavaScript in main.js), and on
   // macOS and Linux the image library it loads beside it (libvips, LGPL-3.0, 26 October 2026).
-  /^lib\/node_modules\/@img\/sharp-(darwin|linux|win32)-(arm64|x64)\/(package\.json|LICENSE|README\.md|versions\.json|lib\/[\w.+-]+\.(node|dll))$/,
+  /^lib\/node_modules\/@img\/sharp-(darwin|linux|win32)-(arm64|x64)\/(package\.json|index\.cjs|LICENSE|README\.md|versions\.json|lib\/[\w.+-]+\.(node|dll))$/,
   /^lib\/node_modules\/@img\/sharp-libvips-(darwin|linux)-(arm64|x64)\/(package\.json|README\.md|versions\.json|lib\/index\.js|lib\/[\w.+-]+\.(dylib|so(\.[\d.]+)?))$/,
   // Related notes (docs/related-notes-plan.md): ONNX Runtime's native build for one system, its
   // JavaScript and the shared part it loads; the WebAssembly runtime for Macs with no native build.
@@ -164,6 +169,10 @@ const ALLOWED: RegExp[] = [
   // Pompom Capture, the app's screen and scrolling capture helper (Mac only; docs/capture-step5-plan.md).
   /^share\/apps\/capture\/main\.swift$/,
   /^share\/design\/mascot\/pompom\.png$/,
+  // The example notes a new vault gets, by their shipped names and never as .md (shipped-name.ts),
+  // their pictures, their list of hashes and the attributes that keep their bytes
+  // (docs/examples-day0-plan.md); never their pictures' drawings.
+  /^share\/packages\/core\/examples\/(list\.json|\.gitattributes|Examples\/[\w '’,.()-]+\.md\.example|Examples\/Pictures\/[\w.-]+\.png)$/,
   // Windows' file type and Start menu icon (windows-files.ts, desktop-now.ts).
   /^share\/design\/mascot\/windows\/pompom\.ico$/,
   // The Linux desktop entry's icons (step 4, part 3).
@@ -208,11 +217,17 @@ const LGPL = new Set(["LGPL-3.0-or-later", "Apache-2.0 AND LGPL-3.0-or-later"]);
  * Packages that declare no licence in their package.json but ship its text in a file, named in
  * lower case (khroma's `license`). pnpm finds such a file only on a disk that ignores case, so the
  * same package is "MIT" on a Mac and "Unknown" on Linux, where the Windows bundle is built too
- * (the rehearsal's run, 17 December 2026). Each is accepted by name and version, and only where the
- * text in its folder is the one named here; a new version or a different text is looked at again.
+ * (the rehearsal's run, 17 December 2026). Each is accepted by name and version, and only where a
+ * licence file in its folder is, byte for byte, the one read and named here (its SHA-256: the
+ * lockfile pins the package's bytes, so the file cannot change without a new hash there too). A new
+ * version, or any change to the text, even below a familiar first line, is looked at again.
  */
-const UNDECLARED: Record<string, { license: string; text: string }> = {
-  "khroma@2.1.0": { license: "MIT", text: "The MIT License (MIT)" },
+const UNDECLARED: Record<string, { license: string; sha256: string }> = {
+  // khroma 2.1.0's `license`: the MIT text, "Copyright (c) 2019-present Fabio Spampinato, Andrew Maney".
+  "khroma@2.1.0": {
+    license: "MIT",
+    sha256: "66b333b0f66759a0b710459e03f7029abe17f4358114a128d2c972e642961b49",
+  },
 };
 
 /** The package with the licence its own file gives, when pnpm found none and it is a known one. */
@@ -223,7 +238,9 @@ export const withFileLicence = (p: Package): Package => {
     for (const f of readdirSync(p.path))
       if (
         /^licen[cs]e([.-]|$)/i.test(f) &&
-        readFileSync(join(p.path, f), "utf8").trimStart().startsWith(known.text)
+        createHash("sha256")
+          .update(readFileSync(join(p.path, f)))
+          .digest("hex") === known.sha256
       )
         return { ...p, license: known.license };
   } catch {
@@ -591,6 +608,31 @@ export function checkBundle(
     }
     own.push(rel);
   }
+
+  // A Mac bundle: every Mach-O file in it, found by its first bytes, declares macOS and Pompom's
+  // minimum (scripts/friends/macho.ts), whichever kind of Mac built it.
+  const macArch = /-darwin-(arm64|x64)$/.exec(name)?.[1];
+  if (macArch)
+    for (const rel of [...upstreamFiles, ...own]) {
+      const path = join(dir, rel);
+      const start = Buffer.alloc(4);
+      const fd = openSync(path, "r");
+      try {
+        readSync(fd, start, 0, 4, 0);
+      } finally {
+        closeSync(fd);
+      }
+      if (!looksMachO(start) && !looksElf(start) && !mustBeMachO(rel)) continue;
+      for (const detail of machoProblems(readFileSync(path), macArch, rel))
+        findings.push({ check: "macos", path: rel, detail });
+    }
+  // And it holds the one it cannot start without: Node, where the launcher looks for it.
+  if (macArch && ![...upstreamFiles, ...own].includes("libexec/node"))
+    findings.push({
+      check: "macos",
+      path: "libexec/node",
+      detail: "missing: a Mac bundle starts Node from here",
+    });
 
   // The web app: only what its build made and uses, and the public files the repository tracks.
   // Reached from index.html, file by file, through the names each text file holds: an asset only

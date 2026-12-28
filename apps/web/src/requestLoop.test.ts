@@ -141,6 +141,177 @@ describe("a change feed's reconnect backs off (a-request-loop, 1)", () => {
   });
 });
 
+describe("what changed before a page's feed opened is asked for (c-first-feed-gap)", () => {
+  /** The server's count, as its answers and its feeds say it. */
+  const answers = (told: string) =>
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response("{}", { headers: { "x-pompom-told": told } })),
+    );
+  const feedSays = (told: string, i = FakeSocket.made.length - 1) =>
+    FakeSocket.made[i]?.onmessage?.({ data: JSON.stringify({ type: "feed", told }) });
+  async function start() {
+    const api = await page(false);
+    FakeSocket.closeAfterOpen = false;
+    const heard: unknown[] = [];
+    return { api, heard, listen: () => api.onChange((c) => heard.push(c)) };
+  }
+  const all = { type: "changed", all: true };
+
+  test("told of something since the first data: everything again, once; else nothing", async () => {
+    for (const [data, feed, again] of [
+      ["ab.4", "ab.5", [all]],
+      ["ab.5", "ab.5", []],
+      // The server started again between the two.
+      ["ab.5", "cd.2", [all]],
+    ] as const) {
+      const { api, heard, listen } = await start();
+      answers(data);
+      const stop = listen();
+      await api.call("recent", {});
+      await vi.advanceTimersByTimeAsync(20);
+      feedSays(feed);
+      await api.call("recent", {});
+      expect(heard).toEqual(again);
+      stop();
+    }
+  });
+
+  test("the page's oldest answer counts, not its last", async () => {
+    const { api, heard, listen } = await start();
+    const stop = listen();
+    answers("ab.4");
+    await api.call("recent", {});
+    answers("ab.5");
+    await api.call("recent", {});
+    await vi.advanceTimersByTimeAsync(20);
+    feedSays("ab.5");
+    expect(heard).toEqual([all]);
+    stop();
+  });
+
+  test("an answer begun before the feed opened and come after it asks again, once", async () => {
+    const { api, heard, listen } = await start();
+    const stop = listen();
+    await vi.advanceTimersByTimeAsync(20);
+    feedSays("ab.5");
+    expect(heard).toEqual([]);
+    answers("ab.4");
+    await api.call("recent", {});
+    await api.call("recent", {});
+    expect(heard).toEqual([all]);
+    stop();
+  });
+
+  test("two feeds, the first open before any answer: the second still knows the answer between them", async () => {
+    const { api, heard, listen } = await start();
+    const first = api.onChange(() => {});
+    const stop = listen();
+    await vi.advanceTimersByTimeAsync(20);
+    feedSays("ab.4", 0);
+    answers("ab.4");
+    await api.call("recent", {});
+    feedSays("ab.5", 1);
+    expect(heard).toEqual([all]);
+    stop();
+    first();
+  });
+
+  test("an answer of the server's run before, come after the feed opened, asks again, once", async () => {
+    const { api, heard, listen } = await start();
+    const stop = listen();
+    await vi.advanceTimersByTimeAsync(20);
+    feedSays("cd.1");
+    answers("ab.9");
+    await api.call("recent", {});
+    await api.call("recent", {});
+    expect(heard).toEqual([all]);
+    stop();
+  });
+
+  test("answers of two runs of the server before the feed opens: everything again, whichever came first", async () => {
+    for (const order of [
+      ["ab.9", "cd.1"],
+      ["cd.1", "ab.9"],
+    ]) {
+      const { api, heard, listen } = await start();
+      const stop = listen();
+      for (const told of order) {
+        answers(told);
+        await api.call("recent", {});
+      }
+      await vi.advanceTimersByTimeAsync(20);
+      feedSays("cd.1");
+      expect(heard).toEqual([all]);
+      stop();
+    }
+  });
+
+  test("a feed asked for later is measured from then, not from the page's first data", async () => {
+    const { api, heard, listen } = await start();
+    const first = api.onChange(() => {});
+    answers("ab.4");
+    await api.call("recent", {});
+    await vi.advanceTimersByTimeAsync(20);
+    feedSays("ab.4");
+    answers("ab.9");
+    await api.call("recent", {});
+    const stop = listen();
+    await vi.advanceTimersByTimeAsync(20);
+    feedSays("ab.9");
+    expect(heard).toEqual([]);
+    stop();
+    const stopAgain = listen();
+    await vi.advanceTimersByTimeAsync(20);
+    feedSays("ab.10");
+    expect(heard).toEqual([all]);
+    stopAgain();
+    first();
+  });
+
+  test("a feed that is back asks for everything once, and again only for an answer from before", async () => {
+    const { api, heard, listen } = await start();
+    const stop = listen();
+    answers("ab.4");
+    await api.call("recent", {});
+    await vi.advanceTimersByTimeAsync(20);
+    feedSays("ab.4");
+    FakeSocket.made[0]?.close();
+    await vi.advanceTimersByTimeAsync(1500);
+    feedSays("ab.8");
+    expect(heard).toEqual([all]);
+    await api.call("recent", {});
+    await api.call("recent", {});
+    expect(heard).toEqual([all, all]);
+    stop();
+  });
+});
+
+describe("a feed given up before its first message comes", () => {
+  test("its listener is told nothing more, by that message or by a later answer", async () => {
+    const api = await page(false);
+    FakeSocket.closeAfterOpen = false;
+    const heard: unknown[] = [];
+    const says = (told: string) =>
+      FakeSocket.made.at(-1)?.onmessage?.({ data: JSON.stringify({ type: "feed", told }) });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response("{}", { headers: { "x-pompom-told": "ab.4" } })),
+    );
+    const stop = api.onChange((c) => heard.push(c));
+    await api.call("recent", {});
+    await vi.advanceTimersByTimeAsync(20);
+    says("ab.4");
+    FakeSocket.made[0]?.close();
+    await vi.advanceTimersByTimeAsync(1500);
+    const before = heard.length;
+    stop();
+    says("ab.8");
+    await api.call("recent", {});
+    expect(heard.length).toBe(before);
+  });
+});
+
 const looks = () => requests.filter((r) => r.startsWith("/?build-check")).length;
 
 describe("the reload at rest's looks slow, and stop while an editor holds it (a-request-loop, 2)", () => {

@@ -65,6 +65,10 @@ const onNewLine = EditorState.transactionFilter.of((tr) => {
   };
 });
 
+/** The check on its way for a line made ahead, and how to stop asking for one. */
+const checking = new WeakMap<EditorView, ReturnType<typeof setTimeout>>();
+const stopAsking = new WeakMap<EditorView, () => void>();
+
 /**
  * The line made before an input method's word: the browser composes where its own selection is, and
  * a word moved to another line as it is composed is broken off. Joined to the word in one undo step;
@@ -84,22 +88,38 @@ function makeAhead(view: EditorView) {
   // Refused (at rest, or the note held).
   if (view.state.doc.eq(state.doc)) return;
   const prepared = view.state.doc;
-  const check = () =>
-    setTimeout(() => {
-      if (view.composing || view.compositionStarted) return;
-      view.dom.removeEventListener("compositionend", check);
-      view.dom.removeEventListener("keyup", check);
-      if (view.state.doc.eq(prepared)) undo(view);
-    }, 0);
-  view.dom.addEventListener("compositionend", check);
-  view.dom.addEventListener("keyup", check);
+  const check = () => {
+    clearTimeout(checking.get(view));
+    checking.set(
+      view,
+      setTimeout(() => {
+        if (view.composing || view.compositionStarted) return;
+        stop();
+        if (view.state.doc.eq(prepared)) undo(view);
+      }, 0),
+    );
+  };
+  // The focus gone before the key is up: no keyup comes here.
+  const ends = ["compositionend", "keyup", "focusout"] as const;
+  const stop = () => {
+    for (const e of ends) view.dom.removeEventListener(e, check);
+  };
+  stopAsking.get(view)?.();
+  stopAsking.set(view, stop);
+  for (const e of ends) view.dom.addEventListener(e, check);
 }
 
 // On the input method's key, which comes first; compositionstart covers one that sends no key
 // (as stayKeys.ts does after a drawn block).
 const composeUnder = EditorView.domEventHandlers({
   keydown(e, view) {
-    if ((e.keyCode === 229 || e.key === "Process") && !e.metaKey && !e.ctrlKey) makeAhead(view);
+    if ((e.keyCode === 229 || e.key === "Process") && !e.metaKey && !e.ctrlKey) {
+      // A word cancelled and the next begun before the check: the line made for the first is for
+      // the second too, or it would be taken away under it (Windows, 20 December 2026). Its own
+      // keyup and end ask again.
+      clearTimeout(checking.get(view));
+      makeAhead(view);
+    }
     return false;
   },
   compositionstart(_e, view) {

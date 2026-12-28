@@ -1,0 +1,28 @@
+diff --git a/dist/index.cjs b/dist/index.cjs
+index a7f1502ce9663cff433857f3e353acff9b381a98..1117049702100ed2df5387381b30ddf1c93f64a3 100644
+--- a/dist/index.cjs
++++ b/dist/index.cjs
+@@ -2190,7 +2190,8 @@ const TaskList = {
+         }]
+ };
+ const autolinkRE = /(www\.)|(https?:\/\/)|([\w.+-]{1,100}@)|(mailto:|xmpp:)/gy;
+-const urlRE = /[\w-]+(\.[\w-]+)+(:\d+)?(\/[^\s<]*)?/gy;
++// Patched for Pompom: a plain address ends at Chinese punctuation (packages/core/src/markdown/address-end.ts).
++const urlRE = /[\w-]+(\.[\w-]+)+(:\d+)?(\/[^\s<，。；：！？、（）【】《》〈〉「」『』〔〕“”‘’…—]*)?/gy;
+ const lastTwoDomainWords = /[\w-]+\.[\w-]+($|[/:])/;
+ const emailRE = /[\w.+-]+@[\w-]+(\.[\w.-]+)+/gy;
+ const xmppResourceRE = /\/[a-zA-Z\d@.]+/gy;
+diff --git a/dist/index.js b/dist/index.js
+index e5725e7b76c21832da1a3d2ed188ae042c06224c..696feceb1f41720ff96e94dac642fb9e4bb34176 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -2188,7 +2188,8 @@ const TaskList = {
+         }]
+ };
+ const autolinkRE = /(www\.)|(https?:\/\/)|([\w.+-]{1,100}@)|(mailto:|xmpp:)/gy;
+-const urlRE = /[\w-]+(\.[\w-]+)+(:\d+)?(\/[^\s<]*)?/gy;
++// Patched for Pompom: a plain address ends at Chinese punctuation (packages/core/src/markdown/address-end.ts).
++const urlRE = /[\w-]+(\.[\w-]+)+(:\d+)?(\/[^\s<，。；：！？、（）【】《》〈〉「」『』〔〕“”‘’…—]*)?/gy;
+ const lastTwoDomainWords = /[\w-]+\.[\w-]+($|[/:])/;
+ const emailRE = /[\w.+-]+@[\w-]+(\.[\w.-]+)+/gy;
+ const xmppResourceRE = /\/[a-zA-Z\d@.]+/gy;

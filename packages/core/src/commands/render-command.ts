@@ -2,13 +2,20 @@ import GithubSlugger from "github-slugger";
 import { z } from "zod";
 import { featuresAtStart } from "../features.ts";
 import { findHeading } from "../links/heading-path.ts";
-import { parseNote } from "../markdown/parse.ts";
+import { asParsed, parseNote } from "../markdown/parse.ts";
 import { type PictureFiles, PictureShapes, type Shape } from "../markdown/picture-shape.ts";
 import { privacyNow } from "../privacy/boundary.ts";
 import { classifyNote, type Privacy, readPolicy } from "../privacy/classify.ts";
-import { fragmentFor, type RenderEnvironment, renderNote } from "../render/render.ts";
+import { parserToEditor } from "../render/positions.ts";
+import {
+  fragmentFor,
+  type RenderEnvironment,
+  type RenderLink,
+  renderNote,
+} from "../render/render.ts";
 import { folderOfPath, type SearchIndex } from "../search/store.ts";
-import { dayOfPath } from "../tasks/tasks.ts";
+import { dayLinkIn } from "../tasks/day-link.ts";
+import { CHECKBOX, dayOfPath, isLinkBack, taskParse } from "../tasks/tasks.ts";
 import type { Vault } from "../vault/vault.ts";
 import { sha256 } from "../write/records.ts";
 import type { Context } from "./context.ts";
@@ -216,6 +223,8 @@ export const render = defineCommand({
           picture: z.boolean().optional(),
           reference: z.boolean().optional(),
           folder: z.string().optional(),
+          /** In a task's line: the day it gives, or null when it looks like one and is none. */
+          day: z.string().nullable().optional(),
         }),
       )
       .optional(),
@@ -365,6 +374,9 @@ export const render = defineCommand({
     return {
       path: note.path,
       ...r,
+      ...(r.links && target === "app"
+        ? { links: withDays(r.links, text, note.path, idx, unsaved === undefined) }
+        : {}),
       // Entries of folded months left out: the html is not the whole note's (no formatted copy).
       ...(asked?.leftOut ? { partial: true } : {}),
       ...(note.unread ? { unread: true } : {}),
@@ -393,6 +405,68 @@ export const render = defineCommand({
   },
   format: (o) => o.html,
 });
+
+/**
+ * A note with a link in a task's line, told cheaply: most notes have none. Its spaces never step
+ * over a line's end, which would cost the square of a run of blank lines.
+ */
+const TASK_WITH_LINK = /^[^\S\r\n]*(?:[-*+]|\d+[.)])[^\S\r\n]+\[[ xX]\].*\]/m;
+
+/**
+ * The links with the day core reads each as, for those in a task's line: the same parse and the same
+ * reader as the lists and the reminders, so the editor's bell and offers never say otherwise. A link
+ * the task reader does not take (an embed, a link back, a reference link) gives none.
+ */
+function withDays(
+  links: RenderLink[],
+  text: string,
+  path: string,
+  idx: SearchIndex,
+  saved: boolean,
+): RenderLink[] {
+  if (!links.length || !TASK_WITH_LINK.test(text)) return links;
+  // Only a saved note's parse is remembered, never one for each pause in the typing.
+  const parsed = saved ? taskParse(path, text) : parseNote(path, text);
+  const doc = asParsed(text);
+  const at = parserToEditor(text);
+  const dayIn = dayLinkIn(idx, path);
+  const starts = [0];
+  for (let i = doc.indexOf("\n"); i >= 0; i = doc.indexOf("\n", i + 1)) starts.push(i + 1);
+  // Each task's line by its number, and where it is in the editor's positions, in order.
+  const lines = new Map<number, string>();
+  const ranges: { from: number; to: number }[] = [];
+  for (const t of parsed.tasks) {
+    const start = starts[t.line - 1];
+    if (start === undefined || lines.has(t.line)) continue;
+    const end = (starts[t.line] ?? doc.length + 1) - 1;
+    const line = doc.slice(start, end);
+    if (!CHECKBOX.test(line)) continue;
+    lines.set(t.line, line);
+    ranges.push({ from: at(start), to: at(end) });
+  }
+  ranges.sort((a, b) => a.from - b.from);
+  // One day is often linked from many lines, under many labels.
+  const read = new Map<string, string | null>();
+  const days = new Map<number, string | null>();
+  for (const l of parsed.links) {
+    const line = lines.get(l.line);
+    if (line === undefined || l.start === undefined || l.embed || isLinkBack(line, l)) continue;
+    const key = `${l.source}\0${l.target}`;
+    let day = read.get(key);
+    if (day === undefined) {
+      day = dayIn(l) ?? null;
+      read.set(key, day);
+    }
+    days.set(at(l.start), day);
+  }
+  let k = 0;
+  return links.map((l) => {
+    while (k < ranges.length && (ranges[k] as { to: number }).to <= l.from) k++;
+    const range = ranges[k];
+    if (!range || l.from < range.from || l.kind === "web" || l.picture) return l;
+    return { ...l, day: days.get(l.from) ?? null };
+  });
+}
 
 const PICTURE = /\.(png|jpe?g|gif|webp|avif|svg|bmp|heic|heif)$/i;
 const shapesByVault = new Map<string, PictureShapes>();

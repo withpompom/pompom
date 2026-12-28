@@ -9,7 +9,7 @@
 // page does not, and the words stay inside the card. Rules 13, 14 and 17.
 import { lstatSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, relative } from "node:path";
+import { join, relative, sep } from "node:path";
 import type { BrowserContext, Page } from "playwright";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { generateMessyVault } from "../../../packages/testkit/src/messy.ts";
@@ -161,12 +161,18 @@ describe("at 390 px the editor never scrolls sideways; a wide thing scrolls in i
     const { context, page, errors } = await phone();
     try {
       const failures: string[] = [];
-      for (const full of notesOf(h.vault).filter((p) => !/\/Sideways \d+\.md$/.test(p))) {
-        const path = relative(h.vault, full);
+      // A note's path has "/" everywhere; relative() gives "\\" on Windows, where no such note opens.
+      const paths = notesOf(h.vault).map((p) => relative(h.vault, p).split(sep).join("/"));
+      for (const path of paths.filter((p) => !/(?:^|\/)Sideways \d+\.md$/.test(p))) {
         await page.evaluate((p) => {
           location.hash = `#/note/${p.split("/").map(encodeURIComponent).join("/")}`;
         }, path);
         // As long as the page's own load: on a busy runner a note can take over 10 s to open, which is not a sideways scroll.
+        await page.waitForFunction(
+          (p) => document.body.dataset.noteShown?.normalize("NFC") === p.normalize("NFC"),
+          path,
+          { timeout: 60_000 },
+        );
         await page.locator(".live-editor .cm-content").first().waitFor({ timeout: 60_000 });
         await page.waitForTimeout(400);
         await settled(page);

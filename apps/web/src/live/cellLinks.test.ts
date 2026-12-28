@@ -1,14 +1,15 @@
 import { markdown, markdownLanguage } from "@codemirror/lang-markdown";
-import { ensureSyntaxTree } from "@codemirror/language";
-import { EditorSelection, EditorState } from "@codemirror/state";
+import { EditorSelection, EditorState, type TransactionSpec } from "@codemirror/state";
+import type { EditorView } from "@codemirror/view";
 import { describe, expect, it } from "vitest";
 import { dayName } from "../route.ts";
-import { cellRender, cellTarget, draw, linksOfCell } from "./cellLinks.ts";
+import { cellLinkParts, cellRender, cellTarget, draw, linksOfCell } from "./cellLinks.ts";
 import { elementAt } from "./clicks.ts";
 import type { Render } from "./drawn.ts";
 import { openedLink } from "./focus.ts";
 import { escapedBars, linkFilter, linksDrawn, linksIn, normaliseCaret } from "./linkEdges.ts";
-import { renderLinks } from "./linkMap.ts";
+import { linkFor, renderLinks } from "./linkMap.ts";
+import { parsed } from "./parsedForTests.ts";
 import { drawnToSource, placeInCell } from "./tableCell.ts";
 
 // docs/links-drawn-plan.md, 4.8 (part 2): links in a table cell's editor, where a `|` in a link is
@@ -27,7 +28,7 @@ const cellOf = (marked: string) => {
     doc = marked.replace("^", "");
     selection = EditorSelection.create([EditorSelection.cursor(at)]);
   }
-  const state = EditorState.create({
+  let state = EditorState.create({
     doc,
     selection,
     extensions: [
@@ -38,7 +39,7 @@ const cellOf = (marked: string) => {
       openedLink,
     ],
   });
-  ensureSyntaxTree(state, state.doc.length, 5000);
+  state = parsed(state);
   return state;
 };
 const show = (s: EditorState) => {
@@ -195,6 +196,36 @@ const drawnText = (s: EditorState) => {
   }
   return out + doc.slice(at);
 };
+
+describe("a link typed in a cell a moment ago (Codex, 21 December 2026)", () => {
+  it("is asked about at once and followed; fails without: opening it did nothing", async () => {
+    const words = "See [[Tea]]";
+    const render = async (text: string) => {
+      const from = text.indexOf("[[Tea]]");
+      const link = { from, to: from + 7, kind: "note", href: "#/note/Tea.md" };
+      return { path: "Table.md", html: "", blocks: [], links: [link] } as unknown as Render;
+    };
+    let state = EditorState.create({
+      doc: words,
+      extensions: cellLinkParts({
+        on: true,
+        deps: undefined,
+        known: [],
+        render,
+        parent: {} as HTMLElement,
+      }),
+    });
+    const view = {
+      get state() {
+        return state;
+      },
+      dispatch: (spec: TransactionSpec) => {
+        state = state.update(spec).state;
+      },
+    } as unknown as EditorView;
+    expect(await linkFor(view, 4, 11)).toMatchObject({ from: 4, to: 11, href: "#/note/Tea.md" });
+  });
+});
 
 describe("a cell's drawing (Claude's review)", () => {
   it("an embed with words among other words shows its words alone, as the note's lines do", () => {

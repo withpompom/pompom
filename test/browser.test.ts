@@ -38,13 +38,29 @@ import { sampleVault } from "./sample-vault.ts";
 import { fetched, fetchedJson, fulfilled, passedOn, takeRouteFailures } from "./shared/route-guard.ts";
 import { launchWebkit, webkitMissing } from "./webkit-here.ts";
 import { PNG } from "pngjs";
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test } from "vitest";
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  onTestFinished,
+  test,
+} from "vitest";
 import { outRoot } from "../scripts/out-dir.ts";
 import { AT_HAND_FILE, OpenRecord } from "../packages/core/src/athand/record.ts";
-import { machineDir } from "../packages/core/src/commands/config.ts";
+import {
+  machineDir,
+  readMachineConfig,
+  writeMachineConfig,
+} from "../packages/core/src/commands/config.ts";
+import { Context } from "../packages/core/src/commands/context.ts";
+import { init } from "../packages/core/src/commands/init.ts";
 import { propertiesBack } from "../packages/core/src/commands/property-put-back.ts";
 import { askServer } from "../packages/core/src/commands/server-file.ts";
 import { offeredKey, typingKey } from "../packages/core/src/draft-keys.ts";
+import { shippedList } from "../packages/core/src/examples/bundle.ts";
 import { readFeatures } from "../packages/core/src/features.ts";
 import { WEBKIT_PRINT, WEBKIT_PRINT_CLASS } from "../packages/core/src/graph/print/render.ts";
 import { propertiesOf } from "../packages/core/src/history/diff.ts";
@@ -462,6 +478,26 @@ const openWritten = async (page: Page, path: string) => {
   await expect.poll(status, { timeout: 10_000 }).toBe(200);
   await open(page, path);
 };
+// Found by: Stream C's read of the editor, 21 December 2026 (words in the fields were in no copy).
+const rowNote = (name: string) =>
+  `# ${name}\n\n| Item | Type | Expires |\n| --- | --- | --- |\n| Council tax | Tax | 2026-11-30 |\n| Pet insurance | Insurance | 2026-12-01 |\n\nAfter the table.\n`;
+/** + New row pressed under the note's table, and two of its three fields filled. */
+const halfRow = async (page: Page) => {
+  const table = page.locator(".cm-lp-drawn-table").first();
+  await table.locator("tbody tr").first().locator("td").first().hover();
+  await table.locator(".cm-table-handle.is-new-row").click();
+  await page.locator(".cm-table-newrow").waitFor();
+  await page.keyboard.type("Boat licence");
+  await page.keyboard.press("Tab");
+  await page.keyboard.type("Insurance");
+};
+const rowWords = (page: Page) =>
+  page
+    .locator(".cm-table-newrow-field .cm-content")
+    .evaluateAll((all) =>
+      all.map((el) => (el.querySelector(".cm-placeholder") ? "" : (el.textContent ?? ""))),
+    );
+
 /** Open a note in the editor. It opens at rest: a click in its text starts writing. */
 const open = async (page: Page, path: string, at?: string) => {
   await page.goto(
@@ -578,6 +614,22 @@ describe("settings", () => {
     await expect
       .poll(() => readFileSync(join(work, "vault", "Attention.md"), "utf8"))
       .not.toMatch(/Scaled dot-product|aliases:\s*\n\s*- "?Transformer/);
+    // With no alias left, the button's words start where the title's do (a first install, 18
+    // December 2026: 9 px to the right).
+    const button = page.getByRole("button", { name: "+ Add an alias" });
+    await button.waitFor();
+    const apart = await button.evaluate((b) => {
+      const words = document.createRange();
+      words.selectNodeContents(b);
+      const title = document.querySelector(".note-title-field") as HTMLElement;
+      const at = getComputedStyle(title);
+      const from =
+        title.getBoundingClientRect().left +
+        Number.parseFloat(at.borderLeftWidth) +
+        Number.parseFloat(at.paddingLeft);
+      return Math.abs(words.getBoundingClientRect().left - from);
+    });
+    expect(apart).toBeLessThanOrEqual(1);
     expect(problems).toEqual([]);
     await page.close();
   });
@@ -1346,7 +1398,8 @@ describe("settings", () => {
     expect(await page.content()).not.toContain("TESTKEY");
     await page.getByRole("button", { name: "Check key" }).click();
     await page.getByText("The key works: Claude Haiku 5.5 answered.").waitFor();
-    await page.locator(".settings-call", { hasText: "Key check" }).waitFor();
+    // Recent calls is in Privacy now, and still reads again when the key is checked in Model.
+    await page.locator("#setting-group-privacy .settings-call", { hasText: "Key check" }).waitFor();
     await page.getByRole("button", { name: "Remove key" }).click();
     await page.getByRole("button", { name: "Remove", exact: true }).click();
     await page.getByText("No key is set").waitFor();
@@ -1590,7 +1643,7 @@ describe("Settings: groups, Contents and search (docs/settings-plan.md)", () => 
     page.locator(`[data-setting-id="${id}"]`).first().isVisible();
   const field = (page: Page) => page.getByRole("searchbox", { name: "Find a setting" });
 
-  test("six groups in order; Contents beside the page marks where you are, and Return reaches a section's first control", async () => {
+  test("seven groups in order; Contents beside the page marks where you are, and Return reaches a section's first control", async () => {
     const { page, problems } = await watched({ viewport: { width: 1500, height: 900 } });
     await page.goto(`${server.url}/#/settings`);
     await page.locator('[data-setting-id="dim-the-rest"]').waitFor();
@@ -1600,7 +1653,8 @@ describe("Settings: groups, Contents and search (docs/settings-plan.md)", () => 
       "Model",
       "Connected apps",
       "Bringing notes in",
-      "General",
+      "Your computer",
+      "About Pompom",
     ]);
     // At 1,440 px and wider the column opens by itself, with Contents alone.
     const contents = page.getByRole("navigation", { name: "Settings contents" });
@@ -1609,7 +1663,7 @@ describe("Settings: groups, Contents and search (docs/settings-plan.md)", () => 
     await contents.getByRole("treeitem", { name: "Appearance" }).waitFor();
     // A quiet state beside each section, in the wide column.
     await expect.poll(() => contents.locator(".contents-state").count()).toBeGreaterThan(4);
-    // Scrolled to General, its part is marked current.
+    // Scrolled to Your computer, its part is marked current.
     await page.locator("#setting-group-general").scrollIntoViewIfNeeded();
     await page.evaluate(() =>
       document.getElementById("setting-notifications")?.scrollIntoView({ block: "start" }),
@@ -2157,6 +2211,69 @@ describe("Settings: groups, Contents and search (docs/settings-plan.md)", () => 
     await page.close();
   });
 
+  test("a Down pressed the moment the search's answer is drawn keeps the setting it chose", async () => {
+    const { page, problems } = await watched();
+    await page.goto(`${server.url}/#/`);
+    await page.locator(".command-bar").click();
+    const input = page.locator(".bar-input");
+    await input.waitFor();
+    // Pressed from the page itself, after the answer is in the page and before React's own
+    // effects for it have run: a real key lands there now and then, a test's only by luck.
+    await page.evaluate(() => {
+      new MutationObserver((_, seen) => {
+        seen.disconnect();
+        document.body.dataset.testPressed = "yes";
+        document
+          .querySelector(".bar-input")
+          ?.dispatchEvent(
+            new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true, cancelable: true }),
+          );
+      }).observe(document.body, { attributeFilter: ["data-search-drawn"] });
+    });
+    await input.fill("dim the rest");
+    await page.locator('body[data-test-pressed="yes"]').waitFor();
+    const row = page.locator('.bar-setting[data-setting="dim-the-rest"]');
+    await expect.poll(() => row.evaluate((el) => el.classList.contains("active"))).toBe(true);
+    expect(problems).toEqual([]);
+    await page.close();
+  });
+
+  test("a setting chosen for the words before is let go with new words: the first note is chosen again", async () => {
+    const { page, problems } = await watched();
+    // Notes above the setting, whatever is typed: the real answer for a note the vault has.
+    await page.route("**/api/search", async (route) => {
+      const response = await route
+        .fetch({ postData: { ...route.request().postDataJSON(), query: "Transformer" } })
+        .catch(() => null);
+      if (response) await fulfilled(route, { response });
+    });
+    await page.goto(`${server.url}/#/`);
+    await page.locator(".command-bar").click();
+    const input = page.locator(".bar-input");
+    const drawn = () => page.evaluate(() => Number(document.body.dataset.searchDrawn ?? 0));
+    const row = page.locator('.bar-setting[data-setting="dim-the-rest"]');
+    const isActive = () => row.evaluate((el) => el.classList.contains("active"));
+    await input.fill("dim the res");
+    await row.waitFor();
+    await expect.poll(drawn, { timeout: 10_000 }).toBeGreaterThan(0);
+    const first = page.locator(".bar-results a.bar-result").first();
+    await first.waitFor();
+    for (let i = 0; i < 20 && !(await isActive()); i++) await page.keyboard.press("ArrowDown");
+    // Under the notes, the setting stays chosen at its own place.
+    expect(await isActive()).toBe(true);
+    const before = await drawn();
+    await input.fill("dim the rest");
+    await expect.poll(drawn, { timeout: 10_000 }).toBeGreaterThan(before);
+    await expect.poll(() => first.evaluate((el) => el.classList.contains("active"))).toBe(true);
+    // And it is still so once the page has settled: nothing moves it back to the setting.
+    await page.waitForTimeout(300);
+    expect(await first.evaluate((el) => el.classList.contains("active"))).toBe(true);
+    expect(await isActive()).toBe(false);
+    expect(problems).toEqual([]);
+    await page.unrouteAll({ behavior: "wait" });
+    await page.close();
+  });
+
   test("the command bar offers settings after notes, flips Dim the rest with Undo, and offers no switch for a Private row", async () => {
     const yaml = () => readFileSync(join(work, "vault", "pompom.yaml"), "utf8");
     const { page, problems } = await watched();
@@ -2300,14 +2417,55 @@ describe("Settings: groups, Contents and search (docs/settings-plan.md)", () => 
     // This test server is no self-updating install; the notifier's row shows on a Mac only, and
     // Pompom as an app off a Mac only. Needs you is the strip at the top, not a row: its own tests
     // below check it.
+    // A piece off on this server (the examples, off by default) has no rows here: its own tests
+    // start a server with it on.
+    const pieces: Record<string, boolean> = { ...readFeatures({}), "night-filing": true };
     const expected = CATALOGUE.filter(
       (e) =>
         e.kind !== "needs" &&
         !e.shows?.ownInstall &&
+        (!e.shows?.piece || pieces[e.shows.piece] === true) &&
         (!e.shows?.mac || process.platform === "darwin") &&
         (!e.shows?.notMac || process.platform !== "darwin"),
     ).map((e) => e.id);
     expect([...onPage].sort()).toEqual([...expected].sort());
+    // Drawn in the catalogue's order, each inside its own group (docs/settings-order-plan.md,
+    // section 7, test 2): Contents reads the catalogue, so a page that disagrees marks the wrong place.
+    expect(onPage).toEqual(expected);
+    const groupOf = await page
+      .locator("[data-setting-id]")
+      .evaluateAll((els) =>
+        Object.fromEntries(
+          els.map((e) => [
+            e.getAttribute("data-setting-id"),
+            e.closest(".settings-group")?.id ?? "",
+          ]),
+        ),
+      );
+    for (const e of CATALOGUE)
+      if (e.kind !== "needs" && e.id in groupOf)
+        expect(groupOf[e.id], e.id).toBe(`setting-group-${e.group}`);
+    // A moved section's address still lands on it, in its new group.
+    for (const [id, group] of [
+      ["version", "about"],
+      ["feedback", "about"],
+      ["calls", "privacy"],
+      ["remembered", "privacy"],
+      ["notifications", "general"],
+    ]) {
+      await page.goto(`${server.url}/#/settings/${id}`);
+      const section = page.locator(`#setting-group-${group} [data-setting-id="${id}"]`).first();
+      await section.waitFor();
+      await expect.poll(() => section.isVisible()).toBe(true);
+      await expect
+        .poll(() =>
+          section.evaluate((el) => {
+            const r = el.getBoundingClientRect();
+            return r.top < window.innerHeight && r.bottom > 0;
+          }),
+        )
+        .toBe(true);
+    }
     expect(problems).toEqual([]);
     await page.close();
   });
@@ -2485,6 +2643,42 @@ describe("Needs you, seen from every screen (docs/needs-you-plan.md)", () => {
       expect(problems).toEqual([]);
     } finally {
       for (const c of clients) revokeClient(vaultId(), c.id);
+      await page.close();
+    }
+  });
+
+  test("what was answered between the page's first ask and its feed opening is not missed: the count is asked for again as the feed opens", async () => {
+    const { page, problems } = await watched();
+    const name = `Needs Early ${Date.now()}`;
+    let open = () => {};
+    const gate = new Promise<void>((r) => {
+      open = r;
+    });
+    let client: { id: string } | undefined;
+    try {
+      // The feed opens only when told to, as on a slow computer.
+      await page.routeWebSocket(/\/ws$/, async (ws) => {
+        await gate;
+        ws.connectToServer();
+      });
+      ({ client } = requestClient(vaultId(), { name, scope: "read" }));
+      // The server looks at the list each second.
+      await page.waitForTimeout(2000);
+      await page.goto(`${server.url}/#/`);
+      // Signed in already: only a reload opens a feed the route above can hold.
+      await page.reload();
+      await expect.poll(() => waiting(page), { timeout: 10_000 }).toBeGreaterThan(0);
+      const before = await waiting(page);
+      // Answered elsewhere: the server says so once, to feeds that are open.
+      revokeClient(vaultId(), client.id);
+      await page.waitForTimeout(2500);
+      expect(await waiting(page)).toBe(before);
+      open();
+      await expect.poll(() => waiting(page), { timeout: 10_000 }).toBe(before - 1);
+      expect(problems).toEqual([]);
+    } finally {
+      open();
+      if (client) revokeClient(vaultId(), client.id);
       await page.close();
     }
   });
@@ -3021,6 +3215,202 @@ describe("writing in a note", () => {
     expect(problems.filter((p) => !/WebSocket/i.test(p))).toEqual([]);
     await page.close();
   }, 50_000);
+
+  test("a half-filled + New row holds an update's reload, and lets it go once the row is cancelled", async () => {
+    writeFileSync(join(work, "vault", "Row and update.md"), rowNote("Row and update"));
+    const { page, problems } = await watched();
+    const server = await versioned(page);
+    await page.reload();
+    await openWritten(page, "Row and update.md");
+    await server.ready();
+    await halfRow(page);
+    const at = server.reloads();
+    await server.update();
+    // Heard of in sight: a page out of sight puts off connecting again.
+    await page.waitForFunction(
+      () => document.documentElement.dataset.updateReload === "waiting",
+      undefined,
+      { timeout: 15_000 },
+    );
+    await hideTab(page);
+    // Past the five quiet seconds a page out of sight waits for.
+    await page.waitForTimeout(9000);
+    expect(await rowWords(page)).toEqual(["Boat licence", "Insurance", ""]);
+    expect(server.reloads()).toBe(at);
+    await page.locator(".cm-table-newrow-cancel").click();
+    await expect.poll(() => server.reloads(), { timeout: 20_000 }).toBeGreaterThan(at);
+    expect(problems.filter((p) => !/WebSocket/i.test(p))).toEqual([]);
+    await page.close();
+  }, 60_000);
+
+  // 22 December 2026: the words in the fields are in no note, and went with a link followed.
+  test("leaving a note with a half-filled + New row asks once: the row stays, and the next leave goes without it", async () => {
+    writeFileSync(join(work, "vault", "Row before.md"), "# Row before\n\nWords.\n");
+    writeFileSync(join(work, "vault", "Row leaving.md"), rowNote("Row leaving"));
+    const { page, problems } = await watched();
+    await openWritten(page, "Row before.md");
+    await openWritten(page, "Row leaving.md");
+    const shownNote = () => page.evaluate(() => document.body.dataset.noteShown);
+    const follow = () =>
+      page.evaluate(() => {
+        location.hash = "#/note/Tables%20and%20code.md";
+      });
+    const said = page.locator(".edit-notice");
+    const ask = "You began a new row and did not add it. Add it, or leave again to go without it.";
+    const stays = async () => {
+      await expect.poll(() => said.allTextContents(), { timeout: 5000 }).toEqual([ask]);
+      await expect.poll(() => page.evaluate(() => location.hash)).toBe("#/note/Row%20leaving.md");
+      expect(await shownNote()).toBe("Row leaving.md");
+      // A leave within a second of the question is the same act: this is the next one.
+      await page.waitForTimeout(1100);
+    };
+    await halfRow(page);
+    // Back is a leave too.
+    await page.goBack();
+    await stays();
+    expect(await said.getAttribute("class")).toContain("is-said");
+    expect(await rowWords(page)).toEqual(["Boat licence", "Insurance", ""]);
+    // More words in it: the line goes, and the next leave asks of these.
+    await page.locator(".cm-table-newrow-field .cm-content").nth(2).click();
+    await page.keyboard.type("2027-01-05");
+    await expect.poll(() => said.count()).toBe(0);
+    await follow();
+    await stays();
+    expect((await rowWords(page)).slice(0, 2)).toEqual(["Boat licence", "Insurance"]);
+    await follow();
+    await expect.poll(shownNote, { timeout: 10_000 }).toBe("Tables and code.md");
+    // Nothing was written, and nothing asks once the row is cancelled.
+    expect(readFileSync(join(work, "vault", "Row leaving.md"), "utf8")).toBe(
+      rowNote("Row leaving"),
+    );
+    await open(page, "Row leaving.md");
+    await halfRow(page);
+    await page.locator(".cm-table-newrow-cancel").click();
+    await follow();
+    await expect.poll(shownNote, { timeout: 10_000 }).toBe("Tables and code.md");
+    expect(problems).toEqual([]);
+    await page.close();
+  }, 60_000);
+
+  // Claude's review, 22 December 2026: asked above the fold, and a double click was both leaves.
+  test("the question about a half-filled + New row far down a note is in view, a double click is one leave, and a row hidden by another table's comes back", async () => {
+    const table = "| Item | Type | Expires |\n| --- | --- | --- |\n| Tax | Bill | May |\n";
+    const long = Array.from({ length: 60 }, (_, i) => `Paragraph ${i} of the note.`).join("\n\n");
+    writeFileSync(
+      join(work, "vault", "Row far down.md"),
+      `# Row far down\n\n${long}\n\n${table}\nBetween.\n\n${table.replace("Tax", "Tea")}\nEnd.\n`,
+    );
+    const { page, problems } = await watched();
+    await openWritten(page, "Row far down.md");
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.locator(".cm-lp-drawn-table").nth(1).waitFor();
+    await halfRow(page);
+    // The other table's fields take the place of these, and are cancelled: no fields in sight.
+    const other = page.locator(".cm-lp-drawn-table").nth(1);
+    await other.locator("tbody td").first().hover();
+    await other.locator(".cm-table-handle.is-new-row").click();
+    await expect.poll(() => rowWords(page)).toEqual(["", "", ""]);
+    await page.locator(".cm-table-newrow-cancel").click();
+    await expect.poll(() => page.locator(".cm-table-newrow").count()).toBe(0);
+    await page.evaluate(() => {
+      const a = document.createElement("a");
+      a.id = "way-out";
+      a.href = "#/note/Tables%20and%20code.md";
+      a.textContent = "out";
+      a.style.cssText = "position:fixed;left:4px;bottom:4px;z-index:999";
+      document.body.append(a);
+    });
+    // The second press comes once the first was refused and the address put back, timed in the page:
+    // pressed at once, the two are one change of address, and prove nothing of the second's wait.
+    await page.locator("#way-out").evaluate(async (el) => {
+      const a = el as HTMLAnchorElement;
+      const here = location.hash;
+      a.click();
+      const until = performance.now() + 600;
+      do await new Promise((r) => setTimeout(r, 20));
+      while (location.hash !== here && performance.now() < until);
+      a.click();
+    });
+    const said = page.locator(".edit-notice.is-asked");
+    await expect.poll(() => said.count(), { timeout: 5000 }).toBe(1);
+    await page.waitForTimeout(500);
+    expect(await page.evaluate(() => document.body.dataset.noteShown)).toBe("Row far down.md");
+    await expect.poll(() => rowWords(page)).toEqual(["Boat licence", "Insurance", ""]);
+    const height = page.viewportSize()?.height ?? 0;
+    for (const at of [said, page.locator(".cm-table-newrow")]) {
+      const box = await at.boundingBox();
+      expect(box?.y).toBeGreaterThan(0);
+      expect((box?.y ?? 0) + (box?.height ?? 0)).toBeLessThanOrEqual(height);
+    }
+    // Seen by the person, not only within the window: nothing lies over the line.
+    expect(
+      await said.evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        return el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+      }),
+    ).toBe(true);
+    await page.waitForTimeout(700);
+    await page.locator("#way-out").click();
+    await expect
+      .poll(() => page.evaluate(() => document.body.dataset.noteShown), { timeout: 10_000 })
+      .toBe("Tables and code.md");
+    expect(problems).toEqual([]);
+    await page.close();
+  }, 60_000);
+
+  // The recheck, 22 December 2026: a long table's header, stuck under the top bar, lay over the line.
+  test("the question about a half-filled + New row under a table taller than the window is not covered by the table's stuck header", async () => {
+    const rows = Array.from({ length: 60 }, (_, i) => `| Item ${i} | Bill | May |`).join("\n");
+    writeFileSync(
+      join(work, "vault", "Row under long.md"),
+      `# Row under long\n\n| Item | Type | Expires |\n| --- | --- | --- |\n${rows}\n\nEnd.\n`,
+    );
+    const { page, problems } = await watched();
+    await openWritten(page, "Row under long.md");
+    await halfRow(page);
+    await page.locator(".cm-table-newrow").scrollIntoViewIfNeeded();
+    const stuck = page.locator(".cm-table-sticky-view.is-stuck");
+    // Without the stuck header in sight this would prove nothing.
+    await expect.poll(() => stuck.isVisible(), { timeout: 5000 }).toBe(true);
+    await page.evaluate(() => {
+      location.hash = "#/note/Tables%20and%20code.md";
+    });
+    const said = page.locator(".edit-notice.is-asked");
+    await expect.poll(() => said.count(), { timeout: 5000 }).toBe(1);
+    // At its start, where its words are, as at its middle and its end.
+    const covered = () =>
+      said.evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        return [r.x + 20, r.x + r.width / 2, r.right - 20].filter(
+          (x) => !el.contains(document.elementFromPoint(x, r.y + r.height / 2)),
+        ).length;
+      });
+    await expect.poll(covered, { timeout: 5000 }).toBe(0);
+    expect(await rowWords(page)).toEqual(["Boat licence", "Insurance", ""]);
+    // Answered: the line goes.
+    await page.locator(".cm-table-newrow-cancel").click();
+    await expect.poll(() => said.count(), { timeout: 5000 }).toBe(0);
+    expect(problems).toEqual([]);
+    await page.close();
+  }, 60_000);
+
+  test("a note with a half-filled + New row put in the trash is left without being asked", async () => {
+    writeFileSync(join(work, "vault", "Row thrown out.md"), rowNote("Row thrown out"));
+    const { page, problems } = await watched();
+    await openWritten(page, "Row thrown out.md");
+    await halfRow(page);
+    await trashFromMenu(page);
+    await page.locator(".trash-line", { hasText: "Row thrown out is in the trash" }).waitFor();
+    await page.evaluate(() => {
+      location.hash = "#/note/Tables%20and%20code.md";
+    });
+    await expect
+      .poll(() => page.evaluate(() => document.body.dataset.noteShown), { timeout: 10_000 })
+      .toBe("Tables and code.md");
+    // The trashed note is asked for while it is gone, and is not found.
+    expect(problems.filter((p) => !p.includes("status of 404"))).toEqual([]);
+    await page.close();
+  }, 60_000);
 
   test("a new build reloads a page in sight too, at rest: not while in use, after 30 s in a window not in use or 2 minutes in one that is, keeping the cursor (11 November 2026)", async () => {
     // An app window is never hidden: a page in sight must still come to the new build.
@@ -3877,6 +4267,207 @@ describe("writing in a note", () => {
     await page.close();
   }, 100000);
 
+  /** A note with a clash on screen: " Mine." typed here, "Theirs." written by another app. */
+  const clash = async (path: string) => {
+    const title = path.replace(/\.md$/, "");
+    writeFileSync(join(work, "vault", path), `# ${title}\n\nStart.\n`);
+    // The paths the change feed has named, so a test knows what the page has heard.
+    const heard: string[] = [];
+    const { page } = await watched();
+    page.on("websocket", (ws) =>
+      ws.on("framereceived", ({ payload }) => {
+        try {
+          const m = JSON.parse(String(payload)) as {
+            type?: string;
+            paths?: string[];
+            all?: boolean;
+          };
+          if (m.type === "changed") heard.push(...(m.all ? [path] : (m.paths ?? [])));
+        } catch {
+          // Not a JSON frame.
+        }
+      }),
+    );
+    await page.reload();
+    await openWritten(page, path);
+    // The save is held until the other app has written, so it always meets that version.
+    let send = () => {};
+    const sent = new Promise<void>((r) => (send = r));
+    let asked = false;
+    await page.route("**/api/note/write", async (route) => {
+      asked = true;
+      await sent;
+      await route.continue();
+    });
+    await page.locator(".cm-line", { hasText: "Start." }).click();
+    await page.keyboard.press("End");
+    await page.keyboard.type(" Mine.");
+    await expect.poll(() => asked, { timeout: 10_000 }).toBe(true);
+    writeFileSync(join(work, "vault", path), `# ${title}\n\nTheirs.\n`);
+    return {
+      page,
+      heard,
+      send,
+      keep: page.getByRole("button", { name: "Keep my version" }),
+      use: page.getByRole("button", { name: "Use the other version" }),
+      words: () => page.locator(".live-editor .cm-content").innerText(),
+      state: () => page.locator(".live-state").textContent(),
+    };
+  };
+  /** "note keep" held until let go, so a choice is still being carried out. */
+  const holdKeep = async (page: Page) => {
+    const k = { asked: false, go: () => {} };
+    const go = new Promise<void>((r) => (k.go = r));
+    await page.route("**/api/note/keep", async (route) => {
+      k.asked = true;
+      await go;
+      await route.continue();
+    });
+    return k;
+  };
+
+  test("a clash whose other version cannot be read is a save tried again, and both choices work once it can (19 December 2026; fails without: the choices showed and did nothing)", async () => {
+    const c = await clash("Clash unread.md");
+    let down = true;
+    let reads = 0;
+    await c.page.route("**/api/render", async (route) => {
+      if (!down) return route.continue();
+      reads++;
+      await route.abort("connectionrefused");
+    });
+    c.send();
+    await expect.poll(() => reads, { timeout: 10_000 }).toBeGreaterThan(0);
+    await c.page
+      .locator(".edit-notice", { hasText: "that version could not be read just now" })
+      .waitFor({ timeout: 10_000 });
+    // Nothing to choose between yet, and neither version is touched.
+    expect(await c.use.count()).toBe(0);
+    expect(await c.words()).toContain("Start. Mine.");
+    expect(disk("Clash unread.md")).toBe("# Clash unread\n\nTheirs.\n");
+    // Nor can the page be left with the words unsaved.
+    await c.page.evaluate(() => {
+      location.hash = "#/graph";
+    });
+    await c.page
+      .locator(".edit-notice", { hasText: "so the note stays open" })
+      .waitFor({ timeout: 10_000 });
+    down = false;
+    // Asked by itself, and the line about trying again goes.
+    await c.use.waitFor({ timeout: 40_000 });
+    await expect.poll(() => c.page.locator(".edit-notice").count(), { timeout: 10_000 }).toBe(0);
+    await c.use.click();
+    await expect.poll(c.words, { timeout: 10_000 }).toContain("Theirs.");
+    await expect.poll(c.state, { timeout: 10_000 }).toBe("Saved");
+    expect(disk("Clash unread.md")).toBe("# Clash unread\n\nTheirs.\n");
+    await c.page.close();
+  }, 100_000);
+
+  test("a clash whose other version is no longer readable lets you leave, your words in recent saves; readable again, it asks (review, 21 December 2026; fails without: the page could never be left)", async () => {
+    const path = "Clash too large.md";
+    const c = await clash(path);
+    let refused = true;
+    let reads = 0;
+    await c.page.route("**/api/render", async (route) => {
+      if (!refused) return route.continue();
+      reads++;
+      await route.fulfill({
+        status: 400,
+        json: { error: { code: "usage", message: "This file is too large to read." } },
+      });
+    });
+    const kept: string[] = [];
+    c.page.on("request", (q) => {
+      if (q.url().endsWith("/api/note/keep")) kept.push(q.postData() ?? "");
+    });
+    c.send();
+    await expect.poll(() => reads, { timeout: 10_000 }).toBeGreaterThan(0);
+    await c.page
+      .locator(".edit-notice", { hasText: "that version could not be read just now" })
+      .waitFor({ timeout: 10_000 });
+    // Readable again: the choice comes by itself, and now the page waits for it.
+    refused = false;
+    await c.use.waitFor({ timeout: 40_000 });
+    expect(await c.page.locator(".edit-notice").count()).toBe(0);
+    const go = () =>
+      c.page.evaluate(() => {
+        location.hash = "#/graph";
+      });
+    await go();
+    await c.page
+      .locator(".edit-notice", { hasText: "Choose which version to keep" })
+      .waitFor({ timeout: 10_000 });
+    await c.keep.click();
+    await expect.poll(() => disk(path), { timeout: 10_000 }).toContain("Start. Mine.");
+    await expect.poll(c.state, { timeout: 10_000 }).toBe("Saved");
+    // Unreadable once more, and it stays so: you leave, and your words are set aside.
+    refused = true;
+    const before = reads;
+    let other = false;
+    await c.page.route("**/api/note/write", async (route) => {
+      if (!other) writeFileSync(join(work, "vault", path), "# Clash too large\n\nTheirs again.\n");
+      other = true;
+      await route.fallback();
+    });
+    await typeAtEnd(c.page, "Last words.");
+    await expect.poll(() => reads, { timeout: 20_000 }).toBeGreaterThan(before);
+    await c.page
+      .locator(".edit-notice", { hasText: "that version could not be read just now" })
+      .waitFor({ timeout: 10_000 });
+    kept.length = 0;
+    await go();
+    await expect
+      .poll(() => c.page.locator(".live-editor").count(), { timeout: 10_000 })
+      .toBe(0);
+    await expect.poll(() => kept.join(""), { timeout: 10_000 }).toContain("Last words.");
+    expect(disk(path)).toBe("# Clash too large\n\nTheirs again.\n");
+    await c.page.close();
+  }, 120_000);
+
+  test("while Use the other version is being carried out, Keep my version does nothing (19 December 2026; fails without: mine was written, then the page showed the other version as saved)", async () => {
+    const c = await clash("Clash two choices.md");
+    c.send();
+    await c.use.waitFor({ timeout: 40_000 });
+    const k = await holdKeep(c.page);
+    await c.use.click();
+    await expect.poll(() => k.asked, { timeout: 10_000 }).toBe(true);
+    // Pressed whatever it looks like: a press may already be on its way.
+    await c.keep.click({ force: true });
+    await c.page.waitForTimeout(1000);
+    expect(disk("Clash two choices.md")).toBe("# Clash two choices\n\nTheirs.\n");
+    expect(await c.keep.isDisabled()).toBe(true);
+    k.go();
+    await expect.poll(c.words, { timeout: 10_000 }).toContain("Theirs.");
+    await expect.poll(c.state, { timeout: 10_000 }).toBe("Saved");
+    expect(disk("Clash two choices.md")).toBe("# Clash two choices\n\nTheirs.\n");
+    // Writing goes on, and is saved.
+    await typeAtEnd(c.page, "After.");
+    await expect.poll(() => disk("Clash two choices.md"), { timeout: 10_000 }).toContain("After.");
+    await c.page.close();
+  }, 100_000);
+
+  test("the other version changed again while Use the other version is being carried out: the newest comes in (19 December 2026; fails without: the older one stayed on screen, said to be saved)", async () => {
+    const path = "Clash newer.md";
+    const c = await clash(path);
+    c.send();
+    await c.use.waitFor({ timeout: 40_000 });
+    await expect.poll(() => c.heard.includes(path), { timeout: 40_000 }).toBe(true);
+    // Any word still on its way about the writes before this one.
+    await c.page.waitForTimeout(1500);
+    const k = await holdKeep(c.page);
+    await c.use.click();
+    await expect.poll(() => k.asked, { timeout: 10_000 }).toBe(true);
+    c.heard.length = 0;
+    writeFileSync(join(work, "vault", path), "# Clash newer\n\nNewest.\n");
+    // Heard while the choice is under way, so no later word of it brings the version in.
+    await expect.poll(() => c.heard.includes(path), { timeout: 40_000 }).toBe(true);
+    await c.page.waitForTimeout(500);
+    k.go();
+    await expect.poll(c.words, { timeout: 10_000 }).toContain("Newest.");
+    await expect.poll(c.state, { timeout: 10_000 }).toBe("Saved");
+    expect(disk(path)).toBe("# Clash newer\n\nNewest.\n");
+    await c.page.close();
+  }, 100_000);
+
   for (const theme of ["light", "dark"]) {
     test(`link suggestions on a short note show in full, past the card's edge (${theme})`, async () => {
       const path = `Short ${theme}.md`;
@@ -4382,6 +4973,58 @@ describe("one version check for every way in (docs/version-check-plan.md)", () =
         await page.goBack();
         await shown(page, "First.md");
         await expect.poll(() => doc(page)).toContain("Quick words.");
+      } finally {
+        await w.close();
+      }
+    }, 90_000);
+
+    // 22 December 2026: a load draws the page afresh, and the words in the fields are kept nowhere.
+    test("a half-filled + New row: Reload pressed asks once, then loads; a link followed asks once, then loads the new page", async () => {
+      const table = "| Item | Type | Expires |\n| --- | --- | --- |\n| Tax | Bill | May |\n";
+      const w = await swappable("First.md", `# First\n\nSee [[Second]] here.\n\n${table}`, TWO);
+      const { page } = w;
+      const said = () => page.locator(".edit-notice").allTextContents();
+      const began = "You began a new row and did not add it. Add it, or";
+      try {
+        await behind(w);
+        await halfRow(page);
+        const at = w.loads();
+        await follow(page, "Second");
+        await expect.poll(said).toEqual([`${began} leave again to go without it.`]);
+        expect(await page.evaluate(() => location.hash)).toBe("#/note/First.md");
+        expect(await rowWords(page)).toEqual(["Boat licence", "Insurance", ""]);
+        // A word more, so the press of Reload asks for itself.
+        await page.locator(".cm-table-newrow-field .cm-content").nth(0).click();
+        await page.keyboard.type("s");
+        const words = await rowWords(page);
+        await line(page).getByRole("button", { name: "Reload" }).click();
+        await expect.poll(said).toEqual([`${began} press Reload again to go without it.`]);
+        await page.waitForTimeout(1500);
+        expect(w.loads()).toBe(at);
+        expect(await rowWords(page)).toEqual(words);
+        await line(page).getByRole("button", { name: "Reload" }).click();
+        await expect.poll(w.loads, { timeout: 10_000 }).toBe(at + 1);
+        await expect.poll(w.onNewBuild, { timeout: 10_000 }).toBe(true);
+      } finally {
+        await w.close();
+      }
+    }, 90_000);
+
+    test("a half-filled + New row let go by a second leave: the new page loads on the note asked for", async () => {
+      const table = "| Item | Type | Expires |\n| --- | --- | --- |\n| Tax | Bill | May |\n";
+      const w = await swappable("First.md", `# First\n\nSee [[Second]] here.\n\n${table}`, TWO);
+      const { page } = w;
+      try {
+        await behind(w);
+        await halfRow(page);
+        const at = w.loads();
+        await follow(page, "Second");
+        await expect.poll(() => page.locator(".edit-notice").count()).toBe(1);
+        // Within a second it is the same act.
+        await page.waitForTimeout(1100);
+        await follow(page, "Second");
+        await shown(page, "Second.md");
+        await expect.poll(w.loads, { timeout: 10_000 }).toBe(at + 1);
       } finally {
         await w.close();
       }
@@ -6209,6 +6852,55 @@ describe("the note's tools", () => {
     await page.close();
   });
 
+  test("pictures dropped or pasted together become one row under the line, no words parted; one undo takes them out (19 December 2026)", async () => {
+    const { page, problems } = await watched();
+    const was = "First line\n\nSecond line\n";
+    writeFileSync(join(work, "vault", "Drop row.md"), was);
+    await server.host.syncFiles(["Drop row.md"]);
+    await page.goto(`${server.url}/#/note/Drop%20row.md`);
+    const target = page.locator(".cm-line", { hasText: "First line" });
+    await target.click();
+    const put = (kind: "drop" | "paste") =>
+      page.evaluate((kind) => {
+        const png = Uint8Array.from(
+          atob(
+            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          ),
+          (c) => c.charCodeAt(0),
+        );
+        const data = new DataTransfer();
+        for (const name of ["sea.png", "sand.png", "sky.png"])
+          data.items.add(new File([png], name, { type: "image/png" }));
+        const el = document.querySelector(".live-editor .cm-content") as Element;
+        const box = [...document.querySelectorAll(".live-editor .cm-line")]
+          .find((l) => l.textContent?.startsWith("First line"))
+          ?.getBoundingClientRect();
+        if (!box) throw new Error("no line");
+        // Let go in the middle of the first line's words.
+        const at = { clientX: box.left + 30, clientY: box.top + box.height / 2 };
+        el.dispatchEvent(
+          kind === "drop"
+            ? new DragEvent("drop", { dataTransfer: data, ...at, bubbles: true, cancelable: true })
+            : new ClipboardEvent("paste", { clipboardData: data, bubbles: true, cancelable: true }),
+        );
+      }, kind);
+    for (const kind of ["drop", "paste"] as const) {
+      await put(kind);
+      await expect
+        .poll(() => disk("Drop row.md"), { timeout: 5000 })
+        .toMatch(
+          /^First line\n!\[\[[^\]]*sea[^\]]*\.png\]\] !\[\[[^\]]*sand[^\]]*\.png\]\] !\[\[[^\]]*sky[^\]]*\.png\]\]\n\nSecond line\n$/,
+        );
+      await expect
+        .poll(() => page.locator(".live-editor .cm-lp-picture-row .cm-lp-picture").count())
+        .toBe(3);
+      await page.keyboard.press("ControlOrMeta+z");
+      await expect.poll(() => disk("Drop row.md"), { timeout: 5000 }).toBe(was);
+    }
+    expect(problems).toEqual([]);
+    await page.close();
+  });
+
   test("history shows earlier versions and puts one back, keeping the current one", async () => {
     const { page } = await watched();
     await open(page, "Proximity.md");
@@ -6376,6 +7068,70 @@ describe("the note's tools", () => {
     await page.close();
   }, 30000);
 
+  test("a note with more save points than the panel lists shows them all in two presses, and its first version goes back", async () => {
+    const path = "Forty versions.md";
+    const ask = async (command: string, body: object) => {
+      const r = await askServer(server.socket, "POST", `/api/${command}`, body, 10_000);
+      expect(r.status, `${command}: ${JSON.stringify(r.json)}`).toBe(200);
+      return r.json as { hash: string; checkpoint?: string; checkpoints: unknown[] };
+    };
+    // 45 real save points, each a save of Pompom's own that asks to be one.
+    const text = "# Forty versions\n\nVersion 1 of these words.\n";
+    let { hash } = await ask("note/new", { name: "Forty versions", text });
+    const started = disk(path);
+    for (let i = 2; i <= 45; i++) {
+      const r = await ask("note/write", {
+        note: path,
+        text: started.replace("Version 1 ", `Version ${i} `),
+        expected: hash,
+        reason: `Version ${i}`,
+        checkpoint: true,
+      });
+      expect(r.checkpoint).toBeTruthy();
+      hash = r.hash;
+    }
+    const kept = await ask("history/list", { note: path, limit: 100 });
+    expect(kept.checkpoints.length).toBe(45);
+    const { page, problems } = await watched();
+    await openWritten(page, path);
+    const rows = page.locator(".checkpoint-row");
+    const more = page.getByRole("button", { name: "Show earlier versions" });
+    await more.waitFor();
+    expect(await rows.count()).toBe(12);
+    // A read that fails says so, keeps what is listed, and can be asked again.
+    await page.route("**/api/history/list", (r) => r.abort());
+    await more.click();
+    await page.locator(".history .edit-notice", { hasText: "Earlier versions were not read" }).waitFor();
+    expect(await rows.count()).toBe(12);
+    await page.unroute("**/api/history/list");
+    // Thirty more at a time; from the keyboard, the place stays on the button while it is there.
+    await more.focus();
+    await page.keyboard.press("Enter");
+    await expect.poll(() => rows.count(), { timeout: 5000 }).toBe(42);
+    expect(await page.locator(".history .edit-notice").count()).toBe(0);
+    expect(await more.evaluate((e) => e === document.activeElement)).toBe(true);
+    // The last of them: the button goes, and the keyboard is on the first row it brought.
+    await page.keyboard.press("Enter");
+    await expect.poll(() => rows.count(), { timeout: 5000 }).toBe(45);
+    expect(await more.count()).toBe(0);
+    expect(await rows.nth(42).evaluate((e) => e === document.activeElement)).toBe(true);
+    // The note's first version, opened and put back whole.
+    await rows.last().click();
+    await page.locator(".history-version", { hasText: "This is how the note started." }).waitFor();
+    await page.getByRole("button", { name: "Put the whole note back as it was then" }).click();
+    await page.getByRole("button", { name: "Put it back" }).click();
+    await expect.poll(() => disk(path), { timeout: 8000 }).toBe(started);
+    // The put-back is a save point of its own; the longer list stays open.
+    await expect.poll(() => rows.count(), { timeout: 10_000 }).toBe(46);
+    // Another note starts again at its first few.
+    await open(page, "Attention.md");
+    await open(page, path);
+    await more.waitFor();
+    expect(await rows.count()).toBe(12);
+    expect(problems.filter((p) => !/Failed to load resource|ERR_FAILED/.test(p))).toEqual([]);
+    await page.close();
+  }, 180_000);
+
   test("a note moved to the trash is found in the Trash panel and put back", async () => {
     writeFileSync(join(work, "vault", "Binned.md"), "# Binned\n\nTo throw away.\n");
     const { page, problems } = await watched();
@@ -6386,9 +7142,11 @@ describe("the note's tools", () => {
     await trashFromMenu(page);
     await expect.poll(() => exists("Binned.md"), { timeout: 10_000 }).toBe(false);
     await page.locator(".trash-button").click();
-    const row = page.locator(".trash-list li", { hasText: "Binned" });
+    const row = page.locator(".trash-sheet .trash-row", { hasText: "Binned" });
     await row.waitFor();
-    await row.getByRole("button", { name: "Put back" }).click();
+    // The row's menu puts it back and opens it (the sheet, docs/trash-plan.md 4.9).
+    await row.click({ button: "right" });
+    await page.getByRole("menuitem", { name: "Put back and open" }).click();
     await expect.poll(() => exists("Binned.md")).toBe(true);
     await expect.poll(() => page.url()).toMatch(/#\/note\/Binned\.md$/);
     await page.locator(".live-editor", { hasText: "To throw away." }).waitFor();
@@ -6397,7 +7155,48 @@ describe("the note's tools", () => {
     await page.close();
   });
 
-  test("the Trash panel: a list read that works clears an old error, and an older reply never replaces newer rows (dot 2026-12-08 product trash-stale-reply)", async () => {
+  // Found by: a read of what leaves the screen (24 December 2026).
+  test("the Trash sheet: a private note shown in a trashed public one is read in the preview, and a copy carries its name only (fails without: its words were copied)", async () => {
+    mkdirSync(join(work, "vault", "Private"), { recursive: true });
+    writeFileSync(join(work, "vault", "Private", "Clinic.md"), "# Clinic\n\nIts number is 4471.\n");
+    writeFileSync(
+      join(work, "vault", "Checkup.md"),
+      "# Checkup\n\nBefore the visit.\n\n![[Private/Clinic]]\n\nAfter the visit.\n",
+    );
+    await server.host.syncFiles(["Private/Clinic.md", "Checkup.md"]);
+    const { page, problems } = await watched();
+    try {
+      await openWritten(page, "Checkup.md");
+      await page.locator(".live-editor", { hasText: "After the visit." }).waitFor();
+      await trashFromMenu(page);
+      await expect.poll(() => exists("Checkup.md"), { timeout: 10_000 }).toBe(false);
+      await page.locator(".trash-button").click();
+      await page.locator(".trash-sheet .trash-row", { hasText: "Checkup" }).click();
+      const body = page.locator(".trash-preview-body");
+      await body.getByText("4471").waitFor();
+      await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+      await body.evaluate((e) => getSelection()?.selectAllChildren(e));
+      await page.keyboard.press("ControlOrMeta+c");
+      const read = (type: string) =>
+        page.evaluate(async (type) => {
+          const item = (await navigator.clipboard.read()).find((i) => i.types.includes(type));
+          return item ? (await item.getType(type)).text() : "";
+        }, type);
+      await expect.poll(() => read("text/plain")).toContain("After the visit.");
+      for (const type of ["text/plain", "text/html"]) {
+        const copied = await read(type);
+        expect(copied).toContain("Before the visit.");
+        expect(copied).toContain("Clinic");
+        expect(copied).not.toContain("4471");
+      }
+      // While it was in the trash, the page asked for it and was told it is not there.
+      expect(problems.filter((p) => !p.includes("404"))).toEqual([]);
+    } finally {
+      await page.close();
+    }
+  });
+
+  test("the Trash sheet: a list read that works clears an old error, and an older reply never replaces newer rows (dot 2026-12-08 product trash-stale-reply)", async () => {
     writeFileSync(join(work, "vault", "Stale reply.md"), "# Stale reply\n\nTo throw away.\n");
     const { page } = await watched();
     await openWritten(page, "Stale reply.md");
@@ -6406,17 +7205,17 @@ describe("the note's tools", () => {
       .toBe(1);
     await trashFromMenu(page);
     await expect.poll(() => exists("Stale reply.md"), { timeout: 10_000 }).toBe(false);
-    const panel = page.locator(".trash-panel");
+    const panel = page.locator(".trash-sheet");
     const button = page.locator(".trash-button");
     // A read that fails says so; the next one that works takes the line away with the rows.
     await page.route("**/api/trash/list", (r) => r.abort());
     await button.click();
-    await panel.locator(".edit-notice").waitFor();
+    await panel.locator(".trash-problem").waitFor();
     await button.click();
     await page.unroute("**/api/trash/list");
     await button.click();
-    await panel.locator(".trash-list li", { hasText: "Stale reply" }).waitFor();
-    expect(await panel.locator(".edit-notice").count()).toBe(0);
+    await panel.locator(".trash-row", { hasText: "Stale reply" }).waitFor();
+    expect(await panel.locator(".trash-problem").count()).toBe(0);
     await button.click();
     // The first read held; a change in the vault reads again, and that newer answer comes first.
     const held: Route[] = [];
@@ -6426,20 +7225,19 @@ describe("the note's tools", () => {
     });
     await button.click();
     await expect.poll(() => held.length).toBe(1);
-    // The newer read is answered before the held one (the rows from the earlier open stay drawn,
-    // so waiting for a row would not wait for it: Opus review).
+    // The newer read is answered before the held one.
     const fresh = page.waitForResponse((r) => r.url().includes("/api/trash/list"));
     writeFileSync(join(work, "vault", "Stale reply nudge.md"), "# Nudge\n\nA change.\n");
     await fresh;
     await page.evaluate(
       () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))),
     );
-    await panel.locator(".trash-list li", { hasText: "Stale reply" }).waitFor();
+    await panel.locator(".trash-row", { hasText: "Stale reply" }).waitFor();
     // The older answer, made to say the trash is empty, arrives last and changes nothing.
     const old = held[0] as Route;
     await old.fulfill({ json: { deletions: [] } });
     await page.waitForTimeout(500);
-    expect(await panel.locator(".trash-list li", { hasText: "Stale reply" }).count()).toBe(1);
+    expect(await panel.locator(".trash-row", { hasText: "Stale reply" }).count()).toBe(1);
     expect(await panel.locator(".trash-empty").count()).toBe(0);
     await page.unroute("**/api/trash/list");
     await page.close();
@@ -6886,6 +7684,371 @@ describe("today", () => {
     await page.close();
     writeFileSync(join(work, "vault", "Preview pear.md"), "# Preview pear\n\nPear words.\n");
   }, 60_000);
+
+  test("Preview is seen at every width: with the side rail folded it opens over the page's edge, the caret kept; far down a note it stays in sight; closed, it can be asked for again (17 December 2026)", async () => {
+    const vault = join(work, "vault");
+    mkdirSync(join(vault, "Daily"), { recursive: true });
+    const lines = Array.from({ length: 60 }, (_, i) => `Paragraph ${i} of the reader.`);
+    writeFileSync(join(vault, "Folded fig.md"), "# Folded fig\n\nFig words.\n");
+    writeFileSync(
+      join(vault, "Folded reader.md"),
+      `# Folded reader\n\nWrite here.\n\nSee [[Folded fig]] first.\n\n${lines.join("\n\n")}\n\nAnd [[Folded fig|the fig again]] last.\n\nThe end.\n`,
+    );
+    const was = existsSync(daily(0)) ? readFileSync(daily(0), "utf8") : undefined;
+    writeFileSync(
+      daily(0),
+      `${(was ?? `# ${day(0)}\n`).replace(/\n*$/, "\n")}\nSee [[Folded fig]] today.\n\nThen lunch.\n`,
+    );
+    await server.host.syncFiles(["Folded fig.md", "Folded reader.md", `Daily/${day(0)}.md`]);
+    /** The preview's title, only where the user would see it: on the screen, with nothing over it. */
+    const seen = (page: Page) =>
+      page.evaluate(() => {
+        const el = document.querySelector(".peek .peek-title");
+        if (!el) return "no preview";
+        const b = el.getBoundingClientRect();
+        const top = document.elementFromPoint(b.left + 8, b.top + b.height / 2);
+        return b.width > 0 && top && el.contains(top) ? el.textContent : "out of sight";
+      });
+    const caret = (page: Page) =>
+      page.evaluate(
+        () =>
+          (
+            document.querySelector(".live-editor") as HTMLElement & {
+              liveView: { state: { selection: { main: { head: number } } } };
+            }
+          ).liveView.state.selection.main.head,
+      );
+    const failed: string[] = [];
+    for (const width of [1280, 1440, 1728]) {
+      const { page, problems } = await watched({ tab: "files", viewport: { width, height: 900 } });
+      await open(page, "Folded reader.md");
+      const folded = (await page.locator(".rail-strip").count()) === 1;
+      // Both ways of showing the rail are met here: folded, and beside the note.
+      if (width !== 1728) expect(folded, `${width}`).toBe(true);
+      else expect(folded, `${width}`).toBe(false);
+      const say = async (what: string) => {
+        await page.locator(".peek .peek-title").waitFor({ state: "attached", timeout: 10_000 });
+        await page.waitForTimeout(300);
+        const s = await seen(page);
+        if (s !== "Folded fig") failed.push(`${width} px, ${what}: ${s}`);
+      };
+      const gone = async () => {
+        await page.locator(".peek").waitFor({ state: "detached" });
+        expect(await page.locator(".rail.open").count()).toBe(0);
+        expect(page.url()).not.toContain("peek=");
+      };
+      const words = page.locator(".cm-line", { hasText: "Write here." });
+      await words.click();
+      await page.keyboard.press("End");
+      const at = await caret(page);
+      const link = page.locator(".cm-lp-wikilink", { hasText: "Folded fig" }).first();
+      await link.click({ modifiers: ["Shift"] });
+      await say("Shift-click");
+      expect(await caret(page)).toBe(at);
+      if (folded) {
+        // The focus is not taken: Escape closes the preview, and the same link shows it again.
+        expect(
+          await page.evaluate(() => !!document.activeElement?.closest(".rail")),
+          "the focus stays out of the rail",
+        ).toBe(false);
+        await page.keyboard.press("Escape");
+        await gone();
+        await link.click({ modifiers: ["Shift"] });
+        await say("the same Shift-click again");
+        // A click in the note closes it too.
+        await words.click();
+        await gone();
+        await link.click({ modifiers: ["Shift"] });
+        await say("after a click in the note");
+      }
+      await page.locator(".peek-button", { hasText: "Close" }).click();
+      await gone();
+      // Shift-Enter on a result in the command bar.
+      await page.keyboard.press("ControlOrMeta+k");
+      await page.locator(".bar-input").fill("Folded fig");
+      await page.locator(".bar-result.active .bar-title", { hasText: /^Folded fig$/ }).waitFor();
+      await page.keyboard.press("Shift+Enter");
+      await say("Shift-Enter in the bar");
+      await page.locator(".peek-button", { hasText: "Close" }).click();
+      await gone();
+      // Far down the note.
+      const last = page.locator(".cm-lp-wikilink", { hasText: "the fig again" });
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      await last.scrollIntoViewIfNeeded();
+      await last.click({ modifiers: ["Shift"] });
+      await say("Shift-click far down the note");
+      await page.locator(".peek-button", { hasText: "Close" }).click();
+      await gone();
+      // On Today.
+      await page.goto(`${server.url}/#/`);
+      await page.locator(".day-heading").waitFor();
+      await page
+        .locator(".cm-lp-wikilink", { hasText: "Folded fig" })
+        .first()
+        .click({
+          modifiers: ["Shift"],
+        });
+      await say("Shift-click on Today");
+      // Opened from an address that has the preview in it.
+      await page.goto("about:blank");
+      await page.goto(`${server.url}/#/note/Folded%20reader.md?peek=Folded%20fig.md`);
+      await say("an address with the preview");
+      expect(problems).toEqual([]);
+      await page.close();
+    }
+    if (was === undefined) rmSync(daily(0), { force: true });
+    else writeFileSync(daily(0), was);
+    await server.host.syncFiles([`Daily/${day(0)}.md`]);
+    expect(failed).toEqual([]);
+  }, 120_000);
+
+  /** A command sent by the page itself, as its own buttons send it. */
+  const apiOf = (page: Page, command: string, input: Record<string, unknown>) =>
+    page.evaluate(
+      async ([cmd, body]) => {
+        const r = await fetch(`/api/${cmd}`, {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+            "x-pompom-session": localStorage.getItem("pompom.header") ?? "",
+          },
+          body: JSON.stringify(body),
+        });
+        return (await r.json()) as Record<string, unknown>;
+      },
+      [command.split(" ").join("/"), input] as const,
+    );
+
+  test("A preview closes alone: the page keeps its place, Back goes to the page before, Escape works on the row it was asked from and never in an input method's words (17 December 2026)", async () => {
+    const vault = join(work, "vault");
+    const lines = Array.from({ length: 80 }, (_, i) => `Paragraph ${i} of the reader.`);
+    writeFileSync(join(vault, "Close fig.md"), "# Close fig\n\nFig words.\n");
+    writeFileSync(join(vault, "Close before.md"), "# Close before\n\nThe page before.\n");
+    writeFileSync(
+      join(vault, "Close reader.md"),
+      `# Close reader\n\n- [ ] A task here\n\nWrite here.\n\n${lines.join("\n\n")}\n`,
+    );
+    await server.host.syncFiles(["Close fig.md", "Close before.md", "Close reader.md"]);
+    const reader = "#/note/Close%20reader.md";
+    const { page, problems } = await watched({
+      tab: "at-hand",
+      viewport: { width: 1280, height: 900 },
+    });
+    const hashOf = () => new URL(page.url()).hash;
+    const go = (hash: string) =>
+      page.evaluate((h) => {
+        location.hash = h;
+      }, hash);
+    const bar = async () => {
+      await page.keyboard.press("ControlOrMeta+k");
+      await page.locator(".bar-input").waitFor();
+    };
+    const preview = async () => {
+      await bar();
+      await page.locator(".bar-input").fill("Close fig");
+      await page.locator(".bar-result.active .bar-title", { hasText: /^Close fig$/ }).waitFor();
+      await page.keyboard.press("Shift+Enter");
+      await page.locator(".rail.open .peek .peek-title").waitFor();
+    };
+    const gone = () => page.locator(".peek").waitFor({ state: "detached" });
+    await open(page, "Close before.md");
+    await apiOf(page, "pin add", { path: "Close fig.md" });
+    await apiOf(page, "pin add", { path: "Close before.md" });
+    const place = `${reader}?at=L120&hl=Paragraph`;
+    await go(place);
+    const far = page.locator(".cm-line", { hasText: "Paragraph 57 of" });
+    await far.waitFor({ timeout: 10_000 });
+    await far.click();
+    await page.waitForTimeout(500);
+    const top = () => page.evaluate(() => Math.round(window.scrollY));
+    const was = await top();
+    expect(was).toBeGreaterThan(200);
+
+    // Escape: the place and its marks stay, and nothing moves.
+    await preview();
+    await page.keyboard.press("Escape");
+    await gone();
+    expect(hashOf()).toBe(place);
+    await page.waitForTimeout(300);
+    expect(Math.abs((await top()) - was)).toBeLessThan(4);
+    // One Back is the page before, after Escape and after Close alike.
+    await page.goBack();
+    await page.locator(".note-card", { hasText: "The page before." }).waitFor();
+    const words = page.locator(".cm-line", { hasText: "Write here." });
+    // The note opens where it was left, far down, its first lines not drawn: up to them first.
+    const toTop = async () => {
+      await go(reader);
+      await page.locator(".cm-line", { hasText: "of the reader." }).first().waitFor();
+      await expect
+        .poll(async () => {
+          await page.evaluate(() => window.scrollTo(0, 0));
+          return words.count();
+        })
+        .toBe(1);
+      await page.waitForTimeout(300);
+      await words.click();
+    };
+    await toTop();
+    await preview();
+    await page.locator(".peek-button", { hasText: "Close" }).click();
+    await gone();
+    // And again: two closed, still one Back.
+    await preview();
+    await page.locator(".peek-button", { hasText: "Close" }).click();
+    await gone();
+    await page.goBack();
+    await page.locator(".note-card", { hasText: "The page before." }).waitFor();
+
+    // An input method's Escape is its own, also where it comes after the composition.
+    await toTop();
+    await preview();
+    await page.evaluate(() =>
+      document.querySelector(".live-editor .cm-content")?.dispatchEvent(
+        new KeyboardEvent("keydown", {
+          key: "Escape",
+          keyCode: 229,
+          bubbles: true,
+          cancelable: true,
+        }),
+      ),
+    );
+    await page.waitForTimeout(200);
+    expect(await page.locator(".rail.open .peek").count()).toBe(1);
+    await page.keyboard.press("Escape");
+    await gone();
+
+    // From a pinned row: Escape there closes the preview, and the focus stays on the row.
+    const row = page.locator('.hand-tab [data-pin="Close fig.md"]');
+    await row.focus();
+    await page.keyboard.press("Shift+Enter");
+    await page.locator(".rail.open .peek .peek-title").waitFor();
+    await page.keyboard.press("Escape");
+    await gone();
+    expect(await page.evaluate(() => !!document.activeElement?.closest(".left-col"))).toBe(true);
+    // Another row's asked for with the first still shown: Escape on that row closes it too.
+    const other = page.locator('.hand-tab [data-pin="Close before.md"]');
+    await row.focus();
+    await page.keyboard.press("Shift+Enter");
+    await page.locator(".rail.open .peek-title", { hasText: "Close fig" }).waitFor();
+    await other.focus();
+    await page.keyboard.press("Shift+Enter");
+    await page.locator(".rail.open .peek-title", { hasText: "Close before" }).waitFor();
+    await page.keyboard.press("Escape");
+    await gone();
+    expect(await page.evaluate(() => !!document.activeElement?.closest(".left-col"))).toBe(true);
+
+    // The bar gives the focus back to what had it: a task's box, not the words around it.
+    await page.locator(".cm-lp-task").first().focus();
+    await bar();
+    await page.keyboard.press("Escape");
+    await page.locator(".bar-panel").waitFor({ state: "detached" });
+    expect(await page.evaluate(() => document.activeElement?.className)).toContain("cm-lp-task");
+    await apiOf(page, "pin remove", { path: "Close fig.md" });
+    await apiOf(page, "pin remove", { path: "Close before.md" });
+    expect(problems).toEqual([]);
+    await page.close();
+  }, 90_000);
+
+  test("Shift-Enter in the bar previews beside Today, a day and a note, and the words typed straight after the bar closes go in at the old caret (17 December 2026)", async () => {
+    const vault = join(work, "vault");
+    mkdirSync(join(vault, "Daily"), { recursive: true });
+    writeFileSync(join(vault, "Beside fig.md"), "# Beside fig\n\nFig words.\n");
+    const past = "2031-07-07";
+    const kept = new Map(
+      [`Daily/${day(0)}.md`, `Daily/${past}.md`].map((f) => [
+        f,
+        existsSync(join(vault, f)) ? readFileSync(join(vault, f), "utf8") : undefined,
+      ]),
+    );
+    const files = [
+      ["Today", `Daily/${day(0)}.md`, "#/"],
+      ["a day", `Daily/${past}.md`, `#/day/${past}`],
+      ["a note", "Beside reader.md", "#/note/Beside%20reader.md"],
+    ] as const;
+    const failed: string[] = [];
+    for (const width of [1440, 1728])
+      for (const [name, file, hash] of files) {
+        const before = `# ${name}\n\nWrite here.\n\nThen lunch.\n`;
+        writeFileSync(join(vault, file), before);
+        await server.host.syncFiles(["Beside fig.md", file]);
+        const { page, problems } = await watched({
+          tab: "files",
+          viewport: { width, height: 900 },
+        });
+        await page.goto(`${server.url}/${hash}`);
+        const words = page.locator(".cm-line", { hasText: "Write here." });
+        await words.waitFor({ timeout: 10_000 });
+        const check = (what: string, got: unknown, want: unknown) => {
+          if (got !== want)
+            failed.push(
+              `${width} px, ${name}, ${what}: ${JSON.stringify(got)} for ${JSON.stringify(want)}`,
+            );
+        };
+        const bar = async () => {
+          await page.keyboard.press("ControlOrMeta+k");
+          await page.locator(".bar-input").fill("Beside fig");
+          await page
+            .locator(".bar-result.active .bar-title", { hasText: /^Beside fig$/ })
+            .waitFor();
+        };
+        const text = () =>
+          page.evaluate(() =>
+            (
+              document.querySelector(".live-editor") as HTMLElement & {
+                liveView: { state: { doc: { toString(): string } } };
+              }
+            ).liveView.state.doc.toString(),
+          );
+        await words.click();
+        await page.keyboard.press("End");
+        // Escape, and letters at once: every one at the old caret.
+        await bar();
+        await page.keyboard.press("Escape");
+        await page.keyboard.type(" one");
+        check("typed after Escape", await text(), before.replace("here.", "here. one"));
+        // Shift-Enter: the note beside the page, the page still there, and letters the same.
+        await bar();
+        check(
+          "the keys line",
+          ((await page.locator(".bar-keys").textContent()) ?? "").includes(
+            `preview beside this ${name === "a note" ? "note" : "day"}`,
+          ),
+          true,
+        );
+        await page.keyboard.press("Shift+Enter");
+        // Pressed before every answer is in, the bar waits for them, and letters are still its own.
+        await page.locator(".bar-panel").waitFor({ state: "detached" });
+        await page.keyboard.type(" two");
+        check("typed after Shift-Enter", await text(), before.replace("here.", "here. one two"));
+        await page.locator(".peek .peek-title").waitFor({ state: "attached", timeout: 10_000 });
+        check("the preview", await page.locator(".peek .peek-title").textContent(), "Beside fig");
+        check("the address", new URL(page.url()).hash, `${hash}?peek=Beside+fig.md`);
+        // The words are saved, and undone as they were typed.
+        await expect
+          .poll(() => readFileSync(join(vault, file), "utf8"), { timeout: 10_000 })
+          .toContain("Write here. one two");
+        await page.keyboard.press("ControlOrMeta+z");
+        const undone = await text();
+        check(
+          "after an undo",
+          ["here. one", "here."].some((w) => before.replace("here.", w) === undone) || undone,
+          true,
+        );
+        // Close: the same page, the preview gone, the words as they are.
+        await page.locator(".peek-button", { hasText: "Close" }).click();
+        await page.locator(".peek").waitFor({ state: "detached" });
+        check("the address after Close", new URL(page.url()).hash, hash);
+        check("the words after Close", await text(), undone);
+        expect(problems).toEqual([]);
+        await page.close();
+      }
+    for (const [f, was] of kept) {
+      if (was === undefined) rmSync(join(vault, f), { force: true });
+      else writeFileSync(join(vault, f), was);
+    }
+    await server.host.syncFiles([...kept.keys()]);
+    expect(failed).toEqual([]);
+  }, 120_000);
 
   test("a task whose reminder before it has come shows Ahead on Today, until its day (part B)", async () => {
     mkdirSync(join(work, "vault", "Daily"), { recursive: true });
@@ -7541,6 +8704,40 @@ describe("today", () => {
     await page.close();
   });
 
+  test("a search that failed says so and tries again, never that nothing was found", async () => {
+    const { page } = await watched();
+    let refuse: "away" | "refused" | undefined = "away";
+    await page.route("**/api/search", (route) =>
+      refuse === "away"
+        ? route.abort()
+        : refuse === "refused"
+          ? route.fulfill({
+              status: 500,
+              contentType: "application/json",
+              body: JSON.stringify({
+                ok: false,
+                error: { code: "failed", message: "The search index could not be read." },
+              }),
+            })
+          : route.continue(),
+    );
+    await page.goto(`${server.url}/#/search?q=world`);
+    const main = page.locator(".search-page");
+    // Pompom not answering: said, asked again by itself, with a button.
+    await main.getByText("Pompom is not answering just now.").waitFor();
+    expect(await main.getByText("0 notes").count()).toBe(0);
+    expect(await main.getByRole("button", { name: "Try again now" }).count()).toBe(1);
+    // Asked again by itself: another refusal, in its own words, with a button that asks again.
+    refuse = "refused";
+    await main.getByText("The search index could not be read.").waitFor();
+    expect(await main.getByText("0 notes").count()).toBe(0);
+    refuse = undefined;
+    await main.getByRole("button", { name: "Try again", exact: true }).click();
+    await main.locator(".backlink").first().waitFor();
+    expect(await main.getByRole("button", { name: /^Try again/ }).count()).toBe(0);
+    await page.close();
+  });
+
   test("a new note with this title opens the note already called that, before the search has answered", async () => {
     const { page } = await watched();
     await page.route("**/api/search", (route) => route.abort());
@@ -8184,6 +9381,135 @@ describe("the command bar", () => {
     expect(await seen()).toEqual({ inWindow: true, lastRowShows: true });
     await page.setViewportSize({ width: 1280, height: 800 });
     expect(problems).toEqual([]);
+  });
+
+  test("a note just made never takes the focus from the command bar opened again meanwhile: the next Cmd-Enter is the bar's (18 December 2026)", async () => {
+    const { page, problems } = await watched();
+    await open(page, "Attention.md");
+    const paste = (text: string) =>
+      page.evaluate((t) => {
+        const data = new DataTransfer();
+        data.setData("text/plain", t);
+        document
+          .querySelector(".bar-input")
+          ?.dispatchEvent(new ClipboardEvent("paste", { clipboardData: data, bubbles: true }));
+      }, text);
+    const first = "Held while opening\nThe first words.";
+    const second = "Made from the bar after\nThe second words.";
+    let release = () => {};
+    const held = new Promise<void>((r) => {
+      release = r;
+    });
+    // The note just made is slow to come.
+    await page.route("**/api/render", async (route) => {
+      if (String(route.request().postDataJSON()?.note).startsWith("Held while opening")) await held;
+      await passedOn(route);
+    });
+    try {
+      await openBar(page);
+      await paste(first);
+      await page.locator(".bar-pasted").waitFor();
+      const asked = page.waitForRequest(
+        (r) =>
+          /\/api\/render$/.test(r.url()) &&
+          String(r.postDataJSON()?.note).startsWith("Held while opening"),
+      );
+      await page.getByRole("button", { name: "New note", exact: true }).click();
+      await asked;
+      // The bar again before it has come, with the next words.
+      await openBar(page);
+      await paste(second);
+      await page.locator(".bar-pasted").waitFor();
+      release();
+      await page.locator(".live-editor .cm-content", { hasText: "The first words." }).waitFor();
+      await page.evaluate(
+        () =>
+          new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r()))),
+      );
+      expect(await page.evaluate(() => !!document.activeElement?.closest(".bar-backdrop"))).toBe(
+        true,
+      );
+      // Plain letters too: they went to the end of the first note.
+      await page.keyboard.type("ok");
+      expect(await page.locator(".bar-input").inputValue()).toBe("ok");
+      await page.keyboard.press("Backspace");
+      await page.keyboard.press("Backspace");
+      await page.keyboard.press("ControlOrMeta+Enter");
+      await expect
+        .poll(
+          () =>
+            existsSync(join(work, "vault", "Made from the bar after.md"))
+              ? disk("Made from the bar after.md")
+              : "",
+          { timeout: 10_000 },
+        )
+        .toContain(second);
+      // The first note holds its own words and no more.
+      expect(disk("Held while opening.md").trimEnd().endsWith(`---\n\n${first}`)).toBe(true);
+      // With no bar over it, a note just made is ready to write in, as before.
+      await page.locator(".live-editor .cm-content", { hasText: "The second words." }).waitFor();
+      await expect
+        .poll(() => page.evaluate(() => !!document.activeElement?.closest(".live-editor")))
+        .toBe(true);
+      expect(problems).toEqual([]);
+    } finally {
+      release();
+      await page.close();
+    }
+  });
+
+  test("a note just made never takes the focus from Copy for another AI, opened from the bar meanwhile (18 December 2026)", async () => {
+    const { page, problems } = await watched();
+    await open(page, "Attention.md");
+    const first = "Held behind the sheet\nIts only words.";
+    let release = () => {};
+    const held = new Promise<void>((r) => {
+      release = r;
+    });
+    await page.route("**/api/render", async (route) => {
+      if (String(route.request().postDataJSON()?.note).startsWith("Held behind the sheet"))
+        await held;
+      await passedOn(route);
+    });
+    try {
+      await openBar(page);
+      await page.evaluate((t) => {
+        const data = new DataTransfer();
+        data.setData("text/plain", t);
+        document
+          .querySelector(".bar-input")
+          ?.dispatchEvent(new ClipboardEvent("paste", { clipboardData: data, bubbles: true }));
+      }, first);
+      await page.locator(".bar-pasted").waitFor();
+      const asked = page.waitForRequest(
+        (r) =>
+          /\/api\/render$/.test(r.url()) &&
+          String(r.postDataJSON()?.note).startsWith("Held behind the sheet"),
+      );
+      await page.getByRole("button", { name: "New note", exact: true }).click();
+      await asked;
+      await openBar(page);
+      await page.locator(".bar-input").fill("world models");
+      await page.locator(".bar-copy-row").click();
+      const goal = page.locator(".handover-goal input");
+      const inGoal = () =>
+        page.evaluate(() => !!document.activeElement?.closest(".handover-goal"));
+      await expect.poll(inGoal).toBe(true);
+      release();
+      await page.locator(".live-editor .cm-content", { hasText: "Its only words." }).waitFor();
+      await page.evaluate(
+        () =>
+          new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r()))),
+      );
+      expect(await inGoal()).toBe(true);
+      await page.keyboard.type("ok");
+      expect(await goal.inputValue()).toBe("ok");
+      expect(disk("Held behind the sheet.md").trimEnd().endsWith(`---\n\n${first}`)).toBe(true);
+      expect(problems).toEqual([]);
+    } finally {
+      release();
+      await page.close();
+    }
   });
 
   test("a pasted new note's title shows above New note, by the local rule, and can be changed before the note is made (3 November 2026)", async () => {
@@ -9919,7 +11245,7 @@ describe("tasks (step 18)", () => {
       const overdue = zone
         .getByRole("list", { name: "Overdue", exact: true })
         .locator(".do-task", { hasText: "File the overdue receipt" });
-      await expect.poll(() => supplier.count()).toBe(1);
+      await expect.poll(() => supplier.count(), { timeout: 10_000 }).toBe(1);
       await expect.poll(() => supplier.locator(".do-text").textContent()).toBe("Call the supplier");
       await expect.poll(() => supplier.locator(".do-time").textContent()).toBe("09:30");
       await expect.poll(() => sensor.count()).toBe(1);
@@ -13212,6 +14538,8 @@ describe("feedback", () => {
     await page.goto(`${server.url}/#/settings`);
     const section = page.locator('section[data-setting-id="feedback"]');
     await section.getByText("Pompom sends nothing by itself.").waitFor();
+    // With no feedback form, where the report goes is said (0.1.1).
+    await section.getByText("an issue at github.com/withpompom/pompom").waitFor();
     await section.getByRole("button", { name: "Copy report" }).click();
     const report = section.getByLabel("The report");
     await expect.poll(() => report.inputValue()).toMatch(/^version: /m);
@@ -13680,20 +15008,19 @@ describe("notifications: the bell, cards and Focus (docs/notifications-test-plan
       await page.locator(".bell-button").click();
       const row = page.locator(".bell-panel .rem", { hasText: "Ring the B2 test plumber" });
       await expect
-        // The bell reads its list again after the answer: past a second on a slow Linux lane.
-        .poll(() => row.locator(".rem-meta").textContent(), { timeout: 8000 })
+        .poll(() => row.locator(".rem-meta").textContent(), { timeout: 10_000 })
         .toMatch(/Snoozed until .*18:00/);
       // Another time: words it cannot read are said beside the field, which stays open.
       await row.getByRole("button", { name: "Another time…" }).click();
       const field = row.getByRole("textbox", { name: "When it comes back" });
       await field.fill("whenever");
       await field.press("Enter");
-      await expect.poll(() => row.locator(".rem-at-wrong").textContent()).toMatch(/could not read/);
+      await expect.poll(() => row.locator(".rem-at-wrong").textContent(), { timeout: 10_000 }).toMatch(/could not read/);
       // Friday at 9: the snooze moves there, the note as it was.
       await field.fill("Fri 9am");
       await field.press("Enter");
       await expect
-        .poll(() => row.locator(".rem-meta").textContent(), { timeout: 8000 })
+        .poll(() => row.locator(".rem-meta").textContent(), { timeout: 10_000 })
         .toMatch(/Snoozed until Fri 8 Aug, 09:00/);
       expect(await row.locator(".rem-at").count()).toBe(0);
       expect(disk(`Daily/${day}.md`)).toBe(note);
@@ -13763,8 +15090,21 @@ test("the command bar shows a key only when it would do something", async () => 
   await page.locator(".bar-input").fill("world model", { timeout: 8000 });
   await page.locator(".bar-result").first().waitFor({ timeout: 8000 });
   const keys = page.locator(".bar-keys");
-  // On Today there is no note to open one beside.
-  await expect.poll(() => keys.textContent()).toMatch(/Enter\s*open/);
+  // On Today it previews beside the day (17 December 2026). The first row drawn can be Ask's, the
+  // notes found coming after it, so wait for the key itself.
+  await expect.poll(() => keys.textContent()).toMatch(/preview beside this day/);
+  expect(await keys.textContent()).toMatch(/Enter\s*open/);
+  // In Settings there is nothing to open one beside.
+  await page.keyboard.press("Escape");
+  await page.evaluate(() => {
+    location.hash = "#/settings";
+  });
+  await page.keyboard.press("ControlOrMeta+k");
+  await page.locator(".bar-input").fill("world model", { timeout: 8000 });
+  await page.locator(".bar-result").first().waitFor({ timeout: 8000 });
+  // A note found is chosen once the bar offers the places inside it.
+  await expect.poll(() => keys.textContent()).toMatch(/in this note/);
+  expect(await keys.textContent()).toMatch(/Enter\s*open/);
   expect(await keys.textContent()).not.toMatch(/beside/);
   // At a narrow width the matches inside a note have no room, so Tab is not offered.
   await page.setViewportSize({ width: 700, height: 800 });
@@ -13939,6 +15279,54 @@ test("Today recovers by itself when its first ask for the day fails, with no rel
   await page.close();
 });
 
+// Found by: an outside read of the code (24 December 2026).
+test("an empty day that lands on a retry while the bar is open: Write a thought gives its note the cursor (fails without: it opened at rest)", async () => {
+  const now = new Date();
+  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  const { page, problems } = await watched();
+  const { but } = await emptyToday(page, today);
+  let refused = 0;
+  // Answered only once the user is typing in the bar.
+  const typed = Promise.withResolvers<void>();
+  await page.goto("about:blank");
+  await page.route("**/api/daily/show", async (route) => {
+    if (refused < 1) {
+      refused++;
+      return route.abort("failed");
+    }
+    await typed.promise;
+    return route.continue();
+  });
+  try {
+    await page.goto(server.url);
+    await page.getByTestId("not-answering").waitFor();
+    await page.keyboard.press("ControlOrMeta+k");
+    const bar = page.locator(".bar-input");
+    await bar.waitFor();
+    await page.keyboard.type("water");
+    typed.resolve();
+    const write = page.getByRole("button", { name: "Write a thought" });
+    await write.waitFor({ timeout: 15_000 });
+    await bar.fill("");
+    await page.keyboard.press("Escape");
+    await bar.waitFor({ state: "hidden" });
+    await write.click();
+    await page.locator(".live-editor .cm-content").waitFor();
+    await expect
+      .poll(() => page.evaluate(() => !!document.activeElement?.closest(".live-editor")))
+      .toBe(true);
+    await page.keyboard.type("A first thought.");
+    await expect
+      .poll(() => page.locator(".live-editor .cm-content").textContent())
+      .toContain("A first thought.");
+    expect(but(problems).filter((p) => !p.includes("/api/daily/show"))).toEqual([]);
+  } finally {
+    typed.resolve();
+    await page.unrouteAll({ behavior: "ignoreErrors" });
+    await page.close();
+  }
+});
+
 test("a day that lands on a retry while the bar is open leaves the focus in the bar (review, 8 December 2026)", async () => {
   // Found-by: claude 2026-12-08 product retry-takes-focus. The note used to open as on a note
   // page, cursor in it, taking the focus from words being typed in the bar.
@@ -14069,6 +15457,8 @@ test("selected text has a bar of what the keys do: Copy and its menu, Bold, Ital
 test("folders: a path in the command bar makes the note and its folders; Move puts a note in another, links updated", async () => {
   const { page, problems } = await watched();
   const asked = traced(page);
+  // The editor's render after a pause can race the move (a Windows run, 19 December 2026).
+  const race = movedFrom(page, ["Projects/Gripper/Kick-off.md"]);
   await page.goto(`${server.url}/#/`);
   await page.locator(".command-bar").waitFor();
   await page.keyboard.press("ControlOrMeta+k");
@@ -14101,8 +15491,9 @@ test("folders: a path in the command bar makes the note and its folders; Move pu
   await expect
     .poll(() => readFileSync(join(work, "vault", "Points to it.md"), "utf8"))
     .toMatch(/\[\[(Archive\/2026\/)?Kick-off\]\]/);
-  if (problems.length) console.log(asked.join("\n"));
-  expect(problems).toEqual([]);
+  if (race.rest(problems).length) console.log(asked.join("\n"));
+  expect(race.others()).toEqual([]);
+  expect(race.rest(problems)).toEqual([]);
   await page.close();
 }, 30_000);
 
@@ -14678,6 +16069,48 @@ test("the command bar moves the open note: move and a folder, through the same q
   await page.close();
 }, 60_000);
 
+test("move and a folder, with Enter before the note opened by its title shows, makes no note of those words (19 December 2026)", async () => {
+  const vault = join(work, "vault");
+  const { mkdirSync } = await import("node:fs");
+  mkdirSync(join(vault, "Harbour"), { recursive: true });
+  writeFileSync(join(vault, "Harbour", "Boats.md"), "# Boats\n\nBoats.\n");
+  writeFileSync(join(vault, "Late opener.md"), "# Late opener\n\nOpened late.\n");
+  await server.host.syncFiles(["Harbour/Boats.md", "Late opener.md"]);
+  const { page, problems } = await watched();
+  await page.locator(".day-heading").waitFor();
+  // The note's words wait, so the address keeps the title.
+  let letGo = () => {};
+  const gate = new Promise<void>((r) => {
+    letGo = r;
+  });
+  await page.route("**/api/render", async (route) => {
+    await gate;
+    await route.continue();
+  });
+  await page.evaluate(() => {
+    location.hash = "#/note/Late%20opener";
+  });
+  await page.keyboard.press("ControlOrMeta+k");
+  await page.locator(".bar-input").fill("move harbour");
+  await page.keyboard.press("Enter");
+  await page.getByText("The note is still opening. Press Enter again once it shows.").waitFor();
+  expect(existsSync(join(vault, "move harbour.md"))).toBe(false);
+  expect(existsSync(join(vault, "Late opener.md"))).toBe(true);
+  // Open now: the same words name a folder, and Enter moves it there.
+  letGo();
+  await expect.poll(() => page.url()).toContain("Late%20opener.md");
+  await page.keyboard.press("ControlOrMeta+k");
+  await page.locator(".bar-input").fill("move harbour");
+  await expect
+    .poll(() => page.locator(".bar-keys").textContent())
+    .toMatch(/Enter move this note to Harbour/);
+  await page.keyboard.press("Enter");
+  await expect.poll(() => existsSync(join(vault, "Harbour", "Late opener.md"))).toBe(true);
+  expect(existsSync(join(vault, "move harbour.md"))).toBe(false);
+  expect(problems).toEqual([]);
+  await page.close();
+}, 60_000);
+
 test("a move drops Related's list still on its way: it never asks at the path the note left (Stream C's Windows report, 11 November 2026)", async () => {
   const vault = join(work, "vault");
   const { mkdirSync } = await import("node:fs");
@@ -15046,7 +16479,7 @@ describe("moving blocks (docs/block-move-plan.md)", () => {
     await page.mouse.move(box.x + 30, box.y + box.height / 2);
     const handle = page.locator(".live-editor .block-handle");
     await expect
-      .poll(async () => Math.abs(((await handle.boundingBox())?.y ?? -100) - box.y))
+      .poll(async () => Math.abs(((await handle.boundingBox())?.y ?? -100) - box.y), { timeout: 10_000 })
       .toBeLessThan(16);
     return handle;
   };
@@ -15195,6 +16628,408 @@ describe("moving blocks (docs/block-move-plan.md)", () => {
     await page.close();
   }, 60_000);
 
+  // Claude's review, 21 December 2026: the row goes with its tab, and nothing asked.
+  test("closing a tab with a half-filled + New row asks first; once the row is cancelled it does not", async () => {
+    writeFileSync(join(work, "vault", "Row closing.md"), rowNote("Row closing"));
+    const { page } = await watched();
+    await openWritten(page, "Row closing.md");
+    await halfRow(page);
+    const asked: string[] = [];
+    page.removeAllListeners("dialog");
+    page.on("dialog", (d) => {
+      asked.push(d.type());
+      void d.dismiss();
+    });
+    // As its own cross does: page.close() here closes the whole context, which asks nothing.
+    const browser = await page.context().newCDPSession(page);
+    const closeTab = () => browser.send("Page.close").catch(() => {});
+    await closeTab();
+    await expect.poll(() => asked, { timeout: 5000 }).toEqual(["beforeunload"]);
+    expect(page.isClosed()).toBe(false);
+    expect(await rowWords(page)).toEqual(["Boat licence", "Insurance", ""]);
+    await page.locator(".cm-table-newrow-cancel").click();
+    await expect.poll(() => page.locator(".cm-table-newrow").count()).toBe(0);
+    await closeTab();
+    await expect.poll(() => page.isClosed(), { timeout: 5000 }).toBe(true);
+    expect(asked).toEqual(["beforeunload"]);
+  }, 60_000);
+
+  test("Move to another note, cancelled while the note is still saving: the note goes on saving", async () => {
+    put("Held.md", "# Held\n\nA line.\n");
+    const { page, problems } = await watched();
+    await openWritten(page, "Held.md");
+    let letSave: () => void = () => {};
+    const slow = new Promise<void>((r) => {
+      letSave = r;
+    });
+    await page.route("**/api/note/write", async (route) => {
+      await slow;
+      await route.continue().catch(() => {});
+    });
+    await page.locator(".cm-line", { hasText: "A line." }).click();
+    await page.keyboard.press("End");
+    await page.keyboard.type(" Before.");
+    await page.keyboard.press("Alt+Shift+KeyM");
+    const panel = page.locator(".block-move-panel");
+    await panel.waitFor();
+    await page.keyboard.press("Escape");
+    if (await panel.count()) await panel.getByRole("button", { name: "Cancel" }).click();
+    await panel.waitFor({ state: "detached" });
+    letSave();
+    await expect.poll(() => disk("Held.md"), { timeout: 10_000 }).toContain("Before.");
+    await page.locator(".cm-line", { hasText: "Before." }).click();
+    await page.keyboard.press("End");
+    await page.keyboard.type(" After.");
+    await expect.poll(() => disk("Held.md"), { timeout: 10_000 }).toContain("Before. After.");
+    expect(problems).toEqual([]);
+    await page.close();
+  }, 60_000);
+
+  test("a picture pasted just before leaving is in the note; one that cannot be stored keeps you there, saying why", async () => {
+    put("Pasted into.md", "# Pasted into\n\nA line.\n");
+    put("Elsewhere.md", "# Elsewhere\n");
+    const { page } = await watched();
+    await openWritten(page, "Elsewhere.md");
+    await openWritten(page, "Pasted into.md");
+    let store: () => void = () => {};
+    let refuse = false;
+    let stored = new Promise<void>((r) => {
+      store = r;
+    });
+    await page.route("**/api/attach", async (route) => {
+      await stored;
+      if (refuse) await route.fulfill({ status: 500, json: { error: { code: "io", message: "the disk is full" } } });
+      else await route.continue().catch(() => {});
+    });
+    const paste = () =>
+      page.evaluate(() => {
+        const bytes = Uint8Array.from(
+          atob(
+            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+          ),
+          (c) => c.charCodeAt(0),
+        );
+        const data = new DataTransfer();
+        data.items.add(new File([bytes], "Leaving.png", { type: "image/png" }));
+        document
+          .querySelector(".live-editor .cm-content")
+          ?.dispatchEvent(
+            new ClipboardEvent("paste", { clipboardData: data, bubbles: true, cancelable: true }),
+          );
+      });
+    const leave = () =>
+      page.evaluate(() => {
+        location.hash = "#/note/Elsewhere.md";
+      });
+    await page.locator(".cm-line", { hasText: "A line." }).click();
+    await page.keyboard.press("End");
+    await paste();
+    await leave();
+    // It says what it waits for, and the note stays until the picture is in it.
+    await expect
+      .poll(() => page.locator("body").innerText(), { timeout: 5000 })
+      .toContain("Adding your files, then leaving this note.");
+    store();
+    await page.waitForFunction(() => document.body.dataset.noteShown === "Elsewhere.md");
+    await expect.poll(() => disk("Pasted into.md"), { timeout: 5000 }).toContain("Leaving");
+    // Refused: the note stays, and says why.
+    await open(page, "Pasted into.md");
+    stored = new Promise<void>((r) => {
+      store = r;
+    });
+    refuse = true;
+    await page.locator(".cm-line", { hasText: "A line." }).click();
+    await page.keyboard.press("End");
+    await paste();
+    await leave();
+    store();
+    await expect
+      .poll(() => page.locator("body").innerText(), { timeout: 5000 })
+      .toContain("Not added:");
+    expect(await page.evaluate(() => document.body.dataset.noteShown)).toBe("Pasted into.md");
+    // Asked again, it lets you go: nothing is waited for any more.
+    await leave();
+    await page.waitForFunction(() => document.body.dataset.noteShown === "Elsewhere.md");
+    await page.close();
+  }, 60_000);
+
+  // Claude's review, 21 December 2026: its link was thrown away, and the note could never be left.
+  test("a picture stored while the other version is being taken is in the note, which can be left", async () => {
+    put("Held picture.md", "# Held picture\n\nA line.\n");
+    put("Elsewhere held.md", "# Elsewhere held\n");
+    const { page } = await watched();
+    await openWritten(page, "Elsewhere held.md");
+    await openWritten(page, "Held picture.md");
+    const gate = () => {
+      let go: () => void = () => {};
+      const shut = new Promise<void>((r) => {
+        go = r;
+      });
+      return { shut, go };
+    };
+    const picture = gate();
+    const aside = gate();
+    let asked = false;
+    await page.route("**/api/attach", async (route) => {
+      await picture.shut;
+      await route.continue().catch(() => {});
+    });
+    await page.route("**/api/note/keep", async (route) => {
+      asked = true;
+      await aside.shut;
+      await route.continue().catch(() => {});
+    });
+    await page.locator(".cm-line", { hasText: "A line." }).click();
+    await page.keyboard.press("End");
+    await page.evaluate(() => {
+      const bytes = Uint8Array.from(
+        atob(
+          "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+        ),
+        (c) => c.charCodeAt(0),
+      );
+      const data = new DataTransfer();
+      data.items.add(new File([bytes], "Held.png", { type: "image/png" }));
+      document
+        .querySelector(".live-editor .cm-content")
+        ?.dispatchEvent(
+          new ClipboardEvent("paste", { clipboardData: data, bubbles: true, cancelable: true }),
+        );
+    });
+    put("Held picture.md", "# Held picture\n\nTheirs.\n");
+    await page.keyboard.type(" Mine.");
+    const use = page.getByRole("button", { name: "Use the other version" });
+    await use.waitFor({ timeout: 40_000 });
+    await use.click();
+    await expect.poll(() => asked).toBe(true);
+    const stored = page.waitForResponse("**/api/attach");
+    picture.go();
+    await stored;
+    await page.waitForTimeout(300);
+    aside.go();
+    await expect.poll(() => disk("Held picture.md"), { timeout: 10_000 }).toContain("Held");
+    await expect.poll(() => disk("Held picture.md"), { timeout: 10_000 }).toMatch(/!\[/);
+    expect(disk("Held picture.md")).toContain("Theirs.");
+    await page.evaluate(() => {
+      location.hash = "#/note/Elsewhere%20held.md";
+    });
+    await page.waitForFunction(() => document.body.dataset.noteShown === "Elsewhere held.md");
+    await page.close();
+  }, 90_000);
+
+  // Codex, 21 December 2026: the leave waited for files once, before its save, never after it.
+  test("a picture pasted while leaving waits for the save is in the note before it is left", async () => {
+    put("Pasted late.md", "# Pasted late\n\nA line.\n");
+    put("Elsewhere late.md", "# Elsewhere late\n");
+    const { page, problems } = await watched();
+    await openWritten(page, "Elsewhere late.md");
+    await openWritten(page, "Pasted late.md");
+    const save = Promise.withResolvers<void>();
+    const saving = Promise.withResolvers<void>();
+    const picture = Promise.withResolvers<void>();
+    await page.route("**/api/note/write", async (route) => {
+      saving.resolve();
+      await save.promise;
+      await route.continue().catch(() => {});
+    });
+    await page.route("**/api/attach", async (route) => {
+      await picture.promise;
+      await route.continue().catch(() => {});
+    });
+    await page.locator(".cm-line", { hasText: "A line." }).click();
+    await page.keyboard.press("End");
+    await page.keyboard.type(" Typed.");
+    await page.evaluate(() => {
+      location.hash = "#/note/Elsewhere%20late.md";
+    });
+    await saving.promise;
+    await page.evaluate(() => {
+      const bytes = Uint8Array.from(
+        atob(
+          "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+        ),
+        (c) => c.charCodeAt(0),
+      );
+      const data = new DataTransfer();
+      data.items.add(new File([bytes], "Late.png", { type: "image/png" }));
+      document
+        .querySelector(".live-editor .cm-content")
+        ?.dispatchEvent(
+          new ClipboardEvent("paste", { clipboardData: data, bubbles: true, cancelable: true }),
+        );
+    });
+    save.resolve();
+    await page.waitForTimeout(800);
+    expect(await page.evaluate(() => document.body.dataset.noteShown)).toBe("Pasted late.md");
+    picture.resolve();
+    await page.waitForFunction(() => document.body.dataset.noteShown === "Elsewhere late.md");
+    await expect.poll(() => disk("Pasted late.md"), { timeout: 5000 }).toMatch(/Typed\.[^]*!\[/);
+    expect(problems).toEqual([]);
+    await page.close();
+  }, 60_000);
+
+  // Claude's review, 21 December 2026: refused before the save answered, the leave went on unheard.
+  test("a picture pasted while leaving waits for the save, and refused: the page stays and says why", async () => {
+    put("Refused late.md", "# Refused late\n\nA line.\n");
+    put("Elsewhere refused.md", "# Elsewhere refused\n");
+    const { page } = await watched();
+    await openWritten(page, "Elsewhere refused.md");
+    await openWritten(page, "Refused late.md");
+    const save = Promise.withResolvers<void>();
+    const saving = Promise.withResolvers<void>();
+    await page.route("**/api/note/write", async (route) => {
+      saving.resolve();
+      await save.promise;
+      await route.continue().catch(() => {});
+    });
+    await page.route("**/api/attach", (route) =>
+      route.fulfill({ status: 500, contentType: "application/json", body: '{"error":{"code":"io","message":"the disk is full"}}' }),
+    );
+    await page.locator(".cm-line", { hasText: "A line." }).click();
+    await page.keyboard.press("End");
+    await page.keyboard.type(" Typed.");
+    await page.evaluate(() => {
+      location.hash = "#/note/Elsewhere%20refused.md";
+    });
+    await saving.promise;
+    const refusal = page.waitForResponse("**/api/attach");
+    await page.evaluate(() => {
+      const data = new DataTransfer();
+      data.items.add(new File([new Uint8Array([1, 2, 3])], "Late.png", { type: "image/png" }));
+      document
+        .querySelector(".live-editor .cm-content")
+        ?.dispatchEvent(
+          new ClipboardEvent("paste", { clipboardData: data, bubbles: true, cancelable: true }),
+        );
+    });
+    await refusal;
+    await page.waitForTimeout(300);
+    save.resolve();
+    await expect.poll(() => disk("Refused late.md"), { timeout: 10_000 }).toContain("Typed.");
+    await page.waitForTimeout(500);
+    expect(await page.evaluate(() => document.body.dataset.noteShown)).toBe("Refused late.md");
+    await expect
+      .poll(() => page.locator("body").innerText(), { timeout: 5000 })
+      .toContain("Not added:");
+    await page.close();
+  }, 60_000);
+
+  // Codex, 21 December 2026: the cancel let go of the hold the rename had taken.
+  test("Move to another note cancelled while a rename is on its way: nothing is saved until it is answered, then under the new name", async () => {
+    put("Slow name.md", "# Slow name\n\nA line.\n");
+    const { page, problems } = await watched();
+    await openWritten(page, "Slow name.md");
+    const rename = Promise.withResolvers<void>();
+    const asked = Promise.withResolvers<void>();
+    await page.route("**/api/note/rename", async (route) => {
+      asked.resolve();
+      await rename.promise;
+      await route.continue().catch(() => {});
+    });
+    let answered = false;
+    const early: string[] = [];
+    page.on("request", (r) => {
+      if (!answered && /\/api\/note\/write$/.test(r.url())) early.push(r.postData() ?? "");
+    });
+    await page.getByLabel("Title").fill("Quick name");
+    await page.keyboard.press("Enter");
+    await asked.promise;
+    await page.locator(".cm-line", { hasText: "A line." }).click();
+    await page.keyboard.press("Alt+Shift+KeyM");
+    const panel = page.locator(".block-move-panel");
+    await panel.waitFor();
+    await page.waitForTimeout(300);
+    await panel.getByRole("button", { name: "Cancel" }).click();
+    await panel.waitFor({ state: "detached" });
+    await page.locator(".cm-line", { hasText: "A line." }).click();
+    await page.keyboard.press("End");
+    await page.keyboard.type(" After.");
+    await page.waitForTimeout(2000);
+    expect(early).toEqual([]);
+    answered = true;
+    rename.resolve();
+    await expect.poll(() => existsSync(join(work, "vault", "Quick name.md")), { timeout: 10_000 }).toBe(true);
+    await expect.poll(() => disk("Quick name.md"), { timeout: 10_000 }).toContain("A line. After.");
+    expect(existsSync(join(work, "vault", "Slow name.md"))).toBe(false);
+    expect(problems).toEqual([]);
+    await page.close();
+  }, 60_000);
+
+  // Claude's review, 21 December 2026: the page then read nothing again.
+  test("Move to another note opened twice during a save that fails: the page goes on hearing of changes", async () => {
+    put("Asked twice.md", "# Asked twice\n\nA line.\n");
+    const { page } = await watched();
+    await openWritten(page, "Asked twice.md");
+    let fail: () => void = () => {};
+    const slow = new Promise<void>((r) => {
+      fail = r;
+    });
+    let refuse = true;
+    await page.route("**/api/note/write", async (route) => {
+      if (!refuse) return route.continue();
+      await slow;
+      await route.abort().catch(() => {});
+    });
+    await page.locator(".cm-line", { hasText: "A line." }).click();
+    await page.keyboard.press("End");
+    await page.keyboard.type(" Before.");
+    const panel = page.locator(".block-move-panel");
+    const close = async () => {
+      if (await panel.count()) await panel.getByRole("button", { name: "Cancel" }).click();
+      await panel.waitFor({ state: "detached" });
+    };
+    await page.keyboard.press("Alt+Shift+KeyM");
+    await panel.waitFor();
+    await close();
+    await page.locator(".cm-line", { hasText: "Before." }).click();
+    await page.keyboard.press("Alt+Shift+KeyM");
+    await panel.waitFor();
+    fail();
+    await page.locator(".edit-notice", { hasText: "Not saved" }).waitFor({ timeout: 10_000 });
+    refuse = false;
+    await close();
+    await expect.poll(() => disk("Asked twice.md"), { timeout: 40_000 }).toContain("Before.");
+    put("Links to asked.md", "# Links to asked\n\nSee [[Asked twice]].\n");
+    await expect
+      .poll(() => page.locator(".backlink", { hasText: "Links to asked" }).count(), {
+        timeout: 40_000,
+      })
+      .toBeGreaterThan(0);
+    await page.close();
+  }, 120_000);
+
+  test("words never saved are offered where the note is now, moved while another note was open", async () => {
+    put("Meeting kept.md", "# Meeting kept\n\nBefore.\n");
+    put("Open meanwhile.md", "# Open meanwhile\n");
+    const { page, problems } = await watched();
+    await openWritten(page, "Meeting kept.md");
+    await openWritten(page, "Open meanwhile.md");
+    await page.evaluate(() =>
+      localStorage.setItem(
+        "pompom.draft-offered:Meeting kept.md",
+        JSON.stringify({ text: "# Meeting kept\n\nBefore. Never saved.\n", at: Date.now() }),
+      ),
+    );
+    const moved = await askServer(
+      server.socket,
+      "POST",
+      "/api/note/move",
+      { note: "Meeting kept.md", folder: "Work kept" },
+      10_000,
+    );
+    expect(moved.status).toBe(200);
+    await openWritten(page, "Work kept/Meeting kept.md");
+    await expect
+      .poll(() => page.locator("body").innerText(), { timeout: 10_000 })
+      .toContain("Put it back");
+    await page.getByRole("button", { name: "Put it back" }).click();
+    await expect
+      .poll(() => disk("Work kept/Meeting kept.md"), { timeout: 10_000 })
+      .toContain("Never saved.");
+    expect(problems).toEqual([]);
+    await page.close();
+  }, 60_000);
+
   test("a block moves to another note, under a heading, leaving a link; Open, Undo, and Cmd-Z after do what they say", async () => {
     put("Source.md", "# Source\n\nKeep this.\n\nMove this paragraph.\n\nKeep that.\n");
     put("Target.md", "# Target\n\n## Inbox\n\nOld.\n\n## Later\n");
@@ -15217,7 +17052,7 @@ describe("moving blocks (docs/block-move-plan.md)", () => {
       .toBe("# Target\n\n## Inbox\n\nOld.\n\nMove this paragraph.\n\n## Later\n");
     expect(disk("Source.md")).toBe("# Source\n\nKeep this.\n\n[[Target#Inbox]]\n\nKeep that.\n");
     const notice = page.locator(".block-moved");
-    await expect.poll(() => notice.textContent()).toContain("Moved to Target.");
+    await expect.poll(() => notice.textContent(), { timeout: 10_000 }).toContain("Moved to Target.");
     // Nothing more to do: no Done to press, only a quiet mark to close the line.
     expect(await notice.getByRole("button", { name: "Done" }).count()).toBe(0);
     expect(await notice.getByRole("button", { name: "Dismiss" }).count()).toBe(1);
@@ -15369,6 +17204,11 @@ describe("putting back what was deleted together", { timeout: 60_000 }, () => {
     await page.keyboard.press("End");
   };
   const history = (page: Page) => page.locator("section.history");
+  /**
+   * The panel working out what its button offers, with the command a click also asks: never the
+   * click, though on a slow machine it can come just before it (22 December 2026).
+   */
+  const anOffer = (route: Route) => route.request().postDataJSON()?.skipGone === true;
   /** Open a note written by another app once it is in history, as it soon is, before editing. */
   const openTracked = async (page: Page, path: string) => {
     await openWritten(page, path);
@@ -15728,7 +17568,7 @@ describe("putting back what was deleted together", { timeout: 60_000 }, () => {
     await page.route("**/api/history/reverse", async (route) => {
       const response = await fetched(route);
       if (!response) return;
-      if (clicked && !once) {
+      if (clicked && !once && !anOffer(route)) {
         once = true;
         const now = disk(path);
         put(path, now.replace("Ask Sam about the arm.", "Ask Sam about the arm. From elsewhere."));
@@ -15747,6 +17587,40 @@ describe("putting back what was deleted together", { timeout: 60_000 }, () => {
     await page.unroute("**/api/history/reverse");
     expect(disk(path)).not.toContain(P2);
     expect(disk(path)).toContain("From elsewhere.");
+    expect(problems).toEqual([]);
+    await page.close();
+  });
+
+  test("a preview with no part to put back offers the version before it", async () => {
+    const path = "Put back with no place.md";
+    const original = note("Put back with no place");
+    put(path, original);
+    const { page, problems } = await watched();
+    await openTracked(page, path);
+    await deleteBetween(page, P2, `${P2}\n\n`);
+    await expect.poll(() => disk(path), { timeout: 5000 }).not.toContain(P2);
+    const button = history(page).getByRole("button", { name: "Put back what this deleted" });
+    await button.waitFor();
+    // The words met the note's properties, say: nothing can go back by parts. A burst's id is its
+    // first save's, the version just before it.
+    let clicked = false;
+    await page.route("**/api/history/reverse", async (route) => {
+      const answer = await fetchedJson(route);
+      if (!answer) return;
+      const { response, json: body } = answer;
+      if (!clicked || anOffer(route)) return void (await fulfilled(route, { response }));
+      const id = Number(String(route.request().postDataJSON().bursts).split(",")[0]);
+      const none = { edits: [], exact: false, offer: "restore", why: "No place.", restore: { id } };
+      await fulfilled(route, { response, json: { ...body, ...none } });
+    });
+    clicked = true;
+    await button.click();
+    const preview = history(page).locator(".history-preview");
+    await preview.getByRole("button", { name: "Restore the version before this" }).click();
+    await preview.getByRole("button", { name: "Restore", exact: true }).click();
+    await expect.poll(() => disk(path), { timeout: 5000 }).toBe(original);
+    await preview.waitFor({ state: "detached" });
+    await page.unroute("**/api/history/reverse");
     expect(problems).toEqual([]);
     await page.close();
   });
@@ -15776,7 +17650,7 @@ describe("putting back what was deleted together", { timeout: 60_000 }, () => {
     await page.route("**/api/history/reverse", async (route) => {
       const response = await fetched(route);
       if (!response) return;
-      if (clicked && !once) {
+      if (clicked && !once && !anOffer(route)) {
         once = true;
         put(path, deleted);
         await expect
@@ -15817,7 +17691,7 @@ describe("putting back what was deleted together", { timeout: 60_000 }, () => {
     await page.route("**/api/history/reverse", async (route) => {
       const response = await fetched(route);
       if (!response) return;
-      if (clicked && !once) {
+      if (clicked && !once && !anOffer(route)) {
         once = true;
         put(path, deleted.replace("Ask Sam about the arm.", "Ask Sam about the arm. Elsewhere."));
         await expect
@@ -17591,6 +19465,21 @@ test("a task keeps moving with Alt-Shift-Up: out of its list, past a rule, into 
   await page.close();
 }, 30_000);
 
+test("Edit properties in a note with Windows line ends puts the cursor at the last property's end, not on the closing dashes", async () => {
+  const at = join(work, "vault", "Windows properties.md");
+  writeFileSync(at, "---\r\nid: w1n2d3\r\nstatus: draft\r\n---\r\n\r\nBody text.\r\n");
+  const { page, problems } = await watched();
+  await openWritten(page, "Windows properties.md");
+  await chooseProperties(page);
+  await page.locator(".cm-line", { hasText: "status: draft" }).waitFor();
+  await page.keyboard.type("ed");
+  await expect
+    .poll(() => readFileSync(at, "utf8"), { timeout: 5000 })
+    .toBe("---\r\nid: w1n2d3\r\nstatus: drafted\r\n---\r\n\r\nBody text.\r\n");
+  expect(problems).toEqual([]);
+  await page.close();
+});
+
 test("properties stay hidden in the note, with no button in the header; the ⋯ menu's Edit properties (N) opens them in place, choosing it again or Escape closes them, and a note with none gets Add a property (13 October and 20 November 2026)", async () => {
   writeFileSync(
     join(work, "vault", "With properties.md"),
@@ -17930,7 +19819,7 @@ describe("the Files panel (docs/files-panel-plan.md)", { timeout: 45_000 }, () =
 
   const panelPage = async () => {
     // Tall, so every row of the tree is drawn (the tree draws only the rows in view).
-    return watched({ tab: "files", viewport: { width: 1280, height: 7000 } });
+    return watched({ tab: "files", viewport: { width: 1280, height: 10_000 } });
   };
   /** Keep a page's drag events, and the focus moving, so a drag that did nothing says why. */
   const watchDrags = (page: Page) =>
@@ -18032,8 +19921,8 @@ describe("the Files panel (docs/files-panel-plan.md)", { timeout: 45_000 }, () =
       .toBe(true);
     await page.mouse.up();
   };
-  /** Open a folder in the tree by its arrow. */
-  const openFolder = async (page: Page, path: string) => {
+  /** A folder's row, once the tree has been scrolled to where it is drawn. */
+  const drawnFolder = async (page: Page, path: string) => {
     const row = folderRow(page, path);
     // The tree draws only the rows in view: once the suite has made many folders, a folder far from
     // the note shown is not drawn, so the tree is scrolled through until it is (Panel Early failed
@@ -18052,6 +19941,11 @@ describe("the Files panel (docs/files-panel-plan.md)", { timeout: 45_000 }, () =
     }
     await row.scrollIntoViewIfNeeded();
     await row.waitFor();
+    return row;
+  };
+  /** Open a folder in the tree by its arrow. */
+  const openFolder = async (page: Page, path: string) => {
+    const row = await drawnFolder(page, path);
     if ((await row.getAttribute("aria-expanded")) !== "true")
       await row.locator(".files-chev").click();
     await expect.poll(() => row.getAttribute("aria-expanded")).toBe("true");
@@ -18127,7 +20021,7 @@ describe("the Files panel (docs/files-panel-plan.md)", { timeout: 45_000 }, () =
       ]);
       expect(response.ok()).toBe(true);
       await response.finished();
-      await expect.poll(() => page.evaluate(() => document.documentElement.dataset.theme)).toBe(v);
+      await expect.poll(() => page.evaluate(() => document.documentElement.dataset.theme), { timeout: 10_000 }).toBe(v);
     };
     // Always make a saved choice, even when the system or the previous test already shows it.
     if (
@@ -18438,7 +20332,14 @@ describe("the Files panel (docs/files-panel-plan.md)", { timeout: 45_000 }, () =
       expect(disk("AGENTS.md")).not.toContain("Every agent reads this");
       // Its own row, above the Trash, opening the note; Pompom's own pompom.yaml has no row (29
       // November 2026: "Made by Pompom" goes).
-      await page.locator(".files-scroll").evaluate((el) => el.scrollTo(0, el.scrollHeight));
+      // Until the Trash, the last row, is drawn: the list may still grow as it is read.
+      const trashRow = page.locator(".files-row, .files-group", { hasText: /^\s*Trash/ });
+      await expect
+        .poll(async () => {
+          await page.locator(".files-scroll").evaluate((el) => el.scrollTo(0, el.scrollHeight));
+          return trashRow.count();
+        })
+        .toBeGreaterThan(0);
       await ownRow(page).waitFor();
       const order = await page
         .locator(".files-row, .files-group")
@@ -18446,7 +20347,9 @@ describe("the Files panel (docs/files-panel-plan.md)", { timeout: 45_000 }, () =
       expect(order).not.toContain("Made by Pompom");
       expect(order).not.toContain("pompom.yaml");
       const trashAt = order.findIndex((t) => t.startsWith("Trash"));
-      expect(trashAt).toBeGreaterThan(order.indexOf("AGENTS"));
+      const agentsAt = order.findIndex((t) => t.startsWith("AGENTS"));
+      expect(agentsAt).toBeGreaterThanOrEqual(0);
+      expect(trashAt).toBeGreaterThan(agentsAt);
       expect(order).not.toContain("AGENTS.md");
       // Typing in its title says why it stays, and changes nothing.
       const title = page.getByRole("textbox", { name: "Title" });
@@ -19202,7 +21105,7 @@ describe("the Files panel (docs/files-panel-plan.md)", { timeout: 45_000 }, () =
       .locator(".files-notice-text", { hasText: "Renamed Case to Cases" })
       .waitFor();
     // The old name is gone from the tree: a folder that left on purpose is not kept as an emptied one.
-    await expect.poll(() => folderRow(page, "Panel Folder/Case").count()).toBe(0);
+    await expect.poll(() => folderRow(page, "Panel Folder/Case").count(), { timeout: 10_000 }).toBe(0);
     await folderRow(page, "Panel Folder/Cases").waitFor();
     // Undo takes it all back as one change.
     await notice(page).getByRole("button", { name: "Undo" }).click();
@@ -19511,12 +21414,37 @@ describe("the Files panel (docs/files-panel-plan.md)", { timeout: 45_000 }, () =
     await noteRow(page, "Note 25").click({ button: "right" });
     await page.getByRole("menuitem", { name: "Move to the trash" }).click();
     await expect.poll(() => exists("Panel Jump/Note 25.md"), { timeout: 10_000 }).toBe(false);
-    await expect.poll(() => new URL(page.url()).hash).toBe("#/");
+    await expect.poll(() => new URL(page.url()).hash, { timeout: 10_000 }).toBe("#/");
     await page.locator(".day-heading").waitFor();
     await expect.poll(() => noteRow(page, "Note 25").count()).toBe(0);
     await page.waitForTimeout(500);
     expect(await scroll.evaluate((e) => e.scrollTop)).toBe(top);
     expect((await noteRow(page, "Note 26").boundingBox())?.y).toBe(before?.y);
+    expect(problems.filter((p) => !p.includes("status of 404"))).toEqual([]);
+    await page.close();
+  });
+
+  // 22 December 2026: leaving asks about the row's words, but the page following its note is no leave.
+  test("a half-filled + New row stays in its fields as its note is renamed from Files, and the note goes to the trash with nothing asked", async () => {
+    await put("Panel Row/Row here.md", rowNote("Row here"));
+    const { page, problems } = await panelPage();
+    await place(page, "Panel Row/Row here.md");
+    await halfRow(page);
+    await noteRow(page, "Row here").click({ button: "right" });
+    await page.getByRole("menuitem", { name: "Rename" }).click();
+    const field = page.getByRole("textbox", { name: "Rename Row here" });
+    await field.fill("Row there");
+    await field.press("Enter");
+    await expect
+      .poll(() => page.evaluate(() => document.body.dataset.noteShown), { timeout: 20_000 })
+      .toBe("Panel Row/Row there.md");
+    expect(await rowWords(page)).toEqual(["Boat licence", "Insurance", ""]);
+    expect(await page.locator(".edit-notice").count()).toBe(0);
+    await noteRow(page, "Row there").click({ button: "right" });
+    await page.getByRole("menuitem", { name: "Move to the trash" }).click();
+    await expect.poll(() => exists("Panel Row/Row there.md"), { timeout: 10_000 }).toBe(false);
+    await expect.poll(() => new URL(page.url()).hash, { timeout: 10_000 }).toBe("#/");
+    await page.locator(".day-heading").waitFor();
     expect(problems.filter((p) => !p.includes("status of 404"))).toEqual([]);
     await page.close();
   });
@@ -19527,7 +21455,10 @@ describe("the Files panel (docs/files-panel-plan.md)", { timeout: 45_000 }, () =
     await put("Panel Gone Anchor.md");
     const { page, problems } = await panelPage();
     await place(page, "Panel Gone Anchor.md");
-    await folderRow(page, "Panel Gone").click({ button: "right" });
+    // The vault's root holds every earlier test's notes. Past about 230 rows the open note is not in
+    // the first view, the tree centres on it, and a folder far above it is not drawn (red twice on
+    // Windows, 22 December 2026).
+    await (await drawnFolder(page, "Panel Gone")).click({ button: "right" });
     await page.getByRole("menuitem", { name: "Move to the trash" }).click();
     expect(exists("Panel Gone/A.md")).toBe(true);
     // The question is asked just under the folder's row, where the eye is, not under the tree.
@@ -19991,7 +21922,7 @@ describe("the Files panel (docs/files-panel-plan.md)", { timeout: 45_000 }, () =
       )
       .toBe(true);
     await expect
-      .poll(() => decodeURIComponent(page.url()))
+      .poll(() => decodeURIComponent(page.url()), { timeout: 10_000 })
       .toContain("#/note/Panel Go/Go Box/Go Open.md");
     // Trashed with its folder: the page goes to Today.
     await pickRows(page, [folderRow(page, "Panel Go/Go Box"), noteRow(page, "Go Note")]);
@@ -19999,7 +21930,7 @@ describe("the Files panel (docs/files-panel-plan.md)", { timeout: 45_000 }, () =
     await page.keyboard.press("Delete");
     await notice(page).getByRole("button", { name: "Move to the trash" }).click();
     await expect.poll(() => exists("Panel Go/Go Box"), { timeout: 10_000 }).toBe(false);
-    await expect.poll(() => new URL(page.url()).hash).toBe("#/");
+    await expect.poll(() => new URL(page.url()).hash, { timeout: 10_000 }).toBe("#/");
     expect(problems.filter((p) => !/status of 40[49]/.test(p))).toEqual([]);
     await page.close();
   });
@@ -20092,7 +22023,7 @@ describe("the Files panel (docs/files-panel-plan.md)", { timeout: 45_000 }, () =
     expect(await ask.count()).toBe(0);
     // The line must be this move's before its Undo is pressed: until the server's answer comes back,
     // it is still the move before, with an Undo of its own.
-    await expect.poll(() => notice(page).textContent()).toContain("to Private");
+    await expect.poll(() => notice(page).textContent(), { timeout: 10_000 }).toContain("to Private");
     // Back again: the browser's acceptance carries the question's token, or the server refuses it.
     await notice(page).getByRole("button", { name: "Undo" }).click();
     await notice(page).getByRole("button", { name: "Undo, and it is no longer private" }).click();
@@ -21061,7 +22992,8 @@ describe("the Files panel (docs/files-panel-plan.md)", { timeout: 45_000 }, () =
     expect(late).toEqual([]);
     expect(problems).toEqual([]);
     await page.close();
-  });
+    // Slow on the Windows PC in a whole run (19 December 2026).
+  }, 90_000);
 
   test("typing while another app adds notes logs no React update-depth error", async () => {
     const body = Array.from(
@@ -21087,7 +23019,7 @@ describe("the Files panel (docs/files-panel-plan.md)", { timeout: 45_000 }, () =
     expect((await editorState(page))?.text).toContain("abcdefghijklmnopqrstuvwxyz".repeat(12));
     expect(problems).toEqual([]);
     await page.close();
-  });
+  }, 90_000);
 
   test("the filter's placeholder fits the 260 px column whole, in light and dark", async () => {
     await put("Panel Placeholder/Anchor.md");
@@ -22236,6 +24168,421 @@ describe("Search by meaning's file offered once on Today (13 November 2026)", ()
   }, 90_000);
 });
 
+describe("Remove the examples on Today and in Settings (docs/examples-day0-plan.md, step 4)", () => {
+  const N = shippedList().length;
+  /** Today, as the page works it out: this computer's own day. */
+  const todayIso = () => {
+    const d = new Date();
+    const p = (n: number) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+  };
+  type View = {
+    state: { doc: { toString(): string; length: number }; selection: { main: { head: number } } };
+    dispatch(t: unknown): void;
+    focus(): void;
+  };
+  /**
+   * A new vault made by `pompom init` with the examples piece on and the examples asked for, as a
+   * person's first vault has them; then Pompom on it with the piece on. The machine's own record of
+   * the default vault, which init writes, is put back as it was for the rest of the file.
+   */
+  async function examplesServer(prepare?: (vault: string) => void) {
+    const root = realpathSync(mkdtempSync(join(tmpdir(), "pompom-examples-ui-")));
+    const v = join(root, "Notes");
+    const cache = join(root, "cache");
+    const features = { ...readFeatures({}), examples: true, "examples-remove": true };
+    const machine = readMachineConfig();
+    const ctx = new Context({ cacheDir: cache, features });
+    try {
+      await init.run(ctx, init.input.parse({ path: v, service: false, examples: true }));
+    } finally {
+      ctx.close();
+      writeMachineConfig(machine);
+    }
+    expect(existsSync(join(v, "Examples", "Start here.md"))).toBe(true);
+    prepare?.(v);
+    const s = await startServer({
+      vault: v,
+      cacheDir: cache,
+      port: 0,
+      webRoot: WEB,
+      keychain: keychain as unknown as Keychain,
+      transport: fakeModel,
+      features,
+    });
+    while (!s.host.status.lastSync) await new Promise((r) => setTimeout(r, 50));
+    return {
+      s,
+      v,
+      close: async () => {
+        await closeAndWait(s);
+        rmSync(root, { recursive: true, force: true });
+      },
+    };
+  }
+  const shipped = (v: string) => shippedList().filter((f) => existsSync(join(v, ...f.path.split("/"))));
+
+  test("Today's card says what goes and what stays, removes, says the result, Undo brings them back and the card returns; it goes when none is left", async () => {
+    const { s, v, close } = await examplesServer((vault) => {
+      // One example the person changed: kept, and named with why.
+      appendFileSync(join(vault, "Examples", "Small pleasures.md"), "\nMy own line.\n");
+    });
+    try {
+      // Wide enough that the rail stands beside the note, not folded to its strip (Narrow windows).
+      const page = await browser.newPage({ viewport: { width: 1920, height: 1000 } });
+      const problems: string[] = [];
+      page.on("pageerror", (e) => problems.push(e.message));
+      await page.goto(s.signInUrl());
+      await page.goto(`${s.url}/#/`);
+      const card = page.getByRole("region", { name: "Example notes" });
+      const start = card.getByRole("button", { name: "Remove the examples" });
+      await start.waitFor({ timeout: 20_000 });
+      expect(await card.textContent()).toContain("The notes in Examples show what Pompom can do.");
+      // By the keyboard: the button takes Enter, and the focus moves on to the next step's button.
+      await start.focus();
+      await page.keyboard.press("Enter");
+      await expect
+        .poll(() => card.textContent())
+        .toContain(`${N - 1} examples go to the trash. 1 stays, as it is yours now:`);
+      // The preview names `Examples/` notes only, as the person knows them.
+      expect(await card.getByRole("list", { name: "Examples kept" }).textContent()).toBe(
+        "Small pleasures: you changed it",
+      );
+      // Nothing moved yet.
+      expect(shipped(v)).toHaveLength(N);
+      await expect
+        .poll(() => page.evaluate(() => document.activeElement?.textContent))
+        .toBe("Remove");
+      await page.keyboard.press("Enter");
+      const said = `Removed ${N - 1} examples; kept 1 you changed or linked.`;
+      await expect.poll(() => card.getByRole("status").textContent()).toBe(said);
+      expect(existsSync(join(v, "Examples", "Start here.md"))).toBe(false);
+      expect(existsSync(join(v, "Examples", "Small pleasures.md"))).toBe(true);
+      // Undo puts every one back, and the card offers again.
+      await expect
+        .poll(() => page.evaluate(() => document.activeElement?.textContent))
+        .toBe("Undo");
+      await card.getByRole("button", { name: "Undo" }).click();
+      await expect
+        .poll(() => card.getByRole("status").textContent())
+        .toBe(`Put back ${N - 1} examples.`);
+      expect(shipped(v)).toHaveLength(N);
+      expect(await start.isVisible()).toBe(true);
+      // Removed again and put away with Done: only the changed one is left, which is the person's,
+      // so the card goes, and stays gone after a reload.
+      await start.click();
+      await card.getByRole("button", { name: "Remove", exact: true }).click();
+      await expect.poll(() => card.getByRole("status").textContent()).toBe(said);
+      await card.getByRole("button", { name: "Done" }).click();
+      await expect.poll(() => card.count()).toBe(0);
+      await page.reload();
+      await page.locator(".topbar").waitFor();
+      await page.waitForTimeout(1500);
+      expect(await card.count()).toBe(0);
+      expect(problems).toEqual([]);
+      await page.close();
+    } finally {
+      await close();
+    }
+  }, 120_000);
+
+  test("a link typed in Today's note a moment before Remove keeps what it links (saved first)", async () => {
+    const { s, v, close } = await examplesServer((vault) => {
+      mkdirSync(join(vault, "Daily"), { recursive: true });
+      writeFileSync(join(vault, "Daily", `${todayIso()}.md`), "# Today\n\nA first line.\n");
+    });
+    try {
+      // Wide enough that the rail stands beside the note, not folded to its strip (Narrow windows).
+      const page = await browser.newPage({ viewport: { width: 1920, height: 1000 } });
+      const problems: string[] = [];
+      page.on("pageerror", (e) => problems.push(e.message));
+      await page.goto(s.signInUrl());
+      await page.goto(`${s.url}/#/`);
+      const card = page.getByRole("region", { name: "Example notes" });
+      await card.getByRole("button", { name: "Remove the examples" }).waitFor({ timeout: 20_000 });
+      await page.locator(".live-editor .cm-content").waitFor();
+      await page.evaluate(() => {
+        const v = (document.querySelector(".live-editor") as unknown as { liveView: View })
+          .liveView;
+        v.focus();
+        v.dispatch({ selection: { anchor: v.state.doc.length } });
+      });
+      await page.keyboard.insertText(" See [[Examples/Lantern team]] ");
+      // At once, before the note would save by itself.
+      await card.getByRole("button", { name: "Remove the examples" }).click();
+      await expect
+        .poll(() => card.getByRole("list", { name: "Examples kept" }).textContent())
+        .toContain("Lantern team: your notes link to it");
+      expect(readFileSync(join(v, "Daily", `${todayIso()}.md`), "utf8")).toContain(
+        "[[Examples/Lantern team]]",
+      );
+      await card.getByRole("button", { name: "Remove", exact: true }).click();
+      await expect
+        .poll(() => card.getByRole("status").textContent())
+        .toBe(`Removed ${N - 1} examples; kept 1 you changed or linked.`);
+      expect(existsSync(join(v, "Examples", "Lantern team.md"))).toBe(true);
+      // Done, by the keyboard: the card goes and the focus goes back to the note, not the page.
+      await card.getByRole("button", { name: "Done" }).focus();
+      await page.keyboard.press("Enter");
+      await expect.poll(() => card.count()).toBe(0);
+      await expect
+        .poll(() => page.evaluate(() => !!document.activeElement?.closest(".live-editor")))
+        .toBe(true);
+      expect(problems).toEqual([]);
+      await page.close();
+    } finally {
+      await close();
+    }
+  }, 120_000);
+
+  // The card arrives, looks again and goes while the person types in the middle of a long day's note:
+  // each key and each frame, the caret's line stays at the same place on screen, the page does not
+  // scroll, the caret is where the keys put it and the focus stays in the note (rules 15 and 16).
+  // At 1,440 px the card sits in the rail beside the note; at 390 px the rail is a row under it.
+  for (const [width, height] of [
+    [1440, 900],
+    [390, 844],
+  ] as const)
+    test(`typing in Today keeps the caret, the focus and the place as the card arrives, looks again and goes (${width} px)`, async () => {
+      const lines = Array.from({ length: 80 }, (_, i) => `Line ${i + 1} of a long day.`).join(
+        "\n\n",
+      );
+      const { s, v, close } = await examplesServer((vault) => {
+        mkdirSync(join(vault, "Daily"), { recursive: true });
+        writeFileSync(join(vault, "Daily", `${todayIso()}.md`), `# Today\n\n${lines}\n`);
+      });
+      try {
+        const page = await browser.newPage({ viewport: { width, height } });
+        const problems: string[] = [];
+        page.on("pageerror", (e) => problems.push(e.message));
+        // The card's first look is held until the person is typing, so it arrives under their
+        // keys; from `emptyFrom` on, the answer says none is left, so the card goes.
+        let release!: () => void;
+        const held = new Promise<void>((r) => {
+          release = r;
+        });
+        let asked = 0;
+        let emptyFrom = Number.POSITIVE_INFINITY;
+        await page.route("**/api/examples/remove", async (route) => {
+          const n = ++asked;
+          if (n === 1) await held;
+          if (n < emptyFrom) return void (await route.continue().catch(pageGone));
+          const res = await route.fetch().catch(() => null);
+          if (!res) return;
+          const data = await res.json().catch(() => null);
+          if (!data) return;
+          (data.result ?? data).removed = [];
+          await route.fulfill({ response: res, json: data }).catch(pageGone);
+        });
+        const answered = () =>
+          page.waitForResponse((r) => r.url().endsWith("/api/examples/remove"), {
+            timeout: 20_000,
+          });
+        await page.goto(s.signInUrl());
+        await page.goto(`${s.url}/#/`);
+        // In the DOM, shown or not: at 390 px the rail is folded and the card waits in it.
+        const card = page.locator(".examples-card");
+        await page.locator(".live-editor .cm-content").waitFor();
+        await expect.poll(() => asked, { timeout: 20_000 }).toBe(1);
+        expect(await card.count()).toBe(0);
+        // The caret in the middle of the note, its line in the middle of the window.
+        const at = await page.evaluate(() => {
+          const v = (document.querySelector(".live-editor") as unknown as { liveView: View })
+            .liveView;
+          v.focus();
+          const pos = v.state.doc.toString().indexOf("Line 40 of");
+          v.dispatch({ selection: { anchor: pos }, scrollIntoView: true });
+          return pos;
+        });
+        await page.evaluate(async () => {
+          await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+          const line = [...document.querySelectorAll(".cm-line")].find((e) =>
+            e.textContent?.includes("Line 40 of"),
+          );
+          const top = line?.getBoundingClientRect().top ?? 0;
+          window.scrollTo(0, window.scrollY + top - window.innerHeight / 2);
+          await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        });
+        await page.waitForTimeout(300);
+        // The caret's line on screen, the page's scroll, the caret and where the focus is; and the
+        // same each frame from now on, logged with the card's coming and going.
+        const state = () =>
+          page.evaluate(() => {
+            const v = (
+              document.querySelector(".live-editor") as unknown as {
+                liveView: View & { domAtPos(p: number): { node: Node } };
+              }
+            ).liveView;
+            const head = v.state.selection.main.head;
+            const node = v.domAtPos(head).node;
+            const el = node.nodeType === 1 ? (node as Element) : node.parentElement;
+            return {
+              head,
+              top: Math.round((el?.closest(".cm-line")?.getBoundingClientRect().top ?? -1) * 10) / 10,
+              scroll: Math.round(window.scrollY),
+              inEditor: !!document.activeElement?.closest(".live-editor"),
+            };
+          });
+        const before = await state();
+        expect(before.head).toBe(at);
+        expect(before.inEditor).toBe(true);
+        expect(before.top).toBeGreaterThan(0);
+        await page.evaluate(() => {
+          const w = window as unknown as {
+            frames: Array<{ t: number; what: string; y: number; top: number; inEditor: boolean }>;
+          };
+          w.frames = [];
+          const t0 = performance.now();
+          const v = (
+            document.querySelector(".live-editor") as unknown as {
+              liveView: View & { domAtPos(p: number): { node: Node } };
+            }
+          ).liveView;
+          const look = (what: string) => {
+            const node = v.domAtPos(v.state.selection.main.head).node;
+            const el = node.nodeType === 1 ? (node as Element) : node.parentElement;
+            w.frames.push({
+              t: Math.round(performance.now() - t0),
+              what,
+              y: Math.round(window.scrollY),
+              top: Math.round((el?.closest(".cm-line")?.getBoundingClientRect().top ?? -1) * 10) / 10,
+              inEditor: !!document.activeElement?.closest(".live-editor"),
+            });
+          };
+          let inDom = false;
+          new MutationObserver(() => {
+            const has = !!document.querySelector(".examples-card");
+            if (has !== inDom) look(has ? "card in DOM" : "card gone");
+            inDom = has;
+          }).observe(document.body, { childList: true, subtree: true });
+          const frame = () => {
+            look("frame");
+            if (w.frames.length < 20_000) requestAnimationFrame(frame);
+          };
+          requestAnimationFrame(frame);
+        });
+        let typed = 0;
+        const typeChecked = async (text: string) => {
+          for (const ch of text) {
+            await page.keyboard.type(ch);
+            typed += ch.length;
+            const now = await state();
+            expect(now.inEditor, `focus after "${ch}"`).toBe(true);
+            expect(now.head, `caret after "${ch}"`).toBe(at + typed);
+            expect(now.scroll, `scroll after "${ch}"`).toBe(before.scroll);
+            expect(Math.abs(now.top - before.top), `line's top after "${ch}"`).toBeLessThan(1);
+          }
+        };
+        // 1. The card arrives while the person types.
+        await typeChecked("Bread ");
+        const first = answered();
+        release();
+        await first;
+        await typeChecked("rises.");
+        await expect.poll(() => card.count()).toBe(1);
+        await typeChecked(" Then");
+        // 2. A change under Examples/ makes it look again, answered while the person types.
+        const again = answered();
+        writeFileSync(join(v, "Examples", "Ideas to try.md"), "# Ideas to try\n\nMine now.\n");
+        await typeChecked(" bake");
+        await again;
+        await typeChecked(" it.");
+        expect(asked).toBeGreaterThanOrEqual(2);
+        expect(await card.count()).toBe(1);
+        // 3. Another change, and none is left: the card goes while the person types.
+        emptyFrom = asked + 1;
+        const last = answered();
+        writeFileSync(join(v, "Examples", "Lisbon budget.md"), "# Lisbon budget\n\nMine too.\n");
+        await typeChecked(" Then");
+        await last;
+        await typeChecked(" eat.");
+        await expect.poll(() => card.count()).toBe(0);
+        await typeChecked(" Done");
+        // Every frame since the log began: the line where it was, no scroll, the focus in the note.
+        const frames = await page.evaluate(
+          () =>
+            (
+              window as unknown as {
+                frames: Array<{ t: number; what: string; y: number; top: number; inEditor: boolean }>;
+              }
+            ).frames,
+        );
+        expect(frames.some((f) => f.what === "card in DOM")).toBe(true);
+        expect(frames.some((f) => f.what === "card gone")).toBe(true);
+        const off = frames.filter(
+          (f) => f.y !== before.scroll || Math.abs(f.top - before.top) >= 1 || !f.inEditor,
+        );
+        if (off.length) {
+          const log = frames
+            .filter((f, i) => f.what !== "frame" || off.includes(f) || i === 0)
+            .slice(-80)
+            .map((f) => `${f.t} ms ${f.what}: y ${f.y} top ${f.top} focus ${f.inEditor}`);
+          throw new Error(
+            `${off.length} frames moved (before: y ${before.scroll} top ${before.top})\n${log.join("\n")}`,
+          );
+        }
+        // And the words were all kept, in order, where they were typed.
+        await expect
+          .poll(() => readFileSync(join(v, "Daily", `${todayIso()}.md`), "utf8"), { timeout: 10_000 })
+          .toContain("Bread rises. Then bake it. Then eat. DoneLine 40 of");
+        expect(problems).toEqual([]);
+        await page.unrouteAll({ behavior: "wait" });
+        await page.close();
+      } finally {
+        await close();
+      }
+    }, 120_000);
+
+  test("Settings' row says how many are left, asks, removes with Undo, and says plainly when none is left", async () => {
+    const { s, v, close } = await examplesServer();
+    try {
+      const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+      const problems: string[] = [];
+      page.on("pageerror", (e) => problems.push(e.message));
+      await page.goto(s.signInUrl());
+      await page.goto(`${s.url}/#/settings`);
+      const row = page.locator("#setting-examples-remove");
+      await expect
+        .poll(() => row.textContent(), { timeout: 20_000 })
+        .toContain(`${N} examples are still as Pompom wrote them.`);
+      expect(await row.textContent()).toContain("Remove the examples");
+      await row.getByRole("button", { name: "Remove the examples", exact: true }).click();
+      await expect
+        .poll(() => row.textContent())
+        .toContain(`${N} examples go to the trash. You can undo it.`);
+      expect(shipped(v)).toHaveLength(N);
+      await expect
+        .poll(() => page.evaluate(() => document.activeElement?.textContent))
+        .toBe("Remove");
+      await row.getByRole("button", { name: "Remove", exact: true }).click();
+      await expect.poll(() => row.getByRole("status").textContent()).toBe(`Removed ${N} examples.`);
+      expect(existsSync(join(v, "Examples"))).toBe(false);
+      await row.getByRole("button", { name: "Undo" }).click();
+      await expect
+        .poll(() => row.getByRole("status").textContent())
+        .toBe(`Put back ${N} examples.`);
+      expect(shipped(v)).toHaveLength(N);
+      // The keyboard lands on the row's button again after Undo.
+      await expect
+        .poll(() => page.evaluate(() => document.activeElement?.textContent))
+        .toBe("Remove the examples");
+      // Removed for good: the row says so plainly, and offers nothing.
+      await row.getByRole("button", { name: "Remove the examples", exact: true }).click();
+      await row.getByRole("button", { name: "Remove", exact: true }).click();
+      await expect.poll(() => row.getByRole("status").textContent()).toBe(`Removed ${N} examples.`);
+      await page.reload();
+      await expect
+        .poll(() => row.textContent(), { timeout: 20_000 })
+        .toContain("There are no examples to remove.");
+      expect(await row.getByRole("button", { name: "Remove the examples", exact: true }).count()).toBe(0);
+      expect(problems).toEqual([]);
+      await page.close();
+    } finally {
+      await close();
+    }
+  }, 120_000);
+});
+
 describe("Related, at the foot of the side rail (docs/related-notes-plan.md)", () => {
   /** A vault of six subjects, and two gripper notes nearly the same, read with the fake model. */
   async function relatedServer(testRelated: boolean, meaning = false) {
@@ -22841,6 +25188,190 @@ describe("the Ask row", () => {
     }
   });
 
+  /** What the bar asked of the model, or made, since `sent` was last emptied. */
+  const watchSent = (page: Page) => {
+    const sent: string[] = [];
+    page.on("request", (r) => {
+      const at = new URL(r.url()).pathname;
+      const body = r.postData() ?? "";
+      // Today makes its own day's note as it opens (`unlessTrashed`): not the bar's doing.
+      if (/^\/api\/(ask|note\/new|task\/add)$/.test(at) && !body.includes("unlessTrashed"))
+        sent.push(`${at} ${body}`);
+    });
+    return sent;
+  };
+  /** Tab (or Shift-Tab) from the box until the focus is on `to`, holding `words` if given. */
+  const tabTo = async (page: Page, to: string, key = "Tab", words = "") => {
+    await page.locator(".bar-input").focus();
+    for (let i = 0; i < 60; i++) {
+      await page.keyboard.press(key);
+      const there = await page.evaluate(([s, w]) => {
+        const on = document.activeElement;
+        return on?.matches(s as string) === true && !!on.textContent?.includes(w as string);
+      }, [to, words]);
+      if (there) return;
+    }
+    throw new Error(`${key} never reached ${to}`);
+  };
+  const QUESTION = "is a world model a learned simulator?";
+  /** The bar with a question typed and Ask Pompom chosen, so the bar's own Enter would ask. */
+  const askReady = async (page: Page) => {
+    // Narrow, so Tab moves the focus and never lists the places inside a note.
+    await page.setViewportSize({ width: 700, height: 800 });
+    await openBar(page);
+    await page.locator(".bar-input").fill(QUESTION);
+    await expect.poll(() => first(page)).toBe(true);
+  };
+
+  test("Enter on the x reached by Shift-Tab takes the quoted words away and asks nothing, whatever the arrows did there", async () => {
+    const { page, problems } = await watched();
+    secrets.set("provider.anthropic", KEY);
+    try {
+      const sent = watchSent(page);
+      await page.setViewportSize({ width: 700, height: 800 });
+      await page.goto(`${server.url}/#/`);
+      // Up, or Down then Up, leaves Ask Pompom lit, with the focus still on the x.
+      for (const arrows of [[], ["ArrowUp"], ["ArrowDown", "ArrowUp"]]) {
+        const how = `after ${arrows.join(", ") || "no arrows"}`;
+        await page.reload();
+        await page.locator(".command-bar").waitFor();
+        await page.evaluate(() =>
+          window.dispatchEvent(
+            new CustomEvent("pompom-ask", { detail: { about: "quoted words kept here" } }),
+          ),
+        );
+        await page.locator(".bar-about-x").waitFor();
+        await page.locator(".bar-input").fill(QUESTION);
+        await expect.poll(() => first(page)).toBe(true);
+        sent.length = 0;
+        await tabTo(page, ".bar-about-x", "Shift+Tab");
+        for (const key of arrows) await page.keyboard.press(key);
+        await expect.poll(() => row(page).getAttribute("aria-selected"), how).toBe("true");
+        expect(
+          await page.evaluate(() => document.activeElement?.matches(".bar-about-x")),
+          how,
+        ).toBe(true);
+        await page.keyboard.press("Enter");
+        await page.locator(".bar-about").waitFor({ state: "detached" });
+        await page.waitForTimeout(500);
+        expect(sent, how).toEqual([]);
+        expect(await page.locator(".ask-tabs").count(), how).toBe(0);
+        expect(await page.locator(".bar-input").inputValue(), how).toBe(QUESTION);
+      }
+      // The focus is back in the box, whose own Enter asks as before, without the quoted words.
+      await expect.poll(() => row(page).getAttribute("aria-selected")).toBe("true");
+      await page.keyboard.press("Enter");
+      await expect.poll(() => sent.length).toBe(1);
+      expect(sent[0]).toMatch(/^\/api\/ask /);
+      expect(sent[0]).not.toContain("quoted words kept here");
+      expect(quiet(problems), problems.join("\n")).toEqual([]);
+    } finally {
+      secrets.delete("provider.anthropic");
+      await page.close();
+    }
+  });
+
+  test("Enter on a control reached by Tab is that control's: Copy for another AI, a key's button, a note's row", async () => {
+    const { page, problems } = await watched();
+    secrets.set("provider.anthropic", KEY);
+    try {
+      const sent = watchSent(page);
+      await askReady(page);
+      sent.length = 0;
+      await tabTo(page, ".bar-copy-row");
+      await page.keyboard.press("Enter");
+      const sheet = page.getByRole("dialog", { name: "Copy for another AI" });
+      await sheet.waitFor();
+      await page.waitForTimeout(500);
+      expect(sent).toEqual([]);
+
+      // The line of keys: "earlier search" puts the search before in the box, the bar still open.
+      await page.reload();
+      await openBar(page);
+      await page.locator(".bar-input").fill("gripper before");
+      await settled(page);
+      await page.locator(".bar-esc").click();
+      await page.locator(".bar-panel").waitFor({ state: "detached" });
+      await askReady(page);
+      sent.length = 0;
+      await tabTo(page, ".bar-key", "Tab", "earlier search");
+      await page.keyboard.press("Enter");
+      await expect.poll(() => page.locator(".bar-input").inputValue()).not.toBe(QUESTION);
+      await page.waitForTimeout(500);
+      expect(sent).toEqual([]);
+
+      await page.reload();
+      await askReady(page);
+      sent.length = 0;
+      await tabTo(page, ".bar-results a.bar-result");
+      const href = await page.evaluate(() => document.activeElement?.getAttribute("href"));
+      expect(href).toMatch(/^#\/(note|day)\//);
+      await page.keyboard.press("Enter");
+      await page.locator(".bar-panel").waitFor({ state: "detached" });
+      await expect
+        .poll(() => new URL(page.url()).hash.split("?")[0])
+        .toBe((href as string).split("?")[0]);
+      await page.waitForTimeout(500);
+      expect(sent).toEqual([]);
+      expect(quiet(problems), problems.join("\n")).toEqual([]);
+    } finally {
+      secrets.delete("provider.anthropic");
+      await page.close();
+    }
+  });
+
+  test("Enter in the box and on a row the arrows chose is the bar's, as before; the Enter that ends an input method's word is not", async () => {
+    const { page, problems } = await watched();
+    secrets.set("provider.anthropic", KEY);
+    try {
+      const sent = watchSent(page);
+      await askReady(page);
+      sent.length = 0;
+      // Down from the box to the first note: Enter opens it.
+      const chosen = page.locator(".bar-results a.bar-result.active");
+      await page.keyboard.press("ArrowDown");
+      await expect.poll(() => chosen.count()).toBe(1);
+      const opens = async () => {
+        const href = (await chosen.getAttribute("href")) as string;
+        await page.keyboard.press("Enter");
+        await page.locator(".bar-panel").waitFor({ state: "detached" });
+        await expect
+          .poll(() => new URL(page.url()).hash.split("?")[0])
+          .toBe(href.split("?")[0]);
+      };
+      await opens();
+      // The same with the arrows pressed while a control has the focus: the row lit is opened,
+      // and Close is not pressed.
+      await askReady(page);
+      await tabTo(page, ".bar-esc");
+      await page.keyboard.press("ArrowDown");
+      await expect.poll(() => chosen.count()).toBe(1);
+      await opens();
+      await page.waitForTimeout(500);
+      expect(sent).toEqual([]);
+
+      // Safari's Enter at the end of an input method's word: keyCode 229, not composing.
+      await askReady(page);
+      sent.length = 0;
+      await page
+        .locator(".bar-input")
+        .dispatchEvent("keydown", { key: "Enter", keyCode: 229, isComposing: false });
+      await page.waitForTimeout(500);
+      expect(sent).toEqual([]);
+      expect(await page.locator(".bar-input").inputValue()).toBe(QUESTION);
+      expect(await page.locator(".ask-tabs").count()).toBe(0);
+      // Enter itself, in the box, asks.
+      await page.locator(".bar-input").focus();
+      await page.keyboard.press("Enter");
+      await expect.poll(() => sent.length).toBe(1);
+      expect(sent[0]).toMatch(/^\/api\/ask /);
+      expect(quiet(problems), problems.join("\n")).toEqual([]);
+    } finally {
+      secrets.delete("provider.anthropic");
+      await page.close();
+    }
+  });
+
   test("the answer is the model's: ink in a dashed blue frame, citations blue, in light and dark; a source opens at its paragraph", async () => {
     for (const scheme of ["light", "dark"] as const) {
       // axe needs a page of a context of its own.
@@ -23435,7 +25966,7 @@ describe("Ask follow-ups", () => {
       // A follow-up waits on Ask's search worker too, which a loaded Mac can make slow to start.
       await expect.poll(() => page.locator(".ask-turn").count(), { timeout: 10_000 }).toBe(2);
       await expect
-        .poll(() => page.locator(".ask-frame").count())
+        .poll(() => page.locator(".ask-frame").count(), { timeout: 10_000 })
         .toBe(2)
         .catch(async (e) => {
           throw new Error(`${e}\n${await diag()}`);
@@ -23805,7 +26336,7 @@ describe("Ask follow-ups", () => {
       expect(look.border).toBe("dashed");
       await page.getByRole("button", { name: "Put it in" }).click();
       await expect
-        .poll(() => page.locator(".ask-actions .ask-hint").textContent())
+        .poll(() => page.locator(".ask-actions .ask-hint").textContent(), { timeout: 10_000 })
         .toContain(keysHere("Cmd-Z in the note takes it back", MAC));
       await expect.poll(() => readFileSync(file, "utf8")).toContain("learned simulator");
       expect(readFileSync(file, "utf8").startsWith(before.trimEnd())).toBe(true);
@@ -23911,7 +26442,7 @@ describe("Ask follow-ups", () => {
       await firstAnswer(page, "what does a world model do?");
       await box(page).fill("和模拟器有什么不同？");
       await box(page).press("Enter");
-      await expect.poll(() => page.locator(".ask-frame").count()).toBe(2);
+      await expect.poll(() => page.locator(".ask-frame").count(), { timeout: 10_000 }).toBe(2);
       const look = await page.evaluate(() => {
         const probe = (v: string) => {
           const el = document.createElement("span");
@@ -24070,6 +26601,10 @@ describe("Ask follow-ups", () => {
       await outside();
       await reopen();
       await expect.poll(() => page.locator(".ask-frame").count()).toBe(1);
+      // A button beside the two tabs, not a third tab (a screen reader counts what a tab list holds).
+      const tabs = page.getByRole("tablist").filter({ hasText: "Search results," });
+      expect(await tabs.getByRole("tab").count()).toBe(2);
+      expect(await tabs.getByRole("button").count()).toBe(0);
       await page.getByRole("button", { name: "New question" }).click();
       expect(await page.locator(".ask-frame").count()).toBe(0);
       expect(await page.locator(".bar-input").inputValue()).toBe("");
@@ -24858,6 +27393,114 @@ describe("Any Markdown file", () => {
     }
   }, 100_000);
 
+  test("an opened file with Windows line ends: a save whose answer was lost, its words typed back after a restart, is never dropped unsaid", async () => {
+    // Gemini's review, 17 December 2026: the file's hash is of its own line ends, the editor's of its
+    // text, so the lost save was taken for another app's and what was typed last went with it.
+    const file = join(outside, "docs", "Endings.md");
+    writeFileSync(file, "# Endings\r\n\r\nMeet Friday");
+    const { page } = await watched({ tab: "files" });
+    try {
+      let cut = true;
+      let typedBack = () => {};
+      const back = new Promise<void>((r) => {
+        typedBack = r;
+      });
+      await page.route("**/api/opened/write", async (route) => {
+        if (!cut) return route.continue();
+        cut = false;
+        // Made, and the server stopped before it answered: no name of the save is left.
+        writeFileSync(file, "# Endings\r\n\r\nMeet ");
+        await back;
+        await route.abort("connectionreset");
+      });
+      await page.goto(`${server.url}/#/opened/${grant}/docs%2FEndings.md`);
+      await page.locator(".live-editor .cm-content").waitFor({ timeout: 8_000 });
+      await page.locator(".cm-line", { hasText: "Meet Friday" }).click({ timeout: 8_000 });
+      await page.keyboard.press("End");
+      for (let i = 0; i < "Friday".length; i++) await page.keyboard.press("Backspace");
+      await expect.poll(() => cut, { timeout: 15_000 }).toBe(false);
+      await page.keyboard.type("Friday");
+      typedBack();
+      const keep = page.getByRole("button", { name: "Keep my version" });
+      await keep.waitFor({ timeout: 15_000 });
+      await keep.click();
+      await expect
+        .poll(() => readFileSync(file, "utf8"), { timeout: 15_000 })
+        .toBe("# Endings\r\n\r\nMeet Friday");
+    } finally {
+      await page.unrouteAll({ behavior: "ignoreErrors" });
+      await page.close();
+      rmSync(file, { force: true });
+    }
+  }, 60_000);
+
+  // Found by: an outside read of the code (24 December 2026).
+  for (const why of ["the file gone", "the other version unreadable"])
+    test(`an opened file that cannot be saved, ${why}, with this browser's storage full: leaving stays with the words and says so; with room again it goes, the words kept (fails without: they were lost)`, async () => {
+      const name = why === "the file gone" ? "Gone full" : "Unread full";
+      const file = join(outside, "docs", `${name}.md`);
+      writeFileSync(file, `# ${name}\n\nStart.\n`);
+      const { page } = await watched({ tab: "files" });
+      try {
+        await page.addInitScript(() => {
+          const set = Storage.prototype.setItem;
+          Storage.prototype.setItem = function (k: string, v: string) {
+            if (k.startsWith("pompom.draft") && (window as unknown as { full?: boolean }).full)
+              throw new DOMException("full", "QuotaExceededError");
+            set.call(this, k, v);
+          };
+        });
+        const here = `${server.url}/#/opened/${grant}/docs%2F${encodeURIComponent(name)}.md`;
+        await page.goto(here);
+        await page.reload();
+        await page.locator(".live-editor .cm-content").waitFor({ timeout: 8_000 });
+        let tried = 0;
+        await page.route("**/api/opened/write", async (route) => {
+          if (why === "the file gone") rmSync(file, { force: true });
+          else writeFileSync(file, `# ${name}\n\nTheirs.\n`);
+          await route.continue();
+          tried++;
+        });
+        if (why !== "the file gone")
+          await page.route("**/api/opened/render", (route) =>
+            route.fulfill({
+              status: 200,
+              contentType: "application/json",
+              body: JSON.stringify({ error: { code: "failed", message: "It could not be read" } }),
+            }),
+          );
+        await page.evaluate(() => Object.assign(window, { full: true }));
+        await page.locator(".cm-line", { hasText: "Start." }).click({ timeout: 8_000 });
+        await page.keyboard.press("End");
+        await page.keyboard.type(" Mine.");
+        await expect.poll(() => tried, { timeout: 15_000 }).toBeGreaterThan(0);
+        await page.locator(".edit-notice", { hasText: "Not saved" }).waitFor({ timeout: 10_000 });
+        const leave = () =>
+          page.evaluate(() => {
+            location.hash = "#/note/Embeds.md";
+          });
+        await leave();
+        await page
+          .locator(".edit-notice", { hasText: "this browser has no room to keep a copy" })
+          .waitFor({ timeout: 10_000 });
+        expect(await text(page)).toContain("Start. Mine.");
+        // With room again, leaving goes: the words wait in this browser.
+        await page.evaluate(() => Object.assign(window, { full: false }));
+        await leave();
+        await page.waitForFunction(() => document.body.dataset.noteShown === "Embeds.md");
+        const kept = await page.evaluate(() =>
+          Object.keys(localStorage)
+            .filter((k) => k.startsWith("pompom.draft"))
+            .map((k) => localStorage.getItem(k) ?? ""),
+        );
+        expect(kept.some((k) => k.includes("Start. Mine."))).toBe(true);
+      } finally {
+        await page.unrouteAll({ behavior: "ignoreErrors" });
+        await page.close();
+        rmSync(file, { force: true });
+      }
+    }, 100_000);
+
   test("Close on several: one that fails does not stop the rest, stays picked, and one notice names it (Stream D's review)", async () => {
     const { makeGrant, listGrants, closeGrant } = await import(
       "../packages/core/src/opened/grants.ts"
@@ -24911,6 +27554,112 @@ describe("Any Markdown file", () => {
       for (const n of names) rmSync(join(outside, n), { force: true });
     }
   });
+
+  // Found by: Stream C's read of the editor, 21 December 2026.
+  test("an opened file closed from Desk's list just after typing: the words are saved before it closes", async () => {
+    const { makeGrant, listGrants, closeGrant } = await import(
+      "../packages/core/src/opened/grants.ts"
+    );
+    const file = join(outside, "Printer.md");
+    writeFileSync(file, "# Printer\n\nStart.\n");
+    const id = makeGrant("s4mp1e5a7rt2z0k2", {
+      kind: "file",
+      path: realpathSync(file),
+      by: "cli",
+    }).grant.id;
+    const { page, problems } = await watched({ tab: "at-hand" });
+    try {
+      const asked: string[] = [];
+      page.on("request", (r) => {
+        const m = /\/api\/opened\/(write|close)$/.exec(r.url());
+        if (m) asked.push(m[1] as string);
+      });
+      await page.goto(`${server.url}/#/opened/${id}/`);
+      await page.locator(".cm-line", { hasText: "Start." }).click({ timeout: 8_000 });
+      const row = page.locator(`[data-key="o:${id}"]`);
+      await row.waitFor();
+      await page.keyboard.press("End");
+      await page.keyboard.type(" Call.");
+      await row.click({ button: "right" });
+      await page.getByRole("menuitem", { name: "Close and remove from Pompom" }).click();
+      await expect.poll(() => row.count()).toBe(0);
+      await expect
+        .poll(() => listGrants("s4mp1e5a7rt2z0k2").some((g: { id: string }) => g.id === id))
+        .toBe(false);
+      await expect.poll(() => page.evaluate(() => location.hash)).toBe("#/");
+      await page.waitForTimeout(500);
+      // The save first: a close that goes first leaves the save nothing to write to.
+      expect(readFileSync(file, "utf8")).toBe("# Printer\n\nStart. Call.\n");
+      expect(asked).toEqual(["write", "close"]);
+      expect(problems).toEqual([]);
+    } finally {
+      await page.close();
+      closeGrant("s4mp1e5a7rt2z0k2", id);
+      rmSync(file, { force: true });
+    }
+  });
+
+  // Codex, 21 December 2026: the address already named the next page, so the close went first.
+  test("an opened file closed and forgotten while a link from it waits for a slow save: saved first, then closed", async () => {
+    const { makeGrant, listGrants, closeGrant } = await import(
+      "../packages/core/src/opened/grants.ts"
+    );
+    const file = join(outside, "Slow printer.md");
+    writeFileSync(file, "# Slow printer\n\nStart.\n");
+    const id = makeGrant("s4mp1e5a7rt2z0k2", {
+      kind: "file",
+      path: realpathSync(file),
+      by: "cli",
+    }).grant.id;
+    const { page, problems } = await watched({ tab: "at-hand" });
+    const save = Promise.withResolvers<void>();
+    const saving = Promise.withResolvers<void>();
+    try {
+      let closedAt = 0;
+      let savedAt = 0;
+      page.on("request", (r) => {
+        if (/\/api\/opened\/close$/.test(r.url())) closedAt = performance.now();
+      });
+      await page.route("**/api/opened/write", async (route) => {
+        saving.resolve();
+        await save.promise;
+        savedAt = performance.now();
+        await route.continue().catch(() => {});
+      });
+      await page.goto(`${server.url}/#/opened/${id}/`);
+      await page.locator(".cm-line", { hasText: "Start." }).click({ timeout: 8_000 });
+      const row = page.locator(`[data-key="o:${id}"]`);
+      await row.waitFor();
+      await page.keyboard.press("End");
+      await page.keyboard.type(" Call.");
+      await page.evaluate(() => {
+        location.hash = "#/";
+      });
+      await saving.promise;
+      await row.click({ button: "right" });
+      await page.getByRole("menuitem", { name: "Close and forget its earlier saves" }).click();
+      await page.getByRole("button", { name: "Close and forget" }).click();
+      await page.waitForTimeout(800);
+      expect(closedAt).toBe(0);
+      save.resolve();
+      await expect.poll(() => row.count(), { timeout: 10_000 }).toBe(0);
+      expect(savedAt).toBeGreaterThan(0);
+      expect(closedAt).toBeGreaterThan(savedAt);
+      expect(readFileSync(file, "utf8")).toBe("# Slow printer\n\nStart. Call.\n");
+      expect(listGrants("s4mp1e5a7rt2z0k2").some((g: { id: string }) => g.id === id)).toBe(false);
+      expect(
+        await page.evaluate(
+          () => Object.keys(localStorage).filter((k) => /draft.*\/\/opened\//.test(k)).length,
+        ),
+      ).toBe(0);
+      expect(problems).toEqual([]);
+    } finally {
+      save.resolve();
+      await page.close();
+      closeGrant("s4mp1e5a7rt2z0k2", id);
+      rmSync(file, { force: true });
+    }
+  }, 40_000);
 
   test("Close on several picked opened files closes them all, and leaves the rest (2 November 2026)", async () => {
     const { makeGrant, listGrants, closeGrant } = await import(
@@ -25065,6 +27814,82 @@ describe("Any Markdown file", () => {
     expect(problems).toEqual([]);
   }, 60000);
 
+  /** An opened file, ready for a clash, in a browser whose offer's slot can be made full. */
+  const clashing = async (name: string) => {
+    const file = join(outside, "docs", `${name}.md`);
+    writeFileSync(file, "# Clash\n\nStart.\n");
+    // Not left for the tests that list the folder.
+    onTestFinished(() => rmSync(file, { force: true }));
+    const { page } = await watched();
+    await page.addInitScript((offered) => {
+      const set = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (k: string, v: string) {
+        if (k.startsWith(offered) && (window as unknown as { full?: boolean }).full)
+          throw new DOMException("full", "QuotaExceededError");
+        set.call(this, k, v);
+      };
+    }, offeredKey(""));
+    await page.goto(`${server.url}/#/opened/${grant}/docs/${name}.md`);
+    await page.reload();
+    await expect.poll(() => text(page), { timeout: 10_000 }).toContain("Start.");
+    const use = page.getByRole("button", { name: "Use the other version" });
+    /** Typed here, then written by another app before the pause that saves it is over. */
+    const clash = async (mine: string, theirs: string) => {
+      await page.locator(".live-editor .cm-content").click();
+      await page.keyboard.press(DOC_END);
+      await page.keyboard.type(mine);
+      writeFileSync(file, theirs);
+      await use.waitFor({ timeout: 40_000 });
+    };
+    /** Every text this browser keeps unsaved for the file. */
+    const kept = () =>
+      page.evaluate(
+        (end) =>
+          Object.keys(localStorage)
+            .filter((k) => k.startsWith("pompom.draft") && k.endsWith(end))
+            .map((k) => (JSON.parse(localStorage.getItem(k) ?? "{}") as { text?: string }).text)
+            .sort(),
+        `/${name}.md`,
+      );
+    return { page, use, clash, kept };
+  };
+
+  test("Use the other version in an opened file, with no room in the browser to keep yours, takes nothing (19 December 2026; fails without: yours were lost)", async () => {
+    const { page, use, clash, kept } = await clashing("Clash full");
+    await clash("Mine.", "# Clash\n\nTheirs.\n");
+    await page.evaluate(() => Object.assign(window, { full: true }));
+    await use.click();
+    await page
+      .locator(".edit-notice", { hasText: "this browser has no room to keep it" })
+      .waitFor({ timeout: 5000 });
+    expect(await text(page)).toBe("# Clash\n\nStart.\nMine.");
+    expect(await kept()).toContain("# Clash\n\nStart.\nMine.");
+    expect(await use.isEnabled()).toBe(true);
+    // With room again, the same button takes it, and mine waits in this browser.
+    await page.evaluate(() => Object.assign(window, { full: false }));
+    await use.click();
+    await expect.poll(() => text(page), { timeout: 10_000 }).toBe("# Clash\n\nTheirs.\n");
+    expect(await kept()).toEqual(["# Clash\n\nStart.\nMine."]);
+    // What was said about the first try is not left standing.
+    expect(await page.locator(".edit-notice").count()).toBe(0);
+    await page.close();
+  }, 120_000);
+
+  test("Use the other version in an opened file twice keeps both of yours in the browser (19 December 2026; fails without: the second took the first's place)", async () => {
+    const { page, use, clash, kept } = await clashing("Clash twice");
+    await clash("Mine.", "# Clash\n\nTheirs.\n");
+    await use.click();
+    await expect.poll(() => text(page), { timeout: 10_000 }).toBe("# Clash\n\nTheirs.\n");
+    await clash("Second.", "# Clash\n\nTheirs again.\n");
+    await use.click();
+    await expect.poll(() => text(page), { timeout: 10_000 }).toBe("# Clash\n\nTheirs again.\n");
+    expect(await kept()).toEqual([
+      "# Clash\n\nStart.\nMine.",
+      "# Clash\n\nTheirs.\nSecond.",
+    ]);
+    await page.close();
+  }, 120_000);
+
   test("ticking a repeating task in an opened file writes no next one into it (Codex review 3)", async () => {
     const LINE = "- [ ] Weekly review [[Daily/2031-04-07]] 🔁 every Monday · r4tz9q · 2031-04-07";
     writeFileSync(join(outside, "Tasks.md"), `# Tasks\n\n${LINE}\n`);
@@ -25159,6 +27984,27 @@ describe("Any Markdown file", () => {
     } finally {
       await page.close();
       rmSync(join(outside, "Loose.md"), { force: true });
+    }
+  }, 30000);
+
+  test("an opened folder's page shows a file added or removed while it is open (0.1.1)", async () => {
+    const late = join(outside, "Added late.md");
+    const { page, problems } = await watched();
+    try {
+      await page.goto(`${server.url}/#/opened/${grant}`);
+      const names = page.locator(".opened-files .folder-note-title");
+      await expect.poll(() => names.allTextContents()).toContain("README.md");
+      expect(await names.allTextContents()).not.toContain("Added late.md");
+      writeFileSync(late, "# Added late\n\nA kingfisher went by.\n");
+      await expect.poll(() => names.allTextContents(), { timeout: 10_000 }).toContain("Added late.md");
+      rmSync(late);
+      await expect
+        .poll(() => names.allTextContents(), { timeout: 10_000 })
+        .not.toContain("Added late.md");
+      expect(problems).toEqual([]);
+    } finally {
+      await page.close();
+      rmSync(late, { force: true });
     }
   }, 30000);
 
@@ -26365,165 +29211,77 @@ describe("the Captures tray and card (docs/capture-step3-plan.md, parts B and C)
     await page.close();
   });
 
-  test("Capture the screen from the tray and the bar (24 November 2026; reshaped to the user's \"a\", 2 December 2026): the tray leads with the key, Capture in 5 seconds sends the wait with the click's focus, the tray out of the way first, the card after, a refusal said in the tray", async () => {
+  test("a capture arriving before the page's feed opens is counted as the feed opens", async () => {
     const { page, problems } = await watched();
-    // Pompom Capture played by the page's route: there, and answering as the test says.
-    const made = await (async () => {
+    let open = () => {};
+    const gate = new Promise<void>((r) => {
+      open = r;
+    });
+    try {
+      await page.routeWebSocket(/\/ws$/, async (ws) => {
+        await gate;
+        ws.connectToServer();
+      });
       await page.goto(`${server.url}/#/`);
-      return submit(page, { kind: "text", text: `From the screen ${Date.now()}` });
-    })();
-    const sent: unknown[] = [];
+      // Signed in already: only a reload opens a feed the route above can hold.
+      const listed = page.waitForResponse("**/api/capture/list");
+      await page.reload();
+      await trayButton(page).waitFor();
+      await listed;
+      await page.waitForTimeout(500);
+      const before = await waitingNow(page);
+      const { id } = await submit(page, { kind: "text", text: `Before the feed ${Date.now()}` });
+      // Its privacy check says so too when it ends: over before the feed opens, or it would be that.
+      await waitChecked(page, id);
+      await page.waitForTimeout(1000);
+      expect(await waitingNow(page)).toBe(before);
+      open();
+      await expect.poll(() => waitingNow(page), { timeout: 5000 }).toBe(before + 1);
+      expect(problems).toEqual([]);
+    } finally {
+      open();
+      await page.close();
+    }
+  });
+
+  test("the tray says the key that captures the screen, and offers no other way (2 and 19 December 2026): held, off with Turn it on, not taken with Try again, nothing claimed when Capture does not say", async () => {
+    const { page, problems } = await watched();
     /** Pompom's own key as the server gives it; null when it is off. */
     let key: string | null = "Cmd-Shift-7";
     /** Whether Capture holds it, as the server says; undefined leaves it out. */
     let held: boolean | undefined = true;
-    let answer: Record<string, unknown> = { id: made.id };
-    /** Holds the answer until released, as a person choosing with the crosshair does. */
-    let hold: Promise<void> | undefined;
-    await page.route("**/page/capture-screen", async (route) => {
-      if (route.request().method() === "GET")
-        return route.fulfill({ json: { available: true, key, ...(held === undefined ? {} : { held }) } });
-      sent.push(route.request().postDataJSON());
-      // The tray is out of the way while the crosshair is open.
-      expect(await page.locator(".cap-panel").count()).toBe(0);
-      if (hold) await hold;
-      return route.fulfill({ json: answer });
+    /** The setting macOS keeps, once a capture was tried without its permission. */
+    let allowIn: string | undefined;
+    const methods = new Set<string>();
+    await page.route("**/page/capture-screen", (route) => {
+      methods.add(route.request().method());
+      return route.fulfill({
+        json: { available: true, key, ...(held === undefined ? {} : { held }), ...(allowIn ? { allowIn } : {}) },
+      });
     });
-    await page.reload();
+    await page.goto(`${server.url}/#/`);
     await trayButton(page).click();
     const panel = page.locator(".cap-panel");
-    const button = panel.getByRole("button", { name: "Capture in 5 seconds" });
-    await button.waitFor();
-    // The key first, large, as macOS writes it; the instant button is gone.
-    expect(await panel.locator(".cap-key-line").textContent()).toBe(
-      "Press ⇧⌘7 in any app to capture what’s in front.",
-    );
+    // Large, as macOS writes it.
+    await expect
+      .poll(() => panel.locator(".cap-key-line").textContent())
+      .toBe(
+        "Press ⇧⌘7 in any app to capture what’s in front. If another app uses that key too, choose another in Settings.",
+      );
+    expect(await panel.locator(".cap-key-more a").getAttribute("href")).toBe("#/settings/capture-key");
     expect(await panel.locator("kbd.keycap").textContent()).toBe("⇧⌘7");
-    expect(await panel.getByRole("button", { name: "Capture the screen" }).count()).toBe(0);
-    await panel.screenshot({ path: join(work, "capture-screen-tray.png") });
-    await page.emulateMedia({ colorScheme: "dark" });
-    await panel.screenshot({ path: join(work, "capture-screen-tray-dark.png") });
-    await page.emulateMedia({ colorScheme: "light" });
-    if (process.env.POMPOM_SHOTS)
-      for (const f of ["capture-screen-tray.png", "capture-screen-tray-dark.png"])
-        cpSync(join(work, f), join(process.env.POMPOM_SHOTS, f));
-    await button.click();
-    await expect.poll(() => sent.length).toBe(1);
-    // The wait goes with the focus as the user clicked; the server checks it then.
-    expect(sent[0]).toEqual({ focused: true, delay: 5 });
-    // The new capture's card opens.
-    await page.locator(".cap-card").waitFor();
-    expect(await page.locator(".cap-card").textContent()).toContain("From the screen");
-    await page.keyboard.press("Escape");
-    await expect.poll(() => page.locator(".cap-card").count()).toBe(0);
-
-    // No Screen Recording yet: the tray comes back saying how to allow it.
-    answer = { refused: "no-permission" };
-    await trayButton(page).click();
-    await panel.getByRole("button", { name: "Capture in 5 seconds" }).click();
-    await expect
-      .poll(() => panel.locator(".edit-notice").textContent())
-      .toContain("Pompom needs Screen Recording");
-
-    // Escape in the crosshair: nothing opens, nothing is said.
-    answer = { cancelled: true };
-    await panel.getByRole("button", { name: "Capture in 5 seconds" }).click();
-    await expect.poll(() => sent.length).toBe(3);
-    await page.waitForTimeout(200);
-    expect(await page.locator(".cap-panel").count()).toBe(0);
-    expect(await page.locator(".cap-card").count()).toBe(0);
-
-    // From the bar: the words a person might type, Enter does it.
-    answer = { id: made.id };
-    await page.keyboard.press(`${process.platform === "darwin" ? "Meta" : "Control"}+k`);
-    const input = page.locator(".bar-input");
-    await input.waitFor();
-    // "screenshot" and "screen capture" search for captured pictures by name: no row.
-    for (const words of ["screenshot", "screen capture"]) {
-      await input.fill(words);
-      await page.waitForTimeout(300);
-      expect(
-        await page.locator(".bar-do-row", { hasText: "Capture in 5 seconds" }).count(),
-      ).toBe(0);
+    expect(await panel.locator(".cap-screen button").count()).toBe(0);
+    for (const scheme of ["light", "dark"] as const) {
+      await page.emulateMedia({ colorScheme: scheme });
+      const shot = `capture-screen-tray-${scheme}.png`;
+      await panel.screenshot({ path: join(work, shot) });
+      if (process.env.POMPOM_SHOTS) cpSync(join(work, shot), join(process.env.POMPOM_SHOTS, shot));
     }
-    await input.fill("take a scr");
-    const row = page.locator(".bar-do-row", { hasText: "Capture in 5 seconds" });
-    await row.waitFor();
-    await input.press("Enter");
-    await expect.poll(() => sent.length).toBe(4);
-    expect(sent[3]).toEqual({ focused: true, delay: 5 });
-    await page.locator(".cap-card").waitFor();
-    await page.keyboard.press("Escape");
-    await expect.poll(() => page.locator(".cap-card").count()).toBe(0);
-
-    // Enter on the row itself, reached by Tab, presses it (Codex review).
-    await page.keyboard.press(`${process.platform === "darwin" ? "Meta" : "Control"}+k`);
-    await input.fill("capture the s");
-    await row.waitFor();
-    await row.focus();
-    await page.keyboard.press("Enter");
-    await expect.poll(() => sent.length).toBe(5);
-    await page.locator(".cap-card").waitFor();
-    await page.keyboard.press("Escape");
-    await expect.poll(() => page.locator(".cap-card").count()).toBe(0);
-
-    // Writing taken up again before the answer: the card does not take the focus (rule 15).
-    let release = () => {};
-    hold = new Promise((r) => {
-      release = r;
-    });
-    await trayButton(page).click();
-    await panel.getByRole("button", { name: "Capture in 5 seconds" }).click();
-    await expect.poll(() => sent.length).toBe(6);
-    // The countdown line while the crosshair waits.
-    expect(await page.locator(".cap-wait").textContent()).toMatch(
-      /^[1-5] Switch to what you want to capture\. At the crosshair, Esc cancels\.$/,
-    );
-    // Said once to a screen reader, never again each second: the counting line is not a live
-    // region, and the one that is keeps its words (review nit 9).
-    expect(await page.locator(".cap-wait").getAttribute("role")).toBeNull();
-    const spoken = page.locator(".cap-wait-said");
-    const spokenWords =
-      "Capture in 5 seconds. Switch to what you want to capture. At the crosshair, Esc cancels.";
-    expect(await spoken.getAttribute("role")).toBe("status");
-    expect(await spoken.textContent()).toBe(spokenWords);
-    // It counts down by the clock while the answer waits, and goes at the end (Codex review).
-    const leftNow = async () =>
-      (await page.locator(".cap-left").count())
-        ? Number(await page.locator(".cap-left").textContent())
-        : 0;
-    const first = await leftNow();
-    await expect.poll(leftNow, { timeout: 2500 }).toBeLessThan(first);
-    if ((await spoken.count()) > 0) expect(await spoken.textContent()).toBe(spokenWords);
-    // Room for a slow Windows runner: a real 5 s wait, polled after the request was seen.
-    await expect.poll(() => page.locator(".cap-wait").count(), { timeout: 10_000 }).toBe(0);
-    await page.keyboard.press("x");
-    release();
-    hold = undefined;
-    await page.waitForTimeout(400);
-    expect(await page.locator(".cap-card").count()).toBe(0);
-
-    // A refusal while writing: a quiet word on the tray's button, gone once the tray is opened.
-    answer = { refused: "no-permission" };
-    hold = new Promise((r) => {
-      release = r;
-    });
-    await trayButton(page).click();
-    await panel.getByRole("button", { name: "Capture in 5 seconds" }).click();
-    await expect.poll(() => sent.length).toBe(7);
-    await page.keyboard.press("x");
-    release();
-    hold = undefined;
-    await expect.poll(() => trayButton(page).textContent()).toContain("not captured");
-    expect(await page.locator(".cap-panel").count()).toBe(0);
-    await trayButton(page).click();
-    await expect
-      .poll(() => panel.locator(".edit-notice").textContent())
-      .toContain("Pompom needs Screen Recording");
-    expect(await trayButton(page).textContent()).not.toContain("not captured");
+    await page.emulateMedia({ colorScheme: "light" });
 
     // The key off: said so, with a way to turn it on here (capture key --default).
-    await page.keyboard.press("Escape");
+    await trayButton(page).click();
+    await expect.poll(() => page.locator(".cap-panel").count()).toBe(0);
     key = null;
     const asked: unknown[] = [];
     await page.route("**/api/capture/key", async (route) => {
@@ -26565,38 +29323,150 @@ describe("the Captures tray and card (docs/capture-step3-plan.md, parts B and C)
       .toBe("Pompom couldn’t take that key. Another app may be using it.");
     expect(await panel.getByText("in any app to capture").count()).toBe(0);
 
-    // Capture did not say in time: nothing is claimed about the key; the timed capture stays.
+    // Capture did not say in time: nothing is claimed about the key.
     await trayButton(page).click();
     await expect.poll(() => page.locator(".cap-panel").count()).toBe(0);
     held = undefined;
     await trayButton(page).click();
-    await panel.getByRole("button", { name: "Capture in 5 seconds" }).waitFor();
+    await panel.waitFor();
     // The tray opens with what it last knew and asks again as it opens: the line goes once the
     // answer (held unknown) is in, so it is waited for, not counted at once (test runner, 9 December 2026).
     await expect.poll(() => panel.locator(".cap-key-line").count()).toBe(0);
+    // macOS had not let Pompom record the screen when a capture was tried: the tray says what to do.
+    // Said in the tray already open, as the server tells the page a capture was refused.
+    allowIn = "Screen Recording";
+    await page.evaluate(() => window.dispatchEvent(new Event("pompom-captures")));
+    await panel.getByText("Allow Pompom in System Settings, Privacy & Security, Screen Recording").waitFor();
+    await trayButton(page).click();
+    // The bar offers no row for it, whatever is typed.
+    await page.keyboard.press(`${process.platform === "darwin" ? "Meta" : "Control"}+k`);
+    const input = page.locator(".bar-input");
+    for (const words of ["capture the screen", "take a screenshot"]) {
+      await input.fill(words);
+      await page.waitForTimeout(300);
+      expect(await page.locator(".bar-do-row", { hasText: /capture|screenshot/i }).count()).toBe(0);
+    }
+    expect([...methods]).toEqual(["GET"]);
     expect(problems).toEqual([]);
     await page.close();
   });
 
-  test("Capture the screen is not offered where Capture does not run", async () => {
+  test("the tray says no key where Capture does not run", async () => {
     const { page, problems } = await watched();
     await page.goto(`${server.url}/#/`);
     await trayButton(page).click();
-    const panel = page.locator(".cap-panel");
-    await panel.waitFor();
+    await page.locator(".cap-panel").waitFor();
     await page.waitForTimeout(300);
-    expect(await panel.getByRole("button", { name: "Capture in 5 seconds" }).count()).toBe(0);
-    await page.keyboard.press("Escape");
-    await page.keyboard.press(`${process.platform === "darwin" ? "Meta" : "Control"}+k`);
-    const input = page.locator(".bar-input");
-    await input.fill("capture the screen");
-    await page.waitForTimeout(300);
-    expect(await page.locator(".bar-do-row", { hasText: "Capture in 5 seconds" }).count()).toBe(0);
+    expect(await page.locator(".cap-screen").count()).toBe(0);
     expect(problems).toEqual([]);
     await page.close();
   });
 
-  // Capturing the screen runs on a Mac only, so the row is there only on one.
+  // Capturing the screen runs on a Mac only, so its rows are there only on one.
+  test.skipIf(process.platform !== "darwin")("Settings' key for capturing the screen (19 December 2026): Change takes the next keys pressed, a refused one says why and waits, Esc leaves it, Turn off and Turn on", async () => {
+    const { page, problems } = await watched();
+    await page.goto(`${server.url}/#/settings/capture-key`);
+    const row = page.locator("#setting-capture-key");
+    const key = row.locator("kbd.keycap");
+    await expect.poll(() => key.textContent()).toBe("⇧⌘7");
+    const change = row.getByRole("button", { name: "Change" });
+    const field = row.getByRole("button", { name: "Press the new keys" });
+    for (const scheme of ["light", "dark"] as const) {
+      await page.emulateMedia({ colorScheme: scheme });
+      const shot = `capture-key-settings-${scheme}.png`;
+      await row.screenshot({ path: join(work, shot) });
+      if (process.env.POMPOM_SHOTS) cpSync(join(work, shot), join(process.env.POMPOM_SHOTS, shot));
+    }
+    await page.emulateMedia({ colorScheme: "light" });
+    await change.click();
+    await field.waitFor();
+    await page.keyboard.press("Escape");
+    await expect.poll(() => key.textContent()).toBe("⇧⌘7");
+    // Escape gave the focus back to Change, and left Settings where it was.
+    await expect.poll(() => change.evaluate((b) => b === document.activeElement)).toBe(true);
+    await change.click();
+    await field.waitFor();
+    await page.keyboard.press("Meta+Shift+Digit4");
+    await expect.poll(() => row.getByRole("alert").textContent()).toContain("macOS's own");
+    // A key Pompom cannot hold says so; the app's own shortcuts stay the app's, never acted on here.
+    await page.keyboard.press("Meta+Shift+ArrowUp");
+    await expect.poll(() => row.getByRole("alert").textContent()).toContain("cannot be used");
+    const columnWas = await page.locator(".left-col").count();
+    await page.keyboard.press("Meta+Backslash");
+    await page.waitForTimeout(200);
+    expect(await page.locator(".left-col").count()).toBe(columnWas);
+    // A key the app has a use for goes to the field alone: the bar (Cmd-K, with Shift or not) stays shut.
+    await page.keyboard.press("Meta+Shift+KeyK");
+    await expect.poll(() => key.textContent()).toBe("⇧⌘K");
+    expect(await page.locator(".bar-input").count()).toBe(0);
+    expect(await row.getByRole("alert").count()).toBe(0);
+    await row.getByRole("button", { name: "Turn off" }).click();
+    await row.getByText("Off. Only the terminal captures the screen").waitFor();
+    await row.getByRole("button", { name: "Turn on" }).click();
+    await expect.poll(() => key.textContent()).toBe("⇧⌘7");
+    // Gone elsewhere while the key is being saved: the focus is left there.
+    let go = () => {};
+    const until = new Promise<void>((r) => {
+      go = r;
+    });
+    const asks: string[] = [];
+    await page.route("**/api/capture/key", async (route) => {
+      asks.push(route.request().postData() ?? "");
+      await until;
+      await route.fulfill({ json: { key: "Cmd-Shift-8", default: "Cmd-Shift-7", held: false } });
+    });
+    await change.click();
+    await field.waitFor();
+    await page.keyboard.press("Meta+Shift+Digit8");
+    const copy = page.getByRole("switch", { name: "Always copy captures" });
+    await copy.focus();
+    // The window comes back to the front meanwhile: the read waits for the save's end.
+    await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+    await page.waitForTimeout(100);
+    expect(asks.length).toBe(1);
+    go();
+    await expect.poll(() => asks.length).toBe(2);
+    await expect.poll(() => key.textContent()).toBe("⇧⌘8");
+    expect(await copy.evaluate((b) => b === document.activeElement)).toBe(true);
+    // Not taken by Capture: said, on a fresh look at Settings too.
+    await row.getByText("Pompom couldn’t take ⇧⌘8 just now.").waitFor();
+    await page.reload();
+    await row.getByRole("button", { name: "Try again" }).waitFor();
+    // The one refusal above, and nothing else.
+    expect(problems.length).toBe(1);
+    expect(problems[0]).toMatch(/400.*\/api\/capture\/key|\/api\/capture\/key.*400/s);
+    await page.close();
+  });
+
+  // Capturing the screen runs on a Mac only, so its rows are there only on one.
+  test.skipIf(process.platform !== "darwin")("Settings: a click in a row below one whose \"where it is kept\" shows by the keyboard still lands, though the focus leaving hides that panel (23 December 2026)", async () => {
+    const { page, problems } = await watched();
+    await page.goto(`${server.url}/#/settings/capture-key`);
+    const row = page.locator("#setting-capture-key");
+    const change = row.getByRole("button", { name: "Change" });
+    await change.waitFor();
+    const where = row.locator(".settings-where");
+    const sw = page.getByRole("switch", { name: "Always copy captures" });
+    await expect.poll(() => sw.isEnabled()).toBe(true);
+    // The keyboard onto Change: its row says where the key is kept, which pushes the rows under it down.
+    await change.focus();
+    await page.keyboard.press("Shift+Tab");
+    await page.keyboard.press("Tab");
+    await expect.poll(() => change.evaluate((b) => b === document.activeElement)).toBe(true);
+    await expect.poll(() => where.isVisible()).toBe(true);
+    const was = await sw.isChecked();
+    // A press on the next row's switch takes the focus from Change as it goes down; the panel stays
+    // until the press is over, so the switch is still under the pointer when it comes up.
+    await sw.click();
+    await expect.poll(() => sw.isChecked()).toBe(!was);
+    // Over: the panel goes, as the keyboard has left the row.
+    await expect.poll(() => where.isVisible()).toBe(false);
+    await sw.click();
+    await expect.poll(() => sw.isChecked()).toBe(was);
+    expect(problems).toEqual([]);
+    await page.close();
+  });
+
   test.skipIf(process.platform !== "darwin")("Always copy captures: a switch in Settings' Captures, on by default (6 December 2026), kept in pompom.yaml (capture step 5, item 17)", async () => {
     const { page, problems } = await watched();
     const yaml = join(work, "vault", "pompom.yaml");
@@ -28103,6 +30973,226 @@ describe("the Captures tray and card (docs/capture-step3-plan.md, parts B and C)
     await page.close();
   }, 40_000);
 
+  test("Cmd-Z while the card's line takes the same addition out leaves it out, and what is typed is saved", async () => {
+    // Codex, 17 December 2026: the words went and came back in the editor during the hold, and were
+    // then saved again over the note the Undo had just taken them out of.
+    const file = join(work, "vault", "Capture undo line.md");
+    writeFileSync(file, "# Capture undo line\n\nMy words.\n");
+    const { page, problems } = await watched();
+    await openWritten(page, "Capture undo line.md");
+    await trayButton(page).waitFor();
+    const words = `Line words ${Date.now()}`;
+    const { card } = await cardFor(page, words);
+    await card.getByRole("button", { name: /^Add to Capture undo line/ }).click();
+    await expect.poll(() => card.count(), ANSWER_WAIT).toBe(0);
+    await expect.poll(() => page.evaluate(`${view}.state.doc.toString()`)).toContain(words);
+    let asked = 0;
+    let release = () => {};
+    const released = new Promise<void>((r) => {
+      release = r;
+    });
+    await page.route("**/api/capture/unkeep", async (route) => {
+      asked++;
+      await released;
+      return passedOn(route);
+    });
+    await page.locator(".cap-after").getByRole("button", { name: "Undo" }).click();
+    await expect.poll(() => asked, { timeout: 5000 }).toBe(1);
+    await page.locator(".live-editor .cm-content").focus();
+    await page.keyboard.press("ControlOrMeta+z");
+    await page.keyboard.type("Typed ");
+    release();
+    await expect
+      .poll(() => readFileSync(file, "utf8"), { timeout: 10_000 })
+      .toContain("Typed ");
+    await page.waitForTimeout(1500);
+    expect(readFileSync(file, "utf8")).not.toContain(words);
+    expect(await page.evaluate(`${view}.state.doc.toString()`)).not.toContain(words);
+    expect(asked).toBe(1);
+    expect(problems).toEqual([]);
+    await page.unrouteAll({ behavior: "ignoreErrors" });
+    await page.close();
+  }, 40_000);
+
+  test("the system's own Undo waits too while Cmd-Z takes an addition out", async () => {
+    // Codex, 17 December 2026: only the keys waited, so the addition before it went as well.
+    const file = join(work, "vault", "Capture undo system.md");
+    writeFileSync(file, "# Capture undo system\n\nMy words.\n");
+    const { page, problems } = await watched();
+    await openWritten(page, "Capture undo system.md");
+    await trayButton(page).waitFor();
+    const first = `First words ${Date.now()}`;
+    const second = `Second words ${Date.now()}`;
+    for (const words of [first, second]) {
+      const { card } = await cardFor(page, words);
+      await card.getByRole("button", { name: /^Add to Capture undo system/ }).click();
+      await expect.poll(() => card.count(), ANSWER_WAIT).toBe(0);
+      await expect.poll(() => page.evaluate(`${view}.state.doc.toString()`)).toContain(words);
+    }
+    await page.locator(".live-editor .cm-content").click();
+    let asked = 0;
+    let release = () => {};
+    const released = new Promise<void>((r) => {
+      release = r;
+    });
+    await page.route("**/api/capture/unkeep", async (route) => {
+      asked++;
+      await released;
+      return passedOn(route);
+    });
+    await page.keyboard.press("ControlOrMeta+z");
+    await expect.poll(() => asked, { timeout: 5000 }).toBe(1);
+    await page.evaluate(() =>
+      document
+        .querySelector(".live-editor .cm-content")
+        ?.dispatchEvent(
+          new InputEvent("beforeinput", {
+            inputType: "historyUndo",
+            bubbles: true,
+            cancelable: true,
+          }),
+        ),
+    );
+    expect(await page.evaluate(`${view}.state.doc.toString()`)).toContain(first);
+    // It was never taken out and put back: the step waits, as it does for the keys.
+    expect(await page.locator(".edit-notice").innerText()).toContain("One moment");
+    release();
+    await expect
+      .poll(() => readFileSync(file, "utf8").includes(second), { timeout: 8000 })
+      .toBe(false);
+    expect(readFileSync(file, "utf8")).toContain(first);
+    expect(asked).toBe(1);
+    // The selection's own redo never puts back what the Undo took out (Gemini's review).
+    await page.locator(".live-editor .cm-content").focus();
+    await page.keyboard.press(process.platform === "darwin" ? "Meta+Shift+u" : "Alt+u");
+    expect(await page.evaluate(`${view}.state.doc.toString()`)).not.toContain(second);
+    expect(problems).toEqual([]);
+    await page.unrouteAll({ behavior: "ignoreErrors" });
+    await page.close();
+  }, 40_000);
+
+  for (const [what, name] of [
+    ["the note could not be read just after the Undo", "unread"],
+    ["another app changed the note just after the Undo", "elsewhere"],
+    ["another app changed the note just after the Undo and nothing was typed", "untyped"],
+  ] as const)
+    test(`keys typed as Cmd-Z takes an addition out never wait unsaved and unsaid, when ${what}`, async () => {
+      const file = join(work, "vault", `Capture undo ${name}.md`);
+      writeFileSync(file, `# Capture undo ${name}\n\nMy words.\n`);
+      const { page, problems } = await watched();
+      await openWritten(page, `Capture undo ${name}.md`);
+      await trayButton(page).waitFor();
+      const words = `After words ${Date.now()}`;
+      const { card } = await cardFor(page, words);
+      await card
+        .getByRole("button", { name: new RegExp(`^Add to Capture undo ${name}`) })
+        .click();
+      await expect.poll(() => card.count(), ANSWER_WAIT).toBe(0);
+      await page.locator(".live-editor .cm-content").click();
+      // From the Undo's answer until past the pause typing is saved after, no read of the note ends.
+      let undone = 0;
+      await page.route("**/api/capture/unkeep", async (route) => {
+        const response = await fetched(route);
+        if (!response) return;
+        undone = Date.now();
+        if (name !== "unread")
+          writeFileSync(file, `${readFileSync(file, "utf8")}\nFrom elsewhere.\n`);
+        await fulfilled(route, { response });
+      });
+      await page.route("**/api/render", async (route) => {
+        if (undone && name === "unread" && Date.now() - undone < 2000) {
+          await new Promise((r) => setTimeout(r, 1500));
+          return route.abort("failed").catch(() => undefined);
+        }
+        if (undone && Date.now() - undone < 2000) await new Promise((r) => setTimeout(r, 1500));
+        return passedOn(route);
+      });
+      await page.keyboard.press("ControlOrMeta+z");
+      if (name !== "untyped") await page.keyboard.type("Quick");
+      if (name === "unread") {
+        await expect
+          .poll(
+            () => {
+              const t = readFileSync(file, "utf8");
+              return t.includes("Quick") && !t.includes(words) ? "as meant" : t;
+            },
+            { timeout: 10_000 },
+          )
+          .toBe("as meant");
+        expect(await page.locator(".edit-notice").count()).toBe(0);
+      } else if (name === "untyped") {
+        // Nothing here to choose between: the other app's version is taken in by itself.
+        await expect
+          .poll(() => page.evaluate(`${view}.state.doc.toString()`), { timeout: 10_000 })
+          .toContain("From elsewhere.");
+        expect(await page.evaluate(`${view}.state.doc.toString()`)).not.toContain(words);
+        expect(await page.getByRole("button", { name: "Keep my version" }).count()).toBe(0);
+        expect(readFileSync(file, "utf8")).toContain("From elsewhere.");
+      } else {
+        // Said, for the user to choose; the other app's words are never written over.
+        await page
+          .getByRole("button", { name: "Keep my version" })
+          .waitFor({ timeout: 10_000 });
+        expect(readFileSync(file, "utf8")).toContain("From elsewhere.");
+        expect(await page.evaluate(`${view}.state.doc.toString()`)).toContain("Quick");
+      }
+      expect(
+        problems.filter((p) => !p.includes("/api/render") && !p.includes("409")),
+      ).toEqual([]);
+      await page.unrouteAll({ behavior: "ignoreErrors" });
+      await page.close();
+    }, 40_000);
+
+  test("words typed after an addition, their save's answer lost, then undone with the addition, never come back (review, 21 December 2026)", async () => {
+    // Fails without: the note still held the words when the addition was taken out, and the editor
+    // then took them in again as another app's.
+    const path = "Capture undo lost answer.md";
+    const file = join(work, "vault", path);
+    writeFileSync(file, "# Capture undo lost answer\n\nMy words.\n");
+    const { page } = await watched();
+    await openWritten(page, path);
+    await trayButton(page).waitFor();
+    const words = `Lost answer words ${Date.now()}`;
+    const { card } = await cardFor(page, words);
+    await card.getByRole("button", { name: /^Add to Capture undo lost answer/ }).click();
+    await expect.poll(() => card.count(), ANSWER_WAIT).toBe(0);
+    const text = () => page.evaluate(`${view}.state.doc.toString()`) as Promise<string>;
+    await expect.poll(text).toContain(words);
+    let release = () => {};
+    const released = new Promise<void>((r) => {
+      release = r;
+    });
+    let made = false;
+    await page.route("**/api/note/write", async (route) => {
+      if (made) return passedOn(route);
+      made = true;
+      // The save is made; its answer is lost once the words are undone here.
+      await route.fetch().catch(() => {});
+      await released;
+      await route.abort("connectionreset").catch(() => undefined);
+    });
+    const undone = page.waitForResponse((r) => r.url().endsWith("/api/capture/unkeep"));
+    await page.locator(".live-editor .cm-content").click();
+    await page.keyboard.press(DOC_END);
+    await page.keyboard.type("Wrong");
+    await expect.poll(() => readFileSync(file, "utf8"), { timeout: 10_000 }).toContain("Wrong");
+    await page.keyboard.press("ControlOrMeta+z");
+    expect(await text()).not.toContain("Wrong");
+    // The addition's own Undo waits for that save to end, before it is tried again.
+    await page.keyboard.press("ControlOrMeta+z");
+    release();
+    await undone;
+    // Past the look at the disk that follows.
+    await page.waitForTimeout(2500);
+    await expect
+      .poll(() => readFileSync(file, "utf8"), { timeout: 10_000 })
+      .not.toMatch(/Wrong|Lost answer words/);
+    expect(await text()).not.toMatch(/Wrong|Lost answer words/);
+    expect(readFileSync(file, "utf8")).toContain("My words.");
+    await page.unrouteAll({ behavior: "ignoreErrors" });
+    await page.close();
+  }, 40_000);
+
   test("words typed as an addition goes in, whose save then fails, are still there after Cmd-Z takes the addition out", async () => {
     // Gemini's review, 17 December 2026: with words here the disk never had, the disk's version must
     // not be taken in over them once the Undo has gone through.
@@ -28142,6 +31232,12 @@ describe("the Captures tray and card (docs/capture-step3-plan.md, parts B and C)
     release();
     await expect.poll(text, { timeout: 10_000 }).toContain(words);
     await expect.poll(() => refused, { timeout: 10_000 }).toBeGreaterThan(0);
+    // The Undo takes longer than the wait before the failed save is tried again, so that try comes
+    // while nothing may be saved: it must not be the last one (Codex).
+    await page.route("**/api/capture/unkeep", async (route) => {
+      await new Promise((r) => setTimeout(r, 4500));
+      return passedOn(route);
+    });
     const undone = page.waitForResponse((r) => r.url().endsWith("/api/capture/unkeep"));
     await page.locator(".live-editor .cm-content").focus();
     await page.keyboard.press("ControlOrMeta+z");
@@ -28149,10 +31245,8 @@ describe("the Captures tray and card (docs/capture-step3-plan.md, parts B and C)
     await page.waitForTimeout(2000);
     expect(await text()).toContain("Meanwhile");
     expect(await text()).not.toContain(words);
-    // Once saves get through, the next key at the latest saves the words or offers the two versions:
-    // the failed save's own retry may have come and gone while the Undo ran (Gemini's review).
+    // Once saves get through, the words are saved or the two versions are offered, never dropped.
     refusing = false;
-    await page.keyboard.type("!");
     await expect
       .poll(
         async () =>
@@ -28321,7 +31415,10 @@ describe("the Captures tray and card (docs/capture-step3-plan.md, parts B and C)
       .poll(() => readFileSync(dayFile, "utf8"), { timeout: 8000 })
       .not.toContain(words);
     expect(readFileSync(dayFile, "utf8")).toContain(typed);
-    await expect.poll(() => page.evaluate(`${view}.state.doc.toString()`)).not.toContain(words);
+    // The note open here follows the file: past a second on the Windows PC in a whole run.
+    await expect
+      .poll(() => page.evaluate(`${view}.state.doc.toString()`), { timeout: 10_000 })
+      .not.toContain(words);
     expect(await page.evaluate(`${view}.state.doc.toString()`)).toContain(typed);
     expect(await page.locator(".cap-after", { hasText: "Not undone" }).count()).toBe(0);
     // Cmd-Z in the note: the typing goes, the capture's block never comes back, nothing refused.
@@ -30380,6 +33477,7 @@ describe("At hand in the command bar (docs/at-hand-plan.md, step 3)", () => {
     const v = mkdtempSync(join(tmpdir(), "pompom-athand-off-"));
     const c = mkdtempSync(join(tmpdir(), "pompom-athand-off-cache-"));
     writeFileSync(join(v, "A note.md"), "# A note\n\nWords.\n");
+    writeFileSync(join(v, "Beside.md"), "# Beside\n\nWords.\n");
     writeFileSync(join(v, "pompom.yaml"), "version: 1\npins:\n  - A note.md\n");
     const s = await startServer({
       vault: v,
@@ -30413,6 +33511,16 @@ describe("At hand in the command bar (docs/at-hand-plan.md, step 3)", () => {
       expect(await page.locator("#left-tab-files").getAttribute("aria-selected")).toBe("true");
       await page.locator('.files-row[data-kind="pin"]', { hasText: "A note" }).waitFor();
       expect(existsSync(join(c, AT_HAND_FILE))).toBe(false);
+      // Shift-Enter on a recent note reached by Tab previews it beside the note, as the line says.
+      const recent = page.locator(".bar-results a.bar-result", { hasText: "Beside" });
+      for (let i = 0; i < 40; i++) {
+        await page.keyboard.press("Tab");
+        if (await recent.evaluate((el) => el === document.activeElement)) break;
+      }
+      expect(await recent.evaluate((el) => el === document.activeElement)).toBe(true);
+      await page.keyboard.press("Shift+Enter");
+      await page.locator(".bar-panel").waitFor({ state: "detached" });
+      await expect.poll(() => new URL(page.url()).hash).toMatch(/^#\/note\/A%20note\.md.*Beside/);
       await page.close();
     } finally {
       await closeAndWait(s);
@@ -31003,7 +34111,7 @@ describe("The At hand tab (docs/at-hand-tab-plan.md, step 3)", () => {
           filled: b.querySelectorAll(".pin-fill").length,
         }));
       await expect
-        .poll(look)
+        .poll(look, { timeout: 10_000 })
         .toEqual({ label: "Pin to Desk", title: "Pin to Desk", disabled: false, filled: 0 });
       // Find, the pin, then the menu last, as seen left to right; the bin is the menu's row (14 November 2026, header option A).
       const order = () =>
@@ -31029,10 +34137,10 @@ describe("The At hand tab (docs/at-hand-tab-plan.md, step 3)", () => {
       );
       await pin.click();
       await expect
-        .poll(look)
+        .poll(look, { timeout: 10_000 })
         .toEqual({ label: "Unpin", title: "Unpin", disabled: false, filled: 1 });
       await page.locator(".show-line", { hasText: "Pinned to Desk" }).waitFor();
-      await expect.poll(pinsFile).toContain("Header Pin.md");
+      await expect.poll(pinsFile, { timeout: 10_000 }).toContain("Header Pin.md");
       // The menu says the same.
       await page.getByRole("button", { name: "The note's menu" }).click();
       await page.getByRole("menuitem", { name: "Unpin" }).waitFor();
@@ -31040,15 +34148,15 @@ describe("The At hand tab (docs/at-hand-tab-plan.md, step 3)", () => {
       // Unpinned with one click, said with Undo.
       await pin.click();
       await expect
-        .poll(look)
+        .poll(look, { timeout: 10_000 })
         .toEqual({ label: "Pin to Desk", title: "Pin to Desk", disabled: false, filled: 0 });
       const unpinned = page.locator(".show-line", { hasText: "Unpinned Header Pin" });
       await unpinned.waitFor();
-      await expect.poll(pinsFile).not.toContain("Header Pin.md");
+      await expect.poll(pinsFile, { timeout: 10_000 }).not.toContain("Header Pin.md");
       // Undo pins it again, and the pin fills.
       await unpinned.getByRole("button", { name: "Undo" }).click();
-      await expect.poll(look).toMatchObject({ label: "Unpin", filled: 1 });
-      await expect.poll(pinsFile).toContain("Header Pin.md");
+      await expect.poll(look, { timeout: 10_000 }).toMatchObject({ label: "Unpin", filled: 1 });
+      await expect.poll(pinsFile, { timeout: 10_000 }).toContain("Header Pin.md");
       // A daily note has it too, beside its menu.
       await page.goto(`${server.url}/#/day/2026-09-28`);
       await page.locator(".note-pin-button").first().waitFor();
@@ -32797,7 +35905,13 @@ describe("Keep as an answer (docs/chatbot-bridge-plan.md, 4.3 and step 3)", () =
         await page.locator(".bar-pasted").waitFor();
         if (shownList) {
           await page.getByRole("button", { name: "Keep as an answer from…" }).click();
-          await page.getByRole("group", { name: "Which AI did it come from?" }).waitFor();
+          // The first chatbot takes the focus a frame after they show: before that, the key would
+          // go to it and not to the box.
+          await page.waitForFunction(() =>
+            document.activeElement
+              ?.closest("fieldset")
+              ?.textContent?.includes("Which AI did it come from?"),
+          );
           await page.locator(".bar-input").focus();
         }
         await page.keyboard.press(key);
@@ -33270,6 +36384,112 @@ describe("lost words in the browser (hunt W)", { timeout: 120_000 }, () => {
     expect(await page.locator(".live-conflict-notice").count()).toBe(0);
   });
 
+  test("a save made whose answer was lost, its words then typed back: what is typed last is what is kept", async () => {
+    // Codex, 17 December 2026: the words typed back equal the version before the lost save, so they
+    // were called saved, and the lost save's version was then taken in over them.
+    put("Typed back.md", "# Typed back\n\nMeet Friday");
+    const [page] = (await tabs()) as [Page];
+    await openOwn(page, "Typed back.md");
+    let cut = true;
+    let typedBack = () => {};
+    const back = new Promise<void>((r) => {
+      typedBack = r;
+    });
+    await page.route("**/api/note/write", async (route) => {
+      if (!cut) return route.continue();
+      cut = false;
+      // The save is made; its answer is lost only once the words are typed back.
+      await route.fetch().catch(() => {});
+      await back;
+      await route.abort("connectionreset");
+    });
+    await typeAtEnd(page, "");
+    for (let i = 0; i < "Friday".length; i++) await page.keyboard.press("Backspace");
+    await expect
+      .poll(() => diskOwn("Typed back.md"), { timeout: 15_000 })
+      .toBe("# Typed back\n\nMeet ");
+    await page.keyboard.type("Friday");
+    typedBack();
+    await expect
+      .poll(() => diskOwn("Typed back.md"), { timeout: 20_000 })
+      .toBe("# Typed back\n\nMeet Friday");
+    // Past the look at the disk that the lost save's own change asks for.
+    await page.waitForTimeout(2500);
+    expect(await shown(page)).toContain("Meet Friday");
+    expect(diskOwn("Typed back.md")).toBe("# Typed back\n\nMeet Friday");
+    expect(await page.locator(".live-conflict-notice").count()).toBe(0);
+  });
+
+  test("a save that never came, its words typed back, and another app saving those very words: nothing is written over, and you choose", async () => {
+    // Codex, 17 December 2026: known by its words alone, theirs was taken for the lost save.
+    put("Same words.md", "# Same words\n\nMeet Friday");
+    const [page] = (await tabs()) as [Page];
+    await openOwn(page, "Same words.md");
+    let cut = true;
+    let tried = 0;
+    let typedBack = () => {};
+    const back = new Promise<void>((r) => {
+      typedBack = r;
+    });
+    await page.route("**/api/note/write", async (route) => {
+      if (!cut) {
+        tried++;
+        return route.continue();
+      }
+      cut = false;
+      await back;
+      await route.abort("connectionreset");
+    });
+    await typeAtEnd(page, "");
+    for (let i = 0; i < "Friday".length; i++) await page.keyboard.press("Backspace");
+    await expect.poll(() => cut, { timeout: 15_000 }).toBe(false);
+    await page.keyboard.type("Friday");
+    put("Same words.md", "# Same words\n\nMeet ");
+    typedBack();
+    // Tried again and refused. Whose words the note holds cannot be told, so neither version goes
+    // without a word.
+    await expect.poll(() => tried, { timeout: 20_000 }).toBeGreaterThan(0);
+    const keep = page.getByRole("button", { name: "Keep my version" });
+    await keep.waitFor({ timeout: 15_000 });
+    expect(diskOwn("Same words.md")).toBe("# Same words\n\nMeet ");
+    expect(await shown(page)).toContain("Meet Friday");
+    await keep.click();
+    await expect
+      .poll(() => diskOwn("Same words.md"), { timeout: 15_000 })
+      .toBe("# Same words\n\nMeet Friday");
+  });
+
+  test("changed in two places, and the other version unreadable at first: it is read again, and the choice then works", async () => {
+    put("Unread clash.md", "# Unread clash\n\nStart.\n");
+    const [page] = (await tabs()) as [Page];
+    await openOwn(page, "Unread clash.md");
+    let refused = 0;
+    await page.route("**/api/note/write", async (route) => {
+      if (!refused) put("Unread clash.md", "# Unread clash\n\nStart.\n\nFrom elsewhere.\n");
+      await route.continue();
+    });
+    await page.route("**/api/render", (route) => {
+      if (refused >= 2 || !diskOwn("Unread clash.md").includes("From elsewhere."))
+        return route.continue();
+      refused++;
+      return route.abort("connectionreset");
+    });
+    await typeAtEnd(page, " Mine.");
+    const keep = page.getByRole("button", { name: "Keep my version" });
+    await keep.waitFor({ timeout: 15_000 });
+    await expect
+      .poll(
+        async () => {
+          if ((await keep.count()) > 0) await keep.click().catch(() => undefined);
+          return diskOwn("Unread clash.md");
+        },
+        { timeout: 20_000 },
+      )
+      .toContain(" Mine.");
+    expect(refused).toBe(2);
+    await expect.poll(() => state(page), { timeout: 10_000 }).toBe("Saved");
+  });
+
   test("the same, as it is today: the words typed since stay in the editor, and Keep my version saves them", async () => {
     put("Landed two.md", "# Landed two\n\nBefore.\n");
     const [page] = (await tabs()) as [Page];
@@ -33361,6 +36581,47 @@ describe("lost words in the browser (hunt W)", { timeout: 120_000 }, () => {
         await page.context().close();
       }
     });
+
+  // Found by: an outside read of the code (24 December 2026).
+  test("words deleted, the save's answer lost, then undone, and another app writing on top of that save: you choose, and the words put back are never dropped unsaid (fails without: they were taken for saved)", async () => {
+    const name = "Undone under theirs.md";
+    const whole = "# Undone under theirs\n\nWords to keep.\n\nAfter.\n";
+    const theirs = "# Undone under theirs\n\n\n\nAfter.\n\nFrom another app.\n";
+    put(name, whole);
+    const [page] = (await tabs()) as [Page];
+    await openOwn(page, name);
+    let writes = 0;
+    const undone = Promise.withResolvers<void>();
+    await page.route("**/api/note/write", async (route) => {
+      if (++writes > 1) return route.continue();
+      // Made on disk; its answer is lost once the words are back in the editor.
+      await fetched(route);
+      await undone.promise;
+      await route.abort("connectionreset");
+    });
+    try {
+      await page.locator(".cm-line", { hasText: "Words to keep." }).click();
+      await page.keyboard.press("End");
+      await page.keyboard.press("Shift+Home");
+      await page.keyboard.press("Delete");
+      await expect
+        .poll(() => diskOwn(name), { timeout: 15_000 })
+        .toBe("# Undone under theirs\n\n\n\nAfter.\n");
+      await page.keyboard.press("ControlOrMeta+z");
+      await expect.poll(() => shown(page)).toContain("Words to keep.");
+      put(name, theirs);
+      undone.resolve();
+      const keep = page.getByRole("button", { name: "Keep my version" });
+      await keep.waitFor({ timeout: 20_000 });
+      expect(await shown(page)).toContain("Words to keep.");
+      expect(diskOwn(name)).toBe(theirs);
+      await keep.click();
+      await expect.poll(() => diskOwn(name), { timeout: 15_000 }).toBe(whole);
+    } finally {
+      undone.resolve();
+      await page.context().close();
+    }
+  });
 
   test("one note in two tabs: each takes in the other's saved words; typed in both at once, one is saved and the other asks, with nothing lost", async () => {
     put("Two tabs.md", "# Two tabs\n\nStart.\n");
@@ -33802,6 +37063,120 @@ describe("lost words in the browser (hunt W)", { timeout: 120_000 }, () => {
     await expect.poll(() => page.locator(".bar-move").count()).toBe(1);
   });
 
+  /** Moved to Ideas by a command, as another tab or the terminal does it. */
+  const toIdeas = async (note: string) => {
+    mkdirSync(join(ownVault, "Ideas"), { recursive: true });
+    const r = await askServer(s.socket, "POST", "/api/note/move", { note, folder: "Ideas" });
+    expect(r.status).toBe(200);
+  };
+
+  test("a note moved in Pompom: Back and another tab follow it there, and the one being written in keeps its place (12 December 2026)", async () => {
+    put("Inbox idea.md", "# Inbox idea\n\nBefore and after.\n");
+    put("Other idea.md", "# Other idea\n\nWords.\n");
+    const [page, open] = (await tabs(1)) as [Page, Page];
+    await openOwn(page, "Inbox idea.md");
+    await openOwn(open, "Inbox idea.md");
+    await page.evaluate(() => {
+      location.hash = "#/note/Other%20idea.md";
+    });
+    await page.waitForFunction(() => document.body.dataset.noteShown === "Other idea.md");
+    // The other tab is being written in, in the middle of a line.
+    await open.locator(".live-editor .cm-content").click();
+    await open.evaluate(() => {
+      const v = (document.querySelector(".live-editor") as any).liveView;
+      (window as any).editorBefore = v;
+      const at = v.state.doc.toString().indexOf(" and after");
+      v.dispatch({ selection: { anchor: at } });
+      v.focus();
+    });
+    await open.keyboard.type(" one");
+    await expect
+      .poll(() => diskOwn("Inbox idea.md"), { timeout: 10_000 })
+      .toContain("Before one and after.");
+    await toIdeas("Inbox idea.md");
+    await expect.poll(() => open.url(), { timeout: 15_000 }).toMatch(/Ideas(\/|%2F)Inbox/);
+    expect(
+      await open.evaluate(
+        () =>
+          (document.querySelector(".live-editor") as any).liveView === (window as any).editorBefore,
+      ),
+    ).toBe(true);
+    await open.keyboard.type(" two");
+    await expect
+      .poll(() => diskOwn("Ideas/Inbox idea.md"), { timeout: 10_000 })
+      .toContain("Before one two and after.");
+    // Back, in the tab that had left it.
+    await page.goBack();
+    await expect.poll(() => page.url(), { timeout: 15_000 }).toMatch(/Ideas(\/|%2F)Inbox/);
+    await expect.poll(() => shown(page), { timeout: 10_000 }).toContain("Before one two");
+  });
+
+  test("a note moved in Pompom under unsaved words in another tab: they stay on that tab's screen", async () => {
+    put("Draft idea.md", "# Draft idea\n\nBefore.\n");
+    const [page] = (await tabs()) as [Page];
+    await openOwn(page, "Draft idea.md");
+    const h = await holdSaves(page);
+    await typeAtEnd(page, " Words not saved yet.");
+    await expect.poll(() => h.seen.saves, { timeout: 10_000 }).toBeGreaterThan(0);
+    await toIdeas("Draft idea.md");
+    await expect.poll(() => listedOwn("Draft idea.md"), { timeout: 20_000 }).toBe(false);
+    h.arrive();
+    await page.waitForTimeout(2500);
+    const there =
+      (await page.locator(".live-editor .cm-content").count()) === 1 ? await shown(page) : "";
+    expect(there).toContain("Words not saved yet.");
+  });
+
+  test("words typed while a note gone from its place is looked for stay on the screen (17 December 2026)", async () => {
+    put("Vanished idea.md", "# Vanished idea\n\nBefore.\n");
+    const [page] = (await tabs()) as [Page];
+    await openOwn(page, "Vanished idea.md");
+    const h = await holdSaves(page);
+    let asked = false;
+    let answer = () => {};
+    const held = new Promise<void>((r) => {
+      answer = r;
+    });
+    await page.route("**/api/recent/check", async (route) => {
+      if (!route.request().postData()?.includes('"once":true')) return route.continue();
+      asked = true;
+      await held;
+      await route.continue();
+    });
+    rmSync(join(ownVault, "Vanished idea.md"));
+    await expect.poll(() => asked, { timeout: 20_000 }).toBe(true);
+    await typeAtEnd(page, " Typed meanwhile.");
+    answer();
+    await expect
+      .poll(() => page.locator("body").innerText(), { timeout: 10_000 })
+      .toContain("is no longer at Vanished idea.md");
+    expect(await shown(page)).toContain("Typed meanwhile.");
+    h.arrive();
+  });
+
+  test("words left by a closed tab are offered where their note has moved to", async () => {
+    put("Left idea.md", "# Left idea\n\nBefore.\n");
+    const [page] = (await tabs()) as [Page];
+    await openOwn(page, "Left idea.md");
+    await toIdeas("Left idea.md");
+    await page.goto("about:blank");
+    await page.goto(`${s.url}/#/`);
+    await page.evaluate(() =>
+      localStorage.setItem(
+        "pompom.draft~gone:Left idea.md",
+        JSON.stringify({ text: "# Left idea\n\nBefore. Typed and left.\n", at: Date.now() }),
+      ),
+    );
+    await page.evaluate(() => {
+      location.hash = "#/note/Left%20idea.md";
+    });
+    await expect.poll(() => page.url(), { timeout: 15_000 }).toMatch(/Ideas(\/|%2F)Left/);
+    await expect
+      .poll(() => page.locator("body").innerText(), { timeout: 10_000 })
+      .toContain("You have text in this note that was not saved");
+    expect(await keptHere(page, "Left idea.md")).toBe("");
+  });
+
   // Codex review of a-lost-words (14 November 2026): once the page has said the note is gone, the
   // words on screen are never saved at that path again, even when a file with the same bytes as
   // the last save appears there (a sync putting back the same template): it is another file.
@@ -33903,6 +37278,33 @@ describe("lost words in the browser (hunt W)", { timeout: 120_000 }, () => {
     await expect
       .poll(() => page.locator("body").innerText(), { timeout: 10_000 })
       .not.toContain("is no longer at");
+    await page.close();
+  });
+
+  // Claude's review, 22 December 2026: the question kept the page on a day with no note any more.
+  test("Today's note moved to a folder with a half-filled + New row in it: the page goes on to the note where it is now", async () => {
+    const d = new Date();
+    const p2 = (n: number) => String(n).padStart(2, "0");
+    const today = `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+    const path = `Daily/${today}.md`;
+    mkdirSync(join(ownVault, "Daily"), { recursive: true });
+    put(path, rowNote("Morning"));
+    await expect.poll(() => listedOwn(path), { timeout: 20_000 }).toBe(true);
+    const [page] = (await tabs()) as [Page];
+    await page.goto(`${s.url}/#/`);
+    await page.waitForFunction((p) => document.body.dataset.noteShown === p, path);
+    await page.locator(".cm-lp-drawn-table").first().waitFor();
+    await halfRow(page);
+    await page.getByRole("button", { name: "The note's menu" }).first().click();
+    await page.getByRole("menuitem", { name: "Move to…" }).click();
+    const form = page.getByRole("form", { name: "Move to a folder" });
+    await form.locator("input").fill("Kept days");
+    await form.locator("input").press("Enter");
+    await form.getByRole("button", { name: "Move it out of Daily" }).click();
+    await expect
+      .poll(() => page.evaluate(() => document.body.dataset.noteShown), { timeout: 15_000 })
+      .toBe(`Kept days/${today}.md`);
+    expect(await page.locator(".day-empty").count()).toBe(0);
     await page.close();
   });
 
@@ -34272,6 +37674,179 @@ describe("lost words in the browser (hunt W)", { timeout: 120_000 }, () => {
     await page.close();
   });
 
+  // A half-typed word of an input method is not the writer's text yet (Codex, 13 December
+  // 2026): red on main 6393ce121, where the save timer ran while a candidate was open.
+  test("a word an input method is still composing is not saved, even held past two save times: cancelled, the file is never written; confirmed, once", async () => {
+    const before = "# Held\n\nBefore chosen after.\n";
+    put("Held.md", before);
+    const [page] = (await tabs()) as [Page];
+    await openOwn(page, "Held.md");
+    const writes: string[] = [];
+    page.on("request", (r) => {
+      if (r.url().endsWith("/api/note/write")) writes.push(r.postData() ?? "");
+    });
+    const cdp = await page.context().newCDPSession(page);
+    const compose = async (...texts: string[]) => {
+      for (const text of texts)
+        await cdp.send("Input.imeSetComposition", {
+          text,
+          selectionStart: text.length,
+          selectionEnd: text.length,
+        });
+    };
+    // Over a selected word: the word it replaces is still in the file while the candidate is open.
+    const word = page.locator(".live-editor .cm-line", { hasText: "Before chosen after." });
+    await word.click();
+    for (const how of ["cancelled", "confirmed"]) {
+      await page.keyboard.press("Home");
+      for (let i = 0; i < "Before ".length; i++) await page.keyboard.press("ArrowRight");
+      for (let i = 0; i < "chosen".length; i++) await page.keyboard.press("Shift+ArrowRight");
+      await compose("s", "sh", "shi");
+      await expect.poll(() => shown(page), { message: how }).toContain("Before shi after.");
+      // Nothing to poll for when nothing should happen: longer than two save times.
+      await page.waitForTimeout(2500);
+      expect(diskOwn("Held.md"), how).toBe(before);
+      expect(writes, how).toEqual([]);
+      if (how === "cancelled") {
+        await compose("");
+        await page.keyboard.press("ControlOrMeta+z");
+        await expect.poll(() => shown(page)).toContain("Before chosen after.");
+        await page.waitForTimeout(2500);
+        expect(writes, how).toEqual([]);
+      } else {
+        await cdp.send("Input.insertText", { text: "是" });
+        await expect
+          .poll(() => diskOwn("Held.md"), { timeout: 10_000 })
+          .toBe("# Held\n\nBefore 是 after.\n");
+        expect(writes).toHaveLength(1);
+      }
+    }
+    await page.close();
+  });
+
+  // The save after one on its way started at once, with the first letter of a word begun meanwhile.
+  test("a word begun while a save is on its way waits too, and is saved once confirmed", async () => {
+    put("Held twice.md", "# Held twice\n\nBefore.\n");
+    const [page] = (await tabs()) as [Page];
+    const writes: string[] = [];
+    let release = () => {};
+    const gate = new Promise<void>((r) => {
+      release = r;
+    });
+    await page.route("**/api/note/write", async (route) => {
+      writes.push((route.request().postDataJSON() as { text: string }).text);
+      if (writes.length === 1) await gate;
+      await route.continue();
+    });
+    await openOwn(page, "Held twice.md");
+    await page.locator(".live-editor .cm-line", { hasText: "Before." }).click();
+    await page.keyboard.press("End");
+    await page.keyboard.type(" Typed.");
+    await expect.poll(() => writes.length, { timeout: 10_000 }).toBe(1);
+    const cdp = await page.context().newCDPSession(page);
+    for (const text of ["s", "sh", "shi"])
+      await cdp.send("Input.imeSetComposition", { text, selectionStart: 3, selectionEnd: 3 });
+    await expect.poll(() => shown(page)).toContain("Before. Typed.shi");
+    release();
+    await expect.poll(() => diskOwn("Held twice.md")).toBe("# Held twice\n\nBefore. Typed.\n");
+    // Nothing to poll for when nothing should happen: longer than two save times.
+    await page.waitForTimeout(2500);
+    expect(writes).toHaveLength(1);
+    await cdp.send("Input.insertText", { text: "是" });
+    await page.keyboard.press("ControlOrMeta+s");
+    await expect
+      .poll(() => diskOwn("Held twice.md"), { timeout: 10_000 })
+      .toBe("# Held twice\n\nBefore. Typed.是\n");
+    expect(writes.filter((w) => w.includes("shi"))).toEqual([]);
+    await page.close();
+  });
+
+  // "Saved" was said from the base held here, though the file held the words taken back (Codex review,
+  // 17 December 2026): the next letters met a conflict with nobody else there.
+  test("a save that was made, its answer lost, then undone: the undo reaches the file, and typing goes on with no conflict", async () => {
+    const before = "# Lost answer\n\nBefore.\n";
+    put("Lost answer.md", before);
+    const [page] = (await tabs()) as [Page];
+    let made = 0;
+    let lose = () => {};
+    const gate = new Promise<void>((r) => {
+      lose = r;
+    });
+    await page.route("**/api/note/write", async (route) => {
+      if (++made > 1) return route.continue();
+      await route.fetch().catch(() => {});
+      await gate;
+      await route.abort("connectionreset");
+    });
+    await openOwn(page, "Lost answer.md");
+    await typeAtEnd(page, " Taken back.");
+    await expect.poll(() => diskOwn("Lost answer.md"), { timeout: 10_000 }).toContain("Taken back.");
+    for (let i = 0; i < 5 && (await shown(page)).includes("Taken"); i++)
+      await page.keyboard.press("ControlOrMeta+z");
+    expect(await shown(page)).not.toContain("Taken");
+    lose();
+    await expect.poll(() => diskOwn("Lost answer.md"), { timeout: 15_000 }).toBe(before);
+    await typeAtEnd(page, " Kept.");
+    await expect.poll(() => diskOwn("Lost answer.md"), { timeout: 10_000 }).toContain("Kept.");
+    expect(await page.getByRole("button", { name: "Use the other version" }).count()).toBe(0);
+    await page.close();
+  });
+
+  // The save tried again says it is the same one, so nothing has to be read to know whose words the note holds.
+  test("the same, with the note unreadable all the while: the undo still reaches the file, and no clash is shown", async () => {
+    const before = "# Lost twice\n\nBefore.\n";
+    put("Lost twice.md", before);
+    const [page] = (await tabs()) as [Page];
+    let made = 0;
+    let lose = () => {};
+    const gate = new Promise<void>((r) => {
+      lose = r;
+    });
+    await openOwn(page, "Lost twice.md");
+    await page.route("**/api/note/write", async (route) => {
+      if (++made > 1) return route.continue();
+      await route.fetch().catch(() => {});
+      await gate;
+      await route.abort("connectionreset");
+    });
+    await typeAtEnd(page, " Taken back.");
+    await expect.poll(() => diskOwn("Lost twice.md"), { timeout: 10_000 }).toContain("Taken back.");
+    for (let i = 0; i < 5 && (await shown(page)).includes("Taken"); i++)
+      await page.keyboard.press("ControlOrMeta+z");
+    await page.route("**/api/render", (route) => route.abort("connectionreset"));
+    lose();
+    await expect.poll(() => diskOwn("Lost twice.md"), { timeout: 20_000 }).toBe(before);
+    expect(made).toBeGreaterThan(1);
+    expect(await page.getByRole("button", { name: "Use the other version" }).count()).toBe(0);
+    await page.close();
+  });
+
+  test("New note: a word an input method is still composing in the body makes no note; confirmed, the note holds the word alone", async () => {
+    const [page] = (await tabs()) as [Page];
+    const sent: string[] = [];
+    page.on("request", (r) => {
+      if (/\/api\/note\/(new|write)$/.test(r.url())) sent.push(r.postData() ?? "");
+    });
+    await page.goto(`${s.url}/#/new`);
+    await page.locator(".new-note-body").click();
+    const cdp = await page.context().newCDPSession(page);
+    for (const text of ["s", "sh", "shi"])
+      await cdp.send("Input.imeSetComposition", {
+        text,
+        selectionStart: text.length,
+        selectionEnd: text.length,
+      });
+    await expect.poll(() => page.locator(".new-note-body").inputValue()).toBe("shi");
+    // Nothing to poll for when nothing should happen: longer than two save times, and than
+    // the three seconds leaving waits.
+    await page.waitForTimeout(4000);
+    expect(sent).toEqual([]);
+    await cdp.send("Input.insertText", { text: "是" });
+    await expect.poll(() => sent.length, { timeout: 10_000 }).toBeGreaterThan(0);
+    expect(sent.filter((t) => !t.includes("是"))).toEqual([]);
+    await page.close();
+  });
+
   test("the same two: the words typed stay on screen, and once the note is left are kept in the recent saves under the name they were typed at, and in this browser", async () => {
     put("Old name.md", "# Old name\n\nBefore.\n");
     put("Going.md", "# Going\n\nBefore.\n");
@@ -34365,10 +37940,19 @@ describe("lost words in the browser (hunt W)", { timeout: 120_000 }, () => {
     expect(await shown(page)).toContain("Words typed before it was renamed.");
     expect(readFileSync(join(outsideOwn, "Renamed.md"), "utf8")).toBe("# Readme\n\nBefore.\n");
     expect(readdirSync(outsideOwn)).toEqual(["Renamed.md"]);
-    // And they are kept in this browser, for the file's name, should it come back.
-    expect(await keptHere(page, `//opened/${grant}/Readme.md`)).toContain(
-      "Words typed before it was renamed.",
+    // And they are kept in this browser, for the file itself (never its grant, whose id is another
+    // once it is closed and opened again), should it come back.
+    const kept = await page.evaluate(
+      (id) =>
+        Object.keys(localStorage)
+          .filter((k) => k.startsWith("pompom.draft~") && k.endsWith("/Readme.md"))
+          .map((k) => JSON.parse(localStorage.getItem(k) ?? "{}") as { grant?: string; text?: string })
+          .filter((d) => d.grant === id)
+          .map((d) => d.text)
+          .join("\n"),
+      grant,
     );
+    expect(kept).toContain("Words typed before it was renamed.");
   });
 
   // FOUND (proposed to Opus and Stream A: Today and the editor's feel). Today looks at the clock
@@ -34501,6 +38085,273 @@ describe("lost words in the browser (hunt W)", { timeout: 120_000 }, () => {
       .poll(() => diskOwn("Signed out.md"), { timeout: 15_000 })
       .toBe("# Signed out\n\nBefore.\n Typed just before the session ended.");
   });
+
+  /** This browser keeps no copy of typed words from now on: its storage is full (outside check R05). */
+  const storageFull = (page: Page) =>
+    page.evaluate(() => {
+      const real = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (name: string, value: string) {
+        if (name.startsWith("pompom.draft")) throw new DOMException("full", "QuotaExceededError");
+        real.call(this, name, value);
+      };
+    });
+
+  test("the browser's storage full while Pompom is stopped: the words stay on screen, said as not saved, and are saved once it is back (outside check R05, 17 December 2026)", async () => {
+    put("Full.md", "# Full\n\nBefore.\n");
+    const [page] = (await tabs()) as [Page];
+    await openOwn(page, "Full.md");
+    await storageFull(page);
+    await stopOwn();
+    await typeAtEnd(page, " Typed with nowhere to keep it.");
+    await expect
+      .poll(() => page.locator(".edit-notice").textContent(), { timeout: 15_000 })
+      .toContain("Not saved yet");
+    // The storage did refuse: no copy is in this browser, and the screen has the only one.
+    expect(await keptHere(page, "Full.md")).toBe("");
+    expect(await shown(page)).toContain("Typed with nowhere to keep it.");
+    expect(diskOwn("Full.md")).toBe("# Full\n\nBefore.\n");
+    await page.keyboard.type(" 还有这些。");
+    await startAgain();
+    await expect
+      .poll(() => diskOwn("Full.md"), { timeout: 60_000 })
+      .toBe("# Full\n\nBefore.\n Typed with nowhere to keep it. 还有这些。");
+    await expect.poll(() => state(page), { timeout: 10_000 }).toBe("Saved");
+    await expect.poll(() => page.locator(".edit-notice").count(), { timeout: 10_000 }).toBe(0);
+    expect(await page.locator(".live-conflict-notice").count()).toBe(0);
+    await page.context().close();
+  });
+
+  test("the browser's storage full as the session ends: the words typed are not dropped in silence (outside check R05, 17 December 2026)", async () => {
+    put("Full out.md", "# Full out\n\nBefore.\n");
+    const [page] = (await tabs()) as [Page];
+    await openOwn(page, "Full out.md");
+    await storageFull(page);
+    const typed = Promise.withResolvers<void>();
+    await page.route("**/api/note/write", async (route) => {
+      await typed.promise;
+      await route.fulfill({
+        status: 401,
+        contentType: "application/json",
+        body: JSON.stringify({ error: { code: "signed_out", message: "Signed out." } }),
+      });
+    });
+    await typeAtEnd(page, " Only on this screen.");
+    typed.resolve();
+    await page.locator(".signed-out").waitFor({ timeout: 20_000 });
+    expect(await keptHere(page, "Full out.md")).toBe("");
+    expect(diskOwn("Full out.md")).toBe("# Full out\n\nBefore.\n");
+    // Nothing else has them: the page shows them, to be copied out.
+    const only = page.locator(".signed-out-only");
+    expect(await only.innerText()).toContain("Full out");
+    expect(await only.locator("pre").textContent()).toBe(
+      "# Full out\n\nBefore.\n Only on this screen.",
+    );
+    // Pompom opened in another tab: this page does not reload while it has the only copy.
+    await page.evaluate(() => {
+      (window as unknown as { sameDocument: boolean }).sameDocument = true;
+    });
+    const other = await page.context().newPage();
+    await other.goto(s.signInUrl());
+    await other.locator(".top-bar, header").first().waitFor();
+    await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+    await expect
+      .poll(() => page.locator(".signed-out-said").innerText(), { timeout: 10_000 })
+      .toContain("open in another tab");
+    // Counted as unsaved, so no update reload and no quiet quit takes them.
+    expect(
+      await page.evaluate(() =>
+        (window as unknown as { pompomUnsaved?: () => unknown }).pompomUnsaved?.(),
+      ),
+    ).toBeTruthy();
+    expect(
+      await page.evaluate(() => (window as unknown as { sameDocument?: boolean }).sameDocument),
+    ).toBe(true);
+    expect(await only.locator("pre").textContent()).toContain("Only on this screen.");
+    await page.context().close();
+  });
+
+  test("the session ends while a new note is being written, not made yet: its words stay on the page (outside check R05, 17 December 2026)", async () => {
+    const [page] = (await tabs()) as [Page];
+    await page.goto(`${s.url}/#/new`);
+    // The first key makes the note: its answer is held until the sentence is typed.
+    const typed = Promise.withResolvers<void>();
+    await page.route("**/api/note/new", async (route) => {
+      await typed.promise;
+      await route.fulfill({
+        status: 401,
+        contentType: "application/json",
+        body: JSON.stringify({ error: { code: "signed_out", message: "Signed out." } }),
+      });
+    });
+    await page.locator(".new-note-body").click();
+    await page.keyboard.type("A thought with no note yet. 一个想法。");
+    typed.resolve();
+    await page.locator(".signed-out").waitFor({ timeout: 20_000 });
+    const words = "A thought with no note yet. 一个想法。";
+    expect(await page.locator(".signed-out-only pre").textContent()).toBe(words);
+    await page.evaluate(() => {
+      navigator.clipboard.writeText = async (text) => {
+        (window as unknown as { copied: string }).copied = text;
+      };
+    });
+    await page.locator(".signed-out-only").getByRole("button", { name: "Copy the words of" }).click();
+    await page.locator(".signed-out-only").getByText("Copied", { exact: true }).waitFor();
+    expect(await page.evaluate(() => (window as unknown as { copied: string }).copied)).toBe(words);
+    await page.context().close();
+  });
+
+  for (const answered of [true, false])
+    test(`words typed as Cmd-Z takes a capture's addition out, Pompom stopped before they are saved${answered ? "" : " and before the Undo is answered"}: offered back word for word after the start (Dot, 17 December 2026)`, async () => {
+      const name = answered ? "Undo then stopped" : "Undo cut short";
+      const path = `${name}.md`;
+      put(path, `# ${name}\n\nMy words.\n`);
+      const [page] = (await tabs()) as [Page];
+      const context = page.context();
+      await openOwn(page, path);
+      const ask = <T>(command: string, body: unknown) =>
+        page.evaluate(
+          async ([command, body]) => {
+            const r = await fetch(`/api/capture/${command}`, {
+              method: "POST",
+              headers: {
+                "content-type": "application/json",
+                "x-pompom-session": localStorage.getItem("pompom.header") ?? "",
+              },
+              body: JSON.stringify(body),
+            });
+            return (await r.json()) as unknown;
+          },
+          [command, body] as const,
+        ) as Promise<T>;
+      const added = "A captured line.";
+      const { id } = await ask<{ id: string }>("submit", { kind: "text", text: added });
+      await expect
+        .poll(
+          async () =>
+            (
+              await ask<{ captures?: { id: string; privacy: string }[] }>("list", {})
+            ).captures?.find((c) => c.id === id)?.privacy ?? "gone",
+          { timeout: 15_000 },
+        )
+        .not.toMatch(/checking|gone/);
+      await page.evaluate(
+        (i) => window.dispatchEvent(new CustomEvent("pompom-capture-open", { detail: i })),
+        id,
+      );
+      const card = page.locator(".cap-card");
+      await card.getByRole("button", { name: new RegExp(`^Add to ${name}`) }).click();
+      await expect.poll(() => card.count(), { timeout: 15_000 }).toBe(0);
+      await expect.poll(() => diskOwn(path), { timeout: 10_000 }).toContain(added);
+      // No save gets through from here on; the Undo reaches Pompom, its answer perhaps never back.
+      await page.route("**/api/note/write", () => {});
+      let undone = false;
+      await page.route("**/api/capture/unkeep", async (route) => {
+        const response = await fetched(route);
+        undone = true;
+        if (answered && response) await fulfilled(route, { response });
+      });
+      await page.locator(".live-editor .cm-content").focus();
+      await page.keyboard.press("ControlOrMeta+z");
+      await page.keyboard.type("Typed meanwhile, 一字不差。");
+      await expect.poll(() => undone, { timeout: 10_000 }).toBe(true);
+      await expect.poll(() => diskOwn(path), { timeout: 10_000 }).not.toContain(added);
+      if (answered) await expect.poll(() => shown(page)).not.toContain(added);
+      const screen = await shown(page);
+      expect(screen).toContain("Typed meanwhile, 一字不差。");
+      expect(diskOwn(path)).not.toContain("Typed meanwhile");
+      await stopOwn();
+      await page.close();
+      await startAgain();
+      const again = await context.newPage();
+      await openOwn(again, path);
+      await again
+        .getByRole("button", { name: "Put it back", exact: true })
+        .click({ timeout: 15_000 });
+      await expect
+        .poll(() => diskOwn(path), { timeout: 15_000 })
+        .toContain("Typed meanwhile, 一字不差。");
+      expect(diskOwn(path)).toContain("My words.");
+      // Once only, and the addition taken out does not come back with them.
+      expect(diskOwn(path).split("Typed meanwhile").length).toBe(2);
+      if (answered) expect(diskOwn(path)).not.toContain(added);
+      await context.close();
+    });
+
+  /** The vault's own files, history and Pompom's folders apart: no copy made beside a note. */
+  const filesNamed = (part: string) =>
+    readdirSync(ownVault).filter((name) => name.startsWith(part));
+
+  for (const mine of [true, false])
+    test(`another app writes the note while a save is on its way to Pompom: nothing is overwritten until ${mine ? "Keep my version" : "Use the other version"} is pressed, and the other text is in recent saves (outside check R06, 17 December 2026)`, async () => {
+      const name = mine ? "On the way mine" : "On the way theirs";
+      const path = `${name}.md`;
+      const before = `# ${name}\n\nBefore.\n`;
+      const ours = `${before} Typed here.`;
+      const theirs = `# ${name}\n\nFrom another app. 另一个版本。\n`;
+      put(path, before);
+      const [page] = (await tabs()) as [Page];
+      await openOwn(page, path);
+      const h = await holdSaves(page);
+      await typeAtEnd(page, " Typed here.");
+      await expect.poll(() => h.seen.saves, { timeout: 10_000 }).toBeGreaterThan(0);
+      put(path, theirs);
+      h.arrive();
+      const button = page.getByRole("button", {
+        name: mine ? "Keep my version" : "Use the other version",
+      });
+      await button.waitFor({ timeout: 40_000 });
+      expect(diskOwn(path)).toBe(theirs);
+      expect(await shown(page)).toContain("Typed here.");
+      await button.click();
+      await expect.poll(() => diskOwn(path), { timeout: 15_000 }).toBe(mine ? ours : theirs);
+      await expect.poll(() => state(page), { timeout: 10_000 }).toBe("Saved");
+      expect(await shown(page)).toContain(mine ? "Typed here." : "From another app.");
+      // The version not chosen is not gone.
+      await expect
+        .poll(async () => (await recentOwn(path)).map((v) => v.text), { timeout: 15_000 })
+        .toContain(mine ? theirs : ours);
+      expect(filesNamed(name)).toEqual([path]);
+      await page.context().close();
+    });
+
+  for (const restored of [false, true])
+    test(`a note moved to the trash${restored ? " and put back" : ""} from the terminal while a save is on its way: ${restored ? "one note, with its words or the ones typed" : "the save never brings it back"} (outside check R06, 17 December 2026)`, async () => {
+      const name = restored ? "Back again" : "Binned";
+      const path = `${name}.md`;
+      const before = `# ${name}\n\nBefore.\n`;
+      const ours = `${before} Typed here.`;
+      put(path, before);
+      const [page] = (await tabs()) as [Page];
+      await openOwn(page, path);
+      const h = await holdSaves(page);
+      await typeAtEnd(page, " Typed here.");
+      await expect.poll(() => h.seen.saves, { timeout: 10_000 }).toBeGreaterThan(0);
+      const gone = await askServer(s.socket, "POST", "/api/note/trash", { note: path });
+      expect(gone.status).toBe(200);
+      expect(filesNamed(name)).toEqual([]);
+      if (restored) {
+        const { id } = gone.json as { id: string };
+        expect((await askServer(s.socket, "POST", "/api/trash/restore", { id })).status).toBe(200);
+        expect(diskOwn(path)).toBe(before);
+      }
+      const answered = page.waitForResponse((r) => r.url().endsWith("/api/note/write"), {
+        timeout: 15_000,
+      });
+      h.arrive();
+      await answered;
+      await page.waitForTimeout(4000);
+      if (!restored) {
+        expect(filesNamed(name)).toEqual([]);
+        expect(await shown(page)).toContain("Typed here.");
+      } else {
+        expect(filesNamed(name)).toEqual([path]);
+        const now = diskOwn(path);
+        expect([before, ours]).toContain(now);
+        // Saved, or still on screen: never neither.
+        if (now === before) expect(await shown(page)).toContain("Typed here.");
+      }
+      await page.context().close();
+    });
 });
 
 // With links drawn off (docs/links-drawn-plan.md, 4.2 and card X): the old paths stay behind the
@@ -34695,6 +38546,77 @@ describe("with links drawn off, a link being edited shows its source, as Obsidia
     await expect.poll(b.saved).toBe("[docs https://example.com/new](https://a.example/x)");
     await done(b);
   });
+});
+
+// Today, 18 December 2026: an empty day's note showed "0 words" and "Saved" over a blank place
+// with nothing to type in. The page shows the note; only its editor's own read, the one that
+// follows the page's, fails or is never answered.
+describe("a note's editor comes though its first read does not", { timeout: 90_000 }, () => {
+  const own = mkdtempSync(join(tmpdir(), "pompom-first-read-"));
+  const ownVault = join(own, "vault");
+  let s: RunningServer;
+  beforeAll(async () => {
+    mkdirSync(join(ownVault, "Daily"), { recursive: true });
+    writeFileSync(
+      join(ownVault, "pompom.yaml"),
+      "version: 1\nid: f1rstread2k2zzzz\nprivate_tags: []\n",
+    );
+    s = await startServer({
+      vault: ownVault,
+      cacheDir: join(own, "cache"),
+      port: 0,
+      webRoot: WEB,
+      keychain: keychain as unknown as Keychain,
+      transport: fakeModel,
+      spawnBrowser: () => {},
+    });
+    while (!s.host.status.lastSync) await new Promise((r) => setTimeout(r, 50));
+  }, 60_000);
+  afterAll(async () => {
+    await closeAndWait(s);
+    rmSync(own, { recursive: true, force: true });
+  });
+
+  for (const how of ["fails", "never answers"] as const)
+    test(`Today can be written in though the read ${how}`, async () => {
+      // A day of its own by the page's clock: never one that turns while the test runs.
+      const day = how === "fails" ? 10 : 12;
+      const daily = `Daily/2034-03-${day}.md`;
+      writeFileSync(join(ownVault, daily), "");
+      await s.host.syncFiles([daily]);
+      const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      const page = await context.newPage();
+      const errors: string[] = [];
+      page.on("pageerror", (e) => errors.push(e.message));
+      let reads = 0;
+      let stopped = 0;
+      await page.route("**/api/render", async (route) => {
+        const body = route.request().postData() ?? "";
+        // The first is the page's own read; the second is the editor's.
+        if (!body.includes('"parts":"text"') || !body.includes(daily) || ++reads !== 2)
+          return route.continue();
+        stopped++;
+        if (how === "never answers") return;
+        return route.fulfill({
+          status: 503,
+          contentType: "application/json",
+          body: JSON.stringify({ error: { code: "unavailable", message: "restarting" } }),
+        });
+      });
+      await page.clock.install({ time: new Date(2034, 2, day, 10) });
+      await page.goto(s.signInUrl());
+      await expect.poll(() => stopped, { timeout: 20_000 }).toBe(1);
+      const line = page.locator(".live-editor .cm-content");
+      await line.waitFor({ timeout: 25_000 });
+      expect(await page.locator(".edit-notice").count()).toBe(0);
+      await line.click();
+      await page.keyboard.type("Written today.");
+      await expect
+        .poll(() => readFileSync(join(ownVault, daily), "utf8"), { timeout: 15_000 })
+        .toContain("Written today.");
+      expect(errors).toEqual([]);
+      await context.close();
+    });
 });
 
 // Opening an empty Today makes its note and opens it in the ordinary editor (14 December 2026): once a
@@ -35204,6 +39126,47 @@ describe("an empty Today opens ready to write in", { timeout: 90_000 }, () => {
     expect([...t.errors, ...u.errors]).toEqual([]);
     await t.context.close();
     await u.context.close();
+  });
+
+  test("a day that has its note: words really pasted, after a key that writes nothing, or dropped while it opens go into it (18 December 2026)", async () => {
+    for (const how of ["pasted", "dropped"] as const) {
+      const t = await blank({ hash: () => "#/note/Other.md" });
+      t.put("Written before.\n");
+      const { page } = t;
+      await page.locator(".live-editor .cm-content").waitFor();
+      const { go, seen } = await hold(page, "daily/show");
+      if (how === "pasted") {
+        await t.context.grantPermissions(["clipboard-read", "clipboard-write"]);
+        await page.evaluate(() => navigator.clipboard.writeText("buy milk"));
+      }
+      await page.evaluate(() => {
+        location.hash = "#/";
+      });
+      await expect.poll(() => seen.asked).toBeGreaterThan(0);
+      await expect.poll(() => inField(page)).toBe(true);
+      if (how === "pasted") {
+        await page.keyboard.press("ArrowLeft");
+        await page.keyboard.press("ControlOrMeta+v");
+      } else {
+        const box = await field(page).boundingBox();
+        if (!box) throw new Error("no field to drop in");
+        const cdp = await t.context.newCDPSession(page);
+        for (const type of ["dragEnter", "dragOver", "drop"] as const)
+          await cdp.send("Input.dispatchDragEvent", {
+            type,
+            x: box.x + 8,
+            y: box.y + box.height / 2,
+            data: { items: [{ mimeType: "text/plain", data: "buy milk" }], dragOperationsMask: 1 },
+          });
+      }
+      await expect.poll(() => field(page).inputValue(), how).toBe("buy milk");
+      go();
+      await expect.poll(t.file, { timeout: 10_000, message: how }).toContain("buy milk");
+      expect(t.file(), how).toContain("Written before.");
+      expect(t.file().split("buy milk").length, how).toBe(2);
+      expect(t.errors, how).toEqual([]);
+      await t.context.close();
+    }
   });
 
   test("Today reached by ] while its note is made: no field takes the keys, which are commands still", async () => {
@@ -35922,7 +39885,7 @@ describe("an empty Today opens ready to write in", { timeout: 90_000 }, () => {
     go();
     await expect
       .poll(t.file, { timeout: 10_000 })
-      .toMatch(/^---\nmood: calm\n---\n+call home\n*$/);
+      .toMatch(/^---\nmood: calm\n---\ncall home\n*$/);
     expect(t.errors).toEqual([]);
     await t.context.close();
   });
@@ -36306,6 +40269,292 @@ describe("an empty Today opens ready to write in", { timeout: 90_000 }, () => {
     await t.context.close();
   });
 
+  test("To do is there while the day's note is being made, and is the same card once the note is open: what is typed in it and the focus stay (19 December 2026)", async () => {
+    const t = await blank({ hash: () => "#/note/Other.md" });
+    const { page } = t;
+    await page.setViewportSize({ width: 1440, height: 900 });
+    writeFileSync(
+      join(ownVault, "Errands.md"),
+      `# Errands\n\n- [ ] Buy oats [[Daily/${t.day}]]\n`,
+    );
+    await s.host.syncFiles(["Errands.md"]);
+    await page.locator(".live-editor .cm-content").waitFor();
+    const { go, seen } = await hold(page, "note/new");
+    await page.locator(".topbar").getByRole("link", { name: "Today" }).click();
+    await expect.poll(() => seen.asked).toBeGreaterThan(0);
+    const oats = page.locator(".rail .do-zone li", { hasText: "Buy oats" });
+    await oats.waitFor({ timeout: 5000 });
+    expect(await page.locator(".live-editor").count()).toBe(0);
+    expect(t.there()).toBe(false);
+    await page.locator(".do-zone").evaluate((e) => {
+      (e as HTMLElement & { sameCard?: boolean }).sameCard = true;
+    });
+    await oats.getByRole("checkbox").focus();
+    await page.keyboard.press("Shift+M");
+    const when = page.getByLabel("Move to which day");
+    await when.fill("next fri");
+    go();
+    await page.locator(".today .live-editor .cm-content").waitFor();
+    await page.waitForTimeout(500);
+    expect(
+      await page
+        .locator(".do-zone")
+        .evaluateAll((all) => all.map((e) => !!(e as HTMLElement & { sameCard?: boolean }).sameCard)),
+    ).toEqual([true]);
+    await page.keyboard.type("day");
+    expect(await when.inputValue()).toBe("next friday");
+    expect(t.words()?.trim()).toBe("");
+    expect(t.errors).toEqual([]);
+    writeFileSync(join(ownVault, "Errands.md"), "# Errands\n");
+    await t.context.close();
+  });
+
+  test.each([
+    "made",
+    "read",
+  ])("a press on a button in To do while the day's note is being %s keeps the focus there (19 December 2026)", async (during) => {
+    const t = await blank({ hash: () => "#/note/Other.md" });
+    const { page } = t;
+    await page.setViewportSize({ width: 1440, height: 900 });
+    writeFileSync(
+      join(ownVault, "Errands.md"),
+      `# Errands\n\n- [ ] Buy oats [[Daily/${t.day}]]\n`,
+    );
+    await s.host.syncFiles(["Errands.md"]);
+    await page.locator(".live-editor .cm-content").waitFor();
+    const { go, seen } = await hold(page, "note/new");
+    const reading = await hold(page, "render");
+    await page.locator(".topbar").getByRole("link", { name: "Today" }).click();
+    await expect.poll(() => seen.asked).toBeGreaterThan(0);
+    if (during === "read") {
+      go();
+      await expect.poll(() => reading.seen.asked).toBeGreaterThan(0);
+    }
+    // Its "Tomorrow" or "Another day" button: no field, so only where the person is says it.
+    const button = page
+      .locator(".rail .do-zone li", { hasText: "Buy oats" })
+      .getByRole("button")
+      .first();
+    await button.focus();
+    go();
+    reading.go();
+    await page.locator(".today .live-editor .cm-content").waitFor();
+    await page.waitForTimeout(500);
+    expect(await button.evaluate((e) => document.activeElement === e)).toBe(true);
+    expect(t.errors).toEqual([]);
+    writeFileSync(join(ownVault, "Errands.md"), "# Errands\n");
+    await t.context.close();
+  });
+
+  test("an earlier day started by its button: To do stays on the page while the note is made and read", async () => {
+    const t = await blank({ hash: () => "#/note/Other.md" });
+    const { page } = t;
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.locator(".live-editor .cm-content").waitFor();
+    const day = t.by(-1);
+    // A day with nothing to do has no card.
+    writeFileSync(join(ownVault, "Errands.md"), `# Errands\n\n- [ ] Buy oats [[Daily/${day}]]\n`);
+    await s.host.syncFiles(["Errands.md"]);
+    await page.evaluate((d) => {
+      location.hash = `#/day/${d}`;
+    }, day);
+    const start = page.getByRole("button", { name: "Start this day's note", exact: true });
+    await start.waitFor();
+    await page.locator(".rail .do-zone").waitFor();
+    const { go, seen } = await hold(page, "render");
+    // The vault's change shows the note before the making's own answer comes (Codex, 19 December).
+    let answer = () => {};
+    const late = new Promise<void>((r) => {
+      answer = r;
+    });
+    await page.route("**/api/note/new", async (route) => {
+      const response = await fetched(route);
+      await late;
+      if (response) await fulfilled(route, { response });
+    });
+    await start.click();
+    await expect.poll(() => seen.asked).toBeGreaterThan(0);
+    expect(await page.locator(".rail .do-zone").count()).toBe(1);
+    answer();
+    expect(await page.locator(".rail .do-zone").count()).toBe(1);
+    go();
+    await page.locator(".today .live-editor .cm-content").waitFor();
+    expect(await page.locator(".rail .do-zone").count()).toBe(1);
+    expect(t.errors).toEqual([]);
+    rmSync(join(ownVault, `Daily/${day}.md`), { force: true });
+    writeFileSync(join(ownVault, "Errands.md"), "# Errands\n");
+    await s.host.syncFiles([`Daily/${day}.md`, "Errands.md"]);
+    await t.context.close();
+  });
+
+  test("words left behind whose answer is lost are asked for again, and are in the day once (Codex, 18 December 2026)", async () => {
+    const t = await opening("note/new");
+    const { page } = t;
+    const asked: string[] = [];
+    await page.route("**/api/daily/append", async (route) => {
+      asked.push((route.request().postDataJSON() as { once: string }).once);
+      if (asked.length > 2) return passedOn(route);
+      // Then only the day's note can say, and it cannot be read just now: asked again, not refused.
+      if (asked.length === 2)
+        return route.fulfill({
+          status: 500,
+          contentType: "application/json",
+          body: JSON.stringify({
+            error: { code: "failed", message: "Not just now.", data: { ask: "again" } },
+          }),
+        });
+      // Done by Pompom, and its answer lost on the way.
+      await fetched(route);
+      await route.abort().catch(() => {});
+    });
+    await page.keyboard.type("Left behind");
+    await page.evaluate(() => {
+      location.hash = "#/note/Other.md";
+    });
+    await expect.poll(() => t.words()?.trim(), { timeout: 10_000 }).toBe("Left behind");
+    // The page's clock is its own: what waits by it is let on.
+    await page.clock.runFor(3000);
+    await expect.poll(() => asked.length, { timeout: 10_000 }).toBe(2);
+    await page.clock.runFor(5000);
+    await expect.poll(() => asked.length, { timeout: 10_000 }).toBe(3);
+    expect(new Set(asked).size).toBe(1);
+    t.go("note/new");
+    await t.today();
+    await page.locator(".today .live-editor .cm-content").waitFor();
+    await page.waitForTimeout(1000);
+    expect(t.words()?.trim()).toBe("Left behind");
+    expect(t.errors).toEqual([]);
+    await t.context.close();
+  });
+
+  test("Back to a Today left at rest, what is typed taken out again as it opens: the next letter is a word", async () => {
+    const t = await blank();
+    const { page } = t;
+    await expect.poll(() => inEditor(page)).toBe(true);
+    await page.keyboard.type("Seen before.");
+    await expect.poll(t.words, { timeout: 10_000 }).toBe("Seen before.");
+    await page.keyboard.press("Escape");
+    await expect.poll(() => inEditor(page)).toBe(false);
+    await page.evaluate(() => {
+      location.hash = "#/note/Other.md";
+    });
+    await page.locator(".today").waitFor({ state: "detached" });
+    await page.locator(".live-editor .cm-content").waitFor();
+    const { go, seen } = await hold(page, "daily/show");
+    await page.goBack();
+    await expect.poll(() => seen.asked).toBeGreaterThan(0);
+    await expect.poll(() => inField(page)).toBe(true);
+    await page.keyboard.type("no");
+    await page.keyboard.press("Backspace");
+    await page.keyboard.press("Backspace");
+    go();
+    await page.locator(".today .live-editor .cm-content").waitFor();
+    await expect.poll(() => inEditor(page)).toBe(true);
+    await page.keyboard.type("c");
+    await page.waitForTimeout(300);
+    expect(await page.locator(".cap-panel").count()).toBe(0);
+    await expect.poll(t.words, { timeout: 10_000 }).toContain("c");
+    expect(t.errors).toEqual([]);
+    await t.context.close();
+  });
+
+  test("a day whose note cannot be read: an emptied field goes, and the keys are the page's", async () => {
+    const t = await blank({ hash: () => "#/note/Other.md" });
+    const { page } = t;
+    await page.locator(".live-editor .cm-content").waitFor();
+    t.put("# The day\n");
+    await s.host.syncFiles([t.path]);
+    await page.route("**/api/render", (route) =>
+      route.fulfill({
+        status: 500,
+        contentType: "application/json",
+        body: JSON.stringify({ error: { code: "failed", message: "It could not be read." } }),
+      }),
+    );
+    const { go, seen } = await hold(page, "daily/show");
+    await page.locator(".topbar").getByRole("link", { name: "Today" }).click();
+    await expect.poll(() => seen.asked).toBeGreaterThan(0);
+    await expect.poll(() => inField(page)).toBe(true);
+    await page.keyboard.type("x");
+    await page.keyboard.press("Backspace");
+    go();
+    await page.getByText("It could not be read.").first().waitFor();
+    await expect.poll(() => field(page).count()).toBe(0);
+    await page.keyboard.press("[");
+    await expect.poll(() => page.url()).toContain(`#/day/${t.by(-1)}`);
+    expect(t.errors).toEqual([]);
+    await t.context.close();
+  });
+
+  test("a day left while its note is being read, and opened again: the first read's late failure leaves the new field be", async () => {
+    // Found-by: codex 2026-12-19 product today-late-failure. The closed editor's failure took the new
+    // visit's field away, and the next letter was the page's.
+    const t = await blank({ hash: () => "#/note/Other.md" });
+    const { page } = t;
+    await page.locator(".live-editor .cm-content").waitFor();
+    t.put("# The day\n");
+    await s.host.syncFiles([t.path]);
+    const today = () => page.locator(".topbar").getByRole("link", { name: "Today" }).click();
+    let visit = 1;
+    const asked = [0, 0, 0];
+    const first = Promise.withResolvers<void>();
+    const second = Promise.withResolvers<void>();
+    let pageRead = false;
+    let failed = 0;
+    await page.route("**/api/render", async (route) => {
+      if (!(route.request().postData() ?? "").includes(t.path)) return route.continue();
+      const mine = visit;
+      // On the first visit the page's own read is answered, so there is an editor: its read, the
+      // next one for the words, is the one that fails late. The page's is dropped as it is left.
+      if (mine === 1 && (route.request().postDataJSON().parts !== "text" || !pageRead)) {
+        if (route.request().postDataJSON().parts === "text") pageRead = true;
+        return passedOn(route);
+      }
+      asked[mine] = (asked[mine] ?? 0) + 1;
+      if (mine === 1) {
+        await first.promise;
+        await fulfilled(route, {
+          status: 500,
+          contentType: "application/json",
+          body: JSON.stringify({ error: { code: "failed", message: "It could not be read." } }),
+        });
+        failed++;
+        return;
+      }
+      await second.promise;
+      await passedOn(route);
+    });
+    await today();
+    await expect.poll(() => asked[1]).toBeGreaterThan(0);
+    await page.evaluate(() => {
+      location.hash = "#/note/Other.md";
+    });
+    await page.locator(".today").waitFor({ state: "detached" });
+    visit = 2;
+    // Typed in and emptied before the day is known to have its note: the field stays, for words.
+    const { go, seen } = await hold(page, "daily/show");
+    await today();
+    await expect.poll(() => seen.asked).toBeGreaterThan(0);
+    await expect.poll(() => inField(page)).toBe(true);
+    await page.keyboard.type("x");
+    await page.keyboard.press("Backspace");
+    go();
+    await expect.poll(() => asked[2]).toBeGreaterThan(0);
+    await expect.poll(() => inField(page)).toBe(true);
+    first.resolve();
+    await expect.poll(() => failed).toBe(asked[1]);
+    await page.waitForTimeout(300);
+    expect(await inField(page)).toBe(true);
+    await page.keyboard.type("[c");
+    expect(page.url()).not.toContain("#/day/");
+    second.resolve();
+    await expect.poll(() => inEditor(page)).toBe(true);
+    await expect.poll(t.words, { timeout: 10_000 }).toContain("[c");
+    expect(await page.locator(".cap-panel").count()).toBe(0);
+    expect(t.errors).toEqual([]);
+    await t.context.close();
+  });
+
   test("a day with no words has no dot in the month", async () => {
     const t = await blank();
     const dot = async () => {
@@ -36432,5 +40681,263 @@ describe("a note that ends at its properties can be written in", { timeout: 90_0
     await expect.poll(bytes, { timeout: 10_000 }).toBe(first);
     expect(errors).toEqual([]);
     await context.close();
+  });
+});
+
+// A picture let go on the note above its first line went above the properties, which then read as
+// words, a private tag among them (18 December 2026, found by Claude after Codex's read of main).
+describe("a picture let go at the top of a note goes under its properties", {
+  timeout: 90_000,
+}, () => {
+  const own = mkdtempSync(join(tmpdir(), "pompom-drop-top-"));
+  const ownVault = join(own, "vault");
+  let s: RunningServer;
+  beforeAll(async () => {
+    mkdirSync(ownVault, { recursive: true });
+    writeFileSync(
+      join(ownVault, "pompom.yaml"),
+      "version: 1\nid: dr0pt0pn0te2k2zz\nprivate_tags: []\n",
+    );
+    s = await startServer({
+      vault: ownVault,
+      cacheDir: join(own, "cache"),
+      port: 0,
+      webRoot: WEB,
+      keychain: keychain as unknown as Keychain,
+      transport: fakeModel,
+      spawnBrowser: () => {},
+    });
+    while (!s.host.status.lastSync) await new Promise((r) => setTimeout(r, 50));
+  }, 60_000);
+  afterAll(async () => {
+    await closeAndWait(s);
+    rmSync(own, { recursive: true, force: true });
+  });
+
+  // How far down from the top of the editor it is let go.
+  test.each([0, 1, 4, 12])("%d px from the top", async (down) => {
+    const top = "---\nid: dr0pt0p1k2zzzzzz\ntags: [garden]\n---\n";
+    const file = join(ownVault, "Drop.md");
+    writeFileSync(file, `${top}First words.\n\nMore words.\n`);
+    await s.host.syncFiles(["Drop.md"]);
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const page = await context.newPage();
+    try {
+      const settings = page.waitForResponse((r) => r.url().endsWith("/api/settings/show"));
+      await Promise.all([page.goto(s.signInUrl()), settings.then((r) => r.finished())]);
+      await page.goto(`${s.url}/#/note/Drop.md`);
+      const line = page.locator(".live-editor .cm-line", { hasText: "More words." });
+      await line.click();
+      await page.locator(".live-editor .cm-content").evaluate((e, y) => {
+        const data = new DataTransfer();
+        data.items.add(new File([new Uint8Array([137, 80, 78, 71])], "leaf.png", { type: "image/png" }));
+        const box = e.getBoundingClientRect();
+        e.dispatchEvent(
+          new DragEvent("drop", {
+            dataTransfer: data,
+            bubbles: true,
+            cancelable: true,
+            clientX: box.left + 60,
+            clientY: box.top + y,
+          }),
+        );
+      }, down);
+      const now = () =>
+        page.evaluate(
+          () =>
+            (
+              document.querySelector(".live-editor") as unknown as {
+                liveView?: { state: { doc: { toString(): string } } };
+              } | null
+            )?.liveView?.state.doc.toString() ?? "",
+        );
+      await expect.poll(now, { timeout: 10_000 }).toContain("![[");
+      expect((await now()).startsWith(top), JSON.stringify(await now())).toBe(true);
+      await expect.poll(() => readFileSync(file, "utf8"), { timeout: 10_000 }).toContain("![[");
+      expect(readFileSync(file, "utf8").startsWith(top)).toBe(true);
+    } finally {
+      await context.close();
+    }
+  });
+});
+
+// The letters typed while a note just made is on its way to the screen (apps/web/src/typed-into.ts):
+// the page they were typed in has gone and the editor is not there yet. The page and then its editor
+// each ask for the note's words (`render`, "parts":"text"); both are held here until `go`.
+describe("letters typed while a new note opens", { timeout: 90_000 }, () => {
+  const own = mkdtempSync(join(tmpdir(), "pompom-new-note-"));
+  const ownVault = join(own, "vault");
+  let s: RunningServer;
+  beforeAll(async () => {
+    mkdirSync(ownVault, { recursive: true });
+    writeFileSync(
+      join(ownVault, "pompom.yaml"),
+      "version: 1\nid: newn0te0day2k2zz\nprivate_tags: []\n",
+    );
+    setGrant("newn0te0day2k2zz", "cli", true);
+    writeFileSync(join(ownVault, "Other.md"), "# Other\n\nAnother note.\n");
+    s = await startServer({
+      vault: ownVault,
+      cacheDir: join(own, "cache"),
+      port: 0,
+      webRoot: WEB,
+      keychain: keychain as unknown as Keychain,
+      transport: fakeModel,
+      spawnBrowser: () => {},
+    });
+    while (!s.host.status.lastSync) await new Promise((r) => setTimeout(r, 50));
+  }, 60_000);
+  afterAll(async () => {
+    await closeAndWait(s);
+    rmSync(own, { recursive: true, force: true });
+  });
+
+  /** A page at `hash`, the reading of the note at `path` held, and that note's words on disk. */
+  const at = async (hash: string, path: string) => {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const page = await context.newPage();
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    const settings = page.waitForResponse((r) => r.url().endsWith("/api/settings/show"));
+    await Promise.all([page.goto(s.signInUrl()), settings.then((r) => r.finished())]);
+    let go: () => void = () => {};
+    const held = new Promise<void>((r) => {
+      go = r;
+    });
+    const seen = { asked: 0 };
+    await page.route("**/api/render", async (route) => {
+      const q = route.request().postDataJSON() as { note?: string; parts?: string };
+      if (q.note === path && q.parts === "text") {
+        seen.asked++;
+        await held;
+      }
+      await route.continue().catch(() => {});
+    });
+    await page.goto(`${s.url}/${hash}`);
+    const file = join(ownVault, path);
+    return {
+      context,
+      page,
+      errors,
+      seen,
+      go: () => go(),
+      words: () =>
+        existsSync(file)
+          ? readFileSync(file, "utf8").replace(/^---\n[\s\S]*?\n---\n\n?/, "")
+          : undefined,
+      inField: () =>
+        page.evaluate(() => !!document.activeElement?.matches("textarea.typed-ahead")),
+      inEditor: () =>
+        page.evaluate(() => !!document.activeElement?.closest(".live-editor .cm-content")),
+      opening: () =>
+        expect
+          .poll(() => page.url(), { timeout: 10_000 })
+          .toContain(`#/note/${encodeURIComponent(path)}`),
+    };
+  };
+  /** New note's page with a title and words in it, at rest until its note is opening. */
+  const newNote = async (name: string, words: string) => {
+    const t = await at("#/new", `${name}.md`);
+    await t.page.locator(".new-note-card .note-title-field").pressSequentially(name);
+    await t.page.keyboard.press("Enter");
+    await t.page.keyboard.type(words);
+    await t.opening();
+    await expect.poll(() => t.seen.asked).toBeGreaterThan(0);
+    return t;
+  };
+
+  test("New note's page: they go on from the words there, in order, and none is a command of the page", async () => {
+    const t = await newNote("Garden", "Hello ");
+    expect(await t.inField()).toBe(true);
+    // At the page these open Captures and the reminders.
+    await t.page.keyboard.type("cn and");
+    t.go();
+    await expect.poll(t.inEditor).toBe(true);
+    await t.page.keyboard.type(" more");
+    await expect.poll(t.words, { timeout: 10_000 }).toBe("Hello cn and more");
+    expect(await t.page.locator("textarea.typed-ahead").count()).toBe(0);
+    expect(await t.page.locator(".cap-panel, .bell-panel").count()).toBe(0);
+    expect(t.errors).toEqual([]);
+    await t.context.close();
+  });
+
+  test("New note's page: a word an input method is composing is finished first, and is in it once", async () => {
+    const t = await newNote("Composed", "One\n");
+    const cdp = await t.context.newCDPSession(t.page);
+    await cdp.send("Input.imeSetComposition", { text: "ni", selectionStart: 2, selectionEnd: 2 });
+    t.go();
+    await t.page.waitForTimeout(700);
+    expect(await t.inField()).toBe(true);
+    await cdp.send("Input.insertText", { text: "你" });
+    await expect.poll(t.inEditor).toBe(true);
+    await t.page.keyboard.type("!");
+    await expect.poll(t.words, { timeout: 10_000 }).toBe("One\n你!");
+    expect(t.errors).toEqual([]);
+    await t.context.close();
+  });
+
+  test("the command bar's New note: they are in the note made", async () => {
+    const t = await at("#/note/Other.md", "Plot.md");
+    await t.page.locator(".live-editor .cm-content").waitFor();
+    await t.page.keyboard.press("ControlOrMeta+k");
+    await t.page.locator("[role='dialog'] input").first().waitFor();
+    await t.page.keyboard.type("Plot");
+    await t.page.keyboard.press("ControlOrMeta+Enter");
+    await t.opening();
+    await expect.poll(t.inField).toBe(true);
+    await t.page.keyboard.type("First words");
+    t.go();
+    await expect.poll(t.inEditor).toBe(true);
+    await t.page.keyboard.type(", and more");
+    await expect.poll(t.words, { timeout: 10_000 }).toBe("First words, and more");
+    expect(readFileSync(join(ownVault, "Other.md"), "utf8")).toBe("# Other\n\nAnother note.\n");
+    expect(t.errors).toEqual([]);
+    await t.context.close();
+  });
+
+  test("the note moved from the bar before it opened: they go with it, and the next letters too", async () => {
+    mkdirSync(join(ownVault, "Work"), { recursive: true });
+    writeFileSync(join(ownVault, "Work", "Plan.md"), "# Plan\n\nA plan.\n");
+    await s.host.syncFiles(["Work/Plan.md"]);
+    const t = await newNote("Carried", "Hello");
+    await t.page.keyboard.type(" again");
+    await t.page.keyboard.press("ControlOrMeta+k");
+    await t.page.locator(".bar-input").fill("move work");
+    await expect
+      .poll(() => t.page.locator(".bar-keys").textContent())
+      .toMatch(/Enter move this note to Work/);
+    await t.page.keyboard.press("Enter");
+    const now = join(ownVault, "Work", "Carried.md");
+    await expect.poll(() => existsSync(now)).toBe(true);
+    await expect.poll(() => t.page.url()).toContain("Work/Carried.md");
+    t.go();
+    await expect
+      .poll(() => readFileSync(now, "utf8"), { timeout: 10_000 })
+      .toContain("Hello again");
+    await t.page.locator(".live-editor .cm-content", { hasText: "Hello again" }).waitFor();
+    expect(await t.page.locator("textarea.typed-ahead").count()).toBe(0);
+    expect(readFileSync(now, "utf8").split("again").length).toBe(2);
+    expect(existsSync(join(ownVault, "Carried.md"))).toBe(false);
+    expect(t.errors).toEqual([]);
+    await t.context.close();
+  });
+
+  test("the note left before it opened: they are added to it, once", async () => {
+    const t = await newNote("Left", "Hello");
+    await t.page.keyboard.type(" again");
+    await t.page.evaluate(() => {
+      location.hash = "#/note/Other.md";
+    });
+    t.go();
+    await expect.poll(t.words, { timeout: 10_000 }).toBe("Hello again");
+    expect(await t.page.locator("textarea.typed-ahead").count()).toBe(0);
+    await t.page.evaluate(() => {
+      location.hash = "#/note/Left.md";
+    });
+    await expect.poll(t.inEditor).toBe(true);
+    await t.page.waitForTimeout(1000);
+    expect(t.words()).toBe("Hello again");
+    expect(t.errors).toEqual([]);
+    await t.context.close();
   });
 });

@@ -25,6 +25,14 @@ Paths here are relative to `site/`.
 - `functions/` serves preview packages, public updates and model downloads. The preview and public update functions share the signature checks in `lib/signed-files.js`. `wrangler.toml` configures Cloudflare Pages.
 - `mascot-files.json` lists the size and SHA-256 of each of the eight downloads. Build the picture and logo packs for a local preview with `python3 scripts/site/mascot-packs.py --pictures-only` from the repository root.
 
+## Privacy
+
+Publish `/privacy/` with the Day 0 site change on 24 December 2026. Its GitHub links and uninstall commands depend on the public release. The home footer and the `llms.txt` generator link to it. The deploy check includes the page and its local files.
+
+Keep `public/privacy/index.html` in step with the public repository’s `docs/privacy.md`. The page works without JavaScript. With it, `public/privacy/copy.js` copies a fixed command only if the line shown matches. Homebrew starts with `pompom stop` before the line to copy.
+
+At 390 px, check both themes. Each table row should read as a block with three labels. Check that a screen reader still announces the column headings, that only the command lines scroll sideways and that each Copy button copies its line exactly.
+
 ## Change a page
 
 Keep scripts local and in separate files. When you change one, change its `?v=` value on every page that loads it so browsers fetch the new copy.

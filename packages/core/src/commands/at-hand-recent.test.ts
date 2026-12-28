@@ -629,6 +629,45 @@ describe("recent check", () => {
     expect(await run("recent check", { path: "Lost.md", since })).toEqual({ there: false });
   });
 
+  it("an address with no time of its own never opens a note made since where the moved one went (Codex, 17 December 2026)", async () => {
+    const at = () => run("recent check", { path: "Plan.md", once: true });
+    put("Plan.md", "# Plan\n");
+    await run("note move", { note: "Plan.md", folder: "Work" }, { client: "cli" });
+    await run("note move", { note: "Work/Plan.md", folder: "Home" }, { client: "cli" });
+    expect(await at()).toEqual({ there: false, movedTo: "Home/Plan.md" });
+    // Where it passed through, then where it went: another note there now.
+    rmSync(join(vault, "Home/Plan.md"));
+    await run("note new", { name: "Plan", text: "Another.", folder: "Home" }, { client: "cli" });
+    expect(existsSync(join(vault, "Home/Plan.md"))).toBe(true);
+    expect(await at()).toEqual({ there: false });
+  });
+
+  it("an address with no time of its own follows a note its folder took along", async () => {
+    put("Old/Trip.md", "# Trip\n");
+    await run("folder rename", { folder: "Old", name: "New" }, { client: "cli" });
+    expect(await run("recent check", { path: "Old/Trip.md", once: true })).toEqual({
+      there: false,
+      movedTo: "New/Trip.md",
+    });
+  });
+
+  it("an address with no time of its own follows the one note moved from there, and no other (12 December 2026)", async () => {
+    const at = () => run("recent check", { path: "Meeting.md", once: true });
+    put("Meeting.md", "# Monday\n");
+    put("Other/Meeting.md", "# Elsewhere\n");
+    expect(await at()).toEqual({ there: true });
+    await run("note move", { note: "Meeting.md", folder: "Work" }, { client: "cli" });
+    expect(await at()).toEqual({ there: false, movedTo: "Work/Meeting.md" });
+    // Another made there since, and gone: whose address it was is not known.
+    await run("note new", { name: "Meeting", text: "Tuesday." }, { client: "cli" });
+    rmSync(join(vault, "Meeting.md"));
+    expect(await at()).toEqual({ there: false });
+    // Two moved from there.
+    put("Meeting.md", "# Wednesday\n");
+    await run("note move", { note: "Meeting.md", folder: "Home" }, { client: "cli" });
+    expect(await at()).toEqual({ there: false });
+  });
+
   it("a move from the same path before the answer was of another note: not followed", async () => {
     put("Plan.md", "# Plan\n");
     await run("note rename", { note: "Plan.md", name: "Old plan" }, { client: "cli" });

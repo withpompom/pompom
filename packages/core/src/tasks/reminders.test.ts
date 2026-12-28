@@ -249,6 +249,15 @@ describe("reminders", () => {
     expect(sent.length).toBe(2);
   });
 
+  test("a time with a space after its colon rings, and is not in the words (19 December 2026)", async () => {
+    put("Daily/2026-10-08.md", "---\nid: day1\n---\n- [ ] 09: 30 Test the bell\n");
+    put("Private/Plan.md", "- [ ] SECRET-PRIVATE plan, no time now\n");
+    index.sync();
+    await check(at("09:00"));
+    await check(at("09:30") + 10_000);
+    expect(sent.map((s) => s.body)).toEqual(["Test the bell"]);
+  });
+
   test("a task edited, ticked or moved before its time does not fire", async () => {
     await check(at("09:00"));
     put(
@@ -1227,6 +1236,72 @@ describe("a notice before the event, and an undated task's reminder", () => {
     expect(JSON.stringify(sent)).not.toMatch(/SECRET|Coming up/);
   });
 
+  // An outside check, 16 December 2026: the edit was tested, the notification after it was not.
+  describe("edited before it rings, it rings once at its new moment and never at the old one", () => {
+    const was = "- [ ] Feed the cat (@2026-10-08 09:00)\n";
+    test.each([
+      ["its time, later", was, was.replace("09:00", "11:00"), "11:00", "2026-10-08"],
+      ["its time, sooner", was, was.replace("09:00", "08:30"), "08:30", "2026-10-08"],
+      ["its date", was, was.replace("10-08", "10-09"), "09:00", "2026-10-09"],
+      [
+        "the date of a notice before an event",
+        "- [ ] 15:00 Feed the cat [[Daily/2026-10-10]] (@2026-10-08 09:00)\n",
+        "- [ ] 15:00 Feed the cat [[Daily/2026-10-10]] (@2026-10-09 09:00)\n",
+        "09:00",
+        "2026-10-09",
+      ],
+      [
+        "a task's own time",
+        "- [ ] 09:00 Feed the cat [[Daily/2026-10-08]]\n",
+        "- [ ] 11:00 Feed the cat [[Daily/2026-10-08]]\n",
+        "11:00",
+        "2026-10-08",
+      ],
+      [
+        "a task's own date",
+        "- [ ] 09:00 Feed the cat [[Daily/2026-10-08]]\n",
+        "- [ ] 09:00 Feed the cat [[Daily/2026-10-09]]\n",
+        "09:00",
+        "2026-10-09",
+      ],
+    ])("%s", async (_, before, after, time, day) => {
+      const cats = () => sent.filter((s) => s.body === "Feed the cat").length;
+      put("Cat.md", before);
+      sync();
+      await check(at("08:00"));
+      put("Cat.md", after);
+      sync();
+      const due = at(time, day);
+      // Looked at on the old moment and up to a minute before the new one: nothing.
+      for (const t of [at("09:00") + 10_000, due - 60_000].filter((t) => t < due).sort())
+        await check(t);
+      expect(cats()).toBe(0);
+      await check(due + 10_000);
+      expect(cats()).toBe(1);
+      // Looked at again, the old moment passing too where it was the later one: no second one.
+      await check(due + 40_000);
+      if (at("09:00") > due) {
+        for (const r of records.openReminders())
+          records.moveReminder(r.key, [r.state], "answered", { at: due + 60_000 });
+        await check(at("09:00") + 10_000);
+      }
+      expect(cats()).toBe(1);
+    });
+
+    test("edited after it rang, it rings again at the new time", async () => {
+      put("Cat.md", was);
+      sync();
+      await check(at("08:00"));
+      await check(at("09:00") + 10_000);
+      put("Cat.md", was.replace("09:00", "09:30"));
+      sync();
+      await check(at("09:15"));
+      expect(sent.filter((s) => s.body === "Feed the cat").length).toBe(1);
+      await check(at("09:30") + 10_000);
+      expect(sent.filter((s) => s.body === "Feed the cat").length).toBe(2);
+    });
+  });
+
   test("a bracket after the event, on a ticked task, or a second one does nothing; an undated task's bracket is its reminder", async () => {
     put(
       "Brackets.md",
@@ -1380,6 +1455,9 @@ describe("a repeating task's words (docs/recurring-tasks-plan.md, section 7)", (
 describe("the morning notice (B4)", () => {
   type N = { kind: string; title: string; body: string; key?: string };
   const got: N[] = [];
+  const taken: string[] = [];
+  /** The Mac's alert fails after the card has reached Pompom's tabs. */
+  let macFails = false;
   const run = (now: number, o: { morning?: string; quiet?: string; notify?: boolean } = {}) =>
     checkReminders({
       vault: new Vault(root),
@@ -1387,7 +1465,11 @@ describe("the morning notice (B4)", () => {
       records,
       now,
       notify: o.notify ?? true,
-      deliver: (a) => void got.push(a as N),
+      deliver: (a) => {
+        got.push(a as N);
+        if (macFails) throw new Error("no alert");
+      },
+      retract: (keys) => void taken.push(...keys),
       zone: "Europe/Dublin",
       morningNotice: o.morning ?? "09:00",
       ...(o.quiet ? { quietHours: o.quiet } : {}),
@@ -1395,6 +1477,8 @@ describe("the morning notice (B4)", () => {
   const mornings = () => got.filter((g) => g.kind === "morning");
   beforeEach(() => {
     got.length = 0;
+    taken.length = 0;
+    macFails = false;
     put(
       "Shop.md",
       "- [ ] Buy milk [[Daily/2026-10-08]]\n- [ ] 11:00 Timed one [[Daily/2026-10-08]]\n",
@@ -1414,6 +1498,74 @@ describe("the morning notice (B4)", () => {
       ["Pompom", "3 tasks today: No time, Buy milk, and 1 more"],
     ]);
     expect(JSON.stringify(got)).not.toMatch(/SECRET/);
+  });
+
+  test("taken back once what it says is no longer so: a task moved to today, one ticked, the day over; one added changes nothing (23 December 2026)", async () => {
+    const THE_NOTICE = "pompom-morning-2026-10-08";
+    const old = "- [ ] Ring the plumber [[Daily/2026-10-07]]\n";
+    put("Old.md", old);
+    index.sync();
+    await run(at("08:00"));
+    await run(at("09:01"));
+    expect(mornings().length).toBe(1);
+    put("New.md", "- [ ] Added since [[Daily/2026-10-08]]\n");
+    index.sync();
+    await run(at("09:02"));
+    expect(taken).toEqual([]);
+    // Moved to today: as many tasks as before, one of them no longer overdue.
+    put("Old.md", old.replace("10-07", "10-08"));
+    index.sync();
+    await run(at("09:03"));
+    expect(taken).toEqual([THE_NOTICE]);
+    await run(at("09:04"));
+    expect(taken).toEqual([THE_NOTICE]);
+    expect(mornings().length).toBe(1);
+    // Ticked, on another morning's notice.
+    records.setMeta("morning_notice", "");
+    await run(at("09:05"));
+    expect(mornings().length).toBe(2);
+    put("Old.md", old.replace("10-07", "10-08").replace("[ ]", "[x]"));
+    put("New.md", "- [x] Added since [[Daily/2026-10-08]]\n");
+    index.sync();
+    await run(at("09:06"));
+    expect(taken).toEqual([THE_NOTICE, THE_NOTICE]);
+    // Left up all day: gone at the next day's first look.
+    records.setMeta("morning_notice", "");
+    await run(at("09:07"));
+    await run(at("18:30"));
+    expect(taken.length).toBe(2);
+    await run(at("08:00") + 24 * 3_600_000);
+    expect(taken).toEqual([THE_NOTICE, THE_NOTICE, THE_NOTICE]);
+  });
+
+  test("one whose alert failed on the Mac is taken back too: its card was shown", async () => {
+    put("Mine.md", "- [ ] Ring the plumber [[Daily/2026-10-08]]\n");
+    index.sync();
+    await run(at("08:00"));
+    macFails = true;
+    await run(at("09:01"));
+    expect(mornings().length).toBe(1);
+    put("Mine.md", "- [x] Ring the plumber [[Daily/2026-10-08]]\n");
+    index.sync();
+    await run(at("09:02"));
+    expect(taken).toEqual(["pompom-morning-2026-10-08"]);
+  });
+
+  test("a day's note whose lines end in a lone \\r is named, and one with a stray \\r names its own task", async () => {
+    const day = (text: string) => {
+      put("Daily/2026-10-08.md", text);
+      index.sync();
+    };
+    day("Morning.\r\r- [ ] Buy tea\r");
+    await run(at("08:00"));
+    await run(at("09:01"));
+    expect(mornings().map((m) => m.body)).toEqual([expect.stringContaining("Buy tea")]);
+    got.length = 0;
+    day("Intro\rmore\n- [ ] 12:00 Call Ann\n- [ ] 13:00 Pay rent\n");
+    await run(at("11:59"));
+    await run(at("12:00") + 5_000);
+    expect(got.map((g) => g.body)).toContain("Call Ann");
+    expect(JSON.stringify(got)).not.toContain("Pay rent");
   });
 
   test("a task in the day's own daily note, with no link, and a repeat with no time are counted", async () => {

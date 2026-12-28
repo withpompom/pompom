@@ -41,8 +41,9 @@ export function LeftKeys() {
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       const tab = tabForKey(e);
-      // Not under Copy for another AI's sheet: its keys are its own.
-      if (!tab || sheetOpen()) return;
+      // Not under Copy for another AI's sheet, nor in Settings' field for a new key: their keys are
+      // their own.
+      if (!tab || sheetOpen() || document.activeElement?.matches(".capture-key-field")) return;
       e.preventDefault();
       e.stopPropagation();
       // Hidden by its key on the Graph: the focus goes back to the map.

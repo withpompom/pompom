@@ -8,7 +8,7 @@ import { runningNotebooks } from "../https/notebooks.ts";
 import { removeHttps } from "../https/state.ts";
 import { platform } from "../platform/platform.ts";
 import { machineDir } from "./config.ts";
-import { CommandError, defineCommand } from "./registry.ts";
+import { defineCommand, PlainError } from "./registry.ts";
 
 export const httpsRemove = defineCommand({
   name: "https remove",
@@ -26,8 +26,10 @@ export const httpsRemove = defineCommand({
     // A running server keeps serving the certificate taken out (seen on the Windows 11 test machine, 4 November
     // 2026), so nothing is removed while one runs. The uninstallers stop every server first.
     const running = await runningNotebooks({ run: join(machineDir(), "run") });
+    // In Pompom's own words, which name no note: else the terminal is told only "That was refused."
+    // (Fedora, 19 December 2026).
     if (running.length)
-      throw new CommandError(
+      throw new PlainError(
         "refused",
         `Pompom is running for ${running.join(", ")}. Stop it first (pompom stop), then run pompom https remove again. Nothing was removed.`,
       );
@@ -37,9 +39,9 @@ export const httpsRemove = defineCommand({
       trust: platform().trust,
     });
     if (r.left.length)
-      throw new CommandError(
+      throw new PlainError(
         "refused",
-        `Pompom's certificate could not be taken out everywhere: ${r.left.join(", ")}. Its records are kept so it can be tried again.`,
+        `Pompom's own HTTPS setup could not all be taken out: ${r.left.join("; ")}. Its records are kept so it can be tried again.`,
       );
     return r;
   },

@@ -6,7 +6,15 @@
 import { completionStatus } from "@codemirror/autocomplete";
 import { isolateHistory } from "@codemirror/commands";
 import { syntaxTree } from "@codemirror/language";
-import { EditorState, Facet, Prec, type Range, StateEffect, StateField } from "@codemirror/state";
+import {
+  type ChangeDesc,
+  EditorState,
+  Facet,
+  Prec,
+  type Range,
+  StateEffect,
+  StateField,
+} from "@codemirror/state";
 import {
   Decoration,
   type DecorationSet,
@@ -19,6 +27,7 @@ import {
 import type { SyntaxNode } from "@lezer/common";
 import { TAG_IN_SOURCE } from "@pompom/core/tag-word";
 import { pictureCaption, pictureSize } from "../../../../packages/core/src/markdown/pictures.ts";
+import { closedTime, LEAD_ENDS, LEAD_TIME } from "../../../../packages/core/src/tasks/lead-time.ts";
 import {
   describeLong,
   describeNotice,
@@ -26,6 +35,7 @@ import {
   nextScheduled,
 } from "../../../../packages/core/src/tasks/repeat.ts";
 import { identityOf, repeatOfLine } from "../../../../packages/core/src/tasks/repeat-line.ts";
+import { shownWords } from "../../../../packages/core/src/tasks/shown-words.ts";
 import { keysHere } from "../keysHere.ts";
 import type { LinkPlace } from "./trashCard.ts";
 
@@ -62,9 +72,10 @@ import {
   writing,
 } from "./focus.ts";
 import { mathsRanges } from "./inlineMaths.ts";
+import { linkedDay } from "./lineDay.ts";
 import { linksDrawn, linksDrawnParts, linksIn } from "./linkEdges.ts";
 import { linkAt, renderLinks } from "./linkMap.ts";
-import { addressOf, isLink, unaddressed } from "./linkNode.ts";
+import { addressOf, isLink, restsOnUnread, unaddressed } from "./linkNode.ts";
 import { headingStep, LinkFolder, LinkWords, Maths, SiteMark } from "./linkWidgets.ts";
 import { drawnMark, listPrefix, listWriting, spokenAt } from "./listMarks.ts";
 import { showSource, sourceAt } from "./listSource.ts";
@@ -140,6 +151,11 @@ export const redraw = StateEffect.define<null>();
 export { noteDay } from "./noteDay.ts";
 
 /** Whether a task at this time on this day is late, by this Mac's clock now. */
+/** A `!` and a time at the start of a task's words, and the same after its box. */
+const LEAD = new RegExp(`^\\s*(!\\s*)?(${LEAD_TIME})${LEAD_ENDS}`);
+const BOX_LEAD = new RegExp(
+  `^\\s*(?:[-*+]|\\d+[.)])\\s+\\[.\\]\\s*(?:!\\s*)?(${LEAD_TIME})(?![\\d:])`,
+);
 /** A reminder bracket at the end of a line, before a block anchor. */
 const BRACKET_AT_END =
   /\s*\(@(\d{4}-\d{2}-\d{2})(?:\s+(\d{1,2}):(\d{2}))?\)(?=\s*(?:\^[A-Za-z0-9-]+)?\s*$)/;
@@ -203,9 +219,9 @@ function repeatChipOf(
   if (!repeat) return null;
   const lang = /[㐀-鿿]/.test(text.slice(repeat.at.start)) ? "zh" : "en";
   const long = describeLong(repeat.rule, lang);
-  const time = /^\s*(?:[-*+]|\d+[.)])\s+\[.\]\s*(?:!\s*)?(\d{1,2}:\d{2})(?![\d:])/.exec(text)?.[1];
+  const time = BOX_LEAD.exec(text)?.[1];
   const next = nextScheduled(repeat.rule, repeat.scheduled);
-  const at = time ? `, at ${time.padStart(5, "0")}` : "";
+  const at = time ? `, at ${closedTime(time).padStart(5, "0")}` : "";
   // A notice before each occurrence, from the suffix (docs/reminders-review-plan.md, A4).
   const notice = repeat.notice ? describeNotice(repeat.notice, "en") : "";
   const ahead = notice ? ` A notice ${notice} each time.` : "";
@@ -286,10 +302,9 @@ class BellChip extends WidgetType {
  * A task line's day, for its late time chip: a link to a daily note in it, in a note that is not one
  * or, in a daily note, to a later day (docs/task-reminder-offer-plan.md); otherwise the note's own.
  */
-function taskDay(own: string | undefined, line: string): string | undefined {
-  const link = /\[\[(?:Daily\/)?(\d{4}-\d{2}-\d{2})(?:[|#][^\]]*)?\]\]/.exec(line)?.[1];
-  if (!link) return own;
-  return !own || link > own ? link : own;
+function taskDay(state: EditorState, from: number, line: string): string | undefined {
+  const own = state.facet(noteDay);
+  return linkedDay(state, from, line, own) ?? own;
 }
 
 /** The small bell after a time in a task's words that reminds (part C4), named for a screen reader. */
@@ -373,16 +388,18 @@ class Bullet extends WidgetType {
   }
 }
 
-/** A task's words as a screen reader should say them: its line after the box, without marks. */
-function taskName(state: EditorState, boxEnd: number): string {
+/** A task's words as a screen reader should say them: its line after the box, without marks, a block's
+ *  anchor, a repeat's id or a notice's bracket. */
+export function taskName(state: EditorState, boxEnd: number): string {
   const words = state
     .sliceDoc(boxEnd, state.doc.lineAt(boxEnd).to)
+    .replace(/\s\^[A-Za-z0-9-]+\s*$/, "")
     .replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, "$1")
     .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/[*_`~=]+/g, "")
     .replace(/\s+/g, " ")
     .trim();
-  return words || "Task";
+  return shownWords(words) || "Task";
 }
 
 class Checkbox extends WidgetType {
@@ -675,7 +692,12 @@ class Picture extends WidgetType {
       // stands just after it on the cursor's line), never only by place: the note's resolved links
       // can lag behind what is drawn (a capture saved to the open day is drawn from core's render
       // before the links know it), and a place-only search then opened the picture before it (2 December 2026). Missing from the links, it goes in at its place.
-      const from = this.sourceLength > 0 ? at : (resizeSourceAt(view.state, at)?.from ?? at);
+      // A source over two lines starts on a line before the one it is drawn on.
+      const whole = resizeSourceAt(
+        view.state,
+        Math.min(at + this.sourceLength, view.state.doc.length),
+      );
+      const from = this.sourceLength > 0 && !(whole && whole.from < at) ? at : (whole?.from ?? at);
       const here = openedAmong(pictures, from, this.sourceLength, this.path, this.alt);
       void Promise.all(pictures.map((p) => this.links.fileHref(p.path))).then((hrefs) =>
         showPictures(
@@ -1506,19 +1528,40 @@ const linkEntry = EditorState.transactionFilter.of((tr) => {
 /** At rest, drawn links take the Tab key, as on any page. */
 const tabAtRest = (state: EditorState): Record<string, string> =>
   isResting(state) ? { tabindex: "0", role: "link" } : {};
-const mark = (cls: string, attrs?: Record<string, string>) =>
-  Decoration.mark({ class: cls, ...(attrs ? { attributes: attrs } : {}) });
+const mark = (cls: string, attrs?: Record<string, string>, asDay = false) =>
+  Decoration.mark({
+    class: cls,
+    ...(attrs ? { attributes: attrs } : {}),
+    // A day's words, drawn in place of all the mark covers, are inside it only so.
+    ...(asDay ? { inclusive: true } : {}),
+  });
 const line = (cls: string) => Decoration.line({ class: cls });
 
 /** `[[target#heading|shown]]`, and `![[...]]` for an embed. */
 const WIKILINK = /(!?)\[\[([^[\]|\n]+?)(?:\|([^[\]\n]*?))?\]\]/g;
 
+/** The text of a line without the pictures a row is made of: blank when they are all it holds. */
+export const besidesPictures = (text: string) =>
+  text.replace(/!\[\[[^\]\n]*\]\]|!\[(?:\\.|[^\]\\\n])*\]\((?:\\.|[^)\\\n])*\)/g, (source) => {
+    if (source.startsWith("![["))
+      return IMAGE.test(source.slice(3, -2).split("|")[0]?.trim() ?? "") ? "" : source;
+    const url = /\]\(<?([^\s)>]+)/.exec(source)?.[1] ?? "";
+    return /^[a-z][a-z0-9+.-]*:/i.test(url) || url.startsWith("//") ? source : "";
+  });
+
 /** Only pictures alone in a paragraph, never a table cell, heading or a link's contents. */
 function layoutOfPicture(state: EditorState, from: number, to: number): string {
   let node = syntaxTree(state).resolveInner(from, 1);
-  while (node.name !== "Paragraph") {
+  while (node.name !== "Paragraph" && node.name !== "Task") {
     if (node.name === "Link" || node.name === "TableCell" || !node.parent) return "";
     node = node.parent;
+  }
+  if (node.name === "Task") {
+    // Under a task's words, a line of pictures is a row; beside its box they stay in the words.
+    const at = state.doc.lineAt(from);
+    if (at.from <= node.from) return "";
+    const said = at.text.replace(/^(?:[ \t]*>[ \t]?)+/, "").trim();
+    return said === state.sliceDoc(from, to) || besidesPictures(said).trim() ? "" : "row";
   }
   const paragraph = state.sliceDoc(node.from, node.to);
   if (paragraph.trim() === state.sliceDoc(from, to)) return "alone";
@@ -1528,16 +1571,7 @@ function layoutOfPicture(state: EditorState, from: number, to: number): string {
     .replace(/^(?:[ \t]*>[ \t]?)+/, "")
     .trim();
   if (text === state.sliceDoc(from, to)) return "line";
-  const rest = text.replace(
-    /!\[\[[^\]\n]*\]\]|!\[(?:\\.|[^\]\\\n])*\]\((?:\\.|[^)\\\n])*\)/g,
-    (source) => {
-      if (source.startsWith("![["))
-        return IMAGE.test(source.slice(3, -2).split("|")[0]?.trim() ?? "") ? "" : source;
-      const url = /\]\(<?([^\s)>]+)/.exec(source)?.[1] ?? "";
-      return /^[a-z][a-z0-9+.-]*:/i.test(url) || url.startsWith("//") ? source : "";
-    },
-  );
-  return rest.trim() ? "" : "row";
+  return besidesPictures(text).trim() ? "" : "row";
 }
 
 export function build(
@@ -1952,7 +1986,8 @@ export function build(
                         alt,
                         links,
                         size,
-                        node.to - node.from,
+                        // From where it is drawn: the last line, of a source over two (onEachLine).
+                        node.to - Math.max(node.from, state.doc.lineAt(node.to).from),
                         stay && pk?.from === node.from,
                         stay ? pictureLayout(state, node.from, node.to) : "",
                         shapes[to],
@@ -2067,7 +2102,7 @@ export function build(
               const at = ln.from + br.index + (br[0].length - br[0].trimStart().length);
               const moment = bracketMoment(br[1] as string, br[2], br[3]);
               const body = state.sliceDoc(node.to, ln.from + br.index);
-              const taskDayNow = taskDay(state.facet(noteDay), ln.text.slice(0, br.index));
+              const taskDayNow = taskDay(state, ln.from, ln.text.slice(0, br.index));
               const eventTime = timeInLine(body);
               const twice =
                 (ln.text.match(/\(@\d{4}-\d{2}-\d{2}(?:\s+\d{1,2}:\d{2})?\)/g) ?? []).length > 1;
@@ -2146,9 +2181,7 @@ export function build(
               // A done task keeps its time, and a repeat's day, faded and not struck: only its
               // words are, so the record still says when (13 November 2026, option A).
               const cuts: [number, number][] = [];
-              const lead = /^\s*(!\s*)?(\d{1,2}:\d{2})(?![\d:])(?!\s*[ap]\.?m\b)/.exec(
-                state.sliceDoc(node.to, ln.to),
-              );
+              const lead = LEAD.exec(state.sliceDoc(node.to, ln.to));
               if (lead) {
                 const from = node.to + lead[0].length - (lead[2] as string).length;
                 const to = from + (lead[2] as string).length;
@@ -2170,12 +2203,10 @@ export function build(
             } else {
               // A time at the start of the task is a small chip, red once late: the note itself
               // says what is due when, so no list needs to repeat it.
-              const m = /^\s*(!\s*)?(\d{1,2}:\d{2})(?![\d:])(?!\s*[ap]\.?m\b)/.exec(
-                state.sliceDoc(node.to, ln.to),
-              );
+              const m = LEAD.exec(state.sliceDoc(node.to, ln.to));
               if (m) {
                 const from = node.to + m[0].length - (m[2] as string).length;
-                const late = lateAt(taskDay(state.facet(noteDay), ln.text), m[2] as string);
+                const late = lateAt(taskDay(state, ln.from, ln.text), closedTime(m[2] as string));
                 // The ! that lets a reminder through a Focus goes into the chip, unless it is
                 // being edited.
                 const bang = m[1] ? node.to + (m[0].indexOf("!") as number) : -1;
@@ -2189,7 +2220,7 @@ export function build(
               } else if (!touch(ln.from, ln.to)) {
                 // A time in the words of a task with a day already reminds: a quiet mark in ink
                 // says so, the words unchanged (docs/task-reminder-offer-plan.md, part C4).
-                const day = taskDay(state.facet(noteDay), ln.text);
+                const day = taskDay(state, ln.from, ln.text);
                 const end = br ? ln.from + br.index : ln.to;
                 const span = day ? timeSpanInLine(state.sliceDoc(node.to, end), day) : undefined;
                 if (day && span && !span.lead) {
@@ -2312,6 +2343,7 @@ export function build(
       const slash =
         /(^|\/)\.\.(\/|$)/.test(path) || path.trimEnd().endsWith("/") ? -1 : path.lastIndexOf("/");
       const label = shown ? end - 2 - shown.length : textFrom + slash + 1;
+      const asDay = !shown && linkDay(to ?? dailyPathOf(path)) !== undefined;
       out.push(hide.range(start, label));
       if (drawnLinks && label > start) atoms.push(hide.range(start, label));
       out.push(
@@ -2325,6 +2357,7 @@ export function build(
             "data-lp-target": target,
             ...tabAtRest(state),
           },
+          asDay,
         ).range(label, end - 2 - bar),
       );
       // A block anchor (#^abc) is no heading: the day still reads as its day, as in core's render.
@@ -2334,7 +2367,10 @@ export function build(
         out.push(Decoration.replace({ widget: new LinkWords(day) }).range(label, end - 2 - bar));
       if (!shown && !embed && core?.folder)
         out.push(
-          Decoration.widget({ widget: new LinkFolder(core.folder), side: -1 }).range(end - 2 - bar),
+          // After a day's words, past their mark's end: the folder is beside the link, not in it.
+          Decoration.widget({ widget: new LinkFolder(core.folder), side: asDay ? 2 : -1 }).range(
+            end - 2 - bar,
+          ),
         );
       out.push(hide.range(end - 2 - bar, end));
       if (drawnLinks) atoms.push(hide.range(end - 2 - bar, end));
@@ -2346,7 +2382,8 @@ export function build(
         if (hash >= 0) {
           const at = label + hash;
           // A heading in a daily note reads after its day: "Mon 26 Oct › Pompom" (25 October 2026).
-          const inDay = hash > 0 && words[hash + 1] !== "^" ? linkDay(to) : undefined;
+          const inDay =
+            hash > 0 && words[hash + 1] !== "^" ? linkDay(to ?? dailyPathOf(path)) : undefined;
           if (inDay)
             out.push(Decoration.replace({ widget: new LinkWords(inDay) }).range(label, at));
           // A block in this note reads as its id; in another, as the note.
@@ -2484,11 +2521,51 @@ export function build(
       out.push(rowSpace.range(past, from));
     past = to;
   }
-  return Decoration.set(out, true);
+  return Decoration.set(
+    out.flatMap((r) => onEachLine(state, r)),
+    true,
+  );
+}
+
+/**
+ * A piece drawn in place of its source is cut at each line's end, since the editor refuses one over
+ * a line break and then draws nothing of the note at all: a picture whose words or title run over
+ * two lines, as other apps wrap them (25 December 2026). What is drawn stands on the last line, and
+ * the lines before it are hidden.
+ */
+export function onEachLine(state: EditorState, r: Range<Decoration>): Range<Decoration>[] {
+  // A mark over several lines is allowed, and a line's own look has no length.
+  if (!r.value.point || r.from === r.to || r.to <= state.doc.lineAt(r.from).to) return [r];
+  const out: Range<Decoration>[] = [];
+  for (let at = r.from; at <= r.to; ) {
+    const ln = state.doc.lineAt(at);
+    if (ln.to >= r.to) {
+      out.push(
+        r.to > at ? r.value.range(at, r.to) : Decoration.widget({ ...r.value.spec }).range(at),
+      );
+      break;
+    }
+    if (ln.to > at) out.push(hide.range(at, ln.to));
+    at = ln.to + 1;
+  }
+  return out;
 }
 
 /** A space between two pictures of a row. */
 const rowSpace = Decoration.mark({ class: "cm-lp-row-space" });
+
+/**
+ * What is drawn, moved with a change and not drawn again, as while Chinese is being composed. A
+ * day's mark takes in what is put in its place (it is inclusive), so one the change touches goes:
+ * words typed over a link are not its words.
+ */
+export function movedWith(set: DecorationSet, changes: ChangeDesc): DecorationSet {
+  return set
+    .update({
+      filter: (from, to, d) => !d.spec.inclusive || !changes.touchesRange(from, to),
+    })
+    .map(changes);
+}
 
 /** The Live Preview look, redrawn as the text, the selection or the view changes. */
 export function livePreview(links: LiveLinks, stay = false, linksOn = false) {
@@ -2511,7 +2588,7 @@ export function livePreview(links: LiveLinks, stay = false, linksOn = false) {
         // to cover a line break, which the editor refuses).
         if (u.view.composing) {
           if (u.docChanged) {
-            this.decorations = this.decorations.map(u.changes);
+            this.decorations = movedWith(this.decorations, u.changes);
             this.atoms = this.atoms.map(u.changes);
           }
           return;
@@ -2520,6 +2597,7 @@ export function livePreview(links: LiveLinks, stay = false, linksOn = false) {
           u.docChanged ||
           u.selectionSet ||
           u.viewportChanged ||
+          (syntaxTree(u.startState) !== syntaxTree(u.state) && restsOnUnread(u.startState)) ||
           u.transactions.some(
             (t) =>
               focusChanged(t) ||
@@ -2585,6 +2663,9 @@ export function livePreview(links: LiveLinks, stay = false, linksOn = false) {
           run: (v) => removePicked(v) || (!linksOn && intoLink(v, true)),
         },
         { key: "Delete", run: (v) => removePicked(v) || (!linksOn && intoLink(v, false)) },
+        // Before a link's own (linkEdges.ts), and at the note's end, where nothing follows to take.
+        { key: "Mod-Delete", run: removePicked },
+        { mac: "Alt-Delete", run: removePicked },
         { key: "Enter", run: (v) => openPicked(v) || (!linksOn && besideBrackets(v)) },
       ]),
     ),

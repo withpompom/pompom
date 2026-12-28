@@ -2,6 +2,7 @@ import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync 
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { filesReached } from "../files/links-now.ts";
 import { parseNote } from "../markdown/parse.ts";
 import { drawnFiles } from "../render/render.ts";
 import { SearchIndex } from "../search/store.ts";
@@ -247,6 +248,82 @@ describe("the private tags in force", () => {
       expect(
         parseNote("Sleep.md", readFileSync(join(dir, "vault/Sleep.md"), "utf8")).links,
       ).toEqual([]);
+    } finally {
+      index.close();
+    }
+  });
+
+  it("a file a private note draws is private though the note links another of its last name", () => {
+    const md = (f: string) => `[a](${f})`;
+    const html = (f: string) => `<a href="${f}">b</a>`;
+    const reference = (f: string) => `[c][r]\n\n[r]: ${f}`;
+    const pictures = [(f: string) => `![](${f})`, (f: string) => `<img src="${f}">`] as const;
+    const url = encodeURI("B/计划.csv");
+    // What the note says, and the files it shows: each a row once, however it is encoded.
+    const cases: [string[], string[]][] = [
+      [
+        [md("A/p.csv"), html("B/p.csv")],
+        ["A/p.csv", "B/p.csv"],
+      ],
+      [
+        [html("B/p.csv"), md("A/p.csv")],
+        ["A/p.csv", "B/p.csv"],
+      ],
+      [
+        [html("A/p.csv"), html("B/p.csv")],
+        ["A/p.csv", "B/p.csv"],
+      ],
+      [
+        [md("A/p.csv"), reference("B/p.csv")],
+        ["A/p.csv", "B/p.csv"],
+      ],
+      [["[c][r] and [d][s]\n\n[r]: A/p.csv\n[s]: B/p.csv"], ["A/p.csv", "B/p.csv"]],
+      [
+        [md("A/计划.csv"), html("B/计划.csv")],
+        ["A/计划.csv", "B/计划.csv"],
+      ],
+      [
+        [md("A/计划.csv"), html(url)],
+        ["A/计划.csv", "B/计划.csv"],
+      ],
+      [
+        [pictures[0]("A/p.png"), pictures[1]("B/p.png")],
+        ["A/p.png", "B/p.png"],
+      ],
+      [[md("B/p.csv"), html("B/p.csv")], ["B/p.csv"]],
+      [[md("B/计划.csv"), html(url), reference(url)], ["B/计划.csv"]],
+      [[md("A/../B/p.csv"), html("B/p.csv")], ["B/p.csv"]],
+    ];
+    const all = ["p.csv", "计划.csv", "p.png"].flatMap((f) => [`A/${f}`, `B/${f}`]);
+    for (const f of all) put(`vault/${f}`, "x");
+    put("vault/pompom.yaml", "version: 1\nprivate_tags: [health]\n");
+    const index = new SearchIndex(new Vault(join(dir, "vault")), join(dir, ".cache"));
+    try {
+      put("vault/Kept.md", "Nothing.\n");
+      index.sync();
+      for (const [says, files] of cases) {
+        const text = `${says.join("\n\n")}\n\nKept. #health\n`;
+        put("vault/Kept.md", text);
+        index.syncPaths(["Kept.md"]);
+        const rows = index.db
+          .prepare("select dest from links where dest is not null order by dest")
+          .pluck()
+          .all();
+        expect([says, rows]).toEqual([says, files]);
+        const hidden = all.filter((f) => index.attachmentPrivacy(f) === "private");
+        expect([says, hidden.sort()]).toEqual([says, files]);
+        expect([says, [...filesReached(index.resolver(), "Kept.md", text)].sort()]).toEqual([
+          says,
+          files,
+        ]);
+      }
+      // Moved to `C`, a Markdown link keeps its file and raw HTML reaches from there: both count.
+      put("vault/C/p.csv", "x");
+      put("vault/p.csv", "x");
+      index.syncPaths(["C/p.csv", "p.csv"]);
+      const both = '[a](./p.csv)\n\n<a href="./p.csv">b</a>\n';
+      const moved = filesReached(index.resolver(), "Kept.md", both, "C/Kept.md");
+      expect([...moved].sort()).toEqual(["C/p.csv", "p.csv"]);
     } finally {
       index.close();
     }

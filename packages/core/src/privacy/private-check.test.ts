@@ -13,6 +13,18 @@ describe("the private check, on English and Chinese fixtures, true and false", (
     expect(looks("archived at 20220129013453 by the library")).not.toContain("card");
     expect(looks("Amex 3782 822463 10005 on file")).toContain("card");
     expect(looks("ISBN 978-0-306-40615-7")).not.toContain("card");
+    // At the end of a sentence, in both scripts (18 December 2026); never a part of a longer number.
+    expect(looks("My card number is 4111 1111 1111 1111.")).toContain("card");
+    expect(looks("It is 4111111111111111. Keep it safe")).toContain("card");
+    expect(looks("卡 4111 1111 1111 1111。")).toContain("card");
+    expect(looks("4111111111111111...")).toContain("card");
+    expect(looks("reading 4111111111111111.25 in the table")).not.toContain("card");
+    // Full-width digits are a decimal's too; the dot of "No." is no decimal's (Codex's read).
+    expect(looks("读数 4111111111111111.２５")).not.toContain("card");
+    expect(looks("version 3.4111111111111111")).not.toContain("card");
+    expect(looks("Card No.4111111111111111.")).toContain("card");
+    expect(looks("Reading: .4111111111111111")).not.toContain("card");
+    expect(looks("Rate and card: .5 4111 1111 1111 1111")).toContain("card");
   });
 
   test("bank accounts: an IBAN by its check, digits named as an account", () => {

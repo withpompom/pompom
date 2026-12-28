@@ -39,6 +39,7 @@ import { QuoteFingerprints } from "../../../packages/core/src/privacy/quotes.ts"
 import { SearchIndex } from "../../../packages/core/src/search/store.ts";
 import { Vault } from "../../../packages/core/src/vault/vault.ts";
 import { VaultWriter } from "../../../packages/core/src/write/writer.ts";
+import { fetched, fulfilled } from "../../shared/route-guard.ts";
 import { type Harness, settled, startHarness, watchedPage } from "../shared/harness.ts";
 
 const ROOT = join(import.meta.dirname, "../../..");
@@ -488,6 +489,22 @@ describe("K5 browser", () => {
   test("all discovered quote places and all question result rows read tightly", async () => {
     const { page, problems } = await watchedPage(h);
     const ready = pendingReads(page);
+    // Each answer's words, kept as they pass: read from the browser afterwards, they were gone twice
+    // on the cloud Mac ("No data found for resource", 17 and 20 December 2026).
+    const bodies = new Map<Request, Promise<string | undefined>>();
+    await page.route("**/api/search", async (route) => {
+      const words = fetched(route).then(async (response) => {
+        const body = await response?.text().catch(() => undefined);
+        return response && body !== undefined ? { response, body } : undefined;
+      });
+      bodies.set(
+        route.request(),
+        words.then((w) => w?.body),
+      );
+      // Nothing of a search the page has let go of since, or the page closed: no one waits for it.
+      const found = await words;
+      if (found) await fulfilled(route, found);
+    });
     const reached = new Set<string>(),
       rows = new Set<string>();
     try {
@@ -514,7 +531,8 @@ describe("K5 browser", () => {
             page.locator(".bar-input").fill(question),
           ]);
           expect(response.ok(), `${c.language}: search response`).toBe(true);
-          const answer = (await response.json()) as { results: SearchResult[] };
+          const body = await bodies.get(response.request());
+          const answer = JSON.parse(body ?? "") as { results: SearchResult[] };
           await page.locator(".bar-results[data-ready]").waitFor({ timeout: 20_000 });
           await ready();
           await page.evaluate(() => document.fonts.ready);
@@ -539,7 +557,11 @@ describe("K5 browser", () => {
           expect(
             passages,
             `${c.language}/${question}: every returned passage keeps its words`,
-          ).toEqual(answer.results.filter((r) => r.passage.text).map((r) => r.passage.text));
+          ).toEqual(
+            answer.results
+              .filter((r) => r.passage.text)
+              .map((r) => (r.passage.shown ?? r.passage).text),
+          );
           if (question === search) {
             expect(
               passages.some((p) => p.includes(c.fact)),

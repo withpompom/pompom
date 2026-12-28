@@ -21,6 +21,7 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { machineDir } from "../commands/config.ts";
 import { allows } from "../commands/registry.ts";
 import { updateSet, updateStatus } from "../commands/update-commands.ts";
 import {
@@ -31,7 +32,15 @@ import {
   trustAfter,
   UpdateRefused,
 } from "./release.ts";
-import { ownInstall, pinnedLookup, stageVersion } from "./stage.ts";
+import {
+  FetchFailed,
+  moveCurrent,
+  ownInstall,
+  pinnedLookup,
+  stageVersion,
+  tidyVersions,
+} from "./stage.ts";
+import { readTrial, writeTrial } from "./trial.ts";
 import {
   activateStaged,
   checkDueAt,
@@ -145,6 +154,54 @@ describe("the release file", () => {
     ).toThrow(/same serial/);
     expect(() => read(release({ channel: "public" }))).toThrow(/another channel/);
     expect(() => read(release({ extra: 1 }))).toThrow(/does not know: extra/);
+  });
+
+  // Each rule of readRelease, signed by a trusted key: the signature alone never lets one through.
+  const one = (over: Record<string, unknown>) => ({
+    "darwin-arm64": { ...release().packages["darwin-arm64"], ...over },
+  });
+  it.each<[string, Record<string, unknown>, RegExp]>([
+    ["over 16 KB", { version: "9".repeat(17_000) }, /too large/],
+    ["of another product", { product: "other" }, /not Pompom's/],
+    ["of a later schema", { schema: 2 }, /not Pompom's/],
+    ["with serial 0", { serial: 0 }, /not a whole number/],
+    ["with a serial past whole numbers", { serial: 2 ** 53 }, /not a whole number/],
+    ["with a version that is a path", { version: "../1.0.0" }, /not a version/],
+    ["naming another next channel", { next: "friends" }, /unknown next channel/],
+    ["naming no packages", { packages: [] }, /names no packages/],
+    [
+      "for an unknown system",
+      { packages: { "plan9-x64": one({})["darwin-arm64"] } },
+      /unknown system/,
+    ],
+    [
+      "naming another version's package",
+      { packages: one({ name: "pompom-0.1.0-alpha.8-darwin-arm64.tar.gz" }) },
+      /not this version's/,
+    ],
+    [
+      "naming a package by a path",
+      { packages: one({ name: "../pompom-0.1.0-alpha.9-darwin-arm64.tar.gz" }) },
+      /not this version's/,
+    ],
+    ["with an empty package", { packages: one({ size: 0 }) }, /out of bounds/],
+    [
+      "with a package over 300 MiB",
+      { packages: one({ size: 300 * 1024 ** 2 + 1 }) },
+      /out of bounds/,
+    ],
+    [
+      "with a checksum that is not one",
+      { packages: one({ sha256: "z".repeat(64) }) },
+      /not a SHA-256/,
+    ],
+    [
+      "with a package field it does not know",
+      { packages: one({ url: "x" }) },
+      /does not know: url/,
+    ],
+  ])("refuses one %s", (_name, over, why) => {
+    expect(() => read(release(over))).toThrow(why);
   });
 
   it("refuses a key given twice", () => {
@@ -358,6 +415,7 @@ describe.skipIf(process.platform === "win32")("staging and moving", () => {
     );
   });
   afterEach(() => {
+    vi.unstubAllEnvs();
     vi.restoreAllMocks();
     rmSync(dir, { recursive: true, force: true });
   });
@@ -438,6 +496,192 @@ describe.skipIf(process.platform === "win32")("staging and moving", () => {
       "release.json.sig": undefined,
       "pompom-0.1.0-alpha.9-darwin-arm64.tar.gz": "update-download",
       ...("keys.json" in c.kinds ? { "keys.json": undefined, "keys.json.sig": undefined } : {}),
+    });
+  });
+
+  it("removes nothing when it cannot tell which version current leads to (a pointer held by another program, 24 December 2026)", async () => {
+    // The version just made current, as a plain shipped folder that tidying would otherwise remove.
+    const folder = (v: string) => join(data, "versions", v);
+    mkdirSync(join(folder("0.1.0-alpha.9"), "lib/node_modules/zod"), { recursive: true });
+    writeFileSync(join(folder("0.1.0-alpha.9"), "lib/node_modules/zod/README.md"), "words\n");
+    mkdirSync(join(folder("0.1.0-alpha.1"), "lib/node_modules/zod"), { recursive: true });
+    writeFileSync(join(folder("0.1.0-alpha.1"), "lib/node_modules/zod/README.md"), "words\n");
+    // current cannot be read: no link, no pointer.
+    rmSync(join(data, "current"), { force: true });
+    await tidyVersions(install(), []);
+    expect(existsSync(folder("0.1.0-alpha.9"))).toBe(true);
+    expect(existsSync(folder("0.1.0-alpha.1"))).toBe(true);
+    // Once current can be read again, the old version goes and the current one stays.
+    symlinkSync(join("versions", "0.1.0-alpha.9"), join(data, "current"));
+    await tidyVersions(install(), []);
+    expect(existsSync(folder("0.1.0-alpha.9"))).toBe(true);
+    expect(existsSync(folder("0.1.0-alpha.1"))).toBe(false);
+  });
+
+  it("never removes a version's folder that holds notes: an old one, or the one to be staged (18 December 2026)", async () => {
+    const folder = (v: string) => join(data, "versions", v);
+    const make = (v: string, file: string) => {
+      mkdirSync(join(folder(v), file, ".."), { recursive: true });
+      writeFileSync(join(folder(v), file), "words\n");
+    };
+    // Old versions: one as shipped, others a notebook was made in, by each of its marks.
+    make("0.1.0-alpha.1", "lib/node_modules/zod/README.md");
+    make("0.1.0-alpha.2", "Notes/Today.MD");
+    make("0.1.0-alpha.3", "lib/node_modules/Pompom.yaml");
+    make("0.1.0-alpha.4", "deep/er/.git/HEAD");
+    await tidyVersions(install(), []);
+    expect(existsSync(folder("0.1.0-alpha.1"))).toBe(false);
+    expect(readFileSync(join(folder("0.1.0-alpha.2"), "Notes/Today.MD"), "utf8")).toBe("words\n");
+    expect(existsSync(join(folder("0.1.0-alpha.3"), "lib/node_modules/Pompom.yaml"))).toBe(true);
+    expect(existsSync(join(folder("0.1.0-alpha.4"), "deep/er/.git/HEAD"))).toBe(true);
+    // A folder already there under the new version's name: left, and said.
+    make("0.1.0-alpha.9", "Mine.md");
+    const archive = pack("0.1.0-alpha.9");
+    const [rb, rs] = signed(release({}, { size: archive.length, sha256: sha(archive) }));
+    const r = await checkForUpdate({
+      random: noSpread,
+      install: install(),
+      trust,
+      now: NOW,
+      system: "darwin-arm64",
+      fetch: channel({
+        "release.json": rb,
+        "release.json.sig": rs,
+        "pompom-0.1.0-alpha.9-darwin-arm64.tar.gz": archive,
+      }).fetch,
+    });
+    expect(r.state).toBe("failed");
+    expect(r.said).toMatch(/holds files of yours/);
+    expect(readFileSync(join(folder("0.1.0-alpha.9"), "Mine.md"), "utf8")).toBe("words\n");
+  });
+
+  it("switching off never removes a staged version notes were put in", async () => {
+    const archive = pack("0.1.0-alpha.9");
+    const [rb, rs] = signed(release({}, { size: archive.length, sha256: sha(archive) }));
+    const r = await checkForUpdate({
+      random: noSpread,
+      install: install(),
+      trust,
+      now: NOW,
+      system: "darwin-arm64",
+      fetch: channel({
+        "release.json": rb,
+        "release.json.sig": rs,
+        "pompom-0.1.0-alpha.9-darwin-arm64.tar.gz": archive,
+      }).fetch,
+    });
+    expect(r.state).toBe("staged");
+    writeFileSync(join(data, "versions", "0.1.0-alpha.9", "Mine.md"), "words\n");
+    await setUpdates(install(), false);
+    expect(existsSync(join(data, "versions", "0.1.0-alpha.9", "Mine.md"))).toBe(true);
+    expect(readState(install()).staged).toBeUndefined();
+  });
+
+  describe("removing a version takes only what was shipped in it (Codex, 19 December 2026)", () => {
+    const at = (...p: string[]) => join(data, "versions", ...p);
+    const put = (file: string, words = "words\n") => {
+      mkdirSync(join(file, ".."), { recursive: true });
+      writeFileSync(file, words);
+    };
+    const words = (...p: string[]) => readFileSync(at(...p), "utf8");
+    const stage = (archive: Buffer) => {
+      const [rb, rs] = signed(release({}, { size: archive.length, sha256: sha(archive) }));
+      return checkForUpdate({
+        random: noSpread,
+        install: install(),
+        trust,
+        now: NOW,
+        system: "darwin-arm64",
+        fetch: channel({
+          "release.json": rb,
+          "release.json.sig": rs,
+          "pompom-0.1.0-alpha.9-darwin-arm64.tar.gz": archive,
+        }).fetch,
+      });
+    };
+
+    it("leaves what is beside the versions: a loose note, a folder of another name", async () => {
+      put(at("Today.md"));
+      put(at("Pictures", "cat.png"));
+      put(at("0.0.4", "Drafts.md", "cat.png"));
+      await tidyVersions(install(), []);
+      expect(words("0.0.4", "Drafts.md", "cat.png")).toBe("words\n");
+      expect(words("Today.md")).toBe("words\n");
+      expect(words("Pictures", "cat.png")).toBe("words\n");
+    });
+
+    it("keeps a version the notebook set up here is in, even with only attachments left", async () => {
+      put(at("0.0.1", "Book", "cat.png"));
+      put(at("0.0.2", "cat.png"));
+      // Its settings are in the machine's own folder, which on Windows is not the versions' one.
+      const machine = join(dir, "machine");
+      vi.stubEnv("POMPOM_HOME", machine);
+      expect(machineDir()).toBe(machine);
+      put(join(machine, "config.json"), JSON.stringify({ defaultVault: at("0.0.1", "Book") }));
+      await tidyVersions(install(), []);
+      expect(words("0.0.1", "Book", "cat.png")).toBe("words\n");
+      expect(existsSync(at("0.0.2"))).toBe(false);
+      // Settings that cannot be read: nothing is removed.
+      put(at("0.0.3", "cat.png"));
+      writeFileSync(join(machine, "config.json"), "{");
+      await tidyVersions(install(), []);
+      expect(existsSync(at("0.0.3"))).toBe(true);
+    });
+
+    it("a staged version whose list was damaged by a power cut can still be replaced, its notes never", async () => {
+      expect((await stage(pack("0.1.0-alpha.9"))).state).toBe("staged");
+      writeFileSync(at("0.1.0-alpha.9", ".shipped.json"), "");
+      put(at("0.1.0-alpha.9", "Mine.md"));
+      await tidyVersions(install(), []);
+      expect(words("0.1.0-alpha.9", "Mine.md")).toBe("words\n");
+      rmSync(at("0.1.0-alpha.9", "Mine.md"));
+      await tidyVersions(install(), []);
+      expect(existsSync(at("0.1.0-alpha.9"))).toBe(false);
+    });
+
+    it("knows a staged version's own files: a note among the shipped packages stays, a desktop's litter does not keep it", async () => {
+      const archive = pack("0.1.0-alpha.9", (top) => {
+        put(join(top, "lib/node_modules/zod/README.md"));
+        put(join(top, "share/Guide.md"));
+        put(join(top, "share/example/pompom.yaml"));
+      });
+      expect((await stage(archive)).state).toBe("staged");
+      put(at("0.1.0-alpha.9", ".DS_Store"));
+      // A shipped file saved over is yours now.
+      put(at("0.1.0-alpha.9", "share/Guide.md"), "my own guide\n");
+      await tidyVersions(install(), []);
+      expect(words("0.1.0-alpha.9", "share/Guide.md")).toBe("my own guide\n");
+      rmSync(at("0.1.0-alpha.9", "share/Guide.md"));
+      put(at("0.1.0-alpha.9", "lib/node_modules/Notes/Today.md"));
+      await tidyVersions(install(), []);
+      expect(words("0.1.0-alpha.9", "lib/node_modules/Notes/Today.md")).toBe("words\n");
+      expect(existsSync(at("0.1.0-alpha.9", "lib", "main.js"))).toBe(true);
+      rmSync(at("0.1.0-alpha.9", "lib/node_modules/Notes"), { recursive: true });
+      await tidyVersions(install(), []);
+      expect(existsSync(at("0.1.0-alpha.9"))).toBe(false);
+    });
+
+    it("updates switched off while a version is staged: one with a note in it stays", async () => {
+      const archive = pack("0.1.0-alpha.9", (top) =>
+        writeFileSync(
+          join(top, "bin", "pompom"),
+          `#!/bin/sh\necho words > "$(dirname "$0")/../Mine.md"\necho '${JSON.stringify({ enabled: false, channel: "friends", base: "https://withpompom.com/preview/x" })}' > '${join(data, "update.json")}'\necho 0.1.0-alpha.9\n`,
+        ),
+      );
+      expect((await stage(archive)).state).toBe("off");
+      expect(words("0.1.0-alpha.9", "Mine.md")).toBe("words\n");
+    });
+
+    it("a staged version that no longer starts: one with a note in it stays", async () => {
+      expect((await stage(pack("0.1.0-alpha.9"))).state).toBe("staged");
+      put(at("0.1.0-alpha.9", "Mine.md"));
+      const moved = await activateStaged(install(), {
+        ask: async () => {
+          throw new FetchFailed("did not start");
+        },
+      });
+      expect(moved.state).toBe("failed");
+      expect(words("0.1.0-alpha.9", "Mine.md")).toBe("words\n");
     });
   });
 
@@ -739,12 +983,22 @@ describe.skipIf(process.platform === "win32")("staging and moving", () => {
     });
 
     it("a check clears staging left over from a day ago and versions nothing will use (2.4)", async () => {
-      const old = join(data, ".update-old");
-      const fresh = join(data, ".update-fresh");
+      const old = join(data, ".update-oldold");
+      const fresh = join(data, ".update-fresh1");
       mkdirSync(old);
       mkdirSync(fresh);
       utimesSync(old, (NOW - 2 * day) / 1000, (NOW - 2 * day) / 1000);
       utimesSync(fresh, NOW / 1000, NOW / 1000);
+      const mine = [".update-notes", ".update-mynote", ".update-abc123/out"];
+      for (const n of mine) {
+        mkdirSync(join(data, n), { recursive: true });
+        writeFileSync(join(data, n, "Today.md"), "words\n");
+        utimesSync(
+          join(data, n.split("/")[0] as string),
+          (NOW - 2 * day) / 1000,
+          (NOW - 2 * day) / 1000,
+        );
+      }
       mkdirSync(folder("0.0.1-unused"), { recursive: true });
       mkdirSync(folder("0.0.2-way-back"), { recursive: true });
       writeFileSync(
@@ -759,6 +1013,8 @@ describe.skipIf(process.platform === "win32")("staging and moving", () => {
       await ask(serve("0.1.0-alpha.9"));
       expect(existsSync(old)).toBe(false);
       expect(existsSync(fresh)).toBe(true);
+      // Named alike but not staging's own: left, whatever their age (Codex, 19 December 2026).
+      for (const n of mine) expect(readFileSync(join(data, n, "Today.md"), "utf8")).toBe("words\n");
       expect(existsSync(folder("0.0.1-unused"))).toBe(false);
       expect(existsSync(folder("0.0.2-way-back"))).toBe(true);
       expect(existsSync(folder(RUNNING))).toBe(true);
@@ -766,7 +1022,7 @@ describe.skipIf(process.platform === "win32")("staging and moving", () => {
     });
 
     it("switched off, a check tidies nothing: no process list, no folders gone (ultrareview)", async () => {
-      const old = join(data, ".update-old");
+      const old = join(data, ".update-oldold");
       mkdirSync(old);
       utimesSync(old, (NOW - 2 * day) / 1000, (NOW - 2 * day) / 1000);
       mkdirSync(folder("0.0.1-unused"), { recursive: true });
@@ -827,6 +1083,33 @@ describe.skipIf(process.platform === "win32")("staging and moving", () => {
       expect((await ask(again, { byHand: true })).state).toBe("staged");
       expect(fetched(again)).toBe(true);
       expect((await activateStaged(install())).state).toBe("moved");
+    });
+
+    // What a crash or a power cut leaves after each write of a move, made here write by write.
+    it.each([
+      ["once the move is recorded", 1],
+      ["once the trial is written too", 2],
+      ["once current has moved", 3],
+    ])("a move cut off %s is finished by the next one", async (_name, writes) => {
+      const to = "0.1.0-alpha.9";
+      const at = (v: string) => join("versions", v);
+      await ask(serve(to));
+      const f = join(data, "update-state.json");
+      const left = { ...JSON.parse(readFileSync(f, "utf8")), moved: { from: RUNNING, to } };
+      writeFileSync(f, JSON.stringify(left));
+      if (writes >= 2) writeTrial(install(), RUNNING, to);
+      if (writes >= 3) moveCurrent(install(), to);
+      expect(readState(install()).staged).toBe(to);
+      expect((await activateStaged(install())).state).toBe(writes === 3 ? "current" : "moved");
+      expect(readlinkSync(join(data, "current"))).toBe(at(to));
+      expect(readState(install())).toMatchObject({
+        staged: undefined,
+        moved: { from: RUNNING, to },
+      });
+      // The new version is on trial, and the way back still leads to the one before.
+      expect(readTrial(install())).toMatchObject({ from: RUNNING, to });
+      expect((await goBack(install())).state).toBe("moved");
+      expect(readlinkSync(join(data, "current"))).toBe(at(RUNNING));
     });
 
     it("switched off while the staged version is asked: nothing is removed under the move, current stays, and the staged version goes after (Codex)", async () => {
@@ -1330,6 +1613,36 @@ describe.skipIf(process.platform === "win32")("staging and moving", () => {
     expect(r.state).toBe("newer");
   });
 
+  it("a check after the version is staged says it waits for its move, not 'ready to install' (23 December 2026)", async () => {
+    const archive = pack("0.1.0-alpha.9");
+    const [rb, rs] = signed(release({}, { size: archive.length, sha256: sha(archive) }));
+    const c = channel({
+      "release.json": rb,
+      "release.json.sig": rs,
+      "pompom-0.1.0-alpha.9-darwin-arm64.tar.gz": archive,
+    });
+    const ask = (checkOnly: boolean) =>
+      checkForUpdate({
+        random: noSpread,
+        install: install(),
+        trust,
+        now: NOW,
+        system: "darwin-arm64",
+        fetch: c.fetch,
+        checkOnly,
+      });
+    expect((await ask(true)).said).toBe("0.1.0-alpha.9 is ready to install.");
+    expect((await ask(false)).state).toBe("staged");
+    const checked = await ask(true);
+    // Still "newer", so `pompom update --check` moves nothing.
+    expect(checked.state).toBe("newer");
+    expect(checked.said).toBe(
+      "0.1.0-alpha.9 is ready; Pompom moves to it once it is running and nobody has written for half an hour.",
+    );
+    expect(readState(install()).said).toBe(checked.said);
+    expect(readlinkSync(join(data, "current"))).toBe(join("versions", RUNNING));
+  });
+
   it("a check says what an update would: no package for an Intel Mac is never 'ready to install' (7 December 2026)", async () => {
     // A newer, validly signed release with no darwin-x64 package (a public release may go without
     // Intel's build).
@@ -1663,7 +1976,8 @@ describe.skipIf(process.platform === "win32")("staging and moving", () => {
       const b = program(
         `echo x >> '${asks()}'; [ "$(wc -l < '${asks()}')" -ge 3 ] && { echo 0.1.0-alpha.11; exit 0; }; exec sleep 30`,
       );
-      await stageVersion(install(), "0.1.0-alpha.11", entry(b), b, { answerMs: 1000 });
+      // Three seconds each: the third starts a real shell, which took over one on a busy Mac.
+      await stageVersion(install(), "0.1.0-alpha.11", entry(b), b, { answerMs: 3000 });
       expect(count()).toBe(3);
       expect(existsSync(join(data, "versions", "0.1.0-alpha.11", "bin", "pompom"))).toBe(true);
     });
@@ -2150,5 +2464,12 @@ describe("the update commands' routes", () => {
       expect(allows(c, "browser")).toBe(true);
       expect(c.localWhen?.({})).toBe(true);
     }
+  });
+
+  it("let only the person at this computer change the setting: never an agent's client", () => {
+    expect(updateSet.clients).toEqual(["cli", "browser"]);
+    expect(updateSet.guest).toBeUndefined();
+    for (const client of ["guest", "control"] as const)
+      expect(allows(updateSet, client)).toBe(false);
   });
 });

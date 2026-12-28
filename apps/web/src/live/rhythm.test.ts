@@ -7,6 +7,7 @@ import {
   drawnRanges,
   inTitleLine,
   keepOffTitle,
+  lastPropertyEnd,
   noteTitle,
   propertiesEnd,
   READING,
@@ -577,6 +578,18 @@ describe("the properties' end in a file with Windows line ends (Gemini's review,
   test("is counted as the editor counts places", () => {
     const s = windows(`${PROPS}Words.\r\n`);
     expect(propertiesEnd(s)).toBe(s.doc.toString().indexOf("Words."));
+  });
+
+  // Edit properties put the cursor on the closing --- there, and what was typed broke the block.
+  // Found by an outside read of the code (OpenAI, 19 December 2026).
+  test.each([
+    ["Windows line ends", `${PROPS}Words.\r\n`],
+    ["nothing under them", PROPS],
+    ["no line end after the closing ---", PROPS.trimEnd()],
+  ])("the last property's line ends before the closing ---: %s", (_, doc) => {
+    const s = windows(doc);
+    expect(s.doc.lineAt(lastPropertyEnd(s)).text).toBe("b: 3");
+    expect(lastPropertyEnd(s)).toBe(s.doc.toString().indexOf("b: 3") + 4);
   });
 
   test("words right under them can be changed", () => {

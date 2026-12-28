@@ -1,10 +1,10 @@
 import { markdown, markdownLanguage } from "@codemirror/lang-markdown";
-import { ensureSyntaxTree } from "@codemirror/language";
 import { EditorSelection, EditorState } from "@codemirror/state";
 import { describe, expect, it } from "vitest";
 import { moveItems, readBlocks } from "../blocks.ts";
 import { listMarks } from "./listMarks.ts";
 import { listNumbers, numbersPutRight } from "./listNumbers.ts";
+import { parsed } from "./parsedForTests.ts";
 
 const extensions = (on: boolean) => [
   markdown({ base: markdownLanguage }),
@@ -21,15 +21,15 @@ function take(text: string, from: string, to: string, on = true, userEvent = "de
     selection: EditorSelection.range(a, b),
     extensions: extensions(on),
   });
-  ensureSyntaxTree(state, state.doc.length, 5000);
+  state = parsed(state);
   state = state.update({ changes: { from: a, to: b }, userEvent }).state;
   return state.doc.toString();
 }
 
 /** A text after a move of items, with the numbers put right as the block mover does. */
 function moved(text: string, start: number, to: number) {
-  const before = EditorState.create({ doc: text, extensions: extensions(true) });
-  ensureSyntaxTree(before, text.length, 5000);
+  let before = EditorState.create({ doc: text, extensions: extensions(true) });
+  before = parsed(before);
   const list = readBlocks(text)[0]?.list;
   if (!list) throw new Error("no list");
   const m = moveItems(text, list, start, start, to);
@@ -115,7 +115,7 @@ describe("numbers everywhere: review round 1 (step 6)", () => {
       selection: { anchor: 7 },
       extensions: extensions(true),
     });
-    ensureSyntaxTree(state, text.length, 5000);
+    state = parsed(state);
     state = state.update({ changes: { from: 5, to: 10 }, userEvent: "delete.cut" }).state;
     expect(state.doc.toString()).toBe("1. a\n2. c");
   });

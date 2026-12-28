@@ -4,8 +4,9 @@ import { z } from "zod";
 import { featuresAtStart } from "../features.ts";
 import { localNameFirst } from "../https/local-name.ts";
 import { moveToHttps } from "../https/move.ts";
-import { checkKeys, readHttps } from "../https/state.ts";
+import { httpsTraces } from "../https/state.ts";
 import { moveOptionsFor, serverHttps } from "../https/terminal.ts";
+import { type KeyWait, keyWaitWords } from "../https/waiting.ts";
 import { otherProgramMessage } from "../opened/choose.ts";
 import { grantById, isGrantId } from "../opened/grants.ts";
 import { isThere, openPath, ownPlaces, vaultIdOf } from "../opened/open.ts";
@@ -24,10 +25,12 @@ import {
   type BrowserName,
   browserNamed,
 } from "../platform/browsers.ts";
+import { damagedWords, lastDamagedStart } from "../platform/damaged-database.ts";
 import { plainName } from "../platform/dialog-text.ts";
 import { openSignInPage, type Spawner } from "../platform/open-sign-in.ts";
 import { platform } from "../platform/platform.ts";
 import { recordedPortTaken, takenWords } from "../service/port.ts";
+import { type LockWaiting, lockHolder } from "../write/lock.ts";
 import { machineDir } from "./config.ts";
 import type { Context } from "./context.ts";
 import { openedLine, openedResult, openedRow } from "./opened-commands.ts";
@@ -153,12 +156,7 @@ export const open = defineCommand({
     }
     let record = await runningServer(ctx);
     if (!record)
-      throw new CommandError(
-        "not_found",
-        (await waitingForKey(ctx))
-          ? "Pompom is waiting for its HTTPS key, which cannot be read. Run pompom doctor --fix at the terminal."
-          : await notRunning(ctx),
-      );
+      throw new CommandError("not_found", (await keyWaitSaid(ctx)) ?? (await notRunning(ctx)));
     record = await movedFirst(ctx, record, false, browser?.name);
     const address = record.url ?? `http://127.0.0.1:${record.port}`;
     // The server shows it: in the tab used last, or a new one signed in, landing there
@@ -603,24 +601,21 @@ async function launchedOpen(
     if (!started && !(await serviceRunning(ctx)))
       throw new CommandError(
         "not_found",
-        (await waitingForKey(ctx))
-          ? "Pompom is waiting for its HTTPS key, which cannot be read. Run pompom doctor --fix in a terminal."
-          : (await serviceInstalled(ctx))
-            ? COULD_NOT_START
-            : NOT_INSTALLED,
+        (await keyWaitSaid(ctx)) ??
+          (await damagedSaid(ctx)) ??
+          ((await serviceInstalled(ctx)) ? COULD_NOT_START : NOT_INSTALLED),
       );
     record = await waitForServer(ctx, end);
     if (!record)
       throw new CommandError(
         "not_found",
-        (await waitingForKey(ctx))
-          ? "Pompom is waiting for its HTTPS key, which cannot be read. Run pompom doctor --fix in a terminal."
-          : (await serviceRunning(ctx))
+        (await keyWaitSaid(ctx)) ??
+          ((await serviceRunning(ctx))
             ? STILL_STARTING_OPEN
-            : DID_NOT_START,
+            : ((await damagedSaid(ctx)) ?? DID_NOT_START)),
       );
   }
-  record = await movedFirst(ctx, record, false);
+  record = await movedFirst(ctx, record, false, undefined, true);
   const place =
     opened === undefined
       ? undefined
@@ -662,11 +657,17 @@ export async function movedFirst(
   firstSetup = false,
   /** The browser named for this open (`--in`), so a running Firefox is asked to restart. */
   browser?: BrowserName,
+  /** A file opened from the desktop: no terminal shows what the move says. */
+  unread = false,
 ): Promise<ServerRecord> {
   if (process.env.VITEST && !ctx.options.https) return record;
   // Before the move, so a move that fails does not skip it (docs/local-name-plan.md).
   await localNameFirst(ctx, browser);
-  const r = await moveToHttps({ ...moveOptionsFor(ctx, browser ? { browser } : {}), firstSetup });
+  const r = await moveToHttps({
+    ...moveOptionsFor(ctx, browser ? { browser } : {}),
+    firstSetup,
+    unread,
+  });
   if (r.state !== "moved") return record;
   if (r.untrusted)
     throw new PlainError(
@@ -704,7 +705,25 @@ export async function notRunning(ctx: Context): Promise<string> {
   // Its server runs but has not answered yet: still starting, never "not running", which would
   // have `pompom` alone restart it.
   if (await serviceRunning(ctx)) return STILL_STARTING_OPEN;
+  // A damaged database of Pompom's own stops every start: said, rather than "start it".
+  const damaged = await damagedSaid(ctx);
+  if (damaged) return damaged;
   return `${NOT_STARTED} Start it with pompom start, which also starts it whenever you turn on your computer.`;
+}
+
+/**
+ * Pompom's plain sentence for the damaged database the last start stopped on, if it did: said where
+ * Pompom was opened with no terminal, so the person learns which file and that the notes are kept as
+ * their own files. Read from what that start recorded, never from a scan, which cannot tell which file stopped it
+ * (a leftover file a start never opens) and could write beside a database (Codex review).
+ */
+async function damagedSaid(ctx: Context): Promise<string | undefined> {
+  try {
+    const last = lastDamagedStart(ctx.cacheDir());
+    return last ? damagedWords(last.name, last.place) : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 /**
@@ -724,20 +743,35 @@ async function serviceRunning(ctx: Context): Promise<boolean> {
   }
 }
 
-/** Whether this user has moved and the HTTPS keys cannot be used: a server then waits, unrecorded. */
-export async function waitingForKey(ctx: Context): Promise<boolean> {
-  if (process.env.VITEST && !ctx.options.https) return false;
+/**
+ * What this vault's server, running but not serving, waits for: an HTTPS key that is lost or wrong
+ * (`key`), or a secrets store that is locked or does not answer (`unanswered`). As the server
+ * itself says it beside the vault's lock, and never worked out here: it may read what this terminal
+ * cannot, and the other way round. Undefined when no server runs, or it waits for nothing.
+ */
+export async function waitingForKey(ctx: Context): Promise<KeyWait | undefined> {
+  if (process.env.VITEST && !ctx.options.https) return undefined;
   try {
-    const machine = machineDir();
-    const now = await readHttps(machine, ctx.keychain());
-    if (now.state === "unknown" && now.unavailable === "traces") return true;
-    if (now.state !== "moved") return false;
-    if (!now.file) return true;
-    const wrong = await checkKeys(machine, now.file, ctx.keychain());
-    return !!(wrong.authority || wrong.server);
+    const said = lockHolder(ctx.vault().root)?.waiting;
+    return said && saidWait(said, httpsTraces(machineDir()));
   } catch {
-    return false;
+    return undefined;
   }
+}
+
+/** A server's own word for what it waits for. With no keyring, doctor --fix helps only where no
+ * certificate says this user may have moved. */
+export const saidWait = (said: LockWaiting, traces: boolean): KeyWait | undefined =>
+  said === "https-move"
+    ? undefined
+    : said === "secrets-locked" || (said === "secrets-store" && traces)
+      ? "unanswered"
+      : "key";
+
+/** What the server waits for, in words, if it waits for its key or the secrets store. */
+async function keyWaitSaid(ctx: Context): Promise<string | undefined> {
+  const wait = await waitingForKey(ctx);
+  return wait && keyWaitWords(wait);
 }
 
 /** Why the browser is not opened from a terminal that is not at this computer's own screen. */

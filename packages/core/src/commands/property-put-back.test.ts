@@ -287,4 +287,20 @@ describe("propertiesBack keeps every untouched byte", () => {
       { numRuns: 300, seed: 20261122 },
     );
   });
+
+  it("keeps the block, empty, when the words under it start as a block does: they stay words", () => {
+    const was = "Keep\n";
+    for (const words of ["---\n名: 茶\n---\nKeep\n", "---\n名: 茶\n", "\uFEFF---\nid: b\n---\n"])
+      expect(propertiesBack(`---\nagent: 1\n---\n${words}`, was, [claim("agent")])).toBe(
+        `---\n---\n${words}`,
+      );
+    expect(propertiesBack("---\nagent: 1\n---\nKeep\n", was, [claim("agent")])).toBe(was);
+  });
+
+  it("keeps the opening line as it was written, spaces after its dashes too", () => {
+    const now = "\uFEFF--- \t\nagent: 1\nid: a\n---\nKeep\n";
+    expect(propertiesBack(now, "---\nid: a\n---\nKeep\n", [claim("agent")])).toBe(
+      "\uFEFF--- \t\nid: a\n---\nKeep\n",
+    );
+  });
 });

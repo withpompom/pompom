@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { PlainError } from "../commands/registry.ts";
-import type { TrustStore } from "../platform/trust.ts";
+import type { AuthorityFile, TrustOptions, TrustStore } from "../platform/trust.ts";
 import { NotOnThisSystem, type SecretStore } from "../platform/types.ts";
 import { NoSecretsStore, SecretService } from "../secrets/secret-service.ts";
 import { writeMyPort } from "../service/port.ts";
@@ -470,6 +470,39 @@ describe("the move", () => {
     if (typeof file === "string") throw new Error(file);
     expect(file.authorities).toHaveLength(1);
     expect(file.movedAt).toBe(1000);
+  });
+
+  it("says why Windows asks to delete an old certificate, just before its window (the PC check, 19 December 2026)", async () => {
+    await moveToHttps(options());
+    secrets.map.delete(keyNames(machine).authority);
+    // As Windows' store does: the caller is told once the old one is found, before the window.
+    const remove = trust.remove.bind(trust);
+    trust = Object.assign(trust, {
+      remove: (a: AuthorityFile, stores: string[], t?: TrustOptions) => {
+        t?.beforeRemoval?.();
+        return remove(a, stores);
+      },
+    });
+    log.length = 0;
+    await moveToHttps(options());
+    expect(log[log.indexOf("removed old") - 1]).toBe(
+      "said: Windows now asks to delete an old Pompom certificate that is no longer used: choose Yes.",
+    );
+  });
+
+  it("leaves an old certificate for the next open at a terminal when a file is opened from Windows' desktop, where nothing is read", async () => {
+    await moveToHttps(options());
+    secrets.map.delete(keyNames(machine).authority);
+    log.length = 0;
+    const windows = { system: "win32" as const };
+    expect((await moveToHttps(options({ ...windows, unread: true }))).state).toBe("moved");
+    expect(log).not.toContain("removed old");
+    const file = readHttpsFile(machine);
+    if (typeof file === "string") throw new Error(file);
+    expect(file.authorities).toHaveLength(2);
+    // Still listed, so the next open at a terminal takes it out.
+    expect((await moveToHttps(options(windows))).state).toBe("moved");
+    expect(log).toContain("removed old");
   });
 
   it("moves on, never plain, when the file and the keyring are both gone but the certificates are here (Codex)", async () => {

@@ -33,8 +33,17 @@ export const PRIVATE_FOLDER = "Private";
 /** Compared as the vault compares paths: the disk ignores case, and a name may come in either form. */
 const key = (p: string) => p.normalize("NFC").toLowerCase();
 
-/** The Private folder or anything in it. */
-export const inPrivate = (path: string) => key(path.split("/")[0] ?? "") === key(PRIVATE_FOLDER);
+/** Whether two paths are the same one, as the vault compares them. */
+export const samePath = (a: string, b: string) => key(a) === key(b);
+
+/**
+ * The Private folder or anything in it, as core judges it (`inPrivateFolder`): case, Unicode form,
+ * a dotless i and characters that do not show aside.
+ */
+export const inPrivate = (path: string) =>
+  key(
+    (path.split("/")[0] ?? "").replace(/\p{Default_Ignorable_Code_Point}/gu, "").toUpperCase(),
+  ) === key(PRIVATE_FOLDER);
 
 /** Whether `path` is `folder` itself or inside it. */
 export const pathIn = (path: string, folder: string) =>

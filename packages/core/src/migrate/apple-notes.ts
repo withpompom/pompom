@@ -465,9 +465,27 @@ function convert(
                 );
           const href = "url" in node ? node.url : definitions.get(node.identifier)?.url;
           if (!image && "children" in node) {
-            const picture = node.children.find(
-              (c) => c.type === "image" || c.type === "imageReference",
-            );
+            const words = node.children.filter((c) => c.type !== "text" || c.value.trim());
+            let pictures = 0;
+            visit(node, (c: Nodes) => {
+              if (c.type === "image" || c.type === "imageReference") pictures++;
+            });
+            const first = node.children[0]?.position?.start.offset;
+            const last = node.children.at(-1)?.position?.end.offset;
+            // A picture with words or another picture: only the link's own marks change, so all
+            // it holds stays, each picture in it converted in its turn.
+            if (
+              pictures &&
+              (words.length > 1 || words[0]?.type.startsWith("image") === false) &&
+              first !== undefined &&
+              last !== undefined
+            ) {
+              const held = "\u0000";
+              const [open = "", close = ""] = href ? link(href, false, held).split(held) : [];
+              edits.push({ start, end: first, text: open }, { start: last, end, text: close });
+              return;
+            }
+            const picture = words[0];
             if (picture && (picture.type === "image" || picture.type === "imageReference")) {
               const src = "url" in picture ? picture.url : definitions.get(picture.identifier)?.url;
               if (src) {

@@ -1,4 +1,5 @@
 import { type Element, type Node, parseHTML } from "linkedom";
+import { ADDRESS_ENDS } from "../markdown/address-end.ts";
 import { defuseRepeats } from "../tasks/repeat.ts";
 
 export interface ArticlePicture {
@@ -99,11 +100,25 @@ export function writeArticle(html: string, base: string, mark = "pompom-picture"
       );
     const width = Math.max(0, ...rows.map((row) => row.length));
     if (!width) return [];
+    // A row of words each: no real table is this uneven, and every short row is filled out.
+    if (width * rows.length > MOST_CELLS)
+      return [...rows.map((row) => row.filter(Boolean).join(" ")).filter(Boolean), ...images];
     const lines = rows.map(
       (row) => `| ${Array.from({ length: width }, (_, i) => row[i] ?? "").join(" | ")} |`,
     );
     lines.splice(1, 0, `| ${Array.from({ length: width }, () => "---").join(" | ")} |`);
     return [lines.join("\n"), ...images];
+  }
+
+  let nested = 0;
+  /** What is in a list or a quote, one level further in; whether its own marks are still written. */
+  function within(nodes: Node[]): { content: string; marked: boolean } {
+    nested++;
+    try {
+      return { content: blocks(nodes).join("\n\n"), marked: nested <= MOST_NESTED };
+    } finally {
+      nested--;
+    }
   }
 
   function list(element: Element): string {
@@ -114,7 +129,8 @@ export function writeArticle(html: string, base: string, mark = "pompom-picture"
       .map((item) => {
         number = integer(item.getAttribute("value")) ?? number;
         const marker = ordered ? `${number++}. ` : "- ";
-        const content = blocks(Array.from(item.childNodes)).join("\n\n");
+        const { content, marked } = within(Array.from(item.childNodes));
+        if (!marked) return content;
         if (!content) return marker.trimEnd();
         return (
           marker +
@@ -124,6 +140,7 @@ export function writeArticle(html: string, base: string, mark = "pompom-picture"
             .join("\n")
         );
       })
+      .filter(Boolean)
       .join("\n\n");
   }
 
@@ -164,13 +181,15 @@ export function writeArticle(html: string, base: string, mark = "pompom-picture"
       } else if (tag === "ul" || tag === "ol") {
         out.push(list(element));
       } else if (tag === "blockquote") {
-        const content = blocks(Array.from(element.childNodes)).join("\n\n");
+        const { content, marked } = within(Array.from(element.childNodes));
         if (content)
           out.push(
-            content
-              .split("\n")
-              .map((line) => (line ? `> ${line}` : ">"))
-              .join("\n"),
+            marked
+              ? content
+                  .split("\n")
+                  .map((line) => (line ? `> ${line}` : ">"))
+                  .join("\n")
+              : content,
           );
       } else if (tag === "hr") out.push("***");
       else if (tag === "table") out.push(...table(element));
@@ -184,6 +203,16 @@ export function writeArticle(html: string, base: string, mark = "pompom-picture"
   const markdown = defuseRepeats(`${blocks(Array.from(document.childNodes)).join("\n\n")}\n`);
   return { markdown, pictures };
 }
+
+/**
+ * How many lists and quotes deep an article is written; anything deeper keeps its words, at this
+ * depth. Each level adds its marks to every line inside it, so a page of 24 KB nested a thousand
+ * deep made a note of a megabyte that took 24 seconds to show (25 December 2026).
+ */
+const MOST_NESTED = 20;
+/** The most cells a table may come to with its short rows filled out, as showing it does: one long
+ * row over thousands of short ones is a small page and an enormous table. */
+const MOST_CELLS = 100_000;
 
 interface Part {
   text: string;
@@ -369,8 +398,11 @@ export function plainText(html: string): string {
   // it is read like any other words (Codex recheck).
   for (const img of document.querySelectorAll("img"))
     img.replaceWith(document.createTextNode(`${img.getAttribute("alt") ?? ""}\n`));
-  return (document.body?.textContent ?? "").replace(/\bhttps?:\/\/\S+/g, " ");
+  return (document.body?.textContent ?? "").replace(ADDRESS, " ");
 }
+
+/** An address ends where the note's parser ends it, so `https://a.example，密码：…` keeps its words. */
+const ADDRESS = new RegExp(`\\bhttps?://[^\\s${ADDRESS_ENDS}]+`, "g");
 
 /** The values of a page's fields, hidden ones among them, one to a line. */
 export function fieldValues(html: string): string {

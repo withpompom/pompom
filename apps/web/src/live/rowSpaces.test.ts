@@ -2,6 +2,7 @@
 // 2026): between the pictures really drawn, and only over spaces. Read from the text instead, a
 // "![[" in a picture's title was taken for a picture, and the next picture left the row.
 import { markdown, markdownLanguage } from "@codemirror/lang-markdown";
+import { ensureSyntaxTree } from "@codemirror/language";
 import { EditorState } from "@codemirror/state";
 import { describe, expect, it } from "vitest";
 import { writing } from "./focus.ts";
@@ -23,6 +24,9 @@ function drawn(doc: string, opened?: string) {
       blocksStay.of(true),
     ],
   });
+  // Read to its end: on a busy computer the first state may stop before it.
+  ensureSyntaxTree(state, doc.length, 5000);
+  state = state.update({}).state;
   if (opened) {
     const from = doc.indexOf(opened);
     state = state.update({ effects: openBlock.of({ from, to: from + opened.length }) }).state;

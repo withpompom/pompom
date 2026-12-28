@@ -1068,3 +1068,77 @@ export function publicTrash(
   }
   return out;
 }
+
+/** Each deletion's private names, kept while its manifest and the private tags are the same. */
+const namesKept = new Map<string, { stamp: string; names: string[] }>();
+
+/**
+ * The names and aliases of the files in the trash that were private when deleted or would be now. A
+ * public note's link to one leads nowhere, and would otherwise be taken for a note not written yet
+ * (boundary.ts). Undefined while the trash, or a private note in it, cannot be read.
+ */
+export function privateTrashNames(root: string, policy: PrivacyPolicy): string[] | undefined {
+  const dir = join(root, TRASH);
+  let ids: string[];
+  try {
+    const st = lstatSync(dir);
+    if (!st.isDirectory() || st.isSymbolicLink()) return undefined;
+    ids = readdirSync(dir).filter((n) => ID.test(n));
+  } catch (e) {
+    return (e as NodeJS.ErrnoException).code === "ENOENT" ? [] : undefined;
+  }
+  const reader = trashReader(root);
+  const here = new Set(ids.map((id) => join(dir, id)));
+  for (const key of namesKept.keys())
+    if (key.startsWith(join(dir, "/")) && !here.has(key)) namesKept.delete(key);
+  const out: string[] = [];
+  for (const id of ids) {
+    const st = lstatSync(join(root, manifestOf(id)), { throwIfNoEntry: false });
+    const stamp = st && `${st.ino} ${st.size} ${st.mtimeMs} ${policy.revision}`;
+    const key = join(dir, id);
+    const had = namesKept.get(key);
+    if (had && had.stamp === stamp) {
+      out.push(...had.names);
+      continue;
+    }
+    const d = st && readDeletion(reader, id);
+    // With no manifest to say (half synced, or damaged), every file there counts as private.
+    const entries = d
+      ? entriesOf(d).map((e) => ({ ...e, private: e.private || inPrivateFolder(e.path) }))
+      : filesBelow(join(dir, id, "files"))?.map((path) => ({ path, hash: "", private: true }));
+    if (!entries || (st && !d && entries.length === 0)) return undefined;
+    const names: string[] = [];
+    for (const e of entries) {
+      const name = nameOf(e.path);
+      if (!/\.md$/i.test(e.path)) {
+        if (e.private) names.push(name);
+        continue;
+      }
+      const bytes = reader.read(fileOf(id, e.path));
+      // Not there, or not all there yet (a sync): whether it is private, and its other names,
+      // cannot be told.
+      if (!bytes || (e.hash && sha256(bytes) !== e.hash)) return undefined;
+      const text = bytes.toString("utf8");
+      if (!e.private && classifyNote(e.path, text, policy) === "public") continue;
+      names.push(name.replace(/\.md$/i, ""), ...parseNote(e.path, text).aliases);
+    }
+    if (d && stamp) namesKept.set(key, { stamp, names });
+    out.push(...names);
+  }
+  return out;
+}
+
+/** Every file below a folder, as paths in it; none when it is not there, undefined when unread. */
+function filesBelow(dir: string): string[] | undefined {
+  try {
+    return readdirSync(dir, { withFileTypes: true, recursive: true })
+      .filter((f) => !f.isDirectory())
+      .map((f) =>
+        join(f.parentPath, f.name)
+          .slice(dir.length + 1)
+          .replaceAll("\\", "/"),
+      );
+  } catch (e) {
+    return (e as NodeJS.ErrnoException).code === "ENOENT" ? [] : undefined;
+  }
+}

@@ -7,6 +7,7 @@
 // `move` and a folder moves it.
 
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { shownWords } from "../../../packages/core/src/tasks/shown-words.ts";
 import {
   type AskAnswer,
   type AskProgress,
@@ -22,16 +23,7 @@ import {
   sourceAt,
 } from "./AskView.tsx";
 import { AtHandRows, openHandRow, useAtHand } from "./AtHandList.tsx";
-import {
-  CAPTURE_SCREEN_EVENT,
-  CommandFailed,
-  call,
-  openPdfAt,
-  pieceKnown,
-  SCREEN_WAIT_SECONDS,
-  type SearchResult,
-  screenCaptureAvailable,
-} from "./api.ts";
+import { CommandFailed, call, openPdfAt, pieceKnown, type SearchResult } from "./api.ts";
 import { forgetKeptAsk, keepShowing, keptAsk } from "./askKept.ts";
 import type { AtHandRow } from "./atHand.ts";
 import { addPin, isPinnedNow } from "./atHandTab.ts";
@@ -44,12 +36,14 @@ import {
   useBarSettings,
   whereOf,
 } from "./BarSettings.tsx";
+import { enterIsControls } from "./barKeys.ts";
 import { ClipFetch, isAddress } from "./ClipFetch.tsx";
 import { SAID, SAID_NAMES, type Said } from "./captureData.ts";
 import type { CitedCell } from "./citedRow.ts";
 import { captureFiles, pastedFiles } from "./DropCapture.tsx";
 import { requestFileDays } from "./FilingCard.tsx";
 import { failedWords } from "./failLine.ts";
+import { focusEditor } from "./focusEditor.ts";
 import { GRAPH_PRINT, graphPrintable } from "./GraphPrint.tsx";
 import { openHandover, sheetOpen } from "./handover.ts";
 import { FileDrawing, Magnifier } from "./icons.tsx";
@@ -87,13 +81,16 @@ import {
   moveInPlace,
   noteHref,
   notePageHref,
+  noteStillOpening,
   noteWords,
   openedHref,
   openNotePath,
   parseRoute,
-  peekHref,
+  previewHref,
+  withoutPreview,
 } from "./route.ts";
 import { useStillReading } from "./stillReading.ts";
+import { typeInto } from "./typed-into.ts";
 import { usePiece } from "./usePiece.ts";
 import { writeIn } from "./writeNext.ts";
 
@@ -111,6 +108,8 @@ const WHY: Record<SearchResult["why"], string> = {
 interface Match {
   text: string;
   highlights: [number, number][];
+  /** How it is shown, where that differs from the note's own words. */
+  shown?: { text: string; highlights: [number, number][] };
   headingPath: string[];
   line: number;
 }
@@ -326,7 +325,7 @@ export function typedName(title: string): string {
 const isKeepable = (text: string, clipping: boolean) =>
   !(clipping && isAddress(text)) && (text.includes("\n") || text.trim().length > 80);
 
-/** Where the user is: the note they are reading, if any, for a peek beside it. */
+/** Where the user is: the note they are reading, if any. */
 function readingNow(): string | undefined {
   const r = parseRoute(location.hash);
   return r.screen === "note" ? r.path : undefined;
@@ -363,9 +362,42 @@ function taskDay(day: string): string {
 /** A day with its year, as the bar offers its daily note: "Fri 29 Jan 2027". */
 const dayWithYear = (day: string) => `${taskDay(day)} ${day.slice(0, 4)}`;
 
+/**
+ * The focus, taken by the bar while it is open, given back when it closes on the same page: to the
+ * note being written, at its caret, or to what had it (17 December 2026: the next letters typed
+ * went nowhere). Gone to another page, or taken by what the bar opened, it is left alone.
+ */
+function useFocusBack(open: boolean) {
+  const before = useRef<{ el: Element | null; page: string } | undefined>(undefined);
+  // Read as the bar is first drawn, before its box takes the focus.
+  if (open && !before.current)
+    before.current = {
+      el: document.activeElement,
+      page: withoutPreview(),
+    };
+  // Before the next key can come: no letter falls between the bar and the note.
+  useLayoutEffect(() => {
+    const was = before.current;
+    if (open || !was) return;
+    before.current = undefined;
+    if (document.activeElement !== document.body || withoutPreview() !== was.page) return;
+    // Nothing had it, or, opened with the mouse, the bar's button: the note is what is being written.
+    const nothing = !was.el || was.el === document.body || !!was.el.closest(".command-bar");
+    const writing = nothing
+      ? window.matchMedia("(hover: hover)").matches &&
+        !!document.querySelector('.note-card .cm-content[contenteditable="true"]')
+      : // Its words themselves, not a task's box or another control drawn among them.
+        was.el === document.querySelector(".live-editor .cm-content") || !was.el?.isConnected;
+    if (writing && focusEditor()) return;
+    if (was.el instanceof HTMLElement && was.el.isConnected && was.el !== document.body)
+      was.el.focus({ preventScroll: true });
+  }, [open]);
+}
+
 /** The bar in the top bar; it opens over the screen. */
 export function CommandBar({ version }: { version: number }) {
   const [open, setOpen] = useState(false);
+  useFocusBack(open);
   // Watched from the page's start, so a search begun in the middle of a reading says it at once.
   useStillReading(version);
   // Opened ready for a paste, from Today's "Paste something": empty, saying what a paste does.
@@ -531,12 +563,6 @@ function Panel({
   // Clip this page shows its page on the capture card, so it is offered while Captures is on too.
   const clipperPiece = usePiece("clipper");
   const capturePiece = usePiece("capture");
-  // Capture the screen (24 November 2026): offered where Pompom Capture runs, asked once as
-  // the bar opens; the tray runs it.
-  const [screenOn, setScreenOn] = useState(false);
-  useEffect(() => {
-    if (capturePiece) void screenCaptureAvailable().then(setScreenOn);
-  }, [capturePiece]);
   const clipperOn = clipperPiece && capturePiece;
   // Opened by Clip a page (Today's button, the Captures tray): the bar waits for an address, as
   // Clip, until Esc takes it back to search (Desk's look at the shots, 30 November 2026).
@@ -835,20 +861,6 @@ function Panel({
     close();
     if (to) location.hash = to;
   };
-  // "Capture the screen": macOS's crosshair, from the bar, for words a person might type for it
-  // from seven letters ("capture", "take a "). Never for "screen capture" or "screenshot" alone:
-  // captured pictures are named "Screen capture …" (6 December 2026), and older ones
-  // "Screenshot …", and those words search for them (Claude review).
-  const screenOffered =
-    screenOn &&
-    !filing &&
-    !printOffered &&
-    lq.length >= 7 &&
-    ["capture the screen", "capture screen", "take a screenshot"].some((w) => w.startsWith(lq));
-  const screenNow = () => {
-    close();
-    window.dispatchEvent(new Event(CAPTURE_SCREEN_EVENT));
-  };
   const printGraph = () => {
     close();
     window.dispatchEvent(new CustomEvent(GRAPH_PRINT));
@@ -1024,6 +1036,7 @@ function Panel({
   useEffect(() => {
     chosen.current = false;
     chosenPath.current = undefined;
+    chosenSetting.current = undefined;
     setChosenDrawn((n) => n + 1);
     setAskPicked(false);
     setCopyPicked(false);
@@ -1044,6 +1057,8 @@ function Panel({
    * chosen by the keys holds it back; one the pointer chose holds it only while the pointer is there.
    */
   const choiceByKeys = useRef(false);
+  /** Where the focus was when the arrows last chose a row, until the next Tab (barKeys.ts). */
+  const arrowsFrom = useRef<EventTarget | undefined>(undefined);
   const [, setPointerTook] = useState(0);
   const pointerInList = useRef("");
   /** The arrows or the pointer chose a row: the Ask row, or a result. */
@@ -1354,7 +1369,8 @@ function Panel({
     !inside && selectedPath !== undefined && insideAnswer?.q === q && insideAnswer.matches.length
       ? insideAnswer
       : undefined;
-  const selectedTitle = selected?.title ?? "";
+  /** Its name as the list beside says it: a daily note by its day. */
+  const selectedTitle = selected ? (dayName(selected.path) ?? selected.title) : "";
   // Asked again when the vault changes too, so an edited note's matches and lines stay true.
   // biome-ignore lint/correctness/useExhaustiveDependencies: ask again when the vault changes
   useEffect(() => {
@@ -1444,12 +1460,12 @@ function Panel({
   const words = (...from: (Match | undefined)[]) => [
     ...new Set(from.flatMap((p) => (p ? hitWords(p) : []))),
   ];
-  /** Read `path` beside the open note; an Ask citation's `words` lit there (part B). */
+  /** Read `path` beside the page open, a note or a day; an Ask citation's `words` lit there (part B). */
   const peek = (path: string, words?: string, at?: string, row?: string) => {
-    const reading = readingNow();
-    if (!reading || reading === path) return openNote(path, at, undefined, row);
+    const beside = previewHref(path, location.hash, false, { words, row });
+    if (!beside) return openNote(path, at, undefined, row);
     close();
-    location.hash = peekHref(reading, path, words, row);
+    location.hash = beside;
   };
   /** Ask for an answer from your notes: two model calls, only when asked for. */
   const startAsk = async () => {
@@ -1738,7 +1754,8 @@ function Panel({
         name: cut < 0 ? typed : typed.slice(cut + 1),
         folder: cut < 0 ? "" : typed.slice(0, cut),
       });
-      // Made to be written in: it opens with the cursor in it.
+      // Made to be written in: it opens with the cursor in it, and the letters typed meanwhile.
+      typeInto(r.path, panel.current);
       writeIn(r.path);
       openNote(r.path);
     } catch (e) {
@@ -1765,6 +1782,7 @@ function Panel({
           });
           setPasted(undefined);
           close();
+          typeInto(r.path, panel.current);
           writeIn(r.path);
           openNote(r.path);
           return;
@@ -1842,7 +1860,6 @@ function Panel({
     filing ||
     printOffered ||
     dayStepOffered ||
-    screenOffered ||
     openOffered ||
     getRelated ||
     getMeaning ||
@@ -1888,10 +1905,13 @@ function Panel({
         (q !== "" && macAt !== undefined))) ||
     pointerBelow;
   // The choice kept where its setting is now; gone, the bar chooses afresh.
+  // Where it is now is asked when this runs, not when it was drawn: a Down pressed between an
+  // answer's drawing and this would else be let go at once, and no row stay chosen.
   useEffect(() => {
     if (!chosenSetting.current) return;
-    if (settingIndex < 0) chosenSetting.current = undefined;
-    else if (active !== results.length + settingIndex) setActive(results.length + settingIndex);
+    const at = settingIds.current.indexOf(chosenSetting.current);
+    if (at < 0) chosenSetting.current = undefined;
+    else if (active !== results.length + at) setActive(results.length + at);
   });
   const [flipped, setFlipped] = useState<(Flipped & { id: string }) | undefined>();
   // What was flipped is said until the words change.
@@ -1923,7 +1943,14 @@ function Panel({
       return settingChosen.flip ? void flip(settingChosen) : toSetting(settingChosen);
     // A row chosen by hand that has gone meanwhile: Enter does nothing, never makes a note in its
     // place (Claude's review).
-    if (!selected) return choiceGone ? undefined : void create();
+    if (!selected) {
+      // `move Work` meant for a note still opening, or just opened with this Enter held for the
+      // answers: never a note of that name. Its folders show once it is open, and Enter moves it.
+      if (moving) return;
+      if (/^move\s+\S/i.test(q) && noteStillOpening(location.hash))
+        return setNotice("The note is still opening. Press Enter again once it shows.");
+      return choiceGone ? undefined : void create();
+    }
     if (selectedPdf) {
       close();
       return void openPdfAt(selectedPdf.path, selectedPdf.page);
@@ -1981,6 +2008,9 @@ function Panel({
   // a result beside the note being read, so it shows only while a note is open; Tab shows only when
   // the selected note has matches inside it to list, and the list has room to show.
   const reading = readingNow();
+  const { screen } = parseRoute(location.hash);
+  const besideWhat =
+    screen === "note" ? "note" : screen === "home" || screen === "day" ? "day" : undefined;
   const insideCount = inside?.path === selected?.path ? (inside?.matches.length ?? 0) : 0;
   const keys: { keys: string; label: string; act?: () => void; tab?: boolean }[] = moving
     ? [
@@ -2027,7 +2057,9 @@ function Panel({
           : asking
             ? [
                 { keys: "Enter", label: followText.trim() ? "ask the follow-up" : "open a source" },
-                ...(reading ? [{ keys: "Shift-Enter", label: "preview beside this note" }] : []),
+                ...(besideWhat
+                  ? [{ keys: "Shift-Enter", label: `preview beside this ${besideWhat}` }]
+                  : []),
                 {
                   keys: "Esc",
                   // The answer goes, and the box's words are searched again (7 December 2026;
@@ -2080,15 +2112,15 @@ function Panel({
                                 ? "new note"
                                 : "open",
                   },
-                  ...(reading &&
+                  ...(besideWhat &&
                   !offResults &&
                   !(q && (selectedPdf || selectedPicture)) &&
-                  (q ? selected?.path : emptyNote) !== reading &&
-                  (q ? selected : emptyNote)
+                  (q ? selected : emptyNote) &&
+                  previewHref((q ? selected?.path : emptyNote) as string)
                     ? [
                         {
                           keys: "Shift-Enter",
-                          label: "preview beside this note",
+                          label: `preview beside this ${besideWhat}`,
                           act: () =>
                             handAt && !q
                               ? chooseHand(handAt, true)
@@ -2225,10 +2257,14 @@ function Panel({
   );
 
   const onKey = (e: React.KeyboardEvent) => {
-    if (e.nativeEvent.isComposing) return;
+    // 229: Safari's Enter that ends an input method's word comes after the word, not composing.
+    if (e.nativeEvent.isComposing || e.keyCode === 229) return;
     // The fields of Add to … have keys of their own (Tab, Enter, Escape: live/tableNewRow.ts).
     if ((e.target as HTMLElement).closest?.("[data-own-keys]")) return;
-    if (e.key === "ArrowDown" || e.key === "ArrowUp") choiceByKeys.current = true;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      choiceByKeys.current = true;
+      arrowsFrom.current = e.target;
+    } else if (e.key === "Tab") arrowsFrom.current = undefined;
     // Enter or Space on a settings row's own button (Undo, Open in Settings), or on a row found On
     // this Mac reached by Tab, presses that button, never the chosen row's action (Codex review).
     const on = e.target as HTMLElement;
@@ -2248,6 +2284,9 @@ function Panel({
       on.closest(".bar-notice, .bar-hand-quiet")
     )
       return;
+    // The same for every other control reached by Tab: never the bar's own action, which could send
+    // the question while the focus is on the x that takes the quoted words away.
+    if (enterIsControls(e, on, arrowsFrom.current)) return;
     const matches = inside?.matches ?? [];
     if (e.key === "Enter" && e.shiftKey && (e.metaKey || e.ctrlKey)) {
       e.preventDefault();
@@ -2456,19 +2495,6 @@ function Panel({
     ) {
       e.preventDefault();
       stepDay(firstStep.by);
-      return;
-    }
-    // A row chosen by the arrows or the pointer keeps its Enter (Claude review).
-    if (
-      screenOffered &&
-      !showing &&
-      !chosen.current &&
-      e.target === input.current &&
-      e.key === "Enter" &&
-      !(e.metaKey || e.ctrlKey || e.shiftKey)
-    ) {
-      e.preventDefault();
-      screenNow();
       return;
     }
     if (moving && !(e.metaKey || e.ctrlKey)) {
@@ -3111,27 +3137,6 @@ function Panel({
             ))}
           </div>
         ) : null}
-        {screenOffered ? (
-          <div className="bar-do">
-            <p className="bar-section">Do</p>
-            <button
-              type="button"
-              className={`bar-result bar-do-row${showing || chosen.current ? "" : " active"}`}
-              onClick={screenNow}
-              // Enter or Space on the row itself presses it, never the row chosen in the list
-              // (Codex review).
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") e.stopPropagation();
-              }}
-            >
-              Capture in {SCREEN_WAIT_SECONDS} seconds
-              <span className="bar-hint">
-                switch to what you want to capture, then drag across it or click a window; Esc
-                cancels
-              </span>
-            </button>
-          </div>
-        ) : null}
         {addingTo ? (
           <BarAddRow
             key={`${addingTo.path}:${addingTo.table}`}
@@ -3458,7 +3463,7 @@ function Panel({
                         onMouseMove={() => setActive(i + lastRow)}
                         onClick={(e) => {
                           e.preventDefault();
-                          openNote(r.path);
+                          (e.shiftKey ? peek : openNote)(r.path);
                         }}
                       >
                         <span className="bar-title">
@@ -3561,13 +3566,13 @@ function Panel({
                                   ]
                                     .filter(Boolean)
                                     .join(" · ")
-                                : [r.folder, r.passage.headingPath.slice(1).join(" › ")]
+                                : [r.folder, shownWords(r.passage.headingPath.slice(1).join(" › "))]
                                     .filter(Boolean)
                                     .join(" · ") || "Note"}
                           </span>
                           {r.passage.text ? (
                             <span className="bar-passage">
-                              <Passage text={r.passage.text} highlights={r.passage.highlights} />
+                              <Passage {...(r.passage.shown ?? r.passage)} />
                             </span>
                           ) : null}
                           {r.alsoIn?.length ? (
@@ -3749,7 +3754,7 @@ function Panel({
                   {q && selected && !offResults && inside?.matches.length ? (
                     <>
                       <p className="bar-section">Inside this note · Tab</p>
-                      <h2 className="bar-inside-title">{selected.title}</h2>
+                      <h2 className="bar-inside-title">{selectedTitle}</h2>
                       <p className="bar-inside-count">
                         {inside.total} match{inside.total === 1 ? "" : "es"}
                       </p>
@@ -3764,10 +3769,12 @@ function Panel({
                           }
                         >
                           {m.headingPath.length > 1 ? (
-                            <span className="bar-match-heading">{m.headingPath.at(-1)}</span>
+                            <span className="bar-match-heading">
+                              {shownWords(m.headingPath.at(-1) ?? "")}
+                            </span>
                           ) : null}
                           <span>
-                            <Passage text={m.text} highlights={m.highlights} />
+                            <Passage {...(m.shown ?? m)} />
                           </span>
                         </button>
                       ))}
@@ -3789,10 +3796,12 @@ function Panel({
                         // biome-ignore lint/suspicious/noArrayIndexKey: matches are known by their place
                         <div key={i} className="bar-match">
                           {m.headingPath.length > 1 ? (
-                            <span className="bar-match-heading">{m.headingPath.at(-1)}</span>
+                            <span className="bar-match-heading">
+                              {shownWords(m.headingPath.at(-1) ?? "")}
+                            </span>
                           ) : null}
                           <span>
-                            <Passage text={m.text} highlights={m.highlights} />
+                            <Passage {...(m.shown ?? m)} />
                           </span>
                         </div>
                       ))}
@@ -3800,7 +3809,7 @@ function Panel({
                   ) : selected && !offResults && (inside || selectedPdf || selectedPicture) ? (
                     <>
                       <p className="bar-section">Inside this note</p>
-                      <h2 className="bar-inside-title">{selected.title}</h2>
+                      <h2 className="bar-inside-title">{selectedTitle}</h2>
                       <p className="bar-inside-count">
                         {selectedPdf
                           ? "Enter opens the PDF at this page."
@@ -4153,25 +4162,28 @@ function AskTabs({
   onNew?: (() => void) | undefined;
 }) {
   return (
-    <div className="ask-tabs" role="tablist">
-      <button
-        type="button"
-        role="tab"
-        aria-selected={tab === "answer"}
-        className={tab === "answer" ? "ask-tab active" : "ask-tab"}
-        onClick={() => onTab("answer")}
-      >
-        Answer
-      </button>
-      <button
-        type="button"
-        role="tab"
-        aria-selected={tab === "notes"}
-        className={tab === "notes" ? "ask-tab active" : "ask-tab"}
-        onClick={() => onTab("notes")}
-      >
-        Search results, {notes}
-      </button>
+    <div className="ask-tabs">
+      {/* The two tabs alone: New question is a button beside them, not a third tab. */}
+      <div className="ask-tab-pair" role="tablist">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === "answer"}
+          className={tab === "answer" ? "ask-tab active" : "ask-tab"}
+          onClick={() => onTab("answer")}
+        >
+          Answer
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === "notes"}
+          className={tab === "notes" ? "ask-tab active" : "ask-tab"}
+          onClick={() => onTab("notes")}
+        >
+          Search results, {notes}
+        </button>
+      </div>
       {onNew ? (
         <button
           type="button"

@@ -437,7 +437,7 @@ export const focusStatus = defineCommand({
 
 export const notifierRoute = defineCommand({
   name: "notifications route",
-  summary: "How reminders reach the Mac: Pompom's notifier, or Script Editor",
+  summary: "On a Mac: how reminders reach you, by Pompom's notifier or Script Editor",
   input: z.object({}),
   output: z.object({
     route: z.enum(["notifier", "script editor", "none"]),

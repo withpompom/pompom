@@ -14,13 +14,15 @@ Thank you for looking. Please read this before you spend time on a change.
 You need [pnpm](https://pnpm.io). pnpm downloads Node 24 for this project, so the Node you have installed does not matter. Run every command through pnpm so it gets that Node.
 
 ```sh
-pnpm install
+pnpm install --frozen-lockfile
 pnpm typecheck   # TypeScript, the packages and the web app
 pnpm lint        # Biome
 pnpm test:unit   # the unit suites (a few minutes)
 pnpm test        # everything, the browser suites included (a long run)
 pnpm pompom      # the CLI, run from source
 ```
+
+The lock pins every package and Node; a plain install may update them.
 
 The browser suites build the web app themselves. To run one group of their tests:
 

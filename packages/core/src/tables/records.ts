@@ -1,5 +1,5 @@
 import type { Nodes, Root } from "mdast";
-import { shownValue } from "./kinds.ts";
+import { type EmptyCells, MOST_EMPTY_CELLS, mayFill, shownValue } from "./kinds.ts";
 import { readRow } from "./reader.ts";
 import { definitionsFor, definitionsOf, treeOf } from "./transform.ts";
 
@@ -13,7 +13,8 @@ export interface TableRecordRow {
   /** One-based line in the original note, including quote and list prefixes. */
   line: number;
   cells: RecordCell[];
-  words: string;
+  /** "Name: Ann; Due: Friday". Made when asked for: a long header is in every row's words. */
+  readonly words: string;
 }
 export interface TableRecord {
   /** Zero-based table index in document order. */
@@ -45,6 +46,7 @@ export function tableRecords(text: string, parsed?: Root): TableRecord[] {
   };
   let heading: string | null = null;
   const tables: TableRecord[] = [];
+  const allowance: EmptyCells = { left: MOST_EMPTY_CELLS };
   const walk = (node: Nodes) => {
     if (node.type === "heading") {
       const first = node.children[0]?.position?.start.offset;
@@ -58,7 +60,9 @@ export function tableRecords(text: string, parsed?: Root): TableRecord[] {
       const rows = node.children.slice(1).flatMap((row) => {
         if (!row.position) return [];
         const values = rowValues(row);
-        const cells = header.map((name, i) => ({
+        // Past the most a text's rows are filled up with, a row has the cells it holds.
+        const whole = mayFill(allowance, header.length - values.length);
+        const cells = (whole ? header : header.slice(0, values.length)).map((name, i) => ({
           column: i + 1,
           header: name,
           value: values[i] ?? "",
@@ -66,7 +70,9 @@ export function tableRecords(text: string, parsed?: Root): TableRecord[] {
         return {
           line: row.position.start.line,
           cells,
-          words: cells.map((c) => `${c.header}: ${c.value}`).join("; "),
+          get words() {
+            return cells.map((c) => `${c.header}: ${c.value}`).join("; ");
+          },
         };
       });
       tables.push({

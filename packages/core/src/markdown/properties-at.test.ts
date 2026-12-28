@@ -3,7 +3,7 @@
 // (rule 8; Desk and Stream A, 12 December 2026).
 import { describe, expect, it } from "vitest";
 import { parseNote, propertiesOnly } from "./parse.ts";
-import { propertiesAt, withoutBlock, wordsFrom, yamlIn } from "./properties-at.ts";
+import { plainLines, propertiesAt, withoutBlock, wordsFrom, yamlIn } from "./properties-at.ts";
 
 const MARKS = ["", "\uFEFF", "\uFEFF\uFEFF"];
 const OPENS = [
@@ -123,5 +123,12 @@ describe("where a note's properties are", () => {
     };
     expect(out("\uFEFF---\na: 1\n---\nWords.\n")).toBe("\uFEFFWords.\n");
     expect(out("---\na: 1\n---\n--- \n# health\n---\n")).toBe("---\n---\n--- \n# health\n---\n");
+  });
+
+  it("a comment, indented or not, says nothing of whether the lines under it are plain", () => {
+    expect(plainLines("  # mine\na: 1\n")).toBe(true);
+    expect(plainLines("# mine\n\na: 1\n")).toBe(true);
+    expect(plainLines("  # mine\n  a: 1\n")).toBe(false);
+    expect(plainLines("  # mine\n{a: 1}\n")).toBe(false);
   });
 });
