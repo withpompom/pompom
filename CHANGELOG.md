@@ -2,11 +2,13 @@
 
 In plain words, one section per release.
 
-## 0.1.1
+## 0.1.2
+
+There is no 0.1.1: its number was used up by a release that was never published.
 
 Mends to 0.1.0, most of them to keep every word you write, and a few things that are easier to use.
 
-**When you update:** Pompom reads all your notes again, once, the first time 0.1.1 starts. You can open notes and write meanwhile; search, backlinks and Files fill in as it goes, and files that are not notes are kept from connected AI tools until it is done. If your notes are on a drive that is not always connected, connect it before you update.
+**When you update:** Pompom reads all your notes again, once, the first time 0.1.2 starts. You can open notes and write meanwhile; search, backlinks and Files fill in as it goes, and files that are not notes are kept from connected AI tools until it is done. If your notes are on a drive that is not always connected, connect it before you update.
 
 ### New
 
@@ -74,7 +76,7 @@ Mends to 0.1.0, most of them to keep every word you write, and a few things that
 
 ### Known risks
 
-[All known issues](docs/known-issues.md) is up to date for 0.1.1. The risks listed under 0.1.0 below still stand, except the plain date link, and the parts of "A private note's name" named above. One is new here:
+[All known issues](docs/known-issues.md) is up to date for 0.1.2. The risks listed under 0.1.0 below still stand, except the plain date link, and the parts of "A private note's name" named above. One is new here:
 
 - On macOS 13, search by meaning may run more slowly on a Mac with Apple silicon. macOS 14 or later is recommended.
 

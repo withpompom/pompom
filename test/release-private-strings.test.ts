@@ -7,7 +7,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSyn
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { crc32, deflateRawSync, gzipSync } from "node:zlib";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   nameHash,
   readStrings,
@@ -15,6 +15,7 @@ import {
   readZip,
   report,
   scanArchive,
+  textViews,
 } from "../scripts/release/private-strings.ts";
 import { blocks, crafted, header, pax } from "./tar-craft.ts";
 
@@ -311,6 +312,41 @@ describe("the release's private strings scan", () => {
       expect(r.stderr).toMatch(/has a sparse entry/);
       expect(`${r.stdout}${r.stderr}`).not.toMatch(/Alice/);
     });
+  });
+});
+
+describe("text written as UTF-16", () => {
+  // Node 24.21.0 can write past its own memory when the bytes are odd in number and in address: the
+  // 0.1.1 release's scan was stopped by it, on a picture stored whole in the Windows zip.
+  it("is decoded in whole pairs, wherever the file begins and however long it is", () => {
+    const decode = vi.spyOn(Buffer.prototype, "toString");
+    try {
+      for (const start of [0, 1])
+        for (const odd of [0, 1]) {
+          const words = Buffer.from(`${"x".repeat(400)}Pikachoo`, "utf16le");
+          const file = Buffer.alloc(start + words.length + odd, 0x41);
+          words.copy(file, start);
+          decode.mockClear();
+          const { views } = textViews(file.subarray(start));
+          const pieces = decode.mock.contexts.filter(
+            (_, i) => decode.mock.calls[i]?.[0] === "utf16le",
+          ) as Buffer[];
+          expect(pieces.map((b) => b.length)).toEqual([words.length, words.length]);
+          expect(views.some((v) => v.endsWith("Pikachoo"))).toBe(true);
+        }
+    } finally {
+      decode.mockRestore();
+    }
+  });
+
+  it("is read either way round, and down to a single pair", () => {
+    const big = Buffer.from("Pikachoo", "utf16le").swap16();
+    expect(textViews(big).views.at(2)).toBe("Pikachoo");
+    // The raw bytes, then the pair read each way; a last odd byte stays in the raw view alone.
+    expect(textViews(Buffer.from([0x41, 0, 0x5a])).views.slice(0, 2)).toEqual(["A\0Z", "A"]);
+    expect(textViews(Buffer.from([0x41, 0])).views.slice(0, 2)).toEqual(["A\0", "A"]);
+    expect(textViews(Buffer.from([0x41])).views).toEqual(["A"]);
+    expect(textViews(Buffer.alloc(0)).views).toEqual([""]);
   });
 });
 

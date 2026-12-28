@@ -162,8 +162,11 @@ export function textViews(bytes: Buffer): {
   if (plain) views.push(plain);
   // Text written as UTF-16, either way round, read back as text.
   if (bytes.length >= 2) {
-    views.push(Buffer.from(bytes.toString("utf16le"), "utf8").toString("latin1"));
-    const even = Buffer.from(bytes.subarray(0, bytes.length - (bytes.length % 2)));
+    // Whole pairs only: Node 24.21.0 can write a byte past its own memory when it decodes an odd
+    // number of bytes that begin at an odd address, as a file stored whole in a zip can.
+    const pairs = bytes.subarray(0, bytes.length - (bytes.length % 2));
+    views.push(Buffer.from(pairs.toString("utf16le"), "utf8").toString("latin1"));
+    const even = Buffer.from(pairs);
     views.push(Buffer.from(even.swap16().toString("utf16le"), "utf8").toString("latin1"));
   }
   const runs = decodedRuns(raw);
