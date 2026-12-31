@@ -9,6 +9,7 @@ To the friends who used Pompom before it was public, and to everyone who has tri
 - [Joe Willson](https://www.linkedin.com/in/joe-willson-35207877)
 - [Karo](https://github.com/karozi)
 - [Marvix](https://github.com/LiteratusX)
+- [Max King](https://rockettalk.substack.com/)
 - [Minghao Ni](https://github.com/minghaoni)
 - [Pauline](https://github.com/MachineEthology)
 - [Phillip Lagoc](https://github.com/philliplagoc)
